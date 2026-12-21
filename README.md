@@ -1,9 +1,9 @@
 # Atlasul cantitativ al violenței și al păcii din Decembrie 1989 (*Working Paper v1.0*)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481447.svg)](https://doi.org/10.5281/zenodo.25481447)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481446.svg)](https://doi.org/10.5281/zenodo.25481446)
 
 > **Inițiativa de Cercetare Deschisă „Decembrie 1989”** — proiect independent, non-partizan, open-data și open-code.  
-> **🏛️ DOI permanent (Zenodo / CERN):** [https://doi.org/10.5281/zenodo.25481447](https://doi.org/10.5281/zenodo.25481447)  
+> **🏛️ DOI permanent (Zenodo / CERN — ultima versiune):** [https://doi.org/10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)  
 > **🌐 Pagina web interactivă a studiului (cu hărți zoom + tabel filtrabil pe 42 de județe):** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)  
 > **📄 Descarcă studiul complet ilustrat (PDF, 6 pagini A4):** [working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf](working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf)  
 > **📊 Setul complet de date (42 județe, CSV):** [date/dataset_42_judete_1989.csv](date/dataset_42_judete_1989.csv)  
