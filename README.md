@@ -1,6 +1,9 @@
 # Atlasul cantitativ al violenței și al păcii din Decembrie 1989 (*Working Paper v1.0*)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481447.svg)](https://doi.org/10.5281/zenodo.25481447)
+
 > **Inițiativa de Cercetare Deschisă „Decembrie 1989”** — proiect independent, non-partizan, open-data și open-code.  
+> **🏛️ DOI permanent (Zenodo / CERN):** [https://doi.org/10.5281/zenodo.25481447](https://doi.org/10.5281/zenodo.25481447)  
 > **🌐 Pagina web interactivă a studiului (cu hărți zoom + tabel filtrabil pe 42 de județe):** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)  
 > **📄 Descarcă studiul complet ilustrat (PDF, 6 pagini A4):** [working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf](working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf)  
 > **📊 Setul complet de date (42 județe, CSV):** [date/dataset_42_judete_1989.csv](date/dataset_42_judete_1989.csv)  
@@ -13,7 +16,8 @@
 
 Acest *Working Paper v1.0* testează cantitativ și comparativ **patru macro-ipoteze falsificabile** privind cele **853 de decese** și **2.157 de răniri** produse *după* fuga lui Nicolae Ceaușescu (`22–27 decembrie 1989`), pe baza unui corpus public auditat de **`1.203.350` cuvinte (`42` surse oficiale, judiciare, parlamentare și externe)**, care include toate cele **`13/13` volume declasificate ale Fondului SRI 11408**, Raportul Comisiei Senatoriale (`1994`), Rechizitoriul Parchetului Militar (`2019`) și `6` hotărâri CEDO (`139` ancore verbatim verificate automat, `0` erori).
 
-> **Notă de onestitate metodologică:**
+> **Notă de onestitate metodologică & transparență AI:**
+> - **Asistență AI și verificare deterministă:** Analiza exploratorie pe corpusul de `1,2 milioane de cuvinte`, extragerea corelațiilor și redactarea au fost realizate cu **asistența modelelor mari de limbaj (AI/LLM)**, sub coordonarea și verificarea critică umană. Pentru a preveni halucinațiile, **nicio cifră și niciun citat nu provine din memoria modelului**: toate cele `139` de ancore verbatim sunt verificate programatic linie cu linie, calculele statistice rulează determinist în Python (`scripturi/analyze_macro_hypotheses.py`), iar tabelele scanate cheie (`SRI Vol. 9`) au fost verificate vizual direct pe imaginile de arhivă.
 > - Studiul **nu absolvă fosta Securitate**: documentează arderea la ordin a arhivelor DSS în cel puțin `8` județe pe `22 dec.` (inclusiv dosarul László Tőkés de la Mineu), semnalează explicit biasul instituțional al notelor SRI din `1991–1992` și reține onest existența unor atacuri reale cu foc neidentificat (`Turda`, `Reșița`, `Arad`).
 > - Studiul **nu este un verdict definitiv**, ci o invitație deschisă la verificare, critică și falsificare: fiecare ipoteză are criterii explicite prin care poate fi infirmată, iar toate calculele (`20.000` permutări exacte + `5` teste de sensibilitate) pot fi reproduse local în câteva secunde.
 
