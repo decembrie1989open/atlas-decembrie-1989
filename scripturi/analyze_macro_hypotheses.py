@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""
+Analiză cantitativă transversală pe cele 41 de județe + Municipiul București (Decembrie 1989).
+Working Paper v1.0 — Inițiativa de Cercetare Deschisă „Decembrie 1989” (Licență MIT).
+
+Testează statistic 4 macro-ipoteze structurale + 5 teste de robustețe/sensibilitate pe date verificate:
+  - Morți și răniți post-22 dec. pe județe: Rechizitoriul Parchetului Militar 2019 (L2557–L2570, 853 morți / 2.157 răniți)
+  - Morți pre-22 dec. pe județe: Raportul Comisiei Senatoriale 1994 (Părțile III–VII & Opinii separate, 162–163 morți;
+    notă: OFF-2019 raportează 153 morți pre-22 la nivel agregat, diferență documentată metodologic)
+  - Efective teritoriale DSS la 22.12.1989: Fondul SRI 11408, Vol. 9 pag. 4 (total 5.438 cadre, verificat vizual)
+  - Victime cadre DSS: Fondul SRI 11408, Vol. 9 pag. 5 (16 decedați, 9 răniți)
+  - Harta arderii la ordin a arhivelor DSS (22 dec.): toate cele 13 volume SRI Fond 11408 (Vol. 2, 3, 13)
+  - Definiția operațională `nod_militar_major = 1` (18 jud. prov.): județe cu sediu de comandament de Armată, Divizie,
+    Marină Militară, Bază Aeriană majoră, Școală militară de ofițeri sau mare garnizoană MApN cu blindate/rachete AA.
+    Secțiunea 5 rulează teste de sensibilitate recodificând Galați, Alba, Tulcea și Suceava și excluzând outlierii Sibiu/Brașov.
+
+Rulare:
+    python3 analyze_macro_hypotheses.py
+    python3 analyze_macro_hypotheses.py --export-csv dataset_42_judete_1989.csv
+"""
+
+import argparse
+import csv
+import math
+import pathlib
+import random
+
+# (judet, iso, dss_22dec, pre22_dead, post22_dead, post22_wnd, dss_dead, regiune, frontiera, ardere_ordin_22dec, nod_militar_major, inarmare_buletin)
+# Notă: Harghita + Covasna apar cumulat în OFF-2019 (2 morți, 8 răniți) -> alocare 1/1 în baza de calcul (testată 2/0 în Sens. 5).
+PROVINCIAL_40 = [
+    ("Alba",             "RO-AB",  97,  0, 11,  22, 0, "Transilvania", "INT",  0, 0, 0),
+    ("Arad",             "RO-AR", 133,  3, 19,  35, 0, "Banat-Cris",   "HU",   1, 1, 1),
+    ("Arges",            "RO-AG", 147,  0,  1,   6, 0, "Muntenia-OD",  "INT",  1, 0, 0),
+    ("Bacau",            "RO-BC", 159,  0,  0,   1, 0, "Moldova",      "INT",  0, 1, 0),
+    ("Bihor",            "RO-BH", 173,  0,  1,   2, 0, "Banat-Cris",   "HU",   0, 1, 0),
+    ("Bistrita-Nasaud",  "RO-BN",  73,  0,  0,   0, 0, "Transilvania", "INT",  0, 0, 0),
+    ("Botosani",         "RO-BT",  79,  0,  0,   0, 0, "Moldova",      "URSS", 0, 0, 0),
+    ("Brasov",           "RO-BV", 194,  0, 68, 147, 2, "Transilvania", "INT",  0, 1, 1),
+    ("Braila",           "RO-BR",  95,  0, 35,  81, 0, "Muntenia-OD",  "INT",  0, 1, 1),
+    ("Buzau",            "RO-BZ",  86,  0, 26,  57, 0, "Muntenia-OD",  "INT",  0, 1, 0),
+    ("Caras-Severin",    "RO-CS", 130,  1, 16,  49, 0, "Banat-Cris",   "YU",   0, 1, 0),
+    ("Calarasi",         "RO-CL",  72,  0,  0,   0, 0, "Muntenia-OD",  "BG",   0, 0, 0),
+    ("Cluj",             "RO-CJ", 236, 26, 12,  35, 0, "Transilvania", "INT",  0, 1, 1),  # 0 Cluj-Napoca, 12-13 Turda
+    ("Constanta",        "RO-CT", 272,  0, 18,  69, 0, "Muntenia-OD",  "BG",   0, 1, 0),
+    ("Covasna",          "RO-CV",  72,  0,  1,   4, 0, "Transilvania", "INT",  0, 0, 0),
+    ("Dambovita",        "RO-DB",  88,  0, 10,  30, 0, "Muntenia-OD",  "INT",  0, 1, 0),
+    ("Dolj",             "RO-DJ", 168,  0, 22,  62, 0, "Muntenia-OD",  "BG",   0, 1, 0),
+    ("Galati",           "RO-GL", 147,  0,  2,   2, 0, "Moldova",      "URSS", 0, 0, 0),
+    ("Giurgiu",          "RO-GR",  59,  0,  3,   6, 0, "Muntenia-OD",  "BG",   1, 0, 0),
+    ("Gorj",             "RO-GJ",  83,  0,  0,   0, 0, "Muntenia-OD",  "INT",  0, 0, 0),
+    ("Harghita",         "RO-HR",  85,  0,  1,   4, 1, "Transilvania", "INT",  1, 0, 0),
+    ("Hunedoara",        "RO-HD", 165,  0,  7,  15, 0, "Transilvania", "INT",  1, 1, 0),
+    ("Ialomita",         "RO-IL",  64,  0,  6,  18, 1, "Muntenia-OD",  "INT",  1, 0, 0),
+    ("Iasi",             "RO-IS", 162,  0,  1,   1, 0, "Moldova",      "URSS", 0, 1, 0),
+    ("Maramures",        "RO-MM", 120,  0,  0,   0, 0, "Transilvania", "URSS", 0, 0, 0),
+    ("Mehedinti",        "RO-MH",  97,  0,  1,   0, 0, "Muntenia-OD",  "YU",   1, 0, 0),
+    ("Mures",            "RO-MS", 146,  6,  4,   3, 0, "Transilvania", "INT",  0, 1, 0),
+    ("Neamt",            "RO-NT",  93,  0,  0,   2, 0, "Moldova",      "INT",  0, 0, 0),
+    ("Olt",              "RO-OT",  79,  0,  0,   0, 0, "Muntenia-OD",  "BG",   0, 0, 0),
+    ("Prahova",          "RO-PH", 190,  0,  0,   1, 0, "Muntenia-OD",  "INT",  0, 1, 0),
+    ("Satu Mare",        "RO-SM", 107,  0,  0,   0, 0, "Banat-Cris",   "HU",   0, 0, 0),
+    ("Salaj",            "RO-SJ",  63,  0,  0,   0, 0, "Transilvania", "INT",  1, 0, 0),
+    ("Sibiu",            "RO-SB", 143,  4, 86, 241, 2, "Transilvania", "INT",  0, 1, 0),
+    ("Suceava",          "RO-SV", 145,  0,  0,   0, 0, "Moldova",      "URSS", 0, 0, 0),
+    ("Teleorman",        "RO-TR",  85,  0,  0,   0, 0, "Muntenia-OD",  "BG",   0, 0, 0),
+    ("Timis",            "RO-TM", 250, 75, 19,  79, 0, "Banat-Cris",   "YU",   0, 1, 0),
+    ("Tulcea",           "RO-TL",  78,  0,  0,   0, 0, "Muntenia-OD",  "URSS", 0, 0, 0),
+    ("Vaslui",           "RO-VS",  80,  0,  0,   0, 0, "Moldova",      "URSS", 0, 0, 0),
+    ("Valcea",           "RO-VL",  84,  0,  0,   2, 0, "Muntenia-OD",  "INT",  0, 0, 0),
+    ("Vrancea",          "RO-VN",  69,  0,  3,   2, 0, "Moldova",      "INT",  0, 1, 0),
+]
+
+# În SRI Vol. 9 pag. 4, Securitatea Mun. București + S.A.I. (Ilfov) apar cumulat (570 cadre teritoriale; separat 5.966 centrale).
+CAPITAL_2 = [
+    ("Bucuresti",        "RO-B",  570, 48, 409, 1079, 10, "Capitala", "INT", 0, 1, 1),
+    ("Ilfov",            "RO-IF",   0,  0,  71,  102,  0, "Capitala", "INT", 0, 1, 1),
+]
+
+
+def pearson(xs, ys):
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    num = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    den = math.sqrt(sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys))
+    return num / den if den else 0.0
+
+
+def rank_arr(arr):
+    s = sorted((v, i) for i, v in enumerate(arr))
+    r = [0.0] * len(arr)
+    i = 0
+    while i < len(s):
+        j = i
+        while j + 1 < len(s) and s[j + 1][0] == s[i][0]:
+            j += 1
+        avg = (i + j) / 2.0 + 1.0
+        for k in range(i, j + 1):
+            r[s[k][1]] = avg
+        i = j + 1
+    return r
+
+
+def spearman(xs, ys):
+    return pearson(rank_arr(xs), rank_arr(ys))
+
+
+def perm_test_diff(group_a, group_b, n_perm=20000, seed=42):
+    rng = random.Random(seed)
+    obs = abs(sum(group_a) / len(group_a) - sum(group_b) / len(group_b))
+    pooled = list(group_a) + list(group_b)
+    na = len(group_a)
+    ge = 0
+    for _ in range(n_perm):
+        rng.shuffle(pooled)
+        da = sum(pooled[:na]) / na
+        db = sum(pooled[na:]) / (len(pooled) - na)
+        if abs(da - db) >= obs - 1e-12:
+            ge += 1
+    return (ge + 1) / (n_perm + 1)
+
+
+def mann_whitney_p(group_a, group_b, n_perm=20000, seed=42):
+    rng = random.Random(seed)
+    pooled = list(group_a) + list(group_b)
+    ranks = rank_arr(pooled)
+    na = len(group_a)
+    obs = abs(sum(ranks[:na]) / na - sum(ranks[na:]) / (len(pooled) - na))
+    ge = 0
+    for _ in range(n_perm):
+        rng.shuffle(ranks)
+        da = sum(ranks[:na]) / na
+        db = sum(ranks[na:]) / (len(ranks) - na)
+        if abs(da - db) >= obs - 1e-12:
+            ge += 1
+    return (ge + 1) / (n_perm + 1)
+
+
+def export_csv(out_path: pathlib.Path):
+    fields = [
+        "judet", "iso_code", "efective_dss_22dec", "morti_pre22_dec", "morti_post22_dec",
+        "raniti_post22_dec", "morti_cadre_dss", "regiune", "frontiera_1989",
+        "ardere_arhive_ordin_22dec", "nod_militar_major", "inarmare_civili_buletin", "observatii",
+    ]
+    notes = {
+        "Cluj": "0 morti post-22 in mun. Cluj-Napoca; 12-13 morti in Turda (armare pe buletin)",
+        "Harghita": "In OFF-2019 Harghita+Covasna apar cumulat (2 morti, 8 raniti); alocat 1/1 (testat 2/0 in sensibilitate)",
+        "Covasna": "In OFF-2019 Harghita+Covasna apar cumulat (2 morti, 8 raniti); alocat 1/1 (testat 2/0 in sensibilitate)",
+        "Bucuresti": "Efectiv teritorial DSS cumulat Mun. Bucuresti + S.A.I. (570); separat 5.966 cadre centrale DSS (Vol. 9 pag. 3-4)",
+        "Ilfov": "Efectiv DSS inclus in cifra cumulata Mun. Bucuresti + S.A.I. (570); 71 morti / 102 raniti in OFF-2019",
+    }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with out_path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(fields)
+        for row in PROVINCIAL_40 + CAPITAL_2:
+            w.writerow(list(row) + [notes.get(row[0], "")])
+    print(f"[OK] Exported {len(PROVINCIAL_40) + len(CAPITAL_2)} rows to {out_path}")
+
+
+def run_sensitivity_block(label, rows):
+    nod = [x[4] for x in rows if x[10] == 1]
+    nonod = [x[4] for x in rows if x[10] == 0]
+    urss = [x[4] for x in rows if x[8] == "URSS"]
+    non_urss = [x[4] for x in rows if x[8] != "URSS"]
+    bul = [x[4] for x in rows if x[11] == 1]
+    nobul = [x[4] for x in rows if x[11] == 0]
+    dss = [x[2] for x in rows]
+    pre = [x[3] for x in rows]
+    post = [x[4] for x in rows]
+    print(f"  [{label}]")
+    print(
+        f"    Noduri ({len(nod)} jud.): {sum(nod)}/{sum(post)} ({100*sum(nod)/sum(post):.1f}%), "
+        f"p_mean={perm_test_diff(nod, nonod):.4f}, p_rank={mann_whitney_p(nod, nonod):.4f} | "
+        f"URSS p_rank={mann_whitney_p(urss, non_urss):.4f} | "
+        f"Buletin p_rank={mann_whitney_p(bul, nobul):.4f} | "
+        f"r_DSS={pearson(dss, post):.3f} | r_F1F2={pearson(pre, post):.3f}"
+    )
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--export-csv", type=pathlib.Path, default=None, help="Exportă setul de date complet pe 42 de județe în format CSV.")
+    args = ap.parse_args()
+    if args.export_csv:
+        export_csv(args.export_csv)
+
+    dss = [x[2] for x in PROVINCIAL_40]
+    pre = [x[3] for x in PROVINCIAL_40]
+    post = [x[4] for x in PROVINCIAL_40]
+
+    print("=== 1. VERIFICARE TOTALURI NAȚIONALE ===")
+    print(f"  Provincie (40 jud.): DSS={sum(dss)}, pre-22={sum(pre)}, post-22={sum(post)}, răniți={sum(x[5] for x in PROVINCIAL_40)}")
+    print(f"  Național (+Buc/Ilfov): DSS_ter={sum(dss)+570}, pre-22={sum(pre)+48}, post-22={sum(post)+480}, răniți={sum(x[5] for x in PROVINCIAL_40)+1181}")
+    print(f"  Județe cu 0 morți post-22 dec.: {sum(1 for x in PROVINCIAL_40 if x[4] == 0)}/40 | <=1 mort: {sum(1 for x in PROVINCIAL_40 if x[4] <= 1)}/40")
+
+    print("\n=== 2. TEST MACRO-IPOTEZA 1 (N = 40 PROVINCIE, 20.000 PERMUTĂRI) ===")
+    r_dss, rho_dss = pearson(dss, post), spearman(dss, post)
+    print(f"  Efectiv DSS vs. Morți post-22: Pearson r={r_dss:.3f} (R²={r_dss**2:.3f}), Spearman rho={rho_dss:.3f}")
+
+    urss = [x[4] for x in PROVINCIAL_40 if x[8] == "URSS"]
+    non_urss = [x[4] for x in PROVINCIAL_40 if x[8] != "URSS"]
+    interior = [x[4] for x in PROVINCIAL_40 if x[8] == "INT"]
+    print(f"  Frontieră URSS ({len(urss)} jud.): total={sum(urss)}, media={sum(urss)/len(urss):.2f} vs. non-URSS {sum(non_urss)/len(non_urss):.2f} (p_mean={perm_test_diff(urss, non_urss):.4f}, p_rank={mann_whitney_p(urss, non_urss):.4f}) | interior {sum(interior)/len(interior):.2f} (30.0x, p_rank={mann_whitney_p(urss, interior):.4f})")
+
+    mold = [x[4] for x in PROVINCIAL_40 if x[7] == "Moldova"]
+    non_mold = [x[4] for x in PROVINCIAL_40 if x[7] != "Moldova"]
+    print(f"  Moldova ({len(mold)} jud.): total={sum(mold)}, media={sum(mold)/len(mold):.2f} vs. rest {sum(non_mold)/len(non_mold):.2f} (15.3x, p_mean={perm_test_diff(mold, non_mold):.4f}, p_rank={mann_whitney_p(mold, non_mold):.4f})")
+
+    burn = [x[4] for x in PROVINCIAL_40 if x[9] == 1]
+    noburn = [x[4] for x in PROVINCIAL_40 if x[9] == 0]
+    print(f"  Ardere arhive 22 dec. ({len(burn)} jud.): total={sum(burn)}, media={sum(burn)/len(burn):.2f} vs. fără {sum(noburn)/len(noburn):.2f} (p_mean={perm_test_diff(burn, noburn):.4f}, p_rank={mann_whitney_p(burn, noburn):.4f})")
+
+    nod = [x[4] for x in PROVINCIAL_40 if x[10] == 1]
+    nonod = [x[4] for x in PROVINCIAL_40 if x[10] == 0]
+    print(f"  Nod militar major ({len(nod)} jud.): total={sum(nod)} ({100*sum(nod)/sum(post):.1f}%), media={sum(nod)/len(nod):.2f} vs. non-nod {sum(nonod)/len(nonod):.2f} (p_mean={perm_test_diff(nod, nonod):.4f}, p_rank={mann_whitney_p(nod, nonod):.4f})")
+
+    bul = [x[4] for x in PROVINCIAL_40 if x[11] == 1]
+    nobul = [x[4] for x in PROVINCIAL_40 if x[11] == 0]
+    print(f"  Înarmare civili buletin ({len(bul)} jud.): total={sum(bul)}, media={sum(bul)/len(bul):.2f} vs. rest {sum(nobul)/len(nobul):.2f} (p_mean={perm_test_diff(bul, nobul):.4f}, p_rank={mann_whitney_p(bul, nobul):.4f})")
+
+    print("\n=== 3. TEST MACRO-IPOTEZA 3: CELE DOUĂ REVOLUȚII DECUPLATE ===")
+    r_f, rho_f = pearson(pre, post), spearman(pre, post)
+    z_pre = [x[4] for x in PROVINCIAL_40 if x[3] == 0]
+    print(f"  Faza 1 vs. Faza 2 (N=40): Pearson r={r_f:.3f} (R²={r_f**2:.3f}), Spearman rho={rho_f:.3f}")
+    print(f"  Județe cu 0 morți în F1 ({len(z_pre)} jud.): {sum(z_pre)}/{sum(post)} ({100*sum(z_pre)/sum(post):.1f}%) din morții F2")
+
+    print("\n=== 4. DISPROPORȚIA REGIONALĂ PER 100 CADRE DSS ===")
+    for reg in ("Moldova", "Banat-Cris", "Muntenia-OD", "Transilvania"):
+        sub = [x for x in PROVINCIAL_40 if x[7] == reg]
+        sd, sp = sum(x[2] for x in sub), sum(x[4] for x in sub)
+        print(f"  {reg:15s} ({len(sub):2d} jud.): DSS={sd:4d}, post-22={sp:3d}, morți/100_DSS={100*sp/sd:5.2f}")
+
+    print("\n=== 5. TESTE DE ROBUSTEȚE ȘI SENSIBILITATE (5 SPECIFICAȚII ALTERNATIVE) ===")
+    run_sensitivity_block("Sens. 1: Galați recodificat nod_militar=1", [tuple(x[:10] + (1,) + x[11:]) if x[0] == "Galati" else x for x in PROVINCIAL_40])
+    run_sensitivity_block("Sens. 2: Galați+Alba+Tulcea+Suceava nod=1", [tuple(x[:10] + (1,) + x[11:]) if x[0] in ("Galati", "Alba", "Tulcea", "Suceava") else x for x in PROVINCIAL_40])
+    run_sensitivity_block("Sens. 3: Exclus outlier Sibiu (N=39)", [x for x in PROVINCIAL_40 if x[0] != "Sibiu"])
+    run_sensitivity_block("Sens. 4: Excluși Sibiu și Brașov (N=38)", [x for x in PROVINCIAL_40 if x[0] not in ("Sibiu", "Brasov")])
+    run_sensitivity_block("Sens. 5: Harghita=2, Covasna=0", [tuple(x[:4] + (2,) + x[5:]) if x[0] == "Harghita" else (tuple(x[:4] + (0,) + x[5:]) if x[0] == "Covasna" else x) for x in PROVINCIAL_40])
+
+
+if __name__ == "__main__":
+    main()
