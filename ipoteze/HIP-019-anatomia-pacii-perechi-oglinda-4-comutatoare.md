@@ -17,16 +17,16 @@ ipoteze_conexe: [HIP-008, HIP-014, HIP-016, HIP-017, HIP-018]
 
 # HIP-019 — „Anatomia păcii”: perechi-oglindă geografice și legea celor 4 comutatoare binare (`22–27 decembrie 1989`)
 
-## 1. Enunțul ipotezei (formulă falsificabilă)
+## 1. Enunțul ipotezei (formulă testabilă)
 Istoriografia Revoluției din 1989 s-a concentrat aproape exclusiv pe orașele în care a curs sânge, ignorând **jumătatea tăcută a României** (`16/40` județe cu `0` morți și `22/40` cu `<=1` mort post-22 dec., inclusiv `5` mari noduri militare!). Aplicând metoda **experimentelor naturale pe perechi-oglindă** (orașe/județe vecine la `20–60 km` distanță, expuse la aceleași emisiuni TVR, la aceeași iarnă, la efective DSS comparabile sau chiar mai mari în orașul pașnic), se izolează **legea celor 4 comutatoare binare** care a decis dacă un nod militar a rămas pașnic (`0–2` morți) sau a explodat într-un masacru (`13–86` morți):
 1. **Comutatorul `C1` — Unitate unică de comandă militară** (un singur comandament MApN recunoscut care aprobă orice dislocare în oraș vs. **comandamente rivale / paralele** care trimit trupe neanunțate);
 2. **Comutatorul `C2` — Zero înarmare a civililor pe bază de buletin** (strângerea strictă a armelor civile și controlul magaziilor vs. distribuirea neevidențiată de arme populației civile și spargerea magaziilor);
 3. **Comutatorul `C3` — Contabilitate transparentă și fizică a efectivelor DSS din `22 dec.` dimineața** (dezarmare cu proces-verbal, predare la MApN și **prezență zilnică controlată în sediu** vs. trimiterea cadrelor acasă / dispariția de la apel, care a transformat imediat absenții în „teroriști invizibili” în mintea armatei);
 4. **Comutatorul `C4` — Protocol de verificare orizontală și disciplină de foc** (contact verbal prealabil între comandanți, patrule mixte MApN+MI și **refuzul ripostei oarbe** vs. deschidere de foc din inițiativă proprie asupra oricărei ținte neidentificate sau amplificare TVR în stradă).
 
-**Predicție falsificabilă:** În **toate** perechile-oglindă identificate — **Perechea A (`20 km`): `Brăila (35 morți)` vs. `Galați (2 morți)`**; **Perechea B (`60 km`): `Brașov (68 morți)` vs. `Prahova (0 morți)`**; **Perechea C (`30 km`, același județ!): `Turda (12–13 morți)` vs. `Cluj-Napoca (0 morți post-22)`** (plus `Sibiu 86` vs. `Cluj-Napoca 0`) — trecerea de la pace la masacru corespunde comutării a cel puțin **2–4** dintre aceste variabile organizaționale locale, și **NU** unor diferențe de efectiv al Securității sau de poziție geopolitică.
+**Predicție testabilă:** În **toate** perechile-oglindă identificate — **Perechea A (`20 km`): `Brăila (35 morți)` vs. `Galați (2 morți)`**; **Perechea B (`60 km`): `Brașov (68 morți)` vs. `Prahova (0 morți)`**; **Perechea C (`30 km`, același județ!): `Turda (12–13 morți)` vs. `Cluj-Napoca (0 morți post-22)`** (plus `Sibiu 86` vs. `Cluj-Napoca 0`) — trecerea de la pace la masacru corespunde comutării a cel puțin **2–4** dintre aceste variabile organizaționale locale, și **NU** unor diferențe de efectiv al Securității sau de poziție geopolitică.
 
-**Criteriu direct de falsificare:** Ipoteza ar fi falsificată dacă am identifica în România un nod militar major care a menținut simultan **`C1 + C2 + C3 + C4 = ACTIV (verde)`** și a suferit totuși un masacru (`>15` morți post-22 dec.), **sau** un nod militar major în care **`C1 + C2 + C3` au eșuat simultan (roșu)** — cu comandamente rivale, sute de civili înarmați pe buletin și `75%` din cadre MI absente — dar care a rămas totuși cu `0` morți!
+**Criteriu direct de infirmare:** Ipoteza ar fi infirmată dacă am identifica în România un nod militar major care a menținut simultan **`C1 + C2 + C3 + C4 = ACTIV (verde)`** și a suferit totuși un masacru (`>15` morți post-22 dec.), **sau** un nod militar major în care **`C1 + C2 + C3` au eșuat simultan (roșu)** — cu comandamente rivale, sute de civili înarmați pe buletin și `75%` din cadre MI absente — dar care a rămas totuși cu `0` morți!
 
 ---
 
@@ -76,7 +76,7 @@ Istoriografia Revoluției din 1989 s-a concentrat aproape exclusiv pe orașele �
 
 ---
 
-## 4. Teste de falsificare viitoare
-1. **Codificarea tuturor celor `18` noduri militare majore pe matricea `C1–C4`:** Extinderea verificării arhivei (jurnale MApN + dosare Procuratura Militară) asupra garnizoanelor `Buzău`, `Dolj`, `Constanța`, `Dâmbovița`, `Caraș-Severin`, `Bacău`, `Bihor`, `Iași` și `Vrancea` pentru a testa dacă scorul `0–4` al eșecului comutatoarelor prezice rangul mortalității cu `Spearman rho > 0,80` (și a vedea dacă există vreo excepție care falsifică legea).
+## 4. Teste viitoare de verificare și infirmare
+1. **Codificarea tuturor celor `18` noduri militare majore pe matricea `C1–C4`:** Extinderea verificării arhivei (jurnale MApN + dosare Procuratura Militară) asupra garnizoanelor `Buzău`, `Dolj`, `Constanța`, `Dâmbovița`, `Caraș-Severin`, `Bacău`, `Bihor`, `Iași` și `Vrancea` pentru a testa dacă scorul `0–4` al eșecului comutatoarelor prezice rangul mortalității cu `Spearman rho > 0,80` (și a vedea dacă există vreo excepție care infirmă legea).
 2. **Verificarea arhivei MApN pentru `Galați` (`UM 01247`) și `Bacău` (Aviație):** Coroborarea din surse `T0` MApN (independente de `T1` SRI) a modului exact în care comandamentul garnizoanei Galați a preluat sediul Securității pe `22 dec.` și a menținut disciplina de foc.
 3. **Analiza micro-istorică a celor `2` decese din Galați și `1` rănit din Prahova:** Stabilirea circumstanțelor exacte ale acestor accidente minime pentru a verifica de ce ele nu au declanșat reacția în lanț observată la `20 km` distanță în Brăila sau la `60 km` în Brașov.

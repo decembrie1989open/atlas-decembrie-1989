@@ -14,12 +14,12 @@
 
 ## Despre acest studiu (și ce NU pretinde el)
 
-Acest *Working Paper v1.0* testează cantitativ și comparativ **patru macro-ipoteze falsificabile** privind cele **853 de decese** și **2.157 de răniri** produse *după* fuga lui Nicolae Ceaușescu (`22–27 decembrie 1989`), pe baza unui corpus public auditat de **`1.203.350` cuvinte (`42` surse oficiale, judiciare, parlamentare și externe)**, care include toate cele **`13/13` volume declasificate ale Fondului SRI 11408**, Raportul Comisiei Senatoriale (`1994`), Rechizitoriul Parchetului Militar (`2019`) și `6` hotărâri CEDO (`139` ancore verbatim verificate automat, `0` erori).
+Acest *Working Paper v1.0* testează cantitativ și comparativ **patru macro-ipoteze testabile (infirmabile prin date)** privind cele **853 de decese** și **2.157 de răniri** produse *după* fuga lui Nicolae Ceaușescu (`22–27 decembrie 1989`), pe baza unui corpus public auditat de **`1.203.350` cuvinte (`42` surse oficiale, judiciare, parlamentare și externe)**, care include toate cele **`13/13` volume declasificate ale Fondului SRI 11408**, Raportul Comisiei Senatoriale (`1994`), Rechizitoriul Parchetului Militar (`2019`) și `6` hotărâri CEDO (`139` ancore verbatim verificate automat, `0` erori).
 
 > **Notă de onestitate metodologică & transparență AI:**
 > - **Asistență AI și verificare deterministă:** Analiza exploratorie pe corpusul de `1,2 milioane de cuvinte`, extragerea corelațiilor și redactarea au fost realizate cu **asistența modelelor mari de limbaj (AI/LLM)**, sub coordonarea și verificarea critică umană. Pentru a preveni halucinațiile, **nicio cifră și niciun citat nu provine din memoria modelului**: toate cele `139` de ancore verbatim sunt verificate programatic linie cu linie, calculele statistice rulează determinist în Python (`scripturi/analyze_macro_hypotheses.py`), iar tabelele scanate cheie (`SRI Vol. 9`) au fost verificate vizual direct pe imaginile de arhivă.
 > - Studiul **nu absolvă fosta Securitate**: documentează arderea la ordin a arhivelor DSS în cel puțin `8` județe pe `22 dec.` (inclusiv dosarul László Tőkés de la Mineu), semnalează explicit biasul instituțional al notelor SRI din `1991–1992` și reține onest existența unor atacuri reale cu foc neidentificat (`Turda`, `Reșița`, `Arad`).
-> - Studiul **nu este un verdict definitiv**, ci o invitație deschisă la verificare, critică și falsificare: fiecare ipoteză are criterii explicite prin care poate fi infirmată, iar toate calculele (`20.000` permutări exacte + `5` teste de sensibilitate) pot fi reproduse local în câteva secunde.
+> - Studiul **nu este un verdict definitiv**, ci o invitație deschisă la verificare, dezbatere critică și testare cu contraprobe: fiecare ipoteză are criterii explicite prin care poate fi infirmată, iar toate calculele (`20.000` permutări exacte + `5` teste de sensibilitate) pot fi reproduse local în câteva secunde.
 
 ---
 
@@ -83,12 +83,12 @@ python3 scripturi/generate_macro_figures.py
 | `figuri/` | Cele 4 figuri originale la 300 DPI (`PNG`), libere pentru preluare `CC BY 4.0` |
 | `date/` | `dataset_42_judete_1989.csv`, geometria oficială `rou_adm1.geojson` și `ATRIBUIRE_SI_SURSE.md` |
 | `scripturi/` | Scripturile Python 100% reproductibile (`analyze_macro_hypotheses.py`, `generate_macro_figures.py`) |
-| `ipoteze/` | Fișele detaliate `HIP-016`–`HIP-019` cu protocolul celor 5 filtre, ancore verbatim și teste de falsificare |
+| `ipoteze/` | Fișele detaliate `HIP-016`–`HIP-019` cu protocolul celor 5 filtre, ancore verbatim și criterii de infirmare |
 | `extractii/` | Extracțiile atomice verbatim `EX-93`–`EX-100` (`PILOT-05`) cu referințe exacte la numere de linie |
 
 ---
 
-## Cum poți contribui sau falsifica ipotezele (`v1.1`)
+## Cum poți contribui, testa sau infirma ipotezele (`v1.1`)
 
 Acesta este un *Working Paper* viu. Deschide un **Issue** sau un **Pull Request** dacă:
 - identifici o contraprobă de arhivă (de ex. jurnale MApN `T0`, dosare de la Procuraturile Militare Buzău/Dolj/Constanța/Bacău/Iași care infirmă matricea `C1–C4`);

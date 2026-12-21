@@ -897,7 +897,7 @@ def make_fig4():
     draw_text(d, sbx0 + w72 + (sbw - w72) / 2, sby0 + 18, "28,0% (239 / 853)", F(14, bold=True), "#FFFFFF", anchor="mm")
     draw_text(d, sbx0 + w72 + (sbw - w72) / 2, sby0 + 39, "Toate celelalte 36 județe ale țării", F(11.2), "#E2E8F0", anchor="mm")
 
-    draw_text(d, 48, 862, "Test de falsificare direct: Găsirea unui singur nod militar major din cele 18 ale țării cu C1+C2+C3+C4 = DA și >15 morți (sau cu C1–C3 = NU și 0 morți) infirmă legea.", F(12, italic=True), "#475569")
+    draw_text(d, 48, 862, "Test direct de infirmare: Găsirea unui singur nod militar major din cele 18 ale țării cu C1+C2+C3+C4 = DA și >15 morți (sau cu C1–C3 = NU și 0 morți) infirmă legea.", F(12, italic=True), "#475569")
 
     finish_canvas(img, OUT_DIR / "fig4_anatomia_pacii_perechi_oglinda_hip019.png")
 

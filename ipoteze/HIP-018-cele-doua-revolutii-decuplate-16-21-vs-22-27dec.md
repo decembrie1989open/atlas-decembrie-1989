@@ -16,13 +16,13 @@ ipoteze_conexe: [HIP-008, HIP-011, HIP-016, HIP-017, HIP-019]
 
 # HIP-018 — „Cele două revoluții decuplate”: discontinuitatea geografică și cauzală între `16–21 dec.` și `22–27 dec. 1989`
 
-## 1. Enunțul ipotezei (formulă falsificabilă)
+## 1. Enunțul ipotezei (formulă testabilă)
 **Evenimentele din decembrie 1989 nu au fost un singur proces continuu de violență revoluționară cu aceeași geografie și aceleași cauze, ci două fenomene spațial și cauzal decuplate — o *Fază 1* (represiune politică anticeaușistă, `16–21 dec.`, `153–163` morți) și o *Fază 2* (război al panicii militare și diversiunii de după fuga dictatorului, `22–27 dec.`, `853` morți):**
 1. **Aproape zero corelație liniară între cele două faze în provincie (`N = 40` județe):** Corelația dintre numărul de morți în Faza 1 și numărul de morți în Faza 2 este **`Pearson r = 0,126` (`R² = 1,6%` — practic zero variație explicată!)**.
 2. **Explozia județelor complet pașnice înainte de `22 dec.`:** Cele **`34` de județe provinciale care au avut `ZERO` morți în Faza 1 (`16–21 dec.`)** au produs **`217` din cei `373` de morți provinciali (`58,2%`) ai Fazei 2 (`22–27 dec.`)**! În fruntea lor se află orașe fără nicio victimă înainte de fuga lui Ceaușescu: **`Brașov` (`0 → 68`)**, **`Brăila` (`0 → 35`)**, **`Buzău` (`0 → 26`)**, **`Dolj` (`0 → 22`)**, **`Constanța` (`0 → 18`)**, **`Alba` (`0 → 11`)**, **`Dâmbovița` (`0 → 10`)**.
 3. **Inversiunea epicentrelor autentice ale revoltei anticeaușiste:** Exact orașele care au dus greul revoluției și represiunii din `16–21 dec.` și-au **prăbușit dramatic letalitatea după `22 dec.`**: **`Timiș`** scade de la `75` la `19` morți (**`-74,7%`**), municipiul **`Cluj-Napoca`** scade de la `26` la **`0` morți (`-100%`**, cele `12–13` victime ale județului Cluj fiind în Turda!), iar **`Mureș`** scade de la `6` la `4`. Singura excepție care a explodat în sens opus este **`Sibiu` (`4 → 86`, `+2.050%`)**, unde confruntarea din jurul Inspectoratului MI și `UM 01512` a transformat o represiune locală moderată în cel mai sângeros teatru provincial al Fazei 2.
 
-**Criteriu direct de falsificare:** Ipoteza ar fi falsificată dacă: (a) s-ar demonstra existența unor proteste sângeroase majore (cu zeci de morți/răniți necunoscuți) în Brașov, Brăila, Buzău, Dolj și Constanța în intervalul `16–21 dec.`; sau (b) o dezagregare orară a victimelor din `22 dec.` (orele `00:00–12:06` vs. după ora `12:06`, fuga elicopterului) ar arăta că majoritatea victimelor din Brașov, Brăila, Buzău, Dolj, Constanța și Sibiu au murit *înainte* de căderea regimului, în continuitate directă cu represiunea ceaușistă.
+**Criteriu direct de infirmare:** Ipoteza ar fi infirmată dacă: (a) s-ar demonstra existența unor proteste sângeroase majore (cu zeci de morți/răniți necunoscuți) în Brașov, Brăila, Buzău, Dolj și Constanța în intervalul `16–21 dec.`; sau (b) o dezagregare orară a victimelor din `22 dec.` (orele `00:00–12:06` vs. după ora `12:06`, fuga elicopterului) ar arăta că majoritatea victimelor din Brașov, Brăila, Buzău, Dolj, Constanța și Sibiu au murit *înainte* de căderea regimului, în continuitate directă cu represiunea ceaușistă.
 
 ---
 
@@ -69,7 +69,7 @@ ipoteze_conexe: [HIP-008, HIP-011, HIP-016, HIP-017, HIP-019]
 
 ---
 
-## 4. Teste de falsificare viitoare
+## 4. Teste viitoare de verificare și infirmare
 1. **Cronologia orară exactă a tuturor celor `1.006–1.104` decese (`T0` registre medico-legale / certificate de deces):** Trasarea curbei orare pe județe (pe intervale de 6 ore, `16–27 dec.`) va confirma dacă vârfurile din Brașov, Brăila, Buzău, Dolj și Constanța apar strict sincron la `12–36` ore *după* fuga lui Ceaușescu și *după* prima seară de emisiuni alarmiste TVR (`22 dec., ora 19:00–24:00`).
 2. **Testul „vaccinării organizaționale” în garnizoanele `Armatei a 2-a` (Buzău, Brăila, Focșani, Galați):** Compararea ordinelor scrise transmise de Comandamentul Armatei a 2-a către cele patru garnizoane vecine în `22–23 dec.` va arăta de ce Buzău (`26` morți) și Brăila (`35` morți) au explodat, în timp ce Focșani/Vrancea (`3`) și Galați (`2`) au rămas aproape neatinse.
 3. **Analiza dosarului `Buzău` (lipsă parțială în `OFF-1994 Partea VII`):** Recuperarea rechizitoriilor locale ale Procuraturii Militare Buzău pentru a verifica dacă cele `26` de victime buzoiene confirmă același tipar (`0` pre-22 → explozie *friendly fire* / radar / dislocări post-22).
