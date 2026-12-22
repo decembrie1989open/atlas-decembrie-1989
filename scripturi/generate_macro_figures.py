@@ -234,7 +234,7 @@ def make_fig1():
     # Outer frame + top header bar
     rect(d, 0, 0, W, H, fill="#FFFFFF")
     rect(d, 0, 0, W, 76, fill="#102A46")
-    draw_text(d, 28, 16, "FIGURA 1  |  Harta letalității post-22 decembrie 1989 pe cele 42 de județe (HIP-016)", F(23, bold=True), "#FFFFFF")
+    draw_text(d, 28, 16, "FIGURA 4  |  Harta letalității post-22 decembrie 1989 pe cele 42 de județe (HIP-016)", F(23, bold=True), "#FFFFFF")
     draw_text(d, 28, 48, "Surse: Rechizitoriul Parchetului Militar 2019 (853 morți post-22 dec.) × Efective teritoriale DSS la 22.12.1989 (SRI Fond 11408, Vol. 9 pag. 4) | Geometrie: geoBoundaries ROU ADM1", F(12.5), "#CBD5E1")
 
     geo = json.loads(GEO_PATH.read_text(encoding="utf-8"))
@@ -462,7 +462,7 @@ def make_fig2():
     d = ImageDraw.Draw(img)
 
     rect(d, 0, 0, W, 74, fill="#102A46")
-    draw_text(d, 28, 15, "FIGURA 2  |  Graf cauzal: Orbirea comunicațională (23 dec.) și Motorul Bistratificat (HIP-017)", F(22.5, bold=True), "#FFFFFF")
+    draw_text(d, 28, 15, "FIGURA 3  |  Graf cauzal: Orbirea comunicațională (23 dec.) și Motorul Bistratificat (HIP-017)", F(22.5, bold=True), "#FFFFFF")
     draw_text(d, 28, 46, "Reconstituire din Raportul Senatorial 1994 (Partea VII, L133–L134, L303–L315, L677–L747, L815, L848) × SRI Fond 11408 (Vol. 4, Vol. 5, Vol. 7)", F(12.2), "#CBD5E1")
 
     # LEVEL 1: Central Trigger Node (Top Center)
@@ -615,7 +615,7 @@ def make_fig3():
     d = ImageDraw.Draw(img)
 
     rect(d, 0, 0, W, 74, fill="#102A46")
-    draw_text(d, 28, 15, "FIGURA 3  |  „Cele două revoluții decuplate”: Faza 1 (16–21 dec.) vs. Faza 2 (22–27 dec.) — HIP-018", F(22.5, bold=True), "#FFFFFF")
+    draw_text(d, 28, 15, "FIGURA 2  |  „Cele două revoluții decuplate”: Faza 1 (16–21 dec.) vs. Faza 2 (22–27 dec.) — HIP-018", F(22.5, bold=True), "#FFFFFF")
     draw_text(d, 28, 46, "N = 40 județe provinciale (exclus Capitala) | Corelație liniară Pearson r = 0,126 (R² = 1,6%) | 34 județe cu 0 morți în Faza 1 produc 58,2% din morții Fazei 2", F(12.2), "#CBD5E1")
 
     # ---------------- PANEL A: SCATTER PLOT (Left) ----------------
@@ -795,7 +795,7 @@ def make_fig4():
     d = ImageDraw.Draw(img)
 
     rect(d, 0, 0, W, 74, fill="#102A46")
-    draw_text(d, 28, 15, "FIGURA 4  |  „Anatomia păcii”: Perechi-Oglindă și Legea celor 4 Comutatoare Binare (HIP-019)", F(22.5, bold=True), "#FFFFFF")
+    draw_text(d, 28, 15, "FIGURA 1  |  „Anatomia păcii”: Perechi-Oglindă și Legea celor 4 Comutatoare Binare (HIP-019)", F(22.5, bold=True), "#FFFFFF")
     draw_text(d, 28, 46, "Experimente naturale pe orașe vecine (20–60 km) expuse la aceleași emisiuni TVR și aparate DSS similare sau mai mari în orașul pașnic", F(12.2), "#CBD5E1")
 
     # Unified table-dashboard panel
