@@ -902,8 +902,119 @@ def make_fig4():
     finish_canvas(img, OUT_DIR / "fig4_anatomia_pacii_perechi_oglinda_hip019.png")
 
 
+# ==============================================================================
+# FIGURA 5 — ARHITECTURA METODOLOGICĂ: ABDUCȚIE LLM + VERIFICARE DETERMINISTĂ
+# ==============================================================================
+def make_fig5():
+    W, H = 1860, 760
+    img = Image.new("RGB", (W * S, H * S), "#FFFFFF")
+    d = ImageDraw.Draw(img)
+
+    rect(d, 0, 0, W, 74, fill="#102A46")
+    draw_text(d, 28, 15, "FIGURA 5  |  Arhitectura metodologică: Modelul „Abducție asistată de LLM + Verificare Deterministă”", F(21.5, bold=True), "#FFFFFF")
+    draw_text(d, 28, 46, "Separarea strictă între generarea de ipoteze (LLM), controlul critic uman și verificarea deterministă (OCR, SQLite FTS5, audit verbatim 0 erori, statistică Python)", F(12), "#CBD5E1")
+
+    # 5 horizontal pipeline stage cards (Row 1)
+    stages = [
+        ("ETAPA 1", "Ingestie, OCR &\nStratificare T0–T3", "#163A63", "#EEF4FC", "#93C5FD", [
+            "• 42 surse publice (1,2M cuv.)",
+            "• 13/13 vol. SRI (1.757 pag.)",
+            "  OCR local + OpenCV adaptiv",
+            "• Verificare vizuală tabele",
+            "  cheie (Vol. 9 pag. 3–5)",
+            "• Index SQLite FTS5 (T0–T3)",
+        ], "COD DETERMINIST + OM"),
+        ("ETAPA 2", "Extracție atomică &\nAbducție LLM", "#1D4ED8", "#EFF6FF", "#60A5FA", [
+            "• Interogări transversale FTS5",
+            "  pe 141.302 linii indexate",
+            "• Încrucișare matrice 42 jud.",
+            "  (DSS × victime × arhive)",
+            "• Identificare perechi-oglindă",
+            "  și verigi lipsă (23 dec.)",
+        ], "LLM + DIRECȚIE UMANĂ"),
+        ("ETAPA 3", "Audit verbatim\nanti-halucinație", "#15803D", "#F0FDF4", "#86EFAC", [
+            "• Niciun citat din memoria AI",
+            "• Fiecare fapt ancorat la",
+            "  source_id + [Lx–Ly]",
+            "• audit_corpus.py verifică",
+            "  determinist fragmente ≥12c",
+            "• Rezultat: 139 ancore, 0 erori",
+        ], "COD DETERMINIST (0 ERORI)"),
+        ("ETAPA 4", "Statistică exactă &\n5 Teste sensibilitate", "#991B1B", "#FEF2F2", "#FCA5A5", [
+            "• N = 40 provincie (fără Cap.)",
+            "• 20.000 permutări bilaterale",
+            "  pe medii (p_mean, seed=42)",
+            "• Ranguri Mann-Whitney U",
+            "  (p_rank, imun la outlieri)",
+            "• 5 recodificări & fără SB/BV",
+        ], "PYTHON DETERMINIST"),
+        ("ETAPA 5", "Protocolul celor\n5 Filtre & Open DOI", "#B45309", "#FFFBEB", "#FCD34D", [
+            "• F1: Stratificare & bias T1",
+            "• F2: Eliminare confounders",
+            "• F3: Contra-exemple (Strat 2)",
+            "• F4: Audit & criterii infirmare",
+            "• F5: Verif. noutate (Palier 2)",
+            "• Publicare GitHub + Zenodo",
+        ], "CONTROL CRITIC UMAN"),
+    ]
+
+    sx = 28
+    cw = 336
+    gap = 31
+    y0, y1 = 104, 514
+    for idx, (tag, title, hcol, bg, bd, lines, role) in enumerate(stages):
+        x0, x1 = sx, sx + cw
+        rect(d, x0, y0, x1, y1, fill=bg, outline=bd, width=2.0, radius=10)
+        rect(d, x0, y0, x1, y0 + 76, fill=hcol, radius=10)
+        rect(d, x0, y0 + 62, x1, y0 + 76, fill=hcol)
+        draw_text(d, x0 + 14, y0 + 10, tag, F(10.5, bold=True), "#CBD5E1")
+        t1, t2 = title.split("\n")
+        draw_text(d, x0 + 14, y0 + 27, t1, F(13.2, bold=True), "#FFFFFF")
+        draw_text(d, x0 + 14, y0 + 47, t2, F(13.2, bold=True), "#FFFFFF")
+
+        ly = y0 + 94
+        for j, ln in enumerate(lines):
+            is_b = ("139 ancore" in ln or "20.000" in ln or "F5:" in ln or "42 surse" in ln)
+            draw_text(d, x0 + 12, ly, ln, F(11.1, bold=is_b), "#1E293B")
+            nxt_cont = (j + 1 < len(lines) and not lines[j + 1].startswith("•"))
+            ly += 24 if nxt_cont else 44
+
+        # Bottom role badge
+        rect(d, x0 + 12, y1 - 38, x1 - 12, y1 - 10, fill="#FFFFFF", outline=hcol, width=1.4, radius=6)
+        draw_text(d, (x0 + x1) / 2, y1 - 24, role, F(10.5, bold=True), hcol, anchor="mm")
+
+        if idx < len(stages) - 1:
+            draw_arrow(d, x1 + 2, (y0 + y1) / 2, x1 + gap - 2, (y0 + y1) / 2, color="#334155", width=3.5, head_len=12, head_w=7)
+        sx += cw + gap
+
+    # Bottom governance bar: Role separation (3 horizontal boxes: OM | LLM | COD DETERMINIST)
+    gy0, gy1 = 544, 734
+    rect(d, 28, gy0, 1832, gy1, fill="#F8FAFC", outline="#CBD5E1", width=1.6, radius=10)
+    draw_text(d, 48, gy0 + 12, "REGULA DE AUR A SEPARĂRII ROLURILOR (ce îi este permis și ce îi este INTERZIS fiecărei componente):", F(13, bold=True), "#102A46")
+
+    roles_bar = [
+        (46, 624, "1. OMUL (Cercetătorul)", "#102A46", "#EEF4FC",
+         "PERMIS: Întrebări, prag de relevanță, respingere erate minore, validare vizuală, asumarea limitelor.",
+         "LIMITĂ UMANĂ: Imposibilitatea lecturii simultane și exhaustive a 1,2M cuvinte în 3 limbi."),
+        (642, 1218, "2. LLM / AI (Motor de abducție)", "#1D4ED8", "#EFF6FF",
+         "PERMIS: Lectură transversală, propunere interogări FTS5, identificare tipare și explicații concurente.",
+         "INTERZIS: Citarea din memorie, inventarea cifrelor, calculele statistice mentale fără script."),
+        (1236, 1814, "3. CODUL DETERMINIST (Python / SQLite)", "#15803D", "#F0FDF4",
+         "PERMIS: Indexare FTS5, verificare verbatim linie-cu-linie, 20.000 permutări exacte (seed=42), grafice.",
+         "GARANȚIE: Reproductibilitate 100% — oricine rulează scriptul obține exact aceleași rezultate."),
+    ]
+    for rx0, rx1, rtit, rcol, rbg, p1, p2 in roles_bar:
+        rect(d, rx0, gy0 + 42, rx1, gy1 - 14, fill=rbg, outline=rcol, width=1.6, radius=8)
+        draw_text(d, rx0 + 14, gy0 + 52, rtit, F(12.2, bold=True), rcol)
+        draw_wrapped(d, rx0 + 14, gy0 + 76, p1, F(10.6), rx1 - rx0 - 28, "#1E293B", line_h=16)
+        draw_wrapped(d, rx0 + 14, gy0 + 118, p2, F(10.6, bold=("INTERZIS" in p2)), rx1 - rx0 - 28, "#7F1D1D" if "INTERZIS" in p2 else "#334155", line_h=16)
+
+    finish_canvas(img, OUT_DIR / "fig5_metodologie_pipeline.png")
+
+
 if __name__ == "__main__":
     make_fig1()
     make_fig2()
     make_fig3()
     make_fig4()
+    make_fig5()

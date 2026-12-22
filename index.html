@@ -9,7 +9,7 @@
 <meta property="og:description" content="Primul test statistic deschis pe cele 42 de județe și toate cele 13 volume declasificate ale SRI (1,2M cuvinte, 4 figuri 300 DPI, date CSV și cod Python reproductibil)."/>
 <meta property="og:image" content="https://decembrie1989open.github.io/atlas-decembrie-1989/figuri/fig1_harta_romania_hip016.png"/>
 <meta property="og:type" content="article"/>
-<title>Atlasul cantitativ al Decembrie 1989 — Working Paper v1.1</title>
+<title>Atlasul cantitativ al Decembrie 1989 — Working Paper v1.2</title>
 <style>
 :root {
   --navy: #102A46;
@@ -406,7 +406,7 @@ footer a:hover { text-decoration: underline; }
 
 <nav class="sans">
   <div class="nav-inner">
-    <a class="brand" href="#">DECEMBRIE 1989 <span>| Open Research v1.1</span></a>
+    <a class="brand" href="#">DECEMBRIE 1989 <span>| Open Research v1.2</span></a>
     <div class="nav-links">
       <a href="#hip-016">1. Harta &amp; URSS</a>
       <a href="#hip-017">2. Orbirea 23 dec.</a>
@@ -421,7 +421,7 @@ footer a:hover { text-decoration: underline; }
 
 <header class="hero">
   <div class="hero-inner">
-    <div class="kicker sans">Working Paper v1.1 &nbsp;•&nbsp; 22 Decembrie 2026 &nbsp;•&nbsp; DOI: <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank" style="color:#FDE68A; text-decoration:underline;">10.5281/zenodo.25481446</a></div>
+    <div class="kicker sans">Working Paper v1.2 &nbsp;•&nbsp; 22 Decembrie 2026 &nbsp;•&nbsp; DOI: <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank" style="color:#FDE68A; text-decoration:underline;">10.5281/zenodo.25481446</a></div>
     <h1 class="sans">Patru macro-ipoteze structurale despre violența și pacea din Decembrie 1989</h1>
     <p class="hero-sub sans">
       Primul test cantitativ și comparativ deschis pe toate cele <strong>42 de județe</strong> ale României, încrucișând
@@ -429,7 +429,7 @@ footer a:hover { text-decoration: underline; }
       Raportul Comisiei Senatoriale (1994) și 6 hotărâri CEDO — cu date CSV, hărți la 300 DPI și cod Python reproductibil.
     </p>
     <div class="cta-row sans">
-      <a class="btn btn-primary" href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">📄 Descarcă Working Paper v1.1 PDF (10 pagini)</a>
+      <a class="btn btn-primary" href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">📄 Descarcă Working Paper v1.2 PDF (12 pagini)</a>
       <a class="btn btn-secondary" href="date/dataset_42_judete_1989.csv" download>📊 Descarcă date CSV (42 județe)</a>
       <a class="btn btn-outline" href="https://github.com/decembrie1989open/atlas-decembrie-1989" target="_blank">💻 Cod sursă &amp; Arhivă GitHub</a>
       <a class="btn btn-outline" href="https://doi.org/10.5281/zenodo.25481446" target="_blank">🏛️ Arhivă Zenodo (DOI)</a>
@@ -633,8 +633,18 @@ footer a:hover { text-decoration: underline; }
 
   <!-- METHODOLOGY, STATISTICS, FILTER 5, GLOSSARY & 42-SOURCE BIBLIOGRAPHY -->
   <section id="metodologie" class="hyp-section">
-    <div class="section-tag sans">Secțiunea 7 &amp; Anexe &nbsp;•&nbsp; Nou în v1.1</div>
-    <h2 class="sans">Metodologie LLM, procedee statistice, Filtrul 5, abrevieri și lista celor 42 de surse</h2>
+    <div class="section-tag sans">Secțiunea 7 &amp; Anexe &nbsp;•&nbsp; Metodologie explicită (v1.2)</div>
+    <h2 class="sans">Metodologie explicită LLM, procedee statistice, Filtrul 5, abrevieri și lista celor 42 de surse</h2>
+    <figure class="fig-card">
+      <img src="figuri/fig5_metodologie_pipeline.png" alt="Figura 5 — Arhitectura metodologică: Abducție asistată de LLM + Verificare Deterministă" onclick="openLightbox(this)"/>
+      <figcaption class="sans">
+        <span><strong>Figura 5</strong> — Pipeline-ul în 5 etape și regula de aur a separării rolurilor: Om / LLM / Cod determinist (click pentru zoom).</span>
+        <span class="fig-actions">
+          <a href="figuri/fig5_metodologie_pipeline.png" target="_blank">Deschide PNG 300 DPI</a>
+          <a href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">Citește Secțiunea 7 completă în PDF</a>
+        </span>
+      </figcaption>
+    </figure>
     <div class="grid-2 sans" style="margin-bottom:16px;">
       <div class="info-panel">
         <h3>🤖 Cum au fost extrase ipotezele (Abducție LLM + Verificare Deterministă)</h3>
@@ -700,11 +710,11 @@ python3 scripturi/analyze_macro_hypotheses.py</pre>
 <footer class="sans">
   <div class="footer-inner">
     <div>
-      <strong>Inițiativa de Cercetare Deschisă „Decembrie 1989”</strong> — Working Paper v1.1 (22 decembrie 2026)<br/>
+      <strong>Inițiativa de Cercetare Deschisă „Decembrie 1989”</strong> — Working Paper v1.2 (22 decembrie 2026)<br/>
       Licență: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a> (text, date, figuri) &amp; MIT (cod) • Geometrie hartă: geoBoundaries ADM1 (CC BY 4.0)
     </div>
     <div>
-      <a href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">PDF v1.1</a> &nbsp;•&nbsp;
+      <a href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">PDF v1.2</a> &nbsp;•&nbsp;
       <a href="https://github.com/decembrie1989open/atlas-decembrie-1989" target="_blank">GitHub</a> &nbsp;•&nbsp;
       <a href="date/ATRIBUIRE_SI_SURSE.md" target="_blank">Surse primare</a> &nbsp;•&nbsp;
       <a href="mailto:decembrie1989.open@gmail.com">decembrie1989.open@gmail.com</a>
