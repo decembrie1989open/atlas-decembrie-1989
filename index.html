@@ -429,7 +429,7 @@ footer a:hover { text-decoration: underline; }
       Raportul Comisiei Senatoriale (1994) și 6 hotărâri CEDO — cu date CSV, hărți la 300 DPI și cod Python reproductibil.
     </p>
     <div class="cta-row sans">
-      <a class="btn btn-primary" href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">📄 Descarcă Working Paper v1.2 PDF (12 pagini)</a>
+      <a class="btn btn-primary" href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">📄 Descarcă Working Paper v1.2 PDF (13 pagini)</a>
       <a class="btn btn-secondary" href="date/dataset_42_judete_1989.csv" download>📊 Descarcă date CSV (42 județe)</a>
       <a class="btn btn-outline" href="https://github.com/decembrie1989open/atlas-decembrie-1989" target="_blank">💻 Cod sursă &amp; Arhivă GitHub</a>
       <a class="btn btn-outline" href="https://doi.org/10.5281/zenodo.25481446" target="_blank">🏛️ Arhivă Zenodo (DOI)</a>
@@ -647,8 +647,8 @@ footer a:hover { text-decoration: underline; }
     </figure>
     <div class="grid-2 sans" style="margin-bottom:16px;">
       <div class="info-panel">
-        <h3>🤖 Cum au fost extrase ipotezele (Abducție LLM + Verificare Deterministă)</h3>
-        <p>Arhitectura separă strict <strong>trei roluri</strong>: (1) <strong>Omul</strong> (întrebarea de cercetare, pragul de relevanță, controlul critic); (2) <strong>LLM-ul</strong> (lectură transversală semantică și abducție pe 1,2M cuvinte eterogene — OCR 1991, stenograme 1989, Senat 1994, CEDO/Rechizitoriu 2019); (3) <strong>Codul determinist</strong> (indexare SQLite FTS5 stratificată T0–T3, audit verbatim automat pe toate cele 139 ancore cu 0 erori, verificare vizuală pe scanările SRI Vol. 9 și teste exacte în Python).</p>
+        <h3>🤖 Cum au fost extrase ipotezele (74,2% surse non-SRI + Verificare Deterministă)</h3>
+        <p><strong>74,2% din corpus (893.260 cuv., 29 surse)</strong> sunt surse complet independente de SRI (Rechizitoriul Parchetului Militar 2019, Raportul Senatorial 1994, 6 hotărâri CEDO, Raportul Tismăneanu 2006, arhive SUA/URSS/UK/AMAE); Fondul SRI (T1) reprezintă <strong>25,8%</strong> și servește exclusiv pentru triangulare și variabilele interne DSS (de ex. <strong>HIP-018 folosește 0% surse SRI</strong>). Arhitectura separă strict: (1) <strong>Omul</strong>; (2) <strong>LLM-ul</strong> (abducție pe 1,2M cuv.); (3) <strong>Codul determinist</strong> (FTS5, audit verbatim 139 ancore / 0 erori, verificare vizuală și statistică Python).</p>
       </div>
       <div class="info-panel">
         <h3>📐 Procedeele statistice (de ce non-parametric?)</h3>

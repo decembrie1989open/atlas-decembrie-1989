@@ -5,7 +5,7 @@
 > **Inițiativa de Cercetare Deschisă „Decembrie 1989”** — proiect independent, non-partizan, open-data și open-code.  
 > **🏛️ DOI permanent (Zenodo / CERN — ultima versiune `v1.2`):** [https://doi.org/10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)  
 > **🌐 Pagina web interactivă a studiului (cu hărți zoom + tabel filtrabil pe 42 de județe):** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)  
-> **📄 Descarcă studiul complet ilustrat (PDF, 12 pagini A4 — incl. Metodologie explicită LLM + Figura 5, Statistică, Filtrul 5, Abrevieri & Lista completă a celor 42 surse):** [working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf](working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf)  
+> **📄 Descarcă studiul complet ilustrat (PDF, 13 pagini A4 — incl. Metodologie explicită LLM + Figura 5, Statistică, Filtrul 5, Abrevieri & Lista completă a celor 42 surse):** [working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf](working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf)  
 > **📊 Setul complet de date (42 județe, CSV):** [date/dataset_42_judete_1989.csv](date/dataset_42_judete_1989.csv)  
 > **✉️ Contact presă & cercetători:** `decembrie1989.open@gmail.com`  
 > **⚖️ Licență:** `CC BY 4.0` (text, date, figuri) & `MIT` (cod Python) — liber pentru presă, cercetători și educație cu citarea sursei.
@@ -79,7 +79,7 @@ python3 scripturi/generate_macro_figures.py
 
 | Director / Fișier | Conținut |
 |---|---|
-| `working-paper/` | Articolul complet *Working Paper v1.2* (PDF ilustrat 12 pagini A4 — incl. Secț. 7 Metodologie explicită + Figura 5, Anexa A Abrevieri, Anexa B cele 42 surse) |
+| `working-paper/` | Articolul complet *Working Paper v1.2* (PDF ilustrat 13 pagini A4 — incl. Secț. 7 Metodologie explicită + Figura 5, Anexa A Abrevieri, Anexa B cele 42 surse) |
 | `figuri/` | Cele 5 figuri originale la 300 DPI (`PNG`), libere pentru preluare `CC BY 4.0` |
 | `date/` | `dataset_42_judete_1989.csv`, geometria oficială `rou_adm1.geojson` și `ATRIBUIRE_SI_SURSE.md` |
 | `scripturi/` | Scripturile Python 100% reproductibile (`analyze_macro_hypotheses.py`, `generate_macro_figures.py`) |
