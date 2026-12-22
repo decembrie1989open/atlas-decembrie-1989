@@ -170,7 +170,7 @@ def main():
     print(f"Surse oficiale incluse (texte/*.txt): {len(txt_files)} fișiere ({total_words:,} cuvinte)".replace(",", "."))
     print(f"Surse externe cu link direct (copyright editorial): {len(EXTERNAL_ONLY_SOURCES)} surse")
     print(f"Extracții verificate verbatim (extractii/): {ex_cnt} blocuri | Erori: {len(ex_err)}")
-    print(f"Ancore verificate verbatim (ipoteze/HIP-016..019): {hip_cnt} ancore | Erori: {len(hip_err)}")
+    print(f"Ancore verificate verbatim (ipoteze/HIP-*.md): {hip_cnt} ancore | Erori: {len(hip_err)}")
     if ex_ext or hip_ext:
         print(f"Note externe neincluse (verificabile prin link oficial): {ex_ext + hip_ext}")
 

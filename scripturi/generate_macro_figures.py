@@ -234,7 +234,7 @@ def make_fig1():
     # Outer frame + top header bar
     rect(d, 0, 0, W, H, fill="#FFFFFF")
     rect(d, 0, 0, W, 76, fill="#102A46")
-    draw_text(d, 28, 16, "FIGURA 4  |  Harta letalității post-22 decembrie 1989 pe cele 42 de județe (HIP-016)", F(23, bold=True), "#FFFFFF")
+    draw_text(d, 28, 16, "FIGURA 2B  |  Harta letalității post-22 dec. 1989 (42 județe) și Legea Nodurilor Militare (HIP-016)", F(22.5, bold=True), "#FFFFFF")
     draw_text(d, 28, 48, "Surse: Rechizitoriul Parchetului Militar 2019 (853 morți post-22 dec.) × Efective teritoriale DSS la 22.12.1989 (SRI Fond 11408, Vol. 9 pag. 4) | Geometrie: geoBoundaries ROU ADM1", F(12.5), "#CBD5E1")
 
     geo = json.loads(GEO_PATH.read_text(encoding="utf-8"))
@@ -462,7 +462,7 @@ def make_fig2():
     d = ImageDraw.Draw(img)
 
     rect(d, 0, 0, W, 74, fill="#102A46")
-    draw_text(d, 28, 15, "FIGURA 3  |  Graf cauzal: Orbirea comunicațională (23 dec.) și Motorul Bistratificat (HIP-017)", F(22.5, bold=True), "#FFFFFF")
+    draw_text(d, 28, 15, "FIGURA 3  |  Orbirea comunicațională (23 dec.), Motorul Bistratificat și Almaz-2 hibrid (HIP-017 + HIP-007)", F(21.5, bold=True), "#FFFFFF")
     draw_text(d, 28, 46, "Reconstituire din Raportul Senatorial 1994 (Partea VII, L133–L134, L303–L315, L677–L747, L815, L848) × SRI Fond 11408 (Vol. 4, Vol. 5, Vol. 7)", F(12.2), "#CBD5E1")
 
     # LEVEL 1: Central Trigger Node (Top Center)
@@ -615,7 +615,7 @@ def make_fig3():
     d = ImageDraw.Draw(img)
 
     rect(d, 0, 0, W, 74, fill="#102A46")
-    draw_text(d, 28, 15, "FIGURA 2  |  „Cele două revoluții decuplate”: Faza 1 (16–21 dec.) vs. Faza 2 (22–27 dec.) — HIP-018", F(22.5, bold=True), "#FFFFFF")
+    draw_text(d, 28, 15, "FIGURA 2A  |  „Cele două revoluții decuplate”: Faza 1 (16–21 dec.) vs. Faza 2 (22–27 dec.) — HIP-018", F(22.0, bold=True), "#FFFFFF")
     draw_text(d, 28, 46, "N = 40 județe provinciale (exclus Capitala) | Corelație liniară Pearson r = 0,126 (R² = 1,6%) | 34 județe cu 0 morți în Faza 1 produc 58,2% din morții Fazei 2", F(12.2), "#CBD5E1")
 
     # ---------------- PANEL A: SCATTER PLOT (Left) ----------------
@@ -911,7 +911,7 @@ def make_fig5():
     d = ImageDraw.Draw(img)
 
     rect(d, 0, 0, W, 74, fill="#102A46")
-    draw_text(d, 28, 15, "FIGURA 5  |  Arhitectura metodologică: Modelul „Abducție asistată de LLM + Verificare Deterministă”", F(21.5, bold=True), "#FFFFFF")
+    draw_text(d, 28, 15, "FIGURA 7  |  Arhitectura metodologică: Modelul „Abducție asistată de LLM + Verificare Deterministă”", F(21.5, bold=True), "#FFFFFF")
     draw_text(d, 28, 46, "Separarea strictă între generarea de ipoteze (LLM), controlul critic uman și verificarea deterministă (OCR, SQLite FTS5, audit verbatim 0 erori, statistică Python)", F(12), "#CBD5E1")
 
     # 5 horizontal pipeline stage cards (Row 1)
@@ -1012,9 +1012,358 @@ def make_fig5():
     finish_canvas(img, OUT_DIR / "fig5_metodologie_pipeline.png")
 
 
+# =============================================================================
+# FIGURA 4 (v2.0) — AUDITUL PE 4 NIVELURI AL „PISTEI SOVIETICE” (HIP-012 + 010 + 005 + 016)
+# =============================================================================
+def make_fig6():
+    W, H = 1860, 960
+    img = Image.new("RGB", (W * S, H * S), "#FFFFFF")
+    d = ImageDraw.Draw(img)
+
+    # Header band
+    rect(d, 0, 0, W, 86, fill="#162A45")
+    draw_text(d, 28, 15, "FIGURA 4  |  Auditul pe 4 niveluri al „pistei sovietice”: Malta, Moscova (24 dec.), „turiștii” și frontiera URSS", F(21.5, bold=True), "#FFFFFF")
+    draw_text(d, 28, 50, "Surse 100% non-SRI: Stenograma Malta T0 (NSAEBB298, 86.013 car.) · Jurnal Aboimov T0 (CWIHP 10) · Senat 1994 · Parchet 2019 (HIP-012 + HIP-010 + HIP-005 + HIP-016)", F(12.2), "#CBD5E1")
+
+    # LEFT PANEL: Nivel 1 (Malta lexical audit) + Nivel 2 (Asimetria Bucuresti-Moscova)
+    lx0, lx1 = 28, 916
+    # Box 1A: Malta & Rechizitoriu 2019 FTS5 lexical audit
+    rect(d, lx0, 108, lx1, 456, fill="#FAFBFD", outline="#CBD5E1", width=1.6, radius=10)
+    draw_text(d, lx0 + 18, 122, "NIVEL 1 · Audit lexical FTS5: Summitul Malta (2–3 dec.) & Rechizitoriul 2019", F(14.5, bold=True), "#162A45")
+    draw_text(d, lx0 + 18, 146, "Frecvența exactă în stenograma integrală Bush–Gorbaciov (86.013 car., Fond Gorbaciov / NSA) și în OFF-2019 (5.603 linii)", F(11.2), "#475569")
+
+    rows_m = [
+        ("„Ceausescu” în stenograma Malta (NSAEBB298)", 0, 10, "#8B1E24", "0 apariții — NICIODATĂ menționat!"),
+        ("„Bucharest” în stenograma Malta (NSAEBB298)", 0, 10, "#8B1E24", "0 apariții"),
+        ("„Romania” în stenograma Malta (L1591)", 1, 10, "#1D4ED8", "1 singură apariție: Bush asigură NE-INTRUZIUNEA!"),
+        ("„Aboimov” în Rechizitoriul Parchetului 2019", 0, 10, "#B45309", "0 apariții — sursa T0 MAE URSS omisă integral!"),
+        ("„Moiseev” (șef MStM URSS) în Rechizitoriul 2019", 0, 10, "#B45309", "0 apariții (deși Gușă a vorbit cu el pe 23 dec.)"),
+    ]
+    ry = 182
+    for lbl, val, vmax, col, note in rows_m:
+        draw_text(d, lx0 + 18, ry, lbl, F(11.8, bold=True), "#1E293B")
+        bx0, bx1 = lx0 + 18, lx0 + 390
+        rect(d, bx0, ry + 22, bx1, ry + 40, fill="#E2E8F0", radius=4)
+        bw = 26 if val == 0 else int((val / vmax) * (bx1 - bx0)) + 26
+        rect(d, bx0, ry + 22, bx0 + bw, ry + 40, fill=col, radius=4)
+        draw_text(d, bx0 + bw / 2, ry + 31, str(val), F(11.5, bold=True), "#FFFFFF", anchor="mm")
+        draw_text(d, bx1 + 12, ry + 23, note, F(11.2, bold=(val <= 1)), col)
+        ry += 52
+
+    # Box 1B: Nivel 2 Asimetria 22-24 dec. (Bucuresti vs. Moscova)
+    rect(d, lx0, 474, lx1, 932, fill="#FAFBFD", outline="#CBD5E1", width=1.6, radius=10)
+    draw_text(d, lx0 + 18, 488, "NIVEL 2 · Asimetria 22–24 dec. 1989: București pro-Moscova vs. Kremlin refractar", F(14.5, bold=True), "#162A45")
+    draw_text(d, lx0 + 18, 512, "Două arhive T0 independente confirmă ruptura dintre dorința unilaterală a CFSN și poziția reală a URSS", F(11.2), "#475569")
+
+    # Two side-by-side sub-boxes inside 1B
+    rect(d, lx0 + 18, 542, lx0 + 436, 912, fill="#FEF2F2", outline="#DC2626", width=1.6, radius=8)
+    rect(d, lx0 + 18, 542, lx0 + 436, 578, fill="#991B1B", radius=8)
+    draw_text(d, lx0 + 227, 560, "BUCUREȘTI T0 (22–23 dec.) — Orientare estică", F(12.2, bold=True), "#FFFFFF", anchor="mm")
+    buc_items = [
+        "• CC, 22 dec. (L87–94): gen. Militaru afirmă că FSN «acționează de 6 luni» și e «organ de partid și de stat».",
+        "• CC, 22 dec. (L130): I. Iliescu confirmă contactarea Ambasadei URSS «să se știe cine suntem și ce vrem».",
+        "• M.O. nr. 1 (22 dec., pct. 9): angajament «în primul rînd» față de Tratatul de la Varșovia.",
+        "• TVR, 23 dec. 10:30 (OFF-2019 L4231): anunț direct despre «ajutor militar imediat» sovietic; gen. Gușă blochează cererea la MStM.",
+    ]
+    by = 592
+    for it in buc_items:
+        by = draw_wrapped(d, lx0 + 30, by, it, F(11.2), 392, "#1E293B", line_h=17) + 12
+
+    rect(d, lx0 + 452, 542, lx1 - 18, 912, fill="#EFF6FF", outline="#1D4ED8", width=1.6, radius=8)
+    rect(d, lx0 + 452, 542, lx1 - 18, 578, fill="#1D4ED8", radius=8)
+    draw_text(d, (lx0 + 452 + lx1 - 18) / 2, 560, "MOSCOVA T0 (24 dec.) — Refuz categoric & confuzie", F(12.2, bold=True), "#FFFFFF", anchor="mm")
+    mos_items = [
+        "• Malta (2–3 dec., L835): Gorbaciov respinge «Doctrina Brejnev» și acuză SUA pentru Panama.",
+        "• Jurnal Aboimov (24 dec., L951–968): URSS respinge inclusiv unda verde a ambasadorului SUA Matlock («Doctrina Brejnev e acum a voastră ca dar»).",
+        "• Lipsă de coordonare (L905): «Nu am primit niciun răspuns clar; CFSN pare să nu aibă idei clare».",
+        "• Misiunea Comercială URSS din București (L884): atacată și parțial ocupată sub foc (2 sovietici răniți).",
+    ]
+    my = 592
+    for it in mos_items:
+        my = draw_wrapped(d, lx0 + 464, my, it, F(11.2), 392, "#1E293B", line_h=17) + 12
+
+    # RIGHT PANEL: Nivel 3 (4-step inflation 0 -> 40,000) + Nivel 4 (USSR border 0.35%)
+    rx0, rx1 = 944, 1832
+    rect(d, rx0, 108, rx1, 690, fill="#FAFBFD", outline="#CBD5E1", width=1.6, radius=10)
+    draw_text(d, rx0 + 18, 122, "NIVEL 3 · Inflația numerică în 4 trepte a „turiștilor sovietici” (1989 → 1994)", F(14.5, bold=True), "#162A45")
+    draw_text(d, rx0 + 18, 146, "Același Senat al României produce 4 ordine de mărime incompatibile fără un registru unitar de frontieră (HIP-005)", F(11.2), "#475569")
+
+    steps_inf = [
+        ("TREAPTA 1 · T0 / T1 (17 dec. 1989 & 1991)", "0 mențiuni",
+         "CPEx 17 dec. (Vlad, Postelnicu, Milea sub amenințarea execuției: 0 mențiuni) + Note SRI 1991 Alba/Argeș/Brașov. Pe 18 dec. dimineața, frontierele erau blocate (AMAE T0: «hundreds of vehicles» oprite la graniță).",
+         "#15803D", "#F0FDF4", 46),
+        ("TREAPTA 2 · Senat Partea I (1994, L287 & L291)", "20–30 mașini",
+         "Note DSS citate în raportul majoritar: grupuri turistice de «20–30 de mașini» intrate din Iugoslavia și «flux sporit în tranzit» prin Covasna (comerț sezonier perestroika).",
+         "#0F766E", "#F0FDFA", 175),
+        ("TREAPTA 3 · Senat Partea III — Timișoara (1994, L37)", "10.000–20.000",
+         "Salt neancorat într-un tabel de frontieră: «pe teritoriul României se aflau 10.000–20.000 posibili combatanți veniți din Uniunea Sovietică».",
+         "#D97706", "#FFFBEB", 470),
+        ("TREAPTA 4 · Senat Opinii separate (1994, L381 & L1391)", "40.000 agenți",
+         "Escaladare maximă (×2 față de Partea III): «creștere de la 80 la 1.000 auto/zi din 9 dec.» și «aproximativ 40.000 de agenți sovietici veniți sub formă de turiști».",
+         "#991B1B", "#FEF2F2", 790),
+    ]
+    sy = 182
+    for st_title, st_num, st_desc, col, bg, bar_w in steps_inf:
+        rect(d, rx0 + 18, sy, rx1 - 18, sy + 114, fill=bg, outline=col, width=1.4, radius=8)
+        draw_text(d, rx0 + 30, sy + 10, st_title, F(11.6, bold=True), col)
+        # Proportional staircase bar
+        rect(d, rx0 + 30, sy + 32, rx0 + 30 + bar_w, sy + 56, fill=col, radius=4)
+        txt_x = rx0 + 30 + bar_w + 10 if bar_w < 580 else rx0 + 44
+        txt_col = col if bar_w < 580 else "#FFFFFF"
+        draw_text(d, txt_x, sy + 36, st_num, F(13.5, bold=True), txt_col)
+        draw_wrapped(d, rx0 + 30, sy + 64, st_desc, F(10.6), rx1 - rx0 - 60, "#1E293B", line_h=15)
+        sy += 124
+
+    # Box 2B: Nivel 4 — Geografia frontierei URSS (0.35% RO)
+    rect(d, rx0, 708, rx1, 932, fill="#F0FDFA", outline="#0F766E", width=1.8, radius=10)
+    draw_text(d, rx0 + 18, 722, "NIVEL 4 · Testul geografic al frontierei cu URSS (Rechizitoriu 2019, N = 40 jud.)", F(14.2, bold=True), "#0F766E")
+    stats_urss = [
+        ("3 morți (0,35% RO)", "pe TOATĂ frontiera URSS\n(7 județe · 811 cadre DSS)", "#0F766E"),
+        ("30× sub interior", "medie 0,43 vs. 12,90 morți\n(Mann-Whitney p_rank = 0,0285)", "#162A45"),
+        ("6 morți (0,70% RO)", "în întreaga Moldovă\n(8 județe · ~20% pop. RO)", "#1D4ED8"),
+    ]
+    ux = rx0 + 18
+    for sv, sd, scol in stats_urss:
+        rect(d, ux, 756, ux + 272, 856, fill="#FFFFFF", outline=scol, width=1.4, radius=8)
+        draw_text(d, ux + 136, 778, sv, F(17.5, bold=True), scol, anchor="mm")
+        draw_text(d, ux + 136, 822, sd, F(10.8), "#334155", anchor="mm")
+        ux += 288
+    draw_wrapped(d, rx0 + 18, 870, "CONCLUZIE INTEGRATĂ: Cele 4 niveluri independente infirmă teza unei operațiuni terestre coordonate de Kremlin, confirmând simultan (onest) solicitările unilaterale din București (22–23 dec.) și tranzitul civil sezonier.", F(11.1, bold=True), rx1 - rx0 - 36, "#134E4A", line_h=16)
+
+    finish_canvas(img, OUT_DIR / "fig6_audit_pista_sovietica_v2.png")
+
+
+# =============================================================================
+# FIGURA 5 (v2.0) — AUDITUL MATEMATIC AL VICTIMELOR & BLOCAJUL JUDICIAR CEDO (HIP-011 + HIP-013)
+# =============================================================================
+def make_fig7():
+    W, H = 1860, 960
+    img = Image.new("RGB", (W * S, H * S), "#FFFFFF")
+    d = ImageDraw.Draw(img)
+
+    rect(d, 0, 0, W, 86, fill="#162A45")
+    draw_text(d, 28, 15, "FIGURA 5  |  Auditul matematic al bilanțurilor oficiale (1989–2019) și Blocajul judiciar în 6 hotărâri CEDO", F(21.5, bold=True), "#FFFFFF")
+    draw_text(d, 28, 50, "Surse 100% non-SRI: Stenograma Târgoviște (25 dec. 1989) · Raport Senat 1994 · Raport Tismăneanu 2006 · 6 hotărâri CEDO HUDOC · Rechizitoriu 2019 (HIP-011 + HIP-013)", F(12.0), "#CBD5E1")
+
+    # LEFT PANEL: Mathematical Audit & 4 Official Arithmetic Errors
+    lx0, lx1 = 28, 910
+    rect(d, lx0, 108, lx1, 446, fill="#FAFBFD", outline="#CBD5E1", width=1.6, radius=10)
+    draw_text(d, lx0 + 18, 122, "A. Oscilația oficială a numărului de victime (de la 64.000 la 1.006 morți)", F(14.5, bold=True), "#162A45")
+    draw_text(d, lx0 + 18, 146, "Supradimensionare de 55–60× la Târgoviște (25 dec.) și diferență de +200 morți / +2.000 răniți chiar în Parchetul Militar (2008 vs. 2019)", F(11.0), "#475569")
+
+    vic_bars = [
+        ("Târgoviște — sală judecată (25 dec., 13:20)", "64.000 victime (400 mil. $)", 1.00, "#991B1B"),
+        ("Comunicat TVR post-execuție (25 dec., 14:50)", ">60.000 victime (>1 mld. $)", 0.94, "#B91C1C"),
+        ("Parchet Militar ÎCCJ — adresă CEDO (5 iun. 2008)", ">1.200 morți / >5.000 răniți", 0.24, "#D97706"),
+        ("Senat Opinii separate (1994) & Tismăneanu (2006)", "1.104 morți (85,3% post-22)", 0.21, "#1D4ED8"),
+        ("Rechizitoriul Parchetului Militar (apr. 2019)", "1.006 morți (84,8% post-22)", 0.19, "#15803D"),
+    ]
+    vy = 180
+    for vlbl, vtxt, vfrac, vcol in vic_bars:
+        draw_text(d, lx0 + 18, vy, vlbl, F(11.6, bold=True), "#1E293B")
+        bx0, max_w = lx0 + 18, 520
+        rect(d, bx0, vy + 21, bx0 + max_w, vy + 40, fill="#E2E8F0", radius=4)
+        bw = int(vfrac * max_w)
+        rect(d, bx0, vy + 21, bx0 + bw, vy + 40, fill=vcol, radius=4)
+        draw_text(d, bx0 + max_w + 14, vy + 23, vtxt, F(11.4, bold=True), vcol)
+        vy += 51
+
+    # Box 1B: 4 Verified Arithmetic Errors inside Official State Documents
+    rect(d, lx0, 464, lx1, 932, fill="#FEF2F2", outline="#DC2626", width=1.6, radius=10)
+    draw_text(d, lx0 + 18, 478, "B. Patru erori aritmetice și contaminări interne verificate la virgulă (HIP-011)", F(14.2, bold=True), "#991B1B")
+    errs = [
+        ("1. Inflație intra-zi & antedatare (Târgoviște, 25 dec. 1989)",
+         "În 60 de minute: 64.000 → >60.000 victime și 400 mil. $ → >1 miliard $ (L135, L196, L347). Sentința prevede «Cu drept de recurs» (L362), iar decretul CFSN din 24 dec. e semnat de I. Iliescu cu 2 zile înainte de numirea oficială (26 dec., M.O. nr. 4)."),
+        ("2. Contaminarea București = Total Național (Senat Partea IV, L657)",
+         "În capitolul «București după 22 dec.» se declară 107 MApN + 997 civili = 1.104 morți și 312 + 3.040 = 3.352 răniți — exact totalul NAȚIONAL al întregii Revoluții lipit greșit ca bilanț al Capitalei (real: 480–495 morți)!"),
+        ("3. Trunchiere & suspecți incompatibili (Senat Opinii separate, L902 & L927)",
+         "Răniții din București post-22 apar ca 127 în loc de 1.275 (dovedit de totalul 3.352). În aceeași frază, totalul suspecților e 1.425, dar suma defalcării (1.146 + 727) este 1.873 (+448 eroare!)."),
+        ("4. Eroare aritmetică & 3 seturi incompatibile în Rechizitoriul 2019 (L2553, L3606, L3877)",
+         "Declară 2.988 răniți total din 890 pre-22 + 2.157 post-22, deși 890 + 2.157 = 3.047 (+59 eroare internă!). În inculpări apar 3 bilanțuri diferite: 853/2.157 (Iliescu), 853/2.150 (Dumitrescu Cico) și 814/2.135 (Iosif Rus)."),
+    ]
+    ey = 512
+    for et, ed in errs:
+        rect(d, lx0 + 18, ey, lx1 - 18, ey + 94, fill="#FFFFFF", outline="#FECACA", width=1.3, radius=7)
+        draw_text(d, lx0 + 30, ey + 8, et, F(11.8, bold=True), "#991B1B")
+        draw_wrapped(d, lx0 + 30, ey + 28, ed, F(10.6), lx1 - lx0 - 60, "#1E293B", line_h=15.5)
+        ey += 102
+
+    # RIGHT PANEL: CEDO 6 Judgments — Synchronous Blockade (1992-2004) + Brasov Ballistics
+    rx0, rx1 = 938, 1832
+    rect(d, rx0, 108, rx1, 566, fill="#FAFBFD", outline="#CBD5E1", width=1.6, radius=10)
+    draw_text(d, rx0 + 18, 122, "C. Tiparul sincron al blocajului judiciar (1992–2004) în 6 hotărâri CEDO", F(14.5, bold=True), "#162A45")
+    draw_text(d, rx0 + 18, 146, "Cauză structurală reținută de CEDO (Elena Apostol, L94): subordonarea ierarhică a procurorilor militari față de MApN (1990–2004)", F(11.0), "#475569")
+
+    # Timeline bar 1990 -> 2016
+    ty = 194
+    rect(d, rx0 + 24, ty, rx0 + 545, ty + 26, fill="#FEE2E2", outline="#DC2626", width=1.4, radius=4)
+    draw_text(d, rx0 + 284, ty + 13, "1990–2004: PROCURORI SUBORDONAȚI MApN → VAL SINCRON DE NUP-URI", F(10.3, bold=True), "#991B1B", anchor="mm")
+    rect(d, rx0 + 555, ty, rx1 - 24, ty + 26, fill="#DCFCE7", outline="#15803D", width=1.4, radius=4)
+    draw_text(d, (rx0 + 555 + rx1 - 24) / 2, ty + 13, "POST-2004: LEGILE 303–304 → 126 NUP ANULATE", F(10.1, bold=True), "#166534", anchor="mm")
+
+    theaters = [
+        ("Cluj-Napoca (Lăpușan, 2011)", "15 oct. 1992", "NUP pe teza «tireurs non-identifiés» (26 morți, 52 răniți) → redeschis abia 1997.", "#1D4ED8"),
+        ("Brașov (Asoc. 21 Dec., 2011)", "28 dec. 1994", "NUP pe «eroare de fapt» + ordin de NEefectuare a autopsiilor (medic militar C., L76).", "#991B1B"),
+        ("București (Asoc. 21 Dec., 2011)", "20 sept. 1995", "NUP fără jurnale militare, fără balistică și fără autopsii; 126 NUP anulate și conexate.", "#991B1B"),
+        ("Timișoara (Șandru, 2009)", "29 mar. 1996", "NUP (72 morți, 253 răniți) + recurs în anulare (2001) al Procurorului General după condamnări.", "#B45309"),
+        ("Harghita–Covasna (Agache, 2009)", "1992–1997", "Dosar dispărut din statistici; control contra-narativ: 38 posturi distruse, 6 cadre MI ucise fără uz de armă.", "#0F766E"),
+    ]
+    ky = 236
+    for th_name, th_dt, th_txt, th_col in theaters:
+        rect(d, rx0 + 24, ky, rx1 - 24, ky + 56, fill="#FFFFFF", outline="#CBD5E1", width=1.2, radius=6)
+        rect(d, rx0 + 24, ky, rx0 + 136, ky + 56, fill=th_col, radius=6)
+        draw_text(d, rx0 + 80, ky + 28, th_dt, F(11.6, bold=True), "#FFFFFF", anchor="mm")
+        draw_text(d, rx0 + 148, ky + 8, th_name, F(11.8, bold=True), "#162A45")
+        draw_wrapped(d, rx0 + 148, ky + 28, th_txt, F(10.5), rx1 - rx0 - 184, "#334155", line_h=14)
+        ky += 64
+
+    # Box 2B: Brasov Ballistics (CEDO 2011, L83 & L95)
+    rect(d, rx0, 584, rx1, 932, fill="#FAFBFD", outline="#162A45", width=1.8, radius=10)
+    draw_text(d, rx0 + 18, 598, "D. Balistica certificată de CEDO la Brașov (22/23 dec., L83 & L95): 310.559 cartușe", F(14.0, bold=True), "#162A45")
+    draw_text(d, rx0 + 18, 622, "Proporția exactă a muniției trase în noaptea masacrului din centrul Brașovului (39 morți, 82 răniți) vs. Cluj-Napoca (6 cartușe GP)", F(11.0), "#475569")
+
+    # Stacked bar for 310,559 rounds
+    sbx0, sbx1, sby0, sby1 = rx0 + 22, rx1 - 22, 654, 712
+    sbw = sbx1 - sbx0
+    w_mapn = int(sbw * (270000 / 310559))
+    w_gp = int(sbw * (39480 / 310559))
+    w_mi = sbw - w_mapn - w_gp
+    rect(d, sbx0, sby0, sbx0 + w_mapn, sby1, fill="#991B1B")
+    rect(d, sbx0 + w_mapn, sby0, sbx0 + w_mapn + w_gp, sby1, fill="#D97706")
+    rect(d, sbx0 + w_mapn + w_gp, sby0, sbx1, sby1, fill="#1D4ED8")
+    draw_text(d, sbx0 + w_mapn / 2, (sby0 + sby1) / 2, "MApN: 270.000 cartușe (86,94%) + >100 grenade", F(13.0, bold=True), "#FFFFFF", anchor="mm")
+    draw_text(d, sbx0 + w_mapn + w_gp / 2, (sby0 + sby1) / 2, "12,7%", F(11.0, bold=True), "#FFFFFF", anchor="mm")
+
+    # 3 metric cards beneath bar
+    b_cards = [
+        ("270.000 cartușe", "MApN (86,94%)\n+ mitraliere & >100 grenade", "#991B1B", "#FEF2F2"),
+        ("39.480 cartușe", "GP & civili (12,71%)\n600 puști ZB distribuite nejustificat", "#B45309", "#FFFBEB"),
+        ("1.079 cartușe", "Trupe M.I. / Securitate (0,35%)\n+ ordin interzicere autopsii (L76)", "#1D4ED8", "#EFF6FF"),
+    ]
+    bx = rx0 + 22
+    for bt, bd, bc, bbg in b_cards:
+        rect(d, bx, 728, bx + 272, 826, fill=bbg, outline=bc, width=1.4, radius=8)
+        draw_text(d, bx + 136, 752, bt, F(16.5, bold=True), bc, anchor="mm")
+        draw_text(d, bx + 136, 792, bd, F(10.6), "#1E293B", anchor="mm")
+        bx += 288
+
+    rect(d, rx0 + 22, 842, rx1 - 22, 916, fill="#F0FDF4", outline="#15803D", width=1.4, radius=8)
+    draw_wrapped(d, rx0 + 36, 852, "VALIDARE CONVERGENTĂ (CEDO × HIP-019): Brașov (600 puști ZB la civili + 39.480 cartușe GP + 270.000 MApN → 68 morți) vs. Cluj-Napoca (arme strânse + doar 6 cartușe GP din 40.940 → 0 morți post-22 dec.).", F(11.1, bold=True), rx1 - rx0 - 72, "#14532D", line_h=17)
+
+    finish_canvas(img, OUT_DIR / "fig7_audit_matematic_si_cedo_v2.png")
+
+
+# =============================================================================
+# FIGURA 6 (v2.0) — AUDIT NLP/LEXICAL: TERMENUL „TERORIST” & INVERSIUNEA DIN 20 DEC. (HIP-003)
+# =============================================================================
+def make_fig8():
+    W, H = 1860, 920
+    img = Image.new("RGB", (W * S, H * S), "#FFFFFF")
+    d = ImageDraw.Draw(img)
+
+    rect(d, 0, 0, W, 86, fill="#162A45")
+    draw_text(d, 28, 15, "FIGURA 6  |  Audit NLP/lexical: Genetica cuvântului „terorist” și inversiunea discursivă în <2 ore (20 dec. 1989)", F(21.0, bold=True), "#FFFFFF")
+    draw_text(d, 28, 50, "Surse 100% verificate programatic: Teleconferința & Cuvântarea 20 dec. T0 · Sentința CSJ 9/1999 (Divizia 18) · Raport Senat 1994 · Rechizitoriu 2019 (HIP-003)", F(12.0), "#CBD5E1")
+
+    # LEFT PANEL: Mirror / Diverging Lexical Inversion Chart (17:30 vs. 19:00)
+    lx0, lx1 = 28, 930
+    rect(d, lx0, 108, lx1, 892, fill="#FAFBFD", outline="#CBD5E1", width=1.6, radius=10)
+    draw_text(d, lx0 + 20, 122, "A. Inversiunea lexicală completă în <2 ore (20 decembrie 1989)", F(15.0, bold=True), "#162A45")
+    draw_text(d, lx0 + 20, 147, "Audit lexical exact pe textele verbatim T0 (PRM-1989-wikisource-10-20dec, L90–L148)", F(11.3), "#475569")
+
+    # Column headers for mirror bar chart
+    cx = lx0 + 455
+    rect(d, lx0 + 20, 180, cx - 80, 214, fill="#1D4ED8", radius=6)
+    draw_text(d, (lx0 + 20 + cx - 80) / 2, 197, "TELECONFERINȚA INTERNĂ (~17:30)", F(12.0, bold=True), "#FFFFFF", anchor="mm")
+    rect(d, cx + 80, 180, lx1 - 20, 214, fill="#991B1B", radius=6)
+    draw_text(d, (cx + 80 + lx1 - 20) / 2, 197, "CUVÂNTAREA RADIO-TV (19:00)", F(12.0, bold=True), "#FFFFFF", anchor="mm")
+    draw_text(d, cx, 197, "TERMEN", F(11.5, bold=True), "#334155", anchor="mm")
+
+    terms = [
+        ("Gorbaciov", 6, 0, "geopol"),
+        ("Bush", 3, 0, "geopol"),
+        ("Malta", 3, 0, "geopol"),
+        ("SUA", 3, 0, "geopol"),
+        ("Panama", 2, 0, "geopol"),
+        ("Budapesta", 2, 1, "geopol"),
+        ("huligan*", 1, 1, "neutral"),
+        ("fascist*", 0, 3, "repres"),
+        ("terorist*", 0, 6, "repres"),
+    ]
+    ty = 236
+    max_bar = 310
+    for term, v_left, v_right, kind in terms:
+        # Center label
+        lbl_col = "#1D4ED8" if kind == "geopol" else ("#991B1B" if kind == "repres" else "#475569")
+        draw_text(d, cx, ty + 16, term, F(12.6, bold=True), lbl_col, anchor="mm")
+
+        # Left bar (grows left from cx - 82)
+        lx_base = cx - 82
+        rect(d, lx_base - max_bar, ty + 4, lx_base, ty + 28, fill="#E2E8F0", radius=4)
+        if v_left > 0:
+            bw = int((v_left / 6) * max_bar)
+            rect(d, lx_base - bw, ty + 4, lx_base, ty + 28, fill="#1D4ED8", radius=4)
+            draw_text(d, lx_base - bw - 14, ty + 16, str(v_left), F(12.5, bold=True), "#1D4ED8", anchor="mm")
+        else:
+            draw_text(d, lx_base - 14, ty + 16, "0", F(11.5, bold=True), "#94A3B8", anchor="mm")
+
+        # Right bar (grows right from cx + 82)
+        rx_base = cx + 82
+        rect(d, rx_base, ty + 4, rx_base + max_bar, ty + 28, fill="#E2E8F0", radius=4)
+        if v_right > 0:
+            bw = int((v_right / 6) * max_bar)
+            rect(d, rx_base, ty + 4, rx_base + bw, ty + 28, fill="#991B1B", radius=4)
+            draw_text(d, rx_base + bw + 14, ty + 16, str(v_right), F(12.5, bold=True), "#991B1B", anchor="mm")
+        else:
+            draw_text(d, rx_base + 14, ty + 16, "0", F(11.5, bold=True), "#94A3B8", anchor="mm")
+
+        ty += 44
+
+    # Summary totals bar + Infirmare 1 callout
+    rect(d, lx0 + 20, 646, lx1 - 20, 736, fill="#EFF6FF", outline="#1D4ED8", width=1.4, radius=8)
+    draw_text(d, lx0 + 34, 658, "SINCRONIZARE GEOPOLITICĂ (20 dec. 1989):", F(12.0, bold=True), "#1D4ED8")
+    draw_wrapped(d, lx0 + 34, 680, "Invazia SUA în Panama începe la 08:00 EET. La ~17:30, Ceaușescu invocă nominal de 17 ori SUA/Bush/Gorbaciov/Malta/Panama (0× «terorist»). La 19:00 elimină 100% marile puteri (0 apariții!) și introduce brusc 6× «terorist» + 3× «fascist».", F(11.0), lx1 - lx0 - 68, "#1E293B", line_h=16)
+
+    rect(d, lx0 + 20, 754, lx1 - 20, 874, fill="#FEF2F2", outline="#DC2626", width=1.8, radius=8)
+    draw_text(d, lx0 + 34, 766, "INFIRMARE FACTUALĂ 1 — Eroare verificată în Rechizitoriul Parchetului Militar 2019 (L544–548):", F(12.2, bold=True), "#991B1B")
+    draw_wrapped(d, lx0 + 34, 792, "Rechizitoriul afirmă că în teleconferința de după-amiază Ceaușescu «a folosit termenul „teroriști” pentru a-i numi pe manifestanții din Timișoara». Auditul lexical integral al stenogramei T0 (L90–L106) dovedește EXACT 0 APARIȚII ale termenului «terorist/teroriști»!", F(11.4, bold=True), lx1 - lx0 - 68, "#7F1D1D", line_h=17)
+
+    # RIGHT PANEL: 5-step pre-existence chronological chain (Infirmare 2)
+    rx0, rx1 = 956, 1832
+    rect(d, rx0, 108, rx1, 892, fill="#FAFBFD", outline="#CBD5E1", width=1.6, radius=10)
+    draw_text(d, rx0 + 20, 122, "B. Lanțul cronologic în 5 trepte ÎNAINTE de discursul de la 19:00 (20 dec.)", F(15.0, bold=True), "#162A45")
+    draw_text(d, rx0 + 20, 147, "Infirmare factuală 2 (vs. OFF-2019 L261–263): vocabularul «terorist» era deja în uz militar-operativ din 17–19 dec.!", F(11.3), "#475569")
+
+    chain = [
+        ("17 DEC. · 15:15", "Marele Stat Major (MApN)", "Ordonă pregătirea truselor din «completele de luptă antiteroristă» la Timișoara (Raport Senat Partea III, L121).", "#1D4ED8"),
+        ("17 DEC. · SEARA", "IJMI Dâmbovița / Trupe Securitate", "Obiectivele Mija, Moreni, Adînca alarmate contra unui atac «diversionist-terorist» (SRI Fond 11408, Vol. 12, f. 45).", "#0F766E"),
+        ("18 DEC. · 06:15", "Gen. Ștefan Gușă → Min. V. Milea", "Raportează de la Timișoara că acționează «elemente străine, specializate în acțiuni de diversiune și terorism» (Senat Opinii sep., L533).", "#1D4ED8"),
+        ("18–19 DEC.", "Gen. Mihai Chițac — Divizia 18 Mec.", "Jurnalul de operațiuni (vol. 1, p. 65, citat în Sentința CSJ 9/1999 L535–542): cere manevre «pentru a nu se permite formarea grupurilor de teroriști».", "#991B1B"),
+        ("19 DEC. · 12:00", "Gen. Ilie Ceaușescu (UM 01024 TM)", "Declară cadrelor militare din Timișoara că tulburările sunt provocate de «elemente teroriste aservite țărilor capitaliste» (Opinii sep., L605).", "#B45309"),
+        ("20 DEC. · 19:00", "Nicolae Ceaușescu (Radio-TV)", "Cuvântarea televizată (6× «terorist», 3× «fascist») NU inventează termenul, ci preia și amplifică public un vocabular deja circulat 72h în aparatul militar.", "#162A45"),
+    ]
+    cy = 186
+    for idx, (dt, who, desc, col) in enumerate(chain):
+        is_last = (idx == len(chain) - 1)
+        bg = "#F1F5F9" if is_last else "#FFFFFF"
+        rect(d, rx0 + 22, cy, rx1 - 22, cy + 96, fill=bg, outline=col, width=(2.0 if is_last else 1.4), radius=8)
+        rect(d, rx0 + 22, cy, rx0 + 168, cy + 96, fill=col, radius=8)
+        draw_text(d, rx0 + 95, cy + 48, dt, F(12.0, bold=True), "#FFFFFF", anchor="mm")
+        draw_text(d, rx0 + 182, cy + 10, who, F(12.4, bold=True), col)
+        draw_wrapped(d, rx0 + 182, cy + 34, desc, F(10.8), rx1 - rx0 - 216, "#1E293B", line_h=15.5)
+        if not is_last:
+            draw_arrow(d, rx0 + 95, cy + 97, rx0 + 95, cy + 113, color="#475569", width=2.5, head_len=8, head_w=5)
+        cy += 116
+
+    finish_canvas(img, OUT_DIR / "fig8_audit_nlp_terorist_20dec_v2.png")
+
+
 if __name__ == "__main__":
     make_fig1()
     make_fig2()
     make_fig3()
     make_fig4()
     make_fig5()
+    make_fig6()
+    make_fig7()
+    make_fig8()
