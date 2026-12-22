@@ -1501,6 +1501,177 @@ def make_fig8():
     finish_canvas(img, OUT_DIR / "fig8_audit_nlp_terorist_20dec_v2.png")
 
 
+# ==============================================================================
+# FIGURA 8 -> fig9_anatomia_bucurestiului_480_hip020.png (Modul Special București)
+# ==============================================================================
+def make_fig9():
+    W, H = 1860, 1060
+    img, d, top = editorial_canvas(
+        W, H,
+        "FIGURA 8  ·  MODUL SPECIAL DEDICAT CAPITALEI  ·  HIP-020",
+        "Anatomia Bucureștiului (480 morți = 56,3% din RO): dispozitivul, focarele și curba TVR",
+        "Supra-concentrarea a 11.032 militari și 274 blindate (OFF-2019), prăbușirea −89,2% a răniților pe 24 dec. și efectul de pârghie N=40 vs. N=41",
+        accent=BURG,
+    )
+
+    vx = 935
+    hy = 564
+    line(d, vx, top, vx, H - 56, color=RULE_STRONG, width=1.1)
+    line(d, M, hy, W - M, hy, color=RULE_STRONG, width=1.1)
+
+    # ---------------- Q1 (TOP-LEFT): SUPRA-CONCENTRAREA MApN PE OBIECTIVE (OFF-2019) ----------------
+    q1x0, q1x1 = M, vx - 30
+    txt(d, q1x0, top + 2, "1. Masarea trupelor MApN în București (OFF-2019, L2766–2840)", FSB(18.2), INK)
+    txt(d, q1x0, top + 30, "11.032 militari · 166 tancuri · 108 TAB-uri din 15 garnizoane (vs. Regulament Tc-3 art. 462)", FR(13.2), MUTED)
+
+    dep_rows = [
+        ("Sediul MApN (Drumul Taberei)", 2173, "2.173 mil. · 63 tanc · 49 TAB", BURG),
+        ("Televiziunea Română (TVR)",    1591, "1.591 mil. · 12 tanc (+14 uzine GP)", BURG),
+        ("Aeroport Otopeni + Băneasa",   1610, "1.610 mil. · 19 tanc · 4 TAB", BURG_MID),
+        ("CC + P. Palatului + Telefoane",1229, "1.229 mil. · 54 tanc · 21 TAB", OCHRE),
+        ("Șc. Băneasa + Radio + CAAT",   1381, "1.381 mil. · 1 tanc · 3 TAB", OXFORD),
+        ("Alte 21 obiective & patrule",  3048, "3.048 mil. · 17 tanc · 19 TAB", WARM_BAR),
+    ]
+    bar_x = q1x0 + 252
+    bar_max = 315
+    dy = top + 72
+    for lbl, mil, note, col in dep_rows:
+        txt(d, q1x0, dy + 13, lbl, FB(13.2), INK, anchor="lm")
+        rect(d, bar_x, dy + 3, bar_x + bar_max, dy + 25, fill=STONE)
+        bw = (mil / 3100.0) * bar_max
+        rect(d, bar_x, dy + 3, bar_x + bw, dy + 25, fill=col)
+        txt(d, bar_x + bar_max + 12, dy + 14, note, FMB(11.8), col if col != WARM_BAR else INK2, anchor="lm")
+        dy += 48
+
+    # Compact footer inside Q1
+    rect(d, q1x0, dy + 8, q1x1, hy - 18, fill=BURG_SOFT)
+    rect(d, q1x0, dy + 8, q1x0 + 4, hy - 18, fill=BURG)
+    draw_wrapped(
+        d, q1x0 + 16, dy + 16,
+        "40,9% din toate blindatele Capitalei (112/274) au fost concentrate la MApN; alte 75 blindate au fost trimise spre Piața Palatului la 18:00 — cu 30 min. ÎNAINTE de primul foc (18:30).",
+        FR(12.8), q1x1 - q1x0 - 28, INK, line_h=18,
+    )
+
+    # ---------------- Q2 (TOP-RIGHT): CURBA ZILNICĂ A RĂNIȚILOR LA TVR (22–26 DEC.) ----------------
+    q2x0, q2x1 = vx + 32, W - M
+    txt(d, q2x0, top + 2, "2. Curba zilnică a răniților la TVR: prăbușire cu 89,2% pe 24 dec.", FSB(18.2), INK)
+    txt(d, q2x0, top + 30, "Cel mai sângeros focar (78 morți, 267 răniți · OFF-1994 P. IV L861): violența scade ÎNAINTE de execuție", FR(13.0), MUTED)
+
+    # Vertical bar chart area
+    cx0, cy0, cx1, cy1 = q2x0 + 54, top + 84, q2x1 - 24, hy - 116
+    max_v = 250.0
+    def cy_v(v): return cy1 - (v / max_v) * (cy1 - cy0)
+
+    for gv in [0, 50, 100, 150, 200, 250]:
+        yy = cy_v(gv)
+        line(d, cx0, yy, cx1, yy, color=GRID, width=1.0)
+        txt(d, cx0 - 10, yy, str(gv), FMR(11.8), MUTED, anchor="rm")
+    line(d, cx0, cy1, cx1, cy1, color=INK, width=1.5)
+    line(d, cx0, cy0, cx0, cy1, color=INK, width=1.5)
+
+    tvr_days = [
+        ("22–23 dec.\n(primele 27h)", 231, "231 (86,5%)", BURG),
+        ("24 dec.\n(pre-Târgoviște)",  25, "25 (−89,2%)", OCHRE),
+        ("25 dec.\n(M.O. nr. 2)",       6, "6 (2,2%)",    OXFORD),
+        ("26 dec.\n(stabilizare)",      5, "5 (1,9%)",    FOREST),
+    ]
+    slot_w = (cx1 - cx0) / 4.0
+    for idx, (dlbl, val, vtxt, col) in enumerate(tvr_days):
+        bx_c = cx0 + (idx + 0.5) * slot_w
+        bw = 78
+        top_y = cy_v(val)
+        rect(d, bx_c - bw / 2, top_y, bx_c + bw / 2, cy1, fill=col)
+        txt(d, bx_c, top_y - 10, vtxt, FMB(13.4), col, anchor="mb")
+        p1, p2 = dlbl.split("\n")
+        txt(d, bx_c, cy1 + 10, p1, FB(12.6), INK, anchor="mt")
+        txt(d, bx_c, cy1 + 28, p2, FR(11.8), MUTED, anchor="mt")
+
+    # Vertical dashed milestone marker between 24 dec. and 25 dec. (Execuție 14:50 + M.O. nr. 2 17:00)
+    mx_25 = cx0 + 2.0 * slot_w
+    draw_dashed_poly(d, [(mx_25, cy0 + 4), (mx_25, cy1)], FOREST, width=2.0, dash=6, gap=5)
+    txt(d, mx_25 + 8, cy0 + 8, "25 dec.: Târgoviște (14:50)", FB(12.0), FOREST)
+    txt(d, mx_25 + 8, cy0 + 25, "& M.O. nr. 2 predare arme (17:00)", FR(11.8), FOREST)
+
+    # T0 Iliescu corroboration strip below chart
+    rect(d, q2x0, hy - 64, q2x1, hy - 16, fill=FOREST_SOFT)
+    rect(d, q2x0, hy - 64, q2x0 + 4, hy - 16, fill=FOREST)
+    txt(d, q2x0 + 16, hy - 54, "COROBORARE T0 (M.O. nr. 2, 25 dec., L108 — Ion Iliescu):", FB(12.2), FOREST)
+    txt(d, q2x0 + 16, hy - 35, "„...actelor teroriste care au continuat — deși, precum vedeți, sînt în slăbire...”", FSI(13.2), INK)
+
+    # ---------------- Q3 (BOTTOM-LEFT): CRONOLOGIA CELOR 4 FOCARE & TRIPLA AMBUSCADĂ ----------------
+    q3y = hy + 18
+    txt(d, q1x0, q3y, "3. Cele 4 focare majore & tripla ambuscadă fratricidă la MApN", FSB(18.2), INK)
+    txt(d, q1x0, q3y + 28, "Eșec simultan al comutatoarelor C1–C4: coloane proprii trimise noaptea fără legături radio", FR(13.0), MUTED)
+
+    spine_x = q1x0 + 136
+    events = [
+        ("22 DEC. 18:00", "Piața Palatului / CC · blindate înainte de foc", OCHRE,
+         "42 tancuri + 13 TAB ordonate la 18:00 (primul foc la 18:30) peste mulțime și civili înarmați din CC."),
+        ("22 DEC. 23:45", "MApN #1 · Parașutiști UM 01171 Buzău (4M / 7R)", BURG,
+         "Chemați de DIA MApN — primiți cu foc la Poarta 2 de paza ministerului neanunțată (OFF-1994 L662)."),
+        ("23 DEC. 01:00", "MApN #2 · 347 studenți ATM în 6 autobuze (5M / 8R)", BURG,
+         "75 min. mai târziu, fără parolă și fără șef de coloană; 4 loviți în cap + 1 glonț atipic (L591, L678)."),
+        ("23 DEC. 06:30", "Otopeni · 48 morți (40M+8C), 15 răniți = 67,6% Ilfov!", "#580F14",
+         "Întârziere 7h + alarmă TVR 03:00–04:00 + rupere radio (lt.maj. Ionescu) + 2 focuri de avertisment."),
+        ("23/24 DEC.",    "MApN #3 · 2 ABI USLA Trosca (7M / 2R = 43,75% DSS RO)", BURG,
+         "Chemați din biroul gen. Militaru fără a anunța tancurile; cadavre lăsate cu creta „TERORIȘTI” (L3102)."),
+    ]
+    ey0 = q3y + 68
+    step = 69
+    line(d, spine_x, ey0 + 8, spine_x, ey0 + (len(events) - 1) * step + 8, color=RULE_STRONG, width=1.8)
+    for idx, (dt, who, col, desc) in enumerate(events):
+        ny = ey0 + idx * step
+        txt(d, spine_x - 16, ny + 8, dt, FMB(12.0), col, anchor="rm")
+        circle(d, spine_x, ny + 8, 6.2, fill=col, outline=PAPER, width=2.0)
+        txt(d, spine_x + 18, ny - 4, who, FB(13.4), col)
+        draw_wrapped(d, spine_x + 18, ny + 17, desc, FR(12.5), q1x1 - spine_x - 20, INK2, line_h=17)
+
+    # ---------------- Q4 (BOTTOM-RIGHT): LEVERAGE N=40 vs N=41 + PARADOX DSS + 4 ERORI ----------------
+    txt(d, q2x0, q3y, "4. Efectul de pârghie (N = 40 vs. N = 41) & Audit aritmetic", FSB(18.2), INK)
+    txt(d, q2x0, q3y + 28, "De ce Capitala se analizează separat de corelațiile liniare, dar întărește testele pe ranguri", FR(13.0), MUTED)
+
+    # Mini comparison table N=40 vs N=41
+    ty = q3y + 64
+    line(d, q2x0, ty, q2x1, ty, color=INK, width=1.4)
+    txt(d, q2x0 + 4, ty + 14, "INDICATOR STATISTIC", FB(11.6), INK, anchor="lm")
+    txt(d, q2x0 + 385, ty + 14, "N = 40 (PROV.)", FB(11.6), OXFORD, anchor="rm")
+    txt(d, q2x0 + 575, ty + 14, "N = 41 (+ B+IF)", FB(11.6), BURG, anchor="rm")
+    txt(d, q2x1, ty + 14, "EFECT REAL", FB(11.6), INK, anchor="rt")
+    line(d, q2x0, ty + 28, q2x1, ty + 28, color=INK, width=0.9)
+
+    comp_rows = [
+        ("DSS vs. Morți (Pearson r / R²)",    "0,313 (9,8%)",   "0,974 (94,9%)!", "Iluzie de pârghie (1 punct!)", BURG),
+        ("DSS vs. Morți (Spearman rho)",      "0,411",          "0,454",          "Imun la mega-outlier",         OXFORD),
+        ("Noduri MApN (% / p_rank)",          "93,0% (0,0001)", "97,0% (<0,0001)","Întărit cu Capitala",          FOREST),
+        ("Arme buletin / Frontieră URSS",     "0,0016 / 0,0285","0,0004 / 0,0237","Ambele mai semnificative",     FOREST),
+    ]
+    ry = ty + 36
+    for ind, v40, v41, eff, col in comp_rows:
+        line(d, q2x0, ry + 26, q2x1, ry + 26, color=RULE, width=0.8)
+        txt(d, q2x0 + 4, ry + 11, ind, FR(12.6), INK, anchor="lm")
+        txt(d, q2x0 + 385, ry + 11, v40, FMR(12.4), INK2, anchor="rm")
+        txt(d, q2x0 + 575, ry + 11, v41, FMB(12.4), col, anchor="rm")
+        txt(d, q2x1, ry + 11, eff, FR(12.2), col, anchor="rt")
+        ry += 32
+
+    # Paradox DSS + 3 brand-new arithmetic discrepancies in Bucharest docs
+    ay = ry + 14
+    txt(d, q2x0, ay, "PARADOXUL DSS ÎN CAPITALĂ & AUDIT ARITMETIC NOU (HIP-020)", FB(12.2), OXFORD)
+    a_items = [
+        ("Paradox DSS:", "6.536 cadre în București (57,3% RO), dar 7/16 morți DSS ai țării sunt USLA uciși venind la MApN."),
+        ("OFF-2019 TAB:", "11.032 mil. și 166 tancuri se verifică exact (0 eroare), dar suma TAB = 96 ≠ 108 declarate (−12)."),
+        ("OFF-1994 TVR:", "56+25+10 = 91 ≠ 78 morți (L859) și 61+213 = 274 ≠ 267 răniți (L860); Otopeni L782: 51 ≠ 49."),
+        ("Stratul 2 + CEDO:", "Reținute onest: foc bloc A2/B3, glonț atipic ATM, Misiune URSS (2 răniți); NUP Buc. 1995 anulat 2004."),
+    ]
+    iy = ay + 24
+    for lead, body in a_items:
+        txt(d, q2x0, iy, "• " + lead, FB(12.5), BURG if "OFF-" in lead else OXFORD)
+        iy = draw_wrapped(d, q2x0 + 132, iy, body, FR(12.4), q2x1 - q2x0 - 134, INK2, line_h=17.5) + 8
+
+    editorial_footer(d, W, H, "Surse: Rechizitoriul Parchetului Militar 2019 (L2562, L2766–2952, L3102, L3868) · Senat 1994 P. IV (L591–861) · M.O. nr. 2 (25 dec., L98–108) · CEDO 2011 · SRI Vol. 5 & Vol. 9.")
+    finish_canvas(img, OUT_DIR / "fig9_anatomia_bucurestiului_480_hip020.png")
+
+
 if __name__ == "__main__":
     make_fig1()
     make_fig2()
@@ -1510,3 +1681,4 @@ if __name__ == "__main__":
     make_fig6()
     make_fig7()
     make_fig8()
+    make_fig9()

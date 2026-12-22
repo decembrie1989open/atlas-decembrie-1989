@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Anatomia Bucureștiului (480 morți, 22–27 dec. 1989) — Modul Special · Atlas Decembrie 1989</title>
+<meta name="description" content="Modul separat dedicat Capitalei (București 409 + Ilfov 71 = 480 morți, 56,3% din România): dispozitivul MApN de 11.032 militari și 274 blindate pe 31 obiective, cele 4 focare majore, curba TVR (−89,2% pe 24 dec.) și efectul de pârghie N=40 vs N=41."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --paper: #FAF9F6;
+  --white: #FFFFFF;
+  --stone: #F3F0EA;
+  --stone-deep: #EAE5DC;
+  --ink: #16181D;
+  --ink-2: #3A3F4B;
+  --muted: #666C7A;
+  --rule: #E0DBD1;
+  --rule-strong: #C9C2B6;
+  --burgundy: #8B1E24;
+  --burgundy-soft: #F7ECEC;
+  --oxford: #1D3557;
+  --oxford-soft: #EEF2F6;
+  --forest: #245B43;
+  --forest-soft: #ECF4F0;
+  --ochre: #9A661F;
+  --ochre-soft: #F7F1E6;
+  --gutter: clamp(18px, 3vw, 48px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.62;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+.serif { font-family: "Newsreader", Georgia, "Times New Roman", serif; }
+.mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+.ico {
+  width: 14px; height: 14px;
+  stroke: currentColor; stroke-width: 1.7;
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+  flex-shrink: 0; display: inline-block; vertical-align: -2px;
+}
+.ico-sm { width: 13px; height: 13px; }
+#progress-bar { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: var(--burgundy); z-index: 120; }
+
+/* Sticky Editorial Navigation */
+nav.topbar {
+  position: sticky; top: 0; z-index: 90;
+  background: rgba(250, 249, 246, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-wrap {
+  width: 100%; padding: 0 var(--gutter); min-height: 54px;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+}
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.brand-title { font-family: "Newsreader", Georgia, serif; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+.brand-ver { font-family: "JetBrains Mono", monospace; font-size: 10.8px; color: var(--burgundy); border-left: 1px solid var(--rule-strong); padding-left: 10px; }
+.nav-links { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+.nav-links a {
+  text-decoration: none; color: var(--ink-2); font-size: 12.6px; font-weight: 500;
+  padding: 5px 9px; border-radius: 3px; white-space: nowrap; transition: color 0.14s, background 0.14s;
+}
+.nav-links a:hover { color: var(--ink); background: var(--stone); }
+.nav-links a.nav-cta {
+  margin-left: 8px; background: var(--ink); color: var(--paper);
+  padding: 6px 12px; display: inline-flex; align-items: center; gap: 6px;
+}
+.nav-links a.nav-cta:hover { background: var(--burgundy); color: #FFFFFF; }
+
+/* Hero */
+header.hero {
+  width: 100%; background: var(--paper); border-bottom: 1px solid var(--rule);
+  padding: clamp(28px, 3.6vw, 50px) var(--gutter) clamp(24px, 3vw, 40px);
+}
+.hero-grid {
+  width: 100%; display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 3.4vw, 52px); align-items: center;
+}
+.hero-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  font-size: 11.4px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--burgundy); margin-bottom: 14px;
+}
+.hero-meta .sep { color: var(--rule-strong); }
+.hero-meta a { color: var(--oxford); text-decoration: none; border-bottom: 1px solid var(--rule-strong); }
+header.hero h1 {
+  margin: 0 0 14px; font-size: clamp(28px, 3.1vw, 46px);
+  line-height: 1.09; font-weight: 600; letter-spacing: -0.02em; color: var(--ink);
+}
+.hero-lead { margin: 0 0 20px; font-size: 15.6px; line-height: 1.62; color: var(--ink-2); max-width: 64ch; }
+.hero-lead strong { color: var(--ink); font-weight: 600; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 9px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px;
+  border-radius: 3px; font-size: 13px; font-weight: 500; text-decoration: none;
+  border: 1px solid var(--rule-strong); color: var(--ink); background: var(--white);
+  cursor: pointer; transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+.btn:hover { border-color: var(--ink); background: var(--stone); }
+.btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn-primary:hover { background: var(--burgundy); border-color: var(--burgundy); color: #FFFFFF; }
+
+.hero-plate { background: var(--white); border: 1px solid var(--rule); padding: 10px; }
+.hero-plate img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.plate-cap {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--rule);
+  font-size: 12px; color: var(--muted);
+}
+
+/* Ledger Band */
+.ledger-band { width: 100%; background: var(--white); border-bottom: 1px solid var(--rule); padding: 20px var(--gutter); }
+.ledger-grid { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.ledger-cell { padding: 4px 18px 4px 0; border-right: 1px solid var(--rule); }
+.ledger-cell + .ledger-cell { padding-left: 18px; }
+.ledger-cell:last-child { border-right: none; padding-right: 0; }
+.ledger-val { font-family: "Newsreader", Georgia, serif; font-size: clamp(23px, 2vw, 31px); font-weight: 600; line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ledger-val.accent { color: var(--burgundy); }
+.ledger-val.forest { color: var(--forest); }
+.ledger-label { font-size: 12px; color: var(--ink-2); margin-top: 6px; line-height: 1.4; }
+.ledger-label strong { color: var(--ink); font-weight: 600; }
+
+/* Sections */
+section.band { width: 100%; padding: clamp(34px, 4vw, 54px) var(--gutter); border-bottom: 1px solid var(--rule); background: var(--white); }
+section.band.alt { background: var(--paper); }
+.band-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+  gap: 14px; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--rule);
+}
+.kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--burgundy); margin-bottom: 5px; }
+.kicker.forest { color: var(--forest); }
+.kicker.oxford { color: var(--oxford); }
+section.band h2 { margin: 0; font-size: clamp(21px, 2.1vw, 31px); line-height: 1.16; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
+.band-link {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 12.2px; font-weight: 500;
+  color: var(--oxford); text-decoration: none; padding: 5px 10px;
+  border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--white); white-space: nowrap;
+}
+.band-link:hover { border-color: var(--ink); color: var(--ink); background: var(--stone); }
+
+.thesis-quote {
+  margin: 0 0 22px; padding: 15px 20px; background: var(--stone);
+  border-left: 3px solid var(--burgundy); font-family: "Newsreader", Georgia, serif;
+  font-size: 16.5px; line-height: 1.56; color: var(--ink);
+}
+.thesis-label { display: block; font-family: "Inter", sans-serif; font-size: 10.4px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--burgundy); margin-bottom: 5px; }
+
+/* 4 Hotspot Cards */
+.hotspots-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.h-card { background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--burgundy); padding: 20px 22px; display: flex; flex-direction: column; }
+section.band.alt .h-card { background: var(--white); }
+.h-card.oxford { border-top-color: var(--oxford); }
+.h-card.ochre { border-top-color: var(--ochre); }
+.h-card.forest { border-top-color: var(--forest); }
+.h-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.h-tag { font-family: "JetBrains Mono", monospace; font-size: 10.8px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--burgundy); }
+.h-card.oxford .h-tag { color: var(--oxford); }
+.h-card.ochre .h-tag { color: var(--ochre); }
+.h-card.forest .h-tag { color: var(--forest); }
+.h-stat { font-family: "JetBrains Mono", monospace; font-size: 12.2px; font-weight: 600; color: var(--ink); background: var(--stone); padding: 2px 8px; border-radius: 2px; }
+.h-card h3 { margin: 0 0 10px; font-family: "Newsreader", Georgia, serif; font-size: 20px; line-height: 1.22; font-weight: 600; color: var(--ink); }
+.h-card ul { margin: 0; padding-left: 17px; }
+.h-card li { margin-bottom: 8px; font-size: 13.7px; line-height: 1.56; color: var(--ink-2); }
+.h-card li strong { color: var(--ink); font-weight: 600; }
+
+/* Inline Source Chips */
+.src-ref {
+  display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 2px;
+  font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 500;
+  color: var(--oxford); background: var(--oxford-soft); border: 1px solid #D5DFE9;
+  text-decoration: none; white-space: nowrap;
+}
+.src-ref:hover { background: var(--oxford); color: #FFFFFF; border-color: var(--oxford); }
+
+/* Interactive 31-Objective Table */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.chip {
+  padding: 6px 11px; border-radius: 2px; border: 1px solid var(--rule-strong);
+  background: var(--white); color: var(--ink-2); font-size: 12.2px; font-weight: 500; cursor: pointer;
+}
+.chip:hover { border-color: var(--ink); color: var(--ink); }
+.chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+.search-input { width: 100%; max-width: 420px; padding: 8px 12px; border: 1px solid var(--rule-strong); border-radius: 3px; font-size: 13.2px; background: var(--white); color: var(--ink); }
+.live-summary { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.6px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.live-summary strong { color: var(--ink); }
+
+.table-card { width: 100%; background: var(--white); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.table-scroll { width: 100%; overflow-x: auto; max-height: 520px; overflow-y: auto; }
+table.data-grid { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.data-grid thead th {
+  position: sticky; top: 0; z-index: 2; background: var(--stone); color: var(--ink);
+  padding: 10px 12px; text-align: left; font-weight: 600; font-size: 11.4px;
+  letter-spacing: 0.03em; text-transform: uppercase; border-bottom: 1px solid var(--rule-strong);
+  white-space: nowrap; cursor: pointer; user-select: none;
+}
+table.data-grid tbody td { padding: 8.5px 12px; border-top: 1px solid var(--rule); vertical-align: middle; }
+table.data-grid tbody tr:hover { background: var(--paper); }
+.num { text-align: right !important; font-variant-numeric: tabular-nums; }
+.bar-cell { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; width: 100%; }
+.mini-bar-track { width: 76px; height: 5px; background: var(--stone-deep); overflow: hidden; flex-shrink: 0; }
+.mini-bar-fill { height: 100%; }
+
+/* Two-col analytical spreads */
+.split-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; align-items: start; }
+.m-card { background: var(--white); border: 1px solid var(--rule); padding: 20px 22px; }
+section.band:not(.alt) .m-card { background: var(--paper); }
+.m-card h3 { margin: 0 0 10px; font-family: "Newsreader", Georgia, serif; font-size: 18.5px; color: var(--ink); }
+.m-card p { margin: 0 0 10px; font-size: 13.6px; color: var(--ink-2); line-height: 1.58; }
+.m-card p:last-child { margin-bottom: 0; }
+
+/* TVR Interactive Bar Chart */
+.tvr-chart { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: end; height: 220px; padding: 18px 16px 0; background: var(--paper); border: 1px solid var(--rule); border-bottom: 2px solid var(--ink); margin-bottom: 12px; }
+.tvr-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.tvr-val { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.tvr-bar { width: 64%; min-height: 5px; transition: opacity 0.15s; }
+.tvr-labels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center; font-size: 12px; color: var(--ink-2); }
+.tvr-labels strong { display: block; color: var(--ink); }
+
+.refute-note { margin-top: 20px; padding: 12px 16px; border-left: 3px solid var(--ochre); background: var(--ochre-soft); font-size: 13.2px; color: var(--ink-2); }
+.refute-note strong { color: var(--ink); }
+
+/* Footer */
+footer { width: 100%; background: var(--ink); color: #CBD1DC; padding: 24px var(--gutter); font-size: 12.6px; }
+.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; }
+footer a { color: #FAF9F6; text-decoration: none; border-bottom: 1px solid rgba(250,249,246,0.3); }
+
+/* Lightbox */
+#lightbox { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(16, 18, 22, 0.94); flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+#lightbox.open { display: flex; }
+#lightbox img { max-width: 96vw; max-height: 86vh; background: var(--paper); box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+#lb-close { position: fixed; top: 16px; right: 20px; background: var(--paper); color: var(--ink); border: none; padding: 7px 13px; font-size: 12.5px; font-weight: 600; border-radius: 3px; cursor: pointer; }
+#lb-cap { color: #E2DFD8; font-size: 13px; margin-top: 12px; text-align: center; }
+
+@media (max-width: 1120px) {
+  .hero-grid, .hotspots-grid, .split-2 { grid-template-columns: 1fr; }
+  .ledger-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+  .ledger-cell { border-right: none; border-bottom: 1px solid var(--rule); padding: 8px 0 !important; }
+}
+@media (max-width: 780px) { .nav-links a:not(.nav-cta) { display: none; } }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav class="topbar">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-title">Atlas Decembrie 1989</span>
+      <span class="brand-ver">Modul Special · București</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">&#8592; Înapoi la Atlasul național</a>
+      <a href="#focare">4 Focare</a>
+      <a href="#tvr">Curba TVR</a>
+      <a href="#dispozitiv">31 Obiective MApN</a>
+      <a href="#audit">Audit &amp; N=41</a>
+      <a class="nav-cta" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-020-anatomia-bucurestiului-480-morti.md" target="_blank">
+        Fișa HIP-020 &#8599;
+      </a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-meta">
+        <span>Modul Special Dedicat Capitalei</span>
+        <span class="sep">/</span>
+        <span>HIP-020</span>
+        <span class="sep">/</span>
+        <a href="index.html">Atlas Decembrie 1989 (v2.0)</a>
+      </div>
+      <h1 class="serif">Anatomia Bucureștiului: 480 de morți (56,3% din România), 22–27 decembrie 1989</h1>
+      <p class="hero-lead">
+        De ce Capitala (<strong>409</strong> morți București + <strong>71</strong> Ilfov; <strong>1.181</strong> răniți) a fost separată de corelațiile liniare pe cele 40 de județe provinciale — și ce relevă dezagregarea ei pe <strong>31 de obiective militare</strong>, <strong>4 focare majore</strong>, <strong>curba zilnică a răniților de la TVR</strong> și auditul aritmetic al actelor oficiale (&gt;90% surse non-SRI).
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#dispozitiv">Explorează cele 31 de obiective MApN</a>
+        <a class="btn" href="date/dataset_bucuresti_dispozitiv_1989.csv" download>Descarcă CSV (31 obiective) &#8595;</a>
+        <a class="btn" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-020-anatomia-bucurestiului-480-morti.md" target="_blank">Fișa completă HIP-020 &#8599;</a>
+        <a class="btn" href="index.html">&#8592; Studiul principal (6 ipoteze)</a>
+      </div>
+    </div>
+
+    <div class="hero-plate">
+      <img src="figuri/fig9_anatomia_bucurestiului_480_hip020.png" alt="Figura 8 — Anatomia Bucureștiului (480 morți): dispozitivul MApN, curba TVR, cele 4 focare și efectul de pârghie N=40 vs N=41" onclick="openLb()"/>
+      <div class="plate-cap">
+        <span><strong>Figura 8</strong> — Planșa completă a Capitalei (300 DPI · click pentru mărire).</span>
+        <a class="band-link" href="figuri/fig9_anatomia_bucurestiului_480_hip020.png" target="_blank">PNG 300 DPI &#8599;</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ledger-band">
+  <div class="ledger-grid">
+    <div class="ledger-cell">
+      <div class="ledger-val accent">480 morți</div>
+      <div class="ledger-label"><strong>409 București + 71 Ilfov</strong> (56,3% din morții post-22 ai României; 1.181 răniți)</div>
+    </div>
+    <div class="ledger-cell">
+      <div class="ledger-val">11.032 mil.</div>
+      <div class="ledger-label"><strong>166 tancuri + 108 TAB</strong> masate simultan pe străzi din <strong>15 garnizoane</strong> (OFF-2019)</div>
+    </div>
+    <div class="ledger-cell">
+      <div class="ledger-val forest">−89,2%</div>
+      <div class="ledger-label">scăderea răniților la TVR deja pe <strong>24 dec.</strong> (231 → 25), <strong>înainte</strong> de Târgoviște</div>
+    </div>
+    <div class="ledger-cell">
+      <div class="ledger-val accent">67,6%</div>
+      <div class="ledger-label">din morții Ilfovului (<strong>48 / 71</strong>) căzuți într-un singur incident fratricid: <strong>Otopeni</strong></div>
+    </div>
+    <div class="ledger-cell">
+      <div class="ledger-val">43,75%</div>
+      <div class="ledger-label">din morții DSS ai întregii țări (<strong>7 / 16</strong>) sunt luptătorii <strong>USLA uciși la MApN</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1: THESIS & 4 HOTSPOTS -->
+<section id="focare" class="band alt">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Ipoteza dedicată Capitalei · HIP-020 · &gt;90% surse non-SRI</div>
+      <h2 class="serif">Cazul-limită la scară 10× al eșecului simultan al comutatoarelor C1–C4</h2>
+    </div>
+    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2704-L2718" target="_blank">OFF-2019 Notele 38–39 &#8599;</a>
+  </div>
+
+  <blockquote class="thesis-quote">
+    <span class="thesis-label">Enunț testabil · HIP-020</span>
+    București + Ilfov (480 morți) nu contrazice cele patru comutatoare binare ale Pilonului I, ci reprezintă <strong>explozia lor simultană la scară maximă</strong>: încălcând propriul <em>Regulament Tc-3/1988 (art. 462)</em>, vârful MApN a masat <strong>11.032 militari și 274 blindate din 15 garnizoane exterioare</strong> în 4 perimetre urbane înguste, fără frecvențe radio comune, peste 6.536 cadre DSS, 14 uzine de Gărzi Patriotice venite necoordonat și mii de civili înarmați ad-hoc.
+  </blockquote>
+
+  <div class="hotspots-grid">
+    <article class="h-card">
+      <div class="h-top">
+        <span class="h-tag">Focarul 1 · Drumul Taberei (300 m)</span>
+        <span class="h-stat">2.173 mil. · 112 blindate</span>
+      </div>
+      <h3>MApN: Tripla ambuscadă fratricidă în 48 de ore</h3>
+      <ul>
+        <li><strong>40,9% din toate blindatele Capitalei</strong> (63 tancuri + 49 TAB + 6 mitr. AA) masate în jurul ministerului (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2766-L2771" target="_blank">OFF-2019 L2766 &#8599;</a>).</li>
+        <li><strong>22 dec. 23:45 — Parașutiști UM 01171 Buzău:</strong> chemați de DIA MApN, primiți cu foc la Poarta 2 de paza neanunțată → <strong>4 morți, 7 răniți</strong> (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L660-L664" target="_blank">Senat P. IV L660 &#8599;</a>).</li>
+        <li><strong>23 dec. 01:00 (75 min. mai târziu) — 347 studenți ATM:</strong> 6 autobuze fără parolă și fără șef de detașament → <strong>5 elevi uciși, 8 răniți</strong> (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L675-L678" target="_blank">L675–678 &#8599;</a>).</li>
+        <li><strong>23/24 dec. — 2 ABI-uri USLA (lt.col. Trosca):</strong> chemate din biroul gen. Militaru fără informarea tancurilor → <strong>7 luptători USLA uciși</strong> (43,75% din morții DSS ai țării!), cadavrele lăsate zile în stradă cu inscripția „TERORIȘTI” (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L3102-L3113" target="_blank">OFF-2019 L3102 &#8599;</a>).</li>
+      </ul>
+    </article>
+
+    <article class="h-card oxford">
+      <div class="h-top">
+        <span class="h-tag">Focarul 2 · Nord / Ilfov</span>
+        <span class="h-stat">48 morți · 67,6% din Ilfov</span>
+      </div>
+      <h3>Aeroportul Otopeni (23 dec. 06:30) &amp; Boteni–Ghencea</h3>
+      <ul>
+        <li><strong>1.610 militari, 19 tancuri și 4 TAB</strong> masate pe axa Otopeni–Băneasa (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2785-L2789" target="_blank">L2785–2789 &#8599;</a>).</li>
+        <li><strong>Masacrul Otopeni:</strong> <strong>48 morți (40 militari + 8 civili) și 15 răniți</strong> (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L3867-L3873" target="_blank">L3867–3873 &#8599;</a>) — un singur incident fratricid explică <strong>67,6% (48/71)</strong> din toți morții județului Ilfov!</li>
+        <li><strong>Mecanismul exact:</strong> întârziere 7h + alarmă TVR 03:00–04:00 (<em>„camioane cu teroriști spre Otopeni”</em>) + schimbare itinerar DN10 + rupere radio (lt.maj. Ionescu găsit împușcat în ceafă) + 2 focuri de avertisment care declanșează canonada (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L782-L786" target="_blank">P. IV L782 &#8599;</a>).</li>
+        <li><strong>Boteni &amp; Ghencea (23 dec. 12:00):</strong> ordin gen. Iosif Rus de revopsire a cocardelor elicopterelor + atac asupra Cimitirului Ghencea fără ordinul gen. Gușă → 2 elicoptere avariate de trupe proprii (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L613-L614" target="_blank">P. IV L613 &#8599;</a>).</li>
+      </ul>
+    </article>
+
+    <article class="h-card forest">
+      <div class="h-top">
+        <span class="h-tag">Focarul 3 · Dorobanți–Pangratti</span>
+        <span class="h-stat">78 morți · 267 răniți</span>
+      </div>
+      <h3>Televiziunea Română (TVR): cel mai sângeros obiectiv</h3>
+      <ul>
+        <li><strong>1.591 militari MApN</strong> din 6 garnizoane exterioare + trupe MI + <strong>14 formațiuni GP din uzine</strong> venite cu autobuzul în ținută civilă <em>„fără a lua legătura în niciun caz cu comandamentul unic”</em> (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L833-L850" target="_blank">L833–850 &#8599;</a>).</li>
+        <li><strong>Arme distribuite civililor:</strong> de la CC, Direcția a V-a și de mr. Ciocodei Mihai de la garajul Porumbaru (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L856" target="_blank">L856 &#8599;</a>).</li>
+        <li><strong>Foc fratricid demonstrat:</strong> Comp. 13 UM 02658 (neanunțată, 04:00) → 3 morți, 10 răniți (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L806" target="_blank">L806 &#8599;</a>); elicoptere proprii Titu/Alexeni lovite de apărătorii TVR (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L816" target="_blank">L816 &#8599;</a>); 4 dezmințiri USLA nedifuzate (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol5-tvr.txt#L319-L331" target="_blank">SRI Vol. 5 &#8599;</a>).</li>
+      </ul>
+    </article>
+
+    <article class="h-card ochre">
+      <div class="h-top">
+        <span class="h-tag">Focarul 4 · Centru &amp; Stratul 2</span>
+        <span class="h-stat">1.229 mil. · 75 blindate</span>
+      </div>
+      <h3>Piața Palatului / CC (18:00 vs. 18:30) &amp; Scânteile reziduale</h3>
+      <ul>
+        <li><strong>Blindate ordonate înainte de primul foc:</strong> 54 tancuri + 21 TAB-uri trimise spre CC / Piața Palatului / Palatul Telefoanelor la <strong>18:00</strong>, deși primele focuri au început la <strong>18:30</strong>, peste zeci de mii de oameni și civili înarmați din lăzile din CC (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2864-L2868" target="_blank">OFF-2019 L2864 &#8599;</a>, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L523" target="_blank">P. IV L523 &#8599;</a>).</li>
+        <li><strong>Fractură de comandă (C1 = NU):</strong> <em>„vreo 14 guverne, la fiecare etaj”</em> în CC (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L572" target="_blank">L572 &#8599;</a>); gen. Gușă la CC vs. gen. Stănculescu / Militaru la MApN.</li>
+        <li><strong>Stratul 2 (reținut onest — contra-dogmatic):</strong> grup înarmat în fața blocurilor A2/B3 înainte de întuneric (martoră Cosma Viorica, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L688" target="_blank">L688 &#8599;</a>), 4/5 studenți ATM împușcați în cap + 1 proiectil atipic (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L591" target="_blank">L591 &#8599;</a>), atac asupra Misiunii Comerciale URSS (2 răniți, Aboimov 24 dec.).</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- SECTION 2: TVR TEMPORAL COLLAPSE CURVE -->
+<section id="tvr" class="band">
+  <div class="band-header">
+    <div>
+      <div class="kicker forest">Test cronologic direct · OFF-1994 Partea IV (L861) × Monitorul Oficial nr. 2 (T0)</div>
+      <h2 class="serif">Mitul „opririi exclusiv la execuția de la Târgoviște”: prăbușirea de −89,2% avea loc deja pe 24 dec.</h2>
+    </div>
+    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-monitorul-oficial-nr2-25dec.txt#L95-L108" target="_blank">Monitorul Oficial nr. 2 (25 dec.) &#8599;</a>
+  </div>
+
+  <div class="split-2">
+    <div>
+      <div class="tvr-chart" aria-label="Curba zilnică a răniților în zona TVR, 22-26 decembrie 1989">
+        <div class="tvr-col">
+          <div class="tvr-val" style="color:var(--burgundy);">231 (86,5%)</div>
+          <div class="tvr-bar" style="height:88%; background:var(--burgundy);"></div>
+        </div>
+        <div class="tvr-col">
+          <div class="tvr-val" style="color:var(--ochre);">25 (−89,2%)</div>
+          <div class="tvr-bar" style="height:10%; background:var(--ochre);"></div>
+        </div>
+        <div class="tvr-col">
+          <div class="tvr-val" style="color:var(--oxford);">6 (2,2%)</div>
+          <div class="tvr-bar" style="height:3%; background:var(--oxford);"></div>
+        </div>
+        <div class="tvr-col">
+          <div class="tvr-val" style="color:var(--forest);">5 (1,9%)</div>
+          <div class="tvr-bar" style="height:2.4%; background:var(--forest);"></div>
+        </div>
+      </div>
+      <div class="tvr-labels">
+        <div><strong>22–23 dec.</strong>primele 27 ore (21:00–24:00)</div>
+        <div><strong>24 dec.</strong>cu 24h ÎNAINTE de Târgoviște</div>
+        <div><strong>25 dec.</strong>Târgoviște 14:50 + M.O. nr. 2 17:00</div>
+        <div><strong>26 dec.</strong>stabilizare finală</div>
+      </div>
+    </div>
+
+    <div class="m-card" style="border-left:3px solid var(--forest);">
+      <h3>Două probe independente care infirmă „încetarea bruscă doar la 14:50”</h3>
+      <p><strong>1. Curba răniților TVR (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L860-L861" target="_blank">Senat P. IV L860–861 &#8599;</a>):</strong> în cel mai sângeros obiectiv din România, <strong>86,5% dintre răniți (231/267)</strong> s-au produs în primele 27 de ore ale haosului inițial. Pe <strong>24 decembrie</strong> — cu o zi întreagă <em>înainte</em> de execuția soților Ceaușescu — numărul răniților scăzuse deja de <strong>9,2 ori</strong> (la 25), pe măsură ce dispozitivele militare au început să se recunoască și MStM a ordonat limitarea consumului de muniție (23 dec. 09:00).</p>
+      <p><strong>2. Mărturia T0 a lui Ion Iliescu (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-monitorul-oficial-nr2-25dec.txt#L98-L108" target="_blank">M.O. nr. 2, L98–108 &#8599;</a>):</strong> chiar în comunicatul din 25 decembrie, Iliescu consemnează explicit că incidentele erau <em>„deși, precum vedeți, sînt în slăbire”</em> — iar stingerea finală (6 → 5) coincide cu cele 3 măsuri din M.O. nr. 2: încetarea focului, <strong>predarea obligatorie a tuturor armelor civile până la ora 17:00</strong> (repararea comutatorului <code>C2</code>!) și subordonarea unică MApN asupra MI (repararea <code>C1</code>).</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: INTERACTIVE 31-OBJECTIVE MILITARY DEPLOYMENT LEDGER -->
+<section id="dispozitiv" class="band alt">
+  <div class="band-header">
+    <div>
+      <div class="kicker oxford">Rechizitoriul Parchetului Militar 2019 (L2766–L2840) · Date complete</div>
+      <h2 class="serif">Tabel interactiv: cele 31 de obiective ale dispozitivului MApN în București</h2>
+    </div>
+    <a class="band-link" href="date/dataset_bucuresti_dispozitiv_1989.csv" download>Descarcă CSV &#8595;</a>
+  </div>
+
+  <div class="filter-bar" id="zone-chips">
+    <button class="chip active" onclick="setZ('ALL', this)">Toate (31 obiective)</button>
+    <button class="chip" onclick="setZ('MApN / Drumul Taberei', this)">MApN / Drumul Taberei</button>
+    <button class="chip" onclick="setZ('TVR / Dorobanti', this)">TVR / Dorobanți</button>
+    <button class="chip" onclick="setZ('Otopeni / Baneasa', this)">Otopeni / Băneasa</button>
+    <button class="chip" onclick="setZ('Piata Palatului / CC', this)">Piața Palatului / CC</button>
+    <button class="chip" onclick="setZ('BLIND', this)">Cu tancuri / TAB</button>
+    <button class="chip" onclick="setZ('EXT', this)">Trupe din afara Capitalei</button>
+  </div>
+
+  <div class="toolbar">
+    <input id="obj-q" class="search-input" type="text" placeholder="Caută obiectiv, unitate sau garnizoană (ex.: MApN, TVR, Otopeni, Buzău, Galați)..." oninput="renderObj()"/>
+    <div class="live-summary" id="obj-summary"></div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-scroll">
+      <table class="data-grid">
+        <thead>
+          <tr>
+            <th onclick="sortObj('o')">Obiectiv București / Ilfov &#8597;</th>
+            <th onclick="sortObj('z')">Zonă / Focar &#8597;</th>
+            <th class="num" onclick="sortObj('m')">Militari &#9660;</th>
+            <th class="num" onclick="sortObj('t')">Tancuri &#8597;</th>
+            <th class="num" onclick="sortObj('tab')">TAB-uri &#8597;</th>
+            <th>Garnizoane externe</th>
+            <th>Sursă OFF-2019</th>
+          </tr>
+        </thead>
+        <tbody id="obj-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: LEVERAGE EFFECT (N=40 vs N=41) + DSS PARADOX + ARITHMETIC AUDIT -->
+<section id="audit" class="band">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Metodologie statistică &amp; Audit aritmetic · HIP-020</div>
+      <h2 class="serif">Efectul de pârghie (N = 40 vs. N = 41), Paradoxul DSS și 4 erori aritmetice noi</h2>
+    </div>
+    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/DOS-2011-cedo-asociatia-21-decembrie.txt#L57-L65" target="_blank">CEDO București (NUP 1995) &#8599;</a>
+  </div>
+
+  <div class="split-2">
+    <div>
+      <div class="table-card" style="margin-bottom:16px;">
+        <table class="data-grid">
+          <thead>
+            <tr>
+              <th>Indicator statistic</th>
+              <th class="num">N = 40 (Prov.)</th>
+              <th class="num">N = 41 (+ B+IF)</th>
+              <th>Diagnostic</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>DSS vs. Morți (Pearson r / R²)</strong></td><td class="num">0,313 (9,8%)</td><td class="num" style="color:var(--burgundy); font-weight:700;">0,974 (94,9%)</td><td>Iluzie de pârghie (1 punct!)</td></tr>
+            <tr><td><strong>DSS vs. Morți (Spearman rho)</strong></td><td class="num">0,411</td><td class="num">0,454</td><td>Imun la mega-outlier</td></tr>
+            <tr><td><strong>F1 vs. F2 (Pearson r / R²)</strong></td><td class="num">0,126 (1,6%)</td><td class="num" style="color:var(--burgundy); font-weight:700;">0,510 (26,0%)</td><td>Distorsionat de 48 → 480</td></tr>
+            <tr><td><strong>Noduri MApN (% / p_rank)</strong></td><td class="num">93,0% (0,0001)</td><td class="num" style="color:var(--forest); font-weight:700;">97,0% (&lt;0,0001)</td><td>Întărit cu Capitala</td></tr>
+            <tr><td><strong>Arme pe buletin (p_rank)</strong></td><td class="num">0,0016</td><td class="num" style="color:var(--forest); font-weight:700;">0,0004</td><td>Întărit (72,0% RO)</td></tr>
+            <tr><td><strong>Frontieră URSS (p_rank)</strong></td><td class="num">0,0285</td><td class="num" style="color:var(--forest); font-weight:700;">0,0237</td><td>Întărit cu Capitala</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="m-card">
+        <h3>Paradoxul DSS în Capitală (6.536 cadre = 57,3% din România)</h3>
+        <p>Deși <strong>5.966 cadre centrale + 570 CMB = 6.536 cadre DSS</strong> (57,3% din întregul DSS, excl. UM 0544) se aflau în București (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L111-L168" target="_blank">SRI Vol. 9 &#8599;</a>), dintre cele doar 16 cadre DSS ucise în toată țara, <strong>7 (43,75%)</strong> au fost luptătorii USLA chemați în ajutorul MApN. Iar ancheta Capitalei a fost blocată prin NUP-ul din <strong>20 sept. 1995</strong> fără jurnale militare și fără autopsii, anulat abia în 2004 (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/DOS-2011-cedo-asociatia-21-decembrie.txt#L57-L65" target="_blank">CEDO L57–65 &#8599;</a>).</p>
+      </div>
+    </div>
+
+    <div class="m-card" style="border-top:3px solid var(--burgundy);">
+      <h3>Patru discrepanțe aritmetice verificate programatic în actele Bucureștiului</h3>
+      <p><strong>1. OFF-2019 (L2766–2840):</strong> suma celor 31 de obiective confirmă la unitate <strong>11.032 militari</strong> și <strong>166 tancuri</strong> (0 eroare), dar suma TAB-urilor din defalcare este <strong>96 ≠ 108 declarate (−12 TAB-uri)</strong>.</p>
+      <p><strong>2. OFF-1994 Partea IV — TVR morți (L858–859):</strong> declară <strong>78 morți</strong> (18 mil. + 60 civ.), dar suma pe zile imediat la linia următoare (<code>56 + 25 + 10</code>) este <strong>91 ≠ 78 (+13)</strong>.</p>
+      <p><strong>3. OFF-1994 Partea IV — TVR răniți (L860–861):</strong> declară <strong>267 răniți</strong> (<code>231+25+6+5=267</code> exact!), dar defalcarea militari/civili (<code>61 + 213</code>) dă <strong>274 ≠ 267 (+7)</strong>.</p>
+      <p><strong>4. OFF-1994 Partea IV — Otopeni (L782) &amp; București (L657):</strong> la Otopeni declară 49 morți (vs. 48 în OFF-2019), dar suma defalcării din aceeași frază (<code>1+36+2+2+1+9</code>) este <strong>51 ≠ 49</strong>; la L657 totalul național (1.104 morți / 3.352 răniți) e lipit eronat ca bilanț al Capitalei.</p>
+    </div>
+  </div>
+
+  <div class="refute-note">
+    <strong>Criteriu direct de infirmare (HIP-020):</strong> publicarea registrelor medico-legale nominale ale celor 480 de victime din București + Ilfov (IML Mina Minovici &amp; Spitalul Militar Central) care ar demonstra o pondere majoritară de proiectile străine/atipice și un profil temporal plat/crescător pe 24–25 dec. până la ora 14:50.
+  </div>
+</section>
+
+<footer>
+  <div class="footer-row">
+    <div>
+      <strong>Inițiativa de Cercetare Deschisă „Decembrie 1989”</strong> — Modul Special București (HIP-020) · Licență CC BY 4.0 / MIT · Audit verbatim: <code>audit_corpus.py</code> (0 erori)
+    </div>
+    <div>
+      <a href="index.html">&#8592; Atlasul Național (6 ipoteze)</a> &nbsp;·&nbsp;
+      <a href="working-paper/atlas-decembrie-1989-working-paper-v2.pdf" target="_blank">PDF v2.0 (14 p.)</a> &nbsp;·&nbsp;
+      <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank">Zenodo DOI</a>
+    </div>
+  </div>
+</footer>
+
+<div id="lightbox" onclick="if(event.target===this) closeLb()">
+  <button id="lb-close" onclick="closeLb()">Închide (Esc)</button>
+  <img src="figuri/fig9_anatomia_bucurestiului_480_hip020.png" alt="Figura 8 — Anatomia Bucureștiului (480 morți)"/>
+  <div id="lb-cap"><strong>Figura 8</strong> — Anatomia Bucureștiului (480 morți = 56,3% din RO): dispozitivul MApN, curba TVR (−89,2% pe 24 dec.), cele 4 focare și auditul N=40 vs. N=41.</div>
+</div>
+
+<script>
+const OFF19 = "https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#";
+const OBJS = [
+  {o:"Sediul MApN (Drumul Taberei)",z:"MApN / Drumul Taberei",m:2173,t:63,tab:49,ext:"Galați, Pitești, Buzău, Cernica",l:"L2766-L2771"},
+  {o:"Alte locuri (garnizoana București)",z:"Dispersat București",m:1594,t:0,tab:2,ext:"—",l:"L2833-L2834"},
+  {o:"Televiziunea Română (TVR)",z:"TVR / Dorobanti",m:1591,t:12,tab:0,ext:"Focșani, Popești, Târgoviște, Caracal, Câmpia Turzii, Medgidia",l:"L2778-L2781"},
+  {o:"Aeroportul Internațional Otopeni",z:"Otopeni / Baneasa",m:1174,t:14,tab:1,ext:"Râmnicu-Sărat, Otopeni, Boboc",l:"L2785-L2787"},
+  {o:"Sediul fostului CC al PCR",z:"Piata Palatului / CC",m:567,t:0,tab:10,ext:"—",l:"L2772-L2774"},
+  {o:"Școala Militară Securitate și Miliție Băneasa",z:"Otopeni / Baneasa",m:515,t:0,tab:0,ext:"—",l:"L2826-L2827"},
+  {o:"Radiodifuziunea Română",z:"Centru / Radio",m:476,t:1,tab:3,ext:"—",l:"L2790-L2791"},
+  {o:"Aeroportul Băneasa",z:"Otopeni / Baneasa",m:436,t:5,tab:3,ext:"—",l:"L2788-L2789"},
+  {o:"Piața și Sala Palatului",z:"Piata Palatului / CC",m:418,t:42,tab:3,ext:"Titu",l:"L2775-L2777"},
+  {o:"Comandamentul Apărării Antiaeriene (CAAT)",z:"Comandamente",m:390,t:0,tab:0,ext:"—",l:"L2801-L2803"},
+  {o:"Piața Victoriei",z:"TVR / Dorobanti",m:295,t:0,tab:9,ext:"—",l:"L2792-L2793"},
+  {o:"Palatul Telefoanelor",z:"Piata Palatului / CC",m:244,t:12,tab:8,ext:"—",l:"L2796-L2798"},
+  {o:"Comandamentul Infanteriei și Tancurilor (CIT)",z:"Comandamente",m:190,t:11,tab:0,ext:"Brașov, Giurgiu",l:"L2799-L2800"},
+  {o:"Palatul Primăverii",z:"TVR / Dorobanti",m:150,t:0,tab:0,ext:"—",l:"L2795"},
+  {o:"Centrul de Instrucție al Geniului",z:"Comandamente",m:140,t:0,tab:0,ext:"—",l:"L2804-L2805"},
+  {o:"Unitatea Specială R",z:"Comandamente",m:116,t:0,tab:0,ext:"—",l:"L2828-L2829"},
+  {o:"Palatul Cotroceni",z:"MApN / Drumul Taberei",m:96,t:0,tab:0,ext:"—",l:"L2794"},
+  {o:"Punct de comandă de rezervă al MI",z:"Comandamente",m:70,t:0,tab:0,ext:"—",l:"L2820-L2821"},
+  {o:"Depozitul Brănești",z:"Periferie / Depozite",m:55,t:0,tab:0,ext:"—",l:"L2830-L2831"},
+  {o:"Penitenciarul Jilava",z:"Periferie / Depozite",m:51,t:2,tab:5,ext:"—",l:"L2822-L2823"},
+  {o:"Comenduirea Garnizoanei",z:"Centru / Radio",m:43,t:0,tab:1,ext:"—",l:"L2806-L2807"},
+  {o:"Obiectivul Stejar",z:"Periferie / Depozite",m:43,t:0,tab:0,ext:"—",l:"L2825"},
+  {o:"Poliția Capitalei",z:"Piata Palatului / CC",m:35,t:0,tab:0,ext:"—",l:"L2819"},
+  {o:"Depozitul Măgurele",z:"Periferie / Depozite",m:31,t:0,tab:0,ext:"—",l:"L2811"},
+  {o:"Consiliul Popular Sector 4",z:"Dispersat București",m:31,t:0,tab:0,ext:"—",l:"L2816-L2817"},
+  {o:"Casa Centrală a Armatei",z:"Piata Palatului / CC",m:30,t:0,tab:0,ext:"—",l:"L2808"},
+  {o:"Depozitul Domnești",z:"Periferie / Depozite",m:21,t:0,tab:1,ext:"—",l:"L2814-L2815"},
+  {o:"Academia Militară",z:"MApN / Drumul Taberei",m:16,t:4,tab:0,ext:"Pantelimon",l:"L2809-L2810"},
+  {o:"Vila Postelnicu",z:"TVR / Dorobanti",m:16,t:0,tab:0,ext:"—",l:"L2824"},
+  {o:"Procuratura Militară",z:"Centru / Radio",m:13,t:0,tab:0,ext:"—",l:"L2818"},
+  {o:"Telegraful Central",z:"Piata Palatului / CC",m:12,t:0,tab:1,ext:"—",l:"L2832"}
+];
+let zFilter = 'ALL', sKey = 'm', sDir = -1;
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+function setZ(z, btn) {
+  zFilter = z;
+  document.querySelectorAll('#zone-chips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderObj();
+}
+function sortObj(k) {
+  if (sKey === k) sDir *= -1;
+  else { sKey = k; sDir = (k === 'o' || k === 'z') ? 1 : -1; }
+  renderObj();
+}
+function renderObj() {
+  const q = norm(document.getElementById('obj-q').value || '');
+  const list = OBJS.filter(r => {
+    if (zFilter === 'BLIND' && (r.t + r.tab) === 0) return false;
+    else if (zFilter === 'EXT' && r.ext === '—') return false;
+    else if (zFilter !== 'ALL' && zFilter !== 'BLIND' && zFilter !== 'EXT' && r.z !== zFilter) return false;
+    return !q || norm(r.o + ' ' + r.z + ' ' + r.ext).includes(q);
+  }).sort((a, b) => {
+    const va = a[sKey], vb = b[sKey];
+    return typeof va === 'string' ? va.localeCompare(vb, 'ro') * sDir : (va - vb) * sDir;
+  });
+
+  const sm = list.reduce((s, r) => s + r.m, 0);
+  const st = list.reduce((s, r) => s + r.t, 0);
+  const stab = list.reduce((s, r) => s + r.tab, 0);
+  document.getElementById('obj-summary').innerHTML =
+    `<span>Obiective: <strong>${list.length}</strong></span>` +
+    `<span>Militari: <strong>${sm.toLocaleString('ro-RO')}</strong></span>` +
+    `<span>Tancuri: <strong style="color:var(--burgundy);">${st}</strong></span>` +
+    `<span>TAB (sumă): <strong>${stab}</strong></span>`;
+
+  document.getElementById('obj-tbody').innerHTML = list.map(r => {
+    const pct = Math.min(100, (r.m / 2173) * 100);
+    const col = r.m >= 1000 ? 'var(--burgundy)' : (r.m >= 400 ? 'var(--oxford)' : '#9C968B');
+    return `<tr>
+      <td><strong>${r.o}</strong></td>
+      <td>${r.z}</td>
+      <td class="num"><span class="bar-cell"><span class="mini-bar-track"><span class="mini-bar-fill" style="width:${pct.toFixed(1)}%; background:${col};"></span></span><strong>${r.m.toLocaleString('ro-RO')}</strong></span></td>
+      <td class="num">${r.t > 0 ? `<strong style="color:var(--burgundy);">${r.t}</strong>` : '0'}</td>
+      <td class="num">${r.tab > 0 ? `<strong>${r.tab}</strong>` : '0'}</td>
+      <td style="font-size:12.2px; color:var(--ink-2);">${r.ext}</td>
+      <td><a class="src-ref" href="${OFF19}${r.l}" target="_blank">${r.l} &#8599;</a></td>
+    </tr>`;
+  }).join('');
+}
+
+function openLb() { document.getElementById('lightbox').classList.add('open'); }
+function closeLb() { document.getElementById('lightbox').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  document.getElementById('progress-bar').style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100) + '%';
+}, {passive: true});
+renderObj();
+</script>
+</body>
+</html>

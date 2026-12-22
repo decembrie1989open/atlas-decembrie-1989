@@ -5,6 +5,7 @@
 > **Inițiativa de Cercetare Deschisă „Decembrie 1989”** — proiect independent, non-partizan, open-data și open-code.  
 > **DOI permanent (Zenodo / CERN):** [https://doi.org/10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)  
 > **Site interactiv (6 ipoteze, 8 planșe 300 DPI, 42 județe, diagrame corpus & metodologie):** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)  
+> **Modul Special — Anatomia Bucureștiului (`480` morți, `31` obiective MApN, curba TVR):** [decembrie1989open.github.io/atlas-decembrie-1989/bucuresti.html](https://decembrie1989open.github.io/atlas-decembrie-1989/bucuresti.html)  
 > **Working Paper v2.0 complet (PDF, 14 pagini A4 — 6 ipoteze în 2 piloni, 8 planșe, Metodologie explicită, Anexe A–B):** [working-paper/atlas-decembrie-1989-working-paper-v2.pdf](working-paper/atlas-decembrie-1989-working-paper-v2.pdf)  
 > **Corpus texte oficiale (`38` documente `.txt` ~7,77 MB):** [texte/](texte/)  
 > **Date cantitative (`42` județe, CSV):** [date/dataset_42_judete_1989.csv](date/dataset_42_judete_1989.csv)  
@@ -63,16 +64,26 @@ Acest studiu testează **șase ipoteze verificabile și infirmabile** pe un corp
 
 ---
 
+### Modul Special Dedicat Capitalei — Anatomia Bucureștiului (`480` morți = `56,3%` din România) ([HIP-020](ipoteze/HIP-020-anatomia-bucurestiului-480-morti.md) · [Pagină interactivă](https://decembrie1989open.github.io/atlas-decembrie-1989/bucuresti.html))
+- **Supra-concentrare ilegală (`OFF-2019 L2766–2840`):** `11.032` militari, `166` tancuri și `108` TAB-uri din `15` garnizoane exterioare împotriva `Regulamentului Tc-3/1988` (`40,9%` din blindate la MApN; `75` blindate trimise spre Piața Palatului la `18:00` înainte de primul foc la `18:30`).
+- **Tripla ambuscadă fratricidă la MApN** (`Buzău 4M/7R`, `ATM 5M/8R`, `USLA Trosca 7M/2R = 43,75%` din morții DSS ai țării) + **Otopeni (`48` morți = `67,6%` din Ilfov)**.
+- **Curba TVR (`OFF-1994 P. IV L861`) × `M.O. nr. 2` (`T0`):** `86,5%` dintre răniții TVR (`231/267`) cad în primele `27` ore (`22–23 dec.`), prăbușindu-se cu **`−89,2%`** deja pe **`24 dec.`** (întărit de Ion Iliescu pe `25 dec.`: *„sînt în slăbire”*), înainte de execuția de la Târgoviște (`14:50`).
+- **Efectul de pârghie `N=40` vs. `N=41`:** includerea Capitalei umflă artificial `Pearson r` DSS (`0,313 → 0,974`), dar întărește toate testele pe ranguri (`Noduri 97,0%`, `Buletin p = 0,0004`, `URSS p = 0,0237`).
+
+![Figura 8 — Anatomia Bucureștiului (480 morți): dispozitivul MApN, curba TVR și efectul de pârghie](figuri/fig9_anatomia_bucurestiului_480_hip020.png)
+
+---
+
 ## Reproducerea independentă a calculelor, auditului și planșelor
 
 ```bash
 # 1. Rulează toate testele statistice (20.000 permutări exacte + 5 teste de sensibilitate):
 python3 scripturi/analyze_macro_hypotheses.py
 
-# 2. Verifică automat toate cele 75 de ancore verbatim publice (0 erori) pe cele 38 surse .txt:
+# 2. Verifică automat toate cele 94 de ancore verbatim publice (86 interne + 8 externe, 0 erori):
 python3 scripturi/audit_corpus.py
 
-# 3. Regenerează toate cele 8 planșe la 300 DPI (necesită Pillow / PIL + fonturi DejaVu):
+# 3. Regenerează toate cele 9 planșe editoriale la 300 DPI (necesită Pillow / PIL):
 python3 scripturi/generate_macro_figures.py
 ```
 
@@ -82,10 +93,11 @@ python3 scripturi/generate_macro_figures.py
 
 | Director / Fișier | Conținut |
 |---|---|
+| `bucuresti.html` | Modul separat interactiv **Anatomia Bucureștiului (`480` morți)** — tabel interactiv `31` obiective MApN, curba TVR, `4` focare, audit `N=40 vs N=41` |
 | `working-paper/` | *Working Paper v2.0* (PDF 14 pagini A4 + Markdown: 6 ipoteze în 2 piloni, 8 planșe, Metodologie explicită, Anexe A–B) |
 | `texte/` | Cele `38` de documente oficiale complete (`.txt`, ~7,77 MB — incl. OCR complet `13/13` vol. SRI, Senat `1994`, Parchet `2019`, `6` hotărâri CEDO, CSJ `1999`, Tismăneanu) + `README.md` cu linkurile directe ale celor `4` arhive externe |
-| `figuri/` | Cele `8` planșe originale la 300 DPI (`PNG`, `CC BY 4.0`) |
-| `ipoteze/` | Cele `11` fișe detaliate (`HIP-003`, `005`, `007`, `010`–`013`, `016`–`019`) cu protocolul celor 5 filtre și ancore verbatim |
-| `date/` | `dataset_42_judete_1989.csv`, geometria `rou_adm1.geojson` și `ATRIBUIRE_SI_SURSE.md` |
+| `figuri/` | Cele `9` planșe editoriale la 300 DPI (`PNG`, `CC BY 4.0`, incl. `fig9` Modul Special București) |
+| `ipoteze/` | Cele `12` fișe detaliate (`HIP-003`, `005`, `007`, `010`–`013`, `016`–`020`) cu protocolul celor 5 filtre și `94` ancore verbatim publice (`0` erori) |
+| `date/` | `dataset_42_judete_1989.csv`, `dataset_bucuresti_dispozitiv_1989.csv` (`31` obiective MApN), geometria `rou_adm1.geojson` și `ATRIBUIRE_SI_SURSE.md` |
 | `scripturi/` | `analyze_macro_hypotheses.py`, `audit_corpus.py`, `generate_macro_figures.py` (`MIT`) |
 | `extractii/` | Extracțiile atomice verbatim `EX-93`–`EX-100` (`PILOT-05`) |
