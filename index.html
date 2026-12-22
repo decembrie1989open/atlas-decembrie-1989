@@ -941,7 +941,271 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
 }
 #lightbox-bar a { color: #93C5FD; font-weight: 600; text-decoration: none; }
 
+/* Visual Corpus & Methodology Analytics Studio */
+.viz-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.viz-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+}
+.viz-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.viz-head h3 {
+  margin: 0;
+  font-size: 15.6px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.28;
+}
+.viz-sub {
+  font-size: 12.4px;
+  color: var(--muted);
+  margin: 3px 0 0;
+}
+.viz-toggle {
+  display: inline-flex;
+  background: #F1F5F9;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+.viz-toggle button {
+  border: none;
+  background: transparent;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 11.4px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.viz-toggle button.active {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+.donut-wrap {
+  position: relative;
+  width: 214px;
+  height: 214px;
+  margin: 4px auto 14px;
+}
+.donut-wrap svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.donut-slice {
+  cursor: pointer;
+  transition: stroke-width 0.16s ease, opacity 0.16s ease;
+}
+.donut-slice.dim { opacity: 0.35; }
+.donut-slice.hot { stroke-width: 36 !important; }
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  padding: 0 36px;
+}
+.donut-big {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+}
+.donut-lbl {
+  font-size: 11.6px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-top: 3px;
+  line-height: 1.25;
+}
+.donut-meta {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.viz-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.viz-legend li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.2px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.viz-legend li:hover, .viz-legend li.hot {
+  background: #EFF6FF;
+}
+.leg-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--ink);
+}
+.leg-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.leg-val {
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hip-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+.hip-bar-item .hb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.4px;
+  margin-bottom: 4px;
+}
+.hip-bar-item .hb-top strong { color: var(--navy); }
+.hip-bar-item .hb-top span { color: var(--muted); font-size: 11.4px; }
+.hb-track {
+  display: flex;
+  width: 100%;
+  height: 19px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #E2E8F0;
+}
+.hb-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.6px;
+  font-weight: 700;
+  color: #FFFFFF;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+.hb-note {
+  font-size: 11.4px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+  line-height: 1.38;
+}
+.density-box {
+  margin-top: auto;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--teal);
+  border-radius: 9px;
+  padding: 11px 13px;
+  font-size: 12.4px;
+  color: var(--ink-soft);
+  line-height: 1.48;
+}
+.density-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin-top: 8px;
+}
+.d-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+}
+.d-row strong { font-variant-numeric: tabular-nums; color: var(--navy); }
+
+/* 5-Stage Visual Methodology Pipeline Strip */
+.pipeline-strip {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.pipe-step {
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent);
+  border-radius: 11px;
+  padding: 13px 15px;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  text-align: left;
+}
+.pipe-step:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+}
+.pipe-num {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-bottom: 7px;
+}
+.pipe-step h4 {
+  margin: 0 0 5px;
+  font-size: 13.6px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+}
+.pipe-step p {
+  margin: 0;
+  font-size: 12.2px;
+  color: var(--ink-soft);
+  line-height: 1.44;
+}
+
 /* Responsive Breakpoints */
+@media (max-width: 1240px) {
+  .viz-grid { grid-template-columns: 1fr; }
+  .pipeline-strip { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+}
 @media (max-width: 1140px) {
   .hero-grid, .spread, .spread.reverse { grid-template-columns: 1fr; }
   .spread.reverse .spread-fig, .spread.reverse .spread-copy { order: initial; }
@@ -1259,19 +1523,155 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
 <section id="metodologie" class="band alt">
   <div class="band-header">
     <div>
-      <div class="eyebrow">Secțiunea 7 &amp; Anexe A–B &nbsp;•&nbsp; Metodologie explicită (Working Paper v1.2)</div>
-      <h2 class="serif">Cum au fost extrase și verificate ipotezele: arhitectură, surse, statistică și bibliografie</h2>
+      <div class="eyebrow">Secțiunea 7 &amp; Anexe A–B &nbsp;•&nbsp; Metodologie explicită &amp; Analiza Corpusului (Working Paper v1.2)</div>
+      <h2 class="serif">Cum au fost extrase și verificate ipotezele: structura corpusului, contribuția surselor și metoda</h2>
     </div>
     <a class="band-link" href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">📄 Citește Secț. 7 completă în PDF (13 pag.) ↗</a>
   </div>
 
-  <div class="tab-bar">
-    <button class="tab-btn active" onclick="openTab('t-arch', this)">1. Arhitectură &amp; Figura 5</button>
-    <button class="tab-btn" onclick="openTab('t-sources', this)">2. Surse: 74,2% non-SRI vs. 25,8% SRI</button>
-    <button class="tab-btn" onclick="openTab('t-stats', this)">3. Procedee statistice &amp; 5 Teste sensibilitate</button>
-    <button class="tab-btn" onclick="openTab('t-filter5', this)">4. Filtrul 5 &amp; Amenințări la validitate</button>
-    <button class="tab-btn" onclick="openTab('t-abbr', this)">5. Index abrevieri (40)</button>
-    <button class="tab-btn" onclick="openTab('t-bib', this)">6. Lista completă a celor 42 surse</button>
+  <!-- 3-PANEL VISUAL CORPUS & CONTRIBUTION ANALYTICS DASHBOARD -->
+  <div class="viz-grid">
+    <!-- CHART 1: Corpus Volume Donut -->
+    <div class="viz-card">
+      <div class="viz-head">
+        <div>
+          <h3>1. Structura corpusului (volum de text)</h3>
+          <p class="viz-sub">1.203.350 cuvinte • 42 surse (74,2% non-SRI) • Treci cursorul peste felii</p>
+        </div>
+      </div>
+      <div class="donut-wrap">
+        <svg id="donut-vol-svg" viewBox="0 0 220 220" aria-label="Grafic circular: structura corpusului pe familii de surse"></svg>
+        <div class="donut-center" id="donut-vol-center">
+          <div class="donut-big">74,2%</div>
+          <div class="donut-lbl">Surse non-SRI</div>
+          <div class="donut-meta">1.203.350 cuv. / 42 surse</div>
+        </div>
+      </div>
+      <ul class="viz-legend" id="donut-vol-legend"></ul>
+    </div>
+
+    <!-- CHART 2: Hypothesis Extraction Contribution Donut (2-mode toggle) -->
+    <div class="viz-card">
+      <div class="viz-head">
+        <div>
+          <h3>2. Contribuția textelor la extragerea ipotezelor</h3>
+          <p class="viz-sub" id="contrib-sub">139 ancore verbatim auditate (HIP-001–019) • 82,0% non-SRI</p>
+        </div>
+        <div class="viz-toggle">
+          <button id="btn-mode-all" class="active" onclick="setContribMode('all')">19 ipoteze (139)</button>
+          <button id="btn-mode-macro" onclick="setContribMode('macro')">4 macro (24)</button>
+        </div>
+      </div>
+      <div class="donut-wrap">
+        <svg id="donut-contrib-svg" viewBox="0 0 220 220" aria-label="Grafic circular: contribuția familiilor de surse la extragerea ipotezelor"></svg>
+        <div class="donut-center" id="donut-contrib-center">
+          <div class="donut-big">82,0%</div>
+          <div class="donut-lbl">Ancore non-SRI</div>
+          <div class="donut-meta">114 / 139 ancore verbatim</div>
+        </div>
+      </div>
+      <ul class="viz-legend" id="donut-contrib-legend"></ul>
+    </div>
+
+    <!-- CHART 3: Per-Hypothesis Contribution Matrix & Information Density -->
+    <div class="viz-card">
+      <div class="viz-head">
+        <div>
+          <h3>3. Aportul surselor pe fiecare macro-ipoteză</h3>
+          <p class="viz-sub">Triangularea T0/T2/T3 vs. T1 (aceeași codificare cromatică ca în diagramele 1–2)</p>
+        </div>
+      </div>
+      <div class="hip-bar-list">
+        <div class="hip-bar-item">
+          <div class="hb-top"><strong>HIP-016 • Harta 42 jud. &amp; URSS</strong><span>Victime: 100% Parchet 2019</span></div>
+          <div class="hb-track">
+            <div class="hb-seg" style="width:45%; background:#DC2626;" title="Parchet Militar 2019: toate cifrele de victime (853 morți / 2.157 răniți)">Parchet 2019</div>
+            <div class="hb-seg" style="width:25%; background:#1D4ED8;" title="Comisia Senatorială 1994: noduri militare și înarmare civilă">Senat 1994</div>
+            <div class="hb-seg" style="width:30%; background:#D97706;" title="SRI Vol. 9 (efective DSS) & Vol. 2–3 (ardere arhive)">SRI (control DSS)</div>
+          </div>
+          <div class="hb-note">Parchetul (T3) dă <strong>100% din victime</strong>; SRI (T1) oferă doar variabilele de control (efective DSS &amp; ardere arhive).</div>
+        </div>
+
+        <div class="hip-bar-item">
+          <div class="hb-top"><strong>HIP-017 • Orbirea din 23 dec.</strong><span>8 Senat (67%) • 4 SRI (33%)</span></div>
+          <div class="hb-track">
+            <div class="hb-seg" style="width:66.7%; background:#1D4ED8;" title="Comisia Senatorială Partea VII: 8 ancore (ordinul Pintilie–Gușă–Stănculescu, 28 rachete, scântei Turda/Reșița/Arad)">Senat 1994 (67%)</div>
+            <div class="hb-seg" style="width:33.3%; background:#D97706;" title="SRI Vol. 4, 5, 7: 4 ancore de sincronizare pe 23 dec. (Unitatea R, Brăila, Gorj, Reșița)">SRI coroborare (33%)</div>
+          </div>
+          <div class="hb-note">Ordinul tăierii telefoanelor, cascadele radar și toate 3 scânteile vin din <strong>Senat T2</strong>; SRI confirmă sincronizarea.</div>
+        </div>
+
+        <div class="hip-bar-item">
+          <div class="hb-top"><strong>HIP-018 • Două revoluții decuplate</strong><span><strong style="color:#15803D;">100% NON-SRI</strong> (0% T1)</span></div>
+          <div class="hb-track">
+            <div class="hb-seg" style="width:75%; background:#1D4ED8;" title="Comisia Senatorială 1994: 3 ancore + bilanț Faza 1 (16–21 dec.)">Senat 1994 (75%)</div>
+            <div class="hb-seg" style="width:25%; background:#DC2626;" title="Parchet Militar 2019: bilanț Faza 2 (22–27 dec.)">Parchet 2019 (25%)</div>
+          </div>
+          <div class="hb-note">Construită <strong>exclusiv din surse parlamentare și judiciare</strong> (zero documente SRI utilizate).</div>
+        </div>
+
+        <div class="hip-bar-item">
+          <div class="hb-top"><strong>HIP-019 • Anatomia păcii (C1–C4)</strong><span>Senat + CEDO + Parchet • SRI (GL/PH)</span></div>
+          <div class="hb-track">
+            <div class="hb-seg" style="width:55%; background:#1D4ED8;" title="Comisia Senatorială: Brăila, Brașov, Cluj-Napoca, Turda">Senat 1994</div>
+            <div class="hb-seg" style="width:17%; background:#15803D;" title="CEDO 2011: balistica Brașov (310.559 cartușe)">CEDO</div>
+            <div class="hb-seg" style="width:28%; background:#D97706;" title="SRI Vol. 2 & Vol. 7: proceduri interne Galați și Prahova (cu avertisment bias T1)">SRI (GL/PH)</div>
+          </div>
+          <div class="hb-note">Orașele sângeroase + balistica vin din <strong>Senat/CEDO/Parchet</strong>; procedurile pașnice din Galați/Prahova din SRI (semnalat T1).</div>
+        </div>
+      </div>
+
+      <div class="density-box">
+        <strong>🔍 Paradoxul densității informaționale (% ancore ÷ % cuvinte):</strong><br/>
+        Documentele primare T0 (1989), arhivele externe și Parchetul 2019 au doar <strong>9,1%</strong> din cuvinte, dar generează <strong>35,3%</strong> din ancorele empirice (de <strong>3,9×</strong> mai dense). Invers, Raportul Tismăneanu are <strong>34,8%</strong> din cuvinte, dar doar <strong>0,7%</strong> ancore (rol de cadru istoric general).
+        <div class="density-bars">
+          <div class="d-row"><span>Primare 1989 (T0)</span><strong>6,1×</strong></div>
+          <div class="d-row"><span>Arhive SUA/URSS/UK</span><strong>4,1×</strong></div>
+          <div class="d-row"><span>Curtea Supremă 1999</span><strong>3,2×</strong></div>
+          <div class="d-row"><span>Parchet Militar 2019</span><strong>3,0×</strong></div>
+          <div class="d-row"><span>Senat 1994 (9 vol.)</span><strong>1,5×</strong></div>
+          <div class="d-row"><span>Fond SRI 11408 (T1)</span><strong>0,7×</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-STAGE INTERACTIVE METHODOLOGY PIPELINE STRIP -->
+  <div class="pipeline-strip">
+    <button class="pipe-step" onclick="jumpToTab('t-bib')">
+      <span class="pipe-num">ETAPA 01</span>
+      <h4>Ingestie, OCR &amp; SQLite FTS5</h4>
+      <p>42 surse (74,2% text digital nativ + OCR 13 vol. SRI), 141.302 linii indexate determinist și stratificate temporal T0–T3.</p>
+    </button>
+    <button class="pipe-step" onclick="jumpToTab('t-arch')">
+      <span class="pipe-num">ETAPA 02</span>
+      <h4>Abducție LLM transversală</h4>
+      <p>Citire cross-document pe 1,2M cuvinte (RO/EN/FR); filtrarea ipotezelor locale (HIP-001..015) către 4 legi structurale.</p>
+    </button>
+    <button class="pipe-step" onclick="jumpToTab('t-sources')">
+      <span class="pipe-num">ETAPA 03</span>
+      <h4>Audit verbatim (0 erori)</h4>
+      <p><code>audit_corpus.py</code> verifică NFKD toate cele 139 ancore direct în surse; tabelele scanate Vol. 9 verificate vizual.</p>
+    </button>
+    <button class="pipe-step" onclick="jumpToTab('t-stats')">
+      <span class="pipe-num">ETAPA 04</span>
+      <h4>Statistică exactă &amp; Sensibilitate</h4>
+      <p>20.000 permutări bilaterale (<code>seed=42</code>), Mann-Whitney <code>p_rank</code>, Pearson <em>r</em> vs. Spearman <em>rho</em> + 5 teste robustețe.</p>
+    </button>
+    <button class="pipe-step" onclick="jumpToTab('t-filter5')">
+      <span class="pipe-num">ETAPA 05</span>
+      <h4>Protocolul celor 5 Filtre</h4>
+      <p>Testare contra-ipoteze, bias T1, limite asumate și Filtrul 5 (<em>Literature Gap Check</em>) copyright-safe în 2 paliere.</p>
+    </button>
+  </div>
+
+  <div class="tab-bar" id="metod-tabs">
+    <button class="tab-btn active" data-tab="t-arch" onclick="openTab('t-arch', this)">1. Arhitectură &amp; Figura 5</button>
+    <button class="tab-btn" data-tab="t-sources" onclick="openTab('t-sources', this)">2. Surse: 74,2% non-SRI vs. 25,8% SRI</button>
+    <button class="tab-btn" data-tab="t-stats" onclick="openTab('t-stats', this)">3. Procedee statistice &amp; 5 Teste sensibilitate</button>
+    <button class="tab-btn" data-tab="t-filter5" onclick="openTab('t-filter5', this)">4. Filtrul 5 &amp; Amenințări la validitate</button>
+    <button class="tab-btn" data-tab="t-abbr" onclick="openTab('t-abbr', this)">5. Index abrevieri (40)</button>
+    <button class="tab-btn" data-tab="t-bib" onclick="openTab('t-bib', this)">6. Lista completă a celor 42 surse</button>
   </div>
 
   <!-- TAB 1: Architecture & Fig 5 -->
@@ -1801,6 +2201,115 @@ function renderBib() {
 renderTable();
 renderAbbr();
 renderBib();
+
+/* Interactive SVG Donut Charts (Linked Brushing: Corpus Volume vs. Hypothesis Extraction Contribution) */
+const FAMILIES = [
+  {id:"tismaneanu", label:"Comisia Tismăneanu 2006 (T3)", short:"Tismăneanu 2006", color:"#94A3B8", docs:1, words:418830, allA:1, macroA:0},
+  {id:"sri",        label:"Fond SRI 11408 (T1, 13 vol.)",  short:"Fond SRI 11408",  color:"#D97706", docs:13, words:310090, allA:25, macroA:6},
+  {id:"senat",      label:"Comisia Senatorială 1994 (T2)", short:"Senat 1994",      color:"#1D4ED8", docs:9, words:307500, allA:54, macroA:16},
+  {id:"parchet",    label:"Parchetul Militar 2019 (T3)",   short:"Parchet 2019",    color:"#DC2626", docs:1, words:55759,  allA:19, macroA:2},
+  {id:"cedo",       label:"Hotărâri CEDO (T3, 6 cauze)",   short:"CEDO (6 cauze)",  color:"#15803D", docs:6, words:49724,  allA:7,  macroA:0},
+  {id:"arhive",     label:"Arhive SUA/URSS/UK (T0/T2)",    short:"Arhive externe",  color:"#7C3AED", docs:4, words:31968,  allA:15, macroA:0},
+  {id:"primare",    label:"Documente primare 1989 (T0)",   short:"Primare 1989 T0", color:"#0F766E", docs:7, words:21248,  allA:15, macroA:0},
+  {id:"csj",        label:"Curtea Supremă 1999 (T2)",      short:"CSJ 1999",        color:"#0284C7", docs:1, words:8231,   allA:3,  macroA:0}
+];
+const TOT_WORDS = FAMILIES.reduce((s, f) => s + f.words, 0);
+let contribMode = 'all';
+let volDefaultHtml = '', conDefaultHtml = '';
+
+function buildDonut(svgId, legendId, items, totalVal, unitLabel) {
+  const R = 76, C = 2 * Math.PI * R;
+  const svg = document.getElementById(svgId);
+  let off = 0;
+  svg.innerHTML = items.map(it => {
+    const frac = it.val / totalVal;
+    const seg = Math.max(1.5, frac * C - 1.2);
+    const el = `<circle class="donut-slice" data-fid="${it.id}" cx="110" cy="110" r="${R}" fill="none" stroke="${it.color}" stroke-width="29" stroke-dasharray="${seg.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 110 110)"/>`;
+    off += frac * C;
+    return el;
+  }).join('');
+
+  const ul = document.getElementById(legendId);
+  ul.innerHTML = items.map(it => {
+    const pct = (100 * it.val / totalVal).toFixed(1).replace('.', ',');
+    return `<li data-fid="${it.id}">
+      <span class="leg-left"><span class="leg-dot" style="background:${it.color};"></span><span>${it.label}</span></span>
+      <span class="leg-val">${pct}% <span style="color:#64748B; font-weight:500;">(${it.val.toLocaleString('ro-RO')} ${unitLabel})</span></span>
+    </li>`;
+  }).join('');
+
+  const bindHover = el => {
+    const fid = el.dataset.fid;
+    el.addEventListener('mouseenter', () => highlightFamily(fid));
+    el.addEventListener('mouseleave', () => highlightFamily(null));
+  };
+  svg.querySelectorAll('.donut-slice').forEach(bindHover);
+  ul.querySelectorAll('li').forEach(bindHover);
+}
+
+function highlightFamily(fid) {
+  document.querySelectorAll('.donut-slice').forEach(s => {
+    s.classList.toggle('hot', fid !== null && s.dataset.fid === fid);
+    s.classList.toggle('dim', fid !== null && s.dataset.fid !== fid);
+  });
+  document.querySelectorAll('.viz-legend li').forEach(li => {
+    li.classList.toggle('hot', fid !== null && li.dataset.fid === fid);
+  });
+  const volC = document.getElementById('donut-vol-center');
+  const conC = document.getElementById('donut-contrib-center');
+  if (!fid) {
+    volC.innerHTML = volDefaultHtml;
+    conC.innerHTML = conDefaultHtml;
+    return;
+  }
+  const f = FAMILIES.find(x => x.id === fid);
+  if (!f) return;
+  const wPct = (100 * f.words / TOT_WORDS).toFixed(1).replace('.', ',');
+  volC.innerHTML = `<div class="donut-big" style="color:${f.color};">${wPct}%</div><div class="donut-lbl">${f.short}</div><div class="donut-meta">${f.words.toLocaleString('ro-RO')} cuv. (${f.docs} ${f.docs===1?'sursă':'surse'})</div>`;
+
+  const totA = contribMode === 'all' ? 139 : 24;
+  const valA = contribMode === 'all' ? f.allA : f.macroA;
+  const aPct = (100 * valA / totA).toFixed(1).replace('.', ',');
+  const dens = contribMode === 'all' ? ((valA / totA) / (f.words / TOT_WORDS)).toFixed(1).replace('.', ',') + '× densitate' : (valA ? `${valA}/${totA} ancore macro` : 'Context / balistică');
+  conC.innerHTML = `<div class="donut-big" style="color:${f.color};">${aPct}%</div><div class="donut-lbl">${f.short}</div><div class="donut-meta">${valA} ancore • ${dens}</div>`;
+}
+
+function renderDonuts() {
+  const volItems = FAMILIES.map(f => ({...f, val: f.words}));
+  volDefaultHtml = `<div class="donut-big">74,2%</div><div class="donut-lbl">Surse non-SRI</div><div class="donut-meta">1.203.350 cuv. / 42 surse</div>`;
+  buildDonut('donut-vol-svg', 'donut-vol-legend', volItems, TOT_WORDS, 'cuv.');
+
+  const isAll = contribMode === 'all';
+  const totA = isAll ? 139 : 24;
+  const conItems = FAMILIES
+    .map(f => ({...f, val: isAll ? f.allA : f.macroA}))
+    .filter(f => f.val > 0)
+    .sort((a, b) => b.val - a.val);
+  conDefaultHtml = isAll
+    ? `<div class="donut-big" style="color:#15803D;">82,0%</div><div class="donut-lbl">Ancore non-SRI</div><div class="donut-meta">114 / 139 ancore verbatim</div>`
+    : `<div class="donut-big" style="color:#15803D;">75,0%</div><div class="donut-lbl">Ancore non-SRI</div><div class="donut-meta">18 / 24 ancore (+100% victime)</div>`;
+  document.getElementById('contrib-sub').textContent = isAll
+    ? '139 ancore verbatim auditate (HIP-001–019) • 82,0% non-SRI'
+    : '24 ancore verbatim (HIP-016–019) • 75,0% non-SRI (+100% cifre victime Parchet)';
+  buildDonut('donut-contrib-svg', 'donut-contrib-legend', conItems, totA, 'anc.');
+  highlightFamily(null);
+}
+
+function setContribMode(mode) {
+  contribMode = mode;
+  document.getElementById('btn-mode-all').classList.toggle('active', mode === 'all');
+  document.getElementById('btn-mode-macro').classList.toggle('active', mode === 'macro');
+  renderDonuts();
+}
+
+function jumpToTab(tabId) {
+  const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+  if (btn) openTab(tabId, btn);
+  const bar = document.getElementById('metod-tabs');
+  if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+renderDonuts();
 
 /* Scroll-spy active nav highlight */
 const spyLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
