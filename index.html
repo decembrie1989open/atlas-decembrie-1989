@@ -5,461 +5,438 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="Working Paper v1.2: Patru macro-ipoteze structurale despre violența și pacea din Decembrie 1989 — test cantitativ deschis pe toate cele 42 de județe și 42 de surse publice (1,2M cuvinte)."/>
 <meta name="author" content="Inițiativa de Cercetare Deschisă Decembrie 1989"/>
-<meta property="og:title" content="Atlasul cantitativ al violenței și al păcii din Decembrie 1989 (Working Paper v1.2)"/>
-<meta property="og:description" content="Test statistic deschis pe cele 42 de județe (74,2% surse non-SRI + 13/13 vol. SRI, 5 figuri 300 DPI, tabel interactiv și cod Python reproductibil)."/>
-<meta property="og:image" content="https://decembrie1989open.github.io/atlas-decembrie-1989/figuri/fig1_harta_romania_hip016.png"/>
+<meta property="og:title" content="Atlasul cantitativ al violenței și al păcii din Decembrie 1989 — Working Paper v1.2"/>
+<meta property="og:description" content="Test statistic deschis pe cele 42 de județe (74,2% surse non-SRI + 13/13 vol. SRI, 5 planșe 300 DPI, 38 texte oficiale, tabel interactiv și cod Python reproductibil)."/>
+<meta property="og:image" content="https://decembrie1989open.github.io/atlas-decembrie-1989/figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png"/>
 <meta property="og:type" content="article"/>
 <title>Atlasul cantitativ al Decembrie 1989 — Working Paper v1.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
 :root {
-  --bg: #F8FAFC;
-  --surface: #FFFFFF;
-  --surface-alt: #F1F5F9;
-  --navy-deep: #071323;
-  --navy: #0F233F;
-  --navy-mid: #163A63;
-  --accent: #1D4ED8;
-  --accent-soft: #EFF6FF;
-  --crimson: #B91C1C;
-  --crimson-bright: #DC2626;
-  --crimson-soft: #FEF2F2;
-  --emerald: #15803D;
-  --emerald-soft: #F0FDF4;
-  --amber: #B45309;
-  --amber-soft: #FFFBEB;
-  --teal: #0F766E;
-  --teal-soft: #F0FDFA;
-  --ink: #0F172A;
-  --ink-soft: #334155;
-  --muted: #64748B;
-  --border: #E2E8F0;
-  --border-strong: #CBD5E1;
-  --gutter: clamp(18px, 3vw, 56px);
-  --radius: 14px;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 8px 28px -6px rgba(15, 23, 42, 0.09);
-  --shadow-lg: 0 20px 50px -12px rgba(7, 19, 35, 0.28);
+  --paper: #FAF9F6;
+  --white: #FFFFFF;
+  --stone: #F3F0EA;
+  --stone-deep: #EAE5DC;
+  --ink: #16181D;
+  --ink-2: #3A3F4B;
+  --muted: #666C7A;
+  --rule: #DDD8CE;
+  --rule-strong: #C5BEB2;
+  --burgundy: #8B1E24;
+  --burgundy-soft: #FBF3F3;
+  --oxford: #1D3557;
+  --oxford-soft: #F1F5F9;
+  --forest: #245B43;
+  --forest-soft: #F1F8F4;
+  --ochre: #9A6318;
+  --ochre-soft: #FCF8F0;
+  --petrol: #1B5E6E;
+  --gutter: clamp(20px, 3.4vw, 64px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ink);
-  background: var(--bg);
-  line-height: 1.62;
-  font-size: 15.5px;
+  background: var(--paper);
+  line-height: 1.66;
+  font-size: 15px;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-.serif { font-family: "Newsreader", Georgia, "Noto Serif", serif; }
+.serif { font-family: "Newsreader", Georgia, "Times New Roman", serif; }
 .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ico {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  vertical-align: -2px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ico-sm { width: 12px; height: 12px; vertical-align: -1.5px; }
 
-/* Reading Progress Bar */
+/* Hairline reading progress indicator */
 #progress-bar {
   position: fixed;
   top: 0;
   left: 0;
-  height: 3px;
+  height: 2px;
   width: 0%;
-  background: linear-gradient(90deg, #DC2626, #F59E0B, #3B82F6);
+  background: var(--burgundy);
   z-index: 200;
   transition: width 0.08s linear;
 }
 
-/* Sticky Full-Width Glass Nav */
+/* Editorial Masthead Navigation */
 nav.topbar {
   position: sticky;
   top: 0;
   z-index: 100;
   width: 100%;
-  background: rgba(7, 19, 35, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(250, 249, 246, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
 }
 .nav-wrap {
   width: 100%;
-  padding: 11px var(--gutter);
+  padding: 12px var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
 }
 .brand {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
-  color: #FFFFFF;
+  color: var(--ink);
   text-decoration: none;
-  font-weight: 800;
-  font-size: 14px;
-  letter-spacing: 0.4px;
   white-space: nowrap;
 }
-.brand-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #EF4444;
-  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.22);
+.brand-title {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 700;
+  font-size: 16.5px;
+  letter-spacing: -0.01em;
 }
 .brand-ver {
+  font-family: "JetBrains Mono", monospace;
   font-size: 11px;
-  font-weight: 600;
-  color: #93C5FD;
-  background: rgba(59, 130, 246, 0.18);
-  border: 1px solid rgba(147, 197, 253, 0.25);
-  padding: 2px 7px;
-  border-radius: 999px;
+  color: var(--muted);
+  border-left: 1px solid var(--rule-strong);
+  padding-left: 10px;
 }
 .nav-links {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
 }
 .nav-links a {
-  color: #CBD5E1;
+  color: var(--ink-2);
   text-decoration: none;
-  font-size: 13px;
+  font-size: 12.8px;
   font-weight: 500;
-  padding: 6px 11px;
-  border-radius: 8px;
-  transition: background 0.15s, color 0.15s;
+  padding: 5px 10px;
+  border-radius: 3px;
+  transition: color 0.14s, background 0.14s;
 }
-.nav-links a:hover, .nav-links a.active {
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.1);
+.nav-links a:hover { color: var(--ink); background: var(--stone); }
+.nav-links a.active {
+  color: var(--burgundy);
+  font-weight: 600;
+  background: var(--burgundy-soft);
 }
 .nav-cta {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #DC2626;
-  color: #FFFFFF !important;
-  font-weight: 700 !important;
-  padding: 7px 14px !important;
-  border-radius: 8px;
-  font-size: 12.8px !important;
+  margin-left: 6px;
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  font-weight: 500 !important;
+  padding: 6px 12px !important;
+  border-radius: 3px;
+  font-size: 12.4px !important;
   white-space: nowrap;
 }
-.nav-cta:hover { background: #B91C1C !important; }
+.nav-cta:hover { background: var(--burgundy) !important; color: #FFFFFF !important; }
 
-/* Full-Bleed Atmospheric Hero */
+/* Editorial Frontispiece Hero */
 header.hero {
-  position: relative;
   width: 100%;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.22), transparent 44%),
-    radial-gradient(circle at 12% 85%, rgba(220, 38, 38, 0.18), transparent 42%),
-    linear-gradient(135deg, #06101E 0%, #0D223D 52%, #133158 100%);
-  color: #FFFFFF;
-  padding: clamp(34px, 4.5vw, 62px) var(--gutter) clamp(32px, 4vw, 52px);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-}
-header.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-  background-size: 44px 44px;
-  pointer-events: none;
+  background: var(--white);
+  border-bottom: 1px solid var(--rule);
+  padding: clamp(32px, 4.2vw, 58px) var(--gutter) clamp(32px, 3.8vw, 52px);
 }
 .hero-grid {
-  position: relative;
-  z-index: 1;
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(340px, 0.95fr);
-  gap: clamp(24px, 3.5vw, 54px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.22fr) minmax(360px, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
 }
-.hero-pill-row {
+.hero-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-.hero-pill {
-  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 10px;
+  font-size: 11.4px;
   font-weight: 600;
-  color: #E2E8F0;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 5px 11px;
-  border-radius: 999px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.hero-meta .sep { color: var(--rule-strong); }
+.hero-meta a {
+  color: var(--oxford);
   text-decoration: none;
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 11.6px;
 }
-.hero-pill.doi {
-  color: #FDE68A;
-  border-color: rgba(253, 230, 138, 0.35);
-  background: rgba(245, 158, 11, 0.12);
-}
-.hero-pill.doi:hover { background: rgba(245, 158, 11, 0.22); }
+.hero-meta a:hover { text-decoration: underline; }
 header.hero h1 {
-  margin: 0 0 16px;
-  font-size: clamp(28px, 3.6vw, 50px);
-  line-height: 1.09;
-  font-weight: 700;
+  margin: 0 0 18px;
+  font-size: clamp(30px, 3.5vw, 48px);
+  line-height: 1.1;
+  font-weight: 600;
   letter-spacing: -0.02em;
-  color: #FFFFFF;
+  color: var(--ink);
 }
 .hero-lead {
-  margin: 0 0 24px;
-  font-size: clamp(15px, 1.25vw, 18px);
-  line-height: 1.58;
-  color: #CBD5E1;
-  max-width: 78ch;
+  margin: 0 0 26px;
+  font-size: clamp(15.2px, 1.18vw, 17px);
+  line-height: 1.68;
+  color: var(--ink-2);
+  max-width: 72ch;
 }
-.hero-lead strong { color: #FFFFFF; }
+.hero-lead strong { color: var(--ink); font-weight: 600; }
 .cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 11px;
+  gap: 10px;
 }
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 20px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 700;
+  gap: 7px;
+  padding: 10px 17px;
+  border-radius: 3px;
+  font-size: 13.4px;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  border: 1px solid transparent;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+  border: 1px solid var(--rule-strong);
+  background: var(--white);
+  color: var(--ink);
+  transition: background 0.14s, border-color 0.14s, color 0.14s;
 }
-.btn:hover { transform: translateY(-2px); }
+.btn:hover { background: var(--stone); border-color: var(--ink); }
 .btn-primary {
-  background: linear-gradient(180deg, #EF4444 0%, #DC2626 100%);
-  color: #FFFFFF;
-  box-shadow: 0 8px 20px -4px rgba(220, 38, 38, 0.48);
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
 }
-.btn-primary:hover { background: linear-gradient(180deg, #DC2626 0%, #B91C1C 100%); }
-.btn-light {
-  background: #FFFFFF;
-  color: var(--navy);
-  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.3);
-}
-.btn-light:hover { background: #EFF6FF; }
-.btn-glass {
-  background: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.24);
-}
-.btn-glass:hover { background: rgba(255, 255, 255, 0.16); }
+.btn-primary:hover { background: var(--burgundy); border-color: var(--burgundy); color: #FFFFFF; }
 
-/* Hero Right Interactive Preview Card */
-.hero-visual {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 16px;
+/* Frontispiece Plate Viewer */
+.hero-plate {
+  background: var(--paper);
+  border: 1px solid var(--rule);
   padding: 12px;
-  box-shadow: var(--shadow-lg);
-  backdrop-filter: blur(8px);
 }
-.hero-visual img {
+.hero-plate img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
-  cursor: zoom-in;
   background: #FFFFFF;
+  border: 1px solid var(--rule);
+  cursor: zoom-in;
 }
-.hero-visual-bar {
+.plate-controls {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  padding: 10px 4px 2px;
-  font-size: 12.2px;
-  color: #CBD5E1;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
 }
-.hero-visual-bar button {
-  background: rgba(255,255,255,0.12);
-  color: #FFFFFF;
-  border: 1px solid rgba(255,255,255,0.22);
-  border-radius: 7px;
-  padding: 5px 10px;
-  font-size: 12px;
-  font-weight: 600;
+.plate-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.plate-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 4px 8px;
+  font-size: 11.6px;
+  font-weight: 500;
+  color: var(--muted);
   cursor: pointer;
+  border-radius: 2px;
 }
-.hero-visual-bar button:hover { background: rgba(255,255,255,0.22); }
+.plate-tab:hover { color: var(--ink); background: var(--stone); }
+.plate-tab.active {
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--rule-strong);
+  background: var(--white);
+}
+.plate-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--oxford);
+  cursor: pointer;
+  padding: 4px 6px;
+}
+.plate-zoom:hover { text-decoration: underline; }
 
-/* Full-Width Bento KPI Strip */
-.kpi-band {
+/* Typographic Key Figures Ledger */
+.ledger-band {
   width: 100%;
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--border);
-  padding: 20px var(--gutter);
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  padding: 22px var(--gutter);
 }
-.kpi-grid {
+.ledger-grid {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
 }
-.kpi-card {
-  position: relative;
-  background: #F8FAFC;
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--navy-mid);
-  border-radius: 12px;
-  padding: 14px 16px;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+.ledger-cell {
+  padding: 4px 22px 4px 0;
+  border-right: 1px solid var(--rule);
 }
-.kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.kpi-card.red { border-top-color: var(--crimson-bright); }
-.kpi-card.teal { border-top-color: var(--teal); }
-.kpi-card.blue { border-top-color: var(--accent); }
-.kpi-card.green { border-top-color: var(--emerald); }
-.kpi-val {
-  font-size: clamp(22px, 2vw, 30px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+.ledger-cell + .ledger-cell { padding-left: 22px; }
+.ledger-cell:last-child { border-right: none; padding-right: 0; }
+.ledger-val {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(25px, 2.2vw, 34px);
+  font-weight: 600;
+  line-height: 1.05;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-.kpi-card.red .kpi-val { color: var(--crimson); }
-.kpi-card.teal .kpi-val { color: var(--teal); }
-.kpi-card.blue .kpi-val { color: var(--accent); }
-.kpi-card.green .kpi-val { color: var(--emerald); }
-.kpi-label {
-  font-size: 12.6px;
-  color: var(--ink-soft);
-  margin-top: 5px;
-  line-height: 1.35;
+.ledger-val.accent { color: var(--burgundy); }
+.ledger-label {
+  font-size: 12.3px;
+  color: var(--ink-2);
+  margin-top: 6px;
+  line-height: 1.4;
 }
+.ledger-label strong { color: var(--ink); font-weight: 600; }
 
-/* Full-Width Transparency Ribbon */
-.trust-band {
+/* Editorial Note Strip (3 columns with vertical rules) */
+.note-band {
   width: 100%;
-  padding: 24px var(--gutter);
-  background: linear-gradient(180deg, #F8FAFC 0%, #EFF4FA 100%);
-  border-bottom: 1px solid var(--border);
+  background: var(--stone);
+  border-bottom: 1px solid var(--rule);
+  padding: 22px var(--gutter);
 }
-.trust-grid {
+.note-grid {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 28px;
 }
-.trust-card {
-  background: #FFFFFF;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px 18px;
-  box-shadow: var(--shadow-sm);
-}
-.trust-card h3 {
+.note-col h3 {
   margin: 0 0 6px;
-  font-size: 14.2px;
+  font-size: 11.4px;
   font-weight: 700;
-  color: var(--navy);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--oxford);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
-.trust-card p {
+.note-col p {
   margin: 0;
-  font-size: 13.5px;
-  color: var(--ink-soft);
-  line-height: 1.52;
+  font-size: 13.3px;
+  color: var(--ink-2);
+  line-height: 1.56;
 }
+.note-col strong { color: var(--ink); font-weight: 600; }
 
-/* Full-Width Editorial Bands for HIP-016..HIP-019 */
+/* Editorial Hypothesis Bands (I - IV) */
 section.band {
   width: 100%;
-  padding: clamp(34px, 4vw, 58px) var(--gutter);
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  padding: clamp(38px, 4.4vw, 62px) var(--gutter);
+  border-bottom: 1px solid var(--rule);
+  background: var(--white);
 }
-section.band.alt { background: #F4F7FB; }
+section.band.alt { background: var(--paper); }
 
 .band-header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 14px;
-  margin-bottom: 22px;
+  gap: 16px;
+  margin-bottom: 26px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
 }
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11.8px;
-  font-weight: 800;
+.kicker {
+  font-size: 11.2px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid #BFDBFE;
-  padding: 4px 10px;
-  border-radius: 6px;
-  margin-bottom: 10px;
+  color: var(--burgundy);
+  margin-bottom: 7px;
 }
 section.band h2 {
   margin: 0;
-  font-size: clamp(22px, 2.4vw, 33px);
-  line-height: 1.18;
-  font-weight: 700;
-  color: var(--navy);
+  font-size: clamp(23px, 2.3vw, 34px);
+  line-height: 1.16;
+  font-weight: 600;
+  color: var(--ink);
   letter-spacing: -0.015em;
+}
+.roman {
+  color: var(--burgundy);
+  font-style: italic;
+  margin-right: 6px;
 }
 .band-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
+  font-size: 12.6px;
+  font-weight: 500;
+  color: var(--oxford);
   text-decoration: none;
-  padding: 7px 12px;
-  border-radius: 8px;
-  border: 1px solid #BFDBFE;
-  background: #FFFFFF;
+  padding: 6px 11px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  background: var(--white);
   white-space: nowrap;
 }
-.band-link:hover { background: var(--accent-soft); }
+.band-link:hover { border-color: var(--ink); color: var(--ink); background: var(--stone); }
 
-/* Asymmetric 2-Column Widescreen Spread */
+/* Asymmetric Editorial Spreads */
 .spread {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.48fr) minmax(340px, 1fr);
-  gap: clamp(20px, 2.8vw, 44px);
+  grid-template-columns: minmax(0, 1.46fr) minmax(350px, 1fr);
+  gap: clamp(24px, 3.2vw, 52px);
   align-items: start;
 }
 .spread.reverse {
-  grid-template-columns: minmax(340px, 1fr) minmax(0, 1.48fr);
+  grid-template-columns: minmax(350px, 1fr) minmax(0, 1.46fr);
 }
 .spread.reverse .spread-fig { order: 2; }
 .spread.reverse .spread-copy { order: 1; }
+.spread-fig { position: sticky; top: 72px; }
 
-.spread-fig {
-  position: sticky;
-  top: 76px;
-}
 figure.fig-frame {
   margin: 0;
-  background: #FFFFFF;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
+  background: var(--white);
+  border: 1px solid var(--rule);
+  padding: 10px;
 }
 figure.fig-frame img {
   display: block;
@@ -473,111 +450,151 @@ figure.fig-frame figcaption {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  padding: 11px 16px;
-  background: #F8FAFC;
-  border-top: 1px solid var(--border);
-  font-size: 12.6px;
-  color: var(--ink-soft);
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 12.4px;
+  color: var(--muted);
 }
-.fig-btns {
-  display: inline-flex;
-  gap: 8px;
-  white-space: nowrap;
-}
+figcaption strong { color: var(--ink); font-weight: 600; }
+.fig-btns { display: inline-flex; gap: 10px; white-space: nowrap; }
 .fig-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong);
-  background: #FFFFFF;
-  color: var(--navy);
-  font-size: 12px;
-  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 2px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 11.8px;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
 }
-.fig-btn:hover { background: var(--accent-soft); border-color: #93C5FD; color: var(--accent); }
+.fig-btn:hover { border-color: var(--ink); color: var(--ink); background: var(--white); }
 
-/* Narrative Copy Column */
-.hyp-box {
-  background: linear-gradient(135deg, #EFF6FF 0%, #F8FBFF 100%);
-  border: 1px solid #BFDBFE;
-  border-left: 5px solid var(--accent);
-  border-radius: 12px;
-  padding: 16px 18px;
-  margin-bottom: 18px;
-  font-size: 14.6px;
+/* Thesis Statement & Ruled Editorial Findings */
+.thesis-quote {
+  margin: 0 0 22px;
+  padding: 16px 20px;
+  background: var(--stone);
+  border-left: 3px solid var(--burgundy);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 16.8px;
   line-height: 1.56;
-  color: #102A46;
+  color: var(--ink);
 }
-.hyp-box .hyp-tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #FFFFFF;
-  background: var(--accent);
-  padding: 2px 8px;
-  border-radius: 4px;
-  margin-bottom: 8px;
+.thesis-label {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 10.6px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  margin-bottom: 6px;
 }
 .finding-list {
   list-style: none;
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
+  border-top: 1px solid var(--rule);
 }
 .finding-list li {
-  background: #FFFFFF;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 15px;
-  font-size: 14.3px;
-  line-height: 1.54;
-  color: var(--ink-soft);
-  box-shadow: var(--shadow-sm);
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14.2px;
+  line-height: 1.6;
+  color: var(--ink-2);
 }
-section.band:not(.alt) .finding-list li { background: #F8FAFC; }
-.finding-list li strong { color: var(--ink); }
+.finding-list li strong { color: var(--ink); font-weight: 600; }
 
-.refute-box {
-  background: var(--amber-soft);
-  border: 1px solid #FDE68A;
-  border-left: 4px solid var(--amber);
-  border-radius: 10px;
-  padding: 13px 16px;
-  font-size: 13.6px;
-  line-height: 1.5;
-  color: #451A03;
+.refute-note {
+  padding: 12px 16px;
+  border-left: 2px solid var(--muted);
+  background: var(--paper);
+  font-size: 13.2px;
+  line-height: 1.56;
+  color: var(--ink-2);
 }
+section.band.alt .refute-note { background: var(--white); }
+.refute-note strong { color: var(--ink); font-weight: 600; }
 
-/* Interactive 42-County Data Studio */
-.chip-row {
+/* Inline Archival Line References */
+.src-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.2px;
+  font-weight: 500;
+  color: var(--oxford);
+  background: var(--oxford-soft);
+  border: 1px solid #D5DFE9;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: baseline;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.src-ref:hover { background: var(--oxford); color: #FFFFFF; border-color: var(--oxford); }
+.src-orig {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-size: 11.3px;
+  font-weight: 500;
+  color: var(--forest);
+  background: var(--forest-soft);
+  border: 1px solid #C6E2D3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.src-orig:hover { background: var(--forest); color: #FFFFFF; border-color: var(--forest); }
+.src-ext {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-size: 11.3px;
+  font-weight: 500;
+  color: var(--ochre);
+  background: var(--ochre-soft);
+  border: 1px solid #E5D4B3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.src-ext:hover { background: var(--ochre); color: #FFFFFF; border-color: var(--ochre); }
+.src-actions { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+
+/* 42-County Interactive Data Ledger */
+.filter-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 14px;
 }
 .chip {
-  padding: 7px 13px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: #FFFFFF;
-  color: var(--ink-soft);
-  font-size: 12.8px;
-  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 2px;
+  border: 1px solid var(--rule-strong);
+  background: var(--white);
+  color: var(--ink-2);
+  font-size: 12.4px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.13s ease;
+  transition: all 0.12s;
 }
-.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip:hover { border-color: var(--ink); color: var(--ink); }
 .chip.active {
-  background: var(--navy);
-  color: #FFFFFF;
-  border-color: var(--navy);
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
 }
 .explorer-toolbar {
   display: flex;
@@ -585,74 +602,79 @@ section.band:not(.alt) .finding-list li { background: #F8FAFC; }
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+}
+.search-wrap {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 460px;
+}
+.search-wrap .ico {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
 }
 .search-input {
-  flex: 1 1 320px;
-  max-width: 480px;
-  padding: 10px 14px;
-  border: 1px solid var(--border-strong);
-  border-radius: 10px;
-  font-size: 14px;
-  background: #FFFFFF;
+  width: 100%;
+  padding: 8px 12px 8px 32px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  font-size: 13.4px;
+  background: var(--white);
   color: var(--ink);
   outline: none;
 }
-.search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14); }
+.search-input:focus { border-color: var(--ink); }
 .live-summary {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-}
-.live-stat {
-  background: #FFFFFF;
-  border: 1px solid var(--border-strong);
-  border-radius: 10px;
-  padding: 7px 13px;
-  font-size: 13px;
-  color: var(--ink-soft);
+  gap: 18px;
+  font-size: 12.8px;
+  color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
-.live-stat strong { color: var(--navy); font-size: 14.5px; }
-.live-stat.hot strong { color: var(--crimson); }
+.live-stat strong { color: var(--ink); font-weight: 600; }
+.live-stat.hot strong { color: var(--burgundy); }
 
 .table-card {
   width: 100%;
-  background: #FFFFFF;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
+  background: var(--white);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
 }
 .table-scroll { width: 100%; overflow-x: auto; max-height: 540px; overflow-y: auto; }
 table.data-grid {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.4px;
+  font-size: 13.2px;
 }
 table.data-grid thead th {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: var(--navy);
-  color: #FFFFFF;
-  padding: 11px 13px;
+  background: var(--stone);
+  color: var(--ink);
+  padding: 10px 12px;
   text-align: left;
-  font-weight: 700;
-  font-size: 12.4px;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  font-size: 11.8px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--rule-strong);
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
 }
-table.data-grid thead th:hover { background: var(--navy-mid); }
+table.data-grid thead th:hover { background: var(--stone-deep); }
 table.data-grid tbody td {
-  padding: 9px 13px;
-  border-top: 1px solid var(--border);
+  padding: 9px 12px;
+  border-top: 1px solid var(--rule);
   vertical-align: middle;
 }
-table.data-grid tbody tr:nth-child(even) { background: #F8FAFC; }
-table.data-grid tbody tr:hover { background: #EFF6FF; }
+table.data-grid tbody tr:hover { background: var(--paper); }
 .num { text-align: right !important; font-variant-numeric: tabular-nums; }
 .bar-cell {
   display: inline-flex;
@@ -662,299 +684,42 @@ table.data-grid tbody tr:hover { background: #EFF6FF; }
   width: 100%;
 }
 .mini-bar-track {
-  width: 82px;
-  height: 7px;
-  border-radius: 999px;
-  background: #E2E8F0;
+  width: 78px;
+  height: 5px;
+  background: var(--stone-deep);
   overflow: hidden;
   flex-shrink: 0;
 }
-.mini-bar-fill { height: 100%; border-radius: 999px; }
-.badge {
+.mini-bar-fill { height: 100%; }
+.tag {
   display: inline-block;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 11.4px;
-  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 500;
   white-space: nowrap;
   margin-right: 4px;
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+  background: var(--paper);
 }
-.b-red { background: #FEE2E2; color: #991B1B; }
-.b-green { background: #DCFCE7; color: #166534; }
-.b-teal { background: #CCFBF1; color: #0F766E; }
-.b-blue { background: #DBEAFE; color: #1E40AF; }
-.b-slate { background: #E2E8F0; color: #334155; }
-.src-ref {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 1px 7px;
-  border-radius: 5px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid #BFDBFE;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 0.12s, color 0.12s;
-}
-.src-ref:hover { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
-.src-ext {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 2px 8px;
-  border-radius: 5px;
-  font-size: 11.8px;
-  font-weight: 600;
-  color: #92400E;
-  background: var(--amber-soft);
-  border: 1px solid #FDE68A;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.src-ext:hover { background: #F59E0B; color: #FFFFFF; border-color: #F59E0B; }
-.src-orig {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 2px 7px;
-  border-radius: 5px;
-  font-size: 11.6px;
-  font-weight: 600;
-  color: var(--teal);
-  background: var(--teal-soft);
-  border: 1px solid #99F6E4;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.src-orig:hover { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
-.src-actions { display: inline-flex; flex-wrap: wrap; gap: 5px; }
-
-/* Interactive Methodology Tabs Hub */
-.tab-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  border-bottom: 2px solid var(--border);
-  padding-bottom: 12px;
-  margin-bottom: 22px;
-}
-.tab-btn {
-  padding: 9px 16px;
-  border-radius: 9px;
-  border: 1px solid var(--border-strong);
-  background: #FFFFFF;
-  color: var(--ink-soft);
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.14s ease;
-}
-.tab-btn:hover { border-color: var(--accent); color: var(--accent); }
-.tab-btn.active {
-  background: var(--navy);
-  color: #FFFFFF;
-  border-color: var(--navy);
-  box-shadow: 0 4px 12px -2px rgba(15, 35, 63, 0.28);
-}
-.tab-panel { display: none; }
-.tab-panel.active { display: block; animation: fadeIn 0.18s ease; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-
-.cards-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.cards-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-.m-card {
-  background: #FFFFFF;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px 20px;
-  box-shadow: var(--shadow-sm);
-}
-.m-card h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--navy); }
-.m-card p { margin: 0 0 8px; font-size: 13.9px; color: var(--ink-soft); line-height: 1.56; }
-.m-card p:last-child { margin-bottom: 0; }
-
-/* Stacked Corpus Share Bar */
-.share-bar {
-  display: flex;
-  width: 100%;
-  height: 36px;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  margin: 12px 0 18px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #FFFFFF;
-}
-.share-seg {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-  padding: 0 8px;
-}
-
-/* Dark Press & Open-Science Footer Band */
-section.press-band {
-  width: 100%;
-  padding: clamp(36px, 4vw, 56px) var(--gutter);
-  background: linear-gradient(135deg, #071323 0%, #102A46 100%);
-  color: #E2E8F0;
-}
-section.press-band h2 { color: #FFFFFF; margin: 0 0 22px; font-size: clamp(22px, 2.2vw, 30px); }
-.press-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-.dark-card {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  border-radius: 14px;
-  padding: 22px 24px;
-}
-.dark-card h3 { margin: 0 0 10px; font-size: 16.5px; color: #FFFFFF; }
-.dark-card p { margin: 0 0 12px; font-size: 14px; color: #CBD5E1; line-height: 1.56; }
-.cite-block {
-  background: rgba(7, 19, 35, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.24);
-  border-radius: 10px;
-  padding: 13px 15px;
-  font-size: 13px;
-  color: #E2E8F0;
-  margin-bottom: 12px;
-  overflow-x: auto;
-}
-.copy-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 13px;
-  border-radius: 8px;
-  border: 1px solid rgba(147, 197, 253, 0.35);
-  background: rgba(59, 130, 246, 0.18);
-  color: #FFFFFF;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.copy-btn:hover { background: rgba(59, 130, 246, 0.34); }
-.dark-card a { color: #93C5FD; text-decoration: none; }
-.dark-card a:hover { text-decoration: underline; }
-
-footer {
-  width: 100%;
-  background: #040B16;
-  color: #94A3B8;
-  padding: 22px var(--gutter);
-  font-size: 13px;
-  border-top: 1px solid rgba(148, 163, 184, 0.14);
-}
-.footer-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-footer a { color: #CBD5E1; text-decoration: none; }
-footer a:hover { color: #FFFFFF; text-decoration: underline; }
-
-/* Fullscreen Lightbox with Prev/Next */
-#lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  background: rgba(4, 11, 22, 0.94);
-  backdrop-filter: blur(8px);
-  padding: 24px;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-}
-#lightbox.open { display: flex; }
-.lb-stage {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  max-height: 84vh;
-}
-#lightbox-img {
-  max-width: 92vw;
-  max-height: 82vh;
-  border-radius: 10px;
-  background: #FFFFFF;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
-}
-.lb-nav {
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.28);
-  background: rgba(15, 23, 42, 0.78);
-  color: #FFFFFF;
-  font-size: 20px;
-  cursor: pointer;
-}
-.lb-nav:hover { background: #1D4ED8; }
-#lb-prev { left: 18px; }
-#lb-next { right: 18px; }
-#lb-close {
-  position: fixed;
-  top: 18px;
-  right: 22px;
-  padding: 7px 14px;
-  border-radius: 8px;
-  border: 1px solid rgba(255,255,255,0.25);
-  background: rgba(15, 23, 42, 0.85);
-  color: #FFFFFF;
-  font-weight: 700;
-  cursor: pointer;
-}
-#lightbox-bar {
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  color: #E2E8F0;
-  font-size: 13.5px;
-  text-align: center;
-}
-#lightbox-bar a { color: #93C5FD; font-weight: 600; text-decoration: none; }
+.t-red { color: var(--burgundy); border-color: #E2C2C4; background: var(--burgundy-soft); }
+.t-blue { color: var(--oxford); border-color: #CBD7E6; background: var(--oxford-soft); }
+.t-green { color: var(--forest); border-color: #C3DFCF; background: var(--forest-soft); }
+.t-ochre { color: var(--ochre); border-color: #E5D4B3; background: var(--ochre-soft); }
 
 /* Visual Corpus & Methodology Analytics Studio */
 .viz-grid {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-bottom: 22px;
+  gap: 20px;
+  margin-bottom: 26px;
 }
 .viz-card {
-  background: #FFFFFF;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
+  background: var(--white);
+  border: 1px solid var(--rule);
   padding: 20px 22px;
-  box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
 }
@@ -964,59 +729,50 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
-  margin-bottom: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
 }
 .viz-head h3 {
   margin: 0;
-  font-size: 15.6px;
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.28;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.24;
 }
-.viz-sub {
-  font-size: 12.4px;
-  color: var(--muted);
-  margin: 3px 0 0;
-}
+.viz-sub { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
 .viz-toggle {
   display: inline-flex;
-  background: #F1F5F9;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  padding: 2px;
-  gap: 2px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  overflow: hidden;
 }
 .viz-toggle button {
   border: none;
-  background: transparent;
-  padding: 4px 9px;
-  border-radius: 6px;
-  font-size: 11.4px;
-  font-weight: 700;
-  color: var(--ink-soft);
+  background: var(--white);
+  padding: 4px 8px;
+  font-size: 11.2px;
+  font-weight: 500;
+  color: var(--ink-2);
   cursor: pointer;
 }
-.viz-toggle button.active {
-  background: var(--navy);
-  color: #FFFFFF;
-}
+.viz-toggle button + button { border-left: 1px solid var(--rule-strong); }
+.viz-toggle button.active { background: var(--ink); color: var(--paper); }
+
 .donut-wrap {
   position: relative;
-  width: 214px;
-  height: 214px;
-  margin: 4px auto 14px;
+  width: 210px;
+  height: 210px;
+  margin: 2px auto 14px;
 }
-.donut-wrap svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
+.donut-wrap svg { width: 100%; height: 100%; overflow: visible; }
 .donut-slice {
   cursor: pointer;
   transition: stroke-width 0.16s ease, opacity 0.16s ease;
 }
-.donut-slice.dim { opacity: 0.35; }
-.donut-slice.hot { stroke-width: 36 !important; }
+.donut-slice.dim { opacity: 0.28; }
+.donut-slice.hot { stroke-width: 34 !important; }
 .donut-center {
   position: absolute;
   inset: 0;
@@ -1026,72 +782,57 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
   justify-content: center;
   text-align: center;
   pointer-events: none;
-  padding: 0 36px;
+  padding: 0 38px;
 }
 .donut-big {
-  font-size: 26px;
-  font-weight: 800;
-  color: var(--navy);
-  line-height: 1.08;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 27px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.06;
   font-variant-numeric: tabular-nums;
 }
 .donut-lbl {
-  font-size: 11.6px;
-  font-weight: 700;
-  color: var(--ink-soft);
+  font-size: 11.4px;
+  font-weight: 600;
+  color: var(--ink-2);
   margin-top: 3px;
-  line-height: 1.25;
+  line-height: 1.24;
 }
-.donut-meta {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 2px;
-}
+.donut-meta { font-size: 10.8px; color: var(--muted); margin-top: 2px; }
+
 .viz-legend {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+  border-top: 1px solid var(--rule);
 }
 .viz-legend li {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12.2px;
-  padding: 4px 7px;
-  border-radius: 7px;
+  font-size: 12px;
+  padding: 5px 4px;
+  border-bottom: 1px solid #EFECE6;
   cursor: pointer;
   transition: background 0.12s;
 }
-.viz-legend li:hover, .viz-legend li.hot {
-  background: #EFF6FF;
-}
-.leg-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-  color: var(--ink);
-}
-.leg-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  flex-shrink: 0;
-}
+.viz-legend li:last-child { border-bottom: none; }
+.viz-legend li:hover, .viz-legend li.hot { background: var(--stone); }
+.leg-left { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
+.leg-dot { width: 9px; height: 9px; border-radius: 1px; flex-shrink: 0; }
 .leg-val {
-  font-weight: 700;
-  color: var(--navy);
+  font-weight: 600;
+  color: var(--ink);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+
 .hip-bar-list {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 12px;
   margin-bottom: 14px;
 }
 .hip-bar-item .hb-top {
@@ -1099,121 +840,332 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
   justify-content: space-between;
   align-items: baseline;
   gap: 8px;
-  font-size: 12.4px;
+  font-size: 12.2px;
   margin-bottom: 4px;
 }
-.hip-bar-item .hb-top strong { color: var(--navy); }
-.hip-bar-item .hb-top span { color: var(--muted); font-size: 11.4px; }
+.hip-bar-item .hb-top strong { color: var(--ink); font-weight: 600; }
+.hip-bar-item .hb-top span { color: var(--muted); font-size: 11.2px; }
 .hb-track {
   display: flex;
   width: 100%;
-  height: 19px;
-  border-radius: 6px;
+  height: 18px;
+  background: var(--stone-deep);
   overflow: hidden;
-  background: #E2E8F0;
 }
 .hb-seg {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10.6px;
-  font-weight: 700;
+  font-size: 10.4px;
+  font-weight: 600;
   color: #FFFFFF;
   white-space: nowrap;
   padding: 0 4px;
 }
-.hb-note {
-  font-size: 11.4px;
-  color: var(--ink-soft);
-  margin-top: 3px;
-  line-height: 1.38;
-}
+.hb-note { font-size: 11.4px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
 .density-box {
   margin-top: auto;
-  background: #F8FAFC;
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--teal);
-  border-radius: 9px;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  border-left: 2px solid var(--oxford);
   padding: 11px 13px;
-  font-size: 12.4px;
-  color: var(--ink-soft);
+  font-size: 12.2px;
+  color: var(--ink-2);
   line-height: 1.48;
 }
 .density-bars {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px 12px;
+  gap: 5px 14px;
   margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
 }
 .d-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  font-size: 11.5px;
+  font-size: 11.4px;
 }
-.d-row strong { font-variant-numeric: tabular-nums; color: var(--navy); }
+.d-row strong {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  color: var(--ink);
+}
 
-/* 5-Stage Visual Methodology Pipeline Strip */
+/* 5-Stage Editorial Methodology Timeline */
 .pipeline-strip {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 24px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  background: var(--white);
+  margin-bottom: 26px;
 }
 .pipe-step {
-  background: #FFFFFF;
-  border: 1px solid var(--border-strong);
-  border-top: 3px solid var(--accent);
-  border-radius: 11px;
-  padding: 13px 15px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--rule);
+  padding: 15px 16px;
   cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
   text-align: left;
+  transition: background 0.14s;
 }
-.pipe-step:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--accent);
-}
+.pipe-step:last-child { border-right: none; }
+.pipe-step:hover { background: var(--stone); }
 .pipe-num {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 2px 7px;
-  border-radius: 5px;
-  margin-bottom: 7px;
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.8px;
+  font-weight: 600;
+  color: var(--burgundy);
+  margin-bottom: 6px;
 }
 .pipe-step h4 {
   margin: 0 0 5px;
-  font-size: 13.6px;
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.25;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 15.2px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.24;
 }
 .pipe-step p {
   margin: 0;
   font-size: 12.2px;
-  color: var(--ink-soft);
-  line-height: 1.44;
+  color: var(--ink-2);
+  line-height: 1.46;
 }
 
-/* Responsive Breakpoints */
+/* Understated Academic Tabs */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: 22px;
+}
+.tab-btn {
+  padding: 10px 16px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.2px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: -1px;
+  transition: color 0.14s, border-color 0.14s;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--burgundy);
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.cards-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.m-card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  padding: 18px 20px;
+}
+.m-card h3 {
+  margin: 0 0 8px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.m-card p { margin: 0 0 8px; font-size: 13.7px; color: var(--ink-2); line-height: 1.58; }
+.m-card p:last-child { margin-bottom: 0; }
+
+.share-bar {
+  display: flex;
+  width: 100%;
+  height: 28px;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  margin: 12px 0 16px;
+  font-size: 11.4px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+.share-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0 6px;
+}
+
+/* Matte Charcoal Editorial Colophon (Press & Reproducibility) */
+section.press-band {
+  width: 100%;
+  padding: clamp(36px, 4vw, 56px) var(--gutter);
+  background: #17191E;
+  color: #D6D3CD;
+}
+section.press-band .kicker { color: #C98B8E; }
+section.press-band h2 {
+  color: #FAF9F6;
+  margin: 0 0 24px;
+  font-size: clamp(22px, 2.1vw, 30px);
+  font-weight: 500;
+}
+.press-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.dark-card {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 22px 24px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.dark-card h3 {
+  margin: 0 0 10px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 17.5px;
+  font-weight: 500;
+  color: #FAF9F6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dark-card p { margin: 0 0 12px; font-size: 13.6px; color: #B8B5AE; line-height: 1.58; }
+.cite-block {
+  background: #0F1115;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 13px 15px;
+  font-size: 12.6px;
+  color: #E8E6E1;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: #FAF9F6;
+  font-size: 12.2px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.copy-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.dark-card a { color: #E2C49A; text-decoration: none; }
+.dark-card a:hover { text-decoration: underline; }
+
+footer {
+  width: 100%;
+  background: #101216;
+  color: #8E919A;
+  padding: 20px var(--gutter);
+  font-size: 12.4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+footer a { color: #C6C4BE; text-decoration: none; }
+footer a:hover { color: #FAF9F6; text-decoration: underline; }
+
+/* Fullscreen Plate Lightbox */
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(16, 18, 22, 0.95);
+  padding: 24px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+#lightbox.open { display: flex; }
+.lb-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-height: 84vh;
+}
+#lightbox-img {
+  max-width: 92vw;
+  max-height: 82vh;
+  background: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.lb-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(16, 18, 22, 0.85);
+  color: #FAF9F6;
+  font-size: 20px;
+  cursor: pointer;
+}
+.lb-nav:hover { background: var(--burgundy); border-color: var(--burgundy); }
+#lb-prev { left: 18px; }
+#lb-next { right: 18px; }
+#lb-close {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  padding: 6px 12px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(16, 18, 22, 0.9);
+  color: #FAF9F6;
+  font-size: 12.4px;
+  font-weight: 500;
+  cursor: pointer;
+}
+#lightbox-bar {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #D6D3CD;
+  font-size: 13px;
+  text-align: center;
+}
+#lightbox-bar a { color: #E2C49A; text-decoration: none; }
+#lightbox-bar a:hover { text-decoration: underline; }
+
+/* Responsive */
 @media (max-width: 1240px) {
   .viz-grid { grid-template-columns: 1fr; }
-  .pipeline-strip { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .pipeline-strip { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .pipe-step { border-bottom: 1px solid var(--rule); }
 }
-@media (max-width: 1140px) {
+@media (max-width: 1120px) {
   .hero-grid, .spread, .spread.reverse { grid-template-columns: 1fr; }
   .spread.reverse .spread-fig, .spread.reverse .spread-copy { order: initial; }
   .spread-fig { position: static; }
-  .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-  .trust-grid, .cards-3, .cards-2, .press-grid { grid-template-columns: 1fr; }
+  .ledger-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .ledger-cell { border-right: none; border-bottom: 1px solid var(--rule); padding: 8px 0 !important; }
+  .note-grid, .cards-3, .cards-2, .press-grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 720px) {
+@media (max-width: 760px) {
   .nav-links a:not(.nav-cta) { display: none; }
 }
 </style>
@@ -1225,19 +1177,21 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
 <nav class="topbar">
   <div class="nav-wrap">
     <a class="brand" href="#">
-      <span class="brand-dot"></span>
-      <span>ATLAS DECEMBRIE 1989</span>
+      <span class="brand-title">Atlas Decembrie 1989</span>
       <span class="brand-ver">Working Paper v1.2</span>
     </a>
     <div class="nav-links">
-      <a href="#hip-016">1. Harta &amp; URSS</a>
-      <a href="#hip-017">2. Orbirea 23 dec.</a>
-      <a href="#hip-018">3. Două revoluții</a>
-      <a href="#hip-019">4. Anatomia păcii</a>
+      <a href="#hip-019">I. Anatomia păcii</a>
+      <a href="#hip-018">II. Două revoluții</a>
+      <a href="#hip-017">III. Orbirea 23 dec.</a>
+      <a href="#hip-016">IV. Noduri &amp; URSS</a>
       <a href="#explorer">Date 42 județe</a>
-      <a href="#metodologie">Metodologie &amp; Surse</a>
-      <a href="#presa">Presă &amp; Cod</a>
-      <a class="nav-cta" href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">📄 PDF v1.2 (13 pag.)</a>
+      <a href="#metodologie">Metodologie &amp; Corpus</a>
+      <a href="#presa">Citare &amp; Cod</a>
+      <a class="nav-cta" href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        PDF v1.2 (13 p.)
+      </a>
     </div>
   </div>
 </nav>
@@ -1245,255 +1199,291 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
 <header class="hero">
   <div class="hero-grid">
     <div>
-      <div class="hero-pill-row">
-        <span class="hero-pill">Inițiativa de Cercetare Deschisă „Decembrie 1989”</span>
-        <span class="hero-pill">22 Decembrie 2026 • Open Research</span>
-        <a class="hero-pill doi" href="https://doi.org/10.5281/zenodo.25481446" target="_blank">DOI: 10.5281/zenodo.25481446 ↗</a>
+      <div class="hero-meta">
+        <span>Inițiativa de Cercetare Deschisă „Decembrie 1989”</span>
+        <span class="sep">/</span>
+        <span>22 decembrie 2026</span>
+        <span class="sep">/</span>
+        <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank">DOI: 10.5281/zenodo.25481446 &#8599;</a>
       </div>
       <h1 class="serif">Patru macro-ipoteze structurale despre violența și pacea din Decembrie 1989</h1>
       <p class="hero-lead">
-        Un test cantitativ și comparativ deschis pe toate cele <strong>42 de județe ale României</strong>, bazat pe un corpus auditat de
-        <strong>1,2 milioane de cuvinte</strong> (<strong>74,2% surse independente de SRI</strong>: Parchetul Militar 2019, Comisia Senatorială 1994, 6 hotărâri CEDO, Raportul Tismăneanu, arhive SUA/URSS/UK — încrucișate cu toate cele <strong>13/13 volume declasificate ale Fondului SRI 11408</strong>).
+        O investigație cantitativă și comparativă deschisă pe toate cele <strong>42 de unități teritoriale ale României</strong>, bazată pe un corpus public auditat de <strong>1.203.350 de cuvinte</strong>: <strong>74,2% surse independente de SRI</strong> (Rechizitoriul Parchetului Militar 2019, Raportul Comisiei Senatoriale 1994, 6 hotărâri CEDO, Raportul Tismăneanu, Curtea Supremă 1999 și arhive SUA/URSS/UK), încrucișate cu toate cele <strong>13/13 volume declasificate ale Fondului SRI 11408</strong>.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">📄 Descarcă Working Paper v1.2 PDF (13 pag.)</a>
-        <a class="btn btn-light" href="#explorer">📊 Explorează județul tău</a>
-        <a class="btn btn-glass" href="https://github.com/decembrie1989open/atlas-decembrie-1989/tree/main/texte" target="_blank">📚 38 texte oficiale (.txt)</a>
-        <a class="btn btn-glass" href="date/dataset_42_judete_1989.csv" download>⬇ Date CSV</a>
-        <a class="btn btn-glass" href="https://github.com/decembrie1989open/atlas-decembrie-1989" target="_blank">💻 GitHub &amp; Cod</a>
+        <a class="btn btn-primary" href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Descarcă Working Paper v1.2 (PDF, 13 pag.)
+        </a>
+        <a class="btn" href="#explorer">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          Tabelul celor 42 de județe
+        </a>
+        <a class="btn" href="https://github.com/decembrie1989open/atlas-decembrie-1989/tree/main/texte" target="_blank">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          38 texte oficiale (.txt)
+        </a>
+        <a class="btn" href="date/dataset_42_judete_1989.csv" download>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Date CSV
+        </a>
+        <a class="btn" href="https://github.com/decembrie1989open/atlas-decembrie-1989" target="_blank">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Repository GitHub
+        </a>
       </div>
     </div>
 
-    <div class="hero-visual">
-      <img src="figuri/fig1_harta_romania_hip016.png" alt="Figura 1 — Harta letalității post-22 decembrie 1989 pe cele 42 de județe (HIP-016)" onclick="openLightboxByIdx(0)"/>
-      <div class="hero-visual-bar">
-        <span><strong>Harta celor 42 de județe</strong> (post-22 dec. 1989) • Click pentru zoom</span>
-        <button onclick="openLightboxByIdx(0)">🔍 Mărește harta</button>
+    <div class="hero-plate">
+      <img id="hero-plate-img" src="figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png" alt="Planșa I — Anatomia păcii: Perechi-Oglindă și cele 4 Comutatoare Binare (HIP-019)" onclick="openLightboxByIdx(heroPlateIdx)"/>
+      <div class="plate-controls">
+        <div class="plate-tabs">
+          <button class="plate-tab active" onclick="setHeroPlate(0, this)">Pl. I · Pacea</button>
+          <button class="plate-tab" onclick="setHeroPlate(1, this)">Pl. II · 2 Revoluții</button>
+          <button class="plate-tab" onclick="setHeroPlate(2, this)">Pl. III · 23 Dec.</button>
+          <button class="plate-tab" onclick="setHeroPlate(3, this)">Pl. IV · Harta</button>
+        </div>
+        <button class="plate-zoom" onclick="openLightboxByIdx(heroPlateIdx)">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          Mărește planșa
+        </button>
       </div>
     </div>
   </div>
 </header>
 
-<div class="kpi-band">
-  <div class="kpi-grid">
-    <div class="kpi-card blue">
-      <div class="kpi-val">1.203.350</div>
-      <div class="kpi-label">cuvinte auditate din <strong>42 surse publice</strong> (74,2% non-SRI, 13/13 vol. SRI)</div>
+<div class="ledger-band">
+  <div class="ledger-grid">
+    <div class="ledger-cell">
+      <div class="ledger-val">1.203.350</div>
+      <div class="ledger-label">cuvinte din <strong>42 de surse publice</strong> (74,2% non-SRI; 38 texte oficiale incluse integral)</div>
     </div>
-    <div class="kpi-card red">
-      <div class="kpi-val">93,0%</div>
-      <div class="kpi-label">din morții provinciei în <strong>noduri militare MApN</strong> (p = 0,0001; 88,1% fără SB/BV)</div>
+    <div class="ledger-cell">
+      <div class="ledger-val accent">72,0%</div>
+      <div class="ledger-label">din morții României (614/853) concentrați în <strong>cele 5 zone cu arme pe buletin</strong></div>
     </div>
-    <div class="kpi-card teal">
-      <div class="kpi-val">0,35%</div>
-      <div class="kpi-label">doar <strong>3 morți pe toată frontiera cu URSS</strong> (7 jud., 811 DSS; 30× sub interior)</div>
+    <div class="ledger-cell">
+      <div class="ledger-val">58,2%</div>
+      <div class="ledger-label">din morții provinciei post-22 dec. produși în <strong>34 de județe cu zero morți</strong> înainte de 22 dec.</div>
     </div>
-    <div class="kpi-card red">
-      <div class="kpi-val">72,0%</div>
-      <div class="kpi-label">din morții României (614/853) în <strong>cele 5 zone cu arme pe buletin</strong></div>
+    <div class="ledger-cell">
+      <div class="ledger-val accent">93,0%</div>
+      <div class="ledger-label">din morții provinciei în <strong>noduri militare MApN</strong> (p = 0,0001; 88,1% fără SB și BV)</div>
     </div>
-    <div class="kpi-card green">
-      <div class="kpi-val">139 / 0</div>
-      <div class="kpi-label">ancore verbatim verificate automat / <strong>0 erori</strong> • 20.000 permutări exacte</div>
-    </div>
-  </div>
-</div>
-
-<div class="trust-band">
-  <div class="trust-grid">
-    <div class="trust-card">
-      <h3>🧭 Working Paper deschis (fără dogme)</h3>
-      <p>Acest studiu este publicat transparent spre <strong>verificare independentă și testare critică</strong>. Fiecare macro-ipoteză enunță explicit criteriul prin care poate fi infirmată, iar toate calculele și datele CSV sunt deschise sub licență CC BY 4.0 / MIT.</p>
-    </div>
-    <div class="trust-card">
-      <h3>🤖 Transparență AI &amp; Control Anti-Halucinație</h3>
-      <p>Realizat prin modelul <strong>Abducție asistată de LLM + Verificare Deterministă</strong> sub control critic uman. <strong>Nicio cifră și niciun citat nu provin din memoria AI</strong>: toate ancorele sunt verificate linie cu linie prin <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/audit_corpus.py" target="_blank">audit_corpus.py ↗</a> (0 erori), iar tabelele scanate <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L111-L168" target="_blank">SRI Vol. 9 ↗</a> au fost verificate vizual.</p>
-    </div>
-    <div class="trust-card">
-      <h3>⚖️ Echilibru istoriografic asumat</h3>
-      <p>Studiul <strong>nu absolvă fosta Securitate</strong> (documentează arderea arhivelor în 8 județe pe 22 dec., inclusiv <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol3.txt#L14678-L14685" target="_blank">dosarul Tőkés — Mineu ↗</a>, avertizează asupra biasului T1 SRI și păstrează onest focurile neidentificate de la Turda, Reșița și Arad), dar testează riguros miturile simpliste din ambele tabere.</p>
+    <div class="ledger-cell">
+      <div class="ledger-val">139 / 0</div>
+      <div class="ledger-label">ancore verbatim verificate programatic (<strong>82,0% non-SRI</strong>) / 0 erori · 20.000 permutări</div>
     </div>
   </div>
 </div>
 
-<!-- HIP-016 -->
-<section id="hip-016" class="band">
+<div class="note-band">
+  <div class="note-grid">
+    <div class="note-col">
+      <h3>
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        Statutul studiului
+      </h3>
+      <p>Document de lucru deschis spre <strong>verificare independentă și testare critică</strong>. Fiecare ipoteză formulează explicit criteriul prin care poate fi infirmată, iar datele CSV, textele oficiale și codul statistic sunt publicate deschis (CC BY 4.0 / MIT).</p>
+    </div>
+    <div class="note-col">
+      <h3>
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        Transparență AI și verificare deterministă
+      </h3>
+      <p>Realizat prin modelul <strong>Abducție asistată de LLM + Verificare Deterministă</strong> sub control critic uman. Nicio cifră și niciun citat nu provin din memoria AI: ancorele sunt auditate automat prin <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/audit_corpus.py" target="_blank">audit_corpus.py &#8599;</a>, iar tabelele scanate <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L111-L168" target="_blank">SRI Vol. 9 &#8599;</a> au fost verificate vizual.</p>
+    </div>
+    <div class="note-col">
+      <h3>
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><path d="M5 7h14"/><path d="M5 7l-2 7h4l-2-7z"/><path d="M19 7l-2 7h4l-2-7z"/></svg>
+        Echilibru istoriografic
+      </h3>
+      <p>Studiul <strong>nu absolvă fosta Securitate</strong>: documentează arderea la ordin a arhivelor în 8 județe pe 22 dec. (incl. <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol3.txt#L14678-L14685" target="_blank">dosarul Tőkés — Mineu &#8599;</a>), avertizează asupra biasului T1 al notelor SRI și reține onest focurile neidentificate de la Turda, Reșița și Arad.</p>
+    </div>
+  </div>
+</div>
+
+<!-- I. HIP-019 (FIRST: STRONGEST & MOST ORIGINAL) -->
+<section id="hip-019" class="band">
   <div class="band-header">
     <div>
-      <div class="eyebrow">Macro-Ipoteza 1 &nbsp;•&nbsp; HIP-016 &nbsp;•&nbsp; Test pe 40 județe provinciale</div>
-      <h2 class="serif">Paradoxul Moldovei, al frontierei URSS și Legea Nodurilor Militare</h2>
+      <div class="kicker">Macro-Ipoteza I &nbsp;·&nbsp; HIP-019 &nbsp;·&nbsp; Experimente naturale pe perechi-oglindă</div>
+      <h2 class="serif"><span class="roman">I.</span>„Anatomia păcii”: Perechi-Oglindă și Legea celor 4 Comutatoare Binare</h2>
     </div>
-    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-016-paradoxul-moldovei-frontiera-urss-si-nodurile-militare.md" target="_blank">Fișa completă HIP-016 ↗</a>
+    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-019-anatomia-pacii-perechi-oglinda-4-comutatoare.md" target="_blank">Fișa de cercetare HIP-019 &#8599;</a>
   </div>
   <div class="spread">
     <div class="spread-fig">
       <figure class="fig-frame">
-        <img src="figuri/fig1_harta_romania_hip016.png" alt="Figura 1 — Harta letalității post-22 dec. 1989 pe cele 42 de județe și testul tezei Securității județene" onclick="openLightboxByIdx(0)"/>
+        <img src="figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png" alt="Planșa I — Anatomia păcii: Perechi-Oglindă, Matricea C1–C4 și concentrația de 72,0% în cele 5 zone cu arme pe buletin" onclick="openLightboxByIdx(0)"/>
         <figcaption>
-          <span><strong>Figura 1</strong> — Harta coropletă a celor 42 de județe (post-22 dec.) &amp; infirmarea tezei „Securității județene”.</span>
+          <span><strong>Planșa I (Fig. 4)</strong> — Perechi-oglindă la 20–60 km, matricea C1–C4 și concentrația de 72,0% (614/853) în zonele cu arme pe buletin.</span>
           <span class="fig-btns">
-            <button class="fig-btn" onclick="openLightboxByIdx(0)">🔍 Zoom</button>
-            <a class="fig-btn" href="figuri/fig1_harta_romania_hip016.png" target="_blank">⬇ PNG 300 DPI</a>
+            <button class="fig-btn" onclick="openLightboxByIdx(0)">Mărește</button>
+            <a class="fig-btn" href="figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png" target="_blank">PNG 300 DPI</a>
           </span>
         </figcaption>
       </figure>
     </div>
     <div class="spread-copy">
-      <div class="hyp-box">
-        <div class="hyp-tag">IPOTEZĂ TESTABILĂ • HIP-016</div><br/>
-        Harta letalității post-22 decembrie 1989 în cele 40 de județe provinciale (373 morți, 976 răniți) <strong>infirmă statistic</strong> atât ipoteza unei gherile terestre sovietice de frontieră, cât și ipoteza că dimensiunea aparatului local al Securității a determinat violența. Factorul structural necesar este <strong>densitatea nodurilor militare majore MApN</strong> (93,0% din morții provinciei, p = 0,0001), potențată de <strong>înarmarea civililor pe buletin</strong> (p = 0,0016), în timp ce frontiera cu URSS (0,35%) și Moldova (0,70%) au o rată de 21–30× mai mică, iar arderea arhivelor DSS pe 22 dec. este decuplată de lupte (p = 0,57).
-      </div>
+      <blockquote class="thesis-quote">
+        <span class="thesis-label">Enunț testabil · HIP-019</span>
+        Întoarcerea întrebării din 1989 de la <em>„Cine a tras?”</em> la <strong>„De ce nu s-au ucis între ei în jumătatea pașnică a României?”</strong> prin experimente naturale pe orașe vecine (20–60 km) izolează <strong>patru comutatoare binare locale</strong>: <strong>C1</strong> comandă militară unică MApN, <strong>C2</strong> zero armament distribuit civililor pe buletin, <strong>C3</strong> contabilitate fizică transparentă a cadrelor DSS din dimineața de 22 dec. și <strong>C4</strong> verificare orizontală a alarmelor și disciplină de foc.
+      </blockquote>
       <ul class="finding-list">
-        <li><strong>6 „mamuți” DSS pașnici vs. 4 noduri sângeroase:</strong> Prahova (190→0), Bihor (173→1), Iași (162→1), Bacău (159→0), Argeș (147→1) și Suceava (145→0) aveau <strong>976 cadre DSS, dar doar 3 morți</strong> (0,31 / 100 DSS). În oglindă, Sibiu (143→86), Brașov (194→68), Brăila (95→35) și Buzău (86→26) aveau <strong>518 cadre DSS (jumătate), dar 215 morți</strong> (41,5 / 100 DSS — de <strong>135×</strong> mai mult!). <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2551-L2571" target="_blank">📄 Rechizitoriu 2019, L2551–2571 ↗</a> <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L111-L168" target="_blank">📄 SRI Vol. 9, L111–168 ↗</a></li>
-        <li><strong>Paradoxul frontierei URSS &amp; Moldovei:</strong> Cele 7 județe de pe granița sovietică (811 DSS) au avut în total doar <strong>3 morți</strong> (0,35% din România, de 30× sub interior, p_rank = 0,0285). Întreaga Moldovă (~20% din populație, incl. Iași, Galați, baza aeriană Bacău, Focșani) a avut doar <strong>6 morți</strong> (0,70% — de 21,3× sub Transilvania per 100 DSS).</li>
-        <li><strong>5 teste de robustețe trecute integral:</strong> Rezultatele rezistă dacă recodificăm Galați, Alba, Tulcea și Suceava ca noduri militare (96,5%, p = 0,0001) și chiar dacă <strong>excludem simultan ambii outlieri extremi (Sibiu &amp; Brașov, N = 38)</strong>: nodurile păstrează 88,1% din morți (p &lt; 0,0001), URSS p_rank = 0,0427, buletin p_rank = 0,0049. <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol3.txt#L14678-L14685" target="_blank">📄 Ardere arhive Sălaj/Mineu ↗</a></li>
+        <li><strong>Brăila (95 DSS → 35 morți) vs. Galați (147 DSS → 2 morți, la 20 km):</strong> Galațiul — deși avea cu 55% mai mulți securiști și se află pe frontiera cu URSS — a predat armamentul la UM 01247 la ora 10:00, sub comandament unic MApN și prezență zilnică 08:00–16:00 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol2.txt#L17584-L17617" target="_blank">Vol. 2 Galați, L17584–17617 &#8599;</a>. La Brăila, ~75% din MI a plecat acasă la 14:00, au acționat 3 comandamente rivale și s-au împărțit arme pe buletin <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L160-L192" target="_blank">Partea VII, L160–192 &#8599;</a>.</li>
+        <li><strong>Brașov (194 DSS → 68 morți) vs. Prahova (190 DSS → 0 morți, la 60 km):</strong> Prahova a traversat 5 alarme-capcană directe (ABI-uri peste tancuri MApN și studenți IPG), dar dialogul și refuzul ripostei oarbe au păstrat bilanțul la zero <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol7-unitatea-R.txt#L2030-L2043" target="_blank">Vol. 7 Prahova, L2030–2043 &#8599;</a>. Brașovul a înarmat 595 civili pe buletin (+ &gt;200 magazii sparte) <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L309-L315" target="_blank">L309–315 &#8599;</a> și a consumat 310.559 cartușe (99,65% MApN+GP) <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/DOS-2011-cedo-asociatia-21-decembrie.txt#L83" target="_blank">CEDO 2011, L83 &#8599;</a>.</li>
+        <li><strong>Turda (12–13 morți) vs. Cluj-Napoca (0 morți post-22, la 30 km, același județ):</strong> Cluj-Napoca a retras armele civililor (GP au consumat doar 6 din 40.940 cartușe <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part5-cluj.txt#L291-L292" target="_blank">Partea V, L291–292 &#8599;</a>); la Turda s-au spart sigiliile și s-a distribuit armament pe buletin <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L844" target="_blank">L844 &#8599;</a>.</li>
       </ul>
-      <div class="refute-box">
-        <strong>Cum poate fi infirmată HIP-016:</strong> Prin demonstrarea unor victime neînregistrate în Moldova/frontiera URSS în dosarele nominale 11/P/2014, sau printr-o regresie multivariată cu efectivele exacte MApN și populația urbană pe județe care ar arăta că efectivul DSS devine predictorul dominant.
+      <div class="refute-note">
+        <strong>Criteriu de infirmare:</strong> identificarea unui singur nod militar major din cele 18 ale țării în care toate cele patru comutatoare (C1–C4) au rămas active și a survenit totuși un masacru (&gt;15 morți), ori a unui nod în care C1–C3 au eșuat simultan dar bilanțul a rămas 0 morți.
       </div>
     </div>
   </div>
 </section>
 
-<!-- HIP-017 -->
-<section id="hip-017" class="band alt">
+<!-- II. HIP-018 (SECOND: 100% NON-SRI STATISTICAL REVERSAL) -->
+<section id="hip-018" class="band alt">
   <div class="band-header">
     <div>
-      <div class="eyebrow">Macro-Ipoteza 2 &nbsp;•&nbsp; HIP-017 &nbsp;•&nbsp; Catalizatorul 23 dec. &amp; Motorul bistratificat</div>
-      <h2 class="serif">Orbirea comunicațională auto-indusă din 23 decembrie și Motorul Bistratificat</h2>
+      <div class="kicker">Macro-Ipoteza II &nbsp;·&nbsp; HIP-018 &nbsp;·&nbsp; 100% surse non-SRI (Senat 1994 × Parchet Militar 2019)</div>
+      <h2 class="serif"><span class="roman">II.</span>„Cele două revoluții decuplate”: 16–21 dec. vs. 22–27 dec. 1989</h2>
     </div>
-    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-017-orbirea-comunicationala-23dec-si-motorul-bistratificat.md" target="_blank">Fișa completă HIP-017 ↗</a>
+    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-018-cele-doua-revolutii-decuplate-16-21-vs-22-27dec.md" target="_blank">Fișa de cercetare HIP-018 &#8599;</a>
   </div>
   <div class="spread reverse">
     <div class="spread-fig">
       <figure class="fig-frame">
-        <img src="figuri/fig2_graf_motor_bistratificat_hip017.png" alt="Figura 2 — Graf cauzal al orbirii comunicaționale din 23 dec. 1989 și al motorului bistratificat" onclick="openLightboxByIdx(1)"/>
+        <img src="figuri/fig3_doua_revolutii_decuplate_hip018.png" alt="Planșa II — Dispersia celor 40 de județe (Pearson r = 0,126) și inversiunea epicentrelor Faza 1 vs. Faza 2" onclick="openLightboxByIdx(1)"/>
         <figcaption>
-          <span><strong>Figura 2</strong> — Graful propagării: tăierea liniilor „S”/„T.O.” (23 dec.) × Amplificator sistemic × Scântei reziduale.</span>
+          <span><strong>Planșa II (Fig. 3)</strong> — Dispersia provincială (Pearson r = 0,126, R² = 1,6%) și inversiunea geografică Faza 1 → Faza 2.</span>
           <span class="fig-btns">
-            <button class="fig-btn" onclick="openLightboxByIdx(1)">🔍 Zoom</button>
-            <a class="fig-btn" href="figuri/fig2_graf_motor_bistratificat_hip017.png" target="_blank">⬇ PNG 300 DPI</a>
+            <button class="fig-btn" onclick="openLightboxByIdx(1)">Mărește</button>
+            <a class="fig-btn" href="figuri/fig3_doua_revolutii_decuplate_hip018.png" target="_blank">PNG 300 DPI</a>
           </span>
         </figcaption>
       </figure>
     </div>
     <div class="spread-copy">
-      <div class="hyp-box">
-        <div class="hyp-tag">IPOTEZĂ TESTABILĂ • HIP-017</div><br/>
-        Escaladarea din 23–25 decembrie 1989 a fost catalizată de decizia centrală din <strong>23 decembrie</strong> (propusă de gen. DSS Stelian Pintilie, aprobată de gen. Ștefan Gușă și dublată de ordinul gen. Victor Stănculescu către col. ing. Victor Danci / Unitatea „R”) de a <strong>tăia pentru mai multe zile legăturile telefonice guvernamentale („S”, „T.O.”) și MI între București și județele afectate</strong>. În această orbire comunicațională, violența a fost produsă de un <strong>motor bistratificat</strong>: un <strong>Strat 1 amplificator</strong> (TVR + 34+ alarme radar / 35+ rachete AA + dislocări orbe) detonat local de un <strong>Strat 2 rezidual</strong> de atacuri reale punctuale rămase neidentificate.
-      </div>
+      <blockquote class="thesis-quote">
+        <span class="thesis-label">Enunț testabil · HIP-018</span>
+        Decembrie 1989 nu este un proces unic continuu, ci <strong>două fenomene geografic și cauzal decuplate</strong>: <em>Faza 1</em> (represiunea anticeaușistă, 16–21 dec.) și <em>Faza 2</em> (violența panicii și a diversiunii după fuga dictatorului, 22–27 dec.). Corelația liniară provincială este aproape nulă (<strong>Pearson r = 0,126, R² = 1,6%</strong>): <strong>34 de județe cu zero morți în Faza 1 au produs 58,2% (217/373) din morții provinciali ai Fazei 2</strong>, în timp ce epicentrele revoltei s-au stins brusc (Timiș -74,7%, Cluj-Napoca -100%).
+      </blockquote>
       <ul class="finding-list">
-        <li><strong>Tăierea „nervilor statului” coroborată bilateral (Senat T2 + SRI T1):</strong> Documentată nominativ în Raportul Senatorial <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L133-L134" target="_blank">📄 Partea VII, L133–134 ↗</a> și sincronizată pe 23 dec. în <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol7-unitatea-R.txt#L77-L81" target="_blank">📄 Vol. 7 Unit. „R”, L77–81 ↗</a>, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol7-unitatea-R.txt#L1352-L1354" target="_blank">Brăila L1352 ↗</a>, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol7-unitatea-R.txt#L1562-L1565" target="_blank">Gorj L1562 ↗</a> și <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol4.txt#L396-L399" target="_blank">📄 Vol. 4 Reșița, L396–399 ↗</a>. La Arad, căderea telefoanelor a declanșat trimiterea unui tanc pentru arestarea comandantului garnizoanei și dislocarea a 202 militari din Ineu.</li>
-        <li><strong>Stratul 1 (Amplificatorul sistemic):</strong> 4 blocaje USLA + refuz telex TVR <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol5-tvr.txt#L212-L335" target="_blank">📄 Vol. 5 TVR ↗</a>; TV color cu stație de amplificare în geamul CJP Brașov <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L303-L304" target="_blank">📄 L303–304 ↗</a>; <strong>28 rachete AA trase la Craiova</strong> asupra unor ținte dovedite simulări radioelectronice prin <strong>15 ieșiri/avion</strong> <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L744-L747" target="_blank">📄 L744–747 ↗</a>; 6 rachete KUB la Medgidia <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L677-L679" target="_blank">📄 L677–679 ↗</a>; TAB Lipova trăgând 86 de găuri în ABI-ul Miliției la Arad <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L130-L138" target="_blank">📄 L130–138 ↗</a>.</li>
-        <li><strong>Stratul 2 (Scântei balistice reziduale — reținute onest):</strong> Foc precis la cap și gât în ceață densă asupra UM 01291 Turda <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L848-L852" target="_blank">📄 L848–852 ↗</a>, ARO neidentificat conducând ambulanțe chemate fals la UM 01920 Reșița <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L815" target="_blank">📄 L815 ↗</a> și Dacia albă fără număr la Arad <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L129" target="_blank">📄 L129 ↗</a>.</li>
+        <li><strong>Explozia orașelor complet calme înainte de 22 dec.:</strong> Brașov (0 → 68, primul foc abia pe 23 dec. la ora 02:30 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L316" target="_blank">L316 &#8599;</a>), Brăila (0 → 35, proteste pașnice abia din 22 dec. după-amiaza <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L158" target="_blank">L158 &#8599;</a>), Buzău (0 → 26), Dolj/Craiova (0 → 22), Constanța (0 → 18), Alba (0 → 11), Dâmbovița (0 → 10).</li>
+        <li><strong>Efectul de „vaccinare organizațională”:</strong> Timișoara (oraș liber din 20 dec.) și Cluj-Napoca (după șocul din 21 dec. <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part5-cluj.txt#L278-L279" target="_blank">Partea V, L278–279 &#8599;</a>) stabiliseră deja linii de comandă, dezarmare și control civil <em>înainte</em> de seara televizată a lui 22 dec. Singura excepție care a escaladat în sens invers este <strong>Sibiu (4 → 86, +2.050%)</strong>, prin confruntarea directă sediu-la-sediu UM 01512 vs. IJMI.</li>
+        <li><strong>Independență totală față de documentele SRI:</strong> HIP-018 utilizează <strong>0% surse SRI</strong>, fiind derivată exclusiv din Raportul Comisiei Senatoriale (1994) și Rechizitoriul Parchetului Militar (2019) <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2551-L2571" target="_blank">Rechizitoriu, L2551–2571 &#8599;</a>.</li>
       </ul>
-      <div class="refute-box">
-        <strong>Cum poate fi infirmată HIP-017:</strong> Prin jurnalele de trafic T0 ale M.T.Tc./MStM care ar arăta funcționarea continuă a liniilor „S”/„T.O.” în 23–25 dec. (sau lipsa corelației orare cu incidentele de friendly fire), ori prin expertize balistice integrale care ar schimba ponderea celor două straturi.
+      <div class="refute-note">
+        <strong>Criteriu de infirmare:</strong> documentarea unor represiuni sângeroase majore pre-22 dec. neînregistrate în Brașov, Brăila, Buzău, Dolj sau Constanța, ori o cronologie orară medico-legală care să arate că majoritatea victimelor au murit înainte de ora 12:06 din 22 decembrie.
       </div>
     </div>
   </div>
 </section>
 
-<!-- HIP-018 -->
-<section id="hip-018" class="band">
+<!-- III. HIP-017 (THIRD: MECHANISM & BLACKOUT) -->
+<section id="hip-017" class="band">
   <div class="band-header">
     <div>
-      <div class="eyebrow">Macro-Ipoteza 3 &nbsp;•&nbsp; HIP-018 &nbsp;•&nbsp; 100% Surse non-SRI (Senat 1994 × Parchet 2019)</div>
-      <h2 class="serif">„Cele două revoluții decuplate”: 16–21 dec. vs. 22–27 dec. 1989</h2>
+      <div class="kicker">Macro-Ipoteza III &nbsp;·&nbsp; HIP-017 &nbsp;·&nbsp; Catalizatorul din 23 dec. &amp; Motorul bistratificat</div>
+      <h2 class="serif"><span class="roman">III.</span>Orbirea comunicațională din 23 decembrie și Motorul Bistratificat</h2>
     </div>
-    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-018-cele-doua-revolutii-decuplate-16-21-vs-22-27dec.md" target="_blank">Fișa completă HIP-018 ↗</a>
+    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-017-orbirea-comunicationala-23dec-si-motorul-bistratificat.md" target="_blank">Fișa de cercetare HIP-017 &#8599;</a>
   </div>
   <div class="spread">
     <div class="spread-fig">
       <figure class="fig-frame">
-        <img src="figuri/fig3_doua_revolutii_decuplate_hip018.png" alt="Figura 3 — Dispersia celor 40 de județe (r = 0,126) și inversiunea epicentrelor Faza 1 vs. Faza 2" onclick="openLightboxByIdx(2)"/>
+        <img src="figuri/fig2_graf_motor_bistratificat_hip017.png" alt="Planșa III — Graf cauzal al orbirii comunicaționale din 23 dec. 1989 și al motorului bistratificat" onclick="openLightboxByIdx(2)"/>
         <figcaption>
-          <span><strong>Figura 3</strong> — Dispersia județelor provinciale (Pearson r = 0,126, R² = 1,6%) și săgețile de inversiune F1 → F2.</span>
+          <span><strong>Planșa III (Fig. 2)</strong> — Propagarea: tăierea liniilor „S”/„T.O.” (23 dec.) × Strat 1 amplificator × Strat 2 scântei reziduale.</span>
           <span class="fig-btns">
-            <button class="fig-btn" onclick="openLightboxByIdx(2)">🔍 Zoom</button>
-            <a class="fig-btn" href="figuri/fig3_doua_revolutii_decuplate_hip018.png" target="_blank">⬇ PNG 300 DPI</a>
+            <button class="fig-btn" onclick="openLightboxByIdx(2)">Mărește</button>
+            <a class="fig-btn" href="figuri/fig2_graf_motor_bistratificat_hip017.png" target="_blank">PNG 300 DPI</a>
           </span>
         </figcaption>
       </figure>
     </div>
     <div class="spread-copy">
-      <div class="hyp-box">
-        <div class="hyp-tag">IPOTEZĂ TESTABILĂ • HIP-018</div><br/>
-        Decembrie 1989 nu este un singur proces continuu de violență revoluționară, ci <strong>două fenomene geografic și cauzal decuplate</strong>: <em>Faza 1</em> (represiunea anticeaușistă, 16–21 dec.) și <em>Faza 2</em> (războiul panicii și diversiunii post-fuga dictatorului, 22–27 dec.). Corelația liniară provincială este aproape nulă (<strong>Pearson r = 0,126, R² = 1,6%</strong>): <strong>34 de județe cu ZERO morți în Faza 1 au produs 58,2% (217/373) din morții provinciali ai Fazei 2</strong>, în timp ce epicentrele Fazei 1 (Timiș -74,7%, Cluj-Napoca -100%) s-au stins brusc.
-      </div>
+      <blockquote class="thesis-quote">
+        <span class="thesis-label">Enunț testabil · HIP-017</span>
+        Escaladarea din 23–25 decembrie a fost catalizată de decizia centrală din <strong>23 decembrie</strong> (propusă de gen. DSS Stelian Pintilie, aprobată de gen. Ștefan Gușă și dublată de ordinul gen. Victor Stănculescu către col. ing. Victor Danci / Unitatea „R”) de a <strong>întrerupe pentru mai multe zile legăturile telefonice guvernamentale („S”, „T.O.”) și MI dintre București și județele afectate</strong>. În această orbire comunicațională, violența a fost produsă de un <strong>motor bistratificat</strong>: un <strong>Strat 1 amplificator</strong> (TVR + 34+ alarme radar / 35+ rachete AA + dislocări orbe) detonat local de un <strong>Strat 2 rezidual</strong> de atacuri punctuale rămase neidentificate.
+      </blockquote>
       <ul class="finding-list">
-        <li><strong>Explozia orașelor complet calme înainte de fuga dictatorului:</strong> Brașov (0 → 68, primul foc abia pe 23 dec. la 02:30 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L316" target="_blank">📄 L316 ↗</a>), Brăila (0 → 35, proteste pașnice abia din 22 dec. după-amiaza <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L158" target="_blank">📄 L158 ↗</a>), Buzău (0 → 26), Dolj/Craiova (0 → 22), Constanța (0 → 18), Alba (0 → 11), Dâmbovița (0 → 10).</li>
-        <li><strong>Efectul de „vaccinare organizațională”:</strong> Timișoara (oraș liber din 20 dec.) și Cluj-Napoca (după șocul din 21 dec. <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part5-cluj.txt#L278-L279" target="_blank">📄 Partea V, L278–279 ↗</a>) stabiliseră deja linii de comandă, dezarmare și control civil <em>înainte</em> de seara televizată a lui 22 dec. Singura excepție care a explodat în sens opus este <strong>Sibiu (4 → 86, +2.050%)</strong>, prin războiul direct sediu-la-sediu UM 01512 vs. IJMI.</li>
-        <li><strong>Independență totală de sursele SRI:</strong> HIP-018 folosește <strong>0% documente SRI</strong> — fiind derivată integral din bilanțurile Comisiei Senatoriale (1994) și Rechizitoriului Parchetului Militar (2019) <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2551-L2571" target="_blank">📄 Rechizitoriu, L2551–2571 ↗</a>.</li>
+        <li><strong>Tăierea liniilor de stat coroborată bilateral (Senat T2 × SRI T1):</strong> Documentată nominativ în Raportul Senatorial <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L133-L134" target="_blank">Partea VII, L133–134 &#8599;</a> și confirmată sincron pe 23 dec. în <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol7-unitatea-R.txt#L77-L81" target="_blank">Vol. 7 Unit. „R”, L77–81 &#8599;</a>, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol7-unitatea-R.txt#L1352-L1354" target="_blank">Brăila L1352 &#8599;</a>, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol7-unitatea-R.txt#L1562-L1565" target="_blank">Gorj L1562 &#8599;</a> și <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol4.txt#L396-L399" target="_blank">Vol. 4 Reșița, L396–399 &#8599;</a>. La Arad, căderea telefoanelor a declanșat trimiterea unui tanc pentru arestarea comandantului garnizoanei și dislocarea a 202 militari din Ineu.</li>
+        <li><strong>Stratul 1 (Amplificatorul sistemic):</strong> 4 blocaje USLA + refuz telex TVR <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol5-tvr.txt#L212-L335" target="_blank">Vol. 5 TVR &#8599;</a>; TV color cu stație de amplificare la geamul CJP Brașov <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L303-L304" target="_blank">L303–304 &#8599;</a>; <strong>28 rachete AA trase la Craiova</strong> asupra unor ținte dovedite simulări radioelectronice prin <strong>15 ieșiri/avion</strong> <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L744-L747" target="_blank">L744–747 &#8599;</a>; 6 rachete KUB la Medgidia <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L677-L679" target="_blank">L677–679 &#8599;</a>; TAB Lipova trăgând 86 de găuri în ABI-ul Miliției la Arad <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L130-L138" target="_blank">L130–138 &#8599;</a>.</li>
+        <li><strong>Stratul 2 (Scântei balistice reziduale — reținute onest):</strong> Foc precis la cap și gât în ceață densă asupra UM 01291 Turda <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L848-L852" target="_blank">L848–852 &#8599;</a>, ARO neidentificat conducând ambulanțe chemate fals la UM 01920 Reșița <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L815" target="_blank">L815 &#8599;</a> și Dacia albă fără număr la Arad <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L129" target="_blank">L129 &#8599;</a>.</li>
       </ul>
-      <div class="refute-box">
-        <strong>Cum poate fi infirmată HIP-018:</strong> Prin identificarea unor represiuni sângeroase majore pre-22 dec. neînregistrate în Brașov, Brăila, Buzău, Dolj sau Constanța, ori printr-o cronologie orară medico-legală care ar arăta că majoritatea victimelor au murit înainte de ora 12:06 din 22 decembrie.
+      <div class="refute-note">
+        <strong>Criteriu de infirmare:</strong> jurnalele de trafic T0 ale M.T.Tc./MStM care ar arăta funcționarea continuă a liniilor „S”/„T.O.” în 23–25 dec. (sau lipsa corelației orare cu incidentele de friendly fire), ori expertize balistice integrale care ar modifica ponderea celor două straturi.
       </div>
     </div>
   </div>
 </section>
 
-<!-- HIP-019 -->
-<section id="hip-019" class="band alt">
+<!-- IV. HIP-016 (LAST AS REQUESTED: MILITARY HUBS, DSS SIZE & USSR BORDER TEST) -->
+<section id="hip-016" class="band alt">
   <div class="band-header">
     <div>
-      <div class="eyebrow">Macro-Ipoteza 4 &nbsp;•&nbsp; HIP-019 &nbsp;•&nbsp; Experimente naturale pe perechi-oglindă</div>
-      <h2 class="serif">„Anatomia păcii”: Perechi-Oglindă și Legea celor 4 Comutatoare Binare</h2>
+      <div class="kicker">Macro-Ipoteza IV &nbsp;·&nbsp; HIP-016 &nbsp;·&nbsp; Test geografic pe cele 40 de județe provinciale</div>
+      <h2 class="serif"><span class="roman">IV.</span>Legea Nodurilor Militare, efectivele DSS și testul frontierei URSS</h2>
     </div>
-    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-019-anatomia-pacii-perechi-oglinda-4-comutatoare.md" target="_blank">Fișa completă HIP-019 ↗</a>
+    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-016-paradoxul-moldovei-frontiera-urss-si-nodurile-militare.md" target="_blank">Fișa de cercetare HIP-016 &#8599;</a>
   </div>
   <div class="spread reverse">
     <div class="spread-fig">
       <figure class="fig-frame">
-        <img src="figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png" alt="Figura 4 — Anatomia păcii: Perechi-Oglindă, Matricea celor 4 Comutatoare Binare și impactul C2 = 72%" onclick="openLightboxByIdx(3)"/>
+        <img src="figuri/fig1_harta_romania_hip016.png" alt="Planșa IV — Harta letalității post-22 dec. 1989 pe cele 42 de județe și testul tezei Securității județene" onclick="openLightboxByIdx(3)"/>
         <figcaption>
-          <span><strong>Figura 4</strong> — Perechi-oglindă (20–60 km), matricea semaforizată C1–C4 și concentrația de 72,0% în cele 5 zone cu arme pe buletin.</span>
+          <span><strong>Planșa IV (Fig. 1)</strong> — Harta coropletă a celor 42 de județe (post-22 dec.) și testul efectivelor DSS județene.</span>
           <span class="fig-btns">
-            <button class="fig-btn" onclick="openLightboxByIdx(3)">🔍 Zoom</button>
-            <a class="fig-btn" href="figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png" target="_blank">⬇ PNG 300 DPI</a>
+            <button class="fig-btn" onclick="openLightboxByIdx(3)">Mărește</button>
+            <a class="fig-btn" href="figuri/fig1_harta_romania_hip016.png" target="_blank">PNG 300 DPI</a>
           </span>
         </figcaption>
       </figure>
     </div>
     <div class="spread-copy">
-      <div class="hyp-box">
-        <div class="hyp-tag">IPOTEZĂ TESTABILĂ • HIP-019</div><br/>
-        Întoarcerea întrebării de la <em>„Cine a tras?”</em> la <strong>„De ce NU s-au ucis între ei în jumătatea pașnică a României?”</strong> prin experimente naturale pe perechi-oglindă vecine (20–60 km) izolează <strong>4 comutatoare binare locale</strong>: <strong>C1</strong> Comandă unică MApN, <strong>C2</strong> Zero arme date civililor pe buletin, <strong>C3</strong> Contabilitate fizică transparentă a cadrelor DSS din 22 dec. dimineața și <strong>C4</strong> Verificare orizontală și disciplină de foc.
-      </div>
+      <blockquote class="thesis-quote">
+        <span class="thesis-label">Enunț testabil · HIP-016</span>
+        Geografia letalității post-22 decembrie în cele 40 de județe provinciale (373 morți, 976 răniți) <strong>infirmă statistic</strong> ipoteza că dimensiunea aparatului local al Securității a determinat violența (R² = 9,8%) și nu susține teza unei gherile terestre sovietice de frontieră. Factorul structural necesar este <strong>densitatea nodurilor militare majore MApN</strong> (93,0% din morții provinciei, p = 0,0001), potențată de <strong>înarmarea civililor pe buletin</strong> (p = 0,0016), în timp ce frontiera cu URSS (0,35%) și Moldova (0,70%) înregistrează rate de 21–30× mai mici, iar arderea arhivelor DSS pe 22 dec. este decuplată de lupte (p = 0,57).
+      </blockquote>
       <ul class="finding-list">
-        <li><strong>Brăila (95 DSS → 35 morți) vs. Galați (147 DSS → 2 morți, la 20 km):</strong> Galațiul (cu 55% mai mulți securiști și pe frontiera URSS!) a predat armele la UM 01247 la ora 10:00, sub comandament unic MApN și prezență zilnică 08:00–16:00 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol2.txt#L17584-L17617" target="_blank">📄 Vol. 2 Galați, L17584–17617 ↗</a>. La Brăila, 75% din MI a plecat acasă la 14:00, au acționat 3 comandamente rivale și s-au dat arme pe buletin <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L160-L192" target="_blank">📄 Partea VII, L160–192 ↗</a>.</li>
-        <li><strong>Brașov (194 DSS → 68 morți) vs. Prahova (190 DSS → 0 morți, la 60 km):</strong> Prahova a avut 5 alarme-capcană directe (ABI-uri peste tancuri MApN și studenți IPG), dar dialogul și refuzul ripostei oarbe au păstrat bilanțul la 0 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol7-unitatea-R.txt#L2030-L2043" target="_blank">📄 Vol. 7 Prahova, L2030–2043 ↗</a>. Brașovul a înarmat 595 civili pe buletin (+ &gt;200 magazii sparte) <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L309-L315" target="_blank">📄 L309–315 ↗</a> și a tras 310.559 cartușe (99,65% MApN+GP) <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/DOS-2011-cedo-asociatia-21-decembrie.txt#L83" target="_blank">📄 CEDO 2011, L83 ↗</a>.</li>
-        <li><strong>Turda (12–13 morți) vs. Cluj-Napoca (0 morți post-22, la 30 km, același județ):</strong> Cluj-Napoca a strâns armele civililor (GP au consumat doar 6 din 40.940 cartușe <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part5-cluj.txt#L291-L292" target="_blank">📄 Partea V, L291–292 ↗</a>); la Turda s-au spart sigiliile și s-au distribuit arme pe buletin <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L844" target="_blank">📄 L844 ↗</a>.</li>
+        <li><strong>6 județe cu aparate DSS masive vs. 4 noduri militare sângeroase:</strong> Prahova (190→0), Bihor (173→1), Iași (162→1), Bacău (159→0), Argeș (147→1) și Suceava (145→0) cumulau <strong>976 cadre DSS, dar doar 3 morți</strong> (0,31 / 100 DSS). În contrast, Sibiu (143→86), Brașov (194→68), Brăila (95→35) și Buzău (86→26) aveau <strong>518 cadre DSS (jumătate), dar 215 morți</strong> (41,5 / 100 DSS — de <strong>135×</strong> mai mult). <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2551-L2571" target="_blank">Rechizitoriu 2019, L2551–2571 &#8599;</a> <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L111-L168" target="_blank">SRI Vol. 9, L111–168 &#8599;</a></li>
+        <li><strong>Frontiera cu URSS și Moldova:</strong> Cele 7 județe de pe granița sovietică (811 cadre DSS) au înregistrat în total doar <strong>3 morți</strong> (0,35% din România, de 30× sub interior, p_rank = 0,0285). Întreaga Moldovă (~20% din populație, incl. Iași, Galați, baza aeriană Bacău, Focșani) a avut doar <strong>6 morți</strong> (0,70% — de 21,3× sub Transilvania per 100 DSS).</li>
+        <li><strong>Robustețe pe 5 specificații de sensibilitate:</strong> Rezultatele rămân semnificative dacă recodificăm Galați, Alba, Tulcea și Suceava ca noduri militare (96,5%, p = 0,0001) și chiar după <strong>excluderea simultană a outlierilor Sibiu și Brașov (N = 38)</strong>: nodurile păstrează 88,1% din morți (p &lt; 0,0001), URSS p_rank = 0,0427, buletin p_rank = 0,0049. <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol3.txt#L14678-L14685" target="_blank">Ardere arhive Sălaj/Mineu &#8599;</a></li>
       </ul>
-      <div class="refute-box">
-        <strong>Cum poate fi infirmată HIP-019:</strong> Prin găsirea unui singur nod militar major din cele 18 ale țării care a menținut active toate cele 4 comutatoare (C1–C4 = DA) și a suferit totuși un masacru (&gt;15 morți), sau a unui nod militar unde C1–C3 au eșuat simultan dar a rămas cu 0 morți.
+      <div class="refute-note">
+        <strong>Criteriu de infirmare:</strong> identificarea unor victime neînregistrate în Moldova sau pe frontiera URSS în dosarele nominale 11/P/2014, ori o regresie multivariată cu efectivele exacte MApN și populația urbană care ar demonstra că efectivul DSS devine predictorul dominant.
       </div>
     </div>
   </div>
 </section>
 
-<!-- FULL-WIDTH INTERACTIVE 42-COUNTY DATA STUDIO -->
+<!-- FULL-WIDTH INTERACTIVE 42-COUNTY DATA LEDGER -->
 <section id="explorer" class="band">
   <div class="band-header">
     <div>
-      <div class="eyebrow">Data Studio Interactiv &nbsp;•&nbsp; Toate cele 42 de unități teritoriale</div>
-      <h2 class="serif">Explorează și filtrează datele fiecărui județ (Decembrie 1989)</h2>
+      <div class="kicker">Baza de date cantitativă &nbsp;·&nbsp; Toate cele 42 de unități teritoriale</div>
+      <h2 class="serif">Tabel interactiv pe județe (16–27 decembrie 1989)</h2>
     </div>
-    <a class="band-link" href="date/dataset_42_judete_1989.csv" download>⬇ Descarcă dataset_42_judete_1989.csv</a>
+    <a class="band-link" href="date/dataset_42_judete_1989.csv" download>Descarcă dataset_42_judete_1989.csv &#8595;</a>
   </div>
 
-  <div class="chip-row" id="filter-chips">
+  <div class="filter-bar" id="filter-chips">
     <button class="chip active" data-f="ALL" onclick="setFilter('ALL', this)">Toate (42)</button>
-    <button class="chip" data-f="URSS" onclick="setFilter('URSS', this)">Frontieră URSS (7 jud. → 3 morți)</button>
-    <button class="chip" data-f="Moldova" onclick="setFilter('Moldova', this)">Moldova istorică (8 jud. → 6 morți)</button>
-    <button class="chip" data-f="NOD" onclick="setFilter('NOD', this)">Noduri militare majore (18 prov. + Cap.)</button>
-    <button class="chip" data-f="BULETIN" onclick="setFilter('BULETIN', this)">Arme pe buletin (5 zone = 72%)</button>
-    <button class="chip" data-f="ARDERE" onclick="setFilter('ARDERE', this)">Ardere arhive la ordin 22 dec. (8 jud.)</button>
+    <button class="chip" data-f="BULETIN" onclick="setFilter('BULETIN', this)">Arme pe buletin (5 zone · 72%)</button>
+    <button class="chip" data-f="NOD" onclick="setFilter('NOD', this)">Noduri militare MApN (18 prov. + Cap.)</button>
     <button class="chip" data-f="ZERO" onclick="setFilter('ZERO', this)">0 morți post-22 dec. (16 jud.)</button>
+    <button class="chip" data-f="ARDERE" onclick="setFilter('ARDERE', this)">Ardere arhive la ordin (8 jud.)</button>
+    <button class="chip" data-f="Moldova" onclick="setFilter('Moldova', this)">Moldova istorică (8 jud. · 6 morți)</button>
+    <button class="chip" data-f="URSS" onclick="setFilter('URSS', this)">Frontieră URSS (7 jud. · 3 morți)</button>
   </div>
 
   <div class="explorer-toolbar">
-    <input id="q-search" class="search-input" type="text" placeholder="🔍 Caută județ, regiune sau frontieră (ex: Brăila, Galați, Brașov, Prahova, Sibiu, Iași, URSS)..." oninput="renderTable()"/>
+    <div class="search-wrap">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="q-search" class="search-input" type="text" placeholder="Caută județ, regiune sau frontieră (ex.: Brăila, Galați, Brașov, Prahova, Sibiu)..." oninput="renderTable()"/>
+    </div>
     <div class="live-summary" id="live-summary"></div>
   </div>
 
@@ -1502,14 +1492,14 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
       <table class="data-grid">
         <thead>
           <tr>
-            <th data-sort="j" onclick="sortBy('j')">Județ <span class="sort-ind">↕</span></th>
-            <th data-sort="reg" onclick="sortBy('reg')">Regiune <span class="sort-ind">↕</span></th>
-            <th data-sort="fr" onclick="sortBy('fr')">Frontieră <span class="sort-ind">↕</span></th>
-            <th data-sort="dss" class="num" onclick="sortBy('dss')">Cadre DSS (22.12) <span class="sort-ind">↕</span></th>
-            <th data-sort="pre" class="num" onclick="sortBy('pre')">Morți 16–21 dec. <span class="sort-ind">↕</span></th>
-            <th data-sort="post" class="num" onclick="sortBy('post')">Morți 22–27 dec. <span class="sort-ind">▼</span></th>
-            <th data-sort="wnd" class="num" onclick="sortBy('wnd')">Răniți 22–27 dec. <span class="sort-ind">↕</span></th>
-            <th data-sort="rate" class="num" onclick="sortBy('rate')">Morți / 100 DSS <span class="sort-ind">↕</span></th>
+            <th data-sort="j" onclick="sortBy('j')">Județ <span class="sort-ind">&#8597;</span></th>
+            <th data-sort="reg" onclick="sortBy('reg')">Regiune <span class="sort-ind">&#8597;</span></th>
+            <th data-sort="fr" onclick="sortBy('fr')">Frontieră <span class="sort-ind">&#8597;</span></th>
+            <th data-sort="dss" class="num" onclick="sortBy('dss')">Cadre DSS (22.12) <span class="sort-ind">&#8597;</span></th>
+            <th data-sort="pre" class="num" onclick="sortBy('pre')">Morți 16–21 dec. <span class="sort-ind">&#8597;</span></th>
+            <th data-sort="post" class="num" onclick="sortBy('post')">Morți 22–27 dec. <span class="sort-ind">&#9660;</span></th>
+            <th data-sort="wnd" class="num" onclick="sortBy('wnd')">Răniți 22–27 dec. <span class="sort-ind">&#8597;</span></th>
+            <th data-sort="rate" class="num" onclick="sortBy('rate')">Morți / 100 DSS <span class="sort-ind">&#8597;</span></th>
             <th>Indicatori structurali</th>
           </tr>
         </thead>
@@ -1519,14 +1509,14 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
   </div>
 </section>
 
-<!-- FULL-WIDTH INTERACTIVE METHODOLOGY & BIBLIOGRAPHY HUB -->
+<!-- FULL-WIDTH INTERACTIVE METHODOLOGY & CORPUS ANALYTICS HUB -->
 <section id="metodologie" class="band alt">
   <div class="band-header">
     <div>
-      <div class="eyebrow">Secțiunea 7 &amp; Anexe A–B &nbsp;•&nbsp; Metodologie explicită &amp; Analiza Corpusului (Working Paper v1.2)</div>
-      <h2 class="serif">Cum au fost extrase și verificate ipotezele: structura corpusului, contribuția surselor și metoda</h2>
+      <div class="kicker">Secțiunea 7 &amp; Anexe A–B &nbsp;·&nbsp; Metodologie explicită și analiza corpusului</div>
+      <h2 class="serif">Cum au fost extrase și verificate ipotezele: corpusul, aportul surselor și metoda</h2>
     </div>
-    <a class="band-link" href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">📄 Citește Secț. 7 completă în PDF (13 pag.) ↗</a>
+    <a class="band-link" href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">Secțiunea 7 integrală în PDF (13 p.) &#8599;</a>
   </div>
 
   <!-- 3-PANEL VISUAL CORPUS & CONTRIBUTION ANALYTICS DASHBOARD -->
@@ -1536,11 +1526,11 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
       <div class="viz-head">
         <div>
           <h3>1. Structura corpusului (volum de text)</h3>
-          <p class="viz-sub">1.203.350 cuvinte • 42 surse (74,2% non-SRI) • Treci cursorul peste felii</p>
+          <p class="viz-sub">1.203.350 cuvinte · 42 surse (74,2% non-SRI) · treceți cursorul peste sectoare</p>
         </div>
       </div>
       <div class="donut-wrap">
-        <svg id="donut-vol-svg" viewBox="0 0 220 220" aria-label="Grafic circular: structura corpusului pe familii de surse"></svg>
+        <svg id="donut-vol-svg" viewBox="0 0 220 220" aria-label="Diagramă circulară: structura corpusului pe familii de surse"></svg>
         <div class="donut-center" id="donut-vol-center">
           <div class="donut-big">74,2%</div>
           <div class="donut-lbl">Surse non-SRI</div>
@@ -1555,7 +1545,7 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
       <div class="viz-head">
         <div>
           <h3>2. Contribuția textelor la extragerea ipotezelor</h3>
-          <p class="viz-sub" id="contrib-sub">139 ancore verbatim auditate (HIP-001–019) • 82,0% non-SRI</p>
+          <p class="viz-sub" id="contrib-sub">139 ancore verbatim auditate (HIP-001–019) · 82,0% non-SRI</p>
         </div>
         <div class="viz-toggle">
           <button id="btn-mode-all" class="active" onclick="setContribMode('all')">19 ipoteze (139)</button>
@@ -1563,7 +1553,7 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
         </div>
       </div>
       <div class="donut-wrap">
-        <svg id="donut-contrib-svg" viewBox="0 0 220 220" aria-label="Grafic circular: contribuția familiilor de surse la extragerea ipotezelor"></svg>
+        <svg id="donut-contrib-svg" viewBox="0 0 220 220" aria-label="Diagramă circulară: contribuția familiilor de surse la extragerea ipotezelor"></svg>
         <div class="donut-center" id="donut-contrib-center">
           <div class="donut-big">82,0%</div>
           <div class="donut-lbl">Ancore non-SRI</div>
@@ -1573,57 +1563,57 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
       <ul class="viz-legend" id="donut-contrib-legend"></ul>
     </div>
 
-    <!-- CHART 3: Per-Hypothesis Contribution Matrix & Information Density -->
+    <!-- CHART 3: Per-Hypothesis Contribution Matrix (Ordered I -> IV) & Information Density -->
     <div class="viz-card">
       <div class="viz-head">
         <div>
           <h3>3. Aportul surselor pe fiecare macro-ipoteză</h3>
-          <p class="viz-sub">Triangularea T0/T2/T3 vs. T1 (aceeași codificare cromatică ca în diagramele 1–2)</p>
+          <p class="viz-sub">Triangularea T0/T2/T3 vs. T1 (aceeași paletă cromatică ca în diagramele 1–2)</p>
         </div>
       </div>
       <div class="hip-bar-list">
         <div class="hip-bar-item">
-          <div class="hb-top"><strong>HIP-016 • Harta 42 jud. &amp; URSS</strong><span>Victime: 100% Parchet 2019</span></div>
+          <div class="hb-top"><strong>I. HIP-019 · Anatomia păcii (C1–C4)</strong><span>Senat + CEDO + Parchet · SRI (GL/PH)</span></div>
           <div class="hb-track">
-            <div class="hb-seg" style="width:45%; background:#DC2626;" title="Parchet Militar 2019: toate cifrele de victime (853 morți / 2.157 răniți)">Parchet 2019</div>
-            <div class="hb-seg" style="width:25%; background:#1D4ED8;" title="Comisia Senatorială 1994: noduri militare și înarmare civilă">Senat 1994</div>
-            <div class="hb-seg" style="width:30%; background:#D97706;" title="SRI Vol. 9 (efective DSS) & Vol. 2–3 (ardere arhive)">SRI (control DSS)</div>
+            <div class="hb-seg" style="width:55%; background:#1D3557;" title="Comisia Senatorială 1994: Brăila, Brașov, Cluj-Napoca, Turda">Senat 1994</div>
+            <div class="hb-seg" style="width:17%; background:#245B43;" title="CEDO 2011: balistica Brașov (310.559 cartușe)">CEDO</div>
+            <div class="hb-seg" style="width:28%; background:#B07A28;" title="SRI Vol. 2 & Vol. 7: proceduri interne Galați și Prahova (cu avertisment bias T1)">SRI (GL/PH)</div>
           </div>
-          <div class="hb-note">Parchetul (T3) dă <strong>100% din victime</strong>; SRI (T1) oferă doar variabilele de control (efective DSS &amp; ardere arhive).</div>
+          <div class="hb-note">Orașele sângeroase și balistica provin din Senat/CEDO/Parchet; procedurile pașnice din Galați/Prahova din SRI (semnalat T1).</div>
         </div>
 
         <div class="hip-bar-item">
-          <div class="hb-top"><strong>HIP-017 • Orbirea din 23 dec.</strong><span>8 Senat (67%) • 4 SRI (33%)</span></div>
+          <div class="hb-top"><strong>II. HIP-018 · Două revoluții decuplate</strong><span><strong style="color:#245B43;">100% NON-SRI</strong> (0% T1)</span></div>
           <div class="hb-track">
-            <div class="hb-seg" style="width:66.7%; background:#1D4ED8;" title="Comisia Senatorială Partea VII: 8 ancore (ordinul Pintilie–Gușă–Stănculescu, 28 rachete, scântei Turda/Reșița/Arad)">Senat 1994 (67%)</div>
-            <div class="hb-seg" style="width:33.3%; background:#D97706;" title="SRI Vol. 4, 5, 7: 4 ancore de sincronizare pe 23 dec. (Unitatea R, Brăila, Gorj, Reșița)">SRI coroborare (33%)</div>
+            <div class="hb-seg" style="width:75%; background:#1D3557;" title="Comisia Senatorială 1994: 3 ancore + bilanț Faza 1 (16–21 dec.)">Senat 1994 (75%)</div>
+            <div class="hb-seg" style="width:25%; background:#8B1E24;" title="Parchet Militar 2019: bilanț Faza 2 (22–27 dec.)">Parchet (25%)</div>
           </div>
-          <div class="hb-note">Ordinul tăierii telefoanelor, cascadele radar și toate 3 scânteile vin din <strong>Senat T2</strong>; SRI confirmă sincronizarea.</div>
+          <div class="hb-note">Construită exclusiv din surse parlamentare și judiciare (zero documente SRI utilizate).</div>
         </div>
 
         <div class="hip-bar-item">
-          <div class="hb-top"><strong>HIP-018 • Două revoluții decuplate</strong><span><strong style="color:#15803D;">100% NON-SRI</strong> (0% T1)</span></div>
+          <div class="hb-top"><strong>III. HIP-017 · Orbirea din 23 dec.</strong><span>8 Senat (67%) · 4 SRI (33%)</span></div>
           <div class="hb-track">
-            <div class="hb-seg" style="width:75%; background:#1D4ED8;" title="Comisia Senatorială 1994: 3 ancore + bilanț Faza 1 (16–21 dec.)">Senat 1994 (75%)</div>
-            <div class="hb-seg" style="width:25%; background:#DC2626;" title="Parchet Militar 2019: bilanț Faza 2 (22–27 dec.)">Parchet 2019 (25%)</div>
+            <div class="hb-seg" style="width:66.7%; background:#1D3557;" title="Comisia Senatorială Partea VII: 8 ancore (ordinul Pintilie–Gușă–Stănculescu, 28 rachete, scântei Turda/Reșița/Arad)">Senat 1994 (67%)</div>
+            <div class="hb-seg" style="width:33.3%; background:#B07A28;" title="SRI Vol. 4, 5, 7: 4 ancore de sincronizare pe 23 dec. (Unitatea R, Brăila, Gorj, Reșița)">SRI coroborare (33%)</div>
           </div>
-          <div class="hb-note">Construită <strong>exclusiv din surse parlamentare și judiciare</strong> (zero documente SRI utilizate).</div>
+          <div class="hb-note">Ordinul tăierii telefoanelor, cascadele radar și toate cele 3 scântei vin din Senat T2; SRI confirmă sincronizarea.</div>
         </div>
 
         <div class="hip-bar-item">
-          <div class="hb-top"><strong>HIP-019 • Anatomia păcii (C1–C4)</strong><span>Senat + CEDO + Parchet • SRI (GL/PH)</span></div>
+          <div class="hb-top"><strong>IV. HIP-016 · Noduri MApN &amp; URSS</strong><span>Victime: 100% Parchet 2019</span></div>
           <div class="hb-track">
-            <div class="hb-seg" style="width:55%; background:#1D4ED8;" title="Comisia Senatorială: Brăila, Brașov, Cluj-Napoca, Turda">Senat 1994</div>
-            <div class="hb-seg" style="width:17%; background:#15803D;" title="CEDO 2011: balistica Brașov (310.559 cartușe)">CEDO</div>
-            <div class="hb-seg" style="width:28%; background:#D97706;" title="SRI Vol. 2 & Vol. 7: proceduri interne Galați și Prahova (cu avertisment bias T1)">SRI (GL/PH)</div>
+            <div class="hb-seg" style="width:45%; background:#8B1E24;" title="Parchet Militar 2019: toate cifrele de victime (853 morți / 2.157 răniți)">Parchet 2019</div>
+            <div class="hb-seg" style="width:25%; background:#1D3557;" title="Comisia Senatorială 1994: noduri militare și înarmare civilă">Senat 1994</div>
+            <div class="hb-seg" style="width:30%; background:#B07A28;" title="SRI Vol. 9 (efective DSS) & Vol. 2–3 (ardere arhive)">SRI (control DSS)</div>
           </div>
-          <div class="hb-note">Orașele sângeroase + balistica vin din <strong>Senat/CEDO/Parchet</strong>; procedurile pașnice din Galați/Prahova din SRI (semnalat T1).</div>
+          <div class="hb-note">Parchetul (T3) dă 100% din victime; SRI (T1) furnizează exclusiv variabilele de control intern (efective DSS și ardere arhive).</div>
         </div>
       </div>
 
       <div class="density-box">
-        <strong>🔍 Paradoxul densității informaționale (% ancore ÷ % cuvinte):</strong><br/>
-        Documentele primare T0 (1989), arhivele externe și Parchetul 2019 au doar <strong>9,1%</strong> din cuvinte, dar generează <strong>35,3%</strong> din ancorele empirice (de <strong>3,9×</strong> mai dense). Invers, Raportul Tismăneanu are <strong>34,8%</strong> din cuvinte, dar doar <strong>0,7%</strong> ancore (rol de cadru istoric general).
+        <strong>Paradoxul densității informaționale (% ancore ÷ % cuvinte):</strong><br/>
+        Documentele primare T0 (1989), arhivele externe și Parchetul 2019 reprezintă doar <strong>9,1%</strong> din volumul corpusului, dar furnizează <strong>35,3%</strong> din ancorele empirice (de <strong>3,9×</strong> mai dense). Invers, Raportul Tismăneanu are <strong>34,8%</strong> din cuvinte, dar doar <strong>0,7%</strong> ancore (cadru istoric de sinteză).
         <div class="density-bars">
           <div class="d-row"><span>Primare 1989 (T0)</span><strong>6,1×</strong></div>
           <div class="d-row"><span>Arhive SUA/URSS/UK</span><strong>4,1×</strong></div>
@@ -1646,7 +1636,7 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
     <button class="pipe-step" onclick="jumpToTab('t-arch')">
       <span class="pipe-num">ETAPA 02</span>
       <h4>Abducție LLM transversală</h4>
-      <p>Citire cross-document pe 1,2M cuvinte (RO/EN/FR); filtrarea ipotezelor locale (HIP-001..015) către 4 legi structurale.</p>
+      <p>Citire cross-document pe 1,2M cuvinte (RO/EN/FR); filtrarea ipotezelor punctuale (HIP-001–015) către 4 legi structurale.</p>
     </button>
     <button class="pipe-step" onclick="jumpToTab('t-sources')">
       <span class="pipe-num">ETAPA 03</span>
@@ -1668,10 +1658,10 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
   <div class="tab-bar" id="metod-tabs">
     <button class="tab-btn active" data-tab="t-arch" onclick="openTab('t-arch', this)">1. Arhitectură &amp; Figura 5</button>
     <button class="tab-btn" data-tab="t-sources" onclick="openTab('t-sources', this)">2. Surse: 74,2% non-SRI vs. 25,8% SRI</button>
-    <button class="tab-btn" data-tab="t-stats" onclick="openTab('t-stats', this)">3. Procedee statistice &amp; 5 Teste sensibilitate</button>
-    <button class="tab-btn" data-tab="t-filter5" onclick="openTab('t-filter5', this)">4. Filtrul 5 &amp; Amenințări la validitate</button>
+    <button class="tab-btn" data-tab="t-stats" onclick="openTab('t-stats', this)">3. Procedee statistice &amp; 5 teste</button>
+    <button class="tab-btn" data-tab="t-filter5" onclick="openTab('t-filter5', this)">4. Filtrul 5 &amp; validitate</button>
     <button class="tab-btn" data-tab="t-abbr" onclick="openTab('t-abbr', this)">5. Index abrevieri (40)</button>
-    <button class="tab-btn" data-tab="t-bib" onclick="openTab('t-bib', this)">6. Lista completă a celor 42 surse</button>
+    <button class="tab-btn" data-tab="t-bib" onclick="openTab('t-bib', this)">6. Lista celor 42 de surse</button>
   </div>
 
   <!-- TAB 1: Architecture & Fig 5 -->
@@ -1679,25 +1669,25 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
     <figure class="fig-frame" style="margin-bottom:20px;">
       <img src="figuri/fig5_metodologie_pipeline.png" alt="Figura 5 — Arhitectura metodologică: Modelul Abducție asistată de LLM + Verificare Deterministă" onclick="openLightboxByIdx(4)"/>
       <figcaption>
-        <span><strong>Figura 5</strong> — Pipeline-ul în 5 etape și regula de aur a separării rolurilor (Om / LLM / Cod determinist).</span>
+        <span><strong>Planșa V (Fig. 5)</strong> — Pipeline-ul în 5 etape și separația strictă a rolurilor (Om / LLM / Cod determinist).</span>
         <span class="fig-btns">
-          <button class="fig-btn" onclick="openLightboxByIdx(4)">🔍 Zoom</button>
-          <a class="fig-btn" href="figuri/fig5_metodologie_pipeline.png" target="_blank">⬇ PNG 300 DPI</a>
+          <button class="fig-btn" onclick="openLightboxByIdx(4)">Mărește</button>
+          <a class="fig-btn" href="figuri/fig5_metodologie_pipeline.png" target="_blank">PNG 300 DPI</a>
         </span>
       </figcaption>
     </figure>
     <div class="cards-3">
-      <div class="m-card" style="border-top:3px solid var(--navy);">
-        <h3>1. Rolul uman (Direcție &amp; Prag critic)</h3>
+      <div class="m-card">
+        <h3>1. Rolul uman (Direcție și prag critic)</h3>
         <p>Stabilește întrebarea de cercetare, respinge ipotezele punctuale minore (piloții 1–4, HIP-001–015) în favoarea legilor structurale, inspectează vizual tabelele scanate critice (<em>SRI Vol. 9, pag. 3–5</em>) și asumă limitele epistemice.</p>
       </div>
-      <div class="m-card" style="border-top:3px solid var(--accent);">
+      <div class="m-card">
         <h3>2. Rolul LLM (Abducție pe 1,2M cuvinte)</h3>
         <p>Citește transversal texte eterogene în 3 limbi, propune interogări FTS5, conectează pasaje îngropate în volume diferite (ex. <em>Arad L134 × Vol. 7</em>) și formulează explicații concurente. <strong>Interzis strict:</strong> citare din memorie sau calcul statistic mental.</p>
       </div>
-      <div class="m-card" style="border-top:3px solid var(--emerald);">
+      <div class="m-card">
         <h3>3. Rolul codului determinist (Python / SQLite)</h3>
-        <p>Indexare SQLite FTS5 stratificată T0–T3, audit verbatim determinist linie cu linie (<code>audit_corpus.py</code>: normalizare NFKD, fragmente ≥12 car. în <code>[Lx-3, Ly+3]</code> → <strong>139 ancore, 0 erori</strong>), 20.000 permutări (<code>seed=42</code>) și cartografie reproductibilă.</p>
+        <p>Indexare SQLite FTS5 stratificată T0–T3, audit verbatim determinist linie cu linie (<code>audit_corpus.py</code>: normalizare NFKD, fragmente ≥12 car. în <code>[Lx-4, Ly+4]</code> → <strong>139 ancore, 0 erori</strong>), 20.000 permutări (<code>seed=42</code>) și cartografie reproductibilă.</p>
       </div>
     </div>
   </div>
@@ -1705,13 +1695,13 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
   <!-- TAB 2: 74.2% Non-SRI vs 25.8% SRI -->
   <div id="t-sources" class="tab-panel">
     <div class="m-card" style="margin-bottom:18px;">
-      <h3>De ce studiul NU se bazează pe rapoartele SRI: structura reală a celor 1.203.350 cuvinte</h3>
-      <p><strong>74,2% din corpus (893.260 cuvinte, 29 surse) sunt surse complet independente de SRI</strong> — Parchetul Militar (2019), Comisia Senatorială (1994), 6 hotărâri CEDO, Raportul Tismăneanu (2006), Curtea Supremă (1999) și arhive diplomatice SUA/URSS/UK/AMAE. Doar cele 13 volume SRI (25,8%) erau PDF-uri scanate care au necesitat OCR local; celelalte 29 surse aveau text digital nativ.</p>
+      <h3>Structura reală a celor 1.203.350 cuvinte: 74,2% surse independente de SRI</h3>
+      <p><strong>893.260 de cuvinte (29 de surse, 74,2%) sunt complet independente de SRI</strong> — Rechizitoriul Parchetului Militar (2019), Raportul Comisiei Senatoriale (1994), 6 hotărâri CEDO, Raportul Tismăneanu (2006), Curtea Supremă (1999) și arhive diplomatice SUA/URSS/UK/AMAE. Doar cele 13 volume SRI (25,8%) erau PDF-uri scanate care au necesitat OCR local; celelalte 29 de surse aveau text digital nativ.</p>
       <div class="share-bar">
-        <div class="share-seg" style="width:4.1%; background:#0F766E;" title="T0: 4,1%">T0 4%</div>
-        <div class="share-seg" style="width:26.6%; background:#163A63;" title="T2 Senat 1994 + CSJ + UK: 26,6%">T2 Senat &amp; CSJ (26,6%)</div>
-        <div class="share-seg" style="width:43.6%; background:#1D4ED8;" title="T3 Parchet 2019 + CEDO + Tismăneanu: 43,6%">T3 Parchet 2019, CEDO &amp; Tismăneanu (43,6%)</div>
-        <div class="share-seg" style="width:25.8%; background:#B45309;" title="T1 SRI Fond 11408 (13 vol.): 25,8%">T1 SRI (25,8%)</div>
+        <div class="share-seg" style="width:4.1%; background:#1B5E6E;" title="T0: 4,1%">T0 4%</div>
+        <div class="share-seg" style="width:26.6%; background:#1D3557;" title="T2 Senat 1994 + CSJ + UK: 26,6%">T2 Senat &amp; CSJ (26,6%)</div>
+        <div class="share-seg" style="width:43.6%; background:#4A6274;" title="T3 Parchet 2019 + CEDO + Tismăneanu: 43,6%">T3 Parchet 2019, CEDO &amp; Tismăneanu (43,6%)</div>
+        <div class="share-seg" style="width:25.8%; background:#B07A28;" title="T1 SRI Fond 11408 (13 vol.): 25,8%">T1 SRI (25,8%)</div>
       </div>
     </div>
     <div class="table-card">
@@ -1720,29 +1710,29 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
           <tr>
             <th>Macro-Ipoteză</th>
             <th>Sursa principală (non-SRI: T0 / T2 / T3)</th>
-            <th>Rolul exact (secundar / triangulare) al Fondului SRI (T1)</th>
+            <th>Rolul secundar / de control al Fondului SRI (T1)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>HIP-016</strong><br/>Harta 42 jud. &amp; URSS</td>
-            <td><strong>Rechizitoriul Parchetului Militar 2019 (T3)</strong> — toate cifrele de morți (853) și răniți (2.157) pe județe + <strong>Comisia Senatorială 1994 (T2)</strong> — noduri MApN și înarmare pe buletin.</td>
-            <td>Furnizează exclusiv cele 2 variabile de control intern DSS: efectivele județene la 22.12.1989 (<em>Vol. 9, pag. 4</em>) și harta arderii arhivelor (<em>Vol. 2–3</em>).</td>
+            <td><strong>I. HIP-019</strong><br/>Anatomia păcii</td>
+            <td><strong>Comisia Senatorială 1994 (T2)</strong>, <strong>CEDO 2011 (T3, balistica Brașov)</strong> și <strong>Rechizitoriul 2019 (T3)</strong> — integral pentru Brăila (35), Brașov (68), Turda (12–13), Sibiu (86), Cluj-Napoca (0) și certificarea Galați (2) / Prahova (0).</td>
+            <td>Descrierea procedurilor interne din orașele pașnice Galați (<em>Vol. 2</em>) și Prahova (<em>Vol. 7</em>), cu avertisment explicit de bias T1.</td>
           </tr>
           <tr>
-            <td><strong>HIP-017</strong><br/>Orbirea 23 dec.</td>
+            <td><strong>II. HIP-018</strong><br/>Două revoluții</td>
+            <td><span class="tag t-green">100% NON-SRI</span> Integral din <strong>Comisia Senatorială 1994 (T2)</strong> (Faza 1 + Cluj/Brăila/Brașov) × <strong>Rechizitoriul Parchetului Militar 2019 (T3)</strong> (Faza 2).</td>
+            <td><strong>Zero (0%).</strong> Nu utilizează niciun document SRI.</td>
+          </tr>
+          <tr>
+            <td><strong>III. HIP-017</strong><br/>Orbirea 23 dec.</td>
             <td><strong>Comisia Senatorială 1994 (T2, Partea VII)</strong> — ordinul Pintilie–Gușă–Stănculescu (L134), 28 rachete Craiova / 15 ieșiri avion, 6 KUB Medgidia, 86 găuri TAB Arad, TV Brașov, Eforie Sud <strong>+ toate cele 3 scântei (Turda, Reșița, Arad)</strong>.</td>
             <td>Coroborare sincronă pe data de 23 dec. (<em>Vol. 7</em> Unitatea „R”, Brăila, Gorj; <em>Vol. 4</em> Reșița) și blocajul USLA la TVR (<em>Vol. 5</em>).</td>
           </tr>
           <tr>
-            <td><strong>HIP-018</strong><br/>Două revoluții</td>
-            <td><span class="badge b-green">100% NON-SRI</span> Integral din <strong>Comisia Senatorială 1994 (T2)</strong> (Faza 1 + Cluj/Brăila/Brașov) × <strong>Rechizitoriul Parchetului Militar 2019 (T3)</strong> (Faza 2).</td>
-            <td><strong>Zero (0%).</strong> Nu utilizează niciun document SRI.</td>
-          </tr>
-          <tr>
-            <td><strong>HIP-019</strong><br/>Anatomia păcii</td>
-            <td><strong>Comisia Senatorială 1994 (T2)</strong>, <strong>CEDO 2011 (T3, balistica Brașov)</strong> și <strong>Rechizitoriul 2019 (T3)</strong> — integral pentru Brăila (35), Brașov (68), Turda (12–13), Sibiu (86), Cluj-Napoca (0) și certificarea Galați (2) / Prahova (0).</td>
-            <td>Descrierea procedurilor interne din orașele pașnice Galați (<em>Vol. 2</em>) și Prahova (<em>Vol. 7</em>), cu avertisment explicit de bias T1.</td>
+            <td><strong>IV. HIP-016</strong><br/>Noduri &amp; URSS</td>
+            <td><strong>Rechizitoriul Parchetului Militar 2019 (T3)</strong> — toate cifrele de morți (853) și răniți (2.157) pe județe + <strong>Comisia Senatorială 1994 (T2)</strong> — noduri MApN și înarmare pe buletin.</td>
+            <td>Furnizează exclusiv cele 2 variabile de control intern DSS: efectivele județene la 22.12.1989 (<em>Vol. 9, pag. 4</em>) și harta arderii arhivelor (<em>Vol. 2–3</em>).</td>
           </tr>
         </tbody>
       </table>
@@ -1754,7 +1744,7 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
     <div class="cards-3" style="margin-bottom:18px;">
       <div class="m-card">
         <h3>1. Permutări exacte bilaterale (p_mean)</h3>
-        <p>Distribuția pe 40 județe are 16 zerouri, mediană 1,5 și outlieri extremi (Sibiu 86, Brașov 68), invalidând testul Student <em>t</em>. Amestecăm aleatoriu etichetele grupurilor de <strong>20.000 de ori</strong> (<code>seed=42</code>) și calculăm proporția <code>(ge + 1) / 20.001</code> în care apare o diferență de medii |Δ| cel puțin la fel de mare.</p>
+        <p>Distribuția pe 40 de județe are 16 zerouri, mediană 1,5 și outlieri extremi (Sibiu 86, Brașov 68), invalidând testul Student <em>t</em>. Amestecăm aleatoriu etichetele grupurilor de <strong>20.000 de ori</strong> (<code>seed=42</code>) și calculăm proporția <code>(ge + 1) / 20.001</code> în care apare o diferență de medii |Δ| cel puțin la fel de mare.</p>
       </div>
       <div class="m-card">
         <h3>2. Test pe ranguri Mann-Whitney U (p_rank)</h3>
@@ -1771,19 +1761,19 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
           <tr>
             <th>Specificație de sensibilitate (20.000 permutări, seed = 42)</th>
             <th class="num">Noduri MApN (p_mean / p_rank)</th>
-            <th class="num">Frontieră URSS (p_rank)</th>
             <th class="num">Arme buletin (p_rank)</th>
+            <th class="num">Frontieră URSS (p_rank)</th>
             <th class="num">DSS (r)</th>
             <th class="num">F1–F2 (r)</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td><strong>Model de bază (N = 40, 18 noduri MApN)</strong></td><td class="num"><strong>93,0%</strong> (0,0001 / 0,0001)</td><td class="num"><strong>0,0285</strong></td><td class="num"><strong>0,0016</strong></td><td class="num">0,313</td><td class="num">0,126</td></tr>
-          <tr><td><strong>Sens. 1:</strong> Galați recodificat nod militar (19 noduri)</td><td class="num"><strong>93,6%</strong> (&lt;0,0001 / &lt;0,0001)</td><td class="num"><strong>0,0285</strong></td><td class="num"><strong>0,0016</strong></td><td class="num">0,313</td><td class="num">0,126</td></tr>
-          <tr><td><strong>Sens. 2:</strong> Galați+Alba+Tulcea+Suceava = nod (22 noduri)</td><td class="num"><strong>96,5%</strong> (0,0004 / 0,0001)</td><td class="num"><strong>0,0285</strong></td><td class="num"><strong>0,0016</strong></td><td class="num">0,313</td><td class="num">0,126</td></tr>
-          <tr><td><strong>Sens. 3:</strong> Exclus outlierul extrem Sibiu (N = 39)</td><td class="num"><strong>90,9%</strong> (&lt;0,0001 / 0,0001)</td><td class="num"><strong>0,0358</strong></td><td class="num"><strong>0,0008</strong></td><td class="num">0,372</td><td class="num">0,160</td></tr>
-          <tr><td><strong>Sens. 4:</strong> Excluși simultan Sibiu și Brașov (N = 38)</td><td class="num"><strong>88,1%</strong> (&lt;0,0001 / &lt;0,0001)</td><td class="num"><strong>0,0427</strong></td><td class="num"><strong>0,0049</strong></td><td class="num">0,322</td><td class="num">0,285</td></tr>
-          <tr><td><strong>Sens. 5:</strong> Alocare extremă Harghita = 2, Covasna = 0</td><td class="num"><strong>93,0%</strong> (0,0001 / 0,0001)</td><td class="num"><strong>0,0351</strong></td><td class="num"><strong>0,0016</strong></td><td class="num">0,314</td><td class="num">0,126</td></tr>
+          <tr><td><strong>Model de bază (N = 40, 18 noduri MApN)</strong></td><td class="num"><strong>93,0%</strong> (0,0001 / 0,0001)</td><td class="num"><strong>0,0016</strong></td><td class="num"><strong>0,0285</strong></td><td class="num">0,313</td><td class="num">0,126</td></tr>
+          <tr><td><strong>Sens. 1:</strong> Galați recodificat nod militar (19 noduri)</td><td class="num"><strong>93,6%</strong> (&lt;0,0001 / &lt;0,0001)</td><td class="num"><strong>0,0016</strong></td><td class="num"><strong>0,0285</strong></td><td class="num">0,313</td><td class="num">0,126</td></tr>
+          <tr><td><strong>Sens. 2:</strong> Galați+Alba+Tulcea+Suceava = nod (22 noduri)</td><td class="num"><strong>96,5%</strong> (0,0004 / 0,0001)</td><td class="num"><strong>0,0016</strong></td><td class="num"><strong>0,0285</strong></td><td class="num">0,313</td><td class="num">0,126</td></tr>
+          <tr><td><strong>Sens. 3:</strong> Exclus outlierul extrem Sibiu (N = 39)</td><td class="num"><strong>90,9%</strong> (&lt;0,0001 / 0,0001)</td><td class="num"><strong>0,0008</strong></td><td class="num"><strong>0,0358</strong></td><td class="num">0,372</td><td class="num">0,160</td></tr>
+          <tr><td><strong>Sens. 4:</strong> Excluși simultan Sibiu și Brașov (N = 38)</td><td class="num"><strong>88,1%</strong> (&lt;0,0001 / &lt;0,0001)</td><td class="num"><strong>0,0049</strong></td><td class="num"><strong>0,0427</strong></td><td class="num">0,322</td><td class="num">0,285</td></tr>
+          <tr><td><strong>Sens. 5:</strong> Alocare extremă Harghita = 2, Covasna = 0</td><td class="num"><strong>93,0%</strong> (0,0001 / 0,0001)</td><td class="num"><strong>0,0016</strong></td><td class="num"><strong>0,0351</strong></td><td class="num">0,314</td><td class="num">0,126</td></tr>
         </tbody>
       </table>
     </div>
@@ -1791,14 +1781,14 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
 
   <!-- TAB 4: Filter 5 & Validity Threats -->
   <div id="t-filter5" class="tab-panel">
-    <div class="cards-2" style="margin-bottom:18px;">
-      <div class="m-card" style="border-left:4px solid var(--accent);">
-        <h3>De ce este indispensabil Filtrul 5 (Verificarea noutății istoriografice)?</h3>
-        <p>O analiză computațională pe arhive primare poate „redescoperi” independent un tipar intuit anterior în monografii clasice (<em>Siani-Davies 2005, Hall 2000, Cesereanu 2004, Ursu–Thomason–Hodor 2019, Deletant 1999</em>). Filtrul 5 previne trei erori majore: revendicarea abuzivă de prioritate, omiterea contra-argumentelor istoriografice și confundarea validității empirice cu originalitatea.</p>
+    <div class="cards-2">
+      <div class="m-card">
+        <h3>De ce este indispensabil Filtrul 5 (Verificarea noutății istoriografice)</h3>
+        <p>O analiză computațională pe arhive primare poate „redescoperi” independent un tipar intuit anterior în monografii clasice (<em>Siani-Davies 2005, Hall 2000, Cesereanu 2004, Ursu–Thomason–Hodor 2019, Deletant 1999</em>). Filtrul 5 previne trei erori: revendicarea abuzivă de prioritate, omiterea contra-argumentelor istoriografice și confundarea validității empirice cu originalitatea.</p>
         <p>Din respect strict față de dreptul de autor, lucrările sub copyright nu intră în acest repository public (<strong>Palierul 1</strong>); ele vor fi colationate separat în <strong>Palierul 2 privat</strong> pentru a calibra statutul provizoriu <code>candidat_nou</code>.</p>
       </div>
-      <div class="m-card" style="border-left:4px solid var(--amber);">
-        <h3>Cele 5 amenințări asumate la validitate &amp; remediile Fazei 2</h3>
+      <div class="m-card">
+        <h3>Cele 5 amenințări asumate la validitate și remediile Fazei 2</h3>
         <p><strong>1. Bias T1 (SRI 1991–92):</strong> triangulare cu jurnalele T0 MApN (<em>UM 01247, Reg. Negoiești, Armata a 2-a</em>).</p>
         <p><strong>2. Lacuna UM 0544 (DIE/CIE):</strong> inferența HIP-016 vizează strict aparatul teritorial DSS (5.438 cadre) și provincia.</p>
         <p><strong>3. Variabile omise:</strong> includerea efectivelor MApN pe garnizoane și a populației urbane în regresii multivariate.</p>
@@ -1810,7 +1800,10 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
 
   <!-- TAB 5: Abbreviations Glossary -->
   <div id="t-abbr" class="tab-panel">
-    <input id="abbr-search" class="search-input" style="margin-bottom:14px;" type="text" placeholder="🔍 Filtrează abrevieri (ex: ABI, CAAT, DSS, FTS5, KUB, MStM, p_rank, USLA)..." oninput="renderAbbr()"/>
+    <div class="search-wrap" style="margin-bottom:14px;">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="abbr-search" class="search-input" type="text" placeholder="Filtrează abrevieri (ex.: ABI, CAAT, DSS, FTS5, KUB, MStM, p_rank, USLA)..." oninput="renderAbbr()"/>
+    </div>
     <div class="table-card">
       <div class="table-scroll">
         <table class="data-grid">
@@ -1823,19 +1816,22 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
 
   <!-- TAB 6: Complete 42-Source Bibliography -->
   <div id="t-bib" class="tab-panel">
-    <div class="m-card" style="margin-bottom:14px; border-left:4px solid var(--teal);">
-      <h3>Acces direct la textele-sursă (38 documente oficiale `.txt` în repo + 4 arhive externe cu link direct)</h3>
-      <p>Cele <strong>38 de documente oficiale românești și hotărâri CEDO</strong> (7,77 MB total — incluzând OCR-ul complet pentru toate 13/13 volume SRI, Raportul Senatorial 1994, Rechizitoriul 2019 și 6 hotărâri CEDO) sunt incluse integral în directorul <a href="https://github.com/decembrie1989open/atlas-decembrie-1989/tree/main/texte" target="_blank"><code>texte/</code></a> (acte oficiale publice, Legea nr. 8/1996 art. 9). Cele <strong>4 arhive academice străine</strong> (Wilson Center, NSA/GWU, UK FCDO) sunt legate direct la sursele oficiale originale pentru a respecta copyright-ul editorial (<a href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/README.md" target="_blank">detalii juridice ↗</a>).</p>
+    <div class="m-card" style="margin-bottom:14px; border-left:3px solid var(--oxford);">
+      <h3>Acces direct la textele-sursă (38 documente oficiale .txt în repo + 4 arhive externe cu link direct)</h3>
+      <p>Cele <strong>38 de documente oficiale românești și hotărâri CEDO</strong> (7,77 MB total — incluzând OCR-ul complet pentru toate 13/13 volume SRI, Raportul Senatorial 1994, Rechizitoriul 2019 și 6 hotărâri CEDO) sunt incluse integral în directorul <a href="https://github.com/decembrie1989open/atlas-decembrie-1989/tree/main/texte" target="_blank"><code>texte/</code></a> (acte oficiale publice, Legea nr. 8/1996 art. 9). Cele <strong>4 arhive academice străine</strong> (Wilson Center, NSA/GWU, UK FCDO) sunt legate direct la sursele oficiale originale pentru a respecta copyright-ul editorial (<a href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/README.md" target="_blank">regim juridic &#8599;</a>).</p>
     </div>
     <div class="explorer-toolbar" style="margin-bottom:12px;">
-      <div class="chip-row" id="bib-chips" style="margin-bottom:0;">
-        <button class="chip active" onclick="setBibFilter('ALL', this)">Toate (42 • 1.203.350 cuv.)</button>
+      <div class="filter-bar" id="bib-chips" style="margin-bottom:0;">
+        <button class="chip active" onclick="setBibFilter('ALL', this)">Toate (42 · 1.203.350 cuv.)</button>
         <button class="chip" onclick="setBibFilter('T0', this)">T0 1989 (10)</button>
         <button class="chip" onclick="setBibFilter('T1', this)">T1 SRI 11408 (13)</button>
         <button class="chip" onclick="setBibFilter('T2', this)">T2 Senat &amp; CSJ (11)</button>
         <button class="chip" onclick="setBibFilter('T3', this)">T3 Parchet, CEDO &amp; Tismăneanu (8)</button>
       </div>
-      <input id="bib-search" class="search-input" style="max-width:340px;" type="text" placeholder="🔍 Caută sursă (ex: CEDO, Vol. 9, Senat, Malta)..." oninput="renderBib()"/>
+      <div class="search-wrap" style="max-width:340px;">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="bib-search" class="search-input" type="text" placeholder="Caută sursă (ex.: CEDO, Vol. 9, Senat, Malta)..." oninput="renderBib()"/>
+      </div>
     </div>
     <div class="table-card">
       <div class="table-scroll">
@@ -1848,30 +1844,42 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
   </div>
 </section>
 
-<!-- FULL-WIDTH DARK PRESS & OPEN-SCIENCE BAND -->
+<!-- EDITORIAL COLOPHON: PRESS, CITATION & REPRODUCIBILITY -->
 <section id="presa" class="press-band">
-  <div class="eyebrow" style="background:rgba(59,130,246,0.18); color:#93C5FD; border-color:rgba(147,197,253,0.28);">Open Science &nbsp;•&nbsp; Presă &amp; Cercetători</div>
-  <h2 class="serif">Reutilizare liberă în presă, citare academică și reproductibilitate</h2>
+  <div class="kicker">Open Science &nbsp;·&nbsp; Citare academică, presă și reproductibilitate</div>
+  <h2 class="serif">Reutilizare liberă, referință bibliografică și verificare independentă</h2>
   <div class="press-grid">
     <div class="dark-card">
-      <h3>📰 Pentru jurnaliști, redacții și cercetători (CC BY 4.0)</h3>
-      <p>Toate cele <strong>5 figuri la 300 DPI</strong>, textul și tabelul CSV pot fi preluate gratuit în articole de presă, analize și materiale video cu menționarea sursei:</p>
+      <h3>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Citare recomandată și preluare în presă (CC BY 4.0)
+      </h3>
+      <p>Cele <strong>5 planșe la 300 DPI</strong>, textul și tabelul CSV pot fi preluate gratuit în articole, studii și materiale editoriale cu menționarea sursei:</p>
       <div id="cite-text" class="cite-block mono">Inițiativa de Cercetare Deschisă „Decembrie 1989” (2026). Patru macro-ipoteze structurale despre violența și pacea din Decembrie 1989 (Working Paper v1.2). Zenodo. https://doi.org/10.5281/zenodo.25481446</div>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
-        <button class="copy-btn" onclick="copyText('cite-text', this)">📋 Copiază citarea</button>
-        <span style="font-size:13.5px;">Contact redacții &amp; verificări: <a href="mailto:decembrie1989.open@gmail.com"><strong>decembrie1989.open@gmail.com</strong></a></span>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
+        <button class="copy-btn" onclick="copyText('cite-text', this)">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiază citarea
+        </button>
+        <span style="font-size:13px;">Contact redacții și verificări: <a href="mailto:decembrie1989.open@gmail.com"><strong>decembrie1989.open@gmail.com</strong></a></span>
       </div>
     </div>
     <div class="dark-card">
-      <h3>🧪 Reprodu statistica și auditul verbatim local (Licență MIT)</h3>
-      <p>Scripturile nu au dependențe externe (Python 3 standard): rulează toate cele 20.000 de permutări exacte + 5 teste de sensibilitate și verifică automat ancorele verbatim direct pe cele 38 de surse oficiale <code>texte/*.txt</code>:</p>
+      <h3>
+        <svg class="ico" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        Reproducerea statisticii și a auditului verbatim (MIT)
+      </h3>
+      <p>Scripturile nu au dependențe externe (Python 3 standard): rulează toate cele 20.000 de permutări exacte + 5 teste de sensibilitate și verifică automat ancorele verbatim direct pe cele 38 de texte oficiale <code>texte/*.txt</code>:</p>
       <div id="cmd-text" class="cite-block mono">git clone https://github.com/decembrie1989open/atlas-decembrie-1989.git
 cd atlas-decembrie-1989
 python3 scripturi/analyze_macro_hypotheses.py
 python3 scripturi/audit_corpus.py</div>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
-        <button class="copy-btn" onclick="copyText('cmd-text', this)">📋 Copiază comenzile</button>
-        <a href="https://github.com/decembrie1989open/atlas-decembrie-1989/issues" target="_blank" style="font-size:13.5px;">Ai o contraprobă de arhivă? Deschide un Issue pe GitHub ↗</a>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
+        <button class="copy-btn" onclick="copyText('cmd-text', this)">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiază comenzile
+        </button>
+        <a href="https://github.com/decembrie1989open/atlas-decembrie-1989/issues" target="_blank" style="font-size:13px;">Semnalează o contraprobă de arhivă (GitHub Issues) &#8599;</a>
       </div>
     </div>
   </div>
@@ -1880,40 +1888,52 @@ python3 scripturi/audit_corpus.py</div>
 <footer>
   <div class="footer-row">
     <div>
-      <strong>Inițiativa de Cercetare Deschisă „Decembrie 1989”</strong> — Working Paper v1.2 (22 decembrie 2026) •
-      Licență <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a> (text/date/figuri) &amp; MIT (cod) • Hartă: geoBoundaries ADM1 (CC BY 4.0)
+      <strong>Inițiativa de Cercetare Deschisă „Decembrie 1989”</strong> — Working Paper v1.2 (22 decembrie 2026) ·
+      Licență <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a> (text/date/planșe) &amp; MIT (cod) · Texte oficiale: Legea 8/1996 art. 9 · Hartă: geoBoundaries ADM1
     </div>
     <div>
-      <a href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">PDF v1.2 (13 pag.)</a> &nbsp;•&nbsp;
-      <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank">Zenodo DOI</a> &nbsp;•&nbsp;
-      <a href="https://github.com/decembrie1989open/atlas-decembrie-1989" target="_blank">GitHub</a> &nbsp;•&nbsp;
+      <a href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">PDF v1.2 (13 p.)</a> &nbsp;·&nbsp;
+      <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank">Zenodo DOI</a> &nbsp;·&nbsp;
+      <a href="https://github.com/decembrie1989open/atlas-decembrie-1989" target="_blank">GitHub</a> &nbsp;·&nbsp;
       <a href="mailto:decembrie1989.open@gmail.com">decembrie1989.open@gmail.com</a>
     </div>
   </div>
 </footer>
 
 <div id="lightbox" onclick="if(event.target===this) closeLightbox()">
-  <button id="lb-close" onclick="closeLightbox()">✕ Închide (Esc)</button>
-  <button id="lb-prev" class="lb-nav" onclick="stepLightbox(-1)">‹</button>
-  <button id="lb-next" class="lb-nav" onclick="stepLightbox(1)">›</button>
+  <button id="lb-close" onclick="closeLightbox()">Închide (Esc)</button>
+  <button id="lb-prev" class="lb-nav" onclick="stepLightbox(-1)">&#8249;</button>
+  <button id="lb-next" class="lb-nav" onclick="stepLightbox(1)">&#8250;</button>
   <div class="lb-stage">
     <img id="lightbox-img" src="" alt=""/>
   </div>
   <div id="lightbox-bar">
     <span id="lightbox-cap"></span>
-    <a id="lightbox-dl" href="" target="_blank">⬇ Deschide PNG original (300 DPI)</a>
+    <a id="lightbox-dl" href="" target="_blank">Deschide PNG original (300 DPI) &#8599;</a>
   </div>
 </div>
 
 <script>
+/* Figures ordered to match I -> IV + V Methodology */
 const FIGURES = [
-  {src:"figuri/fig1_harta_romania_hip016.png", cap:"Figura 1 — Harta letalității post-22 dec. 1989 pe cele 42 de județe & infirmarea tezei Securității județene (HIP-016)"},
-  {src:"figuri/fig2_graf_motor_bistratificat_hip017.png", cap:"Figura 2 — Graf cauzal al orbirii comunicaționale din 23 dec. 1989 și al motorului bistratificat (HIP-017)"},
-  {src:"figuri/fig3_doua_revolutii_decuplate_hip018.png", cap:"Figura 3 — Dispersia celor 40 de județe (Pearson r = 0,126) și inversiunea epicentrelor Faza 1 vs. Faza 2 (HIP-018)"},
-  {src:"figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png", cap:"Figura 4 — Anatomia păcii: Perechi-Oglindă, Matricea C1–C4 și impactul C2 = 72,0% din morții RO (HIP-019)"},
-  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 5 — Arhitectura metodologică: Modelul Abducție asistată de LLM + Verificare Deterministă (Secț. 7)"}
+  {src:"figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png", cap:"Planșa I (Fig. 4) — Anatomia păcii: Perechi-Oglindă, Matricea C1–C4 și impactul C2 = 72,0% din morții RO (HIP-019)"},
+  {src:"figuri/fig3_doua_revolutii_decuplate_hip018.png", cap:"Planșa II (Fig. 3) — Dispersia celor 40 de județe (Pearson r = 0,126) și inversiunea Faza 1 vs. Faza 2 (HIP-018)"},
+  {src:"figuri/fig2_graf_motor_bistratificat_hip017.png", cap:"Planșa III (Fig. 2) — Graf cauzal al orbirii comunicaționale din 23 dec. 1989 și al motorului bistratificat (HIP-017)"},
+  {src:"figuri/fig1_harta_romania_hip016.png", cap:"Planșa IV (Fig. 1) — Harta letalității post-22 dec. 1989 pe cele 42 de județe și testul efectivelor DSS (HIP-016)"},
+  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Planșa V (Fig. 5) — Arhitectura metodologică: Abducție asistată de LLM + Verificare Deterministă (Secț. 7)"}
 ];
 let lbIdx = 0;
+let heroPlateIdx = 0;
+
+function setHeroPlate(idx, btn) {
+  heroPlateIdx = idx;
+  const img = document.getElementById('hero-plate-img');
+  img.src = FIGURES[idx].src;
+  img.alt = FIGURES[idx].cap;
+  document.querySelectorAll('.plate-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
 function openLightboxByIdx(i) {
   lbIdx = (i + FIGURES.length) % FIGURES.length;
   const f = FIGURES[lbIdx];
@@ -1942,9 +1962,9 @@ window.addEventListener('scroll', () => {
 function copyText(id, btn) {
   const txt = document.getElementById(id).textContent.trim();
   navigator.clipboard.writeText(txt).then(() => {
-    const old = btn.textContent;
-    btn.textContent = '✓ Copiat!';
-    setTimeout(() => btn.textContent = old, 1600);
+    const oldHtml = btn.innerHTML;
+    btn.textContent = 'Copiat în clipboard';
+    setTimeout(() => btn.innerHTML = oldHtml, 1600);
   });
 }
 
@@ -1956,7 +1976,7 @@ function openTab(id, btn) {
   btn.classList.add('active');
 }
 
-/* 42-County Data Studio */
+/* 42-County Data Ledger */
 const DATA = [
   {j:"Alba",reg:"Transilvania",fr:"INT",dss:97,pre:0,post:11,wnd:22,burn:0,nod:0,bul:0},
   {j:"Arad",reg:"Banat-Crișana",fr:"HU",dss:133,pre:3,post:19,wnd:35,burn:1,nod:1,bul:1},
@@ -2014,7 +2034,7 @@ function sortBy(k) {
   if (sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = (k === 'j' || k === 'reg' || k === 'fr'); }
   document.querySelectorAll('#explorer thead th[data-sort]').forEach(th => {
     const ind = th.querySelector('.sort-ind');
-    if (ind) ind.textContent = th.dataset.sort === sortKey ? (sortAsc ? '▲' : '▼') : '↕';
+    if (ind) ind.innerHTML = th.dataset.sort === sortKey ? (sortAsc ? '&#9650;' : '&#9660;') : '&#8597;';
   });
   renderTable();
 }
@@ -2036,35 +2056,34 @@ function renderTable() {
     return sortAsc ? va - vb : vb - va;
   });
 
-  // Live summary strip
   const sumDss = rows.reduce((s, r) => s + r.dss, 0);
   const sumPost = rows.reduce((s, r) => s + r.post, 0);
   const sumWnd = rows.reduce((s, r) => s + r.wnd, 0);
   const pctRo = (100 * sumPost / 853).toFixed(2).replace('.', ',');
   document.getElementById('live-summary').innerHTML = `
-    <div class="live-stat">Selecție: <strong>${rows.length}</strong> unități</div>
-    <div class="live-stat">DSS: <strong>${sumDss.toLocaleString('ro-RO')}</strong></div>
-    <div class="live-stat hot">Morți post-22: <strong>${sumPost}</strong> (${pctRo}% din RO)</div>
-    <div class="live-stat">Răniți: <strong>${sumWnd.toLocaleString('ro-RO')}</strong></div>
+    <span class="live-stat">Selecție: <strong>${rows.length}</strong> unități</span>
+    <span class="live-stat">DSS: <strong>${sumDss.toLocaleString('ro-RO')}</strong></span>
+    <span class="live-stat hot">Morți post-22: <strong>${sumPost}</strong> (${pctRo}% din RO)</span>
+    <span class="live-stat">Răniți: <strong>${sumWnd.toLocaleString('ro-RO')}</strong></span>
   `;
 
   document.getElementById('county-tbody').innerHTML = rows.map(r => {
     const tags = [];
-    if (r.nod) tags.push('<span class="badge b-blue">Nod MApN</span>');
-    if (r.bul) tags.push('<span class="badge b-red">Arme pe buletin</span>');
-    if (r.fr === 'URSS') tags.push('<span class="badge b-teal">Frontieră URSS</span>');
-    if (r.burn) tags.push('<span class="badge b-slate">Ardere arhive 22 dec.</span>');
-    if (r.post === 0) tags.push('<span class="badge b-green">0 morți post-22</span>');
+    if (r.nod) tags.push('<span class="tag t-blue">Nod MApN</span>');
+    if (r.bul) tags.push('<span class="tag t-red">Arme pe buletin</span>');
+    if (r.fr === 'URSS') tags.push('<span class="tag">Frontieră URSS</span>');
+    if (r.burn) tags.push('<span class="tag t-ochre">Ardere arhive</span>');
+    if (r.post === 0) tags.push('<span class="tag t-green">0 morți post-22</span>');
     const barW = Math.min(100, Math.round((r.post / 86) * 100));
-    const barCol = r.post >= 30 ? '#991B1B' : (r.post >= 10 ? '#DC2626' : (r.post > 0 ? '#F59E0B' : '#15803D'));
+    const barCol = r.post >= 25 ? '#8B1E24' : (r.post >= 10 ? '#B54A4F' : (r.post > 0 ? '#B07A28' : '#245B43'));
     const rateTxt = r.rate >= 0 ? r.rate.toFixed(2).replace('.', ',') : '—';
     return `<tr>
       <td><strong>${r.j}</strong></td>
       <td>${r.reg}</td>
-      <td>${r.fr}</td>
+      <td class="mono" style="font-size:12px;">${r.fr}</td>
       <td class="num">${r.dss || '—'}</td>
       <td class="num">${r.pre}</td>
-      <td class="num"><span class="bar-cell"><span class="mini-bar-track"><span class="mini-bar-fill" style="width:${r.post ? Math.max(6, barW) : 0}%; background:${barCol};"></span></span><strong style="min-width:28px; color:${r.post >= 16 ? '#991B1B' : (r.post === 0 ? '#15803D' : '#0F172A')}">${r.post}</strong></span></td>
+      <td class="num"><span class="bar-cell"><span class="mini-bar-track"><span class="mini-bar-fill" style="width:${r.post ? Math.max(5, barW) : 0}%; background:${barCol};"></span></span><strong style="min-width:28px; color:${r.post >= 16 ? '#8B1E24' : (r.post === 0 ? '#245B43' : '#16181D')}">${r.post}</strong></span></td>
       <td class="num">${r.wnd}</td>
       <td class="num">${rateTxt}</td>
       <td>${tags.join('')}</td>
@@ -2072,7 +2091,7 @@ function renderTable() {
   }).join('');
 }
 
-/* Glossary Data */
+/* Glossary Data (40 entries) */
 const ABBR = [
   ["AA","Artilerie / rachete Antiaeriene (subunități CAAT implicate în tragerile pe ținte radar din 23–24 dec.)."],
   ["ABI","Autovehicul Blindat de Intervenție (blindat ușor în dotarea USLA, Miliției și Trupelor de Securitate)."],
@@ -2121,7 +2140,7 @@ function renderAbbr() {
   document.getElementById('abbr-tbody').innerHTML = list.map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${v}</td></tr>`).join('');
 }
 
-/* Complete 42-Source Bibliography: [tier, id, title, date, lang, words, inRepo(1/0), officialUrl] */
+/* Complete 42-Source Bibliography */
 const REPO_TXT_BASE = "https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/";
 const BIB = [
   ["T0","ARH-1989-cwihp-edossier5-romania","CWIHP e-Dossier No. 5: New Evidence on the 1989 Crisis in Romania (Telegrame AMAE 18–22 dec. 1989)","1989-12","EN",5174,0,"https://www.wilsoncenter.org/sites/default/files/media/documents/publication/e-dossier5.pdf"],
@@ -2177,18 +2196,18 @@ function setBibFilter(f, btn) {
 function renderBib() {
   const q = norm((document.getElementById('bib-search') || {}).value || '');
   const rows = BIB.filter(r => (bibFilter === 'ALL' || r[0] === bibFilter) && (!q || norm(r[1] + ' ' + r[2] + ' ' + r[3]).includes(q)));
-  const col = {T0:'b-teal', T1:'b-slate', T2:'b-blue', T3:'b-green'};
+  const col = {T0:'t-blue', T1:'t-ochre', T2:'t-blue', T3:'t-green'};
   document.getElementById('bib-tbody').innerHTML = rows.map(r => {
     const acts = [];
     if (r[6]) {
-      acts.push(`<a class="src-ref" href="${REPO_TXT_BASE}${r[1]}.txt" target="_blank">📄 Text .txt ↗</a>`);
-      if (r[7]) acts.push(`<a class="src-orig" href="${r[7]}" target="_blank">🔗 Original ↗</a>`);
+      acts.push(`<a class="src-ref" href="${REPO_TXT_BASE}${r[1]}.txt" target="_blank">Text .txt &#8599;</a>`);
+      if (r[7]) acts.push(`<a class="src-orig" href="${r[7]}" target="_blank">Original &#8599;</a>`);
     } else if (r[7]) {
-      acts.push(`<a class="src-ext" href="${r[7]}" target="_blank" title="Arhivă externă: link direct la sursa oficială (fără redistribuire din motive de copyright editorial)">🔗 Arhivă externă ↗</a>`);
+      acts.push(`<a class="src-ext" href="${r[7]}" target="_blank" title="Arhivă externă: link direct la sursa oficială (fără redistribuire din motive de copyright editorial)">Arhivă externă &#8599;</a>`);
     }
     return `<tr>
-      <td><span class="badge ${col[r[0]]}">${r[0]}</span></td>
-      <td class="mono" style="font-size:12px;">${r[1]}</td>
+      <td><span class="tag ${col[r[0]]}">${r[0]}</span></td>
+      <td class="mono" style="font-size:11.6px;">${r[1]}</td>
       <td>${r[2]}</td>
       <td style="white-space:nowrap;">${r[3]}</td>
       <td>${r[4]}</td>
@@ -2198,20 +2217,16 @@ function renderBib() {
   }).join('');
 }
 
-renderTable();
-renderAbbr();
-renderBib();
-
-/* Interactive SVG Donut Charts (Linked Brushing: Corpus Volume vs. Hypothesis Extraction Contribution) */
+/* Interactive SVG Donut Charts (Editorial Cartographic Palette + Linked Brushing) */
 const FAMILIES = [
-  {id:"tismaneanu", label:"Comisia Tismăneanu 2006 (T3)", short:"Tismăneanu 2006", color:"#94A3B8", docs:1, words:418830, allA:1, macroA:0},
-  {id:"sri",        label:"Fond SRI 11408 (T1, 13 vol.)",  short:"Fond SRI 11408",  color:"#D97706", docs:13, words:310090, allA:25, macroA:6},
-  {id:"senat",      label:"Comisia Senatorială 1994 (T2)", short:"Senat 1994",      color:"#1D4ED8", docs:9, words:307500, allA:54, macroA:16},
-  {id:"parchet",    label:"Parchetul Militar 2019 (T3)",   short:"Parchet 2019",    color:"#DC2626", docs:1, words:55759,  allA:19, macroA:2},
-  {id:"cedo",       label:"Hotărâri CEDO (T3, 6 cauze)",   short:"CEDO (6 cauze)",  color:"#15803D", docs:6, words:49724,  allA:7,  macroA:0},
-  {id:"arhive",     label:"Arhive SUA/URSS/UK (T0/T2)",    short:"Arhive externe",  color:"#7C3AED", docs:4, words:31968,  allA:15, macroA:0},
-  {id:"primare",    label:"Documente primare 1989 (T0)",   short:"Primare 1989 T0", color:"#0F766E", docs:7, words:21248,  allA:15, macroA:0},
-  {id:"csj",        label:"Curtea Supremă 1999 (T2)",      short:"CSJ 1999",        color:"#0284C7", docs:1, words:8231,   allA:3,  macroA:0}
+  {id:"tismaneanu", label:"Comisia Tismăneanu 2006 (T3)", short:"Tismăneanu 2006", color:"#B5AFA4", docs:1, words:418830, allA:1, macroA:0},
+  {id:"sri",        label:"Fond SRI 11408 (T1, 13 vol.)",  short:"Fond SRI 11408",  color:"#B07A28", docs:13, words:310090, allA:25, macroA:6},
+  {id:"senat",      label:"Comisia Senatorială 1994 (T2)", short:"Senat 1994",      color:"#1D3557", docs:9, words:307500, allA:54, macroA:16},
+  {id:"parchet",    label:"Parchetul Militar 2019 (T3)",   short:"Parchet 2019",    color:"#8B1E24", docs:1, words:55759,  allA:19, macroA:2},
+  {id:"cedo",       label:"Hotărâri CEDO (T3, 6 cauze)",   short:"CEDO (6 cauze)",  color:"#245B43", docs:6, words:49724,  allA:7,  macroA:0},
+  {id:"arhive",     label:"Arhive SUA/URSS/UK (T0/T2)",    short:"Arhive externe",  color:"#5C4D7D", docs:4, words:31968,  allA:15, macroA:0},
+  {id:"primare",    label:"Documente primare 1989 (T0)",   short:"Primare 1989 T0", color:"#1B5E6E", docs:7, words:21248,  allA:15, macroA:0},
+  {id:"csj",        label:"Curtea Supremă 1999 (T2)",      short:"CSJ 1999",        color:"#4E7A96", docs:1, words:8231,   allA:3,  macroA:0}
 ];
 const TOT_WORDS = FAMILIES.reduce((s, f) => s + f.words, 0);
 let contribMode = 'all';
@@ -2224,7 +2239,7 @@ function buildDonut(svgId, legendId, items, totalVal, unitLabel) {
   svg.innerHTML = items.map(it => {
     const frac = it.val / totalVal;
     const seg = Math.max(1.5, frac * C - 1.2);
-    const el = `<circle class="donut-slice" data-fid="${it.id}" cx="110" cy="110" r="${R}" fill="none" stroke="${it.color}" stroke-width="29" stroke-dasharray="${seg.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 110 110)"/>`;
+    const el = `<circle class="donut-slice" data-fid="${it.id}" cx="110" cy="110" r="${R}" fill="none" stroke="${it.color}" stroke-width="27" stroke-dasharray="${seg.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 110 110)"/>`;
     off += frac * C;
     return el;
   }).join('');
@@ -2234,7 +2249,7 @@ function buildDonut(svgId, legendId, items, totalVal, unitLabel) {
     const pct = (100 * it.val / totalVal).toFixed(1).replace('.', ',');
     return `<li data-fid="${it.id}">
       <span class="leg-left"><span class="leg-dot" style="background:${it.color};"></span><span>${it.label}</span></span>
-      <span class="leg-val">${pct}% <span style="color:#64748B; font-weight:500;">(${it.val.toLocaleString('ro-RO')} ${unitLabel})</span></span>
+      <span class="leg-val">${pct}% <span style="color:#666C7A; font-weight:400;">(${it.val.toLocaleString('ro-RO')} ${unitLabel})</span></span>
     </li>`;
   }).join('');
 
@@ -2271,7 +2286,7 @@ function highlightFamily(fid) {
   const valA = contribMode === 'all' ? f.allA : f.macroA;
   const aPct = (100 * valA / totA).toFixed(1).replace('.', ',');
   const dens = contribMode === 'all' ? ((valA / totA) / (f.words / TOT_WORDS)).toFixed(1).replace('.', ',') + '× densitate' : (valA ? `${valA}/${totA} ancore macro` : 'Context / balistică');
-  conC.innerHTML = `<div class="donut-big" style="color:${f.color};">${aPct}%</div><div class="donut-lbl">${f.short}</div><div class="donut-meta">${valA} ancore • ${dens}</div>`;
+  conC.innerHTML = `<div class="donut-big" style="color:${f.color};">${aPct}%</div><div class="donut-lbl">${f.short}</div><div class="donut-meta">${valA} ancore · ${dens}</div>`;
 }
 
 function renderDonuts() {
@@ -2286,11 +2301,11 @@ function renderDonuts() {
     .filter(f => f.val > 0)
     .sort((a, b) => b.val - a.val);
   conDefaultHtml = isAll
-    ? `<div class="donut-big" style="color:#15803D;">82,0%</div><div class="donut-lbl">Ancore non-SRI</div><div class="donut-meta">114 / 139 ancore verbatim</div>`
-    : `<div class="donut-big" style="color:#15803D;">75,0%</div><div class="donut-lbl">Ancore non-SRI</div><div class="donut-meta">18 / 24 ancore (+100% victime)</div>`;
+    ? `<div class="donut-big" style="color:#245B43;">82,0%</div><div class="donut-lbl">Ancore non-SRI</div><div class="donut-meta">114 / 139 ancore verbatim</div>`
+    : `<div class="donut-big" style="color:#245B43;">75,0%</div><div class="donut-lbl">Ancore non-SRI</div><div class="donut-meta">18 / 24 ancore (+100% victime)</div>`;
   document.getElementById('contrib-sub').textContent = isAll
-    ? '139 ancore verbatim auditate (HIP-001–019) • 82,0% non-SRI'
-    : '24 ancore verbatim (HIP-016–019) • 75,0% non-SRI (+100% cifre victime Parchet)';
+    ? '139 ancore verbatim auditate (HIP-001–019) · 82,0% non-SRI'
+    : '24 ancore verbatim (HIP-016–019) · 75,0% non-SRI (+100% cifre victime Parchet)';
   buildDonut('donut-contrib-svg', 'donut-contrib-legend', conItems, totA, 'anc.');
   highlightFamily(null);
 }
@@ -2309,6 +2324,9 @@ function jumpToTab(tabId) {
   if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+renderTable();
+renderAbbr();
+renderBib();
 renderDonuts();
 
 /* Scroll-spy active nav highlight */
