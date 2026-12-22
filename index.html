@@ -328,6 +328,103 @@ header.hero h1 {
 .ledger-label { font-size: 12.1px; color: var(--ink-2); margin-top: 6px; line-height: 1.4; }
 .ledger-label strong { color: var(--ink); font-weight: 600; }
 
+/* Editorial Executive Summary (TL;DR) Band */
+.tldr-band {
+  width: 100%;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  padding: clamp(24px, 3vw, 38px) var(--gutter);
+}
+.tldr-box {
+  background: var(--white);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--burgundy);
+  padding: clamp(20px, 2.4vw, 30px) clamp(20px, 2.8vw, 36px);
+}
+.tldr-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.tldr-head h2 {
+  margin: 4px 0 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(20px, 1.9vw, 27px);
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--ink);
+}
+.tldr-lead {
+  margin: 0 0 18px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 16.2px;
+  line-height: 1.56;
+  color: var(--ink);
+  max-width: 108ch;
+}
+.tldr-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 4px;
+}
+.tldr-step {
+  border-top: 2px solid var(--rule-strong);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.tldr-step.s1 { border-top-color: var(--forest); }
+.tldr-step.s2 { border-top-color: var(--burgundy); }
+.tldr-step.s3 { border-top-color: var(--oxford); }
+.tldr-step.s4 { border-top-color: var(--ochre); }
+.tldr-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.6px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.tldr-step h3 {
+  margin: 0 0 7px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--ink);
+}
+.tldr-step p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.54;
+  color: var(--ink-2);
+}
+.tldr-step strong { color: var(--ink); font-weight: 600; }
+.tldr-jump {
+  margin-top: auto;
+  font-size: 11.8px;
+  font-weight: 500;
+  color: var(--oxford);
+  text-decoration: none;
+}
+.tldr-jump:hover { color: var(--burgundy); text-decoration: underline; }
+.tldr-foot {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 12.5px;
+  line-height: 1.52;
+  color: var(--ink-2);
+}
+.tldr-foot strong { color: var(--ink); font-weight: 600; }
+
 /* Editorial Note Strip */
 .note-band {
   width: 100%;
@@ -850,6 +947,10 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
   .ledger-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
   .ledger-cell { border-right: none; border-bottom: 1px solid var(--rule); padding: 8px 0 !important; }
   .note-grid, .cards-3, .cards-2, .press-grid { grid-template-columns: 1fr; }
+  .tldr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .tldr-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 820px) {
   .nav-links a:not(.nav-cta) { display: none; }
@@ -867,6 +968,7 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       <span class="brand-ver">Working Paper v2.0</span>
     </a>
     <div class="nav-links">
+      <a href="#sinteza">Pe scurt</a>
       <a href="#hip-019">I. Pacea</a>
       <a href="#hip-018">II. 2 Revoluții</a>
       <a href="#hip-017">III. 23 Dec.</a>
@@ -973,6 +1075,51 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
     </div>
   </div>
 </div>
+
+<!-- EDITORIAL EXECUTIVE SUMMARY / TL;DR -->
+<section id="sinteza" class="tldr-band" aria-label="Rezumat executiv — Povestea de ansamblu">
+  <div class="tldr-box">
+    <div class="tldr-head">
+      <div>
+        <div class="kicker" style="margin-bottom:2px;">Povestea de ansamblu &nbsp;·&nbsp; Rezumat executiv (TL;DR — 60 secunde)</div>
+        <h2>Ce s-a întâmplat, de fapt, între 22 și 27 decembrie 1989 — și de ce jumătate din țară a rămas pașnică?</h2>
+      </div>
+      <a class="band-link" href="#hip-019">Explorează dovezile în detaliu &#8595;</a>
+    </div>
+    <p class="tldr-lead">
+      După fuga lui Nicolae Ceaușescu au murit <strong>853 de oameni</strong> și au fost răniți <strong>2.157</strong> — de aproximativ <strong>5,5 ori</strong> mai mulți decât în zilele revoltei anticeaușiste (16–21 dec.). Punând cap la cap <strong>1,2 milioane de cuvinte din 42 de arhive publice</strong> (74,2% independente de SRI), se conturează un mecanism coerent care infirmă explicațiile monocauzale din ambele tabere:
+    </p>
+    <div class="tldr-grid">
+      <div class="tldr-step s1">
+        <span class="tldr-num">01 · Ce infirmă datele</span>
+        <h3>Nici gherilă sovietică, nici „armata județeană” a Securității</h3>
+        <p>La Malta, Ceaușescu nu e menționat niciodată (<strong>0×</strong>), Moscova refuză intervenția pe 24 dec. (<em>Jurnal Aboimov</em>), „turiștii” cresc fără registru de la 0 la 40.000, iar toată frontiera URSS are doar <strong>3 morți (0,35%)</strong>. La fel, 6 județe cu <strong>976 cadre DSS</strong> au avut împreună doar 3 morți (<code>R² = 9,8%</code>).</p>
+        <a class="tldr-jump" href="#hip-012">Vezi Ipotezele II &amp; IV &#8594;</a>
+      </div>
+      <div class="tldr-step s2">
+        <span class="tldr-num">02 · Cum a pornit măcelul</span>
+        <h3>Noduri MApN, orbire comunicațională (23 dec.) și buclă de friendly fire</h3>
+        <p>Violența post-22 s-a decuplat de revolta inițială (<code>r = 0,126</code>; Timișoara și Cluj-Napoca s-au stins, în timp ce Brașov, Brăila, Buzău au explodat) și s-a concentrat în <strong>nodurile militare MApN (93,0%)</strong>. Tăierea telefoanelor guvernamentale pe <strong>23 dec.</strong> a amplificat alarmele TVR, diversiunea radioelectronică hibridă (5 anomalii CAAT) și scântei balistice reale (<em>Turda, Reșița, Arad</em>).</p>
+        <a class="tldr-jump" href="#hip-017">Vezi Ipotezele II &amp; III &#8594;</a>
+      </div>
+      <div class="tldr-step s3">
+        <span class="tldr-num">03 · De ce jumătate din țară a fost pașnică</span>
+        <h3>Patru comutatoare locale (C1–C4) au decis între 0 și 68 de morți</h3>
+        <p>Orașe vecine expuse la aceleași emisiuni TVR și aparate DSS egale sau mai mari (<em>Galați 2 vs. Brăila 35</em>; <em>Prahova 0 vs. Brașov 68</em>; <em>Cluj-Napoca 0 vs. Turda 12–13</em>) au fost salvate de <strong>comandă unică MApN, zero arme pe buletin, DSS prezent și disciplină de foc</strong>. Doar <strong>5 zone cu arme pe buletin</strong> adună <strong>72,0%</strong> din morții țării.</p>
+        <a class="tldr-jump" href="#hip-019">Vezi Ipoteza I &#8594;</a>
+      </div>
+      <div class="tldr-step s4">
+        <span class="tldr-num">04 · De ce adevărul a rămas blocat</span>
+        <h3>Erori aritmetice oficiale, 126 NUP-uri CEDO și mitul „teroriștilor”</h3>
+        <p>Actele statului conțin <strong>4 erori matematice</strong> (incl. +59 răniți în Rechizitoriul 2019 și totalul național lipit drept „București” în Senat) și <strong>2 erori factuale</strong> despre 20 dec. (<strong>0× „terorist”</strong> în teleconferință; 5 trepte militare anterioare 17–19 dec.). Sub subordonarea procurorilor față de MApN (1990–2004), <strong>126 dosare</strong> au fost clasate sincron și autopsiile interzise la Brașov.</p>
+        <a class="tldr-jump" href="#hip-011">Vezi Ipotezele V &amp; VI &#8594;</a>
+      </div>
+    </div>
+    <div class="tldr-foot">
+      <strong>Notă metodologică despre București + Ilfov (480 morți = 56,3% din România):</strong> Capitala este inclusă în analiza comutatorului <code>C2</code> (72,0%), a blocajului TVR/USLA/Ghencea și a auditului Senat/CEDO, dar este analizată separat de corelațiile liniare pe județe (<code>N = 40</code>) deoarece un singur mega-outlier distorsionează artificial <code>Pearson r</code> (de la 0,313 la 0,974); pe ranguri, toate rezultatele structurale devin chiar mai puternice cu Capitala inclusă (noduri MApN: <strong>97,0%</strong>; arme pe buletin: <code>p = 0,0004</code>; frontieră URSS: <code>p = 0,0237</code>).
+    </div>
+  </div>
+</section>
 
 <div class="note-band">
   <div class="note-grid">
