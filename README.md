@@ -14,7 +14,7 @@
 
 ## Despre acest studiu (și ce NU pretinde el)
 
-Acest *Working Paper v1.0* testează cantitativ și comparativ **patru macro-ipoteze testabile (infirmabile prin date)** privind cele **853 de decese** și **2.157 de răniri** produse *după* fuga lui Nicolae Ceaușescu (`22–27 decembrie 1989`), pe baza unui corpus public auditat de **`1.203.350` cuvinte (`42` surse oficiale, judiciare, parlamentare și externe)**, care include toate cele **`13/13` volume declasificate ale Fondului SRI 11408**, Raportul Comisiei Senatoriale (`1994`), Rechizitoriul Parchetului Militar (`2019`) și `6` hotărâri CEDO (`139` ancore verbatim verificate automat, `0` erori).
+Acest *Working Paper v1.2* testează cantitativ și comparativ **patru macro-ipoteze testabile (infirmabile prin date)** privind cele **853 de decese** și **2.157 de răniri** produse *după* fuga lui Nicolae Ceaușescu (`22–27 decembrie 1989`), pe baza unui corpus public auditat de **`1.203.350` cuvinte (`42` surse oficiale, judiciare, parlamentare și externe — `74,2%` non-SRI)**, care include toate cele **`13/13` volume declasificate ale Fondului SRI 11408**, Raportul Comisiei Senatoriale (`1994`), Rechizitoriul Parchetului Militar (`2019`) și `6` hotărâri CEDO (`139` ancore verbatim verificate automat, `0` erori).
 
 > **Notă de onestitate metodologică & transparență AI:**
 > - **Asistență AI și verificare deterministă:** Analiza exploratorie pe corpusul de `1,2 milioane de cuvinte`, extragerea corelațiilor și redactarea au fost realizate cu **asistența modelelor mari de limbaj (AI/LLM)**, sub coordonarea și verificarea critică umană. Pentru a preveni halucinațiile, **nicio cifră și niciun citat nu provine din memoria modelului**: toate cele `139` de ancore verbatim sunt verificate programatic linie cu linie, calculele statistice rulează determinist în Python (`scripturi/analyze_macro_hypotheses.py`), iar tabelele scanate cheie (`SRI Vol. 9`) au fost verificate vizual direct pe imaginile de arhivă.
@@ -66,10 +66,13 @@ Nu este necesară nicio dependență complexă pentru calculele statistice (doar
 # 1. Rulează toate testele statistice (20.000 permutări exacte + 5 teste de sensibilitate):
 python3 scripturi/analyze_macro_hypotheses.py
 
-# 2. Regenerează setul de date CSV pe 42 de județe:
+# 2. Verifică automat toate ancorele verbatim din PILOT-05 și HIP-016..HIP-019 pe cele 38 surse .txt:
+python3 scripturi/audit_corpus.py
+
+# 3. Regenerează setul de date CSV pe 42 de județe:
 python3 scripturi/analyze_macro_hypotheses.py --export-csv date/dataset_42_judete_1989.csv
 
-# 3. Regenerează toate cele 4 figuri la 300 DPI (necesită Pillow / PIL + fonturi DejaVu/Noto):
+# 4. Regenerează toate cele 5 figuri la 300 DPI (necesită Pillow / PIL + fonturi DejaVu):
 python3 scripturi/generate_macro_figures.py
 ```
 
@@ -80,17 +83,18 @@ python3 scripturi/generate_macro_figures.py
 | Director / Fișier | Conținut |
 |---|---|
 | `working-paper/` | Articolul complet *Working Paper v1.2* (PDF ilustrat 13 pagini A4 — incl. Secț. 7 Metodologie explicită + Figura 5, Anexa A Abrevieri, Anexa B cele 42 surse) |
+| `texte/` | **Cele 38 de documente oficiale complete (`.txt`, ~7,77 MB — incl. OCR complet 13/13 vol. SRI, Senat 1994, Parchet 2019, 6 hotărâri CEDO, Tismăneanu)** + `README.md` cu linkurile directe ale celor 4 arhive externe |
 | `figuri/` | Cele 5 figuri originale la 300 DPI (`PNG`), libere pentru preluare `CC BY 4.0` |
 | `date/` | `dataset_42_judete_1989.csv`, geometria oficială `rou_adm1.geojson` și `ATRIBUIRE_SI_SURSE.md` |
-| `scripturi/` | Scripturile Python 100% reproductibile (`analyze_macro_hypotheses.py`, `generate_macro_figures.py`) |
+| `scripturi/` | Scripturile Python 100% reproductibile (`analyze_macro_hypotheses.py`, `audit_corpus.py`, `generate_macro_figures.py`) |
 | `ipoteze/` | Fișele detaliate `HIP-016`–`HIP-019` cu protocolul celor 5 filtre, ancore verbatim și criterii de infirmare |
 | `extractii/` | Extracțiile atomice verbatim `EX-93`–`EX-100` (`PILOT-05`) cu referințe exacte la numere de linie |
 
 ---
 
-## Cum poți contribui, testa sau infirma ipotezele (`v1.1`)
+## Cum poți contribui, testa sau infirma ipotezele (`v1.3`)
 
 Acesta este un *Working Paper* viu. Deschide un **Issue** sau un **Pull Request** dacă:
 - identifici o contraprobă de arhivă (de ex. jurnale MApN `T0`, dosare de la Procuraturile Militare Buzău/Dolj/Constanța/Bacău/Iași care infirmă matricea `C1–C4`);
 - ai date complete de efective MApN pe garnizoane (`dec. 1989`) pentru a extinde regresia multivariată;
-- semnalezi o lucrare academică ce a publicat anterior oricare dintre aceste corelații (pentru calibrarea Filtrului 5 în `v1.1`).
+- semnalezi o lucrare academică ce a publicat anterior oricare dintre aceste corelații (pentru calibrarea Filtrului 5 în edițiile viitoare).

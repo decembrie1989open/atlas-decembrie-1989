@@ -684,6 +684,53 @@ table.data-grid tbody tr:hover { background: #EFF6FF; }
 .b-teal { background: #CCFBF1; color: #0F766E; }
 .b-blue { background: #DBEAFE; color: #1E40AF; }
 .b-slate { background: #E2E8F0; color: #334155; }
+.src-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid #BFDBFE;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.12s, color 0.12s;
+}
+.src-ref:hover { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+.src-ext {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 11.8px;
+  font-weight: 600;
+  color: #92400E;
+  background: var(--amber-soft);
+  border: 1px solid #FDE68A;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.src-ext:hover { background: #F59E0B; color: #FFFFFF; border-color: #F59E0B; }
+.src-orig {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11.6px;
+  font-weight: 600;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border: 1px solid #99F6E4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.src-orig:hover { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
+.src-actions { display: inline-flex; flex-wrap: wrap; gap: 5px; }
 
 /* Interactive Methodology Tabs Hub */
 .tab-bar {
@@ -947,6 +994,7 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
       <div class="cta-row">
         <a class="btn btn-primary" href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">📄 Descarcă Working Paper v1.2 PDF (13 pag.)</a>
         <a class="btn btn-light" href="#explorer">📊 Explorează județul tău</a>
+        <a class="btn btn-glass" href="https://github.com/decembrie1989open/atlas-decembrie-1989/tree/main/texte" target="_blank">📚 38 texte oficiale (.txt)</a>
         <a class="btn btn-glass" href="date/dataset_42_judete_1989.csv" download>⬇ Date CSV</a>
         <a class="btn btn-glass" href="https://github.com/decembrie1989open/atlas-decembrie-1989" target="_blank">💻 GitHub &amp; Cod</a>
       </div>
@@ -995,11 +1043,11 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
     </div>
     <div class="trust-card">
       <h3>🤖 Transparență AI &amp; Control Anti-Halucinație</h3>
-      <p>Realizat prin modelul <strong>Abducție asistată de LLM + Verificare Deterministă</strong> sub control critic uman. <strong>Nicio cifră și niciun citat nu provin din memoria AI</strong>: toate cele 139 ancore sunt verificate linie cu linie prin script (0 erori), iar tabelele scanate SRI Vol. 9 au fost verificate vizual.</p>
+      <p>Realizat prin modelul <strong>Abducție asistată de LLM + Verificare Deterministă</strong> sub control critic uman. <strong>Nicio cifră și niciun citat nu provin din memoria AI</strong>: toate ancorele sunt verificate linie cu linie prin <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/audit_corpus.py" target="_blank">audit_corpus.py ↗</a> (0 erori), iar tabelele scanate <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L111-L168" target="_blank">SRI Vol. 9 ↗</a> au fost verificate vizual.</p>
     </div>
     <div class="trust-card">
       <h3>⚖️ Echilibru istoriografic asumat</h3>
-      <p>Studiul <strong>nu absolvă fosta Securitate</strong> (documentează arderea arhivelor în 8 județe pe 22 dec., inclusiv dosarul Tőkés de la Mineu, avertizează asupra biasului T1 SRI și păstrează onest focurile neidentificate de la Turda, Reșița și Arad), dar testează riguros miturile simpliste din ambele tabere.</p>
+      <p>Studiul <strong>nu absolvă fosta Securitate</strong> (documentează arderea arhivelor în 8 județe pe 22 dec., inclusiv <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol3.txt#L14678-L14685" target="_blank">dosarul Tőkés — Mineu ↗</a>, avertizează asupra biasului T1 SRI și păstrează onest focurile neidentificate de la Turda, Reșița și Arad), dar testează riguros miturile simpliste din ambele tabere.</p>
     </div>
   </div>
 </div>
@@ -1032,9 +1080,9 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
         Harta letalității post-22 decembrie 1989 în cele 40 de județe provinciale (373 morți, 976 răniți) <strong>infirmă statistic</strong> atât ipoteza unei gherile terestre sovietice de frontieră, cât și ipoteza că dimensiunea aparatului local al Securității a determinat violența. Factorul structural necesar este <strong>densitatea nodurilor militare majore MApN</strong> (93,0% din morții provinciei, p = 0,0001), potențată de <strong>înarmarea civililor pe buletin</strong> (p = 0,0016), în timp ce frontiera cu URSS (0,35%) și Moldova (0,70%) au o rată de 21–30× mai mică, iar arderea arhivelor DSS pe 22 dec. este decuplată de lupte (p = 0,57).
       </div>
       <ul class="finding-list">
-        <li><strong>6 „mamuți” DSS pașnici vs. 4 noduri sângeroase:</strong> Prahova (190→0), Bihor (173→1), Iași (162→1), Bacău (159→0), Argeș (147→1) și Suceava (145→0) aveau <strong>976 cadre DSS, dar doar 3 morți</strong> (0,31 / 100 DSS). În oglindă, Sibiu (143→86), Brașov (194→68), Brăila (95→35) și Buzău (86→26) aveau <strong>518 cadre DSS (jumătate), dar 215 morți</strong> (41,5 / 100 DSS — de <strong>135×</strong> mai mult!).</li>
+        <li><strong>6 „mamuți” DSS pașnici vs. 4 noduri sângeroase:</strong> Prahova (190→0), Bihor (173→1), Iași (162→1), Bacău (159→0), Argeș (147→1) și Suceava (145→0) aveau <strong>976 cadre DSS, dar doar 3 morți</strong> (0,31 / 100 DSS). În oglindă, Sibiu (143→86), Brașov (194→68), Brăila (95→35) și Buzău (86→26) aveau <strong>518 cadre DSS (jumătate), dar 215 morți</strong> (41,5 / 100 DSS — de <strong>135×</strong> mai mult!). <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2551-L2571" target="_blank">📄 Rechizitoriu 2019, L2551–2571 ↗</a> <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L111-L168" target="_blank">📄 SRI Vol. 9, L111–168 ↗</a></li>
         <li><strong>Paradoxul frontierei URSS &amp; Moldovei:</strong> Cele 7 județe de pe granița sovietică (811 DSS) au avut în total doar <strong>3 morți</strong> (0,35% din România, de 30× sub interior, p_rank = 0,0285). Întreaga Moldovă (~20% din populație, incl. Iași, Galați, baza aeriană Bacău, Focșani) a avut doar <strong>6 morți</strong> (0,70% — de 21,3× sub Transilvania per 100 DSS).</li>
-        <li><strong>5 teste de robustețe trecute integral:</strong> Rezultatele rezistă dacă recodificăm Galați, Alba, Tulcea și Suceava ca noduri militare (96,5%, p = 0,0001) și chiar dacă <strong>excludem simultan ambii outlieri extremi (Sibiu &amp; Brașov, N = 38)</strong>: nodurile păstrează 88,1% din morți (p &lt; 0,0001), URSS p_rank = 0,0427, buletin p_rank = 0,0049.</li>
+        <li><strong>5 teste de robustețe trecute integral:</strong> Rezultatele rezistă dacă recodificăm Galați, Alba, Tulcea și Suceava ca noduri militare (96,5%, p = 0,0001) și chiar dacă <strong>excludem simultan ambii outlieri extremi (Sibiu &amp; Brașov, N = 38)</strong>: nodurile păstrează 88,1% din morți (p &lt; 0,0001), URSS p_rank = 0,0427, buletin p_rank = 0,0049. <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol3.txt#L14678-L14685" target="_blank">📄 Ardere arhive Sălaj/Mineu ↗</a></li>
       </ul>
       <div class="refute-box">
         <strong>Cum poate fi infirmată HIP-016:</strong> Prin demonstrarea unor victime neînregistrate în Moldova/frontiera URSS în dosarele nominale 11/P/2014, sau printr-o regresie multivariată cu efectivele exacte MApN și populația urbană pe județe care ar arăta că efectivul DSS devine predictorul dominant.
@@ -1071,9 +1119,9 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
         Escaladarea din 23–25 decembrie 1989 a fost catalizată de decizia centrală din <strong>23 decembrie</strong> (propusă de gen. DSS Stelian Pintilie, aprobată de gen. Ștefan Gușă și dublată de ordinul gen. Victor Stănculescu către col. ing. Victor Danci / Unitatea „R”) de a <strong>tăia pentru mai multe zile legăturile telefonice guvernamentale („S”, „T.O.”) și MI între București și județele afectate</strong>. În această orbire comunicațională, violența a fost produsă de un <strong>motor bistratificat</strong>: un <strong>Strat 1 amplificator</strong> (TVR + 34+ alarme radar / 35+ rachete AA + dislocări orbe) detonat local de un <strong>Strat 2 rezidual</strong> de atacuri reale punctuale rămase neidentificate.
       </div>
       <ul class="finding-list">
-        <li><strong>Tăierea „nervilor statului” coroborată bilateral (Senat T2 + SRI T1):</strong> Documentată nominativ în Raportul Senatorial (<em>Partea VII, L134</em>) și sincronizată pe 23 dec. în <em>Vol. 7</em> (paralizia Unității „R”, Brăila, Gorj) și <em>Vol. 4</em> (Reșița). La Arad (<em>L133</em>), căderea telefoanelor a declanșat trimiterea unui tanc pentru arestarea comandantului garnizoanei și dislocarea a 202 militari din Ineu.</li>
-        <li><strong>Stratul 1 (Amplificatorul sistemic):</strong> 4 blocaje USLA + refuz telex TVR; TV color cu stație de amplificare în geamul CJP Brașov în fața a &gt;2.000 înarmați; <strong>28 rachete AA trase la Craiova</strong> asupra unor ținte dovedite simulări radioelectronice prin <strong>15 ieșiri/avion</strong>; 6 rachete KUB la Medgidia; TAB Lipova trăgând 86 de găuri în ABI-ul Miliției la Arad.</li>
-        <li><strong>Stratul 2 (Scântei balistice reziduale — reținute onest):</strong> Foc precis la cap și gât în ceață densă asupra UM 01291 Turda (<em>L848</em>), ARO neidentificat conducând ambulanțe chemate fals la UM 01920 Reșița (<em>L815</em>) și Dacia albă fără număr la Arad (<em>L129</em>).</li>
+        <li><strong>Tăierea „nervilor statului” coroborată bilateral (Senat T2 + SRI T1):</strong> Documentată nominativ în Raportul Senatorial <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L133-L134" target="_blank">📄 Partea VII, L133–134 ↗</a> și sincronizată pe 23 dec. în <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol7-unitatea-R.txt#L77-L81" target="_blank">📄 Vol. 7 Unit. „R”, L77–81 ↗</a>, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol7-unitatea-R.txt#L1352-L1354" target="_blank">Brăila L1352 ↗</a>, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol7-unitatea-R.txt#L1562-L1565" target="_blank">Gorj L1562 ↗</a> și <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol4.txt#L396-L399" target="_blank">📄 Vol. 4 Reșița, L396–399 ↗</a>. La Arad, căderea telefoanelor a declanșat trimiterea unui tanc pentru arestarea comandantului garnizoanei și dislocarea a 202 militari din Ineu.</li>
+        <li><strong>Stratul 1 (Amplificatorul sistemic):</strong> 4 blocaje USLA + refuz telex TVR <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol5-tvr.txt#L212-L335" target="_blank">📄 Vol. 5 TVR ↗</a>; TV color cu stație de amplificare în geamul CJP Brașov <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L303-L304" target="_blank">📄 L303–304 ↗</a>; <strong>28 rachete AA trase la Craiova</strong> asupra unor ținte dovedite simulări radioelectronice prin <strong>15 ieșiri/avion</strong> <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L744-L747" target="_blank">📄 L744–747 ↗</a>; 6 rachete KUB la Medgidia <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L677-L679" target="_blank">📄 L677–679 ↗</a>; TAB Lipova trăgând 86 de găuri în ABI-ul Miliției la Arad <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L130-L138" target="_blank">📄 L130–138 ↗</a>.</li>
+        <li><strong>Stratul 2 (Scântei balistice reziduale — reținute onest):</strong> Foc precis la cap și gât în ceață densă asupra UM 01291 Turda <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L848-L852" target="_blank">📄 L848–852 ↗</a>, ARO neidentificat conducând ambulanțe chemate fals la UM 01920 Reșița <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L815" target="_blank">📄 L815 ↗</a> și Dacia albă fără număr la Arad <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L129" target="_blank">📄 L129 ↗</a>.</li>
       </ul>
       <div class="refute-box">
         <strong>Cum poate fi infirmată HIP-017:</strong> Prin jurnalele de trafic T0 ale M.T.Tc./MStM care ar arăta funcționarea continuă a liniilor „S”/„T.O.” în 23–25 dec. (sau lipsa corelației orare cu incidentele de friendly fire), ori prin expertize balistice integrale care ar schimba ponderea celor două straturi.
@@ -1110,9 +1158,9 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
         Decembrie 1989 nu este un singur proces continuu de violență revoluționară, ci <strong>două fenomene geografic și cauzal decuplate</strong>: <em>Faza 1</em> (represiunea anticeaușistă, 16–21 dec.) și <em>Faza 2</em> (războiul panicii și diversiunii post-fuga dictatorului, 22–27 dec.). Corelația liniară provincială este aproape nulă (<strong>Pearson r = 0,126, R² = 1,6%</strong>): <strong>34 de județe cu ZERO morți în Faza 1 au produs 58,2% (217/373) din morții provinciali ai Fazei 2</strong>, în timp ce epicentrele Fazei 1 (Timiș -74,7%, Cluj-Napoca -100%) s-au stins brusc.
       </div>
       <ul class="finding-list">
-        <li><strong>Explozia orașelor complet calme înainte de fuga dictatorului:</strong> Brașov (0 → 68, primul foc abia pe 23 dec. la 02:30), Brăila (0 → 35, proteste pașnice abia din 22 dec. după-amiaza), Buzău (0 → 26), Dolj/Craiova (0 → 22), Constanța (0 → 18), Alba (0 → 11), Dâmbovița (0 → 10).</li>
-        <li><strong>Efectul de „vaccinare organizațională”:</strong> Timișoara (oraș liber din 20 dec.) și Cluj-Napoca (după șocul din 21 dec.) stabiliseră deja linii de comandă, dezarmare și control civil <em>înainte</em> de seara televizată a lui 22 dec. Singura excepție care a explodat în sens opus este <strong>Sibiu (4 → 86, +2.050%)</strong>, prin războiul direct sediu-la-sediu UM 01512 vs. IJMI.</li>
-        <li><strong>Independență totală de sursele SRI:</strong> HIP-018 folosește <strong>0% documente SRI</strong> — fiind derivată integral din bilanțurile Comisiei Senatoriale (1994) și Rechizitoriului Parchetului Militar (2019).</li>
+        <li><strong>Explozia orașelor complet calme înainte de fuga dictatorului:</strong> Brașov (0 → 68, primul foc abia pe 23 dec. la 02:30 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L316" target="_blank">📄 L316 ↗</a>), Brăila (0 → 35, proteste pașnice abia din 22 dec. după-amiaza <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L158" target="_blank">📄 L158 ↗</a>), Buzău (0 → 26), Dolj/Craiova (0 → 22), Constanța (0 → 18), Alba (0 → 11), Dâmbovița (0 → 10).</li>
+        <li><strong>Efectul de „vaccinare organizațională”:</strong> Timișoara (oraș liber din 20 dec.) și Cluj-Napoca (după șocul din 21 dec. <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part5-cluj.txt#L278-L279" target="_blank">📄 Partea V, L278–279 ↗</a>) stabiliseră deja linii de comandă, dezarmare și control civil <em>înainte</em> de seara televizată a lui 22 dec. Singura excepție care a explodat în sens opus este <strong>Sibiu (4 → 86, +2.050%)</strong>, prin războiul direct sediu-la-sediu UM 01512 vs. IJMI.</li>
+        <li><strong>Independență totală de sursele SRI:</strong> HIP-018 folosește <strong>0% documente SRI</strong> — fiind derivată integral din bilanțurile Comisiei Senatoriale (1994) și Rechizitoriului Parchetului Militar (2019) <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2551-L2571" target="_blank">📄 Rechizitoriu, L2551–2571 ↗</a>.</li>
       </ul>
       <div class="refute-box">
         <strong>Cum poate fi infirmată HIP-018:</strong> Prin identificarea unor represiuni sângeroase majore pre-22 dec. neînregistrate în Brașov, Brăila, Buzău, Dolj sau Constanța, ori printr-o cronologie orară medico-legală care ar arăta că majoritatea victimelor au murit înainte de ora 12:06 din 22 decembrie.
@@ -1149,9 +1197,9 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
         Întoarcerea întrebării de la <em>„Cine a tras?”</em> la <strong>„De ce NU s-au ucis între ei în jumătatea pașnică a României?”</strong> prin experimente naturale pe perechi-oglindă vecine (20–60 km) izolează <strong>4 comutatoare binare locale</strong>: <strong>C1</strong> Comandă unică MApN, <strong>C2</strong> Zero arme date civililor pe buletin, <strong>C3</strong> Contabilitate fizică transparentă a cadrelor DSS din 22 dec. dimineața și <strong>C4</strong> Verificare orizontală și disciplină de foc.
       </div>
       <ul class="finding-list">
-        <li><strong>Brăila (95 DSS → 35 morți) vs. Galați (147 DSS → 2 morți, la 20 km):</strong> Galațiul (cu 55% mai mulți securiști și pe frontiera URSS!) a predat armele la UM 01247 la ora 10:00, sub comandament unic MApN și prezență zilnică 08:00–16:00. La Brăila, 75% din MI a plecat acasă la 14:00, au acționat 3 comandamente rivale și s-au dat arme pe buletin.</li>
-        <li><strong>Brașov (194 DSS → 68 morți) vs. Prahova (190 DSS → 0 morți, la 60 km):</strong> Prahova a avut 5 alarme-capcană directe (ABI-uri peste tancuri MApN și studenți IPG), dar dialogul și refuzul ripostei oarbe au păstrat bilanțul la 0. Brașovul a înarmat 595 civili pe buletin (+ &gt;200 magazii sparte) și a tras 310.559 cartușe (99,65% MApN+GP, CEDO).</li>
-        <li><strong>Turda (12–13 morți) vs. Cluj-Napoca (0 morți post-22, la 30 km, același județ):</strong> Cluj-Napoca a strâns armele civililor (GP au consumat doar 6 din 40.940 cartușe); la Turda s-au spart sigiliile și s-au distribuit arme pe buletin.</li>
+        <li><strong>Brăila (95 DSS → 35 morți) vs. Galați (147 DSS → 2 morți, la 20 km):</strong> Galațiul (cu 55% mai mulți securiști și pe frontiera URSS!) a predat armele la UM 01247 la ora 10:00, sub comandament unic MApN și prezență zilnică 08:00–16:00 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol2.txt#L17584-L17617" target="_blank">📄 Vol. 2 Galați, L17584–17617 ↗</a>. La Brăila, 75% din MI a plecat acasă la 14:00, au acționat 3 comandamente rivale și s-au dat arme pe buletin <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L160-L192" target="_blank">📄 Partea VII, L160–192 ↗</a>.</li>
+        <li><strong>Brașov (194 DSS → 68 morți) vs. Prahova (190 DSS → 0 morți, la 60 km):</strong> Prahova a avut 5 alarme-capcană directe (ABI-uri peste tancuri MApN și studenți IPG), dar dialogul și refuzul ripostei oarbe au păstrat bilanțul la 0 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol7-unitatea-R.txt#L2030-L2043" target="_blank">📄 Vol. 7 Prahova, L2030–2043 ↗</a>. Brașovul a înarmat 595 civili pe buletin (+ &gt;200 magazii sparte) <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L309-L315" target="_blank">📄 L309–315 ↗</a> și a tras 310.559 cartușe (99,65% MApN+GP) <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/DOS-2011-cedo-asociatia-21-decembrie.txt#L83" target="_blank">📄 CEDO 2011, L83 ↗</a>.</li>
+        <li><strong>Turda (12–13 morți) vs. Cluj-Napoca (0 morți post-22, la 30 km, același județ):</strong> Cluj-Napoca a strâns armele civililor (GP au consumat doar 6 din 40.940 cartușe <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part5-cluj.txt#L291-L292" target="_blank">📄 Partea V, L291–292 ↗</a>); la Turda s-au spart sigiliile și s-au distribuit arme pe buletin <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L844" target="_blank">📄 L844 ↗</a>.</li>
       </ul>
       <div class="refute-box">
         <strong>Cum poate fi infirmată HIP-019:</strong> Prin găsirea unui singur nod militar major din cele 18 ale țării care a menținut active toate cele 4 comutatoare (C1–C4 = DA) și a suferit totuși un masacru (&gt;15 morți), sau a unui nod militar unde C1–C3 au eșuat simultan dar a rămas cu 0 morți.
@@ -1375,17 +1423,24 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
 
   <!-- TAB 6: Complete 42-Source Bibliography -->
   <div id="t-bib" class="tab-panel">
-    <div class="chip-row" id="bib-chips">
-      <button class="chip active" onclick="setBibFilter('ALL', this)">Toate (42 surse • 1.203.350 cuv.)</button>
-      <button class="chip" onclick="setBibFilter('T0', this)">T0 Contemporan 1989 (10 • 48.776)</button>
-      <button class="chip" onclick="setBibFilter('T1', this)">T1 Fond SRI 11408 (13 • 310.090)</button>
-      <button class="chip" onclick="setBibFilter('T2', this)">T2 Senat 1994 &amp; CSJ (11 • 320.171)</button>
-      <button class="chip" onclick="setBibFilter('T3', this)">T3 Parchet 2019, CEDO &amp; Tismăneanu (8 • 524.313)</button>
+    <div class="m-card" style="margin-bottom:14px; border-left:4px solid var(--teal);">
+      <h3>Acces direct la textele-sursă (38 documente oficiale `.txt` în repo + 4 arhive externe cu link direct)</h3>
+      <p>Cele <strong>38 de documente oficiale românești și hotărâri CEDO</strong> (7,77 MB total — incluzând OCR-ul complet pentru toate 13/13 volume SRI, Raportul Senatorial 1994, Rechizitoriul 2019 și 6 hotărâri CEDO) sunt incluse integral în directorul <a href="https://github.com/decembrie1989open/atlas-decembrie-1989/tree/main/texte" target="_blank"><code>texte/</code></a> (acte oficiale publice, Legea nr. 8/1996 art. 9). Cele <strong>4 arhive academice străine</strong> (Wilson Center, NSA/GWU, UK FCDO) sunt legate direct la sursele oficiale originale pentru a respecta copyright-ul editorial (<a href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/README.md" target="_blank">detalii juridice ↗</a>).</p>
+    </div>
+    <div class="explorer-toolbar" style="margin-bottom:12px;">
+      <div class="chip-row" id="bib-chips" style="margin-bottom:0;">
+        <button class="chip active" onclick="setBibFilter('ALL', this)">Toate (42 • 1.203.350 cuv.)</button>
+        <button class="chip" onclick="setBibFilter('T0', this)">T0 1989 (10)</button>
+        <button class="chip" onclick="setBibFilter('T1', this)">T1 SRI 11408 (13)</button>
+        <button class="chip" onclick="setBibFilter('T2', this)">T2 Senat &amp; CSJ (11)</button>
+        <button class="chip" onclick="setBibFilter('T3', this)">T3 Parchet, CEDO &amp; Tismăneanu (8)</button>
+      </div>
+      <input id="bib-search" class="search-input" style="max-width:340px;" type="text" placeholder="🔍 Caută sursă (ex: CEDO, Vol. 9, Senat, Malta)..." oninput="renderBib()"/>
     </div>
     <div class="table-card">
       <div class="table-scroll">
         <table class="data-grid">
-          <thead><tr><th>Strat</th><th>ID sursă</th><th>Titlu complet și proveniență</th><th>Datare</th><th>Limbă</th><th class="num">Cuvinte</th></tr></thead>
+          <thead><tr><th>Strat</th><th>ID sursă</th><th>Titlu complet și proveniență</th><th>Datare</th><th>Limbă</th><th class="num">Cuvinte</th><th>Acces sursă</th></tr></thead>
           <tbody id="bib-tbody"></tbody>
         </table>
       </div>
@@ -1408,11 +1463,12 @@ footer a:hover { color: #FFFFFF; text-decoration: underline; }
       </div>
     </div>
     <div class="dark-card">
-      <h3>🧪 Reprodu toate calculele și graficele local (Licență MIT)</h3>
-      <p>Scriptul statistic nu are dependențe externe (Python 3 standard) și rulează toate cele 20.000 de permutări exacte + 5 teste de sensibilitate în 2 secunde:</p>
+      <h3>🧪 Reprodu statistica și auditul verbatim local (Licență MIT)</h3>
+      <p>Scripturile nu au dependențe externe (Python 3 standard): rulează toate cele 20.000 de permutări exacte + 5 teste de sensibilitate și verifică automat ancorele verbatim direct pe cele 38 de surse oficiale <code>texte/*.txt</code>:</p>
       <div id="cmd-text" class="cite-block mono">git clone https://github.com/decembrie1989open/atlas-decembrie-1989.git
 cd atlas-decembrie-1989
-python3 scripturi/analyze_macro_hypotheses.py</div>
+python3 scripturi/analyze_macro_hypotheses.py
+python3 scripturi/audit_corpus.py</div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
         <button class="copy-btn" onclick="copyText('cmd-text', this)">📋 Copiază comenzile</button>
         <a href="https://github.com/decembrie1989open/atlas-decembrie-1989/issues" target="_blank" style="font-size:13.5px;">Ai o contraprobă de arhivă? Deschide un Issue pe GitHub ↗</a>
@@ -1665,50 +1721,51 @@ function renderAbbr() {
   document.getElementById('abbr-tbody').innerHTML = list.map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${v}</td></tr>`).join('');
 }
 
-/* Complete 42-Source Bibliography */
+/* Complete 42-Source Bibliography: [tier, id, title, date, lang, words, inRepo(1/0), officialUrl] */
+const REPO_TXT_BASE = "https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/";
 const BIB = [
-  ["T0","ARH-1989-cwihp-edossier5-romania","CWIHP e-Dossier No. 5: New Evidence on the 1989 Crisis in Romania (Telegrame AMAE 18–22 dec. 1989)","1989-12","EN",5174],
-  ["T0","ARH-1989-nsarchive-malta-summit","National Security Archive (NSAEBB298): Bush and Gorbachev at Malta (2–3 dec. 1989) & Jurnalul Cerniaev","1989-12","EN",15229],
-  ["T0","ARH-1998-cwihp-bulletin10-end-cold-war","CWIHP Bulletin No. 10: Documente MAE URSS (Șevardnadze, Aboimov, Veres, Matlock, 20–24 dec. 1989)","1989-12","EN",7125],
-  ["T0","PRM-1989-cc-cfsn-22dec","Stenograma convorbirilor avute în sediul CC al PCR, 22 decembrie 1989, înainte de constituirea CFSN","1989-12-22","RO",1197],
-  ["T0","PRM-1989-cpex-17dec","Stenograma ședinței Comitetului Politic Executiv (CPEx) al CC al PCR din 17 decembrie 1989","1989-12-17","RO",4118],
-  ["T0","PRM-1989-monitorul-oficial-nr1-22dec","Monitorul Oficial al României nr. 1 din 22 decembrie 1989 — Comunicatul către țară al CFSN","1989-12-22","RO",1343],
-  ["T0","PRM-1989-monitorul-oficial-nr2-25dec","Monitorul Oficial al României nr. 2 din 25 decembrie 1989 (încetarea focului, predarea armelor, MApN)","1989-12-25","RO",967],
-  ["T0","PRM-1989-proces-targoviste-25dec","Stenograma procesului Tribunalului Militar Excepțional de la Târgoviște (25 decembrie 1989)","1989-12-25","RO",7660],
-  ["T0","PRM-1989-teleconferinta-17dec","Teleconferința lui Nicolae Ceaușescu din 17 decembrie 1989 (transcriere corectată după audio)","1989-12-17","RO",2290],
-  ["T0","PRM-1989-wikisource-10-20dec","Documente primare 10–20 dec. 1989 (Ordin MApN 17 dec., Proclamația FDR, Teleconferința & Cuvântarea 20 dec.)","1989-12","RO",3673],
-  ["T1","PRM-1989-sri-fond-11408-vol1","Fond Documentar SRI (Declasificat 22.12.2022) — Dosar 11408, Vol. 1 (general & absența UM 0544)","1989/1991","RO",7979],
-  ["T1","PRM-1989-sri-fond-11408-vol2","Fond Documentar SRI — Dosar 11408, Vol. 2 (rapoarte județene Alba–Gorj, incl. Galați & Dolj, 485 p. OCR)","1989/1991","RO",102313],
-  ["T1","PRM-1989-sri-fond-11408-vol3","Fond Documentar SRI — Dosar 11408, Vol. 3 (rapoarte județene Harghita–Vrancea, incl. Sălaj/Mineu, 424 p.)","1989/1991","RO",86797],
-  ["T1","PRM-1989-sri-fond-11408-vol4","Fond Documentar SRI — Dosar 11408, Vol. 4 (note Caraș-Severin/Reșița, Dispecerat MI & frontieră)","1989/1992","RO",4070],
-  ["T1","PRM-1989-sri-fond-11408-vol5-tvr","Fond Documentar SRI — Dosar 11408, Vol. 5 (comunicări USLA/DSS către TVR și presa locală, 22–27 dec.)","1989/1991","RO",8981],
-  ["T1","PRM-1989-sri-fond-11408-vol6","Fond Documentar SRI — Dosar 11408, Vol. 6 (note informative și situații operative dec. 1989)","1989/1991","RO",6497],
-  ["T1","PRM-1989-sri-fond-11408-vol7-unitatea-R","Fond Documentar SRI — Dosar 11408, Vol. 7 (Unitatea Specială „R”, interceptări radio & Prahova/Gorj/Tulcea/Brăila)","1989/1991","RO",11284],
-  ["T1","PRM-1989-sri-fond-11408-vol8","Fond Documentar SRI — Dosar 11408, Vol. 8 (rapoarte și sinteze informative județene)","1989/1991","RO",7090],
-  ["T1","PRM-1989-sri-fond-11408-vol9-efective-dss","Fond Documentar SRI — Dosar 11408, Vol. 9 (tabele efective & victime DSS 22.12.1989 + sinteze energetice T0)","1989/1991","RO",26955],
-  ["T1","PRM-1989-sri-fond-11408-vol10","Fond Documentar SRI — Dosar 11408, Vol. 10 (evidențe frontieră / cetățeni străini dec. 1989)","1989/1991","RO",11448],
-  ["T1","PRM-1989-sri-fond-11408-vol11","Fond Documentar SRI — Dosar 11408, Vol. 11 (rapoarte operative centrale și județene)","1989/1991","RO",13155],
-  ["T1","PRM-1989-sri-fond-11408-vol12-dss-1-21dec","Fond Documentar SRI — Dosar 11408, Vol. 12 (activitatea unităților DSS în 1–21 dec. 1989, incl. Dâmbovița)","1989/1991","RO",14044],
-  ["T1","PRM-1989-sri-fond-11408-vol13","Fond Documentar SRI — Dosar 11408, Vol. 13 (rapoarte județene, incl. Harghita/Covasna & distrugeri arhive)","1989/1991","RO",9477],
-  ["T2","ARH-1989-uk-fcdo-british-eyes","UK FCDO Historians: Romanian Revolution through British Eyes","1989-12","EN",4440],
-  ["T2","DOS-1999-csj-sentinta9-timisoara","Curtea Supremă de Justiție, Sentința nr. 9/1999 (Dosar 2955/1998 — Lotul Timișoara: Stănculescu & Chițac)","1999-07","RO",8231],
-  ["T2","OFF-1994-comisia-senatoriala-part1","Senatul României, Raportul Comisiei Senatoriale „Decembrie 1989” — Partea I (Context intern și internațional)","1994","RO",10020],
-  ["T2","OFF-1994-comisia-senatoriala-part2-media","Raportul Comisiei Senatoriale — Partea II (Rolul mass-mediei internaționale)","1994","RO",4398],
-  ["T2","OFF-1994-comisia-senatoriala-part3-timisoara","Raportul Comisiei Senatoriale — Partea III (Timișoara)","1994","RO",26642],
-  ["T2","OFF-1994-comisia-senatoriala-part4-bucuresti","Raportul Comisiei Senatoriale — Partea IV (București)","1994","RO",54270],
-  ["T2","OFF-1994-comisia-senatoriala-part5-cluj","Raportul Comisiei Senatoriale — Partea V (Cluj-Napoca)","1994","RO",27717],
-  ["T2","OFF-1994-comisia-senatoriala-part6-sibiu","Raportul Comisiei Senatoriale — Partea VI (Sibiu)","1994","RO",13136],
-  ["T2","OFF-1994-comisia-senatoriala-part7-national","Raportul Comisiei Senatoriale — Partea VII (Nivel național: Arad, Brăila, Brașov, Constanța, Dolj, Reșița, Turda)","1994","RO",46237],
-  ["T2","OFF-1994-comisia-senatoriala-part8-extern","Raportul Comisiei Senatoriale — Partea VIII (Diversiune și servicii externe)","1994","RO",38670],
-  ["T2","OFF-1994-comisia-senatoriala-opinii-separate","Raportul Comisiei Senatoriale — Opinii separate (concluzii minoritare și anexe)","1994","RO",86410],
-  ["T3","OFF-2006-comisia-tismaneanu-raport","Comisia Prezidențială pentru Analiza Dictaturii Comuniste din România (Raport Final, secț. Decembrie 1989)","2006-12","RO",418830],
-  ["T3","DOS-2009-cedo-agache-tg-secuiesc","Hotărârea CEDO — Agache și alții c. României (Târgu Secuiesc, trad. oficială CSM/IER)","2009-10","RO",6802],
-  ["T3","DOS-2009-cedo-sandru-timisoara","Hotărârea CEDO — Șandru și alții c. României (Timișoara, trad. oficială CSM/IER)","2009-12","RO",6563],
-  ["T3","DOS-2011-cedo-lapusan-cluj","Arrêt CEDH — Affaire Lăpușan et autres c. Roumanie (Cluj-Napoca, original oficial HUDOC)","2011-03","FR",6965],
-  ["T3","DOS-2011-cedo-asociatia-21-decembrie","Hotărârea CEDO — Asociația „21 Decembrie 1989” și alții c. României (incl. balistica Brașov, CSM/IER)","2011-05","RO",19309],
-  ["T3","DOS-2016-cedo-elena-apostol","ECtHR Judgment — Elena Apostol and Others v. Romania (HUDOC)","2016-02","EN",4459],
-  ["T3","DOS-2016-cedo-ecaterina-mirea","ECtHR Judgment — Ecaterina Mirea and Others v. Romania (HUDOC)","2016-04","EN",5626],
-  ["T3","OFF-2019-parchet-militar-rechizitoriu","Secția Parchetelor Militare (PÎCCJ), Rechizitoriul din Dosarul Revoluției nr. 11/P/2014 (42 județe post-22 dec.)","2019-04","RO",55759]
+  ["T0","ARH-1989-cwihp-edossier5-romania","CWIHP e-Dossier No. 5: New Evidence on the 1989 Crisis in Romania (Telegrame AMAE 18–22 dec. 1989)","1989-12","EN",5174,0,"https://www.wilsoncenter.org/sites/default/files/media/documents/publication/e-dossier5.pdf"],
+  ["T0","ARH-1989-nsarchive-malta-summit","National Security Archive (NSAEBB298): Bush and Gorbachev at Malta (2–3 dec. 1989) & Jurnalul Cerniaev","1989-12","EN",15229,0,"https://nsarchive2.gwu.edu/NSAEBB/NSAEBB298/index.htm"],
+  ["T0","ARH-1998-cwihp-bulletin10-end-cold-war","CWIHP Bulletin No. 10: Documente MAE URSS (Șevardnadze, Aboimov, Veres, Matlock, 20–24 dec. 1989)","1989-12","EN",7125,0,"https://nsarchive.gwu.edu/sites/default/files/2026-08/when_did_the_cold_war_end-_cwihp_bulletin_10.pdf"],
+  ["T0","PRM-1989-cc-cfsn-22dec","Stenograma convorbirilor avute în sediul CC al PCR, 22 decembrie 1989, înainte de constituirea CFSN","1989-12-22","RO",1197,1,"https://ro.wikisource.org/wiki/Stenograma_convorbirilor_avute_%C3%AEn_sediul_CC_al_PCR,_%C3%AEnainte_de_constituirea_CFSN"],
+  ["T0","PRM-1989-cpex-17dec","Stenograma ședinței Comitetului Politic Executiv (CPEx) al CC al PCR din 17 decembrie 1989","1989-12-17","RO",4118,1,""],
+  ["T0","PRM-1989-monitorul-oficial-nr1-22dec","Monitorul Oficial al României nr. 1 din 22 decembrie 1989 — Comunicatul către țară al CFSN","1989-12-22","RO",1343,1,"https://ro.wikisource.org/wiki/Monitorul_Oficial_al_Rom%C3%A2niei_nr._1/1989"],
+  ["T0","PRM-1989-monitorul-oficial-nr2-25dec","Monitorul Oficial al României nr. 2 din 25 decembrie 1989 (încetarea focului, predarea armelor, MApN)","1989-12-25","RO",967,1,"https://ro.wikisource.org/wiki/Monitorul_Oficial_al_Rom%C3%A2niei_nr._2/1989"],
+  ["T0","PRM-1989-proces-targoviste-25dec","Stenograma procesului Tribunalului Militar Excepțional de la Târgoviște (25 decembrie 1989)","1989-12-25","RO",7660,1,"https://ro.wikisource.org/wiki/Stenograma_procesului_Ceau%C8%99escu"],
+  ["T0","PRM-1989-teleconferinta-17dec","Teleconferința lui Nicolae Ceaușescu din 17 decembrie 1989 (transcriere corectată după audio)","1989-12-17","RO",2290,1,""],
+  ["T0","PRM-1989-wikisource-10-20dec","Documente primare 10–20 dec. 1989 (Ordin MApN 17 dec., Proclamația FDR, Teleconferința & Cuvântarea 20 dec.)","1989-12","RO",3673,1,"https://ro.wikisource.org/wiki/Revolu%C8%9Bia_rom%C3%A2n%C4%83_din_1989"],
+  ["T1","PRM-1989-sri-fond-11408-vol1","Fond Documentar SRI (Declasificat 22.12.2022) — Dosar 11408, Vol. 1 (general & absența UM 0544)","1989/1991","RO",7979,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol1.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol2","Fond Documentar SRI — Dosar 11408, Vol. 2 (rapoarte județene Alba–Gorj, incl. Galați & Dolj, 485 p. OCR)","1989/1991","RO",102313,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol2.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol3","Fond Documentar SRI — Dosar 11408, Vol. 3 (rapoarte județene Harghita–Vrancea, incl. Sălaj/Mineu, 424 p.)","1989/1991","RO",86797,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol3.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol4","Fond Documentar SRI — Dosar 11408, Vol. 4 (note Caraș-Severin/Reșița, Dispecerat MI & frontieră)","1989/1992","RO",4070,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol4.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol5-tvr","Fond Documentar SRI — Dosar 11408, Vol. 5 (comunicări USLA/DSS către TVR și presa locală, 22–27 dec.)","1989/1991","RO",8981,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol5.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol6","Fond Documentar SRI — Dosar 11408, Vol. 6 (note informative și situații operative dec. 1989)","1989/1991","RO",6497,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol6.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol7-unitatea-R","Fond Documentar SRI — Dosar 11408, Vol. 7 (Unitatea Specială „R”, interceptări radio & Prahova/Gorj/Tulcea/Brăila)","1989/1991","RO",11284,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol7.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol8","Fond Documentar SRI — Dosar 11408, Vol. 8 (rapoarte și sinteze informative județene)","1989/1991","RO",7090,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol8.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol9-efective-dss","Fond Documentar SRI — Dosar 11408, Vol. 9 (tabele efective & victime DSS 22.12.1989 + sinteze energetice T0)","1989/1991","RO",26955,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol9.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol10","Fond Documentar SRI — Dosar 11408, Vol. 10 (evidențe frontieră / cetățeni străini dec. 1989)","1989/1991","RO",11448,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol10.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol11","Fond Documentar SRI — Dosar 11408, Vol. 11 (rapoarte operative centrale și județene)","1989/1991","RO",13155,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol11.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol12-dss-1-21dec","Fond Documentar SRI — Dosar 11408, Vol. 12 (activitatea unităților DSS în 1–21 dec. 1989, incl. Dâmbovița)","1989/1991","RO",14044,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol12.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol13","Fond Documentar SRI — Dosar 11408, Vol. 13 (rapoarte județene, incl. Harghita/Covasna & distrugeri arhive)","1989/1991","RO",9477,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol13.pdf"],
+  ["T2","ARH-1989-uk-fcdo-british-eyes","UK FCDO Historians: Romanian Revolution through British Eyes","1989-12","EN",4440,0,"https://www.gov.uk/government/organisations/foreign-commonwealth-development-office"],
+  ["T2","DOS-1999-csj-sentinta9-timisoara","Curtea Supremă de Justiție, Sentința nr. 9/1999 (Dosar 2955/1998 — Lotul Timișoara: Stănculescu & Chițac)","1999-07","RO",8231,1,"https://www.procesulcomunismului.com/marturii/fonduri/mmioc/curteasup/docs/0300cupr.htm"],
+  ["T2","OFF-1994-comisia-senatoriala-part1","Senatul României, Raportul Comisiei Senatoriale „Decembrie 1989” — Partea I (Context intern și internațional)","1994","RO",10020,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-part2-media","Raportul Comisiei Senatoriale — Partea II (Rolul mass-mediei internaționale)","1994","RO",4398,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-part3-timisoara","Raportul Comisiei Senatoriale — Partea III (Timișoara)","1994","RO",26642,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-part4-bucuresti","Raportul Comisiei Senatoriale — Partea IV (București)","1994","RO",54270,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-part5-cluj","Raportul Comisiei Senatoriale — Partea V (Cluj-Napoca)","1994","RO",27717,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-part6-sibiu","Raportul Comisiei Senatoriale — Partea VI (Sibiu)","1994","RO",13136,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-part7-national","Raportul Comisiei Senatoriale — Partea VII (Nivel național: Arad, Brăila, Brașov, Constanța, Dolj, Reșița, Turda)","1994","RO",46237,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-part8-extern","Raportul Comisiei Senatoriale — Partea VIII (Diversiune și servicii externe)","1994","RO",38670,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-opinii-separate","Raportul Comisiei Senatoriale — Opinii separate (concluzii minoritare și anexe)","1994","RO",86410,1,""],
+  ["T3","OFF-2006-comisia-tismaneanu-raport","Comisia Prezidențială pentru Analiza Dictaturii Comuniste din România (Raport Final, secț. Decembrie 1989)","2006-12","RO",418830,1,""],
+  ["T3","DOS-2009-cedo-agache-tg-secuiesc","Hotărârea CEDO — Agache și alții c. României (Târgu Secuiesc, trad. oficială CSM/IER)","2009-10","RO",6802,1,"https://hudoc.echr.coe.int/eng?i=001-123265"],
+  ["T3","DOS-2009-cedo-sandru-timisoara","Hotărârea CEDO — Șandru și alții c. României (Timișoara, trad. oficială CSM/IER)","2009-12","RO",6563,1,"https://hudoc.echr.coe.int/eng?i=001-123654"],
+  ["T3","DOS-2011-cedo-lapusan-cluj","Arrêt CEDH — Affaire Lăpușan et autres c. Roumanie (Cluj-Napoca, original oficial HUDOC)","2011-03","FR",6965,1,"https://hudoc.echr.coe.int/eng?i=001-103780"],
+  ["T3","DOS-2011-cedo-asociatia-21-decembrie","Hotărârea CEDO — Asociația „21 Decembrie 1989” și alții c. României (incl. balistica Brașov, CSM/IER)","2011-05","RO",19309,1,"https://hudoc.echr.coe.int/eng?i=001-123039"],
+  ["T3","DOS-2016-cedo-elena-apostol","ECtHR Judgment — Elena Apostol and Others v. Romania (HUDOC)","2016-02","EN",4459,1,"https://hudoc.echr.coe.int/eng?i=001-160863"],
+  ["T3","DOS-2016-cedo-ecaterina-mirea","ECtHR Judgment — Ecaterina Mirea and Others v. Romania (HUDOC)","2016-04","EN",5626,1,"https://hudoc.echr.coe.int/eng?i=001-161984"],
+  ["T3","OFF-2019-parchet-militar-rechizitoriu","Secția Parchetelor Militare (PÎCCJ), Rechizitoriul din Dosarul Revoluției nr. 11/P/2014 (42 județe post-22 dec.)","2019-04","RO",55759,1,""]
 ];
 let bibFilter = 'ALL';
 function setBibFilter(f, btn) {
@@ -1718,16 +1775,27 @@ function setBibFilter(f, btn) {
   renderBib();
 }
 function renderBib() {
-  const rows = BIB.filter(r => bibFilter === 'ALL' || r[0] === bibFilter);
+  const q = norm((document.getElementById('bib-search') || {}).value || '');
+  const rows = BIB.filter(r => (bibFilter === 'ALL' || r[0] === bibFilter) && (!q || norm(r[1] + ' ' + r[2] + ' ' + r[3]).includes(q)));
   const col = {T0:'b-teal', T1:'b-slate', T2:'b-blue', T3:'b-green'};
-  document.getElementById('bib-tbody').innerHTML = rows.map(r => `<tr>
-    <td><span class="badge ${col[r[0]]}">${r[0]}</span></td>
-    <td class="mono" style="font-size:12px;">${r[1]}</td>
-    <td>${r[2]}</td>
-    <td style="white-space:nowrap;">${r[3]}</td>
-    <td>${r[4]}</td>
-    <td class="num"><strong>${r[5].toLocaleString('ro-RO')}</strong></td>
-  </tr>`).join('');
+  document.getElementById('bib-tbody').innerHTML = rows.map(r => {
+    const acts = [];
+    if (r[6]) {
+      acts.push(`<a class="src-ref" href="${REPO_TXT_BASE}${r[1]}.txt" target="_blank">📄 Text .txt ↗</a>`);
+      if (r[7]) acts.push(`<a class="src-orig" href="${r[7]}" target="_blank">🔗 Original ↗</a>`);
+    } else if (r[7]) {
+      acts.push(`<a class="src-ext" href="${r[7]}" target="_blank" title="Arhivă externă: link direct la sursa oficială (fără redistribuire din motive de copyright editorial)">🔗 Arhivă externă ↗</a>`);
+    }
+    return `<tr>
+      <td><span class="badge ${col[r[0]]}">${r[0]}</span></td>
+      <td class="mono" style="font-size:12px;">${r[1]}</td>
+      <td>${r[2]}</td>
+      <td style="white-space:nowrap;">${r[3]}</td>
+      <td>${r[4]}</td>
+      <td class="num"><strong>${r[5].toLocaleString('ro-RO')}</strong></td>
+      <td><span class="src-actions">${acts.join('')}</span></td>
+    </tr>`;
+  }).join('');
 }
 
 renderTable();

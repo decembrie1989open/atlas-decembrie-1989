@@ -4,9 +4,9 @@ DUAL LICENSE — Inițiativa de Cercetare Deschisă „Decembrie 1989”
    Creative Commons Attribution 4.0 International (CC BY 4.0)
    https://creativecommons.org/licenses/by/4.0/
 
-   Puteți copia, redistribui, republica în presă și adapta materialele (inclusiv cele 4 figuri la 300 DPI),
+   Puteți copia, redistribui, republica în presă și adapta materialele (inclusiv cele 5 figuri la 300 DPI),
    cu condiția menționării sursei:
-   „Inițiativa de Cercetare Deschisă «Decembrie 1989» — Working Paper v1.0 (CC BY 4.0)”.
+   „Inițiativa de Cercetare Deschisă «Decembrie 1989» — Working Paper v1.2 (CC BY 4.0)”.
 
    Notă privind geometria hărții (`date/rou_adm1.geojson`):
    geoBoundaries Global Administrative Database — Romania ADM1 (William & Mary geoLab), licență CC BY 4.0.
@@ -33,3 +33,12 @@ DUAL LICENSE — Inițiativa de Cercetare Deschisă „Decembrie 1989”
    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
    SOFTWARE.
+
+3. TEXTE-SURSĂ OFICIALE (`texte/*.txt`):
+   Cele 38 de fișiere `.txt` din directorul `texte/` sunt acte oficiale ale statului român,
+   rapoarte parlamentare și prezidențiale, acte ale Parchetului Militar, hotărâri judecătorești
+   (CSJ și CEDO), documente declasificate ale Fondului SRI 11408 (transcriere OCR) și transcrieri
+   publice din Monitorul Oficial / Wikisource. Conform Legii nr. 8/1996, art. 9 lit. b)–c), textele
+   oficiale de natură politică, legislativă, administrativă și judiciară nu fac obiectul dreptului de
+   autor. Acestea NU sunt revendicate sub licența CC BY 4.0 a studiului și sunt incluse exclusiv
+   pentru transparență și verificare științifică reproductibilă (detalii în `texte/README.md`).
