@@ -878,7 +878,7 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       <a href="#presa">Citare</a>
       <a class="nav-cta" href="working-paper/atlas-decembrie-1989-working-paper-v2.pdf" target="_blank">
         <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        PDF v2.0 (13 p.)
+        PDF v2.0 (14 p.)
       </a>
     </div>
   </div>
@@ -911,7 +911,7 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       <div class="cta-row">
         <a class="btn btn-primary" href="working-paper/atlas-decembrie-1989-working-paper-v2.pdf" target="_blank">
           <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Descarcă Working Paper v2.0 (PDF, 13 pag.)
+          Descarcă Working Paper v2.0 (PDF, 14 pag.)
         </a>
         <a class="btn" href="#explorer">
           <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
@@ -1324,7 +1324,7 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       <div class="kicker">Secțiunea 9 &amp; Anexe A–B &nbsp;·&nbsp; Metodologie explicită și analiza corpusului</div>
       <h2 class="serif">Cum au fost extrase și verificate cele 6 ipoteze: corpusul, aportul surselor și metoda</h2>
     </div>
-    <a class="band-link" href="working-paper/atlas-decembrie-1989-working-paper-v2.pdf" target="_blank">Secțiunea 9 integrală în PDF (13 p.) &#8599;</a>
+    <a class="band-link" href="working-paper/atlas-decembrie-1989-working-paper-v2.pdf" target="_blank">Secțiunea 9 integrală în PDF (14 p.) &#8599;</a>
   </div>
 
   <!-- 3-PANEL VISUAL CORPUS & CONTRIBUTION ANALYTICS DASHBOARD -->
@@ -1464,8 +1464,8 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
     </button>
     <button class="pipe-step" onclick="jumpToTab('t-stats')">
       <span class="pipe-num">ETAPA 04</span>
-      <h4>Statistică exactă &amp; Sensibilitate</h4>
-      <p>20.000 permutări bilaterale (<code>seed=42</code>), Mann-Whitney <code>p_rank</code>, Pearson <em>r</em> + 5 teste robustețe.</p>
+      <h4>Statistică &amp; Audit Pilon II</h4>
+      <p>20.000 permutări (<code>seed=42</code>), Mann-Whitney <code>p_rank</code>, 5 teste robustețe + audit lexical FTS5, aritmetic și 6 CEDO.</p>
     </button>
     <button class="pipe-step" onclick="jumpToTab('t-filter5')">
       <span class="pipe-num">ETAPA 05</span>
@@ -1477,9 +1477,9 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
   <div class="tab-bar" id="metod-tabs">
     <button class="tab-btn active" data-tab="t-arch" onclick="openTab('t-arch', this)">1. Arhitectură &amp; Figura 7</button>
     <button class="tab-btn" data-tab="t-sources" onclick="openTab('t-sources', this)">2. Surse: 74,2% volum / 92,0% ancore non-SRI</button>
-    <button class="tab-btn" data-tab="t-stats" onclick="openTab('t-stats', this)">3. Procedee statistice &amp; 5 teste</button>
+    <button class="tab-btn" data-tab="t-stats" onclick="openTab('t-stats', this)">3. Statistică Pilon I &amp; Audit Pilon II</button>
     <button class="tab-btn" data-tab="t-filter5" onclick="openTab('t-filter5', this)">4. Filtrul 5 &amp; validitate</button>
-    <button class="tab-btn" data-tab="t-abbr" onclick="openTab('t-abbr', this)">5. Index abrevieri (42)</button>
+    <button class="tab-btn" data-tab="t-abbr" onclick="openTab('t-abbr', this)">5. Index abrevieri (44)</button>
     <button class="tab-btn" data-tab="t-bib" onclick="openTab('t-bib', this)">6. Lista celor 42 de surse</button>
   </div>
 
@@ -1575,6 +1575,21 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
           <tr><td><strong>Sens. 5:</strong> Alocare extremă Harghita = 2, Covasna = 0</td><td class="num"><strong>93,0%</strong> (0,0001 / 0,0001)</td><td class="num"><strong>0,0016</strong></td><td class="num"><strong>0,0351</strong></td><td class="num">0,314</td><td class="num">0,126</td></tr>
         </tbody>
       </table>
+    </div>
+    <h3 class="serif" style="margin:24px 0 12px; font-size:19px; color:var(--forest);">Metodele computaționale deterministe ale Pilonului II (100% surse non-SRI)</h3>
+    <div class="cards-3">
+      <div class="m-card" style="border-top:2px solid var(--forest);">
+        <h3>A. Audit lexical FTS5 &amp; inversiune discursivă</h3>
+        <p>Numărări exhaustive (normalizare diacritice + rădăcini) pe arhive integrale: <strong>Malta</strong> (<code>NSAEBB298</code>, 86.013 car.: <code>Ceausescu=0, Bucharest=0, Romania=1</code>), <strong>Rechizitoriul 2019</strong> (5.603 linii: <code>Aboimov=0, Moiseev=0</code>) și <strong>20 dec.</strong> (<code>17 → 0</code> marile puteri vs. <code>0 → 9</code> <em>terorist*/fascist*</em> în &lt;2h + lanț 17–19 dec. incl. <code>CSJ 9/1999</code>).</p>
+      </div>
+      <div class="m-card" style="border-top:2px solid var(--burgundy);">
+        <h3>B. Audit aritmetic determinist al bilanțurilor</h3>
+        <p>Verificarea programatică a sumelor parțiale vs. totaluri declarate în actele statului (<code>107+997=1.104</code> lipit drept București în <code>OFF-1994</code>; <code>127</code> vs. <code>1.275</code> și <code>1.146+727=1.873 ≠ 1.425</code>; <code>890+2.157=3.047 ≠ 2.988</code> în <code>OFF-2019</code>; <code>142%</code> CAAT) și genealogia salturilor <code>0 → 40.000</code> „turiști” &amp; <code>64.000 → 1.006</code> victime.</p>
+      </div>
+      <div class="m-card" style="border-top:2px solid var(--oxford);">
+        <h3>C. Triangulare judiciară CEDO HUDOC</h3>
+        <p>Codificare structurată pe <strong>6 hotărâri definitive CEDO</strong> (2009–2016, 0% SRI, 5 teatre): datarea sincronă a celor <strong>126 NUP-uri</strong> sub subordonarea procurorilor față de MApN (1990–2004, <em>Elena Apostol L94</em>), balistica Brașov (<code>310.559</code> cartușe: 99,65% MApN+GP vs. 0,35% MI), ordinul anti-autopsii (<code>L76</code>) și controlul <em>Agache</em> (<code>L90</code>).</p>
+      </div>
     </div>
   </div>
 
@@ -1691,7 +1706,7 @@ python3 scripturi/audit_corpus.py</div>
       Licență <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a> (text/date/planșe) &amp; MIT (cod) · Texte oficiale: Legea 8/1996 art. 9 · Hartă: geoBoundaries ADM1
     </div>
     <div>
-      <a href="working-paper/atlas-decembrie-1989-working-paper-v2.pdf" target="_blank">PDF v2.0 (13 p.)</a> &nbsp;·&nbsp;
+      <a href="working-paper/atlas-decembrie-1989-working-paper-v2.pdf" target="_blank">PDF v2.0 (14 p.)</a> &nbsp;·&nbsp;
       <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank">Zenodo DOI</a> &nbsp;·&nbsp;
       <a href="https://github.com/decembrie1989open/atlas-decembrie-1989" target="_blank">GitHub</a> &nbsp;·&nbsp;
       <a href="mailto:decembrie1989.open@gmail.com">decembrie1989.open@gmail.com</a>
@@ -1927,6 +1942,7 @@ const ABBR = [
   ["HIP-NNN / EX-NN","Coduri de trasabilitate: HIP-NNN = ipoteză formalizată; EX-NN = extracție atomică verbatim."],
   ["IJMI","Inspectoratul Județean al Ministerului de Interne (Securitatea + Miliția Județeană)."],
   ["IPG","Institutul de Petrol și Gaze din Ploiești (studenții de la barajele Hipodrom Ploiești, 23 dec.)."],
+  ["HUDOC","Baza de date oficială publică a jurisprudenței Curții Europene a Drepturilor Omului (Strasbourg) — sursa celor 6 hotărâri din Ipoteza V."],
   ["KUB (2K12)","Sistem mobil de rachete sol-aer antiaeriene (6 rachete lansate la UM 01459 Medgidia)."],
   ["LLM","Large Language Model — model mare de limbaj utilizat pentru abducție sub control determinist."],
   ["MApN","Ministerul Apărării Naționale (Armata Română)."],
@@ -1934,6 +1950,7 @@ const ABBR = [
   ["M.O.","Monitorul Oficial al României (nr. 1 din 22 dec., nr. 2 din 25 dec. și nr. 4 din 27 dec. 1989)."],
   ["MStM","Marele Stat Major al Armatei Române (gen. Ștefan Gușă)."],
   ["M.T.Tc.","Ministerul Transporturilor și Telecomunicațiilor (tăierea liniilor guvernamentale pe 23 dec.)."],
+  ["NLP","Natural Language Processing — audit lexical computațional pe familii de termeni și inversiuni discursive (Ipoteza VI)."],
   ["NUP","Neînceperea Urmăririi Penale — soluție de clasare aplicată sincron în 126 dosare (1992–1996), anulată după reforma din 2004 (CEDO)."],
   ["OCR","Optical Character Recognition (tesseract-ron + OpenCV adaptiv pe PDF-urile scanate SRI)."],
   ["p_mean / p_rank","Valori p bilaterale din 20.000 permutări exacte pe diferența de medii (p_mean), respectiv ranguri Mann-Whitney (p_rank)."],

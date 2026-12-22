@@ -5,7 +5,7 @@
 > **Inițiativa de Cercetare Deschisă „Decembrie 1989”** — proiect independent, non-partizan, open-data și open-code.  
 > **DOI permanent (Zenodo / CERN):** [https://doi.org/10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)  
 > **Site interactiv (6 ipoteze, 8 planșe 300 DPI, 42 județe, diagrame corpus & metodologie):** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)  
-> **Working Paper v2.0 complet (PDF, 13 pagini A4 — 6 ipoteze în 2 piloni, 8 planșe, Metodologie explicită, Anexe A–B):** [working-paper/atlas-decembrie-1989-working-paper-v2.pdf](working-paper/atlas-decembrie-1989-working-paper-v2.pdf)  
+> **Working Paper v2.0 complet (PDF, 14 pagini A4 — 6 ipoteze în 2 piloni, 8 planșe, Metodologie explicită, Anexe A–B):** [working-paper/atlas-decembrie-1989-working-paper-v2.pdf](working-paper/atlas-decembrie-1989-working-paper-v2.pdf)  
 > **Corpus texte oficiale (`38` documente `.txt` ~7,77 MB):** [texte/](texte/)  
 > **Date cantitative (`42` județe, CSV):** [date/dataset_42_judete_1989.csv](date/dataset_42_judete_1989.csv)  
 > **Contact presă & cercetători:** `decembrie1989.open@gmail.com`  
@@ -82,7 +82,7 @@ python3 scripturi/generate_macro_figures.py
 
 | Director / Fișier | Conținut |
 |---|---|
-| `working-paper/` | *Working Paper v2.0* (PDF 13 pagini A4 + Markdown: 6 ipoteze în 2 piloni, 8 planșe, Metodologie explicită, Anexe A–B) |
+| `working-paper/` | *Working Paper v2.0* (PDF 14 pagini A4 + Markdown: 6 ipoteze în 2 piloni, 8 planșe, Metodologie explicită, Anexe A–B) |
 | `texte/` | Cele `38` de documente oficiale complete (`.txt`, ~7,77 MB — incl. OCR complet `13/13` vol. SRI, Senat `1994`, Parchet `2019`, `6` hotărâri CEDO, CSJ `1999`, Tismăneanu) + `README.md` cu linkurile directe ale celor `4` arhive externe |
 | `figuri/` | Cele `8` planșe originale la 300 DPI (`PNG`, `CC BY 4.0`) |
 | `ipoteze/` | Cele `11` fișe detaliate (`HIP-003`, `005`, `007`, `010`–`013`, `016`–`019`) cu protocolul celor 5 filtre și ancore verbatim |
