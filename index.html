@@ -9,7 +9,7 @@
 <meta property="og:description" content="Primul test statistic deschis pe cele 42 de județe și toate cele 13 volume declasificate ale SRI (1,2M cuvinte, 4 figuri 300 DPI, date CSV și cod Python reproductibil)."/>
 <meta property="og:image" content="https://decembrie1989open.github.io/atlas-decembrie-1989/figuri/fig1_harta_romania_hip016.png"/>
 <meta property="og:type" content="article"/>
-<title>Atlasul cantitativ al Decembrie 1989 — Working Paper v1.0</title>
+<title>Atlasul cantitativ al Decembrie 1989 — Working Paper v1.1</title>
 <style>
 :root {
   --navy: #102A46;
@@ -406,13 +406,14 @@ footer a:hover { text-decoration: underline; }
 
 <nav class="sans">
   <div class="nav-inner">
-    <a class="brand" href="#">DECEMBRIE 1989 <span>| Open Research v1.0</span></a>
+    <a class="brand" href="#">DECEMBRIE 1989 <span>| Open Research v1.1</span></a>
     <div class="nav-links">
       <a href="#hip-016">1. Harta &amp; URSS</a>
       <a href="#hip-017">2. Orbirea 23 dec.</a>
       <a href="#hip-018">3. Două revoluții</a>
       <a href="#hip-019">4. Anatomia păcii</a>
-      <a href="#explorer">Date 42 județe</a>
+      <a href="#explorer">42 județe</a>
+      <a href="#metodologie">Metodologie &amp; Surse</a>
       <a href="#presa">Presă &amp; Cod</a>
     </div>
   </div>
@@ -420,7 +421,7 @@ footer a:hover { text-decoration: underline; }
 
 <header class="hero">
   <div class="hero-inner">
-    <div class="kicker sans">Working Paper v1.0 &nbsp;•&nbsp; 21 Decembrie 2026 &nbsp;•&nbsp; DOI: <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank" style="color:#FDE68A; text-decoration:underline;">10.5281/zenodo.25481446</a></div>
+    <div class="kicker sans">Working Paper v1.1 &nbsp;•&nbsp; 22 Decembrie 2026 &nbsp;•&nbsp; DOI: <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank" style="color:#FDE68A; text-decoration:underline;">10.5281/zenodo.25481446</a></div>
     <h1 class="sans">Patru macro-ipoteze structurale despre violența și pacea din Decembrie 1989</h1>
     <p class="hero-sub sans">
       Primul test cantitativ și comparativ deschis pe toate cele <strong>42 de județe</strong> ale României, încrucișând
@@ -428,7 +429,7 @@ footer a:hover { text-decoration: underline; }
       Raportul Comisiei Senatoriale (1994) și 6 hotărâri CEDO — cu date CSV, hărți la 300 DPI și cod Python reproductibil.
     </p>
     <div class="cta-row sans">
-      <a class="btn btn-primary" href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">📄 Descarcă Working Paper PDF (6 pagini)</a>
+      <a class="btn btn-primary" href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">📄 Descarcă Working Paper v1.1 PDF (10 pagini)</a>
       <a class="btn btn-secondary" href="date/dataset_42_judete_1989.csv" download>📊 Descarcă date CSV (42 județe)</a>
       <a class="btn btn-outline" href="https://github.com/decembrie1989open/atlas-decembrie-1989" target="_blank">💻 Cod sursă &amp; Arhivă GitHub</a>
       <a class="btn btn-outline" href="https://doi.org/10.5281/zenodo.25481446" target="_blank">🏛️ Arhivă Zenodo (DOI)</a>
@@ -630,6 +631,41 @@ footer a:hover { text-decoration: underline; }
     </div>
   </section>
 
+  <!-- METHODOLOGY, STATISTICS, FILTER 5, GLOSSARY & 42-SOURCE BIBLIOGRAPHY -->
+  <section id="metodologie" class="hyp-section">
+    <div class="section-tag sans">Secțiunea 7 &amp; Anexe &nbsp;•&nbsp; Nou în v1.1</div>
+    <h2 class="sans">Metodologie LLM, procedee statistice, Filtrul 5, abrevieri și lista celor 42 de surse</h2>
+    <div class="grid-2 sans" style="margin-bottom:16px;">
+      <div class="info-panel">
+        <h3>🤖 Cum au fost extrase ipotezele (Abducție LLM + Verificare Deterministă)</h3>
+        <p>Arhitectura separă strict <strong>trei roluri</strong>: (1) <strong>Omul</strong> (întrebarea de cercetare, pragul de relevanță, controlul critic); (2) <strong>LLM-ul</strong> (lectură transversală semantică și abducție pe 1,2M cuvinte eterogene — OCR 1991, stenograme 1989, Senat 1994, CEDO/Rechizitoriu 2019); (3) <strong>Codul determinist</strong> (indexare SQLite FTS5 stratificată T0–T3, audit verbatim automat pe toate cele 139 ancore cu 0 erori, verificare vizuală pe scanările SRI Vol. 9 și teste exacte în Python).</p>
+      </div>
+      <div class="info-panel">
+        <h3>📐 Procedeele statistice (de ce non-parametric?)</h3>
+        <p>Distribuția victimelor pe cele 40 de județe provinciale este puternic asimetrică (16 zerouri, outlieri Sibiu = 86 și Brașov = 68), invalidând testele gaussiene. Folosim: <strong>permutări exacte bilaterale pe medii</strong> (<code>p_mean</code>, 20.000 amestecări aleatorii, <code>seed=42</code>), <strong>test pe ranguri echivalent Mann-Whitney U</strong> (<code>p_rank</code>, imun la outlieri extremi — motivul pentru care frontiera URSS dă <code>p_rank = 0,0285</code>), <strong>Pearson r (R²) vs. Spearman rho</strong> și <strong>5 teste de sensibilitate</strong> (recodificări + excluderea simultană a Sibiului și Brașovului).</p>
+      </div>
+    </div>
+    <div class="info-panel sans" style="margin-bottom:16px; border-left:4px solid var(--blue);">
+      <h3>📚 De ce este indispensabil Filtrul 5 (Verificarea noutății istoriografice)?</h3>
+      <p style="margin-bottom:0;">O corelație extrasă independent din surse primare poate fi fie o contribuție complet nouă, fie re-confirmarea cantitativă a unei observații deja publicate în monografii de referință (<em>Siani-Davies 2005, Hall 2000, Cesereanu 2004, Ursu–Thomason–Hodor 2019, Deletant 1999</em>). Din respect strict față de copyright, lucrările sub drepturi de autor nu intră în corpusul public (Palierul 1) și vor fi confruntate separat în Palierul 2 (v1.2). Până la închiderea Filtrului 5, toate cele 4 macro-ipoteze poartă transparent statutul provizoriu <code>candidat_nou</code>.</p>
+    </div>
+    <details class="sans" style="background:#F8FAFC; border:1px solid var(--border); border-radius:8px; padding:12px 16px; margin-bottom:12px;">
+      <summary style="cursor:pointer; font-weight:700; color:var(--navy); font-size:14.5px;">📖 Anexa A — Index de prescurtări, abrevieri și notații metodologice (38 de termeni — click pentru extindere)</summary>
+      <p style="font-size:13.2px; color:var(--muted); margin:10px 0 8px;"><strong>Militare &amp; Instituționale:</strong> <strong>AA</strong> (Antiaeriană) • <strong>ABI</strong> (Autovehicul Blindat de Intervenție MI/USLA) • <strong>AMAE</strong> (Arhiva MAE) • <strong>CAAT</strong> (Comandamentul Apărării Antiaeriene a Teritoriului) • <strong>CEDO</strong> (Curtea Europeană a Drepturilor Omului) • <strong>CFSN</strong> (Consiliul FSN) • <strong>CI</strong> (Contrainformații) • <strong>CJP</strong> (Consiliul Județean de Partid) • <strong>CMJ</strong> (Centrul Militar Județean) • <strong>CNSAS</strong> • <strong>COMINT</strong> (interceptare comunicații) • <strong>CPEx</strong> • <strong>CSJ</strong> (Curtea Supremă de Justiție) • <strong>CWIHP</strong> (Wilson Center) • <strong>DIE/CIE (UM 0544)</strong> (spionaj extern) • <strong>DSS</strong> (Departamentul Securității Statului) • <strong>GP</strong> (Gărzile Patriotice) • <strong>IJMI</strong> (Inspectoratul Județean MI) • <strong>IPG</strong> (Institutul de Petrol și Gaze Ploiești) • <strong>KUB</strong> (rachete AA 2K12) • <strong>MApN</strong> • <strong>MI</strong> • <strong>M.O.</strong> (Monitorul Oficial) • <strong>MStM</strong> (Marele Stat Major) • <strong>M.T.Tc.</strong> (Ministerul Transporturilor și Telecomunicațiilor) • <strong>PTTR</strong> • <strong>„S” / „T.O.”</strong> (rețele telefonice guvernamentale/operative) • <strong>SRI</strong> • <strong>TAB</strong> (Transportor Amfibiu Blindat) • <strong>TVR</strong> • <strong>UM</strong> (Unitate Militară) • <strong>Unitatea „R”</strong> (radiogoniometrie DSS) • <strong>URSS</strong> • <strong>USLA</strong> (antiterorism DSS).</p>
+      <p style="font-size:13.2px; color:var(--muted); margin:0;"><strong>Metodologice &amp; Statistice:</strong> <strong>C1–C4</strong> (cele 4 comutatoare binare locale) • <strong>DOI</strong> (Digital Object Identifier) • <strong>F1 / F2</strong> (Faza 1: 16–21 dec. vs. Faza 2: 22–27 dec.) • <strong>FTS5</strong> (SQLite Full-Text Search) • <strong>HIP / EX</strong> (ipoteză / extracție atomică) • <strong>LLM</strong> (Large Language Model) • <strong>OCR</strong> (recunoaștere optică) • <strong>p_mean / p_rank</strong> (permutări pe medii / ranguri Mann-Whitney) • <strong>r, R², rho</strong> (Pearson / variație explicată / Spearman) • <strong>T0–T3</strong> (straturi temporale 1989 → 2019). Lista tabelată completă este în Anexa A a PDF-ului v1.1.</p>
+    </details>
+    <details class="sans" style="background:#F8FAFC; border:1px solid var(--border); border-radius:8px; padding:12px 16px;">
+      <summary style="cursor:pointer; font-weight:700; color:var(--navy); font-size:14.5px;">🗂️ Anexa B — Structura celor 42 de surse publice din corpus (1.203.350 cuvinte, 141.302 linii — click pentru extindere)</summary>
+      <ul style="font-size:13.4px; color:#334155; margin:10px 0 4px; padding-left:18px; line-height:1.5;">
+        <li><strong>Strat T0 — Surse primare contemporane (10 surse, 48.776 cuv.):</strong> Telegrame AMAE 18–22 dec. (CWIHP e-Dossier #5), Stenograma Bush–Gorbaciov Malta &amp; Jurnalul Cerniaev (NSAEBB298), Documente MAE URSS 20–24 dec. (CWIHP Bulletin 10), Stenograma CPEx 17 dec., Teleconferința 17 dec., Documente primare 10–20 dec. (Ordin MApN 17 dec., Teleconferința &amp; Cuvântarea 20 dec.), Stenograma CC/CFSN 22 dec., Monitorul Oficial nr. 1 (22 dec.) &amp; nr. 2 (25 dec.), Stenograma procesului Târgoviște (25 dec.).</li>
+        <li><strong>Strat T1 — Fondul Documentar SRI 11408, declasificat 22.12.2022 (13/13 volume, 310.090 cuv.):</strong> Vol. 1 (general &amp; absența UM 0544), Vol. 2 (Alba–Gorj, incl. Galați &amp; Dolj, 485 p.), Vol. 3 (Harghita–Vrancea, incl. Sălaj/Mineu, 424 p.), Vol. 4 (Reșița &amp; Dispecerat MI), Vol. 5 (TVR &amp; USLA), Vol. 6, Vol. 7 (Unitatea „R”, Prahova, Gorj, Tulcea, Brăila, Timiș), Vol. 8, Vol. 9 (Efective &amp; victime DSS + sinteze energetice T0), Vol. 10 (frontieră), Vol. 11, Vol. 12 (unități DSS 1–21 dec.), Vol. 13 (Harghita/Covasna &amp; distrugeri arhive).</li>
+        <li><strong>Strat T2 — Anchete parlamentare, judiciare și arhive diplomatice (11 surse, 320.171 cuv.):</strong> Raportul Comisiei Senatoriale 1994 (Părțile I–VIII + Opiniile separate), Sentința CSJ nr. 9/1999 (Timișoara), UK FCDO Historians (<em>Romanian Revolution through British Eyes</em>).</li>
+        <li><strong>Strat T3 — Sinteze, jurisprudență CEDO și rechizitoriu (8 surse, 524.313 cuv.):</strong> Raportul Final al Comisiei Tismăneanu (2006), 6 hotărâri CEDO (<em>Agache 2009, Șandru 2009, Lăpușan 2011 FR, Asociația „21 Decembrie 1989” 2011, Elena Apostol 2016 EN, Ecaterina Mirea 2016 EN</em>), Rechizitoriul Parchetului Militar 11/P/2014 (2019).</li>
+      </ul>
+      <p style="font-size:12.8px; color:var(--muted); margin:6px 0 0;">Tabelul exhaustiv cu ID-ul exact, datarea, limba și numărul de cuvinte al fiecăreia dintre cele 42 de surse se află în Anexa B a <a href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">PDF-ului Working Paper v1.1</a>.</p>
+    </details>
+  </section>
+
   <!-- PRESS, REPRODUCIBILITY & CONTACT -->
   <section id="presa" class="hyp-section">
     <div class="section-tag sans">Open Science &nbsp;•&nbsp; Presă &amp; Cercetători</div>
@@ -664,11 +700,11 @@ python3 scripturi/analyze_macro_hypotheses.py</pre>
 <footer class="sans">
   <div class="footer-inner">
     <div>
-      <strong>Inițiativa de Cercetare Deschisă „Decembrie 1989”</strong> — Working Paper v1.0 (21 decembrie 2026)<br/>
+      <strong>Inițiativa de Cercetare Deschisă „Decembrie 1989”</strong> — Working Paper v1.1 (22 decembrie 2026)<br/>
       Licență: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a> (text, date, figuri) &amp; MIT (cod) • Geometrie hartă: geoBoundaries ADM1 (CC BY 4.0)
     </div>
     <div>
-      <a href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">PDF v1.0</a> &nbsp;•&nbsp;
+      <a href="working-paper/articol-4-macro-ipoteze-decembrie-1989.pdf" target="_blank">PDF v1.1</a> &nbsp;•&nbsp;
       <a href="https://github.com/decembrie1989open/atlas-decembrie-1989" target="_blank">GitHub</a> &nbsp;•&nbsp;
       <a href="date/ATRIBUIRE_SI_SURSE.md" target="_blank">Surse primare</a> &nbsp;•&nbsp;
       <a href="mailto:decembrie1989.open@gmail.com">decembrie1989.open@gmail.com</a>

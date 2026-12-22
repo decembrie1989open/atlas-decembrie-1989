@@ -1,6 +1,6 @@
 # Patru macro-ipoteze structurale despre violența din Decembrie 1989: un test cantitativ și comparativ pe 40 de județe, arhivele SRI și jurnalele militare
 
-**Working Paper v1.0 (Open Research — 21 decembrie 2026) | Autor: Inițiativa de Cercetare Deschisă „Decembrie 1989” | DOI: `10.5281/zenodo.25481447`**  
+**Working Paper v1.1 (Open Research — 22 decembrie 2026) | Autor: Inițiativa de Cercetare Deschisă „Decembrie 1989” | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv & cod:** `decembrie1989open.github.io/atlas-decembrie-1989` | `github.com/decembrie1989open/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`  
 **Corpus auditat (`CC BY 4.0` / `MIT`):** `1.203.350` cuvinte (`42` surse publice, incl. `13/13` vol. SRI Fond 11408, Senat 1994, Rechizitoriu 2019, `6` hotărâri CEDO) | `139` ancore verbatim (`0` erori) | `20.000` permutări + `5` teste de sensibilitate
 
@@ -140,3 +140,143 @@ Cele patru macro-ipoteze se închid într-un **model explicativ integrat** care 
 **Limite metodologice și transparență AI:** (1) *Asistență AI & control anti-halucinație:* analiza exploratorie, indexarea corpusului și redactarea au fost realizate cu asistența modelelor mari de limbaj (AI/LLM) sub coordonarea și verificarea critică umană; pentru a elimina riscul de halucinație, **nicio cifră și niciun citat nu se bazează pe memoria AI** — toate citatele (`139` ancore) sunt verificate determinist linie cu linie (`audit_corpus.py`, `0` erori), calculele rulează determinist în Python (`analyze_macro_hypotheses.py`), iar tabelele scanate `SRI Vol. 9` au fost verificate vizual; (2) notele `T1` SRI (`1991–1992`) au bias auto-justificativ și necesită coroborare cu jurnale `T0` MApN; (3) arhiva `UM 0544` lipsește din Fondul SRI 11408, iar Capitala (`480` morți) necesită dezagregare separată; (4) Filtrul 5 (noutatea față de *Siani-Davies*, *Hall*, *Cesereanu*, *Ursu–Thomason–Hodor*, *Deletant*) va fi închis după integrarea monografiilor în Palierul 2 (`surse-private/`).
 
 **Patru teste decisive pentru Faza 2:** (1) codificarea integrală a tuturor celor `18` noduri militare pe matricea `C1–C4` (în special `Buzău`, `Dolj`, `Constanța`, `Bacău`, `Iași`); (2) corelarea la nivel de oră a tăierii rețelelor `„S”`/`„T.O.”` din `23 dec.` cu curba orară a incidentelor de *friendly fire*; (3) regresie multivariată cu efectivele exacte MApN și populația urbană pe toate cele `40` de județe; (4) expertiza balistică și medico-legală țintită a anomaliilor reziduale ale Stratului 2 (`Turda`, `Reșița`, `Arad`, `Buzău`).
+
+---
+
+## 7. Metodologie: Extracția asistată de LLM, procedeele statistice și necesitatea Filtrului 5
+
+### 7.1. Modelul „Abducție asistată de LLM + Verificare Deterministă” (cum au fost extrase ipotezele)
+
+Acest studiu testează o arhitectură hibridă de cercetare istorică digitală care separă strict **trei roluri distincte**, eliminând atât limita de volum a lecturii pur manuale, cât și riscul de halucinație al inteligenței artificiale generative:
+
+1. **Rolul uman (direcție, prag de relevanță și filtrare critică):** stabilirea întrebării de cercetare, respingerea ipotezelor minore/punctuale din primii piloți (`HIP-001`–`HIP-015`) în favoarea unor legi structurale majore, validarea sensului istoric și controlul editorial.
+2. **Rolul LLM (abducție și lectură transversală pe `1,2 milioane de cuvinte`):** parcurgerea simultană a surselor eterogene (OCR cu zgomot din `1991`, stenograme `1989`, rapoarte parlamentare `1994`, texte juridice `2011–2019` în română, engleză și franceză), recunoașterea legăturilor semantice între pasaje aflate la sute de pagini distanță și propunerea de variabile explicative și contra-ipoteze. Spre deosebire de NLP-ul clasic (bazat pe frecvențe lexicale, TF-IDF sau *topic modeling*), modelele mari de limbaj pot realiza **raționament abductiv și contrafactual** (*„ce variabilă ascunsă explică simultan de ce Galațiul cu 147 securiști a avut 2 morți, Prahova cu 5 alarme-capcană a avut 0, iar Aradul a trimis un tanc după căderea telefoanelor?”*).
+3. **Rolul codului determinist (`Python`, `SQLite FTS5`, `Tesseract OCR`, `OpenCV`):** blocarea oricărei invenții prin reguli verificabile automat. Nicio cifră și niciun citat nu provin din memoria internă a LLM-ului:
+   - *Ingestie și stratificare (`T0–T3`):* cele `13/13` volume scanate ale Fondului SRI 11408 (`1.757` pagini PDF) au fost convertite local prin OCR (`tesseract-ron`, cu re-procesare OpenCV adaptiv pe paginile șterse), iar tabelele numerice critice (`Vol. 9, pag. 3–5`) au fost **verificate vizual direct pe imaginile scanate**. Toate cele `42` de surse au fost indexate în `SQLite FTS5` cu metadate de strat temporal (`T0` contemporan `1989`, `T1` note SRI `1991–1992`, `T2` Senat `1994` & CSJ `1999`, `T3` Tismăneanu `2006`, CEDO `2009–2016` & Rechizitoriu `2019`).
+   - *Generarea efectivă a celor 4 macro-ipoteze:* **`HIP-016`** și **`HIP-018`** au rezultat din încrucișarea în aceeași matrice a tabelelor independente `SRI Vol. 9` (efective DSS) × `OFF-2019` (morți post-22 dec.) × `OFF-1994` (morți pre-22 dec.) × variabila binară de ardere a arhivelor extrasă din `Vol. 2–3`; **`HIP-017`** a rezultat din interogarea transversală FTS5 pe incidentele de *friendly fire*, care a sincronizat ordinul Pintilie–Gușă–Stănculescu (`OFF-1994 Partea VII, L134`) cu tăierea simultană a liniilor pe `23 dec.` din `Vol. 7` și `Vol. 4`; **`HIP-019`** a rezultat din controlul negativ asupra celor `5` noduri militare pașnice, aplicând metoda perechilor-oglindă (`20–60 km`).
+   - *Audit anti-halucinație (`audit_corpus.py`):* fiecare dovadă a fost salvată ca extracție atomică (`EX-01`–`EX-100`) cu `source_id`, numere exacte de linie și citat verbatim, apoi verificată automat linie cu linie pe textele locale (**`139` ancore verificate, `0` erori**).
+
+### 7.2. Explicarea procedeelor statistice utilizate (`analyze_macro_hypotheses.py`)
+
+De ce **nu** am folosit teste parametrice clasice (precum testul *t* Student sau regresia liniară gaussiană standard)? Distribuția victimelor pe cele `40` de județe provinciale este puternic asimetrică spre dreapta (*right-skewed*): **`16` județe au valoarea `0`**, alte `6` au valoarea `1`, în timp ce doi outlieri extremi (`Sibiu = 86`, `Brașov = 68`) trag puternic media și varianța. În aceste condiții, ipoteza de normalitate este sever încălcată, iar testele non-parametrice exacte devin obligatorii:
+
+1. **Testul exact de permutare bilaterală pe diferența de medii (`p_mean`, `20.000` iterații, `seed = 42`):** Testăm ipoteza nulă (*H0*) că o etichetă de grup (de ex. *nod militar major* vs. *non-nod*, sau *frontieră URSS* vs. *rest*) nu are nicio legătură cu numărul de morți. Calculăm diferența observată între cele două medii, apoi **amestecăm aleatoriu etichetele celor 40 de județe de `20.000` de ori** și recalculăm diferența de medii în fiecare lume aleatorie. Valoarea `p_mean = (ge + 1) / (20.000 + 1)` reprezintă proporția de permutări aleatorii în care apare, pur din întâmplare, o diferență cel puțin la fel de mare în modul (test *bilateral / two-sided*, fără a presupune dinainte semnul diferenței). De exemplu, `p_mean = 0,0001` pentru nodurile militare înseamnă că în `20.000` de amestecări aleatorii, o concentrare atât de mare a apărut cel mult o dată.
+2. **Testul non-parametric pe ranguri — echivalent Mann-Whitney U (`p_rank`, `20.000` permutări):** Pentru a preveni situația în care unul sau doi outlieri extremi (`Sibiu = 86`, `Brașov = 68`) distorsionează media și umflă varianța, înlocuim valorile brute de victime cu **rangurile lor de la `1` la `40`** (alocând rang mediu în caz de egalitate) și aplicăm același test exact de permutare bilaterală pe diferența rangurilor medii. Diferența practică se vede clar pe **frontiera cu URSS**: deoarece `Sibiu = 86` umflă dispersia grupului non-URSS, testul pe medii brute dă `p_mean = 0,1069`, însă testul pe ranguri confirmă **`p_rank = 0,0285`** (și `0,0376` față de interior), arătând că județele de la granița URSS sunt concentrate sistematic la coada inferioară a clasamentului.
+3. **Coeficientul liniar `Pearson r` (`R²`) vs. coeficientul de rang `Spearman rho`:** `Pearson r` măsoară forța relației liniare dintre două variabile continue, iar `R² = r²` indică procentul din variația unei variabile explicat liniar de cealaltă (de ex. `R² = 9,8%` pentru efectivul DSS și **`R² = 1,6%`** pentru Faza 1 vs. Faza 2). Raportăm transparent și `Spearman rho` (`0,411` pentru DSS; `0,467` pentru F1–F2), avertizând însă că `rho` este parțial umflat de cele `16` județe mici cu egalitate simultană la `0` în ambele faze.
+4. **Testele de sensibilitate / robustețe (`5` specificații alternative):** În științele sociale și istoria cantitativă, orice codificare binară poate fi contestată (ex. *„De ce a fost codificat Galațiul non-nod, deși avea o garnizoană militară?”* sau *„Nu cumva tot efectul vine doar din Sibiu și Brașov?”*). De aceea am rulat `5` re-estimări complete: (1) recodificarea `Galați = nod`; (2) recodificarea simultană `Galați + Alba + Tulcea + Suceava = nod`; (3) eliminarea outlierului `Sibiu` (`N = 39`); (4) eliminarea simultană a ambilor outlieri `Sibiu` și `Brașov` (`N = 38`); (5) alocarea extremă `Harghita = 2, Covasna = 0`. Faptul că toate rezultatele-cheie rămân semnificative sub toate cele 5 specificații demonstrează robustețea lor structurală.
+
+### 7.3. Protocolul celor 5 Filtre și necesitatea verificării de noutate (Filtrul 5)
+
+Fiecare ipoteză din acest proiect trece printr-un **Protocol al celor 5 Filtre**: **(F1)** stratificare temporală `T0–T3` și audit de bias al sursei; **(F2)** eliminarea factorilor de confuzie (*confounders*); **(F3)** control negativ și căutarea activă de contra-exemple (motiv pentru care am păstrat onest *Stratul 2* din `HIP-017`); **(F4)** audit statistic și teste de sensibilitate; și **(F5)** verificarea noutății istoriografice (*Literature Gap Check*).
+
+**De ce este indispensabil Filtrul 5?** O analiză computațională pe surse primare poate „redescoperi” independent un tipar care fusese deja intuit sau formulat parțial într-o monografie clasică. Fără confruntarea sistematică cu literatura secundară de referință (*Peter Siani-Davies 2005*, *Richard Andrew Hall 2000*, *Ruxandra Cesereanu 2004*, *Andrei Ursu, Roland O. Thomason & Mădălin Hodor 2019*, *Dennis Deletant 1999*, *Alex Mihai Stoenescu*, *Marius Oprea*, *Florian Banu*), un autor riscă fie să revendice abuziv o prioritate inexistentă, fie să omită contra-argumente deja documentate de istorici. Din respect strict față de dreptul de autor, monografiile sub copyright nu pot fi introduse în acest corpus public (Palierul 1); ele vor fi colationate separat în Palierul 2 privat pentru versiunea `v1.2`. Până la închiderea completă a Filtrului 5, toate cele patru macro-ipoteze poartă transparent statutul provizoriu **`candidat_nou`** — marcând riguros distincția dintre *validitatea empirică pe surse primare* (deja testată) și *prioritatea istoriografică absolută* (în curs de verificare).
+
+---
+
+## Anexa A — Index de prescurtări, abrevieri și notații metodologice
+
+| Abreviere / Notație | Semnificație completă și context în studiu |
+|---|---|
+| **AA** | Artilerie / rachete Antiaeriene (subunități CAAT implicate în tragerile pe ținte radar din `23–24 dec.`). |
+| **ABI** | Autovehicul Blindat de Intervenție (blindat ușor aflat în dotarea USLA, Miliției și Trupelor de Securitate). |
+| **AMAE** | Arhiva Ministerului Afacerilor Externe al României (telegrame diplomatice `T0`, `18–22 dec. 1989`). |
+| **CAAT** | Comandamentul Apărării Antiaeriene a Teritoriului (structura MApN responsabilă de radiolocație și rachete AA). |
+| **CC al PCR** | Comitetul Central al Partidului Comunist Român. |
+| **CEDO / ECtHR** | Curtea Europeană a Drepturilor Omului (Strasbourg) — `6` hotărâri analizate (`2009–2016`). |
+| **CFSN / CNFSN** | Consiliul (Național al) Frontului Salvării Naționale — organul provizoriu al puterii constituit pe `22 dec. 1989`. |
+| **CI** | Contrainformații (structuri operative DSS / militare; arderea dosarelor CI pe `22 dec.`). |
+| **CJP** | Consiliul Județean de Partid / Prefectura (clădirea administrativ-politică centrală în reședințele de județ). |
+| **CMJ** | Centrul Militar Județean (structură teritorială MApN de mobilizare/evidență). |
+| **CNSAS** | Consiliul Național pentru Studierea Arhivelor Securității. |
+| **COMINT** | *Communications Intelligence* — culegere de informații prin interceptarea comunicațiilor radio. |
+| **CPEx** | Comitetul Politic Executiv al CC al PCR (ședința din `17 dec. 1989`). |
+| **CSJ** | Curtea Supremă de Justiție (Sentința nr. `9/1999` în Dosarul Timișoara). |
+| **CWIHP** | *Cold War International History Project* (Woodrow Wilson International Center for Scholars, Washington). |
+| **C1 – C4** | Cele `4` comutatoare binare locale din `HIP-019`: `C1` comandă unică MApN; `C2` zero arme pe buletin; `C3` contabilitate fizică DSS; `C4` verificare orizontală și disciplină de foc. |
+| **DIE / CIE (`UM 0544`)** | Direcția / Centrul de Informații Externe (spionajul extern al DSS; arhiva nu se află în Fondul SRI 11408). |
+| **DOI** | *Digital Object Identifier* — identificator permanent citabil academic (Zenodo/CERN: `10.5281/zenodo.25481446`). |
+| **DSS** | Departamentul Securității Statului (în cadrul MI; `11.404` cadre la `22.12.1989` conform `SRI Vol. 9`, excl. `UM 0544`). |
+| **F1 / F2** | Cele două faze ale Revoluției din `HIP-018`: `F1` = `16–21 dec.` (represiunea anticeaușistă); `F2` = `22–27 dec.` (post-fuga lui Ceaușescu). |
+| **FTS5** | *Full-Text Search 5* — motorul de indexare deterministă în SQLite utilizat pentru căutări exacte pe `1,2M` cuvinte. |
+| **GP** | Gărzile Patriotice (formațiuni paramilitare din întreprinderi și instituții, subordonate statelor majore locale). |
+| **HIP-NNN / EX-NN** | Coduri interne de trasabilitate: `HIP-NNN` = fișă de ipoteză formalizată; `EX-NN` = extracție atomică verbatim. |
+| **IJMI** | Inspectoratul Județean al Ministerului de Interne (reunea Securitatea Județeană și Miliția Județeană). |
+| **IPG** | Institutul de Petrol și Gaze din Ploiești (studenții aflați la barajele de la Hipodromul Ploiești, `23 dec.`). |
+| **KUB (`2K12`)** | Sistem mobil de rachete sol-aer antiaeriene cu rază medie (`6` rachete lansate la `UM 01459 Medgidia`). |
+| **LLM** | *Large Language Model* — model mare de limbaj (AI) utilizat pentru lectură transversală și abducție sub control determinist. |
+| **MApN** | Ministerul Apărării Naționale (Armata Română). |
+| **MI** | Ministerul de Interne (cuprindea DSS, Miliția, Trupele de Securitate, Pompierii și Penitenciarele). |
+| **M.O.** | *Monitorul Oficial al României* (nr. 1 din `22 dec.` și nr. 2 din `25 dec. 1989`). |
+| **MStM** | Marele Stat Major al Armatei Române (condus în dec. 1989 de gen. Ștefan Gușă). |
+| **M.T.Tc.** | Ministerul Transporturilor și Telecomunicațiilor (instituția care a executat tăierea liniilor guvernamentale pe `23 dec.`). |
+| **OCR** | *Optical Character Recognition* — recunoaștere optică a caracterelor pe PDF-uri scanate (`tesseract-ron` + OpenCV). |
+| **OFF-1994 / OFF-2019** | Coduri de corpus: Raportul Comisiei Senatoriale (`1994`), respectiv Rechizitoriul Parchetului Militar `11/P/2014` (`2019`). |
+| **`p_mean` / `p_rank`** | Valori *p* bilaterale obținute prin `20.000` permutări exacte pe diferența de medii (`p_mean`), respectiv pe ranguri Mann-Whitney (`p_rank`). |
+| **PTTR** | Poștă, Telefoane, Telegraf și Radio (direcțiile județene de telecomunicații). |
+| **`r`, `R²`, `rho`** | Coeficientul liniar Pearson (`r`), proporția de variație explicată (`R² = r²`) și corelația de rang Spearman (`rho`). |
+| **„S” / „T.O.”** | Rețele telefonice speciale guvernamentale (`„S”` = telefon scurt/special guvernamental; `„T.O.”` = tehnică operativă/comunicații speciale). |
+| **SRI** | Serviciul Român de Informații (instituția care a declasificat în dec. 2022 Fondul Documentar `11408`, `13` volume). |
+| **T0 – T3** | Straturile temporale ale corpusului: `T0` contemporan (`dec. 1989`), `T1` post-eveniment imediat (`SRI 1991–1992`), `T2` parlamentar/judiciar (`1994–1999`), `T3` sinteze/CEDO/rechizitoriu (`2006–2019`). |
+| **TAB** | Transportor Amfibiu Blindat (vehicul blindat MApN). |
+| **TVR / RTV** | Televiziunea Română / Radioteleviziunea Română. |
+| **UM** | Unitate Militară (cod numeric oficial pentru unități MApN sau MI/DSS, ex. `UM 01512 Sibiu`, `UM 01291 Turda`, `UM 01247 Galați`). |
+| **Unitatea „R”** | Unitatea Specială „R” a DSS (radiocomunicații speciale, interceptare și radiogoniometrie; `SRI Vol. 7`). |
+| **URSS** | Uniunea Republicilor Sovietice Socialiste (frontiera nord-estică și estică a României în decembrie 1989). |
+| **USLA** | Unitatea Specială de Luptă Antiteroristă din cadrul DSS (`766` cadre în `dec. 1989`; `7` din `16` morți DSS la nivel național = `43,75%`). |
+
+---
+
+## Anexa B — Lista completă a celor 42 de texte din corpusul public auditat (`1.203.350` cuvinte)
+
+Toate cele `42` de surse sunt documente publice, oficiale, judiciare sau arhive declasificate (zero lucrări protejate de copyright), indexate determinist în `SQLite FTS5` (`141.302` linii totale).
+
+| Strat / ID sursă | Titlu complet și proveniență arhivistică | Datare | Limbă | Cuvinte |
+|---|---|---|---:|---:|
+| *Strat `T0` — Surse primare contemporane (`10` surse, `48.776` cuvinte)* | | | | |
+| `ARH-1989-cwihp-edossier5-romania` | CWIHP e-Dossier No. 5: *New Evidence on the 1989 Crisis in Romania* (Telegrame AMAE `18–22 dec. 1989`) | `1989-12` | EN | `5.174` |
+| `ARH-1989-nsarchive-malta-summit` | National Security Archive (`NSAEBB298`): *Bush and Gorbachev at Malta* (`2–3 dec. 1989`) & Jurnalul Cerniaev (`2 ian. 1990`) | `1989-12` | EN | `15.229` |
+| `ARH-1998-cwihp-bulletin10-end-cold-war` | CWIHP Bulletin No. 10: Documente MAE URSS (Șevardnadze, Aboimov, Veres, Matlock, `20–24 dec. 1989`) | `1989-12` | EN | `7.125` |
+| `PRM-1989-cc-cfsn-22dec` | Stenograma convorbirilor avute în sediul CC al PCR, `22 decembrie 1989`, înainte de constituirea CFSN | `1989-12-22` | RO | `1.197` |
+| `PRM-1989-cpex-17dec` | Stenograma ședinței Comitetului Politic Executiv (CPEx) al CC al PCR din `17 decembrie 1989` | `1989-12-17` | RO | `4.118` |
+| `PRM-1989-monitorul-oficial-nr1-22dec` | *Monitorul Oficial al României* nr. 1 din `22 decembrie 1989` — Comunicatul către țară al CFSN | `1989-12-22` | RO | `1.343` |
+| `PRM-1989-monitorul-oficial-nr2-25dec` | *Monitorul Oficial al României* nr. 2 din `25 decembrie 1989` (încetarea focului, predarea armelor, comanda unică MApN) | `1989-12-25` | RO | `967` |
+| `PRM-1989-proces-targoviste-25dec` | Stenograma procesului Tribunalului Militar Excepțional de la Târgoviște (`25 decembrie 1989`) | `1989-12-25` | RO | `7.660` |
+| `PRM-1989-teleconferinta-17dec` | Teleconferința lui Nicolae Ceaușescu din `17 decembrie 1989` (transcriere corectată după banda audio) | `1989-12-17` | RO | `2.290` |
+| `PRM-1989-wikisource-10-20dec` | Documente primare `10–20 dec. 1989` (Ordin MApN `17 dec.`, Proclamația FDR, Teleconferința și Cuvântarea `20 dec.`) | `1989-12` | RO | `3.673` |
+| *Strat `T1` — Fondul Documentar SRI 11408, declasificat `22.12.2022` (`13/13` volume, `310.090` cuvinte)* | | | | |
+| `PRM-1989-sri-fond-11408-vol1` | Fond Documentar SRI — Dosar `11408`, **Vol. 1** (note generale & mențiunea absenței arhivei `UM 0544`) | `1989/1991` | RO | `7.979` |
+| `PRM-1989-sri-fond-11408-vol2` | Fond Documentar SRI — Dosar `11408`, **Vol. 2** (rapoarte județene Alba–Gorj, incl. Galați & Dolj, `485` pag. OCR) | `1989/1991` | RO | `102.313` |
+| `PRM-1989-sri-fond-11408-vol3` | Fond Documentar SRI — Dosar `11408`, **Vol. 3** (rapoarte județene Harghita–Vrancea, incl. Sălaj/Mineu, `424` pag. OCR) | `1989/1991` | RO | `86.797` |
+| `PRM-1989-sri-fond-11408-vol4` | Fond Documentar SRI — Dosar `11408`, **Vol. 4** (note Caraș-Severin/Reșița, Dispecerat MI & tranzit frontalier) | `1989/1992` | RO | `4.070` |
+| `PRM-1989-sri-fond-11408-vol5-tvr` | Fond Documentar SRI — Dosar `11408`, **Vol. 5** (comunicări USLA/DSS către TVR și presa locală, `22–27 dec.`) | `1989/1991` | RO | `8.981` |
+| `PRM-1989-sri-fond-11408-vol6` | Fond Documentar SRI — Dosar `11408`, **Vol. 6** (note informative și situații operative `dec. 1989`) | `1989/1991` | RO | `6.497` |
+| `PRM-1989-sri-fond-11408-vol7-unitatea-R` | Fond Documentar SRI — Dosar `11408`, **Vol. 7** (Unitatea Specială „R”, interceptări radio & note Prahova/Gorj/Tulcea/Brăila/Timiș) | `1989/1991` | RO | `11.284` |
+| `PRM-1989-sri-fond-11408-vol8` | Fond Documentar SRI — Dosar `11408`, **Vol. 8** (rapoarte și sinteze informative județene) | `1989/1991` | RO | `7.090` |
+| `PRM-1989-sri-fond-11408-vol9-efective-dss` | Fond Documentar SRI — Dosar `11408`, **Vol. 9** (tabele efective & victime DSS `22.12.1989` + sinteze economice/energetice `T0`) | `1989/1991` | RO | `26.955` |
+| `PRM-1989-sri-fond-11408-vol10` | Fond Documentar SRI — Dosar `11408`, **Vol. 10** (evidențe frontieră / cetățeni străini `dec. 1989`) | `1989/1991` | RO | `11.448` |
+| `PRM-1989-sri-fond-11408-vol11` | Fond Documentar SRI — Dosar `11408`, **Vol. 11** (rapoarte operative centrale și județene) | `1989/1991` | RO | `13.155` |
+| `PRM-1989-sri-fond-11408-vol12-dss-1-21dec` | Fond Documentar SRI — Dosar `11408`, **Vol. 12** (activitatea unităților DSS în `1–21 dec. 1989`, incl. Dâmbovița) | `1989/1991` | RO | `14.044` |
+| `PRM-1989-sri-fond-11408-vol13` | Fond Documentar SRI — Dosar `11408`, **Vol. 13** (rapoarte județene, incl. Harghita/Covasna & distrugeri de arhive) | `1989/1991` | RO | `9.477` |
+| *Strat `T2` — Anchete parlamentare, judiciare și arhive diplomatice (`11` surse, `320.171` cuvinte)* | | | | |
+| `ARH-1989-uk-fcdo-british-eyes` | UK Foreign, Commonwealth & Development Office Historians: *Romanian Revolution through British Eyes* | `1989-12` | EN | `4.440` |
+| `DOS-1999-csj-sentinta9-timisoara` | Curtea Supremă de Justiție, Sentința nr. `9/1999` (Dosar `2955/1998` — Lotul Timișoara: Stănculescu & Chițac) | `1999-07` | RO | `8.231` |
+| `OFF-1994-comisia-senatoriala-part1` | Senatul României, Raportul Comisiei Senatoriale „Decembrie 1989” — **Partea I** (Context intern și internațional) | `1994` | RO | `10.020` |
+| `OFF-1994-comisia-senatoriala-part2-media` | Raportul Comisiei Senatoriale — **Partea II** (Rolul mass-mediei internaționale) | `1994` | RO | `4.398` |
+| `OFF-1994-comisia-senatoriala-part3-timisoara` | Raportul Comisiei Senatoriale — **Partea III** (Timișoara) | `1994` | RO | `26.642` |
+| `OFF-1994-comisia-senatoriala-part4-bucuresti` | Raportul Comisiei Senatoriale — **Partea IV** (București) | `1994` | RO | `54.270` |
+| `OFF-1994-comisia-senatoriala-part5-cluj` | Raportul Comisiei Senatoriale — **Partea V** (Cluj-Napoca) | `1994` | RO | `27.717` |
+| `OFF-1994-comisia-senatoriala-part6-sibiu` | Raportul Comisiei Senatoriale — **Partea VI** (Sibiu) | `1994` | RO | `13.136` |
+| `OFF-1994-comisia-senatoriala-part7-national` | Raportul Comisiei Senatoriale — **Partea VII** (Nivel național: Arad, Brăila, Brașov, Constanța, Dolj, Reșița, Turda ș.a.) | `1994` | RO | `46.237` |
+| `OFF-1994-comisia-senatoriala-part8-extern` | Raportul Comisiei Senatoriale — **Partea VIII** (Diversiune și servicii externe) | `1994` | RO | `38.670` |
+| `OFF-1994-comisia-senatoriala-opinii-separate` | Raportul Comisiei Senatoriale — **Opinii separate** (concluzii minoritare și anexe) | `1994` | RO | `86.410` |
+| *Strat `T3` — Sinteze instituționale, jurisprudență CEDO și rechizitoriu (`8` surse, `524.313` cuvinte)* | | | | |
+| `OFF-2006-comisia-tismaneanu-raport` | Comisia Prezidențială pentru Analiza Dictaturii Comuniste din România (Raport Final, secțiunile Decembrie 1989) | `2006-12` | RO | `418.830` |
+| `DOS-2009-cedo-agache-tg-secuiesc` | Hotărârea CEDO — *Agache și alții c. României* (Târgu Secuiesc, trad. oficială CSM/IER) | `2009-10` | RO | `6.802` |
+| `DOS-2009-cedo-sandru-timisoara` | Hotărârea CEDO — *Șandru și alții c. României* (Timișoara, trad. oficială CSM/IER) | `2009-12` | RO | `6.563` |
+| `DOS-2011-cedo-lapusan-cluj` | Arrêt CEDH — *Affaire Lăpușan et autres c. Roumanie* (Cluj-Napoca, original oficial HUDOC) | `2011-03` | FR | `6.965` |
+| `DOS-2011-cedo-asociatia-21-decembrie` | Hotărârea CEDO — *Asociația „21 Decembrie 1989” și alții c. României* (incl. balistica Brașov, trad. oficială CSM/IER) | `2011-05` | RO | `19.309` |
+| `DOS-2016-cedo-elena-apostol` | ECtHR Judgment — *Elena Apostol and Others v. Romania* (HUDOC) | `2016-02` | EN | `4.459` |
+| `DOS-2016-cedo-ecaterina-mirea` | ECtHR Judgment — *Ecaterina Mirea and Others v. Romania* (HUDOC) | `2016-04` | EN | `5.626` |
+| `OFF-2019-parchet-militar-rechizitoriu` | Secția Parchetelor Militare (PÎCCJ), *Rechizitoriul din Dosarul Revoluției nr. 11/P/2014* (`42` județe post-22 dec.) | `2019-04` | RO | `55.759` |
+| **TOTAL CORPUS PUBLIC AUDITAT** | **`42` surse indexate FTS5 (`141.302` linii) + geometrie `geoBoundaries ROU ADM1` (`CC BY 4.0`)** | `1989–2019` | RO/EN/FR | **`1.203.350`** |
+
