@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Anexe: 51 abrevieri, 42 surse publice (.txt) și resurse — Atlas Decembrie 1989</title>
+<meta name="description" content="Anexa A (51 abrevieri și notații metodologice), Anexa B (lista completă a celor 42 surse publice cu linkuri directe către 38 texte .txt și 4 arhive externe) și acces la cele 18 fișe HIP, CSV și scripturi Python."/>
+<meta name="author" content="Decembrie 1989 · Open Data"/>
+<meta property="og:title" content="Anexe: 51 abrevieri, 42 surse publice (.txt) și resurse — Atlas Decembrie 1989"/>
+<meta property="og:description" content="Anexa A (51 abrevieri și notații metodologice), Anexa B (lista completă a celor 42 surse publice cu linkuri directe către 38 texte .txt și 4 arhive externe) și acces la cele 18 fișe HIP, CSV și scripturi Python."/>
+<meta property="og:image" content="https://decembrie1989open.github.io/atlas-decembrie-1989/figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png"/>
+<meta property="og:type" content="article"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/site.css"/>
+
+</head>
+<body>
+<div id="progress-bar"></div>
+
+<nav class="topbar">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-title">Atlas Decembrie 1989</span>
+      <span class="brand-ver">Working Paper v3.1</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Sinteză</a>
+      <a href="pilon1.html">Pilon I (I–III)</a>
+      <a href="pilon2.html" class="p2-nav">Pilon II (IV–VI)</a>
+      <a href="bucuresti.html" style="color:var(--burgundy); font-weight:600;">București (480)</a>
+      <a href="pilon3.html" class="p3-nav" style="color:var(--petrol); font-weight:600;">Pilon III (VII–XI)</a>
+      <a href="metodologie.html" class="ox-nav">Metodologie & Date</a>
+      <a href="anexe.html" class="active ox-nav">Anexe (42 surse)</a>
+      <a class="nav-cta" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        PDF v3.1 (36 p.)
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+<header class="page-hero ox">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Atlas Decembrie 1989</a><span>/</span><span>Anexe de referință (A, B &amp; Resurse deschise)</span></div>
+    <h1 class="serif">Anexe: Index de abrevieri, lista celor 42 de surse și arhivele deschise</h1>
+    <p class="page-lead">
+      Aparatul critic complet al <strong>Working Paper v3.1</strong>: cele <strong>51 de abrevieri și notații metodologice</strong> (Anexa A), catalogul integral al celor <strong>42 de texte publice</strong> (1.203.350 cuvinte — cu acces direct la toate cele 38 de fișiere <code>.txt</code> și cele 4 arhive externe oficiale, Anexa B) și acces direct la cele <strong>18 fișe HIP</strong>, date CSV și scripturi Python.
+    </p>
+    <div class="jump-pills">
+      <a class="jump-pill" href="#anexa-a"><span class="jp-num">A</span> Index abrevieri &amp; notații (51)</a>
+      <a class="jump-pill" href="#anexa-b"><span class="jp-num">B</span> Corpusul celor 42 de surse (.txt)</a>
+      <a class="jump-pill" href="#anexa-c"><span class="jp-num">C</span> Cele 18 fișe HIP, CSV &amp; scripturi Python</a>
+    </div>
+  </div>
+</header>
+
+<section id="anexa-a" class="band">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Anexa A &nbsp;·&nbsp; Glosar instituțional, militar și statistic</div>
+      <h2 class="serif">Index de prescurtări, abrevieri și notații metodologice (51 intrări)</h2>
+    </div>
+    <a class="band-link" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">Anexa A în PDF &#8599;</a>
+  </div>
+  <div class="search-wrap" style="margin-bottom:14px;">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="abbr-search" class="search-input" type="text" placeholder="Filtrează abrevieri (ex.: Almaz-2, CAAT, CEDO, DSS, FTS5, NUP, USLA)..." oninput="renderAbbr()"/>
+    </div>
+    <div class="table-card">
+      <div class="table-scroll">
+        <table class="data-grid">
+          <thead><tr><th style="width:22%;">Abreviere / Notație</th><th>Semnificație completă și context în studiu</th></tr></thead>
+          <tbody id="abbr-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+</section>
+
+<section id="anexa-b" class="band alt">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Anexa B &nbsp;·&nbsp; 42 surse publice stratificate T0–T3 (1.203.350 cuvinte)</div>
+      <h2 class="serif">Lista completă a textelor din corpusul auditat</h2>
+    </div>
+    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/tree/main/texte" target="_blank">Directorul texte/ pe GitHub &#8599;</a>
+  </div>
+  <div class="m-card" style="margin-bottom:14px; border-left:3px solid var(--oxford);">
+      <h3>Acces direct la textele-sursă (38 documente oficiale .txt în repo + 4 arhive externe cu link direct)</h3>
+      <p>Cele <strong>38 de documente oficiale românești și hotărâri CEDO</strong> (7,77 MB total — incluzând OCR-ul complet pentru toate 13/13 volume SRI, Raportul Senatorial 1994, Rechizitoriul 2019 și 6 hotărâri CEDO) sunt incluse integral în directorul <a href="https://github.com/decembrie1989open/atlas-decembrie-1989/tree/main/texte" target="_blank"><code>texte/</code></a> (Legea nr. 8/1996 art. 9). Cele <strong>4 arhive academice străine</strong> (Wilson Center, NSA/GWU, UK FCDO) sunt legate direct la sursele oficiale originale (<a href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/README.md" target="_blank">regim juridic &#8599;</a>).</p>
+    </div>
+    <div class="explorer-toolbar" style="margin-bottom:12px;">
+      <div class="filter-bar" id="bib-chips" style="margin-bottom:0;">
+        <button class="chip active" onclick="setBibFilter('ALL', this)">Toate (42 · 1.203.350 cuv.)</button>
+        <button class="chip" onclick="setBibFilter('T0', this)">T0 1989 (10)</button>
+        <button class="chip" onclick="setBibFilter('T1', this)">T1 SRI 11408 (13)</button>
+        <button class="chip" onclick="setBibFilter('T2', this)">T2 Senat &amp; CSJ (11)</button>
+        <button class="chip" onclick="setBibFilter('T3', this)">T3 Parchet, CEDO &amp; Tismăneanu (8)</button>
+      </div>
+      <div class="search-wrap" style="max-width:340px;">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="bib-search" class="search-input" type="text" placeholder="Caută sursă (ex.: CEDO, Vol. 9, Senat, Malta)..." oninput="renderBib()"/>
+      </div>
+    </div>
+    <div class="table-card">
+      <div class="table-scroll">
+        <table class="data-grid">
+          <thead><tr><th>Strat</th><th>ID sursă</th><th>Titlu complet și proveniență</th><th>Datare</th><th>Limbă</th><th class="num">Cuvinte</th><th>Acces sursă</th></tr></thead>
+          <tbody id="bib-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+</section>
+
+<section id="anexa-c" class="band">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Resurse de reproducere &nbsp;·&nbsp; CC BY 4.0 / MIT</div>
+      <h2 class="serif">Acces direct la cele 18 fișe de ipoteze (HIP), seturi de date CSV și scripturi Python</h2>
+    </div>
+    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989" target="_blank">Repository GitHub &#8599;</a>
+  </div>
+  <div class="resource-grid">
+    <div class="m-card" style="border-top:2px solid var(--burgundy);">
+      <h3>Fișe Pilonul I &amp; București</h3>
+      <ul class="finding-list" style="margin-top:8px;">
+        <li><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-019-anatomia-pacii-perechi-oglinda-4-comutatoare.md" target="_blank">HIP-019 · Anatomia păcii &#8599;</a></li>
+        <li><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-018-cele-doua-revolutii-decuplate-16-21-vs-22-27dec.md" target="_blank">HIP-018 · Două revoluții decuplate &#8599;</a></li>
+        <li><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-016-paradoxul-moldovei-frontiera-urss-si-nodurile-militare.md" target="_blank">HIP-016 · Noduri MApN &amp; frontiera URSS &#8599;</a></li>
+        <li><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-017-orbirea-comunicationala-23dec-si-motorul-bistratificat.md" target="_blank">HIP-017 · Orbirea comunicațională 23 dec. &#8599;</a></li>
+        <li><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-007-infirmare-monopol-almaz2-caat.md" target="_blank">HIP-007 · Infirmarea monopolului Almaz-2 &#8599;</a></li>
+        <li><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-020-anatomia-bucurestiului-480-morti.md" target="_blank">HIP-020 · Anatomia Bucureștiului (480) &#8599;</a></li>
+      </ul>
+    </div>
+    <div class="m-card" style="border-top:2px solid var(--forest);">
+      <h3>Fișe Pilonul II &amp; Pilonul III</h3>
+      <ul class="finding-list" style="margin-top:8px;">
+        <li><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-012-mitul-malta-si-neinterventia-sovietica.md" target="_blank">HIP-012 · Malta &#8599;</a> &nbsp;·&nbsp; <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-010-asimetria-cerere-interventie-sovietica-bucuresti-moscova.md" target="_blank">HIP-010 &#8599;</a> &nbsp;·&nbsp; <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-005-genealogia-inflatiei-turistilor-sovietici.md" target="_blank">HIP-005 &#8599;</a></li>
+        <li><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-011-audit-matematic-erori-bilanturi-1989-2019.md" target="_blank">HIP-011 · Audit matematic &#8599;</a> &nbsp;·&nbsp; <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-013-harta-blocajului-judiciar-cedo-nup-1992-2004.md" target="_blank">HIP-013 · CEDO &#8599;</a></li>
+        <li><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-003-geneza-si-inversiunea-discursului-terorist-20dec.md" target="_blank">HIP-003 · Audit NLP „terorist” (20 dec.) &#8599;</a></li>
+        <li><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-027-arborele-copierii-ascunse-text-reuse.md" target="_blank">HIP-027 · Arborele copierii &#8599;</a> &nbsp;·&nbsp; <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-022-asimetria-memoriei-judiciare-si-sri-vol8.md" target="_blank">HIP-022 · Actori/GDPR &#8599;</a></li>
+        <li><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-028-asincronia-declansarii-focului-si-comutatorul-intunericului.md" target="_blank">HIP-028 · Asincronie 29–58h &#8599;</a> &nbsp;·&nbsp; <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md" target="_blank">HIP-029 · Balistică &#8599;</a></li>
+        <li><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-023-dubla-contabilitate-colaps-energetic-alimentar-vol9-11.md" target="_blank">HIP-023 · Orbire live T0 &#8599;</a> &nbsp;·&nbsp; <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-024-revolta-invizibila-ardere-arhive-contraspionaj-vol10-12-13.md" target="_blank">HIP-024 · Control negativ &#8599;</a></li>
+      </ul>
+    </div>
+    <div class="m-card" style="border-top:2px solid var(--oxford);">
+      <h3>Date CSV &amp; Scripturi Python (MIT)</h3>
+      <ul class="finding-list" style="margin-top:8px;">
+        <li><a class="src-ref" href="date/dataset_42_judete_1989.csv" download>dataset_42_judete_1989.csv &#8595;</a> (toate cele 42 unități)</li>
+        <li><a class="src-ref" href="date/dataset_bucuresti_dispozitiv_1989.csv" download>dataset_bucuresti_dispozitiv_1989.csv &#8595;</a> (31 obiective MApN)</li>
+        <li><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/analyze_macro_hypotheses.py" target="_blank">analyze_macro_hypotheses.py &#8599;</a> (20.000 permutări Pilon I)</li>
+        <li><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/analyze_pillar2_pillar3.py" target="_blank">analyze_pillar2_pillar3.py &#8599;</a> (7-gram, GDPR, binomial, balistică, T0)</li>
+        <li><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/audit_corpus.py" target="_blank">audit_corpus.py &#8599;</a> (verificare verbatim 160 ancore, 0 erori)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<nav class="pager-band" aria-label="Navigare între capitole">
+  <div class="pager-grid">
+    <a class="pager-link prev" href="metodologie.html">
+      <span class="pager-dir">&#8592; Secțiunea anterioară</span>
+      <span class="pager-title">Metodologie explicită & Tabelul celor 42 de județe</span>
+      <span class="pager-sub">Arhitectură (Fig. 13), diagrame corpus, statistică & validitate</span>
+    </a>
+    <a class="pager-link next" href="index.html">
+      <span class="pager-dir">Secțiunea următoare &#8594;</span>
+      <span class="pager-title">Înapoi la Acasă — Sinteza studiului</span>
+      <span class="pager-sub">Pagina principală, cuprinsul și citarea academică</span>
+    </a>
+  </div>
+</nav>
+
+
+<footer>
+  <div class="footer-row">
+    <div>
+      <strong>Decembrie 1989 · Open Data</strong> — Working Paper v3.1 (25 decembrie 2026) ·
+      11 ipoteze în 3 piloni + Modulul București · 14 planșe · 160 ancore verbatim (0 erori) · CC BY 4.0 / MIT
+    </div>
+    <div>
+      <a href="index.html">Sinteză</a> &nbsp;·&nbsp;
+      <a href="pilon1.html">Pilon I</a> &nbsp;·&nbsp;
+      <a href="pilon2.html">Pilon II</a> &nbsp;·&nbsp;
+      <a href="bucuresti.html">București</a> &nbsp;·&nbsp;
+      <a href="pilon3.html">Pilon III</a> &nbsp;·&nbsp;
+      <a href="metodologie.html">Metodologie</a> &nbsp;·&nbsp;
+      <a href="anexe.html">Anexe</a> &nbsp;·&nbsp;
+      <a href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">PDF v3.1 (36 p.)</a> &nbsp;·&nbsp;
+      <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank">Zenodo DOI</a>
+    </div>
+  </div>
+</footer>
+
+<div id="lightbox" onclick="if(event.target===this) closeLightbox()">
+  <button id="lb-close" onclick="closeLightbox()">Închide (Esc)</button>
+  <button id="lb-prev" class="lb-nav" onclick="event.stopPropagation(); stepLightbox(-1)" aria-label="Planșa anterioară">&#8592;</button>
+  <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()"/>
+  <button id="lb-next" class="lb-nav" onclick="event.stopPropagation(); stepLightbox(1)" aria-label="Planșa următoare">&#8594;</button>
+  <div id="lightbox-bar" onclick="event.stopPropagation()">
+    <span id="lightbox-cap"></span>
+    <a id="lightbox-dl" href="" target="_blank">Deschide PNG original (300 DPI) &#8599;</a>
+  </div>
+</div>
+
+<script src="assets/site.js"></script>
+<script>
+/* Glossary Data (51 entries) */
+const ABBR = [
+  ["7-gram","Secvență continuă de 7 cuvinte normalizate utilizată în text-reuse fingerprinting pentru detectarea copierii textuale între documente (HIP-027)."],
+  ["AA","Artilerie / rachete Antiaeriene (subunități CAAT implicate în tragerile pe ținte radar din 23–24 dec.)."],
+  ["ABI","Autovehicul Blindat de Intervenție (blindat ușor în dotarea USLA, Miliției și Trupelor de Securitate)."],
+  ["Almaz-2 / Vozduh","Interfață sovietică de simulare automatizată pe radarele CAAT de sol (invocată de OFF-2019 ca sursă unică; infirmată ca explicație exclusivă în Ipoteza III)."],
+  ["AMAE","Arhiva Ministerului Afacerilor Externe al României (telegrame diplomatice T0, 18–22 dec. 1989)."],
+  ["CAAT","Comandamentul Apărării Antiaeriene a Teritoriului (radiolocație și rachete AA, MApN)."],
+  ["CC al PCR","Comitetul Central al Partidului Comunist Român."],
+  ["CEDO / ECtHR","Curtea Europeană a Drepturilor Omului (Strasbourg) — 6 hotărâri definitive analizate (2009–2016)."],
+  ["CFSN / CNFSN","Consiliul (Național al) Frontului Salvării Naționale constituit pe 22 dec. 1989."],
+  ["CI","Contrainformații (structuri operative DSS / militare; arderea dosarelor CI pe 22 dec.)."],
+  ["CJP","Consiliul Județean de Partid / Prefectura."],
+  ["CMJ","Centrul Militar Județean (mobilizare și evidență MApN)."],
+  ["CMS","Consiliul Militar Superior al MApN (9 generali decedați listați la OFF-2019 L3301–L3315)."],
+  ["CNSAS","Consiliul Național pentru Studierea Arhivelor Securității."],
+  ["COMINT","Communications Intelligence — interceptarea comunicațiilor radio."],
+  ["CPEx","Comitetul Politic Executiv al CC al PCR (ședința din 17 dec. 1989)."],
+  ["CSJ","Curtea Supremă de Justiție (Sentința nr. 9/1999 — Lotul Timișoara: Jurnalul Diviziei 18 Mecanizate)."],
+  ["CWIHP","Cold War International History Project (Woodrow Wilson Center, Washington)."],
+  ["C1 – C4","Cele 4 comutatoare binare locale (HIP-019): C1 comandă unică MApN; C2 zero arme pe buletin; C3 contabilitate fizică DSS; C4 verificare orizontală și disciplină de foc."],
+  ["DIE / CIE (UM 0544)","Direcția / Centrul de Informații Externe (spionaj extern; arhiva nu se află în Fondul SRI 11408)."],
+  ["DOI","Digital Object Identifier — identificator academic permanent (Zenodo: 10.5281/zenodo.25481446)."],
+  ["DSS","Departamentul Securității Statului (11.404 cadre la 22.12.1989 conform SRI Vol. 9, excl. UM 0544)."],
+  ["F1 / F2","Cele două faze din HIP-018: F1 = 16–21 dec. (represiune anticeaușistă); F2 = 22–27 dec. (post-fuga dictatorului)."],
+  ["FTS5","Full-Text Search 5 — motorul determinist SQLite utilizat pe cele 141.302 linii ale corpusului."],
+  ["GDPR","Regulamentul european privind protecția datelor — invocat pentru anonimizările (...) din OFF-2019 (aplicate asimetric în HIP-022)."],
+  ["GP","Gărzile Patriotice (formațiuni paramilitare din întreprinderi și instituții)."],
+  ["HIP-NNN / EX-NN","Coduri de trasabilitate: HIP-NNN = ipoteză formalizată; EX-NN = extracție atomică verbatim."],
+  ["HUDOC","Baza de date oficială publică a jurisprudenței Curții Europene a Drepturilor Omului (Strasbourg) — sursa celor 6 hotărâri din Ipoteza V."],
+  ["IJMI","Inspectoratul Județean al Ministerului de Interne (Securitatea + Miliția Județeană)."],
+  ["IPG","Institutul de Petrol și Gaze din Ploiești (studenții de la barajele Hipodrom Ploiești, 23 dec.)."],
+  ["IQR","Interquartile Range (intervalul intercuartilic Q3 − Q1) — măsură robustă a dispersiei temporale (HIP-028: 8,0 ore)."],
+  ["KUB (2K12)","Sistem mobil de rachete sol-aer antiaeriene (6 rachete lansate la UM 01459 Medgidia)."],
+  ["LLM","Large Language Model — model mare de limbaj utilizat pentru abducție sub control determinist."],
+  ["MApN","Ministerul Apărării Naționale (Armata Română)."],
+  ["MI","Ministerul de Interne (DSS, Miliție, Trupe de Securitate, Pompieri, Penitenciare)."],
+  ["M.O.","Monitorul Oficial al României (nr. 1 din 22 dec., nr. 2 din 25 dec. și nr. 4 din 27 dec. 1989)."],
+  ["MStM","Marele Stat Major al Armatei Române (gen. Ștefan Gușă)."],
+  ["M.T.Tc.","Ministerul Transporturilor și Telecomunicațiilor (tăierea liniilor guvernamentale pe 23 dec.)."],
+  ["NLP","Natural Language Processing — audit lexical computațional pe familii de termeni și inversiuni discursive (Ipoteza VI)."],
+  ["NUP","Neînceperea Urmăririi Penale — soluție de clasare aplicată sincron în 126 dosare (1992–1996), anulată după reforma din 2004 (CEDO)."],
+  ["OCR","Optical Character Recognition (tesseract-ron + OpenCV adaptiv pe PDF-urile scanate SRI)."],
+  ["OR","Odds Ratio (raportul șanselor) — măsoară amplificarea ponderii celor 3 inculpați vii între Senat 1994 și Parchet 2019 (OR = 7,55, HIP-022)."],
+  ["p_mean / p_rank","Valori p bilaterale din 20.000 permutări exacte pe diferența de medii (p_mean), respectiv ranguri Mann-Whitney (p_rank)."],
+  ["PTTR","Poștă, Telefoane, Telegraf și Radio."],
+  ["r, R², rho","Coeficientul liniar Pearson (r), variația explicată (R² = r²) și corelația de rang Spearman (rho)."],
+  ["„S” / „T.O.”","Rețele telefonice speciale guvernamentale („S” = telefon scurt guvernamental; „T.O.” = tehnică operativă)."],
+  ["SPM 1994","Sinteza Parchetelor Militare (1990–1994) — posibil prototext comun al filiației Senat → Parchet 2019 propus spre verificare în HIP-027."],
+  ["SRI","Serviciul Român de Informații (declasificarea Fondului 11408 — 13 volume în dec. 2022)."],
+  ["T0 – T3","Straturi temporale: T0 contemporan (dec. 1989), T1 SRI (1991–92), T2 parlamentar/judiciar (1994–99), T3 CEDO/rechizitoriu (2006–19)."],
+  ["UM 0110 / UM 0617","Unități centrale DSS: UM 0110 (contraspionaj bloc estic / anti-KGB) și UM 0617 (Direcția a II-a Economică, seria zilnică T0 din SRI Vol. 9 & 11)."],
+  ["TAB / TVR / UM / URSS / USLA","Transportor Amfibiu Blindat / Televiziunea Română / Unitate Militară / Uniunea Sovietică / Unitatea Specială de Luptă Antiteroristă (7 din 16 morți DSS = 43,75%)."]
+];
+function renderAbbr() {
+  const q = norm(document.getElementById('abbr-search').value || '');
+  const list = ABBR.filter(([k, v]) => !q || norm(k + ' ' + v).includes(q));
+  document.getElementById('abbr-tbody').innerHTML = list.map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${v}</td></tr>`).join('');
+}
+/* Complete 42-Source Bibliography */
+const REPO_TXT_BASE = "https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/";
+const BIB = [
+  ["T0","ARH-1989-cwihp-edossier5-romania","CWIHP e-Dossier No. 5: New Evidence on the 1989 Crisis in Romania (Telegrame AMAE 18–22 dec. 1989)","1989-12","EN",5174,0,"https://www.wilsoncenter.org/sites/default/files/media/documents/publication/e-dossier5.pdf"],
+  ["T0","ARH-1989-nsarchive-malta-summit","National Security Archive (NSAEBB298): Bush and Gorbachev at Malta (2–3 dec. 1989) & Jurnalul Cerniaev","1989-12","EN",15229,0,"https://nsarchive2.gwu.edu/NSAEBB/NSAEBB298/index.htm"],
+  ["T0","ARH-1998-cwihp-bulletin10-end-cold-war","CWIHP Bulletin No. 10: Documente MAE URSS (Șevardnadze, Aboimov, Veres, Matlock, 20–24 dec. 1989)","1989-12","EN",7125,0,"https://nsarchive.gwu.edu/sites/default/files/2026-08/when_did_the_cold_war_end-_cwihp_bulletin_10.pdf"],
+  ["T0","PRM-1989-cc-cfsn-22dec","Stenograma convorbirilor avute în sediul CC al PCR, 22 decembrie 1989, înainte de constituirea CFSN","1989-12-22","RO",1197,1,"https://ro.wikisource.org/wiki/Stenograma_convorbirilor_avute_%C3%AEn_sediul_CC_al_PCR,_%C3%AEnainte_de_constituirea_CFSN"],
+  ["T0","PRM-1989-cpex-17dec","Stenograma ședinței Comitetului Politic Executiv (CPEx) al CC al PCR din 17 decembrie 1989","1989-12-17","RO",4118,1,""],
+  ["T0","PRM-1989-monitorul-oficial-nr1-22dec","Monitorul Oficial al României nr. 1 din 22 decembrie 1989 — Comunicatul către țară al CFSN","1989-12-22","RO",1343,1,"https://ro.wikisource.org/wiki/Monitorul_Oficial_al_Rom%C3%A2niei_nr._1/1989"],
+  ["T0","PRM-1989-monitorul-oficial-nr2-25dec","Monitorul Oficial al României nr. 2 din 25 decembrie 1989 (încetarea focului, predarea armelor, MApN)","1989-12-25","RO",967,1,"https://ro.wikisource.org/wiki/Monitorul_Oficial_al_Rom%C3%A2niei_nr._2/1989"],
+  ["T0","PRM-1989-proces-targoviste-25dec","Stenograma procesului Tribunalului Militar Excepțional de la Târgoviște (25 decembrie 1989)","1989-12-25","RO",7660,1,"https://ro.wikisource.org/wiki/Stenograma_procesului_Ceau%C8%99escu"],
+  ["T0","PRM-1989-teleconferinta-17dec","Teleconferința lui Nicolae Ceaușescu din 17 decembrie 1989 (transcriere corectată după audio)","1989-12-17","RO",2290,1,""],
+  ["T0","PRM-1989-wikisource-10-20dec","Documente primare 10–20 dec. 1989 (Ordin MApN 17 dec., Proclamația FDR, Teleconferința & Cuvântarea 20 dec.)","1989-12","RO",3673,1,"https://ro.wikisource.org/wiki/Revolu%C8%9Bia_rom%C3%A2n%C4%83_din_1989"],
+  ["T1","PRM-1989-sri-fond-11408-vol1","Fond Documentar SRI (Declasificat 22.12.2022) — Dosar 11408, Vol. 1 (general & absența UM 0544)","1989/1991","RO",7979,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol1.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol2","Fond Documentar SRI — Dosar 11408, Vol. 2 (rapoarte județene Alba–Gorj, incl. Galați & Dolj, 485 p. OCR)","1989/1991","RO",102313,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol2.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol3","Fond Documentar SRI — Dosar 11408, Vol. 3 (rapoarte județene Harghita–Vrancea, incl. Sălaj/Mineu, 424 p.)","1989/1991","RO",86797,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol3.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol4","Fond Documentar SRI — Dosar 11408, Vol. 4 (note Caraș-Severin/Reșița, Dispecerat MI & frontieră)","1989/1992","RO",4070,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol4.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol5-tvr","Fond Documentar SRI — Dosar 11408, Vol. 5 (comunicări USLA/DSS către TVR și presa locală, 22–27 dec.)","1989/1991","RO",8981,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol5.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol6","Fond Documentar SRI — Dosar 11408, Vol. 6 (note informative și situații operative dec. 1989)","1989/1991","RO",6497,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol6.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol7-unitatea-R","Fond Documentar SRI — Dosar 11408, Vol. 7 (Unitatea Specială „R”, interceptări radio & Prahova/Gorj/Tulcea/Brăila)","1989/1991","RO",11284,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol7.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol8","Fond Documentar SRI — Dosar 11408, Vol. 8 (rapoarte și sinteze informative județene)","1989/1991","RO",7090,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol8.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol9-efective-dss","Fond Documentar SRI — Dosar 11408, Vol. 9 (tabele efective & victime DSS 22.12.1989 + sinteze energetice T0)","1989/1991","RO",26955,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol9.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol10","Fond Documentar SRI — Dosar 11408, Vol. 10 (evidențe frontieră / cetățeni străini dec. 1989)","1989/1991","RO",11448,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol10.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol11","Fond Documentar SRI — Dosar 11408, Vol. 11 (rapoarte operative centrale și județene)","1989/1991","RO",13155,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol11.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol12-dss-1-21dec","Fond Documentar SRI — Dosar 11408, Vol. 12 (activitatea unităților DSS în 1–21 dec. 1989, incl. Dâmbovița)","1989/1991","RO",14044,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol12.pdf"],
+  ["T1","PRM-1989-sri-fond-11408-vol13","Fond Documentar SRI — Dosar 11408, Vol. 13 (rapoarte județene, incl. Harghita/Covasna & distrugeri arhive)","1989/1991","RO",9477,1,"https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol13.pdf"],
+  ["T2","ARH-1989-uk-fcdo-british-eyes","UK FCDO Historians: Romanian Revolution through British Eyes","1989-12","EN",4440,0,"https://www.gov.uk/government/organisations/foreign-commonwealth-development-office"],
+  ["T2","DOS-1999-csj-sentinta9-timisoara","Curtea Supremă de Justiție, Sentința nr. 9/1999 (Dosar 2955/1998 — Lotul Timișoara: Stănculescu & Chițac)","1999-07","RO",8231,1,"https://www.procesulcomunismului.com/marturii/fonduri/mmioc/curteasup/docs/0300cupr.htm"],
+  ["T2","OFF-1994-comisia-senatoriala-part1","Senatul României, Raportul Comisiei Senatoriale „Decembrie 1989” — Partea I (Context intern și internațional)","1994","RO",10020,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-part2-media","Raportul Comisiei Senatoriale — Partea II (Rolul mass-mediei internaționale)","1994","RO",4398,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-part3-timisoara","Raportul Comisiei Senatoriale — Partea III (Timișoara)","1994","RO",26642,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-part4-bucuresti","Raportul Comisiei Senatoriale — Partea IV (București)","1994","RO",54270,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-part5-cluj","Raportul Comisiei Senatoriale — Partea V (Cluj-Napoca)","1994","RO",27717,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-part6-sibiu","Raportul Comisiei Senatoriale — Partea VI (Sibiu)","1994","RO",13136,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-part7-national","Raportul Comisiei Senatoriale — Partea VII (Nivel național: Arad, Brăila, Brașov, Constanța, Dolj, Reșița, Turda)","1994","RO",46237,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-part8-extern","Raportul Comisiei Senatoriale — Partea VIII (Diversiune și servicii externe)","1994","RO",38670,1,""],
+  ["T2","OFF-1994-comisia-senatoriala-opinii-separate","Raportul Comisiei Senatoriale — Opinii separate (concluzii minoritare și anexe)","1994","RO",86410,1,""],
+  ["T3","OFF-2006-comisia-tismaneanu-raport","Comisia Prezidențială pentru Analiza Dictaturii Comuniste din România (Raport Final, secț. Decembrie 1989)","2006-12","RO",418830,1,""],
+  ["T3","DOS-2009-cedo-agache-tg-secuiesc","Hotărârea CEDO — Agache și alții c. României (Târgu Secuiesc, trad. oficială CSM/IER)","2009-10","RO",6802,1,"https://hudoc.echr.coe.int/eng?i=001-123265"],
+  ["T3","DOS-2009-cedo-sandru-timisoara","Hotărârea CEDO — Șandru și alții c. României (Timișoara, trad. oficială CSM/IER)","2009-12","RO",6563,1,"https://hudoc.echr.coe.int/eng?i=001-123654"],
+  ["T3","DOS-2011-cedo-lapusan-cluj","Arrêt CEDH — Affaire Lăpușan et autres c. Roumanie (Cluj-Napoca, original oficial HUDOC)","2011-03","FR",6965,1,"https://hudoc.echr.coe.int/eng?i=001-103780"],
+  ["T3","DOS-2011-cedo-asociatia-21-decembrie","Hotărârea CEDO — Asociația „21 Decembrie 1989” și alții c. României (incl. balistica Brașov, CSM/IER)","2011-05","RO",19309,1,"https://hudoc.echr.coe.int/eng?i=001-123039"],
+  ["T3","DOS-2016-cedo-elena-apostol","ECtHR Judgment — Elena Apostol and Others v. Romania (HUDOC)","2016-02","EN",4459,1,"https://hudoc.echr.coe.int/eng?i=001-160863"],
+  ["T3","DOS-2016-cedo-ecaterina-mirea","ECtHR Judgment — Ecaterina Mirea and Others v. Romania (HUDOC)","2016-04","EN",5626,1,"https://hudoc.echr.coe.int/eng?i=001-161984"],
+  ["T3","OFF-2019-parchet-militar-rechizitoriu","Secția Parchetelor Militare (PÎCCJ), Rechizitoriul din Dosarul Revoluției nr. 11/P/2014 (42 județe post-22 dec.)","2019-04","RO",55759,1,""]
+];
+let bibFilter = 'ALL';
+function setBibFilter(f, btn) {
+  bibFilter = f;
+  document.querySelectorAll('#bib-chips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderBib();
+}
+function renderBib() {
+  const q = norm((document.getElementById('bib-search') || {}).value || '');
+  const rows = BIB.filter(r => (bibFilter === 'ALL' || r[0] === bibFilter) && (!q || norm(r[1] + ' ' + r[2] + ' ' + r[3]).includes(q)));
+  const col = {T0:'t-blue', T1:'t-ochre', T2:'t-blue', T3:'t-green'};
+  document.getElementById('bib-tbody').innerHTML = rows.map(r => {
+    const acts = [];
+    if (r[6]) {
+      acts.push(`<a class="src-ref" href="${REPO_TXT_BASE}${r[1]}.txt" target="_blank">Text .txt &#8599;</a>`);
+      if (r[7]) acts.push(`<a class="src-orig" href="${r[7]}" target="_blank">Original &#8599;</a>`);
+    } else if (r[7]) {
+      acts.push(`<a class="src-ext" href="${r[7]}" target="_blank" title="Arhivă externă: link direct la sursa oficială">Arhivă externă &#8599;</a>`);
+    }
+    return `<tr>
+      <td><span class="tag ${col[r[0]]}">${r[0]}</span></td>
+      <td class="mono" style="font-size:11.5px;">${r[1]}</td>
+      <td>${r[2]}</td>
+      <td style="white-space:nowrap;">${r[3]}</td>
+      <td>${r[4]}</td>
+      <td class="num"><strong>${r[5].toLocaleString('ro-RO')}</strong></td>
+      <td><span class="src-actions">${acts.join('')}</span></td>
+    </tr>`;
+  }).join('');
+}
+renderAbbr();
+renderBib();
+</script>
+</body>
+</html>

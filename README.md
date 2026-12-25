@@ -127,7 +127,7 @@ python3 scripturi/generate_pillar3_figures.py
 
 | Director / Fișier | Conținut |
 |---|---|
-| `bucuresti.html` | Modul separat interactiv **Anatomia Bucureștiului (`480` morți)** — tabel interactiv `31` obiective MApN, curba TVR, `4` focare, audit `N=40 vs N=41` |
+| `index.html`, `pilon1.html`–`pilon3.html`, `bucuresti.html`, `metodologie.html`, `anexe.html`, `assets/` | Portal static multi-pagină oglindit 1-la-1 cu PDF-ul (Sinteză & Cuprins, Pilon I, Pilon II, Modulul București, Pilon III cu 5 ipoteze individuale, Metodologie & tabel 42 județe, Anexe 51 abrevieri & 42 surse) |
 | `working-paper/` | *Working Paper v3.1* (PDF 36 pagini A4 + Markdown: 11 ipoteze în 3 piloni + Modulul București, casete „Pe scurt”, 14 planșe, Metodologie explicită, Anexe A–B) |
 | `texte/` | Cele `38` de documente oficiale complete (`.txt`, ~7,77 MB — incl. OCR complet `13/13` vol. SRI, Senat `1994`, Parchet `2019`, `6` hotărâri CEDO, CSJ `1999`, Tismăneanu) + `README.md` cu linkurile directe ale celor `4` arhive externe |
 | `figuri/` | Cele `14` planșe editoriale la 300 DPI (`PNG`, `CC BY 4.0`, 1 planșă dedicată per capitol: `Figura 1`–`Figura 13`, incl. `2A`/`2B`) |
