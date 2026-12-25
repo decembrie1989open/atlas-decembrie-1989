@@ -1114,6 +1114,37 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
 }
 
+/* Clickable 2x2 Pillar Preview Cards on Index Hero */
+.pillar-preview-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 0;
+}
+a.pp-col {
+  display: block;
+  text-decoration: none;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--oxford);
+  border-radius: 3px;
+  padding: 10px 12px;
+  color: var(--ink-2);
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+}
+a.pp-col:hover {
+  border-color: var(--ink);
+  background: var(--stone);
+  transform: translateY(-1px);
+}
+a.pp-col.p2 { border-left-color: var(--forest); }
+a.pp-col.pbuc { border-left-color: var(--burgundy); }
+a.pp-col.pbuc strong { color: var(--burgundy); }
+a.pp-col.p3 { border-left-color: var(--petrol); }
+@media (max-width: 780px) {
+  .pillar-preview-4 { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 1120px) {
   .toc-grid, .resource-grid { grid-template-columns: 1fr; }
 }
