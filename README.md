@@ -6,7 +6,7 @@
 > **DOI permanent (Zenodo / CERN):** [https://doi.org/10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)  
 > **Site interactiv (11 ipoteze în 3 piloni, 11 planșe 300 DPI, 42 județe, diagrame corpus & metodologie):** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)  
 > **Modul Special — Anatomia Bucureștiului (`480` morți, `31` obiective MApN, curba TVR):** [decembrie1989open.github.io/atlas-decembrie-1989/bucuresti.html](https://decembrie1989open.github.io/atlas-decembrie-1989/bucuresti.html)  
-> **Working Paper v3.1 complet (PDF, 20 pagini A4 — 11 ipoteze în 3 piloni + Modulul București, casete introductive „Pe scurt”, 11 planșe, Metodologie explicită, Anexe A–B):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf)  
+> **Working Paper v3.1 complet (PDF, 32 pagini A4 — 11 ipoteze în 3 piloni + Modulul București, casete introductive „Pe scurt”, 11 planșe, Metodologie explicită, Anexe A–B):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf)  
 > **Corpus texte oficiale (`38` documente `.txt` ~7,77 MB):** [texte/](texte/)  
 > **Date cantitative (`42` județe, CSV):** [date/dataset_42_judete_1989.csv](date/dataset_42_judete_1989.csv)  
 > **Contact evaluatori istorici & cercetători:** `decembrie1989.open@gmail.com`  
@@ -122,7 +122,7 @@ python3 scripturi/generate_pillar3_figures.py
 | Director / Fișier | Conținut |
 |---|---|
 | `bucuresti.html` | Modul separat interactiv **Anatomia Bucureștiului (`480` morți)** — tabel interactiv `31` obiective MApN, curba TVR, `4` focare, audit `N=40 vs N=41` |
-| `working-paper/` | *Working Paper v3.1* (PDF 20 pagini A4 + Markdown: 11 ipoteze în 3 piloni + Modulul București, casete „Pe scurt”, 11 planșe, Metodologie explicită, Anexe A–B) |
+| `working-paper/` | *Working Paper v3.1* (PDF 32 pagini A4 + Markdown: 11 ipoteze în 3 piloni + Modulul București, casete „Pe scurt”, 11 planșe, Metodologie explicită, Anexe A–B) |
 | `texte/` | Cele `38` de documente oficiale complete (`.txt`, ~7,77 MB — incl. OCR complet `13/13` vol. SRI, Senat `1994`, Parchet `2019`, `6` hotărâri CEDO, CSJ `1999`, Tismăneanu) + `README.md` cu linkurile directe ale celor `4` arhive externe |
 | `figuri/` | Cele `11` planșe editoriale la 300 DPI (`PNG`, `CC BY 4.0`, incl. `fig9` București și `fig10`–`fig11` Pilonul III) |
 | `ipoteze/` | Cele `18` fișe detaliate (`HIP-003`, `005`, `007`, `010`–`013`, `016`–`020`, `022`–`024`, `027`–`029`) cu protocolul celor 5 filtre și `160` ancore verbatim publice (`0` erori) |
