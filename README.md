@@ -4,9 +4,9 @@
 
 > **Decembrie 1989 · Open Data** — proiect independent de analiză de text și date publice (open-data și open-code).  
 > **DOI permanent (Zenodo / CERN):** [https://doi.org/10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)  
-> **Site interactiv (11 ipoteze în 3 piloni, 11 planșe 300 DPI, 42 județe, diagrame corpus & metodologie):** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)  
+> **Site interactiv (11 ipoteze în 3 piloni, 14 planșe 300 DPI, 42 județe, diagrame corpus & metodologie):** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)  
 > **Modul Special — Anatomia Bucureștiului (`480` morți, `31` obiective MApN, curba TVR):** [decembrie1989open.github.io/atlas-decembrie-1989/bucuresti.html](https://decembrie1989open.github.io/atlas-decembrie-1989/bucuresti.html)  
-> **Working Paper v3.1 complet (PDF, 33 pagini A4 — 11 ipoteze în 3 piloni + Modulul București, casete introductive „Pe scurt”, 11 planșe, Metodologie explicită, Anexe A–B):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf)  
+> **Working Paper v3.1 complet (PDF, 36 pagini A4 — 11 ipoteze în 3 piloni + Modulul București, casete introductive „Pe scurt”, 14 planșe, Metodologie explicită, Anexe A–B):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf)  
 > **Corpus texte oficiale (`38` documente `.txt` ~7,77 MB):** [texte/](texte/)  
 > **Date cantitative (`42` județe, CSV):** [date/dataset_42_judete_1989.csv](date/dataset_42_judete_1989.csv)  
 > **Contact evaluatori istorici & cercetători:** `decembrie1989.open@gmail.com`  
@@ -79,22 +79,28 @@ Acest studiu testează **unsprezece ipoteze verificabile și infirmabile** pe un
 - *7-gram text-reuse fingerprinting* reproductibil prin `scripturi/analyze_pillar2_pillar3.py` demonstrează filiația liniară **`SRI (1991–92) → Senat (1994) → Parchet (2019)`** (`1.201` cuvinte copiate `SRI → Senat`; **`2.451` cuvinte în `104` pasaje `Senat → Parchet 2019`**, deși Rechizitoriul citează formal Senatul doar de `4` ori; `0` pasaje directe `SRI → Parchet`).
 - **Amprentă filogenetică condiționată pe blocurile alfabetice:** `OFF-2019` (`L1290–1914`) clonează exact aceleași **`4` inversiuni non-alfabetice** în ordinea a `14` orașe provinciale ca `OFF-1994 Partea VII` (**`p_cond = 1 / 432 = 0,00231`**, respingând modelul nul uniform `1/14!`). În contrast, **Raportul Tismăneanu (`418.830` cuv.) are `0` cuvinte narative comune** cu restul corpusului.
 
+![Figura 8 — Pilonul III: Arborele copierii ascunse SRI → Senat → Parchet 2019 (HIP-027)](figuri/fig10_arbore_copiere_hip027.png)
+
 #### VIII. Selecția biologică a vinovaților (`ρ = +0,040` / fără GDPR `+0,167`) și unghiul mort militar `OFF-2006` ([HIP-022](ipoteze/HIP-022-asimetria-memoriei-judiciare-si-sri-vol8.md))
 - Ponderea descriptivă a celor `3` inculpați supraviețuitori (`Iliescu, Voican, Rus`) sare de `4,24×` (`11,9% → 50,5%`) pentru că `6/9` decidenți muriseră deja; chiar excluzând complet toți cei `7` actori mascați GDPR (`N = 19`), corelația rămâne extrem de slabă (`ρ = +0,167`). Anonimizarea GDPR este aplicată asimetric (`gl. Mircea Mocanu` mascat `L3309`, dar numit în clar în dispozitiv `L5534`; `gl. Gușă` absent complet din dispozitiv). În `OFF-2006`, **`13/23` comandanți militari-cheie au `0` mențiuni**.
 
-![Figura 8 — Pilonul III: Arborele copierii ascunse (HIP-027) și selecția biologică a vinovaților (HIP-022)](figuri/fig10_arbore_copiere_si_selectie_biologica.png)
+![Figura 9 — Pilonul III: Selecția biologică a vinovaților Senat 1994 vs. Parchet 2019 (HIP-022)](figuri/fig11_selectie_biologica_hip022.png)
 
 #### IX. Asincronia de `29–58` ore și efectul conjugat întuneric–TVR ([HIP-028](ipoteze/HIP-028-asincronia-declansarii-focului-si-comutatorul-intunericului.md))
 - Debutul focului terestru F2 în cele `14` orașe datate documentar se dispersează pe **`28,75 – 57,75` ore** (`Sibiu 22 dec. 12:15` → `Brăila 23 dec. 17:00` → `Caransebeș 24/25 dec.`), cu zero undă geografică (`ρ = −0,175` față de București), dar concentrare nocturnă suprapusă cu valul TVR: **`13/14 (92,9%)` după apus (`p_2s = 0,0237`, `p_1s = 0,0139`; sensibilitate `N=12`: `p_1s = 0,0307`)** și scântei accidentale documentate la Arad (`23:00`) și Brașov (`02:30`).
 
+![Figura 10 — Pilonul III: Asincronia debutului focului terestru pe 14 orașe (HIP-028)](figuri/fig12_asincronie_intuneric_hip028.png)
+
 #### X. Semnătura balistică a războiului fără adversar organizat ([HIP-029](ipoteze/HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md))
 - Triadǎ diagnostică: **`~12.600.000` cartușe** + `53` rachete AA + `78` ieșiri aeriene → **`14.617` cartușe/mort F2** (`~10.417`/mort la Otopeni, `4.535` la Brașov, `6/40.940` la Cluj-Napoca GP → `0` morți), rată de conversie **`0 / >1.000` teroriști dovediți (`0,00%`)** și **`0` simulatoare de foc prezentate fizic** după `30` de ani (singurele structuri dotate în 1989 erau cele `4` batalioane MApN, nu DSS).
+
+![Figura 11 — Pilonul III: Semnătura balistică fără adversar organizat (HIP-029)](figuri/fig13_semnatura_balistica_hip029.png)
 
 #### XI. Orbirea cibernetică live a dictaturii (`1–19 dec.`) și dublul control negativ ([HIP-023](ipoteze/HIP-023-dubla-contabilitate-colaps-energetic-alimentar-vol9-11.md) + [HIP-024](ipoteze/HIP-024-revolta-invizibila-ardere-arhive-contraspionaj-vol10-12-13.md))
 - Notele zilnice `T0` ale Direcției Economice (`UM 0617`, `SRI Vol. 9 L2750–2780`) documentează **falsificarea tehnică live a terminalelor video din cabinetele Guvernului** (`+780 MW` cărbune fictiv, `550 MW` hidro neaprobat ascuns) pentru a masca un colaps fizic sever (`70 → 50` zile rezervă hidro, `35` ore păcură la Brazi pe `12 dec.`, `651` uzine oprite; necesită control longitudinal `1987–1988`).
 - **Dublu control negativ:** arderea arhivelor DSS pe `22 dec.` (`N = 8` județe) este decuplată de violența F2 (`p_mean = 0,4804`, `p_rank = 0,5616`), iar Contraspionajul `T0` (`SRI Vol. 10`, `1–17 dec.`) consemnează **`0` rețele sovietice**.
 
-![Figura 9 — Pilonul III: Asincronia debutului focului (HIP-028), semnătura balistică (HIP-029) și orbirea cibernetică T0 (HIP-023)](figuri/fig11_asincronie_intuneric_balistica_si_colaps.png)
+![Figura 12 — Pilonul III: Orbirea cibernetică live T0 și dublul control negativ (HIP-023 + HIP-024)](figuri/fig14_orbire_cibernetica_hip023.png)
 
 ---
 
@@ -110,7 +116,7 @@ python3 scripturi/analyze_pillar2_pillar3.py
 # 3. Verifică automat toate cele 160 de ancore verbatim publice (152 interne + 8 externe, 0 erori):
 python3 scripturi/audit_corpus.py
 
-# 4. Regenerează toate cele 11 planșe editoriale la 300 DPI (necesită Pillow / PIL):
+# 4. Regenerează toate cele 14 planșe editoriale la 300 DPI (necesită Pillow / PIL):
 python3 scripturi/generate_macro_figures.py
 python3 scripturi/generate_pillar3_figures.py
 ```
@@ -122,9 +128,9 @@ python3 scripturi/generate_pillar3_figures.py
 | Director / Fișier | Conținut |
 |---|---|
 | `bucuresti.html` | Modul separat interactiv **Anatomia Bucureștiului (`480` morți)** — tabel interactiv `31` obiective MApN, curba TVR, `4` focare, audit `N=40 vs N=41` |
-| `working-paper/` | *Working Paper v3.1* (PDF 33 pagini A4 + Markdown: 11 ipoteze în 3 piloni + Modulul București, casete „Pe scurt”, 11 planșe, Metodologie explicită, Anexe A–B) |
+| `working-paper/` | *Working Paper v3.1* (PDF 36 pagini A4 + Markdown: 11 ipoteze în 3 piloni + Modulul București, casete „Pe scurt”, 14 planșe, Metodologie explicită, Anexe A–B) |
 | `texte/` | Cele `38` de documente oficiale complete (`.txt`, ~7,77 MB — incl. OCR complet `13/13` vol. SRI, Senat `1994`, Parchet `2019`, `6` hotărâri CEDO, CSJ `1999`, Tismăneanu) + `README.md` cu linkurile directe ale celor `4` arhive externe |
-| `figuri/` | Cele `11` planșe editoriale la 300 DPI (`PNG`, `CC BY 4.0`, incl. `fig9` București și `fig10`–`fig11` Pilonul III) |
+| `figuri/` | Cele `14` planșe editoriale la 300 DPI (`PNG`, `CC BY 4.0`, 1 planșă dedicată per capitol: `Figura 1`–`Figura 13`, incl. `2A`/`2B`) |
 | `ipoteze/` | Cele `18` fișe detaliate (`HIP-003`, `005`, `007`, `010`–`013`, `016`–`020`, `022`–`024`, `027`–`029`) cu protocolul celor 5 filtre și `160` ancore verbatim publice (`0` erori) |
 | `date/` | `dataset_42_judete_1989.csv`, `dataset_bucuresti_dispozitiv_1989.csv` (`31` obiective MApN), geometria `rou_adm1.geojson` și `ATRIBUIRE_SI_SURSE.md` |
 | `scripturi/` | `analyze_macro_hypotheses.py`, `analyze_pillar2_pillar3.py`, `audit_corpus.py`, `generate_macro_figures.py`, `generate_pillar3_figures.py` (`MIT`) |

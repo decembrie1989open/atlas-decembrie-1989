@@ -6,7 +6,7 @@
 <meta name="description" content="Working Paper v3.1: Unsprezece ipoteze structurale și computaționale despre Decembrie 1989 (3 piloni + Modulul București) — 42 surse publice (1,2M cuvinte, 74,2% non-SRI), 38 texte oficiale, 160 ancore verbatim (0 erori) și cod Python reproductibil."/>
 <meta name="author" content="Decembrie 1989 · Open Data"/>
 <meta property="og:title" content="Atlasul cantitativ și computațional al Decembrie 1989 — Working Paper v3.1"/>
-<meta property="og:description" content="Unsprezece ipoteze testabile în trei piloni + Modulul București (80,6% ancore publice non-SRI, 11 planșe 300 DPI, 38 texte oficiale, 42 județe și scripturi reproductibile Pilonii I–III)."/>
+<meta property="og:description" content="Unsprezece ipoteze testabile în trei piloni + Modulul București (80,6% ancore publice non-SRI, 14 planșe 300 DPI, 38 texte oficiale, 42 județe și scripturi reproductibile Pilonii I–III)."/>
 <meta property="og:image" content="https://decembrie1989open.github.io/atlas-decembrie-1989/figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png"/>
 <meta property="og:type" content="article"/>
 <title>Atlasul Decembrie 1989 — Working Paper v3.1 (11 ipoteze în 3 piloni)</title>
@@ -1008,7 +1008,7 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       <a href="#presa">Citare</a>
       <a class="nav-cta" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">
         <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        PDF v3.1 (33 p.)
+        PDF v3.1 (36 p.)
       </a>
     </div>
   </div>
@@ -1045,7 +1045,7 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       <div class="cta-row">
         <a class="btn btn-primary" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">
           <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Descarcă Working Paper v3.1 (PDF, 33 pag.)
+          Descarcă Working Paper v3.1 (PDF, 36 pag.)
         </a>
         <a class="btn" href="#hip-027" style="border-color:var(--petrol); color:var(--petrol);">
           Pilonul III (nou în v3.1) &#8595;
@@ -1076,8 +1076,11 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
           <button class="plate-tab" onclick="setHeroPlate(4, this)">IV · URSS</button>
           <button class="plate-tab" onclick="setHeroPlate(5, this)">V · CEDO</button>
           <button class="plate-tab" onclick="setHeroPlate(6, this)">VI · NLP</button>
-          <button class="plate-tab" onclick="setHeroPlate(7, this)" style="color:var(--petrol);">VII–VIII · Copiere</button>
-          <button class="plate-tab" onclick="setHeroPlate(8, this)" style="color:var(--petrol);">IX–XI · Balistică</button>
+          <button class="plate-tab" onclick="setHeroPlate(7, this)" style="color:var(--petrol);">VII · Copiere</button>
+          <button class="plate-tab" onclick="setHeroPlate(8, this)" style="color:var(--petrol);">VIII · Actori</button>
+          <button class="plate-tab" onclick="setHeroPlate(9, this)" style="color:var(--petrol);">IX · Noapte</button>
+          <button class="plate-tab" onclick="setHeroPlate(10, this)" style="color:var(--petrol);">X · Balistică</button>
+          <button class="plate-tab" onclick="setHeroPlate(11, this)" style="color:var(--petrol);">XI · Ecrane T0</button>
         </div>
         <button class="plate-zoom" onclick="openLightboxByIdx(heroPlateIdx)">
           <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
@@ -1497,12 +1500,16 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
   <div class="spread">
     <div class="spread-fig">
       <figure class="fig-frame">
-        <img src="figuri/fig10_arbore_copiere_si_selectie_biologica.png" alt="Figura 8 — Arborele copierii ascunse (HIP-027) și selecția biologică a vinovaților Senat 1994 vs. Parchet 2019 (HIP-022)" onclick="openLightboxByIdx(7)"/>
+        <div class="subfig-bar">
+          <button id="btn-p3a-8" class="fig-btn active" onclick="setP3A(7)">Fig. 8 · Arborele copierii (HIP-027)</button>
+          <button id="btn-p3a-9" class="fig-btn" onclick="setP3A(8)">Fig. 9 · Selecția biologică &amp; GDPR (HIP-022)</button>
+        </div>
+        <img id="img-p3a" src="figuri/fig10_arbore_copiere_hip027.png" alt="Figura 8 — Arborele copierii ascunse SRI → Senat → Parchet 2019 și cele 4 inversiuni alfabetice (HIP-027)" onclick="openLightboxByIdx(p3aCurIdx)"/>
         <figcaption>
-          <span><strong>Figura 8</strong> — 7-gram text-reuse fingerprinting pe 42 de documente (p_cond = 1/432 pe blocuri alfabetice) și decuplarea actorilor (ρ = +0,040; fără 7 GDPR: +0,167).</span>
+          <span id="cap-p3a"><strong>Figura 8</strong> — Filiația textuală SRI → Senat → Parchet 2019 (2.451 cuvinte, p_cond = 1/432) și izolarea Raportului Tismăneanu (0 cuvinte narative comune).</span>
           <span class="fig-btns">
-            <button class="fig-btn" onclick="openLightboxByIdx(7)">Mărește</button>
-            <a class="fig-btn" href="figuri/fig10_arbore_copiere_si_selectie_biologica.png" target="_blank">PNG 300 DPI</a>
+            <button class="fig-btn" onclick="openLightboxByIdx(p3aCurIdx)">Mărește</button>
+            <a id="dl-p3a" class="fig-btn" href="figuri/fig10_arbore_copiere_hip027.png" target="_blank">PNG 300 DPI</a>
           </span>
         </figcaption>
       </figure>
@@ -1545,12 +1552,17 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
   <div class="spread reverse">
     <div class="spread-fig">
       <figure class="fig-frame">
-        <img src="figuri/fig11_asincronie_intuneric_balistica_si_colaps.png" alt="Figura 9 — Asincronia debutului focului (HIP-028), semnătura balistică (HIP-029) și orbirea cibernetică T0 (HIP-023)" onclick="openLightboxByIdx(8)"/>
+        <div class="subfig-bar">
+          <button id="btn-p3b-10" class="fig-btn active" onclick="setP3B(9)">Fig. 10 · Asincronia 29–58h (HIP-028)</button>
+          <button id="btn-p3b-11" class="fig-btn" onclick="setP3B(10)">Fig. 11 · Balistica (HIP-029)</button>
+          <button id="btn-p3b-12" class="fig-btn" onclick="setP3B(11)">Fig. 12 · Ecrane T0 &amp; Arhive (HIP-023/024)</button>
+        </div>
+        <img id="img-p3b" src="figuri/fig12_asincronie_intuneric_hip028.png" alt="Figura 10 — Asincronia debutului focului terestru pe 14 orașe (HIP-028)" onclick="openLightboxByIdx(p3bCurIdx)"/>
         <figcaption>
-          <span><strong>Figura 9</strong> — Cronologia pe 14 orașe (p_2s = 0,0237 binomial; N=12: p_1s = 0,031), auditul balistic național (12,6 mil. cartușe) și falsificarea ecranelor Guvernului (SRI Vol. 9).</span>
+          <span id="cap-p3b"><strong>Figura 10</strong> — Cronologia primului foc terestru pe 14 orașe (13/14 după apus, p_2s = 0,0237; N=12: p_1s = 0,031) și secvența 22 → 23 dec.</span>
           <span class="fig-btns">
-            <button class="fig-btn" onclick="openLightboxByIdx(8)">Mărește</button>
-            <a class="fig-btn" href="figuri/fig11_asincronie_intuneric_balistica_si_colaps.png" target="_blank">PNG 300 DPI</a>
+            <button class="fig-btn" onclick="openLightboxByIdx(p3bCurIdx)">Mărește</button>
+            <a id="dl-p3b" class="fig-btn" href="figuri/fig12_asincronie_intuneric_hip028.png" target="_blank">PNG 300 DPI</a>
           </span>
         </figcaption>
       </figure>
@@ -1633,7 +1645,7 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       <div class="kicker">Secțiunea 15 &amp; Anexe A–B &nbsp;·&nbsp; Metodologie explicită și analiza corpusului</div>
       <h2 class="serif">Cum au fost extrase și verificate cele 11 ipoteze: corpusul, aportul surselor și metoda</h2>
     </div>
-    <a class="band-link" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">Secțiunea 15 integrală în PDF (33 p.) &#8599;</a>
+    <a class="band-link" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">Secțiunea 15 integrală în PDF (36 p.) &#8599;</a>
   </div>
 
   <!-- 3-PANEL VISUAL CORPUS & CONTRIBUTION ANALYTICS DASHBOARD -->
@@ -1784,7 +1796,7 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
   </div>
 
   <div class="tab-bar" id="metod-tabs">
-    <button class="tab-btn active" data-tab="t-arch" onclick="openTab('t-arch', this)">1. Arhitectură &amp; Figura 10</button>
+    <button class="tab-btn active" data-tab="t-arch" onclick="openTab('t-arch', this)">1. Arhitectură &amp; Figura 13</button>
     <button class="tab-btn" data-tab="t-sources" onclick="openTab('t-sources', this)">2. Surse: 74,2% volum / 80,6% ancore non-SRI</button>
     <button class="tab-btn" data-tab="t-stats" onclick="openTab('t-stats', this)">3. Statistică &amp; Metode Pilon II–III</button>
     <button class="tab-btn" data-tab="t-filter5" onclick="openTab('t-filter5', this)">4. Filtrul 5 &amp; validitate</button>
@@ -1795,11 +1807,11 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
   <!-- TAB 1 -->
   <div id="t-arch" class="tab-panel active">
     <figure class="fig-frame" style="margin-bottom:20px;">
-      <img src="figuri/fig5_metodologie_pipeline.png" alt="Figura 10 — Arhitectura metodologică v3.1: Modelul Abducție asistată de LLM + Verificare Deterministă pe 3 piloni" onclick="openLightboxByIdx(9)"/>
+      <img src="figuri/fig5_metodologie_pipeline.png" alt="Figura 13 — Arhitectura metodologică v3.1: Modelul Abducție asistată de LLM + Verificare Deterministă pe 3 piloni" onclick="openLightboxByIdx(12)"/>
       <figcaption>
-        <span><strong>Figura 10</strong> — Pipeline-ul în 5 etape și separația strictă a rolurilor (Om / LLM / Cod determinist) în Working Paper v3.1.</span>
+        <span><strong>Figura 13</strong> — Pipeline-ul în 5 etape și separația strictă a rolurilor (Om / LLM / Cod determinist) în Working Paper v3.1.</span>
         <span class="fig-btns">
-          <button class="fig-btn" onclick="openLightboxByIdx(9)">Mărește</button>
+          <button class="fig-btn" onclick="openLightboxByIdx(12)">Mărește</button>
           <a class="fig-btn" href="figuri/fig5_metodologie_pipeline.png" target="_blank">PNG 300 DPI</a>
         </span>
       </figcaption>
@@ -1815,7 +1827,7 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       </div>
       <div class="m-card">
         <h3>3. Rolul codului determinist (Python / SQLite)</h3>
-        <p>Indexare SQLite FTS5 stratificată T0–T3, audit verbatim linie cu linie (<code>audit_corpus.py</code>: 152 ancore interne / 160 totale, <strong>0 erori</strong>), 20.000 permutări (<code>seed=42</code>), 7-gram text-reuse și generare reproductibilă a celor 11 planșe.</p>
+        <p>Indexare SQLite FTS5 stratificată T0–T3, audit verbatim linie cu linie (<code>audit_corpus.py</code>: 152 ancore interne / 160 totale, <strong>0 erori</strong>), 20.000 permutări (<code>seed=42</code>), 7-gram text-reuse și generare reproductibilă a celor 14 planșe.</p>
       </div>
     </div>
   </div>
@@ -1997,7 +2009,7 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
         <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         Citare recomandată și preluare în presă (CC BY 4.0)
       </h3>
-      <p>Cele <strong>11 planșe la 300 DPI</strong>, textul și tabelele CSV pot fi preluate gratuit în articole, studii și materiale editoriale cu menționarea sursei:</p>
+      <p>Cele <strong>14 planșe la 300 DPI</strong>, textul și tabelele CSV pot fi preluate gratuit în articole, studii și materiale editoriale cu menționarea sursei:</p>
       <div id="cite-text" class="cite-block mono">Decembrie 1989 · Open Data (2026). Unsprezece ipoteze structurale și computaționale despre Decembrie 1989 (+ Modulul București) — Working Paper v3.1. Zenodo. https://doi.org/10.5281/zenodo.25481446</div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
         <button class="copy-btn" onclick="copyText('cite-text', this)">
@@ -2036,7 +2048,7 @@ python3 scripturi/audit_corpus.py</div>
       Licență <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a> (text/date/planșe) &amp; MIT (cod) · Texte oficiale: Legea 8/1996 art. 9 · Hartă: geoBoundaries ADM1
     </div>
     <div>
-      <a href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">PDF v3.1 (33 p.)</a> &nbsp;·&nbsp;
+      <a href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">PDF v3.1 (36 p.)</a> &nbsp;·&nbsp;
       <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank">Zenodo DOI</a> &nbsp;·&nbsp;
       <a href="https://github.com/decembrie1989open/atlas-decembrie-1989" target="_blank">GitHub</a> &nbsp;·&nbsp;
       <a href="mailto:decembrie1989.open@gmail.com">decembrie1989.open@gmail.com</a>
@@ -2058,7 +2070,7 @@ python3 scripturi/audit_corpus.py</div>
 </div>
 
 <script>
-/* All 10 Figures on index.html ordered sequentially for Working Paper v3.1 (+ Fig 7 on bucuresti.html) */
+/* All 13 Figures on index.html ordered sequentially for Working Paper v3.1 (+ Fig 7 on bucuresti.html = 14 plates) */
 const FIGURES = [
   {src:"figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png", cap:"Figura 1 — Anatomia păcii: Perechi-Oglindă, Matricea C1–C4 și impactul C2 = 72,0% (HIP-019)"},
   {src:"figuri/fig3_doua_revolutii_decuplate_hip018.png", cap:"Figura 2A — Cele două revoluții decuplate: Faza 1 vs. Faza 2 (Pearson r = 0,126 — HIP-018)"},
@@ -2067,11 +2079,43 @@ const FIGURES = [
   {src:"figuri/fig6_audit_pista_sovietica_v2.png", cap:"Figura 4 — Auditul pe 4 niveluri al pistei sovietice: Malta, Moscova (24 dec.), inflația 0→40.000 și frontiera URSS (HIP-012+010+005)"},
   {src:"figuri/fig7_audit_matematic_si_cedo_v2.png", cap:"Figura 5 — Auditul matematic al bilanțurilor oficiale (1989–2019) și blocajul judiciar în 6 hotărâri CEDO (HIP-011+013)"},
   {src:"figuri/fig8_audit_nlp_terorist_20dec_v2.png", cap:"Figura 6 — Audit NLP/lexical: Genetica cuvântului terorist și inversiunea în <2 ore din 20 dec. 1989 (HIP-003)"},
-  {src:"figuri/fig10_arbore_copiere_si_selectie_biologica.png", cap:"Figura 8 — Pilonul III: Arborele copierii ascunse (p_cond = 1/432, HIP-027) și selecția biologică a vinovaților (ρ = +0,040; fără GDPR +0,167, HIP-022)"},
-  {src:"figuri/fig11_asincronie_intuneric_balistica_si_colaps.png", cap:"Figura 9 — Pilonul III: Asincronia debutului focului (13/14 după apus, p_2s = 0,0237, HIP-028), semnătura balistică (HIP-029) și orbirea live T0 (HIP-023)"},
-  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 10 — Arhitectura metodologică v3.1: Abducție asistată de LLM + Verificare Deterministă pe 3 piloni (Secț. 15)"}
+  {src:"figuri/fig10_arbore_copiere_hip027.png", cap:"Figura 8 — Pilonul III (Cap. 9): Arborele copierii ascunse SRI → Senat → Parchet 2019 și cele 4 inversiuni alfabetice (p_cond = 1/432, HIP-027)"},
+  {src:"figuri/fig11_selectie_biologica_hip022.png", cap:"Figura 9 — Pilonul III (Cap. 10): Selecția biologică a vinovaților Senat 1994 vs. Parchet 2019 (ρ = +0,040; fără GDPR +0,167, HIP-022)"},
+  {src:"figuri/fig12_asincronie_intuneric_hip028.png", cap:"Figura 10 — Pilonul III (Cap. 11): Asincronia debutului focului terestru pe 14 orașe (13/14 după apus, p_2s = 0,0237, HIP-028)"},
+  {src:"figuri/fig13_semnatura_balistica_hip029.png", cap:"Figura 11 — Pilonul III (Cap. 12): Triada balistică fără adversar organizat (14.617 cartușe/mort, 0 teroriști, 0 simulatoare, HIP-029)"},
+  {src:"figuri/fig14_orbire_cibernetica_hip023.png", cap:"Figura 12 — Pilonul III (Cap. 13): Orbirea cibernetică live T0 (+780 MW ecrane Guvern, 35h Brazi) și dublul control negativ (HIP-023+024)"},
+  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 13 — Arhitectura metodologică v3.1: Abducție asistată de LLM + Verificare Deterministă pe 3 piloni (Secț. 15)"}
 ];
-let lbIdx = 0, heroPlateIdx = 0, fig2CurIdx = 1;
+let lbIdx = 0, heroPlateIdx = 0, fig2CurIdx = 1, p3aCurIdx = 7, p3bCurIdx = 9;
+
+function setP3A(idx) {
+  p3aCurIdx = idx;
+  const f = FIGURES[idx];
+  document.getElementById('img-p3a').src = f.src;
+  document.getElementById('img-p3a').alt = f.cap;
+  document.getElementById('dl-p3a').href = f.src;
+  document.getElementById('cap-p3a').innerHTML = idx === 7
+    ? '<strong>Figura 8</strong> — Filiația textuală SRI → Senat → Parchet 2019 (2.451 cuvinte, p_cond = 1/432) și izolarea Raportului Tismăneanu (0 cuvinte narative comune).'
+    : '<strong>Figura 9</strong> — Selecția biologică a actorilor Senat 1994 vs. Parchet 2019 (ρ = +0,040; fără 7 GDPR: +0,167) și unghiul mort militar Tismăneanu (13/23 = 0×).';
+  document.getElementById('btn-p3a-8').classList.toggle('active', idx === 7);
+  document.getElementById('btn-p3a-9').classList.toggle('active', idx === 8);
+}
+function setP3B(idx) {
+  p3bCurIdx = idx;
+  const f = FIGURES[idx];
+  document.getElementById('img-p3b').src = f.src;
+  document.getElementById('img-p3b').alt = f.cap;
+  document.getElementById('dl-p3b').href = f.src;
+  const caps = {
+    9:  '<strong>Figura 10</strong> — Cronologia primului foc terestru pe 14 orașe (13/14 după apus, p_2s = 0,0237; N=12: p_1s = 0,031) și secvența 22 → 23 dec.',
+    10: '<strong>Figura 11</strong> — Triada balistică fără adversar organizat: ~12,6 mil. cartușe (14.617/mort), Brașov 87,6% vs. 0,35% MI, 0 teroriști, 0 simulatoare.',
+    11: '<strong>Figura 12</strong> — Falsificarea live a terminalelor video guvernamentale (+780 MW, 35h Brazi, 651 uzine) și dublul control negativ (arhive p_mean = 0,48; Vol. 10 = 0 URSS).'
+  };
+  document.getElementById('cap-p3b').innerHTML = caps[idx];
+  document.getElementById('btn-p3b-10').classList.toggle('active', idx === 9);
+  document.getElementById('btn-p3b-11').classList.toggle('active', idx === 10);
+  document.getElementById('btn-p3b-12').classList.toggle('active', idx === 11);
+}
 
 function setHeroPlate(idx, btn) {
   heroPlateIdx = idx;

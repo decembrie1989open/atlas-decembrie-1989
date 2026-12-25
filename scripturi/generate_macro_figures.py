@@ -12,8 +12,8 @@ pentru Working Paper v3.0 — 11 ipoteze în 3 piloni (+ Modulul București):
   FIGURA 5   -> fig7_audit_matematic_si_cedo_v2.png             (HIP-011 + HIP-013)
   FIGURA 6   -> fig8_audit_nlp_terorist_20dec_v2.png            (HIP-003)
   FIGURA 7   -> fig9_anatomia_bucurestiului_480_hip020.png      (Modul Special București)
-  FIGURA 10  -> fig5_metodologie_pipeline.png                   (Secțiunea 15 — Metodologie v3.0)
-  (FIGURA 8 & FIGURA 9 -> scripturi/generate_pillar3_figures.py — Pilonul III)
+  FIGURA 13  -> fig5_metodologie_pipeline.png                   (Secțiunea 15 — Metodologie v3.1)
+  (FIGURA 8 – FIGURA 12 -> scripturi/generate_pillar3_figures.py — 5 planșe dedicate Pilonul III)
 
 Surse geometrice: geoBoundaries ROU ADM1 (CC BY 4.0) — date/rou_adm1.geojson
 Rulare:
@@ -956,13 +956,13 @@ def make_fig4():
 
 
 # ==============================================================================
-# FIGURA 10 -> fig5_metodologie_pipeline.png (Arhitectura metodologică v3.0)
+# FIGURA 13 -> fig5_metodologie_pipeline.png (Arhitectura metodologică v3.1)
 # ==============================================================================
 def make_fig5():
     W, H = 1860, 880
     img, d, top = editorial_canvas(
         W, H,
-        "FIGURA 10  ·  SECȚIUNEA 15  ·  METODOLOGIE EXPLICITĂ (v3.1)",
+        "FIGURA 13  ·  SECȚIUNEA 15  ·  METODOLOGIE EXPLICITĂ (v3.1)",
         "Arhitectura „Abducție asistată de LLM + Verificare Deterministă”",
         "Separarea strictă între generarea de ipoteze (LLM), controlul critic uman și verificarea reproductibilă pe 3 piloni (FTS5, 7-gram, audit verbatim 0 erori)",
         accent=OXFORD,

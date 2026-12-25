@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Generate 2 publication-grade 300 DPI editorial plates (2x Lanczos supersampling, #FAF9F6 paper)
-for Working Paper v3.1 — Pilonul III (Decembrie 1989):
-  - fig10_arbore_copiere_si_selectie_biologica.png (Tests A + HIP-022)
-  - fig11_asincronie_intuneric_balistica_si_colaps.png (Tests B + C + HIP-023)
+"""Generate 5 dedicated publication-grade 300 DPI editorial plates (2x Lanczos supersampling, #FAF9F6 paper)
+for Working Paper v3.1 — Pilonul III (1 dedicated plate per chapter, 1-to-1 correspondence):
+  - FIGURA 8  -> fig10_arbore_copiere_hip027.png          (Cap. 9  · Ipoteza VII  · HIP-027)
+  - FIGURA 9  -> fig11_selectie_biologica_hip022.png      (Cap. 10 · Ipoteza VIII · HIP-022)
+  - FIGURA 10 -> fig12_asincronie_intuneric_hip028.png    (Cap. 11 · Ipoteza IX   · HIP-028)
+  - FIGURA 11 -> fig13_semnatura_balistica_hip029.png     (Cap. 12 · Ipoteza X    · HIP-029)
+  - FIGURA 12 -> fig14_orbire_cibernetica_hip023.png      (Cap. 13 · Ipoteza XI   · HIP-023 + HIP-024)
 """
 import pathlib
 from PIL import Image, ImageDraw, ImageFont
@@ -77,14 +80,9 @@ def rect(d, x0, y0, x1, y1, fill=None, outline=None, width=1.0, radius=0):
 def txt(d, x, y, s, font, fill=INK, anchor="la"):
     d.text((x*S, y*S), s, font=font, fill=fill, anchor=anchor)
 
-def arrow_h(d, x0, y, x1, color=OXFORD, width=2.4):
-    line(d, x0, y, x1 - 7, y, color, width)
-    pts = [(x1*S, y*S), ((x1-9)*S, (y-5)*S), ((x1-9)*S, (y+5)*S)]
-    d.polygon(pts, fill=color)
-
 def arrow_v(d, x, y0, y1, color=OXFORD, width=2.4):
     line(d, x, y0, x, y1 - 7, color, width)
-    pts = [(x*S, y1*S), ((x-5)*S, (y1-9)*S), ((x+5)*S, (y1-9)*S)]
+    pts = [(x*S, y1*S), ((x-5.5)*S, (y1-10)*S), ((x+5.5)*S, (y1-10)*S)]
     d.polygon(pts, fill=color)
 
 def save_plate(im, name):
@@ -95,369 +93,546 @@ def save_plate(im, name):
 
 def header(d, W, kicker, title, subtitle):
     line(d, M, 24, W - M, 24, INK, 2.2)
-    txt(d, M, 34, kicker, FB(11.5), BURG)
-    txt(d, M, 54, title, FD(22), INK)
-    txt(d, M, 84, subtitle, FR(12.2), INK2)
+    txt(d, M, 34, kicker, FB(11.5), PETROL)
+    txt(d, M, 54, title, FD(21.5), INK)
+    txt(d, M, 84, subtitle, FR(12.0), INK2)
     line(d, M, 108, W - M, 108, RULE, 1.0)
 
 def footer(d, W, H, note):
     line(d, M, H - 36, W - M, H - 36, RULE, 1.0)
-    txt(d, M, H - 24, note, FI(10.2), MUTED)
-    txt(d, W - M, H - 24, "Decembrie 1989 · Open Data · Working Paper v3.1", FMR(9.6), MUTED, anchor="ra")
+    txt(d, M, H - 24, note, FI(10.0), MUTED)
+    txt(d, W - M, H - 24, "Decembrie 1989 · Open Data · Working Paper v3.1", FMR(9.5), MUTED, anchor="ra")
 
 
 # ==============================================================================
-# PLATE A1: Arborele copierii ascunse (Test A) + Selecția biologică (HIP-022)
+# FIGURA 8 — Cap. 9 · Ipoteza VII (HIP-027): Arborele copierii ascunse
 # ==============================================================================
-def make_fig10():
-    W, H = 1440, 760
+def make_fig8_hip027():
+    W, H = 1440, 680
     im = Image.new("RGB", (W*S, H*S), PAPER)
     d = ImageDraw.Draw(im)
 
     header(
         d, W,
-        "FIGURA 8 · PILONUL III · IPOTEZELE VII–VIII (HIP-027 & HIP-022)",
-        "Filiația textuală a rapoartelor de stat și selecția biologică a vinovaților",
-        "7-gram text-reuse fingerprinting pe 1.221.222 token-uri (42 documente) și distribuția normalizată a 26 actori-cheie (1994–2019)"
+        "FIGURA 8  ·  PILONUL III  ·  IPOTEZA VII (HIP-027)",
+        "„Arborele copierii ascunse” între cele 4 mari arhive oficiale ale statului",
+        "7-gram text-reuse fingerprinting pe 1.221.222 token-uri (42 documente) și probabilitatea condiționată a celor 4 inversiuni alfabetice"
     )
 
-    # Vertical split
-    split_x = 740
-    line(d, split_x, 122, split_x, H - 50, RULE, 1.0)
+    split_x = 800
+    line(d, split_x, 122, split_x, H - 48, RULE, 1.0)
 
-    # ---- LEFT PANEL: Phylogenetic Text-Reuse Tree ----
-    lx, lw = M, split_x - M - 26
-    txt(d, lx, 124, "A. Arborele copierii ascunse între instituții (Test A)", FSB(14.5), OXFORD)
-    txt(d, lx, 146, "Perechi din instituții distincte · pasaje continue ≥ 12 cuvinte · p_cond = 1 / 432 (0,0023)", FR(11.0), MUTED)
+    # LEFT: Phylogenetic pipeline SRI -> Senat -> Parchet
+    lx = M
+    txt(d, lx, 124, "A. Filiația liniară SRI – Senat – Parchet 2019 (pasaje de min. 12 cuv.)", FSB(14.0), OXFORD)
+    bx0, bx1 = lx, 756
+    ax = lx + 128
 
-    # Nodes (Top -> Bottom pipeline on left; Tismăneanu silo on right side of left panel)
-    bx0, bx1 = lx + 4, lx + 436
-    # Node 1: T1 SRI
-    rect(d, bx0, 178, bx1, 254, fill=OXFORD_SOFT, outline=OXFORD, width=1.6, radius=6)
-    txt(d, bx0 + 14, 190, "T1 · ARHIVA SRI FOND 11408 (1991–1992)", FB(11.8), OXFORD)
-    txt(d, bx0 + 14, 211, "13 volume declasificate (Vol. 1–13) · note județene", FR(11.0), INK2)
-    txt(d, bx0 + 14, 230, "Sursă-mamă pentru dezinformare / radio (Vol. 4, 7)", FI(10.5), MUTED)
+    rect(d, bx0, 160, bx1, 236, fill=OXFORD_SOFT, outline=OXFORD, width=1.6, radius=6)
+    txt(d, bx0 + 18, 172, "T1 · ARHIVA SRI FOND 11408 (1991–1992)", FB(12.4), OXFORD)
+    txt(d, bx0 + 18, 194, "13 volume declasificate (Vol. 1–13 · 310.090 cuvinte) · note județene și sinteze informative", FR(11.2), INK2)
+    txt(d, bx0 + 18, 213, "Sursă-mamă pentru episoadele de dezinformare / radio (Vol. 4 Caraș-Severin, Vol. 7 Prahova)", FI(10.6), MUTED)
 
-    # Arrow 1 -> 2
-    ax = bx0 + 108
-    arrow_v(d, ax, 254, 326, BURG, 3.0)
-    rect(d, ax + 12, 266, bx1 + 38, 314, fill=BURG_SOFT, outline=BURG, width=1.0, radius=4)
-    txt(d, ax + 20, 274, "1.201 cuvinte copiate (44 pasaje · 748 7-grame)", FB(10.3), BURG)
-    txt(d, ax + 20, 293, "1.067 cuv. Vol. 7 → P. VIII; caveat eliminat (Vol. 4)", FR(9.8), INK2)
+    arrow_v(d, ax, 236, 314, BURG, 3.2)
+    rect(d, ax + 18, 248, bx1, 302, fill=BURG_SOFT, outline=BURG, width=1.2, radius=5)
+    txt(d, ax + 30, 257, "1.201 cuvinte copiate verbatim (44 pasaje · 748 7-grame comune)", FB(11.2), BURG)
+    txt(d, ax + 30, 277, "1.067 cuv. din SRI Vol. 7 → Senat Partea VIII (L71–100); avertisment lipsă probe eliminat (Vol. 4)", FR(10.4), INK2)
 
-    # Node 2: T2 SENAT
-    rect(d, bx0, 328, bx1, 412, fill=WHITE, outline=INK, width=1.8, radius=6)
-    txt(d, bx0 + 14, 340, "T2 · RAPORTUL SENATULUI (1994)", FB(12.2), INK)
-    txt(d, bx0 + 14, 362, "9 părți + Opinii separate (~290.000 cuvinte)", FR(11.0), INK2)
-    txt(d, bx0 + 14, 382, "Nod intermediar central · ordine proprie a 14 orașe (P. VII)", FI(10.5), MUTED)
+    rect(d, bx0, 316, bx1, 396, fill=WHITE, outline=INK, width=1.9, radius=6)
+    txt(d, bx0 + 18, 328, "T2 · RAPORTUL COMISIEI SENATORIALE (1994)", FB(12.6), INK)
+    txt(d, bx0 + 18, 351, "9 părți + Opinii separate (~290.000 cuvinte) — nod intermediar central al canonului oficial", FR(11.2), INK2)
+    txt(d, bx0 + 18, 371, "Stabilește ordinea cvasi-alfabetică a celor 14 orașe provinciale cu 4 inversiuni distincte (Partea VII)", FI(10.6), MUTED)
 
-    # Arrow 2 -> 3
-    arrow_v(d, ax, 412, 496, BURG, 4.2)
-    rect(d, ax + 12, 422, bx1 + 48, 486, fill=BURG_SOFT, outline=BURG, width=1.4, radius=4)
-    txt(d, ax + 20, 430, "2.451 cuvinte copiate (104 pasaje · 1.692 7-grame)", FB(10.4), BURG)
-    txt(d, ax + 20, 449, "Proză editorială necitită ca citat (P. I L234–235, Cluj, Craiova)", FR(9.7), INK2)
-    txt(d, ax + 20, 466, "+ 4 inversiuni alfabetice identice pe 14 orașe (p_cond = 1/432)", FB(9.5), OXFORD)
+    arrow_v(d, ax, 396, 488, BURG, 4.4)
+    rect(d, ax + 18, 408, bx1, 476, fill=BURG_SOFT, outline=BURG, width=1.5, radius=5)
+    txt(d, ax + 30, 417, "2.451 cuvinte copiate verbatim (104 pasaje · 1.692 7-grame comune)", FB(11.4), BURG)
+    txt(d, ax + 30, 437, "Proză editorială preluată fără ghilimele și fără citare (P. I L234–235, P. V Cluj, P. VII Craiova)", FR(10.4), INK2)
+    txt(d, ax + 30, 455, "+ exact aceleași 4 inversiuni non-alfabetice pe 14 orașe provinciale (p_cond = 1 / 432 = 0,00231)", FB(10.2), OXFORD)
 
-    # Node 3: T3 PARCHET 2019
-    rect(d, bx0, 498, bx1, 578, fill=PETROL_SOFT, outline=PETROL, width=1.8, radius=6)
-    txt(d, bx0 + 14, 510, "T3 · RECHIZITORIUL PARCHETULUI MILITAR (2019)", FB(11.8), PETROL)
-    txt(d, bx0 + 14, 532, "Dosar 11/P/2014 · citează formal Senatul doar de 4 ori", FR(11.0), INK2)
-    txt(d, bx0 + 14, 552, "Copiere directă din T1 SRI: 0 pasaje ≥ 12 cuvinte", FB(10.5), FOREST)
+    rect(d, bx0, 490, bx1, 574, fill=PETROL_SOFT, outline=PETROL, width=1.9, radius=6)
+    txt(d, bx0 + 18, 502, "T3 · RECHIZITORIUL PARCHETULUI MILITAR 11/P/2014 (2019)", FB(12.4), PETROL)
+    txt(d, bx0 + 18, 525, "Citează formal Senatul doar de 4 ori (L189, L665, L691, L1027), dar moștenește scheletul provincial", FR(11.2), INK2)
+    txt(d, bx0 + 18, 545, "Copiere directă T1 SRI → T3 Parchet 2019: 0 pasaje ≥ 12 cuvinte (filiație filtrată prin Senat 1994)", FB(10.8), FOREST)
 
-    # Silo box on right of left panel: Tismăneanu 2006
-    sx0, sx1 = bx1 + 56, split_x - 20
-    rect(d, sx0, 178, sx1, 412, fill=STONE, outline=RULE_STRONG, width=1.4, radius=6)
-    txt(d, (sx0+sx1)//2, 196, "T2 · RAPORTUL", FB(11.4), INK, anchor="ma")
-    txt(d, (sx0+sx1)//2, 213, "TISMĂNEANU (2006)", FB(11.4), INK, anchor="ma")
-    line(d, sx0 + 16, 234, sx1 - 16, 234, RULE, 1.0)
-    txt(d, (sx0+sx1)//2, 248, "418.830 cuvinte", FMB(11.5), OXFORD, anchor="ma")
-    txt(d, (sx0+sx1)//2, 274, "0", FD(36), BURG, anchor="ma")
-    txt(d, (sx0+sx1)//2, 322, "cuvinte narative", FB(10.8), BURG, anchor="ma")
-    txt(d, (sx0+sx1)//2, 338, "comune cu cele 41", FB(10.8), BURG, anchor="ma")
-    txt(d, (sx0+sx1)//2, 354, "surse operaționale", FB(10.8), BURG, anchor="ma")
-    txt(d, (sx0+sx1)//2, 382, "(doar art. 357 C.p. + 1 titlu)", FI(9.6), MUTED, anchor="ma")
+    rect(d, bx0, 592, bx1, 632, fill=OCHRE_SOFT, outline=OCHRE, width=1.1, radius=4)
+    txt(d, bx0 + 14, 605, "Alternativă testabilă (infirmare): descendență comună din Sinteza Parchetelor Militare (1990–1994) — confirmă tot lipsa independenței.", FI(10.3), INK)
 
-    # Summary callout under Left Panel
-    rect(d, lx, 602, split_x - 24, 694, fill=OCHRE_SOFT, outline=OCHRE, width=1.2, radius=5)
-    txt(d, lx + 14, 613, "CONCLUZIE FILOGENETICĂ (p_cond = 1 / 432 = 0,00231 · BLOCURI ALFABETICE):", FB(10.6), OCHRE)
-    txt(d, lx + 14, 634, "Senatul (1994) și Parchetul (2019) NU sunt două coroborări independente pe faptele", FR(11.0), INK)
-    txt(d, lx + 14, 652, "din provincie: Rechizitoriul a moștenit scheletul redacțional al Raportului Senatorial,", FR(11.0), INK)
-    txt(d, lx + 14, 670, "schimbând în același timp complet lista vinovaților (Spearman ρ = +0,040, dreapta).", FR(11.0), INK)
-
-    # ---- RIGHT PANEL: Biological Selection of Defendants (HIP-022) ----
+    # RIGHT TOP: Tismăneanu 2006 isolated silo
     rx = split_x + 28
     rw = W - M - rx
-    txt(d, rx, 124, "B. Decuplarea actorilor: Senat 1994 vs. Parchet 2019 (HIP-022)", FSB(14.5), OXFORD)
-    txt(d, rx, 146, "Pondere (%) din mențiunile nominale (N = 26 actori-cheie) · Spearman ρ = +0,040", FR(11.2), MUTED)
+    txt(d, rx, 124, "B. Silozul izolat Tismăneanu & Cele 4 inversiuni", FSB(14.0), OXFORD)
 
-    # Legend
-    rect(d, rx, 174, rx + 14, 186, fill=OXFORD)
-    txt(d, rx + 20, 173, "Senat 1994 (N = 1.326)", FB(10.5), OXFORD)
-    rect(d, rx + 185, 174, rx + 199, 186, fill=BURG)
-    txt(d, rx + 205, 173, "Parchet Militar 2019 (N = 376, nominal)", FB(10.5), BURG)
+    rect(d, rx, 160, W - M, 314, fill=STONE, outline=RULE_STRONG, width=1.5, radius=6)
+    txt(d, rx + 20, 174, "T2 · RAPORTUL COMISIEI PREZIDENȚIALE TISMĂNEANU (2006)", FB(11.6), INK)
+    txt(d, rx + 20, 195, "418.830 cuvinte (cel mai mare document din corpus)", FR(10.8), OXFORD)
+    line(d, rx + 20, 218, W - M - 20, 218, RULE, 1.0)
+    txt(d, rx + 24, 232, "0", FD(42), BURG)
+    txt(d, rx + 76, 234, "cuvinte narative comune cu cele 41 de surse operaționale", FB(11.8), BURG)
+    txt(d, rx + 76, 256, "Singurele 2 potriviri (34 cuv.): definiția art. 357 C.p. (19 cuv.) + titlu de carte (15 cuv.).", FR(10.3), INK2)
+    txt(d, rx + 76, 276, "Reconstituire istorică-politică complet decuplată de arhivele militare/judiciare.", FI(10.1), MUTED)
 
-    # Paired horizontal bars for top diagnostic actors
-    # (label, senat_pct, parchet_pct, tag, tism_cnt)
-    data = [
-        ("Ion Iliescu *",           8.07, 35.11, "INCULPAT (viu)",     "Tism: 50"),
-        ("Gelu Voican *",           2.87,  9.04, "INCULPAT (viu)",     "Tism: 0"),
-        ("gl. Iosif Rus *",         0.98,  6.38, "INCULPAT (viu)",     "Tism: 0"),
-        ("gl. Nicolae Militaru",    5.20, 10.11, "Clasat (deces '97)", "Tism: 0"),
-        ("gl. Nicolae Eftimescu",   1.66,  5.05, "Clasat (deces '06)", "Tism: 0"),
-        ("gl. Vasile Milea",       17.50,  5.32, "Clasat (deces '89)", "Tism: 0"),
-        ("gl. Ștefan Gușă",        12.07,  0.53, "ABSENT dispozitiv",  "Tism: 0"),
-        ("gl. Victor Stănculescu",  7.24,  0.00, "Mascat (...) '16",   "Tism: 1"),
-        ("gl. Constantin Nuță",     6.26,  0.00, "Deces '89",          "Tism: 0"),
-        ("lt.col. Aurel Dragomir",  2.79,  0.00, "Mascat (...)",       "Tism: 0"),
+    # RIGHT BOTTOM: Conditional block-alphabetical probability diagram (p_cond = 1/432)
+    rect(d, rx, 332, W - M, 632, fill=WHITE, outline=OXFORD, width=1.5, radius=6)
+    txt(d, rx + 20, 346, "Amprenta filogenetică condiționată pe blocuri alfabetice (OFF-1994 P. VII × OFF-2019)", FB(11.4), OXFORD)
+    txt(d, rx + 20, 366, "Model nul uniform (1/14!) respins ca nerealist; probabilitate condiționată exactă pe 4 blocuri:", FR(10.3), MUTED)
+
+    blocks = [
+        ("Blocul B  (3! = 6)",   "Brăila → Buzău → Brașov",               "Buzău înainte de Brașov"),
+        ("Blocul C  (3! = 6)",   "Constanța → Caransebeș → Craiova",      "Constanța înainte de Caransebeș"),
+        ("Blocul H/L (2! = 2)",  "Lugoj → Hunedoara",                     "Lugoj înainte de Hunedoara"),
+        ("Blocul T  (3! = 6)",   "Turda → Târgu-Mureș → Târgoviște",      "Turda înainte de Tg.-Mureș / Târgoviște"),
     ]
-    bar_x0 = rx + 178
-    bar_max_w = rw - 178 - 118
+    by = 394
+    for bl, seq, inv in blocks:
+        rect(d, rx + 18, by, W - M - 18, by + 40, fill=STONE, outline=RULE, width=0.8, radius=4)
+        txt(d, rx + 28, by + 6, bl, FMB(10.0), OXFORD)
+        txt(d, rx + 188, by + 6, seq, FB(10.5), BURG)
+        txt(d, rx + 188, by + 22, f"inversiune clonată identic: {inv}", FI(9.6), INK2)
+        by += 46
+
+    rect(d, rx + 18, 582, W - M - 18, 620, fill=OXFORD_SOFT, outline=OXFORD, width=1.1, radius=4)
+    txt(d, (rx + W - M)//2, 594, "p_cond = 1 / (3! × 3! × 2! × 3!) = 1 / 432 = 0,00231  (1 / 864 cu bloc A liber)", FMB(9.4), OXFORD, anchor="ma")
+
+    footer(d, W, H, "Surse: 42 documente publice (1.221.222 token-uri): SRI Fond 11408 (Vol. 1–13), OFF-1994 (Senat), OFF-2006 (Tismăneanu), OFF-2019 (Rechizitoriu 11/P/2014). Script: analyze_pillar2_pillar3.py.")
+    save_plate(im, "fig10_arbore_copiere_hip027.png")
+
+
+# ==============================================================================
+# FIGURA 9 — Cap. 10 · Ipoteza VIII (HIP-022): Selecția biologică & GDPR
+# ==============================================================================
+def make_fig9_hip022():
+    W, H = 1440, 680
+    im = Image.new("RGB", (W*S, H*S), PAPER)
+    d = ImageDraw.Draw(im)
+
+    header(
+        d, W,
+        "FIGURA 9  ·  PILONUL III  ·  IPOTEZA VIII (HIP-022)",
+        "Selecția biologică a vinovaților (1994–2019), anonimizarea GDPR și unghiul mort Tismăneanu",
+        "Pondere (%) din mențiunile nominale pe N = 26 actori-cheie în Senat 1994 (N = 1.326), Parchet 2019 (N = 376) și Raportul Tismăneanu (2006)"
+    )
+
+    split_x = 960
+    line(d, split_x, 122, split_x, H - 48, RULE, 1.0)
+
+    # LEFT: Wide paired horizontal bar chart
+    lx = M
+    txt(d, lx, 124, "A. Decuplarea profilului actorilor-cheie: Senat 1994 vs. Parchet Militar 2019", FSB(14.0), OXFORD)
+    rect(d, lx, 154, lx + 16, 166, fill=OXFORD)
+    txt(d, lx + 22, 152, "Senat 1994 (N = 1.326 mențiuni)", FB(10.8), OXFORD)
+    rect(d, lx + 275, 154, lx + 291, 166, fill=BURG)
+    txt(d, lx + 297, 152, "Parchet Militar 2019 (N = 376 nominale)", FB(10.8), BURG)
+    rect(d, lx + 595, 154, lx + 611, 166, fill=BURG_SOFT, outline=BURG, width=1.0)
+    txt(d, lx + 617, 152, "Cei 3 inculpați trimiși în judecată (în viață)", FB(10.4), BURG)
+
+    data = [
+        ("Ion Iliescu *",           8.07, 35.11, "INCULPAT (viu)",      "OFF-2006: 50×"),
+        ("Gelu Voican *",           2.87,  9.04, "INCULPAT (viu)",      "OFF-2006: 0×"),
+        ("gl. Iosif Rus *",         0.98,  6.38, "INCULPAT (viu)",      "OFF-2006: 0×"),
+        ("gl. Nicolae Militaru",    5.20, 10.11, "Clasat · deces '97",  "OFF-2006: 0×"),
+        ("gl. Nicolae Eftimescu",   1.66,  5.05, "Clasat · deces '06",  "OFF-2006: 0×"),
+        ("gl. Vasile Milea",       17.50,  5.32, "Clasat · deces '89",  "OFF-2006: 0×"),
+        ("gl. Ștefan Gușă",        12.07,  0.53, "ABSENT dispozitiv",   "OFF-2006: 0×"),
+        ("gl. Victor Stănculescu",  7.24,  0.00, "Mascat (...) · '16",  "OFF-2006: 1×"),
+        ("gl. Constantin Nuță",     6.26,  0.00, "Deces 23 dec. '89",   "OFF-2006: 0×"),
+        ("lt.col. Aurel Dragomir",  2.79,  0.00, "Mascat (...)",        "OFF-2006: 0×"),
+    ]
+    bar_x0 = lx + 215
+    bar_max_w = split_x - 28 - bar_x0 - 150
     max_pct = 38.0
-    y = 204
-    row_h = 37
-    # Grid lines
-    for tick in [0, 10, 20, 30]:
+    y = 186
+    row_h = 42
+
+    for tick in [0, 5, 10, 15, 20, 25, 30, 35]:
         gx = bar_x0 + int(bar_max_w * tick / max_pct)
-        line(d, gx, 198, gx, y + len(data)*row_h - 6, RULE, 0.8)
-        txt(d, gx, y + len(data)*row_h + 2, f"{tick}%", FMR(9.5), MUTED, anchor="ma")
+        line(d, gx, 180, gx, y + len(data)*row_h - 6, RULE, 0.8)
+        txt(d, gx, y + len(data)*row_h + 4, f"{tick}%", FMR(9.6), MUTED, anchor="ma")
 
     for name, sp, pp, tag, tism in data:
         is_ind = name.endswith("*")
         if is_ind:
-            rect(d, rx - 4, y - 3, W - M, y + row_h - 6, fill=BURG_SOFT, radius=3)
-        txt(d, rx + 2, y + 3, name.replace(" *", ""), FB(10.8) if is_ind else FR(10.8), BURG if is_ind else INK)
-        txt(d, rx + 2, y + 18, tism, FMR(9.0), BURG if tism == "Tism: 0" else MUTED)
+            rect(d, lx - 4, y - 3, split_x - 22, y + row_h - 7, fill=BURG_SOFT, radius=4)
+        txt(d, lx + 4, y + 3, name.replace(" *", ""), FB(11.4) if is_ind else FR(11.4), BURG if is_ind else INK)
+        txt(d, lx + 4, y + 20, tism, FMR(9.2), BURG if "0×" in tism else MUTED)
         w_s = max(2, int(bar_max_w * sp / max_pct))
         w_p = int(bar_max_w * pp / max_pct)
-        rect(d, bar_x0, y + 2, bar_x0 + w_s, y + 13, fill=OXFORD)
+        rect(d, bar_x0, y + 3, bar_x0 + w_s, y + 15, fill=OXFORD)
         if w_p > 0:
-            rect(d, bar_x0, y + 15, bar_x0 + max(2, w_p), y + 26, fill=BURG)
+            rect(d, bar_x0, y + 17, bar_x0 + max(2, w_p), y + 29, fill=BURG)
         else:
-            txt(d, bar_x0 + 4, y + 15, "0,0%", FMR(9.0), MUTED)
-        # Value labels
-        txt(d, bar_x0 + w_s + 5, y + 1, f"{sp:.1f}%", FMR(9.0), OXFORD)
+            txt(d, bar_x0 + 4, y + 17, "0,0% (nominal)", FMR(9.2), MUTED)
+        txt(d, bar_x0 + w_s + 6, y + 2, f"{sp:.1f}%", FMR(9.6), OXFORD)
         if w_p > 0:
-            txt(d, bar_x0 + max(2, w_p) + 5, y + 14, f"{pp:.1f}%", FMB(9.2), BURG)
-        # Status tag on right
-        txt(d, W - M - 4, y + 9, tag, FB(9.3) if is_ind else FR(9.3), BURG if is_ind else INK2, anchor="ra")
+            txt(d, bar_x0 + max(2, w_p) + 6, y + 16, f"{pp:.1f}%", FMB(9.8), BURG)
+        txt(d, split_x - 28, y + 11, tag, FB(9.8) if is_ind else FR(9.8), BURG if is_ind else INK2, anchor="ra")
         y += row_h
 
-    # KPI summary strip bottom right
-    ky0, ky1 = 602, 694
-    rect(d, rx, ky0, rx + 200, ky1, fill=BURG_SOFT, outline=BURG, width=1.2, radius=5)
-    txt(d, rx + 100, ky0 + 12, "CEI 3 INCULPAȚI VII", FB(9.8), BURG, anchor="ma")
-    txt(d, rx + 100, ky0 + 30, "11,9% → 50,5%", FMB(16.0), BURG, anchor="ma")
-    txt(d, rx + 100, ky0 + 57, "salt descriptiv 4,24×", FMR(9.8), INK2, anchor="ma")
-    txt(d, rx + 100, ky0 + 72, "(3 vii inculpați vs. 6 morți)", FI(9.3), MUTED, anchor="ma")
+    # RIGHT: 4 Stacked Diagnostic KPI Cards
+    rx = split_x + 24
+    rw = W - M - rx
+    txt(d, rx, 124, "B. Diagnostic statistic & GDPR", FSB(14.0), OXFORD)
 
-    rect(d, rx + 212, ky0, rx + 412, ky1, fill=OXFORD_SOFT, outline=OXFORD, width=1.2, radius=5)
-    txt(d, rx + 312, ky0 + 12, "CORELAȚIE RANGURI", FB(9.8), OXFORD, anchor="ma")
-    txt(d, rx + 312, ky0 + 30, "ρ = +0,040", FMB(17.0), OXFORD, anchor="ma")
-    txt(d, rx + 312, ky0 + 57, "fără 7 GDPR: ρ = +0,167", FMR(9.5), INK2, anchor="ma")
-    txt(d, rx + 312, ky0 + 72, "(N=26 · nemascați N=19)", FI(9.3), MUTED, anchor="ma")
+    cards = [
+        ("CONCENTRARE PE CEI 3 INCULPAȚI VII", "11,9% → 50,5%", "Salt descriptiv 4,24× (fără χ² din cauza autocorelării)\n6 din 9 decidenți reținuți cu fapte erau deja decedați.", BURG, BURG_SOFT),
+        ("DECUPLARE & SENSIBILITATE GDPR", "ρ = +0,040  /  +0,167", "Spearman pe toți N = 26 actori: ρ = +0,040\nExcluzând cei 7 mascați GDPR (N = 19): ρ = +0,167.", OXFORD, OXFORD_SOFT),
+        ("UNGHI MORT MILITAR TISMĂNEANU", "13 / 23 = 0×", "Milea, Gușă, Militaru, Eftimescu, Hortopan, Chițac,\nRus, Voican, Trosca, Nuță, Dragomir absenți din OFF-2006.", OCHRE, OCHRE_SOFT),
+        ("ANONIMIZARE ASIMETRICĂ CMS", "4 numiți · 5 mascați", "Gl. Mircea Mocanu: mascat L3309, scăpat în clar L5534!\nGl. Ștefan Gușă (160× Senat): absent complet din dispozitiv.", PETROL, PETROL_SOFT),
+    ]
+    cy = 160
+    ch = 110
+    for k, val, desc, col, bg in cards:
+        rect(d, rx, cy, W - M, cy + ch, fill=bg, outline=col, width=1.3, radius=6)
+        txt(d, rx + 16, cy + 12, k, FB(9.8), col)
+        txt(d, rx + 16, cy + 31, val, FMB(18.5), col)
+        for j, dl in enumerate(desc.split("\n")):
+            txt(d, rx + 16, cy + 63 + j*17, dl, FR(10.0), INK2)
+        cy += ch + 12
 
-    rect(d, rx + 424, ky0, W - M, ky1, fill=STONE, outline=RULE_STRONG, width=1.2, radius=5)
-    txt(d, (rx + 424 + W - M)//2, ky0 + 12, "UNGHI MORT TISMĂNEANU", FB(9.5), INK, anchor="ma")
-    txt(d, (rx + 424 + W - M)//2, ky0 + 30, "13 / 23 = 0×", FMB(16.0), BURG, anchor="ma")
-    txt(d, (rx + 424 + W - M)//2, ky0 + 57, "comandanți militari", FR(9.8), INK2, anchor="ma")
-    txt(d, (rx + 424 + W - M)//2, ky0 + 72, "absenți din OFF-2006", FI(9.5), MUTED, anchor="ma")
-
-    footer(d, W, H, "Surse: 42 documente publice (1.221.222 token-uri): SRI Fond 11408 (Vol. 1–13), OFF-1994 (Senat), OFF-2006 (Tismăneanu), OFF-2019 (Rechizitoriu 11/P/2014), CEDO.")
-    save_plate(im, "fig10_arbore_copiere_si_selectie_biologica.png")
+    footer(d, W, H, "Surse: OFF-1994 (Senat, 10 fișiere), OFF-2019 (Rechizitoriu 11/P/2014, L3301–3315 & dispozitiv L5462–5558), OFF-2006 (Tismăneanu + Anexa Biografică). Script: analyze_pillar2_pillar3.py.")
+    save_plate(im, "fig11_selectie_biologica_hip022.png")
 
 
 # ==============================================================================
-# PLATE A2: Asincronia 29-58h & Întuneric (Test B) + Balistică (Test C) + Orbire (HIP-023)
+# FIGURA 10 — Cap. 11 · Ipoteza IX (HIP-028): Asincronia 29-58h & Întuneric-TVR
 # ==============================================================================
-def make_fig11():
-    W, H = 1440, 790
+def make_fig10_hip028():
+    W, H = 1440, 690
     im = Image.new("RGB", (W*S, H*S), PAPER)
     d = ImageDraw.Draw(im)
 
     header(
         d, W,
-        "FIGURA 9 · PILONUL III · IPOTEZELE IX–XI (HIP-028, HIP-029 & HIP-023)",
-        "Infirmarea „Orei H” coordonate, 14.617 cartușe/mort și falsificarea ecranelor Guvernului",
-        "Analiză crono-spațială pe 14 orașe (22–24 dec.), audit balistic național (12,6 mil. cartușe) și dubla contabilitate energetică T0 (SRI Vol. 9)"
+        "FIGURA 10  ·  PILONUL III  ·  IPOTEZA IX (HIP-028 · 100% NON-SRI)",
+        "Asincronia de 29–58 ore a debutului focului terestru și efectul conjugat întuneric–TVR",
+        "Ora primului foc terestru de Faza 2 pe toate cele 14 orașe cu datare documentată (22–24 dec. 1989) · 13 / 14 după apus (p_2s = 0,0237)"
     )
 
-    split_x = 800
-    line(d, split_x, 122, split_x, H - 50, RULE, 1.0)
+    split_x = 1005
+    line(d, split_x, 122, split_x, H - 48, RULE, 1.0)
 
-    # ---- LEFT PANEL: 13 exact-hour cities onset timeline (22 Dec 10:00 -> 23 Dec 20:00 + Caransebeș inset) ----
     lx = M
-    txt(d, lx, 124, "A. Ora primului foc terestru de Faza 2 (N = 14 orașe · Test B)", FSB(14.2), OXFORD)
-    txt(d, lx, 146, "13 / 14 după apus (p_2s = 0,0237; N=12: p_1s = 0,031) · distanță Buc. ρ = −0,175 (zero undă)", FR(10.6), MUTED)
-
-    # Timeline x-axis: hours since 22 Dec 00:00, from 11.0 (22 Dec 11:00) to 43.0 (23 Dec 19:00)
-    px0, px1 = lx + 128, split_x - 32
-    py0, py1 = 186, 610
-    h_min, h_max = 11.0, 43.0
+    px0, px1 = lx + 148, split_x - 28
+    py0, py1 = 142, 594
+    h_min, h_max = 11.0, 43.5
 
     def hx(h):
         return px0 + (px1 - px0) * (h - h_min) / (h_max - h_min)
 
-    # Shade darkness windows: Night 1 (22 Dec 16:45 = 16.75 to 23 Dec 07:50 = 31.83) and Night 2 (23 Dec 16:45 = 40.75 to 43.0)
+    # Shaded night windows (solstice 16:45 - 07:50)
     rect(d, hx(16.75), py0, hx(31.83), py1, fill=NIGHT_BG)
     rect(d, hx(40.75), py0, px1, py1, fill=NIGHT_BG)
-    txt(d, (hx(16.75)+hx(31.83))/2, py0 + 6, "NOAPTEA 22 / 23 DEC. (întuneric solstițiu: 16:45–07:50)", FB(9.6), OXFORD, anchor="ma")
-    txt(d, hx(13.8), py0 + 6, "ZI 22 DEC.", FB(9.0), OCHRE, anchor="ma")
-    txt(d, hx(36.2), py0 + 6, "ZI 23 DEC.", FB(9.0), OCHRE, anchor="ma")
-    txt(d, (hx(40.75)+px1)/2, py0 + 6, "SEARA", FB(8.8), OXFORD, anchor="ma")
+    txt(d, (hx(16.75)+hx(31.83))/2, py0 + 8, "NOAPTEA 22 / 23 DEC. (întuneric solstițiu: 16:45–07:50)", FB(10.5), OXFORD, anchor="ma")
+    txt(d, hx(13.8), py0 + 8, "ZI 22 DEC.", FB(9.6), OCHRE, anchor="ma")
+    txt(d, hx(36.3), py0 + 8, "ZI 23 DEC.", FB(9.6), OCHRE, anchor="ma")
+    txt(d, (hx(40.75)+px1)/2, py0 + 8, "SEARA", FB(9.4), OXFORD, anchor="ma")
 
-    # Vertical reference markers
-    dashed_v(d, hx(12.13), py0 + 24, py1, MUTED, 1.1)
-    txt(d, hx(12.13) + 3, py1 - 14, "Fuga 12:08", FI(8.8), MUTED)
+    # Key vertical milestones
+    dashed_v(d, hx(12.13), py0 + 28, py1, MUTED, 1.2)
+    txt(d, hx(12.13) + 4, py1 - 16, "Fuga 12:08", FI(9.4), MUTED)
 
-    dashed_v(d, hx(18.50), py0 + 24, py1, OXFORD, 1.3)
-    dashed_v(d, hx(20.50), py0 + 24, py1, BURG, 1.5)
-    txt(d, hx(20.50) + 4, py0 + 24, "Val alarme TVR (20:30)", FB(9.5), BURG)
+    dashed_v(d, hx(20.50), py0 + 28, py1, BURG, 1.8)
+    txt(d, hx(20.50) + 5, py0 + 28, "Val alarme TVR (20:30)", FB(10.0), BURG)
 
-    # X-axis ticks
-    ticks = [(12, "12:00"), (16, "16:00"), (20, "20:00"), (24, "00:00\n23 dec"), (28, "04:00"), (32, "08:00"), (36, "12:00"), (40, "16:00")]
-    line(d, px0, py1, px1, py1, INK, 1.2)
+    # Show 23 Dec 08:30-14:00 M.T.Tc. phone blackout band (HIP-017 sequence clarification!)
+    rect(d, hx(32.5), py0 + 28, hx(38.0), py1, fill=OCHRE_SOFT)
+    dashed_v(d, hx(32.5), py0 + 28, py1, OCHRE, 1.2)
+    txt(d, (hx(32.5)+hx(38.0))/2, py0 + 30, "Tăiere telefoane\nS/TO (HIP-017)", FB(8.8), OCHRE, anchor="ma")
+
+    # X-axis
+    ticks = [(12, "12:00\n22 dec"), (16, "16:00"), (20, "20:00"), (24, "00:00\n23 dec"), (28, "04:00"), (32, "08:00"), (36, "12:00"), (40, "16:00"), (43, "19:00")]
+    line(d, px0, py1, px1, py1, INK, 1.3)
     for th, tlab in ticks:
         xx = hx(th)
-        line(d, xx, py1, xx, py1 + 5, INK, 1.0)
+        line(d, xx, py1, xx, py1 + 5, INK, 1.1)
         for j, part in enumerate(tlab.split("\n")):
-            txt(d, xx, py1 + 8 + j*12, part, FMR(9.2), INK2, anchor="ma")
+            txt(d, xx, py1 + 9 + j*13, part, FMR(9.5), INK2, anchor="ma")
 
-    # Plot 12 cities on 11..43h scale (plus Constanța interval + Caransebeș note)
     cities = [
-        ("Sibiu (215 km)",       12.25, "12:15 · excepție diurnă",               OCHRE, False),
-        ("Hunedoara (293 km)",   18.00, "18:00 · ținte + foc terestru",          OXFORD, True),
-        ("Timișoara (409 km)",   18.25, "~18:15 · la lăsarea întunericului",     OXFORD, True),
-        ("București (0 km)",     18.50, "18:30 · Piața Palatului (+30m MApN)",   OXFORD, True),
-        ("Buzău (98 km)",        19.00, "19:00 · UM 02233 Crâng",                OXFORD, True),
-        ("Reșița (343 km)",      22.00, "22:00 · garnizoană",                    BURG, True),
-        ("Arad (421 km)",        23.00, "23:00 · 1 cartuș cpt. Memetea → 24:00", BURG, True),
-        ("Constanța (203 km)",   23.50, "noaptea 22/23 · tir naval + Eforie",    BURG, True),
-        ("Târgoviște (75 km)",   24.25, "00:15 · UM 01417",                      BURG, True),
-        ("Turda (299 km)",       26.00, "02:00 · ceață densă UM 01291",          BURG, True),
-        ("Brașov (141 km)",      26.50, "02:30 · Dacia albă / I.E. → 03:00",     BURG, True),
-        ("Craiova (183 km)",     29.50, "05:30 · după seara de zvonuri",         BURG, True),
-        ("Brăila (173 km)",      41.00, "17:00 (23 dec., +22,5h!)",              BURG, True),
+        ("Sibiu (215 km)",       12.25, "12:15 · excepție diurnă (Milea → IJMI)",       OCHRE),
+        ("Hunedoara (293 km)",   18.00, "18:00 · ținte luminoase + foc terestru",       OXFORD),
+        ("Timișoara (409 km)",   18.25, "~18:15 · «odată cu lăsarea întunericului»",    OXFORD),
+        ("București (0 km)",     18.50, "18:30 · Piața Palatului (+30 min. MApN)",      OXFORD),
+        ("Buzău (98 km)",        19.00, "19:00 · tiruri UM 02233 Crâng",                OXFORD),
+        ("Reșița (343 km)",      22.00, "22:00 · garnizoană (după val TVR)",            BURG),
+        ("Arad (421 km)",        23.00, "23:00 · 1 cartuș cpt. Memetea → 24:00",        BURG),
+        ("Constanța (203 km)",   23.50, "noaptea 22/23 · tir naval/AA + Eforie",        BURG),
+        ("Târgoviște (75 km)",   24.25, "00:15 · UM 01417",                             BURG),
+        ("Turda (299 km)",       26.00, "02:00 · ceață densă UM 01291",                 BURG),
+        ("Brașov (141 km)",      26.50, "02:30 · Dacia albă / civil I.E. (CEDO L90)",   BURG),
+        ("Craiova (183 km)",     29.50, "05:30 · după noaptea de alarme",               BURG),
+        ("Brăila (173 km)",      41.00, "17:00 (23 dec., +22,5h, exact la apus!)",      BURG),
     ]
-    ry = py0 + 44
-    step_y = 28.5
-    for cname, hr, note, col, is_dark in cities:
+    ry = py0 + 62
+    step_y = 30.2
+    for cname, hr, note, col in cities:
         line(d, px0, ry, px1, ry, RULE, 0.5)
-        txt(d, lx + 2, ry - 6, cname, FB(10.0) if "București" in cname or "Arad" in cname or "Brașov" in cname or "Brăila" in cname else FR(10.0), INK)
+        is_hi = any(k in cname for k in ("București", "Arad", "Brașov", "Brăila", "Sibiu"))
+        txt(d, lx + 2, ry - 7, cname, FB(10.6) if is_hi else FR(10.6), INK)
         cx = hx(hr)
         if cname.startswith("Constanța"):
-            # Interval bar for night 22/23
-            rect(d, hx(21.5), ry - 4, hx(26.0), ry + 4, fill=BURG_SOFT, outline=BURG, width=1.2, radius=3)
-            txt(d, hx(26.0) + 6, ry - 6, note, FR(9.3), INK2)
+            rect(d, hx(21.5), ry - 5, hx(26.0), ry + 5, fill=BURG_SOFT, outline=BURG, width=1.4, radius=3)
+            txt(d, hx(26.0) + 8, ry - 7, note, FR(9.8), INK2)
         else:
-            r = 5.5
-            d.ellipse([(cx-r)*S, (ry-r)*S, (cx+r)*S, (ry+r)*S], fill=col, outline=WHITE, width=sc(1.2))
+            r = 6.2
+            d.ellipse([(cx-r)*S, (ry-r)*S, (cx+r)*S, (ry+r)*S], fill=col, outline=WHITE, width=sc(1.4))
             if hr > 34:
-                txt(d, cx - 9, ry - 6, note, FB(9.5), col, anchor="ra")
+                txt(d, cx - 10, ry - 7, note, FB(9.9), col, anchor="ra")
             else:
-                txt(d, cx + 9, ry - 6, note, FB(9.4) if "Memetea" in note or "Dacia" in note else FR(9.4), col if ("Memetea" in note or "Dacia" in note or "diurnă" in note) else INK2)
+                txt(d, cx + 10, ry - 7, note, FB(9.8) if ("Memetea" in note or "Dacia" in note or "diurnă" in note) else FR(9.8), col if ("Memetea" in note or "Dacia" in note or "diurnă" in note) else INK2)
         ry += step_y
 
-    # Bottom annotation box under timeline
-    rect(d, lx, 646, split_x - 30, 730, fill=STONE, outline=RULE_STRONG, width=1.2, radius=5)
-    txt(d, lx + 14, 656, "DISPERSIE TOTALĂ: 28,75 ORE (57,75 ORE CU CARANSEBEȘ, 24/25 DEC.) · MEDIANĂ: 22 DEC. 23:00 (IQR = 8h)", FB(10.2), OXFORD)
-    txt(d, lx + 14, 676, "Controale negative provinciale fără atacuri teroriste F2: Cluj-Napoca (0 morți), Târgu-Mureș (fără acțiuni teroriste), Lugoj.", FR(10.3), INK2)
-    txt(d, lx + 14, 695, "Concluzie: absența simultaneității infirmă „Ora H”; efect conjugat întuneric (92,9%) + alarme TVR + scântei locale.", FB(10.2), BURG)
+    # RIGHT SIDEBAR: Exact statistics & chronology clarification
+    rx = split_x + 22
+    txt(d, rx, 124, "Teste exacte & sensibilitate", FSB(13.8), OXFORD)
 
-    # ---- RIGHT PANEL TOP: Ballistic Signature (Test C) ----
-    rx = split_x + 26
-    rw = W - M - rx
-    txt(d, rx, 124, "B. Semnătura balistică fără adversar organizat (HIP-029)", FSB(13.6), OXFORD)
-    txt(d, rx, 146, "Consum oficial de muniție vs. rata de conversie a „teroriștilor”", FR(11.0), MUTED)
+    scards = [
+        ("CONCENTRARE NOCTURNĂ", "13 / 14  (92,9%)", "vs. 62,8% noapte solstițiu:\np_2s = 0,0237 · p_1s = 0,0139\nSens. N=12: p_1s = 0,0307", BURG, BURG_SOFT),
+        ("DISPERSIE TEMPORALĂ", "28,75 – 57,75 h", "Sibiu → Brăila (28,75 h)\n+ Caransebeș 24/25 dec. (57,75 h)\nMediană: 22 dec. 23:00 (IQR = 8 h)", OXFORD, OXFORD_SOFT),
+        ("ZERO UNDĂ GEOGRAFICĂ", "ρ = −0,175", "Distanță față de București (N=12)\nProvincie (N=11): ρ = −0,318\nInfirmă propagarea radială.", PETROL, PETROL_SOFT),
+        ("SECVENȚĂ 22 → 23 DEC.", "11/14 pe 22 dec.", "Întuneric + TVR aprind focul pe 22 dec.;\ntăierea telefoanelor (23 dec., HIP-017)\nblochează verificarea și stingerea.", OCHRE, OCHRE_SOFT),
+    ]
+    sy = 154
+    sh = 104
+    for k, val, sub, col, bg in scards:
+        rect(d, rx, sy, W - M, sy + sh, fill=bg, outline=col, width=1.2, radius=5)
+        txt(d, rx + 14, sy + 10, k, FB(9.4), col)
+        txt(d, rx + 14, sy + 27, val, FMB(16.5), col)
+        for j, sl in enumerate(sub.split("\n")):
+            txt(d, rx + 14, sy + 53 + j*15, sl, FR(9.4), INK2)
+        sy += sh + 10
 
-    # 3 big KPI cards top right
-    cw = (rw - 20) // 3
+    rect(d, rx, sy + 2, W - M, 634, fill=STONE, outline=RULE_STRONG, width=1.1, radius=5)
+    txt(d, rx + 14, sy + 11, "CONTROALE NEGATIVE (0 atacuri F2):", FB(9.4), FOREST)
+    txt(d, rx + 14, sy + 28, "Cluj-Napoca · Târgu-Mureș · Lugoj", FR(10.0), INK)
+
+    footer(d, W, H, "Surse (100% non-SRI): OFF-1994 Partea III–VII, OFF-2019 (L2865), DOS-2011 CEDO (L86–90). Fereastra post-12:08 (52,2% noapte): p_1s = 0,00155. Script: analyze_pillar2_pillar3.py.")
+    save_plate(im, "fig12_asincronie_intuneric_hip028.png")
+
+
+# ==============================================================================
+# FIGURA 11 — Cap. 12 · Ipoteza X (HIP-029): Semnătura balistică
+# ==============================================================================
+def make_fig11_hip029():
+    W, H = 1440, 620
+    im = Image.new("RGB", (W*S, H*S), PAPER)
+    d = ImageDraw.Draw(im)
+
+    header(
+        d, W,
+        "FIGURA 11  ·  PILONUL III  ·  IPOTEZA X (HIP-029 · 100% NON-SRI)",
+        "Triada balistică a unui război fără adversar organizat: 14.617 cartușe/mort, 0 teroriști, 0 simulatoare",
+        "Consumul oficial de muniție al forțelor armate (OFF-2019 & CEDO) raportat la victimele Fazei 2, la suspecții arestați și la probele materiale"
+    )
+
+    # Top row: 3 big KPI cards spanning full width
+    cw = (W - 2*M - 28) // 3
     cards = [
-        ("MUNIȚIE TRASĂ", "12,6 mil.", "cartușe + 53 rachete AA\n+ 78 ieșiri aviație/elic.", OXFORD, OXFORD_SOFT),
-        ("CARTUȘE / MORT F2", "14.617", "Otopeni: ~10.417 / mort\nBrașov: 4.535 / mort", BURG, BURG_SOFT),
-        ("TERORIȘTI DOVEDIȚI", "0 / >1.000", "arestați (0,00% conversie)\n0 simulatoare fizice (T3)", FOREST, FOREST_SOFT),
+        ("1. CONSUM TOTAL DE MUNIȚIE", "~12.600.000", "cartușe trase în 6 zile (OFF-2019 L2535–2540)\n+ 53 rachete antiaeriene · 78 ieșiri aviație & elicoptere", OXFORD, OXFORD_SOFT),
+        ("2. INDICE BALISTIC FAZA 2", "14.617 / mort", "862 morți F2 (10.806 / mort raportat la 1.166 total)\nOtopeni: ~10.417 / mort propriu · Brașov: 4.535 / mort", BURG, BURG_SOFT),
+        ("3. CONVERSIE & PROBE FIZICE", "0 / >1.000  (0,00%)", "0 teroriști uciși, capturați sau dovediți judiciar (L4517)\n0 simulatoare terestre găsite fizic după 30 ani (L4481)", FOREST, FOREST_SOFT),
     ]
     for idx, (k, val, sub, col, bg) in enumerate(cards):
-        cx0 = rx + idx * (cw + 10)
-        rect(d, cx0, 174, cx0 + cw, 276, fill=bg, outline=col, width=1.4, radius=5)
-        txt(d, cx0 + cw/2, 184, k, FB(9.6), col, anchor="ma")
-        txt(d, cx0 + cw/2, 204, val, FMB(19.5), col, anchor="ma")
+        cx0 = M + idx * (cw + 14)
+        rect(d, cx0, 126, cx0 + cw, 248, fill=bg, outline=col, width=1.5, radius=6)
+        txt(d, cx0 + cw/2, 138, k, FB(10.5), col, anchor="ma")
+        txt(d, cx0 + cw/2, 162, val, FMB(24.0), col, anchor="ma")
         for j, sl in enumerate(sub.split("\n")):
-            txt(d, cx0 + cw/2, 238 + j*15, sl, FR(9.5), INK2, anchor="ma")
+            txt(d, cx0 + cw/2, 203 + j*17, sl, FR(10.0), INK2, anchor="ma")
 
-    # Stacked horizontal share bar for Brașov ammo (87.6% MApN | 12.1% GP | 0.35% MI)
-    txt(d, rx, 294, "Structura focului la Brașov (308.352 cartușe, 68 morți F2 · CEDO & P. VII):", FB(10.6), INK)
-    bx0, bx1, by0, by1 = rx, W - M, 316, 344
+    # Bottom split
+    split_x = 735
+    line(d, split_x, 268, split_x, H - 48, RULE, 1.0)
+
+    # Bottom Left: Comparative bar chart (Cartușe per mort F2 & Control Cluj)
+    lx = M
+    txt(d, lx, 272, "A. Comparație balistică pe teatre documentate (cartușe / mort F2)", FSB(13.8), OXFORD)
+    bars = [
+        ("România (total Faza 2)",       14617, "14.617 cart./mort  (~12,6 mil. / 862)",   BURG),
+        ("Otopeni (1 reg., 1 noapte)",   10417, "~10.417 cart./mort  (~500.000 / 48)",     BURG),
+        ("Brașov (municipiu, CEDO)",      4535, "4.535 cart./mort  (308.352 / 68)",        OXFORD),
+        ("Cluj-Napoca (control GP)",         0, "6 / 40.940 cartușe (0,015%) → 0 morți!",  FOREST),
+    ]
+    bx0 = lx + 205
+    bmax = split_x - 28 - bx0 - 210
+    y = 312
+    for lbl, val, note, col in bars:
+        txt(d, lx, y + 8, lbl, FB(10.8) if col == FOREST else FR(10.8), col if col == FOREST else INK)
+        if val > 0:
+            wb = max(4, int(bmax * val / 15000.0))
+            rect(d, bx0, y + 4, bx0 + wb, y + 30, fill=col, radius=3)
+            txt(d, bx0 + wb + 10, y + 9, note, FB(10.0) if col == BURG else FR(10.0), col)
+        else:
+            rect(d, bx0, y + 4, bx0 + 5, y + 30, fill=FOREST)
+            txt(d, bx0 + 14, y + 9, note, FB(10.2), FOREST)
+        y += 52
+
+    rect(d, lx, 522, split_x - 24, 566, fill=STONE, outline=RULE_STRONG, width=1.0, radius=4)
+    txt(d, lx + 14, 531, "Notă metodologică (v3.1): fără etalon statistic extern pentru lupte urbane clasice, indicele de", FI(9.8), INK2)
+    txt(d, lx + 14, 547, "14.617 cartușe/mort este diagnostic exclusiv ca triadă împreună cu 0/>1.000 teroriști și 0 simulatoare.", FI(9.8), INK2)
+
+    # Bottom Right: Brașov firing breakdown (CEDO) + Simulator paradox
+    rx = split_x + 26
+    rw = W - M - rx
+    txt(d, rx, 272, "B. Structura focului la Brașov (308.352 cartușe · CEDO) & Simulatoare", FSB(13.8), OXFORD)
+
+    bx0, bx1, by0, by1 = rx, W - M, 312, 356
     bw = bx1 - bx0
     w_mapn = int(bw * 0.876)
     w_gp   = int(bw * 0.1205)
     rect(d, bx0, by0, bx0 + w_mapn, by1, fill=OXFORD)
     rect(d, bx0 + w_mapn, by0, bx0 + w_mapn + w_gp, by1, fill=OCHRE)
     rect(d, bx0 + w_mapn + w_gp, by0, bx1, by1, fill=BURG)
-    txt(d, bx0 + w_mapn/2, by0 + 8, "MApN: 270.000 cartușe (87,6%)", FB(10.5), WHITE, anchor="ma")
-    txt(d, bx0 + w_mapn + w_gp/2, by0 + 8, "GP 12%", FB(9.2), WHITE, anchor="ma")
-    txt(d, bx1, by1 + 6, "MI / Securitate: 1.079 cartușe (0,35%) · Control Cluj GP: 6 / 40.940 (0,015%) → 0 morți", FR(9.8), BURG, anchor="ra")
+    txt(d, bx0 + w_mapn/2, by0 + 14, "MApN: 270.000 cartușe (87,6%)", FB(11.8), WHITE, anchor="ma")
+    txt(d, bx0 + w_mapn + w_gp/2, by0 + 14, "GP 12,1%", FB(9.6), WHITE, anchor="ma")
+    txt(d, rx, by1 + 10, "Gărzi Patriotice / civili: 37.273 cartușe (12,1%)", FR(10.2), OCHRE)
+    txt(d, W - M, by1 + 10, "Trupe M.I. / Securitate: 1.079 cartușe (0,35%!) · 197 Miliție", FB(10.2), BURG, anchor="ra")
 
-    # Divider between Right Top and Right Bottom
-    line(d, rx, 384, W - M, 384, RULE_STRONG, 1.2)
+    # Simulator paradox card
+    rect(d, rx, 404, W - M, 566, fill=OCHRE_SOFT, outline=OCHRE, width=1.3, radius=6)
+    txt(d, rx + 18, 418, "PARADOXUL FIZIC AL SIMULATOARELOR TERESTRE (T2 Senat vs. T3 Parchet)", FB(10.8), OCHRE)
+    txt(d, rx + 18, 442, "• Senat 1994 (P. IV L995, P. VII) invocă frecvent «simulatoare de foc» atribuite Securității.", FR(10.4), INK)
+    txt(d, rx + 18, 463, "• Parchet 2019 (L4481–4502): «nu există nicio persoană care să fi văzut un simulator» și", FB(10.4), BURG)
+    txt(d, rx + 26, 481, "nicio probă materială în dosare; singurele unități dotate legal erau 4 batalioane MApN.", FR(10.4), INK)
+    txt(d, rx + 18, 505, "• Distinct de anomaliile aeriene / radar ale Stratului 2 (HIP-007) și de proiectilele atipice", FI(10.0), INK2)
+    txt(d, rx + 26, 522, "izolate reținute în Stratul 2 (MApN/ATM, Turda, Reșița) — fără proporții de gherilă urbană.", FI(10.0), INK2)
+    txt(d, rx + 18, 543, "• Audit aritmetic bonus (P. VII L866 Turda): 13 morți + 31 răniți = 44 ≠ 34 (eroare 21→31).", FMR(9.3), OXFORD)
 
-    # ---- RIGHT PANEL BOTTOM: Cybernetic Self-Blinding (HIP-023) ----
-    txt(d, rx, 398, "C. Orbirea cibernetică a dictaturii (1–19 dec. · HIP-023)", FSB(14.2), OXFORD)
-    txt(d, rx, 420, "SRI Vol. 9 (T0, P67–69): falsificarea live a ecranelor video din cabinetele Guvernului", FR(10.8), MUTED)
+    footer(d, W, H, "Surse (100% non-SRI): OFF-2019 (L2535–2540, L4481–4538), OFF-1994 (Partea IV, V, VII & Opinii separate L953), DOS-2011 CEDO. Script: analyze_pillar2_pillar3.py.")
+    save_plate(im, "fig13_semnatura_balistica_hip029.png")
 
-    # Grouped bar comparison on 4 Dec 1989 (MW): Coal (Planned 4250, Reported 3610, Actual 2830) & Hydro unapproved (Reported 0, Actual 550)
-    gy0 = 456
-    gb_x0 = rx + 124
-    gb_w = rw - 124 - 165
+
+# ==============================================================================
+# FIGURA 12 — Cap. 13 · Ipoteza XI (HIP-023 + HIP-024): Orbirea T0 & Control Negativ
+# ==============================================================================
+def make_fig12_hip023():
+    W, H = 1440, 660
+    im = Image.new("RGB", (W*S, H*S), PAPER)
+    d = ImageDraw.Draw(im)
+
+    header(
+        d, W,
+        "FIGURA 12  ·  PILONUL III  ·  IPOTEZA XI (HIP-023 & HIP-024)",
+        "Orbirea cibernetică live a dictaturii (1–19 dec. 1989) și dublul control negativ",
+        "Notele zilnice T0 ale Direcției a II-a Economice (UM 0617, SRI Vol. 9 & 11), testul arderii arhivelor (Vol. 12–13) și Contraspionaj (Vol. 10)"
+    )
+
+    split_x = 820
+    line(d, split_x, 122, split_x, H - 48, RULE, 1.0)
+
+    # LEFT: Cybernetic live screen spoofing + physical countdown
+    lx = M
+    lw = split_x - 24 - lx
+    txt(d, lx, 124, "A. Dubla contabilitate live pe ecranele Guvernului (SRI Vol. 9, 4–19 dec.)", FSB(13.8), OXFORD)
+    txt(d, lx, 146, "Producție energetică pe 4 dec. 1989 (MW) — modificarea artificială a terminalelor video din cabinete", FR(10.6), MUTED)
+
+    gb_x0 = lx + 148
+    gb_w = lw - 148 - 220
     max_mw = 4500.0
-
     rows_e = [
-        ("Cărbune (4 dec.)", [
-            ("Programat (Decret)", 4250, WARM_BAR),
-            ("Raportat Guvern + ecrane", 3610, BURG),
-            ("Producție REALĂ", 2830, OXFORD),
+        ("Termocentrale\ncărbune (4 dec.)", [
+            ("Programat (Decret)",         4250, WARM_BAR),
+            ("Raportat Guvern + ecrane",   3610, BURG),
+            ("Producție REALĂ",            2830, OXFORD),
         ]),
-        ("Hidro supra-uzinat", [
-            ("Raportat la Guvern", 0, BURG),
-            ("Real (Lotru/Vidraru/etc.)", 550, PETROL),
+        ("Hidrocentrale\nsupra-uzinate", [
+            ("Raportat la Guvern",            0, BURG),
+            ("Extras REAL neaprobat",       550, PETROL),
         ]),
     ]
-    cy = gy0
+    cy = 182
     for grp_lbl, bars in rows_e:
-        txt(d, rx, cy + 10, grp_lbl, FB(10.5), INK)
+        for j, gl in enumerate(grp_lbl.split("\n")):
+            txt(d, lx, cy + 12 + j*15, gl, FB(10.6), INK)
         for blbl, val, col in bars:
             w_b = int(gb_w * val / max_mw)
             if w_b > 0:
-                rect(d, gb_x0, cy, gb_x0 + w_b, cy + 16, fill=col)
-                txt(d, gb_x0 + w_b + 6, cy + 1, f"{val:,} MW · {blbl}".replace(",", "."), FB(9.6) if col in (BURG, OXFORD, PETROL) else FR(9.6), col if col != WARM_BAR else INK2)
+                rect(d, gb_x0, cy, gb_x0 + w_b, cy + 20, fill=col, radius=2)
+                txt(d, gb_x0 + w_b + 8, cy + 3, f"{val:,} MW · {blbl}".replace(",", "."), FB(10.2) if col in (BURG, OXFORD, PETROL) else FR(10.2), col if col != WARM_BAR else INK2)
             else:
-                rect(d, gb_x0, cy, gb_x0 + 4, cy + 16, fill=col)
-                txt(d, gb_x0 + 10, cy + 1, f"0 MW (OMIS TOTAL) · {blbl}", FB(9.8), BURG)
-            cy += 21
-        cy += 10
+                rect(d, gb_x0, cy, gb_x0 + 5, cy + 20, fill=col)
+                txt(d, gb_x0 + 12, cy + 3, f"0 MW (OMIS TOTAL) · {blbl}", FB(10.2), BURG)
+            cy += 27
+        cy += 16
 
-    # Highlight +780 MW phantom coal callout + 3 countdown badges
-    rect(d, rx, 600, W - M, 636, fill=BURG_SOFT, outline=BURG, width=1.1, radius=4)
-    txt(d, rx + 12, 609, "+780 MW cărbune FICTIV afișat live pe ecranele Guvernului · −550 MW hidro ASCUNS (Vol. 9 L2750–2771)", FB(10.1), BURG)
+    rect(d, lx, 362, split_x - 24, 404, fill=BURG_SOFT, outline=BURG, width=1.2, radius=5)
+    txt(d, lx + 14, 374, "+780 MW cărbune FICTIV afișat continuu pe ecranele Guvernului · −550 MW hidro ASCUNS (Vol. 9 L2750–2780)", FB(10.5), BURG)
 
-    # 3 physical countdown badges
-    b3_w = (rw - 20) // 3
+    # 3 physical countdown cards
+    b3_w = (lw - 20) // 3
     badges = [
         ("EPUIZARE HIDRO", "70 → 50 zile", "−200 mil. m³ apă în 10 zile\n(+1.200 MW pe 12 dec.)", PETROL, PETROL_SOFT),
-        ("TERMOC. BRAZI", "35 ore rămase", "pe 12 dec. 1989 (Ploiești)\n135.000 t păcură rezervă arse", BURG, BURG_SOFT),
-        ("INDUSTRIE & ARHIVE", "651 uzine / p=0,48", "651 fabrici oprite (T0)\nArdere arhive F2: p=0,48", OCHRE, OCHRE_SOFT),
+        ("TERMOCENTRALA BRAZI", "35 ore păcură", "pe 12 dec. 1989 (Ploiești)\n135.000 t rezervă stat arse", BURG, BURG_SOFT),
+        ("INDUSTRIE & CAPITALĂ", "651 uzine oprite", "București 19 dec.: 4.871 t carne\nrestanță · 0 t orez din 129 t", OCHRE, OCHRE_SOFT),
     ]
     for idx, (k, val, sub, col, bg) in enumerate(badges):
-        bx = rx + idx * (b3_w + 10)
-        rect(d, bx, 646, bx + b3_w, 730, fill=bg, outline=col, width=1.2, radius=5)
-        txt(d, bx + b3_w/2, 654, k, FB(9.4), col, anchor="ma")
-        txt(d, bx + b3_w/2, 672, val, FMB(13.5), col, anchor="ma")
+        bx = lx + idx * (b3_w + 10)
+        rect(d, bx, 422, bx + b3_w, 536, fill=bg, outline=col, width=1.3, radius=6)
+        txt(d, bx + b3_w/2, 434, k, FB(9.6), col, anchor="ma")
+        txt(d, bx + b3_w/2, 456, val, FMB(16.0), col, anchor="ma")
         for j, sl in enumerate(sub.split("\n")):
-            txt(d, bx + b3_w/2, 696 + j*13, sl, FR(9.1), INK2, anchor="ma")
+            txt(d, bx + b3_w/2, 488 + j*16, sl, FR(9.6), INK2, anchor="ma")
 
-    footer(d, W, H, "Surse: OFF-1994 Partea III–VII & Opinii separate, OFF-2019 (L2535–2540, L4481–4538), DOS-2011 CEDO, PRM-1989-sri-fond-11408-vol9 (P67–73, P128) & vol11.")
-    save_plate(im, "fig11_asincronie_intuneric_balistica_si_colaps.png")
+    rect(d, lx, 554, split_x - 24, 606, fill=STONE, outline=RULE_STRONG, width=1.0, radius=4)
+    txt(d, lx + 14, 564, "Limita longitudinală asumată (v3.1): seria UM 0617 documentează un fapt primar cert din dec. 1989;", FI(9.9), INK2)
+    txt(d, lx + 14, 582, "comparația cu seriile dec. 1987–1988 va separa prăbușirea terminală de cronicitatea multianuală.", FI(9.9), INK2)
+
+    # RIGHT: Double Negative Control (HIP-024)
+    rx = split_x + 26
+    rw = W - M - rx
+    txt(d, rx, 124, "B. Dublu control negativ (HIP-024)", FSB(13.8), OXFORD)
+
+    # Top right box: Archive burning negative control
+    rect(d, rx, 156, W - M, 356, fill=WHITE, outline=OXFORD, width=1.3, radius=6)
+    txt(d, rx + 16, 168, "1. Arderea arhivelor DSS pe 22 dec. vs. Morți Faza 2 (N = 40)", FB(11.2), OXFORD)
+    txt(d, rx + 16, 188, "8 județe cu ardere la ordin (AR, AG, GR, HR, HD, IL, MH, SJ) vs. 32 fără", FR(9.9), MUTED)
+
+    ab_x0 = rx + 166
+    ab_w = W - M - 24 - ab_x0 - 115
+    # Bar 1: Cu ardere (4.75)
+    txt(d, rx + 16, 224, "Cu ardere arhive (8 jud.)", FB(10.2), FOREST)
+    w1 = int(ab_w * 4.75 / 12.0)
+    rect(d, ab_x0, 220, ab_x0 + w1, 244, fill=FOREST, radius=3)
+    txt(d, ab_x0 + w1 + 8, 224, "4,75 morți/jud. (38 total)", FB(10.0), FOREST)
+    # Bar 2: Fără ardere (10.47)
+    txt(d, rx + 16, 266, "Restul provinciei (32 jud.)", FR(10.2), INK)
+    w2 = int(ab_w * 10.47 / 12.0)
+    rect(d, ab_x0, 262, ab_x0 + w2, 286, fill=OXFORD, radius=3)
+    txt(d, ab_x0 + w2 + 8, 266, "10,47 morți/jud. (335 total)", FB(10.0), OXFORD)
+
+    rect(d, rx + 16, 304, W - M - 16, 342, fill=FOREST_SOFT, outline=FOREST, width=1.0, radius=4)
+    txt(d, (rx + W - M)//2, 316, "REZULTAT NUL: p_mean = 0,4804 · p_rank = 0,5616  (N=41: p_rank = 0,6697)", FMB(9.0), FOREST, anchor="ma")
+
+    # Bottom right box: Vol. 10 Counterintelligence negative control
+    rect(d, rx, 374, W - M, 606, fill=WHITE, outline=PETROL, width=1.3, radius=6)
+    txt(d, rx + 16, 386, "2. Contraspionaj SRI Vol. 10 (1–17 dec. 1989): 0 rețele URSS", FB(11.2), PETROL)
+    txt(d, rx + 16, 406, "Distribuția mențiunilor naționale în notele operative ale Direcției a III-a", FR(9.9), MUTED)
+
+    ci_data = [
+        ("German (RFG/RDG)", 14, OXFORD,  "14 mențiuni"),
+        ("Francez",           6, OXFORD,  "6 mențiuni"),
+        ("American (SUA)",    6, OXFORD,  "6 mențiuni"),
+        ("Turc",              5, WARM_BAR,"5 mențiuni"),
+        ("Sovietic (URSS)",   3, BURG,    "3 (doar remarci private în fabrici · 0 rețele!)"),
+    ]
+    cx0 = rx + 148
+    cw_max = 175
+    cy = 434
+    for clbl, cnt, col, note in ci_data:
+        txt(d, rx + 16, cy + 3, clbl, FB(10.0) if col == BURG else FR(10.0), col if col == BURG else INK)
+        wb = max(6, int(cw_max * cnt / 15.0))
+        rect(d, cx0, cy + 1, cx0 + wb, cy + 19, fill=col, radius=2)
+        txt(d, cx0 + wb + 8, cy + 3, note, FB(9.6) if col == BURG else FR(9.6), col if col == BURG else INK2)
+        cy += 29
+
+    txt(d, rx + 16, 582, "Notă: fondurile UM 0110 (anti-KGB) și UM 0544 lipsesc din Vol. 1–13.", FI(9.6), MUTED)
+
+    footer(d, W, H, "Surse: PRM-1989-sri-fond-11408-vol9 (P67–73, P20, P128), vol10, vol11, vol12, vol13; OFF-2019 (bilanț județe). Script: analyze_pillar2_pillar3.py.")
+    save_plate(im, "fig14_orbire_cibernetica_hip023.png")
 
 
 if __name__ == "__main__":
-    make_fig10()
-    make_fig11()
+    make_fig8_hip027()
+    make_fig9_hip022()
+    make_fig10_hip028()
+    make_fig11_hip029()
+    make_fig12_hip023()

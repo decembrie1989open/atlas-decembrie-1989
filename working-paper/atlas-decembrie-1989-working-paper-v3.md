@@ -2,7 +2,7 @@
 
 **Working Paper v3.1 (25 decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv & 38 texte oficiale (`.txt`):** `decembrie1989open.github.io/atlas-decembrie-1989` | **Modul București:** `.../bucuresti.html` | **Contact:** `decembrie1989.open@gmail.com`  
-**Corpus auditat (`CC BY 4.0` / `MIT`):** `1.203.350` cuvinte / `1.221.222` token-uri (`42` surse publice, **`74,2%` non-SRI** + `13/13` vol. SRI) | **`160` ancore verbatim publice (`18` fișe `HIP`, `80,6%` non-SRI, `0` erori)** | `11` planșe editoriale `300 DPI` | `2` scripturi deterministe publice (Pilonii I–III) + `5` teste de sensibilitate + control `N = 41`
+**Corpus auditat (`CC BY 4.0` / `MIT`):** `1.203.350` cuvinte / `1.221.222` token-uri (`42` surse publice, **`74,2%` non-SRI** + `13/13` vol. SRI) | **`160` ancore verbatim publice (`18` fișe `HIP`, `80,6%` non-SRI, `0` erori)** | `14` planșe editoriale `300 DPI` | `2` scripturi deterministe publice (Pilonii I–III) + `5` teste de sensibilitate + control `N = 41`
 
 ---
 
@@ -251,7 +251,7 @@ Vocabularul „terorist” nu s-a născut din senin în studioul TVR pe `20 dec.
 
 > **IPOTEZĂ (`HIP-027`):** Premisa implicită că arhivele SRI declasificate (`1991–1992`), Raportul Comisiei Senatoriale (`1994`), Raportul Comisiei Prezidențiale Tismăneanu (`2006`) și Rechizitoriul Parchetului Militar `11/P/2014` (`2019`) reprezintă patru coroborări independente este **infirmată algoritmic**. *7-gram text-reuse fingerprinting* aplicat determinist pe întreg corpusul de `1.221.222` token-uri (excluzând potrivirile intra-instituționale și filtrând pasaje continue `≥ 12` cuvinte) dezvăluie o **filiație liniară `SRI → Senat → Parchet 2019`**, dublată de **izolarea textuală totală a Raportului Tismăneanu**.
 
-![Figura 8 — Pilonul III: Arborele copierii ascunse (HIP-027) și decuplarea biologică a actorilor Senat 1994 vs. Parchet 2019 (HIP-022)](../figuri/fig10_arbore_copiere_si_selectie_biologica.png)
+![Figura 8 — Pilonul III (Cap. 9): Arborele copierii ascunse SRI → Senat → Parchet 2019, silozul izolat Tismăneanu și cele 4 inversiuni alfabetice (p_cond = 1/432, HIP-027)](../figuri/fig10_arbore_copiere_hip027.png)
 
 ### A. Matricea exactă de reutilizare textuală între instituții distincte (`42` surse)
 
@@ -275,6 +275,8 @@ Vocabularul „terorist” nu s-a născut din senin în studioul TVR pe `20 dec.
 > **PE SCURT:** Deși preia masiv faptele și structura din raportul Senatului din 1994, Rechizitoriul din 2019 mută radical centrul de greutate asupra puținilor decidenți rămași în viață, deoarece majoritatea celor vizați de acuzații decedaseră între timp. În același timp, Raportul Tismăneanu prezintă un unghi mort aproape total asupra eșalonului militar, omițând majoritatea comandanților-cheie din decembrie 1989.
 
 > **IPOTEZĂ (`HIP-022`):** Paradoxal, deși `OFF-2019` reciclează scheletul descriptiv al `OFF-1994`, la nivelul **actorilor-cheie (`N = 26`, normalizați diacritic și dezambiguizați prenume–nume / nume–prenume)** cele două texte sunt sever decuplate (**`Spearman ρ = +0,040`**; **sensibilitate excluzând cei `7` actori mascați GDPR: `ρ = +0,167` pe `N = 19`**). Concentrarea penală asupra celor `3` inculpați supraviețuitori (`Ion Iliescu`, `Gelu Voican`, `gl. Iosif Rus`) crește descriptiv de `4,24×` din motive biologice (`6` din cei `9` decidenți în sarcina cărora Parchetul constată formal infracțiuni contra umanității muriseră deja), în timp ce Raportul Tismăneanu prezintă un **unghi mort cvasi-total asupra eșalonului militar (`0` mențiuni pentru `13/23` comandanți-cheie)**.
+
+![Figura 9 — Pilonul III (Cap. 10): Selecția biologică a vinovaților Senat 1994 vs. Parchet 2019 (ρ = +0,040; fără GDPR +0,167), anonimizarea asimetrică și unghiul mort Tismăneanu (HIP-022)](../figuri/fig11_selectie_biologica_hip022.png)
 
 | Actor-cheie (`N = 26` selectați) | `Senat 1994` (`T2`) | `Parchet 2019` (`T3` nominal) | `Tismăneanu 2006` (`T2_TISM`) | Statut în dispozitivul `OFF-2019` (`L5462–L5558`) |
 |---|---:|---:|---:|---|
@@ -300,7 +302,7 @@ Vocabularul „terorist” nu s-a născut din senin în studioul TVR pe `20 dec.
 
 > **IPOTEZĂ (`HIP-028`):** Faza 2 (`22–27 dec. 1989`) **nu** a fost declanșată sincronizat la o „Oră H” centralizată și **nu** s-a propagat ca o undă geografică dinspre București sau Timișoara. Extragerea exhaustivă a orei primului foc terestru de Faza 2 în toate cele **`14` orașe** cu datare documentată (`OFF-1994 Partea III–VII`, `OFF-2019`, `DOS-2011 CEDO`) demonstrează o **aprindere asincronă pe `28,75 – 57,75` ore**, caracterizată printr-o **concentrare nocturnă (`13/14 = 92,9%` după apus; test exact bilateral `p_2s = 0,0237`, unilateral `p_1s = 0,0139`)**, suprapusă temporal peste **valul de alarme TVR (`20:30–21:00`, precedând `9/14` orașe)** și **scântei locale accidentale documentate**.
 
-![Figura 9 — Pilonul III: Cronologia debutului focului pe 14 orașe (HIP-028), semnătura balistică (HIP-029) și orbirea cibernetică T0 (HIP-023)](../figuri/fig11_asincronie_intuneric_balistica_si_colaps.png)
+![Figura 10 — Pilonul III (Cap. 11): Cronologia debutului focului terestru pe 14 orașe (29–58 ore, 13/14 după apus, p_2s = 0,0237) și secvența 22 → 23 dec. (HIP-028)](../figuri/fig12_asincronie_intuneric_hip028.png)
 
 | Oraș (`N = 14`) | Debut foc terestru F2 | Distanță Buc. | După apus (`16:45`) | După TVR (`20:30`) | Scânteia / contextul consemnat în arhive |
 |---|---|---:|:---:|:---:|---|
@@ -326,6 +328,8 @@ Vocabularul „terorist” nu s-a născut din senin în studioul TVR pe `20 dec.
 
 > **IPOTEZĂ (`HIP-029`):** Raportarea consumului oficial de muniție militară la bilanțul victimelor, la numărul suspecților reținuți și la probele materiale din dosare produce o semnătură balistică incompatibilă cu un război urban contra unei forțe ostile organizate: **`14.617` cartușe per mort în Faza 2**, rată de conversie **`0 / >1.000` (`0,00%`)** a suspecților arestați și **`0` simulatoare de foc prezentate fizic** după `30` de ani de anchete.
 
+![Figura 11 — Pilonul III (Cap. 12): Triada balistică fără adversar organizat (~12,6 mil. cartușe, 14.617/mort, Brașov 87,6% / 0,35% MI, control Cluj, 0 teroriști, 0 simulatoare — HIP-029)](../figuri/fig13_semnatura_balistica_hip029.png)
+
 | Indicator / Focar | Muniție trasă | Structura focului | Morți F2 | Cartușe / mort | „Teroriști” dovediți | Sursă verbatim |
 |---|---:|---|---:|---:|---:|---|
 | **România (total)** | **`~12.600.000`** *(+ `53` rachete AA, `78` ieșiri aeriene)* | Forțele armate | `862` *(total `1.166`)* | **`14.617`** *(`10.806`)* | **`0` / `>1.000` arestați (`0,00%`)** | `OFF-2019 L2535–2540, L4517`; `OFF-1994 Op. sep. L953` |
@@ -344,6 +348,8 @@ Vocabularul „terorist” nu s-a născut din senin în studioul TVR pe `20 dec.
 > **PE SCURT:** Notele zilnice ale Securității Economice din 1–19 decembrie 1989 arată că ruptura regimului de realitate era produsă inclusiv tehnic, prin modificarea în timp real a cifrelor afișate pe ecranele din cabinetele Guvernului pentru a ascunde prăbușirea energetică. În paralel, două controale negative din același fond arată că arderea arhivelor pe 22 decembrie nu a avut legătură cu intensitatea luptelor din județe, iar notele de contraspionaj nu consemnau rețele sovietice.
 
 > **IPOTEZĂ (`HIP-023` + `HIP-024`):** Extragerea seriei zilnice neexplorate `T0` (`1–19 dec. 1989`, `~40.100` cuvinte) ale Direcției a II-a Economice (`UM 0617`, `SRI Vol. 9 & 11`) demonstrează două concluzii contra-intuitive: (1) ruptura de realitate a regimului nu era doar psihologică, ci **falsificată tehnic live pe ecranele terminalelor video din cabinetele Guvernului** pentru a masca un colaps energetic-industrial deja ireversibil (`50` de zile până la epuizarea hidro, `35` de ore de păcură la Brazi, `651` uzine oprite — nuanțând teza Raportului Tismăneanu `L31739` despre protejarea „mamuților industriali”); (2) testul statistic al **arderii arhivelor DSS pe `22 dec.`** (`SRI Vol. 12–13`) este negativ (**`p = 0,4796`**), iar Contraspionajul `T0` (`SRI Vol. 10`, `1–17 dec.`) consemnează **`0` rețele sovietice**.
+
+![Figura 12 — Pilonul III (Cap. 13): Orbirea cibernetică live (+780 MW pe ecranele Guvernului, 35h Brazi, 651 uzine) și dublul control negativ arhive / Contraspionaj Vol. 10 (HIP-023 + HIP-024)](../figuri/fig14_orbire_cibernetica_hip023.png)
 
 - **Falsificarea live a terminalelor video guvernamentale (`SRI Vol. 9 L2750–L2780`, `4–8 dec. 1989`):** În timp ce termocentralele pe cărbune produceau `2.830 MW` față de `4.250 MW` programați pe `4 dec.`, Ministerul Energiei Electrice raporta fictiv **`3.610 MW` (`+780 MW` inexistenți)**, ascundea total **`550 MW`** extrași neaprobat din hidrocentralele `Lotru, Vidraru, Stejaru, Mărișelu` și **„a recurs chiar la modificarea artificială a cifrelor afișate continuu pe ecranele terminalelor video instalate în unele cabinete ale membrilor din conducerea Guvernului, astfel încît acestea să concorde cu cele prezentate în scris”**.
 - **Numărătoarea inversă fizică (`4 → 19 dec. 1989`):** Supra-uzinarea hidro (`+600–700 MW` → **`+1.200 MW`** pe `12 dec.`, `-200 mil. m³` în `10` zile) reduce rezerva totală a lacurilor de acumulare de la **`~70` de zile** la **`50` de zile**; după consumarea secretă a **`135.000` t păcură** din rezerva de stat, **Termocentrala Brazi (Ploiești)** mai are pe `12 dec.` combustibil pentru **`35` de ore** (`L5086–L5103`); **`651` de întreprinderi** sunt întrerupte, centrala **IREN Pitești** (combustibil nuclear Cernavodă) se oprește (`L1766`), **`88` butelii de oxigen impurificate cu azot** ajung la spitale din Târgu-Mureș și Luduș (`L4716–4737`), iar în București restanțele alimentare ating pe `19 dec.` **`4.871 t` carne tăiată** și **`0 t` orez din `129 t` planificate** (`L698–726`), precedate de refuzul salarial al **`75` de muncitori din Baia Mare** încă din `12–13 dec.` (`L4972–4996`).
@@ -372,7 +378,7 @@ Cele **unsprezece ipoteze** din cei trei piloni plus **Modulul București (`HIP-
 
 Această secțiune documentează integral felul în care a fost construit corpusul, cum au fost extrase și verificate cele unsprezece ipoteze din cei trei piloni și cum funcționează fiecare procedeu statistic, filogenetic, lexical, aritmetic și juridic, astfel încât studiul să poată fi auditat și reprodus integral de orice istoric, jurist, lingvist sau analist de date.
 
-![Figura 10 — Arhitectura metodologică v3.1: Modelul „Abducție asistată de LLM + Verificare Deterministă” pe 3 piloni](../figuri/fig5_metodologie_pipeline.png)
+![Figura 13 — Arhitectura metodologică v3.1: Modelul „Abducție asistată de LLM + Verificare Deterministă” pe 3 piloni](../figuri/fig5_metodologie_pipeline.png)
 
 ### 15.1. Premisa epistemologică și separarea strictă a celor trei roluri (Om / LLM / Cod determinist)
 
