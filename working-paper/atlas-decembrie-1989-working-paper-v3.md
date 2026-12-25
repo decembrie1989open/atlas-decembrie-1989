@@ -30,9 +30,7 @@ Această ediție **`Working Paper v3.1`** valorifică integral baza de cercetare
 
 ## 2. [Pilonul I] Ipoteza I (`HIP-019`): „Anatomia păcii” — Perechi-Oglindă și Legea celor 4 Comutatoare Binare
 
-> **PE SCURT — Ce s-a observat:** Orașe vecine, expuse la aceeași televiziune și cu efective comparabile ale Securității, au avut fie zeci de morți, fie aproape zero.
-> **Cum s-a ajuns la observație:** Comparând direct orașele pașnice cu vecinii lor sângeroși în arhivele parlamentare, CEDO și SRI.
-> **Prin ce metodă s-a probat:** Perechi-oglindă care izolează 4 reguli locale (mai ales neînarmarea civililor) și test statistic pe toate județele.
+> **PE SCURT:** Dacă violențele de după 22 decembrie ar fi urmat un plan terorist coordonat național, orașe vecine cu structuri comparabile ar fi suferit pierderi asemănătoare. În realitate, Galațiul și Ploieștiul au ieșit din acele zile cu 0–2 morți, în timp ce Brăila (la 20 km distanță) și Brașovul au avut zeci — iar compararea directă a arhivelor arată că diferența a stat în patru decizii locale luate din primele ore, mai ales refuzul de a împărți arme civililor.
 
 > **IPOTEZĂ (`HIP-019`):** Întoarcerea întrebării de cercetare de la *„Cine a tras?”* la ***„De ce NU s-au ucis între ei în jumătatea pașnică a României?”*** prin experimente naturale pe **perechi-oglindă de orașe vecine** (`20–60 km` distanță, expuse la aceleași emisiuni TVR și cu efective DSS comparabile sau mai mari în orașul pașnic) izolează **patru comutatoare binare locale** care au decis soarta fiecărui nod militar: **`C1` Unitate unică de comandă militară MApN**, **`C2` Zero înarmare a civililor pe buletin**, **`C3` Contabilitate fizică transparentă a cadrelor DSS din `22 dec.` dimineața** și **`C4` Verificare orizontală și disciplină de foc**.
 
@@ -64,9 +62,7 @@ La scară națională, cele `4` județe provinciale cu înarmare civilă pe bule
 
 ## 3. [Pilonul I] Ipoteza II (`HIP-018` + `HIP-016`): „Cele două revoluții decuplate” și Legea Nodurilor Militare MApN
 
-> **PE SCURT — Ce s-a observat:** Violențele de după 22 decembrie nu au urmat nici harta protestelor anterioare, nici dimensiunea Securității județene, ci harta marilor garnizoane ale Armatei.
-> **Cum s-a ajuns la observație:** Suprapunând pe cele 40 de județe provinciale victimele celor două faze, efectivele Securității și marile noduri militare.
-> **Prin ce metodă s-a probat:** Corelații matematice și 20.000 de simulări aleatorii pe calculator, verificate prin 5 teste de rezervă.
+> **PE SCURT:** Harta victimelor de după fuga lui Ceaușescu nu seamănă aproape deloc nici cu harta protestelor din 16–21 decembrie, nici cu dimensiunea Securității din fiecare județ. Peste nouă din zece morți din provincie s-au concentrat în județele cu mari garnizoane și noduri ale Armatei — un rezultat care rezistă la toate verificările statistice de sensibilitate pe cele 40 de județe.
 
 > **IPOTEZĂ (`HIP-018` + `HIP-016`):** Decembrie 1989 nu este un singur proces continuu, ci **două fenomene geografic și cauzal decuplate** (*Faza 1*, `16–21 dec.`, `153–163` morți vs. *Faza 2*, `22–27 dec.`, `853` morți): în cele 40 de județe provinciale, corelația liniară dintre morții celor două faze este practic nulă (**`Pearson r = 0,126`, `R² = 1,6%`**), **`34` de județe cu zero morți în Faza 1 producând `58,2%` (`217/373`) din morții provinciali ai Fazei 2**. Harta letalității post-22 dec. infirmă totodată ipoteza că dimensiunea Securității județene a determinat violența (`R² = 9,8%`), factorul structural necesar fiind **densitatea nodurilor militare majore MApN** (**`93,0%` din morții provinciei, `p = 0,0001`**), în timp ce arderea arhivelor DSS pe `22 dec.` (`8` județe) este complet decuplată de lupte (`p = 0,57`).
 
@@ -115,9 +111,7 @@ Excludem Capitala (`București + Ilfov = 480` morți, `1.181` răniți) pentru a
 
 ## 4. [Pilonul I] Ipoteza III (`HIP-017` + `HIP-007`): Orbirea comunicațională (`23 dec.`), diversiunea radioelectronică hibridă și infirmarea monopolului `Almaz-2`
 
-> **PE SCURT — Ce s-a observat:** Tăierea telefoanelor speciale la 23 decembrie a blocat verificările între unități, iar țintele false de pe radare nu pot fi atribuite exclusiv unui simulator intern al Armatei.
-> **Cum s-a ajuns la observație:** Încrucișând cronologia comunicațiilor cu documentarul tehnic al Armatei din 1994 și rapoartele piloților.
-> **Prin ce metodă s-a probat:** Verificare cronologică directă a întreruperilor de rețea și 5 anomalii tehnice consemnate oficial în zbor.
+> **PE SCURT:** Tăierea bruscă a rețelelor de telefoane speciale pe 23 decembrie a lăsat unitățile militare din țară incapabile să verifice ordinele între ele, exact în ziua cu cele mai multe schimburi de foc fratricide. În același timp, cele cinci anomalii consemnate în zbor de piloții și operatorii radar arată că țintele false nu pot fi reduse la un singur simulator intern al Armatei, lăsând deschisă pista unei diversiuni hibride.
 
 > **IPOTEZĂ (`HIP-017` + `HIP-007`):** Escaladarea din `23–25 decembrie` a fost catalizată de decizia centrală din **`23 decembrie`** (gen. DSS Stelian Pintilie → gen. Ștefan Gușă + gen. Victor Stănculescu → col. ing. Victor Danci / Unitatea „R”) de a **tăia pentru mai multe zile legăturile telefonice guvernamentale (`„S”`, `„T.O.”`) și `MI` între București și județele afectate**. În această orbire comunicațională, violența a fost produsă de un **motor bistratificat** (amplificator sistemic TVR/radar/dislocări orbe × scântei balistice reziduale). Concomitent, colationarea cu datele tehnice CAAT și cu Documentarul MApN `S2150/R/26.01.1994` (`OFF-1994`, **0% SRI**) **infirmă ambele teze de exclusivitate din Rechizitoriul `2019`**: atât monopolul MApN asupra comunicațiilor încă din `22 dec.` (`L3121–3138`), cât și reducerea diversiunii radioelectronice exclusiv la simularea internă `Almaz-2 / Vozduh` (`L3699–3718`).
 
@@ -140,9 +134,7 @@ Excludem Capitala (`București + Ilfov = 480` morți, `1.181` răniți) pentru a
 
 ## 5. [Pilonul II — 100% Non-SRI] Ipoteza IV (`HIP-012` + `HIP-010` + `HIP-005` + `HIP-016`): Auditul pe 4 niveluri al „pistei sovietice”
 
-> **PE SCURT — Ce s-a observat:** Arhivele americane și sovietice nu arată niciun acord la Malta și nicio dorință a Moscovei de a interveni militar, iar cifra „turiștilor sovietici” a crescut fără acte de frontieră.
-> **Cum s-a ajuns la observație:** Citind în paralel stenograma Malta, jurnalul diplomatic sovietic din 24 dec., comunicatele de la București și harta victimelor de la graniță.
-> **Prin ce metodă s-a probat:** Căutare exhaustivă de cuvinte în textele originale (fără surse SRI) și test statistic pe județele de frontieră.
+> **PE SCURT:** Teza unui acord sovieto-american la Malta sau a unei intervenții militare a Moscovei este contrazisă pe patru planuri independente de arhivele primare americane, sovietice și românești, fără a folosi surse SRI. De la stenograma de la Malta până la jurnalul diplomatic sovietic din 24 decembrie și bilanțul victimelor de la granița de est, niciun act oficial nu susține scenariul celor „40.000 de turiști” sovietici.
 
 > **IPOTEZĂ (`HIP-012` + `HIP-010` + `HIP-005` + frontiera URSS):** Coroborarea a **patru arhive independente (`100%` non-SRI)** — stenograma integrală `T0` a Summitului de la Malta (`NSAEBB298`, `86.013` car.), jurnalul diplomatic `T0` al adjunctului MAE URSS I.P. Aboimov (`24 dec.`, `CWIHP 10`), stenogramele interne românești `T0` + Raportul Senatului (`1994`) și geografia victimelor din Rechizitoriul `2019` — **infirmă teza unei operațiuni terestre sau a unei înțelegeri de răsturnare coordonate de Kremlin**, demonstrând în schimb o **asimetrie geopolitică severă**: orientare și solicitări unilaterale pro-Moscova ale nucleului CFSN (`22–23 dec.`), confruntate cu refuzul categoric și confuzia reală a Moscovei (`24 dec.`), amplificate ulterior printr-o inflație numerică în 4 trepte a „turiștilor sovietici” (`0 → 40.000`).
 
@@ -168,9 +160,7 @@ Excludem Capitala (`București + Ilfov = 480` morți, `1.181` răniți) pentru a
 
 ## 6. [Pilonul II — 100% Non-SRI] Ipoteza V (`HIP-011` + `HIP-013`): Auditul matematic al bilanțurilor oficiale (`1989–2019`) și blocajul judiciar sincron în 6 hotărâri CEDO
 
-> **PE SCURT — Ce s-a observat:** Bilanțurile oficiale ale statului conțin erori simple de calcul, iar anchetele au fost blocate sincron timp de 14 ani în întreaga țară.
-> **Cum s-a ajuns la observație:** Recalculând tabelele din rapoartele oficiale (1989–2019) și comparând cronologia celor 6 hotărâri definitive ale CEDO.
-> **Prin ce metodă s-a probat:** Audit aritmetic direct pe sumele declarate și analiză juridică privind subordonarea procurorilor militari față de MApN.
+> **PE SCURT:** Recalcularea tabelelor din marile rapoarte ale statului (1989–2019) scoate la iveală contradicții aritmetice elementare chiar în interiorul acelorași pagini, la adunarea morților și răniților. În paralel, cele șase hotărâri definitive ale CEDO arată cum anchetele din orașe diferite au fost blocate simultan timp de paisprezece ani, pe fondul subordonării procurorilor militari față de Ministerul Apărării.
 
 > **IPOTEZĂ (`HIP-011` + `HIP-013`):** Deși toate marile rapoarte converg asupra proporției de **`~85%` morți după fuga lui Ceaușescu**, un audit matematic determinist al documentelor oficiale ale statului român (`1989–2019`) scoate la lumină **patru erori aritmetice și contaminări interne obiective** (inclusiv `+59` răniți în Rechizitoriul `2019` și lipirea totalului național drept bilanț al Capitalei în Raportul Senatului), dublate de **inflația intra-zi de la Târgoviște (`64.000` victime / `1 mld. $`)**. Încrucișarea cu **6 hotărâri definitive CEDO (`2009–2016`, `0%` SRI)** demonstrează cauza instituțională a lipsei adevărului judiciar: **valul sincron al celor `126` de NUP-uri (`1992–1996`)** produs sub subordonarea procurorilor militari față de MApN (`1990–2004`), ordinul de **interzicere a autopsiilor la Brașov** și un raport balistic zdrobitor (**`99,65%` muniție MApN+GP vs. `0,35%` M.I.**).
 
@@ -201,9 +191,7 @@ Excludem Capitala (`București + Ilfov = 480` morți, `1.181` răniți) pentru a
 
 ## 7. [Pilonul II — Audit NLP] Ipoteza VI (`HIP-003`): Genetica cuvântului „terorist” și inversiunea discursivă în `<2` ore (`20 decembrie 1989`)
 
-> **PE SCURT — Ce s-a observat:** Ceaușescu nu a folosit termenul „terorist” în teleconferința internă din 20 decembrie și nici nu l-a rostit primul — expresia circula deja de trei zile în Armată.
-> **Cum s-a ajuns la observație:** Comparând cele două intervenții ale sale din 20 dec. și căutând în tot corpusul cele mai timpurii apariții datate ale cuvântului.
-> **Prin ce metodă s-a probat:** Numărare lexicală exactă pe textele primare din 1989 și reconstituirea lanțului documentar anterior din 17–19 decembrie.
+> **PE SCURT:** Rechizitoriul din 2019 reține că Nicolae Ceaușescu ar fi introdus eticheta de „teroriști” pe 20 decembrie, inclusiv în teleconferința internă de după-amiază. Textele originale din 1989 contrazic ambele afirmații: cuvântul nu apare niciodată în teleconferința de la 17:30 (fiind introdus abia la televizor, la 19:00), iar în aparatul militar de la Timișoara formula circula deja cu trei zile mai devreme.
 
 > **IPOTEZĂ (`HIP-003`):** Auditul lexical determinist al textelor primare `T0` din `20 decembrie 1989` **infirmă două afirmații factuale directe ale Rechizitoriului Parchetului Militar `2019`**: (1) contrar `OFF-2019` (`L544–L548`), termenul „terorist/teroriști” are **`0` apariții** în textul verbatim al teleconferinței lui Nicolae Ceaușescu din după-amiaza de `20 dec.`; (2) contrar `OFF-2019` (`L261–L263`), Ceaușescu **nu a introdus „pentru prima dată”** acest termen la ora `19:00`, vocabularul „diversionist-terorist / grupuri de teroriști” circulând deja timp de **72 de ore în aparatul militar** (`17–19 dec.`). Între `~17:30` și `19:00` se produce o **inversiune lexicală totală** sincronizată cu invazia SUA în Panama (`08:00 EET`).
 
@@ -229,9 +217,7 @@ Vocabularul „terorist” nu s-a născut din senin în studioul TVR pe `20 dec.
 
 ## 8. [Modul Special Dedicat Capitalei] Anatomia Bucureștiului (`480` morți = `56,3%` din România, `HIP-020`)
 
-> **PE SCURT — Ce s-a observat:** Capitala adună peste jumătate din morții țării după masarea trupelor în patru zone înguste, iar la Televiziune pierderile scăzuseră drastic înainte de execuția lui Ceaușescu.
-> **Cum s-a ajuns la observație:** Centralizând toate cele 31 de obiective militare din București și ritmul zilnic al rănirilor din rapoartele oficiale.
-> **Prin ce metodă s-a probat:** Auditul dispozitivului și al ambuscadelor fratricide, verificare aritmetică și testarea impactului Capitalei asupra statisticii naționale.
+> **PE SCURT:** Contrar interpretării că luptele din Capitală au încetat brusc abia după execuția lui Ceaușescu, evidențele oficiale de la Televiziune arată că numărul răniților scăzuse deja de nouă ori cu o zi înainte, pe 24 decembrie, pe măsură ce trupele masate din 15 garnizoane în patru zone înguste au început să se recunoască între ele. Iar includerea Bucureștiului (480 de morți) în același calcul liniar cu provincia distorsionează artificial corelațiile naționale, motiv pentru care Capitala este analizată aici separat, obiectiv cu obiectiv.
 
 > **IPOTEZĂ (`HIP-020`):** **București + Ilfov (`409` + `71` = `480` morți, `1.181` răniți = `56,3%` din România)** nu contrazice cele patru comutatoare binare ale Pilonului I, ci reprezintă **cazul-limită la scară `10×` al eșecului simultan al `C1–C4`**: încălcând propriul `Regulament Tc-3` (`09.04.1988`, art. `462`), conducerea MApN a masat simultan **`11.032` militari, `166` tancuri și `108` TAB-uri din `15` garnizoane exterioare** în `4` perimetre urbane înguste (`MApN`, `TVR`, `Otopeni–Băneasa`, `Piața Palatului–CC`), fără frecvențe radio comune, peste `6.536` cadre DSS, `14` uzine de Gărzi Patriotice venite necoordonat și mii de civili înarmați ad-hoc. În cel mai sângeros obiectiv (**TVR**), **`86,5%` dintre răniți (`231/267`)** au căzut în primele `27` de ore (`22–23 dec.`), prăbușindu-se cu **`−89,2%`** deja pe **`24 decembrie`** — *cu 24 de ore înainte de execuția lui Ceaușescu*.
 
@@ -261,9 +247,7 @@ Vocabularul „terorist” nu s-a născut din senin în studioul TVR pe `20 dec.
 
 ## 9. [Pilonul III — Audit Filogenetic] Ipoteza VII (`HIP-027`): „Arborele copierii ascunse” (`p_cond = 1/432 = 0,0023`) — cele `4` arhive oficiale ale statului NU sunt martori independenți
 
-> **PE SCURT — Ce s-a observat:** Marile rapoarte ale statului nu sunt martori independenți: Rechizitoriul 2019 moștenește pasaje și structură din Senat 1994 (care preluase din SRI), iar Raportul Tismăneanu rămâne izolat.
-> **Cum s-a ajuns la observație:** Scanând automat toate cele 42 de documente pentru secvențe identice de 7 cuvinte între instituții diferite.
-> **Prin ce metodă s-a probat:** Inventarierea pasajelor copiate fără citare și calculul probabilității condiționate pentru ordinea identică a orașelor provinciale.
+> **PE SCURT:** Citite separat, rapoartele SRI, Senatului și Parchetului Militar creează impresia a trei anchete independente care se confirmă reciproc. Comparația automată a textelor arată însă o filiație directă: Rechizitoriul din 2019 preia cuvânt cu cuvânt peste 2.400 de cuvinte și exact aceeași ordine nealfabetică a orașelor provinciale din raportul Senatului din 1994, în timp ce Raportul Tismăneanu rămâne complet izolat de toate celelalte.
 
 > **IPOTEZĂ (`HIP-027`):** Premisa implicită că arhivele SRI declasificate (`1991–1992`), Raportul Comisiei Senatoriale (`1994`), Raportul Comisiei Prezidențiale Tismăneanu (`2006`) și Rechizitoriul Parchetului Militar `11/P/2014` (`2019`) reprezintă patru coroborări independente este **infirmată algoritmic**. *7-gram text-reuse fingerprinting* aplicat determinist pe întreg corpusul de `1.221.222` token-uri (excluzând potrivirile intra-instituționale și filtrând pasaje continue `≥ 12` cuvinte) dezvăluie o **filiație liniară `SRI → Senat → Parchet 2019`**, dublată de **izolarea textuală totală a Raportului Tismăneanu**.
 
@@ -288,9 +272,7 @@ Vocabularul „terorist” nu s-a născut din senin în studioul TVR pe `20 dec.
 
 ## 10. [Pilonul III — Audit Actori] Ipoteza VIII (`HIP-022`): Selecția biologică a vinovaților (`ρ = +0,040`), anonimizarea GDPR și unghiul mort militar al Raportului Tismăneanu
 
-> **PE SCURT — Ce s-a observat:** Deși preia faptele din Senat 1994, Rechizitoriul 2019 schimbă radical galeria figurilor centrale spre puținii decidenți rămași în viață, iar Raportul Tismăneanu omite majoritatea comandanților militari.
-> **Cum s-a ajuns la observație:** Numărând aparițiile a 26 de lideri în cele trei mari sinteze oficiale și verificând dispozitivul penal din 2019.
-> **Prin ce metodă s-a probat:** Comparația clasamentelor de frecvență (inclusiv fără generalii anonimizați GDPR) și auditul intern al redacțiilor din Rechizitoriu.
+> **PE SCURT:** Deși preia masiv faptele și structura din raportul Senatului din 1994, Rechizitoriul din 2019 mută radical centrul de greutate asupra puținilor decidenți rămași în viață, deoarece majoritatea celor vizați de acuzații decedaseră între timp. În același timp, Raportul Tismăneanu prezintă un unghi mort aproape total asupra eșalonului militar, omițând majoritatea comandanților-cheie din decembrie 1989.
 
 > **IPOTEZĂ (`HIP-022`):** Paradoxal, deși `OFF-2019` reciclează scheletul descriptiv al `OFF-1994`, la nivelul **actorilor-cheie (`N = 26`, normalizați diacritic și dezambiguizați prenume–nume / nume–prenume)** cele două texte sunt sever decuplate (**`Spearman ρ = +0,040`**; **sensibilitate excluzând cei `7` actori mascați GDPR: `ρ = +0,167` pe `N = 19`**). Concentrarea penală asupra celor `3` inculpați supraviețuitori (`Ion Iliescu`, `Gelu Voican`, `gl. Iosif Rus`) crește descriptiv de `4,24×` din motive biologice (`6` din cei `9` decidenți în sarcina cărora Parchetul constată formal infracțiuni contra umanității muriseră deja), în timp ce Raportul Tismăneanu prezintă un **unghi mort cvasi-total asupra eșalonului militar (`0` mențiuni pentru `13/23` comandanți-cheie)**.
 
@@ -314,9 +296,7 @@ Vocabularul „terorist” nu s-a născut din senin în studioul TVR pe `20 dec.
 
 ## 11. [Pilonul III — Audit Crono-Spațial] Ipoteza IX (`HIP-028`): Asincronia de `29–58` de ore și „comutatorul întunericului” (`13/14` după apus, `p_2s = 0,0237`)
 
-> **PE SCURT — Ce s-a observat:** Focul nu a pornit simultan la o „Oră H” și nici ca un val dinspre București, ci decalat pe 2–3 zile, aproape exclusiv după lăsarea întunericului.
-> **Cum s-a ajuns la observație:** Extrăgând ora primului foc terestru pe fiecare oraș din arhive și raportând-o la distanță, apus și emisiunile TVR.
-> **Prin ce metodă s-a probat:** Corelație cu distanța geografică și teste binomiale exacte pe durata nopții de iarnă (inclusiv verificări de sensibilitate).
+> **PE SCURT:** Focurile de armă de după 22 decembrie nu au izbucnit simultan la o „Oră H” și nici nu s-au propagat ca un val dinspre București spre provincie. Reconstituirea orei primului foc pe fiecare oraș arată o aprindere decalat-asincronă pe parcursul a două-trei zile, produsă aproape exclusiv după lăsarea întunericului și amplificată de alarmele difuzate la Televiziune.
 
 > **IPOTEZĂ (`HIP-028`):** Faza 2 (`22–27 dec. 1989`) **nu** a fost declanșată sincronizat la o „Oră H” centralizată și **nu** s-a propagat ca o undă geografică dinspre București sau Timișoara. Extragerea exhaustivă a orei primului foc terestru de Faza 2 în toate cele **`14` orașe** cu datare documentată (`OFF-1994 Partea III–VII`, `OFF-2019`, `DOS-2011 CEDO`) demonstrează o **aprindere asincronă pe `28,75 – 57,75` ore**, caracterizată printr-o **concentrare nocturnă (`13/14 = 92,9%` după apus; test exact bilateral `p_2s = 0,0237`, unilateral `p_1s = 0,0139`)**, suprapusă temporal peste **valul de alarme TVR (`20:30–21:00`, precedând `9/14` orașe)** și **scântei locale accidentale documentate**.
 
@@ -342,9 +322,7 @@ Vocabularul „terorist” nu s-a născut din senin în studioul TVR pe `20 dec.
 
 ## 12. [Pilonul III — Audit Balistic] Ipoteza X (`HIP-029`): Semnătura balistică a unui război fără inamic (`14.617` cartușe/mort, `0,00%` conversie, `0` simulatoare)
 
-> **PE SCURT — Ce s-a observat:** Consumul uriaș de muniție al forțelor armate contrastează radical cu absența totală a teroriștilor dovediți și a simulatoarelor găsite fizic.
-> **Cum s-a ajuns la observație:** Alăturând în același bilanț muniția trasă (național și pe orașe-cheie), suspecții arestați și inventarul probelor materiale.
-> **Prin ce metodă s-a probat:** Rapoarte balistice comparate (inclusiv controlul negativ Cluj-Napoca) și verificarea directă a concluziilor judiciare.
+> **PE SCURT:** Forțele armate au tras în decembrie 1989 aproximativ 12,6 milioane de cartușe — echivalentul a peste 14.600 de cartușe pentru fiecare persoană ucisă după 22 decembrie. Privit împreună cu absența totală a teroriștilor dovediți din peste o mie de suspecți arestați și cu lipsa oricărui simulator de foc găsit fizic în treizeci de ani de anchete, acest consum masiv devine incompatibil cu o luptă împotriva unui adversar organizat.
 
 > **IPOTEZĂ (`HIP-029`):** Raportarea consumului oficial de muniție militară la bilanțul victimelor, la numărul suspecților reținuți și la probele materiale din dosare produce o semnătură balistică incompatibilă cu un război urban contra unei forțe ostile organizate: **`14.617` cartușe per mort în Faza 2**, rată de conversie **`0 / >1.000` (`0,00%`)** a suspecților arestați și **`0` simulatoare de foc prezentate fizic** după `30` de ani de anchete.
 
@@ -363,9 +341,7 @@ Vocabularul „terorist” nu s-a născut din senin în studioul TVR pe `20 dec.
 
 ## 13. [Pilonul III — Audit `T0` & Control Negativ] Ipoteza XI (`HIP-023` + `HIP-024`): Orbirea cibernetică a dictaturii (`1–19 dec.`) și dublul control negativ (arhive `p = 0,48`, Contraspionaj `Vol. 10`)
 
-> **PE SCURT — Ce s-a observat:** În decembrie 1989 se falsificau în timp real cifrele de pe ecranele Guvernului pentru a ascunde colapsul energetic; paralel, arderea arhivelor pe 22 dec. nu a corelat cu luptele, iar contraspionajul nu consemna rețele sovietice.
-> **Cum s-a ajuns la observație:** Citind zi cu zi notele economice și de contraspionaj interne din 1–19 dec. și încrucișând județele cu arhive arse cu bilanțul victimelor.
-> **Prin ce metodă s-a probat:** Extragerea seriei zilnice de restanțe (în așteptarea controlului 1987–1988) și un test statistic de control negativ pe cele 40 de județe.
+> **PE SCURT:** Notele zilnice ale Securității Economice din 1–19 decembrie 1989 arată că ruptura regimului de realitate era produsă inclusiv tehnic, prin modificarea în timp real a cifrelor afișate pe ecranele din cabinetele Guvernului pentru a ascunde prăbușirea energetică. În paralel, două controale negative din același fond arată că arderea arhivelor pe 22 decembrie nu a avut legătură cu intensitatea luptelor din județe, iar notele de contraspionaj nu consemnau rețele sovietice.
 
 > **IPOTEZĂ (`HIP-023` + `HIP-024`):** Extragerea seriei zilnice neexplorate `T0` (`1–19 dec. 1989`, `~40.100` cuvinte) ale Direcției a II-a Economice (`UM 0617`, `SRI Vol. 9 & 11`) demonstrează două concluzii contra-intuitive: (1) ruptura de realitate a regimului nu era doar psihologică, ci **falsificată tehnic live pe ecranele terminalelor video din cabinetele Guvernului** pentru a masca un colaps energetic-industrial deja ireversibil (`50` de zile până la epuizarea hidro, `35` de ore de păcură la Brazi, `651` uzine oprite — nuanțând teza Raportului Tismăneanu `L31739` despre protejarea „mamuților industriali”); (2) testul statistic al **arderii arhivelor DSS pe `22 dec.`** (`SRI Vol. 12–13`) este negativ (**`p = 0,4796`**), iar Contraspionajul `T0` (`SRI Vol. 10`, `1–17 dec.`) consemnează **`0` rețele sovietice**.
 
@@ -549,7 +525,6 @@ Fiecare dintre cele unsprezece ipoteze a fost trecută prin **Protocolul celor 5
 ---
 
 ---
-| **OR** | *Odds Ratio* (raportul șanselor) — măsoară amplificarea ponderii celor `3` inculpați vii între Senat `1994` și Parchet `2019` (`OR = 7,55`, `HIP-022`). |
 
 ---
 
