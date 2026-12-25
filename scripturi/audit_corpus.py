@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Audit determinist de integritate și verificare verbatim a ancorelor de linie
-pentru repository-ul public Atlasul Decembrie 1989 (Working Paper v3.1).
+pentru repository-ul public Atlasul Decembrie 1989 (Working Paper v3.2).
 
 Fără dependențe externe (Python 3 standard).
 
@@ -23,12 +23,23 @@ TEXTE_DIR = ROOT / "texte"
 EXTRACTII_DIR = ROOT / "extractii"
 IPOTEZE_DIR = ROOT / "ipoteze"
 
-# Cele 4 arhive străine cu aparat critic / traduceri editoriale sunt legate extern (nu redistribuite).
+# Surse neincluse în repository (redistribuire restrânsă): se verifică prin linkul oficial (texte/README.md).
+# Dacă au fost descărcate local în texte_externe/, citatele lor sunt verificate la fel ca cele interne.
+TEXTE_EXT_DIR = ROOT / "texte_externe"
 EXTERNAL_ONLY_SOURCES = {
+    # 4 arhive străine cu aparat critic / traduceri editoriale
     "ARH-1989-cwihp-edossier5-romania",
     "ARH-1998-cwihp-bulletin10-end-cold-war",
     "ARH-1989-nsarchive-malta-summit",
     "ARH-1989-uk-fcdo-british-eyes",
+    # Raport cu autori numiți, publicat ulterior comercial (Humanitas 2007)
+    "OFF-2006-comisia-tismaneanu-raport",
+    # Traduceri CSM/IER: permisiune de republicare acordată exclusiv pentru baza HUDOC
+    "DOS-2009-cedo-agache-tg-secuiesc",
+    "DOS-2009-cedo-sandru-timisoara",
+    "DOS-2011-cedo-asociatia-21-decembrie",
+    # Transcriere corectată după audio de Marius Mioc (blog personal)
+    "PRM-1989-teleconferinta-17dec",
 }
 
 
@@ -50,6 +61,8 @@ def load_source_lines(sid: str, cache: dict):
     if sid in cache:
         return cache[sid]
     p = TEXTE_DIR / f"{sid}.txt"
+    if not p.exists():
+        p = TEXTE_EXT_DIR / f"{sid}.txt"
     if not p.exists():
         return None
     cache[sid] = p.read_text(encoding="utf-8", errors="replace").split("\n")
@@ -94,7 +107,7 @@ def audit_extractii(cache: dict):
                 continue
 
             for sid, loc_str in refs:
-                if sid in EXTERNAL_ONLY_SOURCES:
+                if sid in EXTERNAL_ONLY_SOURCES and not (TEXTE_EXT_DIR / f"{sid}.txt").exists():
                     skipped_ext += 1
                     continue
                 lines = load_source_lines(sid, cache)
@@ -122,6 +135,9 @@ def audit_extractii(cache: dict):
     return checked_refs, skipped_ext, errors
 
 
+local_ext_checked = []
+
+
 def audit_ipoteze(cache: dict):
     checked_anchors = 0
     skipped_ext = 0
@@ -134,9 +150,11 @@ def audit_ipoteze(cache: dict):
         content = md_path.read_text(encoding="utf-8")
         for m in pattern.finditer(content):
             sid, loc_str, quote_blk = m.group(1), m.group(2), m.group(3)
-            if sid in EXTERNAL_ONLY_SOURCES:
+            if sid in EXTERNAL_ONLY_SOURCES and not (TEXTE_EXT_DIR / f"{sid}.txt").exists():
                 skipped_ext += 1
                 continue
+            if sid in EXTERNAL_ONLY_SOURCES:
+                local_ext_checked.append(sid)
             lines = load_source_lines(sid, cache)
             if lines is None:
                 errors.append(f"{md_path.name}: lipsește texte/{sid}.txt")
@@ -167,10 +185,14 @@ def main():
     hip_cnt, hip_ext, hip_err = audit_ipoteze(cache)
 
     print("=== AUDIT DETERMINIST CORPUS PUBLIC — ATLASUL DECEMBRIE 1989 ===")
-    print(f"Surse oficiale incluse (texte/*.txt): {len(txt_files)} fișiere ({total_words:,} cuvinte)".replace(",", "."))
-    print(f"Surse externe cu link direct (copyright editorial): {len(EXTERNAL_ONLY_SOURCES)} surse")
+    print(f"Surse incluse în repository (texte/*.txt): {len(txt_files)} fișiere ({total_words:,} cuvinte)".replace(",", "."))
+    n_local = sum(1 for s in EXTERNAL_ONLY_SOURCES if (TEXTE_EXT_DIR / f"{s}.txt").exists())
+    print(f"Surse neincluse (link oficial, redistribuire restrânsă): {len(EXTERNAL_ONLY_SOURCES)} surse | descărcate local în texte_externe/: {n_local}")
     print(f"Extracții verificate verbatim (extractii/): {ex_cnt} blocuri | Erori: {len(ex_err)}")
-    print(f"Ancore verificate verbatim (ipoteze/HIP-*.md): {hip_cnt} ancore | Erori: {len(hip_err)}")
+    print(f"Ancore verificate verbatim (ipoteze/HIP-*.md): {hip_cnt} ancore | Erori: {len(hip_err)}"
+          f" (din care {len(local_ext_checked)} pe copii locale ale surselor externe)")
+    print("Notă: verificarea confirmă că fiecare segment citat (>=12 caractere normalizate) există în fereastra liniilor indicate (±5);")
+    print("      nu verifică interpretarea, contextul omis sau erorile OCR ale textului-sursă.")
     if ex_ext or hip_ext:
         print(f"Note externe neincluse (verificabile prin link oficial): {ex_ext + hip_ext}")
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Analiză cantitativă transversală pe cele 41 de județe + Municipiul București (Decembrie 1989).
-Working Paper v3.1 — Decembrie 1989 · Open Data (Licență MIT).
+Working Paper v3.2 — Decembrie 1989 · Open Data (Licență MIT).
 
 Testează statistic 4 macro-ipoteze structurale + 5 teste de robustețe/sensibilitate pe date verificate:
   - Morți și răniți post-22 dec. pe județe: Rechizitoriul Parchetului Militar 2019 (L2557–L2570, 853 morți / 2.157 răniți)
@@ -134,6 +134,34 @@ def mann_whitney_p(group_a, group_b, n_perm=20000, seed=42):
     return (ge + 1) / (n_perm + 1)
 
 
+def perm_corr_p(xs, ys, fn, n_perm=20000, seed=42):
+    """Valoare p bilaterală prin permutarea lui ys (corelație Pearson sau Spearman)."""
+    rng = random.Random(seed)
+    obs = abs(fn(xs, ys))
+    yy = list(ys)
+    ge = 0
+    for _ in range(n_perm):
+        rng.shuffle(yy)
+        if abs(fn(xs, yy)) >= obs - 1e-12:
+            ge += 1
+    return (ge + 1) / (n_perm + 1)
+
+
+def holm(pvals):
+    """Corecție Holm–Bonferroni; primește dict {eticheta: p}, întoarce dict {eticheta: p_ajustat}."""
+    items = sorted(pvals.items(), key=lambda kv: kv[1])
+    m = len(items)
+    adj, running = {}, 0.0
+    for i, (k, pv) in enumerate(items):
+        running = max(running, min(1.0, (m - i) * pv))
+        adj[k] = running
+    return adj
+
+
+def fmt_p(pv):
+    return "<0,0001" if pv < 0.0001 else f"{pv:.4f}".replace(".", ",")
+
+
 def export_csv(out_path: pathlib.Path):
     fields = [
         "judet", "iso_code", "efective_dss_22dec", "morti_pre22_dec", "morti_post22_dec",
@@ -194,7 +222,9 @@ def main():
 
     print("\n=== 2. TEST MACRO-IPOTEZA 1 (N = 40 PROVINCIE, 20.000 PERMUTĂRI) ===")
     r_dss, rho_dss = pearson(dss, post), spearman(dss, post)
-    print(f"  Efectiv DSS vs. Morți post-22: Pearson r={r_dss:.3f} (R²={r_dss**2:.3f}), Spearman rho={rho_dss:.3f}")
+    print(f"  Efectiv DSS (ofițeri teritoriali, SRI Vol. 9; exclude Trupele de Securitate, USLA, Dir. V) vs. Morți post-22: "
+          f"Pearson r={r_dss:.3f} (R²={r_dss**2:.3f}, p_perm={fmt_p(perm_corr_p(dss, post, pearson))}), "
+          f"Spearman rho={rho_dss:.3f} (p_perm={fmt_p(perm_corr_p(dss, post, spearman))})")
 
     urss = [x[4] for x in PROVINCIAL_40 if x[8] == "URSS"]
     non_urss = [x[4] for x in PROVINCIAL_40 if x[8] != "URSS"]
@@ -220,8 +250,47 @@ def main():
     print("\n=== 3. TEST MACRO-IPOTEZA 3: CELE DOUĂ REVOLUȚII DECUPLATE ===")
     r_f, rho_f = pearson(pre, post), spearman(pre, post)
     z_pre = [x[4] for x in PROVINCIAL_40 if x[3] == 0]
-    print(f"  Faza 1 vs. Faza 2 (N=40): Pearson r={r_f:.3f} (R²={r_f**2:.3f}), Spearman rho={rho_f:.3f}")
+    print(f"  Faza 1 vs. Faza 2 (N=40): Pearson r={r_f:.3f} (R²={r_f**2:.3f}, p_perm={fmt_p(perm_corr_p(pre, post, pearson))}), "
+          f"Spearman rho={rho_f:.3f} (p_perm={fmt_p(perm_corr_p(pre, post, spearman))})")
+    lpre = [math.log1p(v) for v in pre]
+    lpost = [math.log1p(v) for v in post]
+    print(f"  Faza 1 vs. Faza 2 pe scară log(1+x): r={pearson(lpre, lpost):.3f} (p_perm={fmt_p(perm_corr_p(lpre, lpost, pearson))})")
+    print("  Interpretare: ordinea (rangurile) județelor e moderat corelată între faze; ceea ce se decuplează este magnitudinea (ex. Timiș 75->19, Cluj 26->12).")
     print(f"  Județe cu 0 morți în F1 ({len(z_pre)} jud.): {sum(z_pre)}/{sum(post)} ({100*sum(z_pre)/sum(post):.1f}%) din morții F2")
+
+    print("\n=== 3b. ANALIZĂ STRATIFICATĂ ÎN INTERIORUL NODURILOR MILITARE (controlul confuziei cu nod_militar_major) ===")
+    in_nod = [x for x in PROVINCIAL_40 if x[10] == 1]
+    bul_n = [x[4] for x in in_nod if x[11] == 1]
+    nobul_n = [x[4] for x in in_nod if x[11] == 0]
+    urss_n = [x[4] for x in in_nod if x[8] == "URSS"]
+    nurss_n = [x[4] for x in in_nod if x[8] != "URSS"]
+    dss_n = [x[2] for x in in_nod]
+    post_n = [x[4] for x in in_nod]
+    p_bul_n = mann_whitney_p(bul_n, nobul_n)
+    print(f"  Distribuire de arme către civili în noduri ({len(bul_n)} vs {len(nobul_n)}): media {sum(bul_n)/len(bul_n):.2f} vs {sum(nobul_n)/len(nobul_n):.2f}, "
+          f"p_mean={fmt_p(perm_test_diff(bul_n, nobul_n))}, p_rank={fmt_p(p_bul_n)}")
+    print(f"  Frontieră URSS în noduri ({len(urss_n)} vs {len(nurss_n)}): p_rank={fmt_p(mann_whitney_p(urss_n, nurss_n))} (N=1 -> neinformativ)")
+    print(f"  Frontieră URSS: {sum(1 for x in PROVINCIAL_40 if x[8]=='URSS' and x[10]==0)}/{sum(1 for x in PROVINCIAL_40 if x[8]=='URSS')} județe fără nod militar major -> efect confundat")
+    print(f"  Efectiv DSS vs. morți în noduri (N={len(in_nod)}): Pearson r={pearson(dss_n, post_n):.3f}, Spearman rho={spearman(dss_n, post_n):.3f}")
+    sib = [tuple(x[:11] + (1,)) if x[0] == "Sibiu" else x for x in PROVINCIAL_40]
+    bul_s = [x[4] for x in sib if x[11] == 1]
+    nobul_s = [x[4] for x in sib if x[11] == 0]
+    print(f"  Sensibilitate: Sibiu recodificat distribuire=1 (armare parțială documentată): p_rank={fmt_p(mann_whitney_p(bul_s, nobul_s))}")
+
+    print("\n=== 3c. TESTE PRIMARE CU CORECȚIE HOLM–BONFERRONI (o singură statistică pe ipoteză, testul pe ranguri) ===")
+    prim = {
+        "Noduri militare (p_rank)": mann_whitney_p(nod, nonod),
+        "Distribuire arme civili, N=40 (p_rank)": mann_whitney_p(bul, nobul),
+        "Distribuire arme civili, în noduri (p_rank)": p_bul_n,
+        "Frontieră URSS (p_rank)": mann_whitney_p(urss, non_urss),
+        "Ardere arhive (p_rank)": mann_whitney_p(burn, noburn),
+        "DSS vs. morți (Spearman, p_perm)": perm_corr_p(dss, post, spearman),
+        "F1 vs. F2 (Spearman, p_perm)": perm_corr_p(pre, post, spearman),
+    }
+    adj = holm(prim)
+    for k, pv in prim.items():
+        verdict = "robust" if adj[k] < 0.01 else ("explorator" if adj[k] < 0.05 else "nesemnificativ după corecție")
+        print(f"  {k:45s} p={fmt_p(pv):>8s} | p_Holm={fmt_p(adj[k]):>8s} | {verdict}")
 
     print("\n=== 4. DISPROPORȚIA REGIONALĂ PER 100 CADRE DSS ===")
     for reg in ("Moldova", "Banat-Cris", "Muntenia-OD", "Transilvania"):
@@ -235,6 +304,29 @@ def main():
     run_sensitivity_block("Sens. 3: Exclus outlier Sibiu (N=39)", [x for x in PROVINCIAL_40 if x[0] != "Sibiu"])
     run_sensitivity_block("Sens. 4: Excluși Sibiu și Brașov (N=38)", [x for x in PROVINCIAL_40 if x[0] not in ("Sibiu", "Brasov")])
     run_sensitivity_block("Sens. 5: Harghita=2, Covasna=0", [tuple(x[:4] + (2,) + x[5:]) if x[0] == "Harghita" else (tuple(x[:4] + (0,) + x[5:]) if x[0] == "Covasna" else x) for x in PROVINCIAL_40])
+
+    print("\n=== 6. CONTROL N = 41: CAPITALA (BUCUREȘTI + ILFOV) CA O SINGURĂ UNITATE ===")
+    # Capitala: F1 = 48, F2 = 409 + 71 = 480. Efectiv DSS: (a) 570 teritoriale + 5.966 centrale = 6.536 (aparatul DSS
+    # prezent în București); (b) doar 570 teritoriale (comparabil strict cu județele). Ambele variante sunt raportate.
+    for lbl, cap_dss in (("DSS Capitală = 6.536 (teritorial + central)", 6536), ("DSS Capitală = 570 (doar teritorial)", 570)):
+        cap = ("Capitala", "RO-B+IF", cap_dss, 48, 480, 1181, 10, "Capitala", "INT", 0, 1, 1)
+        rows = PROVINCIAL_40 + [cap]
+        d41, pre41, post41 = [x[2] for x in rows], [x[3] for x in rows], [x[4] for x in rows]
+        r41 = pearson(d41, post41)
+        print(f"  [{lbl}] DSS vs. morți: Pearson r={r41:.3f} (R²={r41**2:.3f}), Spearman rho={spearman(d41, post41):.3f}")
+    rows = PROVINCIAL_40 + [("Capitala", "RO-B+IF", 6536, 48, 480, 1181, 10, "Capitala", "INT", 0, 1, 1)]
+    pre41, post41 = [x[3] for x in rows], [x[4] for x in rows]
+    rf41 = pearson(pre41, post41)
+    print(f"  F1 vs. F2: Pearson r={rf41:.3f} (R²={rf41**2:.3f}), Spearman rho={spearman(pre41, post41):.3f}")
+    nod41 = [x[4] for x in rows if x[10] == 1]
+    nonod41 = [x[4] for x in rows if x[10] == 0]
+    bul41 = [x[4] for x in rows if x[11] == 1]
+    nobul41 = [x[4] for x in rows if x[11] == 0]
+    urss41 = [x[4] for x in rows if x[8] == "URSS"]
+    nurss41 = [x[4] for x in rows if x[8] != "URSS"]
+    print(f"  Noduri militare: {sum(nod41)}/{sum(post41)} ({100*sum(nod41)/sum(post41):.1f}%), p_rank={fmt_p(mann_whitney_p(nod41, nonod41))}")
+    print(f"  Distribuire arme civili: p_rank={fmt_p(mann_whitney_p(bul41, nobul41))} | Frontieră URSS: p_rank={fmt_p(mann_whitney_p(urss41, nurss41))}")
+    print("  Interpretare: Pearson pe N=41 e dominat de un singur punct (pârghie); testele pe ranguri sunt stabile.")
 
 
 if __name__ == "__main__":

@@ -1,18 +1,26 @@
-DUAL LICENSE — Decembrie 1989 · Open Data
+LICENȚE — Decembrie 1989 · Open Data (Working Paper v3.2)
 
-1. TEXT, DATE ȘI FIGURI (`working-paper/`, `figuri/`, `date/dataset_42_judete_1989.csv`, `ipoteze/`, `extractii/`):
-   Creative Commons Attribution 4.0 International (CC BY 4.0)
+Acest depozit conține trei categorii de materiale, cu regimuri juridice diferite.
+
+1. CONȚINUT ORIGINAL AL STUDIULUI — Creative Commons Attribution 4.0 International (CC BY 4.0)
    https://creativecommons.org/licenses/by/4.0/
 
-   Puteți copia, redistribui, republica în presă și adapta materialele (inclusiv cele 14 planșe la 300 DPI),
-   cu condiția menționării sursei:
-   „Decembrie 1989 · Open Data — Working Paper v3.1 (CC BY 4.0)”.
+   Se aplică: `working-paper/`, `figuri/` (cele 14 planșe), `ipoteze/`, `extractii/`,
+   `date/*.csv`, `date/ATRIBUIRE_SI_SURSE.md`, `README.md`, paginile site-ului
+   (`index.html`, `pilon1.html`, `pilon2.html`, `pilon3.html`, `bucuresti.html`,
+   `metodologie.html`, `anexe.html`) și foile de stil/imaginile din `assets/`.
 
-   Notă privind geometria hărții (`date/rou_adm1.geojson`):
-   geoBoundaries Global Administrative Database — Romania ADM1 (William & Mary geoLab), licență CC BY 4.0.
+   Atribuire sugerată:
+   „Decembrie 1989 · Open Data — Working Paper v3.2, DOI 10.5281/zenodo.25481446 (CC BY 4.0)”.
 
-2. COD SURSĂ PYTHON (`scripturi/`):
-   MIT License
+   Citatele scurte din documente-sursă incluse în aceste materiale rămân supuse regimului
+   documentului-sursă (vezi pct. 3); licența CC BY 4.0 acoperă doar contribuția originală
+   (selecție, analiză, cod, date derivate, text și grafică).
+
+   Geometria hărții (`date/rou_adm1.geojson`): geoBoundaries — Romania ADM1
+   (William & Mary geoLab), licență CC BY 4.0, redistribuită nemodificată.
+
+2. COD SURSĂ (`scripturi/`, `assets/site.js`) — MIT License
 
    Copyright (c) 2026 Decembrie 1989 · Open Data
 
@@ -34,11 +42,36 @@ DUAL LICENSE — Decembrie 1989 · Open Data
    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
    SOFTWARE.
 
-3. TEXTE-SURSĂ OFICIALE (`texte/*.txt`):
-   Cele 38 de fișiere `.txt` din directorul `texte/` sunt acte oficiale ale statului român,
-   rapoarte parlamentare și prezidențiale, acte ale Parchetului Militar, hotărâri judecătorești
-   (CSJ și CEDO), documente declasificate ale Fondului SRI 11408 (transcriere OCR) și transcrieri
-   publice din Monitorul Oficial / Wikisource. Conform Legii nr. 8/1996, art. 9 lit. b)–c), textele
-   oficiale de natură politică, legislativă, administrativă și judiciară nu fac obiectul dreptului de
-   autor. Acestea NU sunt revendicate sub licența CC BY 4.0 a studiului și sunt incluse exclusiv
-   pentru transparență și verificare științifică reproductibilă (detalii în `texte/README.md`).
+3. TEXTE-SURSĂ (`texte/*.txt`) — NU sunt acoperite de licențele de la pct. 1–2
+
+   Cele 33 de fișiere `.txt` din `texte/` sunt incluse exclusiv pentru verificarea
+   reproductibilă a citatelor. Regimul lor diferă după categorie (detalii complete,
+   cu proveniența fiecărui fișier, în `texte/README.md`):
+
+   a) Acte oficiale (Legea nr. 8/1996, art. 9 lit. b): rechizitoriul Parchetului
+      Militar (2019), sentința CSJ nr. 9/1999, Monitorul Oficial nr. 1 și 2/1989 și
+      documentele declasificate ale Fondului SRI 11408 (transcriere OCR proprie a
+      PDF-urilor publicate pe sri.ro). Hotărârile CEDO incluse (originale FR/EN,
+      HUDOC) sunt reproduse cu indicarea sursei, conform condițiilor HUDOC.
+
+   b) Raportul Comisiei Senatoriale (1994) și Opiniile separate: textele NU provin
+      dintr-o ediție oficială, ci din republicarea portalului Ziaristi Online a unei
+      compilații realizate de un ofițer în rezervă; Partea a VIII-a este declarată
+      „preluată în parte” din raportul personal al unui senator. Le tratăm ca text
+      de lucru, nu ca ediție de referință; orice citat trebuie colaționat cu
+      documentul oficial al Senatului.
+
+   c) Transcrieri de pe Wikisource (stenograme, Monitorul Oficial, documente 10–20
+      dec.): licență CC BY-SA 4.0, autori: contribuitorii ro.wikisource.org;
+      fișierele indică URL-ul paginii-sursă în antet. Elementele de interfață ale
+      site-ului au fost eliminate (liniile păstrează numerotarea originală).
+
+   Nouă surse ale corpusului analizat NU sunt redistribuite (doar link oficial):
+   4 arhive externe (CWIHP ×2, NSA Malta, FCDO), Raportul Comisiei Prezidențiale
+   (2006), trei traduceri CSM/IER ale unor hotărâri CEDO (republicare permisă
+   exclusiv prin HUDOC) și transcrierea teleconferinței din 17 dec. 1989 (blogul
+   Marius Mioc). Procedura de descărcare locală este descrisă în `texte/README.md`.
+
+   Dacă sunteți titularul unor drepturi asupra vreunui fișier și considerați că
+   includerea lui nu este permisă, scrieți la decembrie1989.open@gmail.com;
+   fișierul va fi înlocuit cu un link.

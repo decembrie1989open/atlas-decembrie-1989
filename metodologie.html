@@ -3,467 +3,322 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Metodologie explicită & Date pe 42 de județe — Atlas Decembrie 1989</title>
-<meta name="description" content="Metodologia Working Paper v3.1: abducție asistată de LLM + verificare deterministă (Figura 13), diagramele corpusului (74,2% non-SRI), 20.000 permutări, metodele Pilonilor II–III, Filtrul 5 și tabelul interactiv pe toate cele 42 de județe."/>
+<title>Metodologie și date pe județe — Atlas Decembrie 1989</title>
+<meta name="description" content="Metodologia Working Paper v3.2: corpusul de 42 de surse, ce verifică și ce nu verifică auditul automat, corecția Holm–Bonferroni, folosirea inteligenței artificiale și tabelul celor 42 de județe."/>
 <meta name="author" content="Decembrie 1989 · Open Data"/>
-<meta property="og:title" content="Metodologie explicită & Date pe 42 de județe — Atlas Decembrie 1989"/>
-<meta property="og:description" content="Metodologia Working Paper v3.1: abducție asistată de LLM + verificare deterministă (Figura 13), diagramele corpusului (74,2% non-SRI), 20.000 permutări, metodele Pilonilor II–III, Filtrul 5 și tabelul interactiv pe toate cele 42 de județe."/>
-<meta property="og:image" content="https://decembrie1989open.github.io/atlas-decembrie-1989/figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png"/>
+<meta property="og:title" content="Metodologie și date pe județe — Atlas Decembrie 1989"/>
+<meta property="og:description" content="Metodologia Working Paper v3.2: corpusul de 42 de surse, ce verifică și ce nu verifică auditul automat, corecția Holm–Bonferroni, folosirea inteligenței artificiale și tabelul celor 42 de județe."/>
+<meta property="og:image" content="https://decembrie1989open.github.io/atlas-decembrie-1989/figuri/fig5_metodologie_pipeline.png"/>
 <meta property="og:type" content="article"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="assets/site.css"/>
-
 </head>
 <body>
 <div id="progress-bar"></div>
 
-<nav class="topbar">
+<nav class="topbar" aria-label="Navigare principală">
   <div class="nav-wrap">
     <a class="brand" href="index.html">
       <span class="brand-title">Atlas Decembrie 1989</span>
-      <span class="brand-ver">Working Paper v3.1</span>
+      <span class="brand-ver">Working Paper v3.2</span>
     </a>
     <div class="nav-links">
-      <a href="index.html">Sinteză</a>
-      <a href="pilon1.html">Pilon I (I–III)</a>
-      <a href="pilon2.html" class="p2-nav">Pilon II (IV–VI)</a>
-      <a href="bucuresti.html" style="color:var(--burgundy); font-weight:600;">București (480)</a>
-      <a href="pilon3.html" class="p3-nav" style="color:var(--petrol); font-weight:600;">Pilon III (VII–XI)</a>
-      <a href="metodologie.html" class="active ox-nav">Metodologie & Date</a>
-      <a href="anexe.html" class="ox-nav">Anexe (42 surse)</a>
-      <a class="nav-cta" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        PDF v3.1 (36 p.)
+      <a href="index.html">Acasă</a>
+      <a href="pilon2.html" class="p2-nav">Partea I</a>
+      <a href="pilon1.html">Partea a II-a</a>
+      <a href="bucuresti.html">București</a>
+      <a href="pilon3.html" class="p3-nav">Muniție, energie și anexe</a>
+      <a href="metodologie.html" class="active ox-nav" aria-current="page">Metodologie</a>
+      <a href="anexe.html" class="ox-nav">Abrevieri și surse</a>
+      <a class="nav-cta" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        PDF v3.2 (32 p.)
       </a>
     </div>
   </div>
 </nav>
 
-
+<main id="main">
 <header class="page-hero ox">
   <div class="page-hero-inner">
-    <div class="breadcrumb"><a href="index.html">Atlas Decembrie 1989</a><span>/</span><span>Secțiunea 15 · Metodologie &amp; Baza de date</span></div>
-    <h1 class="serif">Metodologie explicită, analiza corpusului și tabelul celor 42 de județe</h1>
+    <div class="breadcrumb"><a href="index.html">Atlas Decembrie 1989</a><span>/</span><span>Capitolele 1 și 14</span></div>
+    <h1 class="serif">Metodologie și date pe județe</h1>
     <p class="page-lead">
-      Cum au fost extrase, auditate și testate statistic cele 11 ipoteze din cei trei piloni: separația strictă Om / LLM / Cod determinist (<code>Figura 13</code>), aportul fiecărei familii de surse (<strong>74,2% volum / 80,6% ancore non-SRI</strong>), procedeele matematice (20.000 permutări, 7-gram, sensibilitate GDPR, testări multiple), tensiunile inter-piloni asumate și baza interactivă pe toate cele <strong>42 de județe</strong>.
+      Pagina descrie corpusul de <strong>42 de surse</strong> (1.200.138 de cuvinte), verificarea automată a citatelor, testele statistice și folosirea inteligenței artificiale. La final se află tabelul interactiv al celor 42 de unități teritoriale. Autorul nu este istoric, iar lucrarea nu a trecut prin evaluare colegială.
     </p>
     <div class="jump-pills">
-      <a class="jump-pill" href="#corpus-viz"><span class="jp-num">15.1</span> Diagrame corpus &amp; aport surse</a>
-      <a class="jump-pill" href="#metod-tabs"><span class="jp-num">15.2</span> Arhitectură (Fig. 13), Statistică &amp; Validitate</a>
-      <a class="jump-pill" href="#explorer"><span class="jp-num">CSV</span> Tabel interactiv 42 județe</a>
-      <a class="jump-pill" href="anexe.html">Anexe A–B (Abrevieri &amp; 42 surse) &#8594;</a>
+      <a class="jump-pill" href="#corpus">Corpusul</a>
+      <a class="jump-pill" href="#audit">Verificarea citatelor</a>
+      <a class="jump-pill" href="#statistica">Statistica</a>
+      <a class="jump-pill" href="#ai">Inteligența artificială</a>
+      <a class="jump-pill" href="#reproducere">Reproducere</a>
+      <a class="jump-pill" href="#explorer">Tabelul județelor</a>
     </div>
   </div>
 </header>
 
-<section id="corpus-viz" class="band alt">
-  <div class="band-header"><div><div class="kicker">Secțiunea 15 &nbsp;·&nbsp; Transparență computațională și reproductibilitate</div><h2 class="serif">Structura corpusului, aportul surselor și procedeele de verificare</h2></div><a class="band-link" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">Secțiunea 15 în PDF (36 p.) &#8599;</a></div>
-<div class="viz-grid">
-    <!-- CHART 1: Corpus Volume Donut -->
+<section id="corpus" class="band alt">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Capitolul 14 · Metodologie</div>
+      <h2 class="serif">Corpusul</h2>
+    </div>
+    <a class="band-link" href="anexe.html#anexa-e">Lista celor 42 de surse &#8594;</a>
+  </div>
+  <div class="cards-2" style="margin-bottom:24px;">
+    <div class="m-card"><p>Au fost analizate 42 de surse, cu 1.200.138 de cuvinte. 33 de texte (714.376 de cuvinte) sunt incluse în repository. Alte 9 surse (485.762) sunt indicate prin link, din motive de drept de autor: Raportul Tismăneanu, trei traduceri CEDO, o transcriere a teleconferinței din 17 decembrie și patru arhive externe. Fondul SRI 11408 reprezintă 25,8% din cuvinte. Volumele SRI au fost citite prin OCR, iar tabelele esențiale din Vol. 9 au fost verificate vizual pe scanuri.</p></div>
+    <div class="m-card"><p>Sursele sunt grupate după momentul redactării: T0 (decembrie 1989), T1 (SRI, 1991–1992), T2 (anchete și sentințe, 1994–1999) și T3 (2006–2019).</p></div>
+  </div>
+  <div class="viz-grid">
     <div class="viz-card">
       <div class="viz-head">
         <div>
-          <h3>1. Structura corpusului (volum de text)</h3>
-          <p class="viz-sub">1.203.350 cuvinte · 42 surse (74,2% non-SRI) · treceți cursorul peste sectoare</p>
+          <h3>1. Volumul de text pe familii de surse</h3>
+          <p class="viz-sub">1.200.138 de cuvinte: 714.376 în 33 de texte incluse și 485.762 în 9 surse externe</p>
         </div>
       </div>
       <div class="donut-wrap">
-        <svg id="donut-vol-svg" viewBox="0 0 220 220" aria-label="Diagramă circulară: structura corpusului pe familii de surse"></svg>
-        <div class="donut-center" id="donut-vol-center">
-          <div class="donut-big">74,2%</div>
-          <div class="donut-lbl">Surse non-SRI</div>
-          <div class="donut-meta">1.203.350 cuv. / 42 surse</div>
-        </div>
+        <svg id="donut-vol-svg" viewBox="0 0 220 220" role="img" aria-label="Diagramă circulară: ponderea familiilor de surse în numărul de cuvinte; valorile sunt în lista de dedesubt"></svg>
+        <div class="donut-center" id="donut-vol-center"></div>
       </div>
       <ul class="viz-legend" id="donut-vol-legend"></ul>
     </div>
-
-    <!-- CHART 2: Hypothesis Extraction Contribution Donut (2-mode toggle: v3.1 160 anchors vs. v2.0 75 anchors) -->
     <div class="viz-card">
       <div class="viz-head">
         <div>
-          <h3>2. Contribuția textelor la extragerea ipotezelor</h3>
-          <p class="viz-sub" id="contrib-sub">160 ancore verbatim publice v3.1 (18 fișe HIP) · 80,6% non-SRI</p>
-        </div>
-        <div class="viz-toggle">
-          <button id="btn-mode-pub" class="active" onclick="setContribMode('pub')">v3.1 (160)</button>
-          <button id="btn-mode-all" onclick="setContribMode('all')">v2.0 (75)</button>
+          <h3>2. Ancorele către surse</h3>
+          <p class="viz-sub">160 de ancore în cele 18 fișe HIP: 152 verificate automat și 8 către arhive externe</p>
         </div>
       </div>
       <div class="donut-wrap">
-        <svg id="donut-contrib-svg" viewBox="0 0 220 220" aria-label="Diagramă circulară: contribuția surselor la extragerea ipotezelor"></svg>
-        <div class="donut-center" id="donut-contrib-center">
-          <div class="donut-big" style="color:#245B43;">80,6%</div>
-          <div class="donut-lbl">Ancore non-SRI</div>
-          <div class="donut-meta">129 / 160 ancore publice v3.1</div>
-        </div>
+        <svg id="donut-contrib-svg" viewBox="0 0 220 220" role="img" aria-label="Diagramă circulară: ponderea familiilor de surse în numărul de ancore; valorile sunt în lista de dedesubt"></svg>
+        <div class="donut-center" id="donut-contrib-center"></div>
       </div>
       <ul class="viz-legend" id="donut-contrib-legend"></ul>
     </div>
-
-    <!-- CHART 3: Per-Hypothesis Contribution Matrix (ALL 11 HYPOTHESES I -> XI) -->
     <div class="viz-card">
       <div class="viz-head">
         <div>
-          <h3>3. Aportul surselor pe cei 3 piloni (I – XI)</h3>
-          <p class="viz-sub">Pilonul II (IV–VI) și Testele B–C (IX–X) sunt 100% independente de SRI</p>
+          <h3>3. Ancorele pe capitole</h3>
+          <p class="viz-sub">Numărul de ancore din fișele HIP, pe familii de surse; culorile sunt cele din diagrama 2</p>
         </div>
       </div>
-      <div class="hip-bar-list">
-        <div class="hip-bar-item">
-          <div class="hb-top"><strong>I. Anatomia păcii (HIP-019)</strong><span>Senat + CEDO + Parchet · SRI (GL/PH)</span></div>
-          <div class="hb-track">
-            <div class="hb-seg" style="width:55%; background:#1D3557;">Senat</div>
-            <div class="hb-seg" style="width:17%; background:#245B43;">CEDO</div>
-            <div class="hb-seg" style="width:28%; background:#B07A28;">SRI</div>
-          </div>
-        </div>
-        <div class="hip-bar-item">
-          <div class="hb-top"><strong>II. Două revoluții &amp; Noduri (018+016)</strong><span>Parchet + Senat · SRI control DSS</span></div>
-          <div class="hb-track">
-            <div class="hb-seg" style="width:45%; background:#8B1E24;">Parchet 2019</div>
-            <div class="hb-seg" style="width:35%; background:#1D3557;">Senat 1994</div>
-            <div class="hb-seg" style="width:20%; background:#B07A28;">SRI Vol. 9</div>
-          </div>
-        </div>
-        <div class="hip-bar-item">
-          <div class="hb-top"><strong>III. Orbirea 23 dec. &amp; Almaz-2 (017+007)</strong><span>Senat/CAAT + Parchet · SRI 23 dec.</span></div>
-          <div class="hb-track">
-            <div class="hb-seg" style="width:62%; background:#1D3557;">Senat &amp; MApN</div>
-            <div class="hb-seg" style="width:16%; background:#8B1E24;">Parchet</div>
-            <div class="hb-seg" style="width:22%; background:#B07A28;">SRI</div>
-          </div>
-        </div>
-        <div class="hip-bar-item">
-          <div class="hb-top"><strong>IV–VI. Pilonul II (URSS, CEDO, NLP)</strong><span style="color:#245B43; font-weight:600;">100% NON-SRI</span></div>
-          <div class="hb-track">
-            <div class="hb-seg" style="width:34%; background:#245B43;">6 CEDO</div>
-            <div class="hb-seg" style="width:33%; background:#5C4D7D;">Malta &amp; T0</div>
-            <div class="hb-seg" style="width:33%; background:#1D3557;">Senat/Parchet</div>
-          </div>
-        </div>
-        <div class="hip-bar-item">
-          <div class="hb-top"><strong>VII–VIII. Arbore copiere &amp; Selecție (027+022)</strong><span>42 surse · OFF-2006 · Vol. 7–8</span></div>
-          <div class="hb-track">
-            <div class="hb-seg" style="width:36%; background:#1D3557;">Senat</div>
-            <div class="hb-seg" style="width:30%; background:#8B1E24;">Parchet</div>
-            <div class="hb-seg" style="width:20%; background:#9B9488;">Tism.</div>
-            <div class="hb-seg" style="width:14%; background:#B07A28;">SRI</div>
-          </div>
-        </div>
-        <div class="hip-bar-item">
-          <div class="hb-top"><strong>IX–X. Asincronie &amp; Balistică (028+029)</strong><span style="color:#245B43; font-weight:600;">100% NON-SRI (0% T1)</span></div>
-          <div class="hb-track">
-            <div class="hb-seg" style="width:52%; background:#1D3557;">Senat 1994</div>
-            <div class="hb-seg" style="width:36%; background:#8B1E24;">Parchet 2019</div>
-            <div class="hb-seg" style="width:12%; background:#245B43;">CEDO</div>
-          </div>
-        </div>
-        <div class="hip-bar-item">
-          <div class="hb-top"><strong>XI. Orbire live T0 &amp; Arhive (023+024)</strong><span style="color:#1B5E6E; font-weight:600;">Note primare T0 UM 0617 + Vol. 10–13</span></div>
-          <div class="hb-track">
-            <div class="hb-seg" style="width:76%; background:#B07A28;">SRI T0 (Vol. 9–13)</div>
-            <div class="hb-seg" style="width:24%; background:#9B9488;">Tism./Parchet</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="density-box">
-        <strong>Distribuția celor 160 ancore publice v3.1 (18 fișe HIP, 0 erori):</strong><br/>
-        Senat 1994 (<strong>59</strong>), Parchet 2019 (<strong>33</strong>), Fond SRI (<strong>31</strong>, incl. 20 din seria zilnică T0 <code>UM 0617</code>/arhive), Tismăneanu 2006 (<strong>10</strong>), Primare T0 (<strong>9</strong>), CEDO (<strong>9</strong>), Arhive externe (<strong>8</strong>), CSJ (<strong>1</strong>) — total <strong>80,6% ancore non-SRI</strong>.
-      </div>
+      <div class="hip-bar-list" id="chapter-bars"></div>
     </div>
   </div>
+  <figure class="fig-frame">
+    <button type="button" class="fig-btn" onclick="openLightboxByIdx(11)" aria-label="Mărește Figura 11"><img src="figuri/fig5_metodologie_pipeline.png" alt="Figura 11 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică și evaluare"/></button>
+    <figcaption>
+      <span><strong>Figura 11</strong> — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică și evaluare.</span>
+      <span class="fig-btns">
+        <button type="button" class="fig-btn" onclick="openLightboxByIdx(11)">Mărește</button>
+        <a class="fig-btn" href="figuri/fig5_metodologie_pipeline.png" target="_blank" rel="noopener">PNG 300 DPI</a>
+      </span>
+    </figcaption>
+  </figure>
+</section>
 
-  <!-- 5-STAGE METHODOLOGY TIMELINE -->
-  <div class="pipeline-strip">
-    <button class="pipe-step" onclick="window.location='anexe.html#anexa-b'">
-      <span class="pipe-num">ETAPA 01</span>
-      <h4>Ingestie, OCR &amp; SQLite FTS5</h4>
-      <p>42 surse (74,2% text digital nativ + OCR 13 vol. SRI), 141.302 linii indexate determinist și stratificate T0–T3.</p>
-    </button>
-    <button class="pipe-step" onclick="jumpToTab('t-arch')">
-      <span class="pipe-num">ETAPA 02</span>
-      <h4>Abducție LLM pe 3 piloni</h4>
-      <p>Citire cross-document pe 1,22M token-uri (RO/EN/FR) și selectarea celor 11 ipoteze testabile + Modulul București.</p>
-    </button>
-    <button class="pipe-step" onclick="jumpToTab('t-sources')">
-      <span class="pipe-num">ETAPA 03</span>
-      <h4>Audit verbatim (0 erori)</h4>
-      <p><code>audit_corpus.py</code> verifică NFKD toate cele 160 ancore publice (152 interne + 8 externe) direct în texte; Vol. 9 verificat vizual.</p>
-    </button>
-    <button class="pipe-step" onclick="jumpToTab('t-stats')">
-      <span class="pipe-num">ETAPA 04</span>
-      <h4>Statistică &amp; Audit Pilon II–III</h4>
-      <p>20.000 permutări (<code>seed=42</code>), 7-gram text-reuse (<code>p_cond = 1/432</code>), test binomial bilateral, balistică, audit lexical &amp; 6 CEDO.</p>
-    </button>
-    <button class="pipe-step" onclick="jumpToTab('t-filter5')">
-      <span class="pipe-num">ETAPA 05</span>
-      <h4>Protocolul 5 Filtre &amp; Evaluare</h4>
-      <p>Contra-ipoteze, bias T1, controale negative (arhive, Vol. 10) și transmitere spre evaluare critică către istorici specialiști.</p>
-    </button>
+<section id="audit" class="band">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Capitolul 14 · Metodologie</div>
+      <h2 class="serif">Ce verifică și ce nu verifică auditul automat</h2>
+    </div>
+    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/audit_corpus.py" target="_blank" rel="noopener">audit_corpus.py &#8599;</a>
   </div>
-
-  <div class="tab-bar" id="metod-tabs">
-    <button class="tab-btn active" data-tab="t-arch" onclick="openTab('t-arch', this)">1. Arhitectură &amp; Figura 13</button>
-    <button class="tab-btn" data-tab="t-sources" onclick="openTab('t-sources', this)">2. Surse: 74,2% volum / 80,6% ancore non-SRI</button>
-    <button class="tab-btn" data-tab="t-stats" onclick="openTab('t-stats', this)">3. Statistică &amp; Metode Pilon II–III</button>
-    <button class="tab-btn" data-tab="t-filter5" onclick="openTab('t-filter5', this)">4. Filtrul 5 &amp; validitate</button>
-    <a class="tab-btn" href="anexe.html#anexa-a" style="text-decoration:none; color:var(--oxford);">Anexa A · Abrevieri (51) &#8599;</a>
-    <a class="tab-btn" href="anexe.html#anexa-b" style="text-decoration:none; color:var(--oxford);">Anexa B · 42 Surse &#8599;</a>
-  </div>
-
-  <!-- TAB 1 -->
-  <div id="t-arch" class="tab-panel active">
-    <figure class="fig-frame" style="margin-bottom:20px;">
-      <img src="figuri/fig5_metodologie_pipeline.png" alt="Figura 13 — Arhitectura metodologică v3.1: Modelul Abducție asistată de LLM + Verificare Deterministă pe 3 piloni" onclick="openLightboxByIdx(13)"/>
-      <figcaption>
-        <span><strong>Figura 13</strong> — Pipeline-ul în 5 etape și separația strictă a rolurilor (Om / LLM / Cod determinist) în Working Paper v3.1.</span>
-        <span class="fig-btns">
-          <button class="fig-btn" onclick="openLightboxByIdx(13)">Mărește</button>
-          <a class="fig-btn" href="figuri/fig5_metodologie_pipeline.png" target="_blank">PNG 300 DPI</a>
-        </span>
-      </figcaption>
-    </figure>
-    <div class="cards-3">
-      <div class="m-card">
-        <h3>1. Rolul uman (Direcție și prag critic)</h3>
-        <p>Stabilește întrebarea de cercetare, selectează arhitectura pe 3 piloni / 11 ipoteze majore (eliminând recapitulările descriptive), inspectează vizual tabelele scanate critice (<em>SRI Vol. 9, pag. 3–5</em>) și asumă limitele epistemice.</p>
-      </div>
-      <div class="m-card">
-        <h3>2. Rolul LLM (Abducție pe 1,22M token-uri)</h3>
-        <p>Citește transversal texte eterogene în 3 limbi, propune interogări FTS5, conectează contradicții intra-corpus (<code>OFF-2019</code> vs. Malta / Aboimov / <code>S2150/R/1994</code>) și formulează explicații concurente. <strong>Interzis strict:</strong> citare din memorie sau calcul mental.</p>
-      </div>
-      <div class="m-card">
-        <h3>3. Rolul codului determinist (Python / SQLite)</h3>
-        <p>Indexare SQLite FTS5 stratificată T0–T3, audit verbatim linie cu linie (<code>audit_corpus.py</code>: 152 ancore interne / 160 totale, <strong>0 erori</strong>), 20.000 permutări (<code>seed=42</code>), 7-gram text-reuse și generare reproductibilă a celor 14 planșe.</p>
-      </div>
+  <div class="cards-2">
+    <div class="m-card" style="border-top:2px solid var(--forest);">
+      <h3>Ce verifică</h3>
+      <p>Scriptul <code>audit_corpus.py</code> caută fiecare citat în fișierul-sursă, în jurul liniilor indicate, după normalizarea caracterelor. Sunt verificate astfel 152 de ancore; alte 8 trimit la arhive externe.</p>
+      <p><strong>Verificarea arată numai că textul citat există.</strong></p>
+    </div>
+    <div class="m-card" style="border-top:2px solid var(--burgundy);">
+      <h3>Ce nu verifică</h3>
+      <p>Nu arată că textul este interpretat corect, că a fost citat împreună cu contextul necesar sau că OCR-ul este exact.</p>
+      <p>O recitire independentă, în context, a tuturor ancorelor nu a fost făcută.</p>
     </div>
   </div>
+</section>
 
-  <!-- TAB 2 -->
-  <div id="t-sources" class="tab-panel">
-    <div class="m-card" style="margin-bottom:18px;">
-      <h3>Structura reală a corpusului: 74,2% volum non-SRI și 80,6% ancore publice v3.1 non-SRI</h3>
-      <p><strong>893.260 de cuvinte (29 surse, 74,2%) sunt complet independente de SRI</strong>. În toate cele 18 fișe de ipoteze publicate în <code>Working Paper v3.1</code>, ponderea ancorelor verbatim independente de SRI este de <strong>80,6% (129 din 160 ancore)</strong> (92,0% în Pilonii I–II; 20 din cele 31 ancore SRI provin din seria zilnică T0 <code>UM 0617</code>/arhive a Ipotezei XI).</p>
-      <div class="share-bar">
-        <div class="share-seg" style="width:4.1%; background:#1B5E6E;">T0 4%</div>
-        <div class="share-seg" style="width:26.6%; background:#1D3557;">T2 Senat &amp; CSJ (26,6%)</div>
-        <div class="share-seg" style="width:43.6%; background:#4A6274;">T3 Parchet 2019, CEDO &amp; Tismăneanu (43,6%)</div>
-        <div class="share-seg" style="width:25.8%; background:#B07A28;">T1 SRI (25,8%)</div>
-      </div>
+<section id="statistica" class="band alt">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Capitolele 1 și 14</div>
+      <h2 class="serif">Constatări robuste și constatări exploratorii</h2>
     </div>
-    <div class="table-card">
-      <table class="data-grid">
-        <thead><tr><th>Ipoteză (v3.1)</th><th>Surse principale (non-SRI: T0 / T2 / T3)</th><th>Ponderea / rolul Fondului SRI (11408)</th></tr></thead>
+    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/analyze_macro_hypotheses.py" target="_blank" rel="noopener">analyze_macro_hypotheses.py &#8599;</a>
+  </div>
+  <div class="m-card" style="margin-bottom:18px;">
+    <p>Pentru fiecare ipoteză statistică am ales un singur test principal, pe ranguri, și am aplicat corecția Holm–Bonferroni pe toate cele șapte teste. „Robust” se referă la asocierea statistică, nu la o relație de cauzalitate.</p>
+  </div>
+  <div class="table-card">
+    <div class="table-scroll full" tabindex="0" role="region" aria-label="Testele principale și corecția Holm–Bonferroni">
+      <table class="data-grid stats">
+        <thead><tr><th scope="col">Test principal</th><th scope="col" class="num">p</th><th scope="col" class="num">p corectat (Holm)</th><th scope="col">Statut</th></tr></thead>
         <tbody>
-          <tr><td><strong>I. Anatomia păcii</strong><br/>HIP-019</td><td>Senat 1994 (T2), CEDO 2011 (T3), Parchet 2019 (T3) — Brăila, Brașov, Turda, Sibiu, Cluj-Napoca și bilanțurile Galați/Prahova.</td><td>Procedurile interne Galați (Vol. 2) și Prahova (Vol. 7), cu avertisment explicit de bias T1.</td></tr>
-          <tr><td><strong>II. Două revoluții &amp; Noduri</strong><br/>HIP-018 + 016</td><td>Parchet 2019 (100% victime 42 jud.) + Senat 1994 (F1, noduri MApN, buletin). HIP-018 este 100% non-SRI.</td><td>Control intern DSS (HIP-016): efectivele județene (Vol. 9) și arderea arhivelor (Vol. 2–3).</td></tr>
-          <tr><td><strong>III. Orbirea 23 dec. &amp; Almaz-2</strong><br/>HIP-017 + 007</td><td>Senat 1994 (P. IV, VII, VIII) + Documentar MApN S2150/R/1994 + Parchet 2019 — ordinul 23 dec., 5 anomalii CAAT, 3 scântei.</td><td>Coroborare sincronă 23 dec. (Vol. 4, Vol. 7) și blocaj USLA la TVR (Vol. 5).</td></tr>
-          <tr><td><strong>IV. Pista sovietică</strong><br/>HIP-012 + 010 + 005</td><td><span class="tag t-green">NON-SRI</span> Malta NSAEBB298, Jurnal Aboimov CWIHP 10, CC/CFSN, M.O. nr. 1, CPEx, AMAE, Senat 1994, Parchet 2019.</td><td>Doar confirmare negativă auxiliară (0 mențiuni turiști în Vol. 12).</td></tr>
-          <tr><td><strong>V. Audit matematic &amp; CEDO</strong><br/>HIP-011 + 013</td><td><span class="tag t-green">100% NON-SRI</span> Târgoviște, M.O. nr. 2, Senat 1994, Tismăneanu 2006, 6 hotărâri CEDO HUDOC, Parchet 2019.</td><td><strong>Zero (0%).</strong> Nu utilizează niciun document SRI.</td></tr>
-          <tr><td><strong>VI. Audit NLP „terorist”</strong><br/>HIP-003</td><td><span class="tag t-green">NON-SRI</span> Teleconferința &amp; Cuvântarea 20 dec. (T0), Sentința CSJ 9/1999, Senat 1994, AMAE, Parchet 2019.</td><td>O singură treaptă auxiliară (Vol. 12, f. 45); ambele infirmări față de OFF-2019 sunt 100% non-SRI.</td></tr>
-          <tr><td><strong>Modul București</strong><br/>HIP-020</td><td>Parchet 2019 (31 obiective, Otopeni, USLA), Senat P. IV (TVR, MApN), M.O. nr. 2, CEDO 2011.</td><td>Blocaj USLA TVR (Vol. 5) și efective/victime centrale DSS (Vol. 9).</td></tr>
-          <tr><td><strong>VII–VIII. Arbore copiere &amp; Selecție</strong><br/>HIP-027 + 022</td><td>Toate 42 surse (OFF-1994, OFF-2006 + Anexa Biografică, OFF-2019 incl. dispozitiv L5462–5558).</td><td>Nod sursă T1 în testul 7-gram (Vol. 4, 7) + continuitate ofițeri (Vol. 8).</td></tr>
-          <tr><td><strong>IX–X. Asincronie &amp; Balistică</strong><br/>HIP-028 + 029</td><td><span class="tag t-green">100% NON-SRI</span> OFF-1994 (P. III–VII, Opinii sep.), OFF-2019 (L2535–2540, L4481–4538), DOS-2011 CEDO.</td><td><strong>Zero (0%).</strong> Nu utilizează niciun document SRI.</td></tr>
-          <tr><td><strong>XI. Orbire live T0 &amp; Control negativ</strong><br/>HIP-023 + 024</td><td>Triangulare cu Raportul Tismăneanu (L31739) și Parchet 2019 (bilanț victime pe județe pentru p = 0,48).</td><td>Sursă primară T0 contemporană: notele zilnice UM 0617 (Vol. 9 &amp; 11), Contraspionaj (Vol. 10), arhive (Vol. 12–13).</td></tr>
+          <tr><th scope="row">Garnizoane majore și morți (N = 40)</th><td class="num">0,0001</td><td class="num">0,0007</td><td>Asociere robustă</td></tr>
+          <tr><th scope="row">Arme distribuite civililor și morți (N = 40)</th><td class="num">0,0016</td><td class="num">0,0096</td><td>Robustă la nivelul provinciei, confundată cu garnizoanele</td></tr>
+          <tr><th scope="row">Arme distribuite civililor, numai între garnizoane (N = 18)</th><td class="num">0,0833</td><td class="num">0,1666</td><td>Nesemnificativ</td></tr>
+          <tr><th scope="row">Faza 1 și Faza 2, corelație de rang</th><td class="num">0,0016</td><td class="num">0,0096</td><td>Asociere robustă</td></tr>
+          <tr><th scope="row">Ofițeri DSS și morți, corelație de rang</th><td class="num">0,0089</td><td class="num">0,0356</td><td>Exploratoriu; dispare între garnizoane</td></tr>
+          <tr><th scope="row">Frontiera cu URSS și morți</th><td class="num">0,0285</td><td class="num">0,0856</td><td>Nesemnificativ după corecție</td></tr>
+          <tr><th scope="row">Distrugerea arhivelor și morți</th><td class="num">0,5672</td><td class="num">0,5672</td><td>Neconcludent</td></tr>
         </tbody>
       </table>
     </div>
   </div>
-
-  <!-- TAB 3 -->
-  <div id="t-stats" class="tab-panel">
-    <div class="cards-3" style="margin-bottom:18px;">
-      <div class="m-card">
-        <h3>1. Permutări exacte bilaterale (p_mean)</h3>
-        <p>Distribuția pe 40 de județe are 16 zerouri, mediană 1,5 și outlieri extremi (Sibiu 86, Brașov 68), invalidând testul Student <em>t</em>. Amestecăm aleatoriu etichetele grupurilor de <strong>20.000 de ori</strong> (<code>seed=42</code>) și aplicăm formula Phipson–Smyth <code>(ge + 1) / 20.001</code>.</p>
-      </div>
-      <div class="m-card">
-        <h3>2. Test pe ranguri Mann-Whitney U (p_rank)</h3>
-        <p>Înlocuim valorile brute cu ranguri <code>1..40</code> (rang mediu 8,5 pentru cele 16 zerouri; Sibiu = rang 40) și aplicăm 20.000 permutări bilaterale. Imun la outlieri: pe frontiera URSS, <code>p_rank = 0,0285</code> confirmă concentrarea la baza distribuției.</p>
-      </div>
-      <div class="m-card">
-        <h3>3. Pearson r (R²) vs. Spearman rho</h3>
-        <p><code>R² = r²</code> măsoară variația liniară explicată (9,8% pentru DSS; <strong>1,6%</strong> pentru Faza 1 vs. Faza 2). Raportăm onest și <code>Spearman rho</code> (0,467), explicând efectul celor 16 egalități simultane (0, 0).</p>
-      </div>
-    </div>
-    <div class="table-card">
-      <table class="data-grid">
-        <thead>
-          <tr>
-            <th>Specificație de sensibilitate (20.000 permutări, seed = 42)</th>
-            <th class="num">Noduri MApN (p_mean / p_rank)</th>
-            <th class="num">Arme buletin (p_rank)</th>
-            <th class="num">Frontieră URSS (p_rank)</th>
-            <th class="num">DSS (r)</th>
-            <th class="num">F1–F2 (r)</th>
-          </tr>
-        </thead>
+  <p class="table-note">Constatările fără test statistic au alt fel de temei. Textele comune (<code>HIP-027</code>), erorile de adunare (<code>HIP-011</code>) și numărătoarea cuvintelor (<code>HIP-003</code>) se verifică direct în surse. Capitolele despre comunicații, București, muniție și energie sunt analize documentare exploratorii.</p>
+  <h3 class="serif" style="margin:30px 0 12px; font-size:21px;">Variantele de codificare</h3>
+  <p class="table-note" style="margin:0 0 12px;">Pentru cele 40 de județe folosim teste prin permutare (20.000 de repetări, <code>seed = 42</code>), pe medii (<code>p_mean</code>) și pe ranguri (<code>p_rank</code>), precum și corelațiile Pearson și Spearman. Rezultatul principal rămâne stabil în cinci variante de codificare:</p>
+  <div class="table-card">
+    <div class="table-scroll full" tabindex="0" role="region" aria-label="Rezultatele în cele cinci variante de codificare">
+      <table class="data-grid stats">
+        <thead><tr><th scope="col">Specificație de robustețe (20.000 permutări, <code>seed = 42</code>)</th><th scope="col" class="num">Noduri militare MApN (<code>p_mean</code> / <code>p_rank</code>)</th><th scope="col" class="num">Arme la civili (<code>p_rank</code>)</th><th scope="col" class="num">Frontieră URSS (<code>p_rank</code>)</th><th scope="col" class="num">DSS (<code>r</code>)</th><th scope="col" class="num">F1–F2 (<code>r</code>)</th></tr></thead>
         <tbody>
-          <tr><td><strong>Model de bază (N = 40, 18 noduri MApN)</strong></td><td class="num"><strong>93,0%</strong> (0,0001 / 0,0001)</td><td class="num"><strong>0,0016</strong></td><td class="num"><strong>0,0285</strong></td><td class="num">0,313</td><td class="num">0,126</td></tr>
-          <tr><td><strong>Sens. 1:</strong> Galați recodificat nod militar (19 noduri)</td><td class="num"><strong>93,6%</strong> (&lt;0,0001 / &lt;0,0001)</td><td class="num"><strong>0,0016</strong></td><td class="num"><strong>0,0285</strong></td><td class="num">0,313</td><td class="num">0,126</td></tr>
-          <tr><td><strong>Sens. 2:</strong> Galați+Alba+Tulcea+Suceava = nod (22 noduri)</td><td class="num"><strong>96,5%</strong> (0,0004 / 0,0001)</td><td class="num"><strong>0,0016</strong></td><td class="num"><strong>0,0285</strong></td><td class="num">0,313</td><td class="num">0,126</td></tr>
-          <tr><td><strong>Sens. 3:</strong> Exclus outlierul extrem Sibiu (N = 39)</td><td class="num"><strong>90,9%</strong> (&lt;0,0001 / 0,0001)</td><td class="num"><strong>0,0008</strong></td><td class="num"><strong>0,0358</strong></td><td class="num">0,372</td><td class="num">0,160</td></tr>
-          <tr><td><strong>Sens. 4:</strong> Excluși simultan Sibiu și Brașov (N = 38)</td><td class="num"><strong>88,1%</strong> (&lt;0,0001 / &lt;0,0001)</td><td class="num"><strong>0,0049</strong></td><td class="num"><strong>0,0427</strong></td><td class="num">0,322</td><td class="num">0,285</td></tr>
-          <tr><td><strong>Sens. 5:</strong> Alocare extremă Harghita = 2, Covasna = 0</td><td class="num"><strong>93,0%</strong> (0,0001 / 0,0001)</td><td class="num"><strong>0,0016</strong></td><td class="num"><strong>0,0351</strong></td><td class="num">0,314</td><td class="num">0,126</td></tr>
+          <tr><th scope="row"><strong>Model de bază (N = 40, 18 noduri MApN)</strong></th><td class="num"><strong>93,0%</strong> (0,0001 / 0,0001)</td><td class="num"><strong>0,0016</strong></td><td class="num"><strong>0,0285</strong></td><td class="num">0,313</td><td class="num">0,126</td></tr>
+          <tr><th scope="row"><strong>Sens. 1:</strong> Galați recodificat nod militar (19 noduri)</th><td class="num"><strong>93,6%</strong> (&lt;0,0001 / &lt;0,0001)</td><td class="num"><strong>0,0016</strong></td><td class="num"><strong>0,0285</strong></td><td class="num">0,313</td><td class="num">0,126</td></tr>
+          <tr><th scope="row"><strong>Sens. 2:</strong> Galați+Alba+Tulcea+Suceava = nod (22 noduri)</th><td class="num"><strong>96,5%</strong> (0,0004 / 0,0001)</td><td class="num"><strong>0,0016</strong></td><td class="num"><strong>0,0285</strong></td><td class="num">0,313</td><td class="num">0,126</td></tr>
+          <tr><th scope="row"><strong>Sens. 3:</strong> Exclus outlierul extrem Sibiu (N = 39)</th><td class="num"><strong>90,9%</strong> (&lt;0,0001 / 0,0001)</td><td class="num"><strong>0,0008</strong></td><td class="num"><strong>0,0358</strong></td><td class="num">0,372</td><td class="num">0,160</td></tr>
+          <tr><th scope="row"><strong>Sens. 4:</strong> Excluși simultan Sibiu și Brașov (N = 38)</th><td class="num"><strong>88,1%</strong> (&lt;0,0001 / &lt;0,0001)</td><td class="num"><strong>0,0049</strong></td><td class="num"><strong>0,0427</strong></td><td class="num">0,322</td><td class="num">0,285</td></tr>
+          <tr><th scope="row"><strong>Sens. 5:</strong> Harghita = 2, Covasna = 0</th><td class="num"><strong>93,0%</strong> (0,0001 / 0,0001)</td><td class="num"><strong>0,0016</strong></td><td class="num"><strong>0,0351</strong></td><td class="num">0,314</td><td class="num">0,126</td></tr>
         </tbody>
       </table>
     </div>
-    <h3 class="serif" style="margin:24px 0 12px; font-size:19px; color:var(--forest);">Metodele computaționale deterministe ale Pilonului II (100% surse non-SRI)</h3>
-    <div class="cards-3">
-      <div class="m-card" style="border-top:2px solid var(--forest);">
-        <h3>A. Audit lexical FTS5 &amp; inversiune discursivă</h3>
-        <p>Numărări exhaustive (normalizare diacritice + rădăcini) pe arhive integrale: <strong>Malta</strong> (<code>NSAEBB298</code>, 86.013 car.: <code>Ceausescu=0, Bucharest=0, Romania=1</code>), <strong>Rechizitoriul 2019</strong> (5.603 linii: <code>Aboimov=0, Moiseev=0</code>) și <strong>20 dec.</strong> (<code>17 → 0</code> marile puteri vs. <code>0 → 9</code> <em>terorist*/fascist*</em> în &lt;2h + lanț 17–19 dec. incl. <code>CSJ 9/1999</code>).</p>
-      </div>
-      <div class="m-card" style="border-top:2px solid var(--burgundy);">
-        <h3>B. Audit aritmetic determinist al bilanțurilor</h3>
-        <p>Verificarea programatică a sumelor parțiale vs. totaluri declarate în actele statului (<code>107+997=1.104</code> lipit drept București în <code>OFF-1994</code>; <code>127</code> vs. <code>1.275</code> și <code>1.146+727=1.873 ≠ 1.425</code>; <code>890+2.157=3.047 ≠ 2.988</code> în <code>OFF-2019</code>; <code>142%</code> CAAT) și genealogia salturilor <code>0 → 40.000</code> „turiști” &amp; <code>64.000 → 1.006</code> victime.</p>
-      </div>
-      <div class="m-card" style="border-top:2px solid var(--oxford);">
-        <h3>C. Triangulare judiciară CEDO HUDOC</h3>
-        <p>Codificare structurată pe <strong>6 hotărâri definitive CEDO</strong> (2009–2016, 0% SRI, 5 teatre): datarea sincronă a celor <strong>126 NUP-uri</strong> sub subordonarea procurorilor față de MApN (1990–2004, <em>Elena Apostol L94</em>), balistica Brașov (<code>310.559</code> cartușe: 99,65% MApN+GP vs. 0,35% MI), ordinul anti-autopsii (<code>L76</code>) și controlul <em>Agache</em> (<code>L90</code>).</p>
-      </div>
-    </div>
-    <h3 class="serif" style="margin:24px 0 12px; font-size:19px; color:var(--petrol);">Metodele computaționale transversale ale Pilonului III (Working Paper v3.1 · <code>analyze_pillar2_pillar3.py</code>)</h3>
-    <div class="cards-3">
-      <div class="m-card" style="border-top:2px solid var(--petrol);">
-        <h3>D. 7-gram text-reuse &amp; Sensibilitate GDPR</h3>
-        <p>Ferestre glisante de 7 cuvinte normalizate NFKD pe 38 texte publice (<code>1.188.793</code> token-uri): filiația <code>SRI → Senat → Parchet</code> (<code>2.451</code> cuv., <strong><code>p_cond = 1/432 = 0,0023</code></strong> condiționat pe blocuri alfabetice, respingând <code>1/14!</code>) și izolarea Tismăneanu. Matricea de 26 actori: <code>ρ = +0,040</code> (excl. 7 mascați GDPR: <code>ρ = +0,167</code>; fără <code>χ²</code> din cauza autocorelării).</p>
-      </div>
-      <div class="m-card" style="border-top:2px solid var(--burgundy);">
-        <h3>E. Binomial bilateral &amp; Triadǎ balistică</h3>
-        <p>Test binomial exact pe 14 orașe contra nopții la solstițiu (<code>62,8%</code> → <strong><code>p_2s = 0,0237</code></strong>, <code>p_1s = 0,0139</code>; sens. <code>N=12</code>: <code>p_1s = 0,0307</code>), <code>ρ = −0,175</code> față de București (efect conjugat întuneric–TVR) și triada balistică (<code>14.617</code> cartușe/mort + <code>0 / &gt;1.000</code> teroriști + <code>0</code> simulatoare).</p>
-      </div>
-      <div class="m-card" style="border-top:2px solid var(--ochre);">
-        <h3>F. Serie T0, Control negativ &amp; Testări multiple</h3>
-        <p>Extragere zi-cu-zi <code>UM 0617</code> (<code>1–19 dec.</code>, necesitând control longitudinal <code>1987–1988</code>), control negativ arhive (<code>p_mean = 0,4804</code>, <code>p_rank = 0,5616</code>) și separarea explicită a pragurilor exploratorii (<code>p = 0,02–0,04</code>) de efectele robuste (<code>p ≤ 0,002</code>).</p>
-      </div>
-    </div>
   </div>
+  <p class="table-note">Corecția Holm–Bonferroni este prezentată în tabelul de mai sus. Testele secundare nu sunt corectate și trebuie citite ca exploratorii. Ipotezele au fost formulate după explorarea acelorași date, așa că valorile p nu au forța unui test planificat dinainte.</p>
+</section>
 
-  <!-- TAB 4 -->
-  <div id="t-filter5" class="tab-panel">
-    <div class="cards-2">
-      <div class="m-card">
-        <h3>De ce este indispensabil Filtrul 5 (Verificarea noutății istoriografice)</h3>
-        <p>O analiză computațională pe arhive primare poate „redescoperi” independent un tipar intuit anterior în monografii clasice (<em>Peter Siani-Davies, Dragoș Petrescu, Richard Andrew Hall, Ruxandra Cesereanu, Andrei Ursu–Roland O. Thomason–Mădălin Hodor, Dennis Deletant, Florian Banu</em>). Filtrul 5 previne revendicarea abuzivă de prioritate și confundarea validității empirice cu originalitatea.</p>
-        <p>Din respect față de dreptul de autor, lucrările sub copyright nu intră în corpusul public; toate cele 11 ipoteze poartă explicit statutul provizoriu <code>candidat_nou</code> și sunt transmise spre <strong>evaluare critică directă istoricilor specialiști</strong>.</p>
-      </div>
-      <div class="m-card">
-        <h3>Cele 5 amenințări asumate la validitate și cerințele către evaluatori</h3>
-        <p><strong>1. Bias T1 (SRI 1991–92):</strong> triangulare cu jurnalele T0 MApN și comparație longitudinală a notelor <code>UM 0617</code> cu seriile din <code>dec. 1987–1988</code> (<code>HIP-023</code>).</p>
-        <p><strong>2. Lacuna fondurilor <code>UM 0544</code> și <code>UM 0110</code>:</strong> arhivele de informații externe și anti-KGB lipsesc din Fondul SRI 11408.</p>
-        <p><strong>3. Variabile omise &amp; testări multiple:</strong> lipsesc efectivele continue MApN pe garnizoane; pragurile <code>p = 0,02–0,04</code> sunt etichetate explicit drept exploratorii.</p>
-        <p><strong>4. Registre nominale <code>IML</code> &amp; <code>OFF-2019</code> neanonimizat:</strong> Bucureștiul a fost deja dezagregat (<a href="bucuresti.html">Modulul București</a>), dar lipsesc expertizele medico-legale nominale pe cele 862 decese F2 și versiunea fără redacții <code>(...)</code> a Rechizitoriului.</p>
-        <p><strong>5. Filtrul 5 deschis (<code>candidat_nou</code>):</strong> confruntare directă cu monografiile sub copyright și <em>Sinteza Parchetelor Militare (1994)</em> prin evaluare critică academică.</p>
-        <p><strong>6. Tensiuni inter-piloni asumate explicit:</strong> filiația <code>SRI → Senat → Parchet</code> (<code>HIP-027</code>) reduce independența narațiunilor provinciale neconfirmate separat prin CEDO din <code>HIP-019</code>/<code>028</code>; <code>HIP-029</code> infirmă o forță ostilă organizată (nu nucleul restrâns de Strat 2 din <code>HIP-017</code>/<code>007</code>/<code>020</code>); iar debutul din <code>22 dec.</code> seara (<code>HIP-028</code>) precedă blocajul telefonic din <code>23 dec.</code> (<code>HIP-017</code>), separând aprinderea de amplificare.</p>
-      </div>
+<section id="ai" class="band">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Capitolul 14 · Metodologie</div>
+      <h2 class="serif">Folosirea inteligenței artificiale</h2>
     </div>
+    <a class="band-link" href="anexe.html#anexa-f">Erata față de v3.1 &#8594;</a>
+  </div>
+  <div class="cards-2">
+    <div class="m-card"><p>Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5.6 (Anthropic) și Gemini 4 Carbon (Google), cu nivelul de efort setat pe „extra”. Ele au fost folosite pentru căutarea în corpus, formularea ipotezelor, scrierea codului, redactare și revizie. Autorul a ales întrebările, a decis ce se păstrează și a verificat vizual tabelele esențiale din Vol. 9. Citatele și cifrele sunt verificate cu scripturile publice, nu preluate din memoria modelului.</p></div>
+    <div class="m-card"><p>Această organizare nu a împiedicat toate greșelile. Versiunea 3.1 conținea afirmații fără acoperire în surse, inclusiv una într-o figură; ele sunt enumerate în <a href="anexe.html#anexa-f">Anexa F</a>. Revizia critică ce a dus la v3.2 a fost făcută tot cu asistență AI și nu înlocuiește evaluarea unui istoric.</p></div>
+  </div>
+</section>
+
+<section id="reproducere" class="band alt">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Capitolul 14 · Metodologie</div>
+      <h2 class="serif">Reproducere</h2>
+    </div>
+    <a class="band-link" href="anexe.html#resurse">Fișe, date și scripturi &#8594;</a>
+  </div>
+  <div class="m-card">
+    <p>Scripturile <code>analyze_macro_hypotheses.py</code>, <code>analyze_pillar2_pillar3.py</code> și <code>audit_corpus.py</code> refac cifrele și verificările. Cele care folosesc sursele externe cer descărcarea lor locală în <code>texte_externe/</code>.</p>
   </div>
 </section>
 
 <section id="explorer" class="band">
   <div class="band-header">
     <div>
-      <div class="kicker">Baza de date cantitativă &nbsp;·&nbsp; Toate cele 42 de unități teritoriale</div>
-      <h2 class="serif">Tabel interactiv pe județe (16–27 decembrie 1989)</h2>
+      <div class="kicker">Date pe județe</div>
+      <h2 class="serif">Tabelul celor 42 de unități teritoriale (16–27 decembrie 1989)</h2>
     </div>
     <a class="band-link" href="date/dataset_42_judete_1989.csv" download>Descarcă dataset_42_judete_1989.csv &#8595;</a>
   </div>
 
-  <div class="filter-bar" id="filter-chips">
-    <button class="chip active" data-f="ALL" onclick="setFilter('ALL', this)">Toate (42)</button>
-    <button class="chip" data-f="BULETIN" onclick="setFilter('BULETIN', this)">Arme pe buletin (5 zone · 72%)</button>
-    <button class="chip" data-f="NOD" onclick="setFilter('NOD', this)">Noduri militare MApN (18 prov. + Cap.)</button>
-    <button class="chip" data-f="ZERO" onclick="setFilter('ZERO', this)">0 morți post-22 dec. (16 jud.)</button>
-    <button class="chip" data-f="ARDERE" onclick="setFilter('ARDERE', this)">Ardere arhive la ordin (8 jud.)</button>
-    <button class="chip" data-f="Moldova" onclick="setFilter('Moldova', this)">Moldova istorică (8 jud. · 6 morți)</button>
-    <button class="chip" data-f="URSS" onclick="setFilter('URSS', this)">Frontieră URSS (7 jud. · 3 morți)</button>
+  <div class="filter-bar" id="filter-chips" role="group" aria-label="Filtrează județele">
+    <button type="button" class="chip active" data-f="ALL" aria-pressed="true" onclick="setFilter('ALL', this)">Toate (<span class="chip-n"></span>)</button>
+    <button type="button" class="chip" data-f="NOD" aria-pressed="false" onclick="setFilter('NOD', this)">Garnizoane majore MApN (<span class="chip-n"></span>)</button>
+    <button type="button" class="chip" data-f="BULETIN" aria-pressed="false" onclick="setFilter('BULETIN', this)">Arme distribuite civililor (<span class="chip-n"></span>)</button>
+    <button type="button" class="chip" data-f="ZERO" aria-pressed="false" onclick="setFilter('ZERO', this)">Fără morți după 22 dec. (<span class="chip-n"></span>)</button>
+    <button type="button" class="chip" data-f="ARDERE" aria-pressed="false" onclick="setFilter('ARDERE', this)">Distrugerea arhivelor (<span class="chip-n"></span>)</button>
+    <button type="button" class="chip" data-f="Moldova" aria-pressed="false" onclick="setFilter('Moldova', this)">Moldova istorică (<span class="chip-n"></span>)</button>
+    <button type="button" class="chip" data-f="URSS" aria-pressed="false" onclick="setFilter('URSS', this)">Frontiera cu URSS (<span class="chip-n"></span>)</button>
   </div>
 
   <div class="explorer-toolbar">
     <div class="search-wrap">
-      <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="q-search" class="search-input" type="text" placeholder="Caută județ, regiune sau frontieră (ex.: Brăila, Galați, Brașov, Prahova, Sibiu)..." oninput="renderTable()"/>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="q-search" class="search-input" type="search" aria-label="Caută județ, regiune sau frontieră" placeholder="Caută județ, regiune sau frontieră (ex.: Brăila, Moldova)" oninput="renderTable()"/>
     </div>
-    <div class="live-summary" id="live-summary"></div>
+    <div class="live-summary" id="live-summary" role="status"></div>
   </div>
 
   <div class="table-card">
-    <div class="table-scroll">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelul județelor">
       <table class="data-grid">
         <thead>
           <tr>
-            <th data-sort="j" onclick="sortBy('j')">Județ <span class="sort-ind">&#8597;</span></th>
-            <th data-sort="reg" onclick="sortBy('reg')">Regiune <span class="sort-ind">&#8597;</span></th>
-            <th data-sort="fr" onclick="sortBy('fr')">Frontieră <span class="sort-ind">&#8597;</span></th>
-            <th data-sort="dss" class="num" onclick="sortBy('dss')">Cadre DSS (22.12) <span class="sort-ind">&#8597;</span></th>
-            <th data-sort="pre" class="num" onclick="sortBy('pre')">Morți 16–21 dec. <span class="sort-ind">&#8597;</span></th>
-            <th data-sort="post" class="num" onclick="sortBy('post')">Morți 22–27 dec. <span class="sort-ind">&#9660;</span></th>
-            <th data-sort="wnd" class="num" onclick="sortBy('wnd')">Răniți 22–27 dec. <span class="sort-ind">&#8597;</span></th>
-            <th data-sort="rate" class="num" onclick="sortBy('rate')">Morți / 100 DSS <span class="sort-ind">&#8597;</span></th>
-            <th>Indicatori structurali</th>
+            <th scope="col" data-sort="j" aria-sort="none"><button type="button" class="th-sort" onclick="sortBy('j')">Județ <span class="sort-ind" aria-hidden="true">&#8597;</span></button></th>
+            <th scope="col" data-sort="reg" aria-sort="none"><button type="button" class="th-sort" onclick="sortBy('reg')">Regiune <span class="sort-ind" aria-hidden="true">&#8597;</span></button></th>
+            <th scope="col" data-sort="fr" aria-sort="none"><button type="button" class="th-sort" onclick="sortBy('fr')">Frontieră <span class="sort-ind" aria-hidden="true">&#8597;</span></button></th>
+            <th scope="col" data-sort="dss" class="num" aria-sort="none"><button type="button" class="th-sort" onclick="sortBy('dss')">Ofițeri DSS (22.12) <span class="sort-ind" aria-hidden="true">&#8597;</span></button></th>
+            <th scope="col" data-sort="pre" class="num" aria-sort="none"><button type="button" class="th-sort" onclick="sortBy('pre')">Morți 16–21 dec. <span class="sort-ind" aria-hidden="true">&#8597;</span></button></th>
+            <th scope="col" data-sort="post" class="num" aria-sort="descending"><button type="button" class="th-sort" onclick="sortBy('post')">Morți 22–27 dec. <span class="sort-ind" aria-hidden="true">&#9660;</span></button></th>
+            <th scope="col" data-sort="wnd" class="num" aria-sort="none"><button type="button" class="th-sort" onclick="sortBy('wnd')">Răniți 22–27 dec. <span class="sort-ind" aria-hidden="true">&#8597;</span></button></th>
+            <th scope="col" data-sort="rate" class="num" aria-sort="none"><button type="button" class="th-sort" onclick="sortBy('rate')">Morți / 100 DSS <span class="sort-ind" aria-hidden="true">&#8597;</span></button></th>
+            <th scope="col">Indicatori</th>
           </tr>
         </thead>
         <tbody id="county-tbody"></tbody>
       </table>
     </div>
   </div>
+  <p class="table-note">Efectivele DSS cuprind numai ofițerii teritoriali din SRI Vol. 9, nu Trupele de Securitate, USLA sau Direcția a V-a. Lista garnizoanelor majore este stabilită de autor. În analiza statistică, Capitala și Ilfovul sunt tratate separat de cele 40 de județe din provincie. Harghita și Covasna apar cumulat în rechizitoriu și sunt împărțite egal aici. Frontiera este indicată prin vecinul din 1989 (INT = fără frontieră externă).</p>
 </section>
+
+</main>
 
 <nav class="pager-band" aria-label="Navigare între capitole">
   <div class="pager-grid">
     <a class="pager-link prev" href="pilon3.html">
       <span class="pager-dir">&#8592; Secțiunea anterioară</span>
-      <span class="pager-title">Pilonul III — Descoperiri computaționale (VII–XI)</span>
-      <span class="pager-sub">Cele 5 ipoteze transversale individuale (Fig. 8–12)</span>
+      <span class="pager-title">Muniție, energie și anexe</span>
+      <span class="pager-sub">Capitolele 11 și 12, Anexele A, B și C</span>
     </a>
     <a class="pager-link next" href="anexe.html">
       <span class="pager-dir">Secțiunea următoare &#8594;</span>
-      <span class="pager-title">Anexe — 51 abrevieri, 42 surse & 18 fișe HIP</span>
-      <span class="pager-sub">Index complet, linkuri directe către toate cele 38 texte .txt și scripturi</span>
+      <span class="pager-title">Abrevieri și surse</span>
+      <span class="pager-sub">Anexele D, E și F, bibliografia, fișele și scripturile</span>
     </a>
   </div>
 </nav>
 
-
 <footer>
   <div class="footer-row">
     <div>
-      <strong>Decembrie 1989 · Open Data</strong> — Working Paper v3.1 (25 decembrie 2026) ·
-      11 ipoteze în 3 piloni + Modulul București · 14 planșe · 160 ancore verbatim (0 erori) · CC BY 4.0 / MIT
+      <strong>Decembrie 1989 · Open Data</strong> — Working Paper v3.2 (decembrie 2026) ·
+      14 planșe · 160 de ancore către surse, dintre care 152 verificate automat ·
+      CC BY 4.0 (text, date, planșe) / MIT (cod); textele-sursă au regim propriu
     </div>
     <div>
-      <a href="index.html">Sinteză</a> &nbsp;·&nbsp;
-      <a href="pilon1.html">Pilon I</a> &nbsp;·&nbsp;
-      <a href="pilon2.html">Pilon II</a> &nbsp;·&nbsp;
+      <a href="index.html">Acasă</a> &nbsp;·&nbsp;
+      <a href="pilon2.html">Partea I</a> &nbsp;·&nbsp;
+      <a href="pilon1.html">Partea a II-a</a> &nbsp;·&nbsp;
       <a href="bucuresti.html">București</a> &nbsp;·&nbsp;
-      <a href="pilon3.html">Pilon III</a> &nbsp;·&nbsp;
+      <a href="pilon3.html">Muniție, energie și anexe</a> &nbsp;·&nbsp;
       <a href="metodologie.html">Metodologie</a> &nbsp;·&nbsp;
-      <a href="anexe.html">Anexe</a> &nbsp;·&nbsp;
-      <a href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">PDF v3.1 (36 p.)</a> &nbsp;·&nbsp;
-      <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank">Zenodo DOI</a>
+      <a href="anexe.html">Abrevieri și surse</a> &nbsp;·&nbsp;
+      <a href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">PDF v3.2 (32 p.)</a> &nbsp;·&nbsp;
+      <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank" rel="noopener">Zenodo DOI</a>
     </div>
   </div>
 </footer>
 
 <div id="lightbox" onclick="if(event.target===this) closeLightbox()">
-  <button id="lb-close" onclick="closeLightbox()">Închide (Esc)</button>
-  <button id="lb-prev" class="lb-nav" onclick="event.stopPropagation(); stepLightbox(-1)" aria-label="Planșa anterioară">&#8592;</button>
-  <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()"/>
-  <button id="lb-next" class="lb-nav" onclick="event.stopPropagation(); stepLightbox(1)" aria-label="Planșa următoare">&#8594;</button>
+  <button type="button" id="lb-close" onclick="closeLightbox()">Închide (Esc)</button>
+  <button type="button" id="lb-prev" class="lb-nav" onclick="event.stopPropagation(); stepLightbox(-1)" aria-label="Planșa anterioară">&#8592;</button>
+  <img id="lightbox-img" alt="" onclick="event.stopPropagation()"/>
+  <button type="button" id="lb-next" class="lb-nav" onclick="event.stopPropagation(); stepLightbox(1)" aria-label="Planșa următoare">&#8594;</button>
   <div id="lightbox-bar" onclick="event.stopPropagation()">
     <span id="lightbox-cap"></span>
-    <a id="lightbox-dl" href="" target="_blank">Deschide PNG original (300 DPI) &#8599;</a>
+    <a id="lightbox-dl" href="figuri/fig5_metodologie_pipeline.png" target="_blank" rel="noopener">Deschide PNG original (300 DPI) &#8599;</a>
   </div>
 </div>
 
 <script src="assets/site.js"></script>
 <script>
-/* 42-County Data Ledger */
+/* Datele din date/dataset_42_judete_1989.csv */
 const DATA = [
   {j:"Alba",reg:"Transilvania",fr:"INT",dss:97,pre:0,post:11,wnd:22,burn:0,nod:0,bul:0},
   {j:"Arad",reg:"Banat-Crișana",fr:"HU",dss:133,pre:3,post:19,wnd:35,burn:1,nod:1,bul:1},
@@ -509,85 +364,112 @@ const DATA = [
   {j:"Vrancea",reg:"Moldova",fr:"INT",dss:69,pre:0,post:3,wnd:2,burn:0,nod:1,bul:0}
 ].map(r => ({...r, rate: r.dss > 0 ? +(100 * r.post / r.dss).toFixed(2) : -1}));
 
-let curFilter = 'ALL', sortKey = 'post', sortAsc = false;
+const fmtRo = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const pctTxt = (v, t, d = 1) => (100 * v / t).toFixed(d).replace(".", ",") + "%";
+
+const COUNTY_TESTS = {
+  ALL: () => true,
+  NOD: r => r.nod === 1,
+  BULETIN: r => r.bul === 1,
+  ZERO: r => r.post === 0,
+  ARDERE: r => r.burn === 1,
+  Moldova: r => r.reg === "Moldova",
+  URSS: r => r.fr === "URSS"
+};
+const NAT_POST = DATA.reduce((s, r) => s + r.post, 0);
+document.querySelectorAll("#filter-chips .chip").forEach(c => {
+  c.querySelector(".chip-n").textContent = DATA.filter(COUNTY_TESTS[c.dataset.f]).length;
+});
+
+let curFilter = "ALL", sortKey = "post", sortAsc = false;
 function setFilter(f, btn) {
   curFilter = f;
-  document.querySelectorAll('#filter-chips .chip').forEach(c => c.classList.remove('active'));
-  btn.classList.add('active');
+  document.querySelectorAll("#filter-chips .chip").forEach(c => {
+    c.classList.toggle("active", c === btn);
+    c.setAttribute("aria-pressed", String(c === btn));
+  });
   renderTable();
 }
 function sortBy(k) {
-  if (sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = (k === 'j' || k === 'reg' || k === 'fr'); }
-  document.querySelectorAll('#explorer thead th[data-sort]').forEach(th => {
-    const ind = th.querySelector('.sort-ind');
-    if (ind) ind.innerHTML = th.dataset.sort === sortKey ? (sortAsc ? '&#9650;' : '&#9660;') : '&#8597;';
+  if (sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = (k === "j" || k === "reg" || k === "fr"); }
+  document.querySelectorAll("#explorer thead th[data-sort]").forEach(th => {
+    const on = th.dataset.sort === sortKey;
+    th.setAttribute("aria-sort", on ? (sortAsc ? "ascending" : "descending") : "none");
+    th.querySelector(".sort-ind").textContent = on ? (sortAsc ? "\u25B2" : "\u25BC") : "\u2195";
   });
   renderTable();
 }
 function renderTable() {
-  const q = norm(document.getElementById('q-search').value || '');
-  let rows = DATA.filter(r => {
-    if (q && !norm(r.j + ' ' + r.reg + ' ' + r.fr).includes(q)) return false;
-    if (curFilter === 'URSS') return r.fr === 'URSS';
-    if (curFilter === 'Moldova') return r.reg === 'Moldova';
-    if (curFilter === 'NOD') return r.nod === 1;
-    if (curFilter === 'BULETIN') return r.bul === 1;
-    if (curFilter === 'ARDERE') return r.burn === 1;
-    if (curFilter === 'ZERO') return r.post === 0;
-    return true;
-  });
+  const q = norm(document.getElementById("q-search").value.trim());
+  const rows = DATA.filter(r => COUNTY_TESTS[curFilter](r) && (!q || norm(r.j + " " + r.reg + " " + r.fr).includes(q)));
   rows.sort((a, b) => {
     const va = a[sortKey], vb = b[sortKey];
-    if (typeof va === 'string') return sortAsc ? va.localeCompare(vb, 'ro') : vb.localeCompare(va, 'ro');
+    if (typeof va === "string") return sortAsc ? va.localeCompare(vb, "ro") : vb.localeCompare(va, "ro");
     return sortAsc ? va - vb : vb - va;
   });
-  const sumDss = rows.reduce((s, r) => s + r.dss, 0);
-  const sumPost = rows.reduce((s, r) => s + r.post, 0);
-  const sumWnd = rows.reduce((s, r) => s + r.wnd, 0);
-  const pctRo = (100 * sumPost / 853).toFixed(2).replace('.', ',');
-  document.getElementById('live-summary').innerHTML = `
-    <span class="live-stat">Selecție: <strong>${rows.length}</strong> unități</span>
-    <span class="live-stat">DSS: <strong>${sumDss.toLocaleString('ro-RO')}</strong></span>
-    <span class="live-stat hot">Morți post-22: <strong>${sumPost}</strong> (${pctRo}% din RO)</span>
-    <span class="live-stat">Răniți: <strong>${sumWnd.toLocaleString('ro-RO')}</strong></span>
+  const sum = k => rows.reduce((s, r) => s + r[k], 0);
+  document.getElementById("live-summary").innerHTML = `
+    <span class="live-stat">Selecție: <strong>${rows.length}</strong> din ${DATA.length}</span>
+    <span class="live-stat">Ofițeri DSS: <strong>${fmtRo(sum("dss"))}</strong></span>
+    <span class="live-stat hot">Morți după 22 dec.: <strong>${sum("post")}</strong> (${pctTxt(sum("post"), NAT_POST)} din total)</span>
+    <span class="live-stat">Răniți: <strong>${fmtRo(sum("wnd"))}</strong></span>
   `;
-  document.getElementById('county-tbody').innerHTML = rows.map(r => {
+  document.getElementById("county-tbody").innerHTML = rows.map(r => {
     const tags = [];
-    if (r.nod) tags.push('<span class="tag t-blue">Nod MApN</span>');
-    if (r.bul) tags.push('<span class="tag t-red">Arme pe buletin</span>');
-    if (r.fr === 'URSS') tags.push('<span class="tag">Frontieră URSS</span>');
-    if (r.burn) tags.push('<span class="tag t-ochre">Ardere arhive</span>');
-    if (r.post === 0) tags.push('<span class="tag t-green">0 morți post-22</span>');
+    if (r.nod) tags.push('<span class="tag t-blue">Garnizoană majoră</span>');
+    if (r.bul) tags.push('<span class="tag t-red">Arme la civili</span>');
+    if (r.fr === "URSS") tags.push('<span class="tag">Frontiera cu URSS</span>');
+    if (r.burn) tags.push('<span class="tag t-ochre">Arhive distruse</span>');
     const barW = Math.min(100, Math.round((r.post / 86) * 100));
-    const barCol = r.post >= 25 ? '#8B1E24' : (r.post >= 10 ? '#B54A4F' : (r.post > 0 ? '#B07A28' : '#245B43'));
-    const rateTxt = r.rate >= 0 ? r.rate.toFixed(2).replace('.', ',') : '—';
+    const barCol = r.post >= 25 ? "#8B1E24" : (r.post >= 10 ? "#B54A4F" : "#B07A28");
+    const rateTxt = r.rate >= 0 ? r.rate.toFixed(2).replace(".", ",") : "—";
     return `<tr>
-      <td><strong>${r.j}</strong></td>
+      <th scope="row">${r.j}</th>
       <td>${r.reg}</td>
       <td class="mono" style="font-size:12px;">${r.fr}</td>
-      <td class="num">${r.dss || '—'}</td>
+      <td class="num">${r.dss || "—"}</td>
       <td class="num">${r.pre}</td>
-      <td class="num"><span class="bar-cell"><span class="mini-bar-track"><span class="mini-bar-fill" style="width:${r.post ? Math.max(5, barW) : 0}%; background:${barCol};"></span></span><strong style="min-width:28px; color:${r.post >= 16 ? '#8B1E24' : (r.post === 0 ? '#245B43' : '#16181D')}">${r.post}</strong></span></td>
-      <td class="num">${r.wnd}</td>
+      <td class="num"><span class="bar-cell"><span class="mini-bar-track"><span class="mini-bar-fill" style="display:block; width:${r.post ? Math.max(5, barW) : 0}%; background:${barCol};"></span></span><strong style="min-width:28px;">${r.post}</strong></span></td>
+      <td class="num">${fmtRo(r.wnd)}</td>
       <td class="num">${rateTxt}</td>
-      <td>${tags.join('')}</td>
+      <td>${tags.join("")}</td>
     </tr>`;
-  }).join('');
+  }).join("");
 }
-/* Interactive SVG Donut Charts: Corpus Volume vs. Public v3.1 (160 anchors, 80.6% non-SRI) & v2.0 (75 anchors, 92.0% non-SRI) */
+
+/* Familiile de surse: cuvinte (Anexa E) și ancore numărate în fișele HIP */
 const FAMILIES = [
-  {id:"tismaneanu", label:"Comisia Tismăneanu 2006 (T3)", short:"Tismăneanu 2006", color:"#B5AFA4", docs:1,  words:418830, pubA:10, allA:1},
-  {id:"sri",        label:"Fond SRI 11408 (T0/T1, 13 vol.)", short:"Fond SRI 11408", color:"#B07A28", docs:13, words:310090, pubA:31, allA:6},
-  {id:"senat",      label:"Comisia Senatorială 1994 (T2)", short:"Senat 1994",      color:"#1D3557", docs:9,  words:307500, pubA:59, allA:33},
-  {id:"parchet",    label:"Parchetul Militar 2019 (T3)",   short:"Parchet 2019",    color:"#8B1E24", docs:1,  words:55759,  pubA:33, allA:11},
-  {id:"cedo",       label:"Hotărâri CEDO (T3, 6 cauze)",   short:"CEDO (6 cauze)",  color:"#245B43", docs:6,  words:49724,  pubA:9,  allA:7},
-  {id:"arhive",     label:"Arhive SUA/URSS/UK (T0/T2)",    short:"Arhive externe",  color:"#5C4D7D", docs:4,  words:31968,  pubA:8,  allA:8},
-  {id:"primare",    label:"Documente primare 1989 (T0)",   short:"Primare 1989 T0", color:"#1B5E6E", docs:7,  words:21248,  pubA:9,  allA:8},
-  {id:"csj",        label:"Curtea Supremă 1999 (T2)",      short:"CSJ 1999",        color:"#4E7A96", docs:1,  words:8231,   pubA:1,  allA:1}
+  {id:"tismaneanu", label:"Raportul Tismăneanu, 2006 (T3)", short:"Tismăneanu 2006", color:"#B5AFA4", docs:1, words:418830, anchors:10},
+  {id:"sri", label:"Fondul SRI 11408, 13 volume (T1)", short:"Fondul SRI", color:"#B07A28", docs:13, words:310090, anchors:31},
+  {id:"senat", label:"Raportul Senatului, 1994 (T2)", short:"Senat 1994", color:"#1D3557", docs:9, words:305354, anchors:59},
+  {id:"parchet", label:"Rechizitoriul din 2019 (T3)", short:"Rechizitoriu 2019", color:"#8B1E24", docs:1, words:55759, anchors:33},
+  {id:"cedo", label:"Hotărâri CEDO (T3)", short:"CEDO", color:"#245B43", docs:6, words:49724, anchors:9},
+  {id:"arhive", label:"Arhive externe SUA, URSS, UK (T0/T2)", short:"Arhive externe", color:"#5C4D7D", docs:4, words:31968, anchors:8},
+  {id:"primare", label:"Documente din decembrie 1989 (T0)", short:"Documente T0", color:"#1B5E6E", docs:7, words:20182, anchors:9},
+  {id:"csj", label:"Sentința CSJ nr. 9/1999 (T2)", short:"CSJ 1999", color:"#4E7A96", docs:1, words:8231, anchors:1}
+];
+const CHAPTERS = [
+  {t:"Cap. 3 · Texte comune", hip:"HIP-027", a:{"sri": 1, "senat": 5, "parchet": 4}},
+  {t:"Cap. 4 · Bilanțuri și CEDO", hip:"HIP-011 + HIP-013", a:{"tismaneanu": 1, "senat": 3, "parchet": 4, "cedo": 7, "primare": 2}},
+  {t:"Cap. 5 · „Terorist”", hip:"HIP-003", a:{"senat": 2, "parchet": 1, "arhive": 1, "primare": 2, "csj": 1}},
+  {t:"Cap. 6 · Pe cine numesc rapoartele", hip:"HIP-022", a:{"tismaneanu": 8, "sri": 3, "senat": 1, "parchet": 6}},
+  {t:"Cap. 7 · Orașe vecine", hip:"HIP-019", a:{"sri": 2, "senat": 5}},
+  {t:"Cap. 8 · Garnizoane și faze", hip:"HIP-018 + HIP-016", a:{"senat": 3, "parchet": 2}},
+  {t:"Cap. 9 · Comunicații și radar", hip:"HIP-017 + HIP-007", a:{"sri": 4, "senat": 15, "parchet": 3}},
+  {t:"Cap. 10 · București și Ilfov", hip:"HIP-020", a:{"sri": 1, "senat": 8, "parchet": 8, "cedo": 1, "primare": 1}},
+  {t:"Cap. 11 · Muniție", hip:"HIP-029", a:{"senat": 4, "parchet": 4}},
+  {t:"Cap. 12 · Energie", hip:"HIP-023", a:{"tismaneanu": 1, "sri": 10}},
+  {t:"Anexa A · Arhive", hip:"HIP-024", a:{"sri": 10}},
+  {t:"Anexa B · Cronologie", hip:"HIP-028", a:{"senat": 8, "cedo": 1}},
+  {t:"Anexa C · Pista sovietică", hip:"HIP-012 + HIP-010 + HIP-005", a:{"senat": 5, "parchet": 1, "arhive": 7, "primare": 4}}
 ];
 const TOT_WORDS = FAMILIES.reduce((s, f) => s + f.words, 0);
-let contribMode = 'pub';
-let volDefaultHtml = '', conDefaultHtml = '';
+const TOT_ANCHORS = FAMILIES.reduce((s, f) => s + f.anchors, 0);
+const SRI = FAMILIES.find(f => f.id === "sri");
+const center = (big, lbl, meta, color) =>
+  `<div class="donut-big"${color ? ` style="color:${color};"` : ""}>${big}</div><div class="donut-lbl">${lbl}</div><div class="donut-meta">${meta}</div>`;
+const VOL_DEFAULT = center(pctTxt(TOT_WORDS - SRI.words, TOT_WORDS), "din afara Fondului SRI", `${fmtRo(TOT_WORDS)} cuv.`);
+const CON_DEFAULT = center(pctTxt(TOT_ANCHORS - SRI.anchors, TOT_ANCHORS), "din afara Fondului SRI", `${TOT_ANCHORS - SRI.anchors} din ${TOT_ANCHORS}`);
 
 function buildDonut(svgId, legendId, items, totalVal, unitLabel) {
   const R = 74, C = 2 * Math.PI * R;
@@ -599,90 +481,49 @@ function buildDonut(svgId, legendId, items, totalVal, unitLabel) {
     const el = `<circle class="donut-slice" data-fid="${it.id}" cx="110" cy="110" r="${R}" fill="none" stroke="${it.color}" stroke-width="26" stroke-dasharray="${seg.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 110 110)"/>`;
     off += frac * C;
     return el;
-  }).join('');
-
+  }).join("");
   const ul = document.getElementById(legendId);
-  ul.innerHTML = items.map(it => {
-    const pct = (100 * it.val / totalVal).toFixed(1).replace('.', ',');
-    return `<li data-fid="${it.id}">
+  ul.innerHTML = items.map(it => `<li data-fid="${it.id}">
       <span class="leg-left"><span class="leg-dot" style="background:${it.color};"></span><span>${it.label}</span></span>
-      <span class="leg-val">${pct}% <span style="color:#666C7A; font-weight:400;">(${it.val.toLocaleString('ro-RO')} ${unitLabel})</span></span>
-    </li>`;
-  }).join('');
-
-  const bindHover = el => {
-    const fid = el.dataset.fid;
-    el.addEventListener('mouseenter', () => highlightFamily(fid));
-    el.addEventListener('mouseleave', () => highlightFamily(null));
-  };
-  svg.querySelectorAll('.donut-slice').forEach(bindHover);
-  ul.querySelectorAll('li').forEach(bindHover);
+      <span class="leg-val">${pctTxt(it.val, totalVal)} <span style="color:#666C7A; font-weight:400;">(${fmtRo(it.val)} ${unitLabel})</span></span>
+    </li>`).join("");
+  [...svg.querySelectorAll(".donut-slice"), ...ul.querySelectorAll("li")].forEach(el => {
+    el.addEventListener("mouseenter", () => highlightFamily(el.dataset.fid));
+    el.addEventListener("mouseleave", () => highlightFamily(null));
+  });
 }
 
 function highlightFamily(fid) {
-  document.querySelectorAll('.donut-slice').forEach(s => {
-    s.classList.toggle('hot', fid !== null && s.dataset.fid === fid);
-    s.classList.toggle('dim', fid !== null && s.dataset.fid !== fid);
+  document.querySelectorAll(".donut-slice").forEach(s => {
+    s.classList.toggle("hot", fid !== null && s.dataset.fid === fid);
+    s.classList.toggle("dim", fid !== null && s.dataset.fid !== fid);
   });
-  document.querySelectorAll('.viz-legend li').forEach(li => {
-    li.classList.toggle('hot', fid !== null && li.dataset.fid === fid);
-  });
-  const volC = document.getElementById('donut-vol-center');
-  const conC = document.getElementById('donut-contrib-center');
-  if (!fid) {
-    volC.innerHTML = volDefaultHtml;
-    conC.innerHTML = conDefaultHtml;
-    return;
-  }
+  document.querySelectorAll(".viz-legend li").forEach(li => li.classList.toggle("hot", fid !== null && li.dataset.fid === fid));
   const f = FAMILIES.find(x => x.id === fid);
-  if (!f) return;
-  const wPct = (100 * f.words / TOT_WORDS).toFixed(1).replace('.', ',');
-  volC.innerHTML = `<div class="donut-big" style="color:${f.color};">${wPct}%</div><div class="donut-lbl">${f.short}</div><div class="donut-meta">${f.words.toLocaleString('ro-RO')} cuv. (${f.docs} ${f.docs===1?'sursă':'surse'})</div>`;
-
-  const isPub = contribMode === 'pub';
-  const totA = isPub ? 160 : 75;
-  const valA = isPub ? f.pubA : f.allA;
-  const aPct = (100 * valA / totA).toFixed(1).replace('.', ',');
-  const dens = ((valA / totA) / (f.words / TOT_WORDS)).toFixed(1).replace('.', ',') + '× densitate';
-  conC.innerHTML = `<div class="donut-big" style="color:${f.color};">${aPct}%</div><div class="donut-lbl">${f.short}</div><div class="donut-meta">${valA}/${totA} anc. · ${dens}</div>`;
+  document.getElementById("donut-vol-center").innerHTML = f
+    ? center(pctTxt(f.words, TOT_WORDS), f.short, `${fmtRo(f.words)} cuv. (${f.docs} ${f.docs === 1 ? "sursă" : "surse"})`, f.color) : VOL_DEFAULT;
+  document.getElementById("donut-contrib-center").innerHTML = f
+    ? center(pctTxt(f.anchors, TOT_ANCHORS), f.short, `${f.anchors} din ${TOT_ANCHORS}`, f.color) : CON_DEFAULT;
 }
 
-function renderDonuts() {
-  const volItems = FAMILIES.map(f => ({...f, val: f.words}));
-  volDefaultHtml = `<div class="donut-big">74,2%</div><div class="donut-lbl">Surse non-SRI</div><div class="donut-meta">1.203.350 cuv. / 42 surse</div>`;
-  buildDonut('donut-vol-svg', 'donut-vol-legend', volItems, TOT_WORDS, 'cuv.');
-
-  const isPub = contribMode === 'pub';
-  const totA = isPub ? 160 : 75;
-  const conItems = FAMILIES
-    .map(f => ({...f, val: isPub ? f.pubA : f.allA}))
-    .filter(f => f.val > 0)
-    .sort((a, b) => b.val - a.val);
-  conDefaultHtml = isPub
-    ? `<div class="donut-big" style="color:#245B43;">80,6%</div><div class="donut-lbl">Ancore non-SRI</div><div class="donut-meta">129 / 160 ancore v3.1</div>`
-    : `<div class="donut-big" style="color:#245B43;">92,0%</div><div class="donut-lbl">Ancore non-SRI</div><div class="donut-meta">69 / 75 ancore v2.0</div>`;
-  document.getElementById('contrib-sub').textContent = isPub
-    ? '160 ancore verbatim publice v3.1 (18 fișe HIP) · 80,6% non-SRI'
-    : '75 ancore verbatim Pilon I–II (11 fișe v2.0) · 92,0% non-SRI';
-  buildDonut('donut-contrib-svg', 'donut-contrib-legend', conItems, totA, 'anc.');
-  highlightFamily(null);
+function renderChapters() {
+  document.getElementById("chapter-bars").innerHTML = CHAPTERS.map(c => {
+    const parts = FAMILIES.filter(f => c.a[f.id]);
+    const tot = parts.reduce((s, f) => s + c.a[f.id], 0);
+    const txt = parts.map(f => `${f.short}: ${c.a[f.id]}`).join(", ");
+    return `<div class="hip-bar-item">
+      <div class="hb-top"><strong>${c.t}</strong><span>${c.hip} · ${tot}</span></div>
+      <div class="hb-track" role="img" aria-label="${txt}" title="${txt}">${parts.map(f =>
+        `<div class="hb-seg" style="width:${(100 * c.a[f.id] / tot).toFixed(2)}%; background:${f.color};${f.id === "tismaneanu" ? " color:#16181D;" : ""}">${c.a[f.id]}</div>`).join("")}</div>
+    </div>`;
+  }).join("");
 }
 
-function setContribMode(mode) {
-  contribMode = mode;
-  document.getElementById('btn-mode-pub').classList.toggle('active', mode === 'pub');
-  document.getElementById('btn-mode-all').classList.toggle('active', mode === 'all');
-  renderDonuts();
-}
-
-function jumpToTab(tabId) {
-  const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
-  if (btn) openTab(tabId, btn);
-  const bar = document.getElementById('metod-tabs');
-  if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
 renderTable();
-renderDonuts();
+buildDonut("donut-vol-svg", "donut-vol-legend", FAMILIES.map(f => ({...f, val: f.words})), TOT_WORDS, "cuv.");
+buildDonut("donut-contrib-svg", "donut-contrib-legend", FAMILIES.map(f => ({...f, val: f.anchors})).sort((a, b) => b.val - a.val), TOT_ANCHORS, "anc.");
+highlightFamily(null);
+renderChapters();
 </script>
 </body>
 </html>

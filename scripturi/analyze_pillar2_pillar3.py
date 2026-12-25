@@ -1,26 +1,24 @@
 #!/usr/bin/env python3
 """
-Audit determinist și calcule reproductibile pentru Pilonul II și Pilonul III
-— Atlasul Decembrie 1989 (Working Paper v3.1).
+Audit determinist și calcule reproductibile pentru Partea I, Partea a II-a și Anexe
+— Atlasul Decembrie 1989 (Working Paper v3.2).
 
 Fără dependențe externe (doar biblioteca standard Python 3).
-Rulează direct pe fișierele publice din texte/ și date/.
+Rulează pe fișierele publice din texte/ și date/; textele cu redistribuire restrânsă
+(Raportul Tismăneanu, 3 traduceri CEDO CSM/IER, transcrierea M. Mioc) sunt citite din
+texte_externe/ dacă au fost descărcate local (vezi texte/README.md).
 
 Reproduce:
-  [PILONUL II]
-    1. HIP-003: Inversiunea lexicală în <2 ore din 20 dec. 1989 (Teleconferință vs. Cuvântare).
-    2. HIP-010: Omisiunea martorilor T0 sovietici (Aboimov, Moiseev) în Rechizitoriul 2019.
+  [AUDITUL SURSELOR]
+    1. HIP-003: Inversiunea lexicală din 20 dec. 1989 (Teleconferință vs. Cuvântare).
+    2. HIP-010: Martorii T0 sovietici (Aboimov, Moiseev) în Rechizitoriul 2019.
     3. HIP-011 / 007 / 020 / 029: Verificarea aritmetică a erorilor din actele oficiale.
-  [PILONUL III]
-    4. HIP-027: 7-gram text-reuse fingerprinting inter-instituțional (chainer diagonal exact)
-                + probabilitatea condiționată pe blocuri alfabetice p_cond = 1/432 (0,00231).
-    5. HIP-022: Matricea celor 26 actori-cheie (Senat 1994 vs. Parchet 2019 vs. Tismăneanu 2006)
-                + sensibilitate excluzând cei 7 actori mascați GDPR (N=19 și N=14).
-    6. HIP-028: Asincronia de 29-58 ore (N=14), Spearman distanță, test binomial exact
-                unilateral (p_1s) & bilateral (p_2s), sensibilitate N=12 & fereastră post-12:08.
-    7. HIP-029: Semnătura balistică (12,6M cartușe, 14.617/mort, 0/>1.000 teroriști).
-    8. HIP-024: Control negativ arderea arhivelor DSS (N=40 & N=41, 20.000 permutări, seed=42)
-                + distribuția mențiunilor naționale în Contraspionaj SRI Vol. 10.
+  [ANALIZE TRANSVERSALE]
+    4. HIP-027: 7-gram text-reuse inter-instituțional + probabilitatea condiționată p_cond = 1/432.
+    5. HIP-022: Matricea celor 26 actori-cheie (Senat 1994 vs. Parchet 2019) + sensibilitate GDPR.
+    6. HIP-028: Cronologia debutului focului (descriptiv, fără test de semnificație).
+    7. HIP-029: Consumul de muniție raportat la victime (descriptiv).
+    8. HIP-024: Control negativ arderea arhivelor DSS (N=40 & N=41) + mențiuni naționale SRI Vol. 10.
 """
 
 import csv
@@ -33,6 +31,9 @@ from collections import defaultdict
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEXTE = ROOT / "texte"
+# Texte cu redistribuire restrânsă (Raportul Tismăneanu, 3 traduceri CEDO CSM/IER, transcrierea M. Mioc):
+# nu sunt incluse în repository; se descarcă local din sursa oficială (vezi texte/README.md) în texte_externe/.
+TEXTE_EXT = ROOT / "texte_externe"
 DATE = ROOT / "date"
 
 
@@ -121,11 +122,11 @@ def inst_group(doc_id: str) -> str:
     if doc_id.startswith("OFF-1994-"):
         return "T2_SENAT"
     if doc_id.startswith("OFF-2006-"):
-        return "T2_TISM"
+        return "T3_TISM"
     if doc_id.startswith("OFF-2019-"):
         return "T3_PARCHET19"
     if doc_id.startswith("DOS-1999-"):
-        return "T3_CSJ99"
+        return "T2_CSJ99"
     if doc_id.startswith("DOS-"):
         return "T3_CEDO"
     return "OTHER"
@@ -133,7 +134,7 @@ def inst_group(doc_id: str) -> str:
 
 def run_pillar2():
     print("=" * 78)
-    print("PILONUL II — AUDIT DETERMINIST LEXICAL ȘI ARITMETIC (SURSE NON-SRI)")
+    print("AUDITUL SURSELOR — VERIFICARE LEXICAL ȘI ARITMETIC (SURSE NON-SRI)")
     print("=" * 78)
 
     # 1. HIP-003: 20 dec. teleconferinta (L90-106) vs. cuvantare (L107-148)
@@ -163,7 +164,8 @@ def run_pillar2():
     # 2. HIP-010: Aboimov / Moiseev in OFF-2019
     off19 = norm_ascii((TEXTE / "OFF-2019-parchet-militar-rechizitoriu.txt").read_text(encoding="utf-8"))
     print("\n[HIP-010] Verificare martori T0 sovietici în Rechizitoriul 2019:")
-    print(f"  Aboimov = {len(re.findall(r'aboimov', off19))} | Moiseev = {len(re.findall(r'moiseev', off19))}")
+    print(f"  Aboimov = {len(re.findall(r'aboimov', off19))} | Moiseev (în clar) = {len(re.findall(r'moiseev', off19))}"
+          " (notă: convorbirea Moiseev–Gușă apare la L4261, cu numele anonimizat „generalul (…) – Şeful Marelui Stat Major al Armatei URSS”)")
 
     # 3. HIP-011 / 007 / 020 / 029: Deterministic arithmetic verifications
     print("\n[HIP-011 / 007 / 020 / 029] Verificări aritmetice exacte:")
@@ -171,7 +173,7 @@ def run_pillar2():
     print(f"  Senat Opinii sep. L927 (suspecți): 1146 + 727 = {1146 + 727} vs. 1425 declarat (delta = {1146 + 727 - 1425:+d})")
     print(f"  OFF-2019 L2553 (răniți total): 890 + 2157 = {890 + 2157} vs. 2988 declarat (delta = {890 + 2157 - 2988:+d})")
     print(f"  Senat P. VII L866 (Turda): 13 morți + 31 răniți = {13 + 31} vs. 34 declarat (delta = {13 + 31 - 34:+d})")
-    print(f"  Senat P. VIII L124 (altitudini CAAT): 20 + 47 + 23 + 52 = {20 + 47 + 23 + 52}% (vs. 100%)")
+    print(f"  Senat P. VIII L124 (altitudini CAAT, 5 benzi): 70 + 12 + 47 + 5 + 8 = {70 + 12 + 47 + 5 + 8}% (vs. 100%)")
     with open(DATE / "dataset_bucuresti_dispozitiv_1989.csv", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     mil_sum = sum(int(r["militari"]) for r in rows)
@@ -182,17 +184,21 @@ def run_pillar2():
 
 def run_pillar3():
     print("\n" + "=" * 78)
-    print("PILONUL III — DESCOPERIRI COMPUTAȚIONALE TRANSVERSALE (WORKING PAPER v3.1)")
+    print("ANALIZE TRANSVERSALE: TEXTE COMUNE, ACTORI, CRONOLOGIE, MUNIȚIE, ARHIVE (WORKING PAPER v3.2)")
     print("=" * 78)
 
     # 4. HIP-027: Exact 7-gram diagonal-chaining text-reuse fingerprinting across all 38 public .txt files
-    print("\n[HIP-027 · Test A] 7-gram text-reuse fingerprinting (38 texte oficiale publice):")
+    files = sorted(TEXTE.glob("*.txt"))
+    ext_files = sorted(TEXTE_EXT.glob("*.txt")) if TEXTE_EXT.exists() else []
+    print(f"\n[HIP-027 · Test A] 7-gram text-reuse fingerprinting ({len(files)} texte publice + {len(ext_files)} texte externe descărcate local):")
+    if not any(f.stem.startswith("OFF-2006-") for f in ext_files):
+        print("  ATENȚIE: Raportul Tismăneanu (OFF-2006) lipsește din texte_externe/ -> rândul T3_TISM nu poate fi reprodus.")
     docs = {}
-    for p in sorted(TEXTE.glob("*.txt")):
+    for p in files + ext_files:
         did = p.stem
         docs[did] = {"grp": inst_group(did), "toks": tokenize(p.read_text(encoding="utf-8", errors="replace"))}
     total_tokens = sum(len(d["toks"]) for d in docs.values())
-    print(f"  Total token-uri normalizate (38 texte oficiale): {total_tokens:,}")
+    print(f"  Total token-uri normalizate ({len(docs)} texte): {total_tokens:,}")
 
     N = 7
     inv = defaultdict(list)
@@ -250,9 +256,12 @@ def run_pillar3():
         ng = len(grp_pair_grams[(min(ga, gb), max(ga, gb))])
         print(f"  {ga:13s} <-> {gb:13s}: 7-grame unice={ng:4d} | pasaje>=12w={len(sub):3d} | cuvinte={sum(sub):4d}")
 
-    tism_sub = [w for w, g1, g2 in spans if "T2_TISM" in (g1, g2)]
-    tism_ng = sum(len(gs) for (g1, g2), gs in grp_pair_grams.items() if "T2_TISM" in (g1, g2))
-    print(f"  T2_TISM       <-> restul (37)  : 7-grame unice={tism_ng:4d} | pasaje>=12w={len(tism_sub):3d} | cuvinte={sum(tism_sub):4d}")
+    tism_sub = [w for w, g1, g2 in spans if "T3_TISM" in (g1, g2)]
+    tism_set = set()
+    for (g1, g2), gs in grp_pair_grams.items():
+        if "T3_TISM" in (g1, g2):
+            tism_set |= gs
+    print(f"  T3_TISM       <-> restul       : 7-grame unice (deduplicate)={len(tism_set):4d} | pasaje>=12w={len(tism_sub):3d} | cuvinte={sum(tism_sub):4d}")
 
     # Conditional quasi-alphabetical probability for the 14 provincial cities:
     # A(Alba, Arad), B(Brăila, Buzău, Brașov: 3!=6), C(Constanța, Caransebeș, Craiova: 3!=6),
@@ -285,11 +294,11 @@ def run_pillar3():
         ("Ion Coman", 48, 0, False, False),
         ("lt.col. Aurel Dragomir", 37, 0, True, False),
         ("Emil Bobu", 36, 0, False, False),
-        ("lt.col. Gheorghe Trosca", 36, 0, False, False),
+        ("comandantul echipajelor USLA", 36, 0, False, False),
         ("col. Gh. Ardeleanu", 29, 0, True, False),
         ("gl. Ilie Ceaușescu", 24, 0, True, False),
         ("Dumitru Mazilu", 21, 0, False, False),
-        ("gl. Gheorghe Voinea", 16, 1, True, False),
+        ("gl. Gheorghe Voinea", 16, 0, True, False),  # L4881 = procurorul Dan Voinea, nu gl. Gh. Voinea
     ]
     tot_sen = sum(a[1] for a in actors)
     tot_p19 = sum(a[2] for a in actors)
@@ -313,7 +322,7 @@ def run_pillar3():
         ("Hunedoara",   18.00, 293, 126, True,  True),
         ("Timișoara",   18.25, 409,   0, True,  True),
         ("București",   18.50,   0, 409, True,  True),
-        ("Buzău",       19.00,  98, 444, True,  True),
+        ("Buzău",       None,   98, 444, None,  False),  # surse divergente: OFF-2019 L1408 „în seara” 22 dec. (fără oră) vs. Senat P7 L205 23 dec. ~12:00
         ("Reșița",      22.00, 343,  72, True,  True),
         ("Arad",        23.00, 421,  48, True,  True),
         ("Constanța",   23.50, 203, 608, True,  False),
@@ -324,27 +333,27 @@ def run_pillar3():
         ("Brăila",      41.00, 173, 521, True,  True),
         ("Caransebeș",  70.00, 324,  88, True,  False),
     ]
-    exact_12 = [c for c in cities if c[5]]
-    prov_11 = [c for c in exact_12 if c[0] != "București"]
-    rho_buc_12 = spearman([c[1] for c in exact_12], [c[2] for c in exact_12])
-    rho_buc_11 = spearman([c[1] for c in prov_11], [c[2] for c in prov_11])
-    rho_tm_12 = spearman([c[1] for c in exact_12], [c[3] for c in exact_12])
-    p_night = 15.08 / 24.0
-    k_all = sum(1 for c in cities if c[4])
-    k_ex = sum(1 for c in exact_12 if c[4])
-    print(f"  Dispersie: {cities[12][1] - cities[0][1]:.2f} ore (Sibiu->Brăila) | {cities[-1][1] - cities[0][1]:.2f} ore incl. Caransebeș")
-    print(f"  Spearman distanță București: N=12 (oră exactă) = {rho_buc_12:+.4f} | N=11 (provincie) = {rho_buc_11:+.4f} | Timișoara N=12 = {rho_tm_12:+.4f}")
-    print(f"  Binomial N=14 ({k_all}/14 noapte vs. p0=15,08/24={p_night:.4f}): p_1s = {binom_one_sided_ge(k_all, 14, p_night):.4f} | p_2s = {binom_two_sided(k_all, 14, p_night):.4f}")
-    print(f"  Sensibilitate N=12 (excl. Constanța/Caransebeș, {k_ex}/12):     p_1s = {binom_one_sided_ge(k_ex, 12, p_night):.4f} | p_2s = {binom_two_sided(k_ex, 12, p_night):.4f}")
-    p_eff = 15.08 / (41.0 - 12.13)
-    print(f"  Fereastră efectivă 22 dec 12:08 -> 23 dec 17:00 (p0={p_eff:.4f}): p_1s = {binom_one_sided_ge(k_all, 14, p_eff):.5f}")
+    exact = [c for c in cities if c[5]]
+    prov = [c for c in exact if c[0] != "București"]
+    rho_buc = spearman([c[1] for c in exact], [c[2] for c in exact])
+    rho_buc_prov = spearman([c[1] for c in prov], [c[2] for c in prov])
+    rho_tm = spearman([c[1] for c in exact], [c[3] for c in exact])
+    dated = [c for c in cities if c[1] is not None]
+    n_night = sum(1 for c in dated if c[4])
+    print(f"  Orașe cu debut datat: {len(dated)} din {len(cities)} (Buzău: surse divergente, nedatat)")
+    print(f"  Dispersie: {41.00 - 12.25:.2f} ore (Sibiu 22 dec. 12:15 -> Brăila 23 dec. 17:00) | {70.00 - 12.25:.2f} ore incl. Caransebeș")
+    print(f"  Debut după apus: {n_night}/{len(dated)} orașe datate (DESCRIPTIV; fără test binomial — orașele nu sunt independente,")
+    print("    expuse simultan acelorași emisiuni TVR, iar intervalul 12:08–16:45 de după fugă e prea scurt pentru un model uniform pe 24h)")
+    print(f"  Spearman ore vs. distanță București (N={len(exact)}) = {rho_buc:+.4f} | provincie (N={len(prov)}) = {rho_buc_prov:+.4f} | vs. distanță Timișoara = {rho_tm:+.4f}")
 
     # 7. HIP-029: Ballistic signature
-    print("\n[HIP-029 · Test C] Semnătura balistică:")
-    print(f"  România F2: 12.600.000 / 862 = {12600000 / 862:,.1f} cartușe/mort | total: {12600000 / 1166:,.1f}")
-    print(f"  Otopeni:    500.000 / 48     = {500000 / 48:,.1f} cartușe/mort propriu")
-    print(f"  Brașov:     308.352 / 68     = {308352 / 68:,.1f} cartușe/mort (MI = 1.079 = {100*1079/308352:.2f}%)")
-    print(f"  Cluj GP:    6 / 40.940       = {100*6/40940:.3f}% consum -> 0 morți post-22")
+    print("\n[HIP-029 · Test C] Semnătura balistică (descriptiv; fără etalon extern pentru lupte urbane):")
+    print(f"  România F2: ~12.600.000 / 853 (OFF-2019 L2552) = {12600000 / 853:,.0f} cartușe/mort"
+          f" | cu 862 (OFF-2019 L3267, L4639) = {12600000 / 862:,.0f}  [numărătorul acoperă 16–27 dec., numitorul doar F2]")
+    print(f"  Otopeni:    ~500.000 / 48 (OFF-2019 L4528–4538, L3867–3873) = {500000 / 48:,.0f} cartușe/mort")
+    print(f"  Brașov, noaptea 22/23 dec., centru (CEDO §48): 270.000 MApN + 39.480 GP/civili + 1.079 trupe MI = {270000 + 39480 + 1079:,}"
+          f" cartușe / 39 morți = {310559 / 39:,.0f} | MI = {100 * 1079 / 310559:.2f}%")
+    print(f"  Cluj-Napoca GP: 6 / 40.940 cartușe = {100 * 6 / 40940:.3f}% (Senat P. V L291–295) -> 0 morți post-22")
 
     # 8. HIP-024: Negative controls (Archive burning & Vol. 10 Counterintelligence)
     print("\n[HIP-024] Dublu control negativ (arderea arhivelor DSS & Contraspionaj Vol. 10):")
@@ -354,11 +363,14 @@ def run_pillar3():
     vals40 = [int(r["morti_post22_dec"]) for r in prov]
     mask40 = [int(r["ardere_arhive_ordin_22dec"]) == 1 for r in prov]
     u40, umax40 = mann_whitney_u(vals40, mask40)
-    p_mean40 = perm_test_bilateral(vals40, mask40)
-    p_rank40 = perm_test_bilateral(midranks(vals40), mask40)
     b_vals = [v for v, m in zip(vals40, mask40) if m]
     nb_vals = [v for v, m in zip(vals40, mask40) if not m]
-    print(f"  Arderea arhivelor N=40 (8 vs 32): medie {sum(b_vals)/len(b_vals):.2f} vs {sum(nb_vals)/len(nb_vals):.2f} | U={u40:.1f}/{umax40} | p_mean={p_mean40:.4f} | p_rank={p_rank40:.4f}")
+    # Aceeași ordine a eșantionului ca în analyze_macro_hypotheses.py (grupul A + grupul B), pentru valori p identice
+    ordered = b_vals + nb_vals
+    omask = [True] * len(b_vals) + [False] * len(nb_vals)
+    p_mean40 = perm_test_bilateral(ordered, omask)
+    p_rank40 = perm_test_bilateral(midranks(ordered), omask)
+    print(f"  Arderea arhivelor (raportată în SRI Vol. 2–3, 12–13) N=40 (8 vs 32), putere statistică redusă -> rezultat neconcludent: medie {sum(b_vals)/len(b_vals):.2f} vs {sum(nb_vals)/len(nb_vals):.2f} | U={u40:.1f}/{umax40} | p_mean={p_mean40:.4f} | p_rank={p_rank40:.4f}")
 
     # N=41 control (merging Bucuresti+Ilfov as non-burning mega-unit, or checking Ilfov alone)
     vals41 = vals40 + [sum(int(r["morti_post22_dec"]) for r in jrows if r["judet"] in ("Bucuresti", "Ilfov"))]
@@ -369,7 +381,7 @@ def run_pillar3():
     # Vol. 10 counterintelligence nationality counts
     v10 = norm_ascii((TEXTE / "PRM-1989-sri-fond-11408-vol10.txt").read_text(encoding="utf-8"))
     nats = {
-        "german/RFG": r"\bgerman\w*|\brfg\b",
+        "german (RFG/RDG)": r"\bgerman\w*|\brfg\b|\brdg\b",
         "francez": r"\bfrancez\w*",
         "american/SUA": r"\bamerican\w*|\bsua\b",
         "turc": r"\bturc\w*",

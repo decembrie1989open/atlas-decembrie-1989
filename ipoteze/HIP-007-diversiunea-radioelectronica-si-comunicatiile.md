@@ -1,9 +1,11 @@
 ---
 id: HIP-007
-titlu: "Auditul în trei straturi al diversiunii radioelectronice și al comunicațiilor (22–26 dec. 1989): falsificarea tezei monopolului intern exclusiv (Almaz-2 / MApN) din Rechizitoriul 2019 și confirmarea unui model hibrid bistratificat"
+titlu: "Fenomenele radar și comunicațiile, 22–26 decembrie 1989: ce explică și ce nu explică rechizitoriul din 2019"
 data_formulare: 2026-12-20
-nivel_incredere: A
-statut_noutate: candidat_nou
+versiune: v3.2
+incadrare: "Partea a II-a (analiză exploratorie), capitolul 9, Figura 7, împreună cu HIP-017"
+statut_constatare: "exploratoriu; dovezi documentare, fără test statistic"
+statut_noutate: "disputa este cunoscută; confruntarea surselor nu este clasificată separat în lucrare"
 surse_implicate:
   - OFF-1994-comisia-senatoriala-part8-extern
   - OFF-1994-comisia-senatoriala-part4-bucuresti
@@ -11,74 +13,93 @@ surse_implicate:
   - OFF-2019-parchet-militar-rechizitoriu
 ---
 
-# HIP-007 — Falsificarea tezei monopolului exclusiv intern (Almaz-2 / comunicații MApN) și modelul hibrid al diversiunii radioelectronice (22–26 dec. 1989)
+# HIP-007 — Fenomenele radar și comunicațiile, 22–26 decembrie 1989
 
-## 1. Enunțul exact (falsificabil)
-> Rechizitoriul Parchetului Militar din 2019 (`OFF-2019`) formulează două concluzii categorice despre 22–25 decembrie 1989: (a) că diversiunea radioelectronică a fost exercitată **exclusiv de forțe militare interne** de pe teritoriul României prin interfața sovietică de simulare `Almaz-2 / Vozduh` (`L3699–L3718`), și (b) că începând din seara de 22 decembrie **„toate comunicațiile, de pe întregul teritoriu al României, au aparținut exclusiv MApN”**, DSS fiind complet decuplat (`L3121–L3138`).
-> Colationarea cu datele primare tehnice CAAT și cu cronologia operațională MApN (`S2150/R/26.01.1994`) din Raportul Comisiei Senatoriale (`OFF-1994-part8`, `part4`, `part7`) **infirmă ambele pretenții de exclusivitate**, demonstrând un **model hibrid / bistratificat**:
-> 1. **Componenta radioelectronică nu poate fi redusă integral la simularea internă `Almaz-2 / Vozduh`**, din cauza a 5 anomalii fizice/operaționale consemnate oficial și omise de `OFF-2019`: (i) teste pre-revoluție în aug./nov. 1989 și ținte luminoase la Mangalia (8–12 dec.); (ii) aprinderea martorului „bruiaj activ” pe radiolocatoarele de bord ale avioanelor de vânătoare în 5 din 52 ieșiri; (iii) explozia la parametrii țintei a peste 60% din cele 58 rachete antiaeriene; (iv) urmărirea pe radar a unor ținte care copiau exact calea ferată Medgidia–Tulcea la viteză de autoturism (lt.col. Dudaș, UM 01941 M. Kogălniceanu); (v) bruiajul radio în limba rusă la Reșița (23–25 dec.).
-> 2. **Afirmația monopolului absolut MApN asupra comunicațiilor din 22 decembrie este falsificată cronologic** de documentarul MApN citat în `OFF-1994-part4`: telefonia guvernamentală a fost întreruptă abia la **25 dec., ora `11:00`**, punctele de interceptare M.I. au fost dezactivate și comunicațiile CAAT secretizate abia la **25 dec., ora `22:00`**, iar Unitatea Specială „R” a M.I. a restabilit telefoanele operative (T.O.) pe **26 dec. seara** (`L632–L638`). Mai mult, chiar pe 22 dec. la `23:30`, gen. Iulian Vlad îl interpela dur pe șeful de stat major al Aviației pe „telefonul guvernamental” (`OFF-1994-part8`, L131).
-> 3. **Simultan, o componentă certificată de diversiune internă MApN/Aviație a existat indubitabil** și este coroborată independent de ambele surse: ordinul gen. Iosif Rus din 23 dec. de **revopsire a cocardelor tricolore** ale elicopterelor Reg. 61 Boteni și misiunea de bombardare a Cimitirului Ghencea (unde se aflau exclusiv trupe MApN), fără ordinul șefului MStM, gen. Ștefan Gușă.
-> *Criteriu de infirmare:* Ipoteza modelului hibrid ar fi infirmată dacă expertizele tehnice primare CAAT (`09.04.1990`) ar demonstra că `Almaz-2 / Vozduh` putea aprinde martorul „bruiaj activ” pe radarele de bord MIG-21/23 aflate în zbor, sau dacă jurnalele de transmisiuni MApN ar contrazice datele de `25 dec. 11:00 / 22:00` din Documentarul `S2150/R/26.01.1994`.
+## 1. Ipoteza
 
-## 2. Evidențe ancorate verbatim (Filtrul 1)
-1. `[OFF-1994-comisia-senatoriala-part8-extern | T2 | L119–L124]` (teste pre-revoluție & anomalie statistică 142% în tabelul CAAT):
-   > *"în lunile august şi noiembrie 1989 sau pe timpul unor zboruri de importanţă deosebită, în zonele Craiova, Arad, Piteşti au apărut pe ecranele radiolocatoarelor de observare numeroase ţinte aeriene [...] Totodată, în perioada 08-12 decembrie 1989 au fost observate în zona Mangalia pe timp de noapte, câteva ţinte aeriene luminoase cu aspect şi evoluţie asemănătoare celor ce au acţionat pe timpul revoluţiei."*
-   > *"până la înălţimea de 500 m au evoluat aprox, 70% din ţintele descoperite; între 500m şi l000m aprox. 12%; între 1000 şi 1500 m aprox. 47%; între 1500 m -2000 m, aprox. 5%; între 2000m şi 3000m – aprox. 8%."*
-2. `[OFF-1994-comisia-senatoriala-part8-extern | T2 | L128–L129]` (52 ieșiri MIG, 58 rachete, bruiaj activ pe radiolocatoarele de bord):
-   > *"Au fost lansate 58 rachete antiaeriene de diferite tipuri, din care peste 60% au explodat la ţinte, la parametrii determinaţi de mijloacele de radiolocaţie [...] Din cele 52 ieşiri aviaţie de vânătoare, numai în 5 s-au descoperit cu ajutorul radiolocatorului de bord una sau mai multe ţinte. Deşi existau condiţii de interceptare a ţintelor, aceasta nu a fost posibilă datorită bruiajului executat asupra radiolocatoarelor de la bordul avioanelor de vânătoare"*
-3. `[OFF-1994-comisia-senatoriala-part8-extern | T1/T2 | L131–L135]` (Nota gl.lt. Gheorghe Ionescu, Dosar DPM S/10168/1991 f. 153):
-   > *"În seara zilei de 22 decembrie 1989, în jurul orei 2330. prin telefonul guvernamental, după ce m-am prezentat, am fost „observat” dur de gl.col. Vlad astfel: „… tovarăşe general, de ce nu doborâţi puhoiul de elicoptere care zboară în toată ţara ? Ce aşteptaţi?”"*
-4. `[OFF-1994-comisia-senatoriala-part8-extern | T2 | L140–L141]` (lt.col. Ioan Dudaș, UM 01941 M. Kogălniceanu):
-   > *"am pus pe hartă punctele succesive de deplasare a ţintelor respecte şi am constatat că de fapt semnalele veneau de pe căile de acces din jurul aerodromului, adică de pe drumurile de ţară, de pe şosea, de pe calea ferată. La un moment dat punând una din ţinte de-a lungul unor puncte succesive aceasta urmărea exact traseul căii ferate de la Medgidia spre Tulcea."*
-5. `[OFF-2019-parchet-militar-rechizitoriu | T3 | L3699–L3718]` (teza Almaz-2 / Vozduh bazată pe „materiale scrise” în spațiul public):
-   > *"constatându-se că în spaţiul public au apărut materiale scrise prin care se afirma că diversiunea radio-electronică din decembrie 1989 a fost exercitată de către forţe militare interne, cu ajutorul sistemului automatizat Almaz-2 - Vozduh"*
-   > *"se poate concluziona că diversiunea radio-electronică din decembrie 1989 a fost exercitată de pe teritoriul României, de forţe interne."*
-6. `[OFF-2019-parchet-militar-rechizitoriu | T3 | L3121–L3138]` (teza monopolului comunicațiilor din 22 dec.):
-   > *"pe perioada exercitării inducerii în eroare prin intermediul comunicaţiilor militare, DSS a fost lipsit în mod deliberat de posibilitatea comunicării prin propriul sistem de telefonie."*
-   > *"se desprinde concluzia conform căreia toate comunicaţiile, de pe întregul teritoriu al României, începând cu 22 decembrie, au aparţinut exclusiv MApN."*
-7. `[OFF-1994-comisia-senatoriala-part4-bucuresti | T2 | L631–L638]` (Documentar MApN nr. S2150/R/26.01.1994 — ziua de 25 dec. și 26 dec.):
-   > *"La orele 1100, din ordinul ministrului apărării naţionale, legăturile din reţeaua telefonică guvernamentală au fost întrerupte până la noi ordine."*
-   > *"La orele 2200, cadre din Comandamentul Trupelor de Transmisiuni, au identificat şi scos din funcţiune, puncte de interceptare-ascultare telefonică-aparţinând M.I. Totodată, au fost luate măsuri de secretizare a tuturor comunicaţiilor ce aparţineau Comandamentului Apărării Antiaeriene a Teritoriului."*
-   > *"În seara aceleiaşi zile unitatea specială R. a M.I. a raportat restabilirea legăturilor prin telefoanele operative.(T.O)"*
-8. `[OFF-2019-parchet-militar-rechizitoriu | T3 | L3808–L3851]` (revopsirea cocardelor & bombardarea Ghencea):
-   > *"la 23.12.1989 gl.lt.(r.) Rus Iosif a dat ordin ca elicopterelor de la Regimentul 61 Boteni să le fie schimbate prin revopsire, cocardele tricolore de pe fuzelaj cu alte însemne, de alt format geometric."*
-   > *"una dintre acestea fiind bombardarea cimitirului Ghencea unde se presupunea că există terorişti. În realitate, în perimetrul acestui cimitir se aflau [...] dispuse doar forţe ale MApN"*
-9. `[OFF-1994-comisia-senatoriala-part4-bucuresti | T2 | L613–L614]` (coroborare independentă Ghencea & refuzul de responsabilitate al gen. Gușă):
-   > *"în jurul orelor 1200, cu 4 elicoptere, la nimicirea teroriştilor din cimitirul Ghencea. Înaintea ajungerii la obiectiv, datorită lipsei de informare şi cooperare, două elicoptere au fost avariate de efectivele dispuse în apărarea obiectivelor pe deasupra cărora au trecut."*
-   > *"ridicarea aviaţiei se făcea numai de comandantul aviaţiei, acesta primind ordin de la ministrul apărării naţionale sau al şefului M.St.M. Eu nu am dat asemenea ordin"*
-10. `[OFF-1994-comisia-senatoriala-part7-national | T2 | L824]` (Reșița — bruiaj radio în limba rusă):
-    > *"Legăturile radio de conducere ale unităţilor militare din municipiu au fost puternic bruiate, în special, în nopţile 23 spre 24 şi 24 spre 25 decembrie 1989, de emisiuni efectuate în limba rusă."*
+Rechizitoriul din `2019` susține două lucruri despre zilele de după `22 decembrie`:
 
-## 3. Audit de independență a surselor (Filtrul 2)
-- **Coroborare reală vs. divergență:** Atât `OFF-1994-part8`, cât și `OFF-2019` folosesc date de bază comune din sinteza tehnică CAAT (`52` ieșiri aviație vânătoare, `26` ieșiri elicoptere, `53` vs. `58` rachete lansate, `0` epave). Însă ele diverg radical în **selectarea probelor secundare**: `OFF-2019` se bazează explicit pe *„materiale scrise”* din spațiul public despre `Almaz-2 / Vozduh`, omițând rapoartele nominale de unitate din dosarele DPM (`gl.lt. Ionescu`, `lt.col. Dudaș`, `M.M. Haisuc`, `lt.col. Buiculescu`) și datele din Documentarul MApN `S2150/R/26.01.1994` (`OFF-1994-part4`, L632–L638) care îi infirmă teza monopolului comunicațiilor din 22 dec.
-- **Notă de igienă a datelor:** În `OFF-1994-part8` (`L124`), tabelul distribuției altitudinilor radar însumează `70% + 12% + 47% + 5% + 8% = 142%` — eroare evidentă de transcriere/OCR (`47%` în loc de `4–5%` sau `4,7%`), ceea ce impune verificarea raportului original CAAT din `09.04.1990`.
+- diversiunea radioelectronică a fost exercitată de forțe interne, de pe teritoriul României; în acest context este invocat sistemul `Almaz-2 / Vozduh` (`L3699–L3718`);
+- toate comunicațiile din țară au aparținut exclusiv MApN începând cu `22 decembrie` (`L3121–L3138`).
 
-## 4. Verificare spațio-temporală (Filtrul 3)
-- **Cronologia exactă (EET = UTC+2):**
-  - `aug.–nov. & 8–12 dec. 1989`: anomalii radar Craiova/Arad/Pitești și ținte luminoase nocturne la Mangalia (`OFF-1994-part8`, L119).
-  - `22 dec., 15:00`: CAAT intră în pregătire de luptă; `18:30`: apariția avalanșei de ținte (maxim `46%` din cele >`1.900` semnale); `19:30`: ordin de deschidere a focului antiaerian (`OFF-1994-part8`, L114, L120, L128).
-  - `22 dec., 23:30`: gen. Iulian Vlad sună pe telefonul guvernamental la Aviație (gl.lt. Gh. Ionescu) cerând doborârea „puhoiului de elicoptere” — demonstrând atât că telefonul guvernamental M.I./T.O. funcționa, cât și că șeful DSS însuși fie credea, fie amplifica alerta aeriană.
-  - `23 dec., ~12:00`: 4 elicoptere (cu cocarde revopsite din ordinul gen. Rus, `OFF-2019` L3810) bombardează Cimitirul Ghencea (`OFF-1994-part4` L613), `2` fiind avariate de trupele proprii; `23–24 dec.`: 15 ieșiri aviație la Craiova confirmă simularea electronică, deși 28 de rachete (17+11) fuseseră lansate (`OFF-1994-part7` L744–L747).
-  - `25 dec., 11:00`: întreruperea telefoniei guvernamentale; `25 dec., 22:00`: dezactivarea punctelor de interceptare M.I. și **secretizarea comunicațiilor CAAT** (`OFF-1994-part4` L632–L635).
-  - `26 dec., seara`: Unitatea Specială „R” a M.I. raportează restabilirea T.O. (`OFF-1994-part4` L638).
+Raportul Senatului (`1994`) conține elemente care nu se potrivesc ușor cu niciuna dintre aceste formulări. Ipoteza este că lipsa comunicațiilor, alarmele și mișcările de trupe neanunțate au amplificat incidente locale, dintre care unele rămân neexplicate. Un „model hibrid”, cu cauze interne și externe, este posibil, dar nu este dovedit.
 
-## 5. Pas adversarial — Contra-dovezi și explicații alternative (Filtrul 4)
-- **Argumente pro-`Almaz-2 / Vozduh` (intern):**
-  1. Distribuția frecvențelor (`61%` gama metrică, `33%` centimetrică) și repetitivitatea geometrică ciclică (ex. `M.M. Haisuc` la Timișoara: dispariție exact la 20 km și reapariție la 45 km pe același azimut 150) sunt compatibile cu simularea de antrenament sau emițătoare locale de imitare.
-  2. La Craiova, 15 ieșiri de aviație au demonstrat absența aeronavelor fizice reale, iar pe tot teritoriul țării nu a fost recuperată **nicio epavă** (`0` epave din 53–58 rachete lansate).
-- **Contra-argumente care blochează teza 100% internă `Almaz-2`:**
-  1. `Almaz-2 / Vozduh` injectează semnale în rețeaua de planșete/radare de sol, **nu poate aprinde martorul „bruiaj activ” pe radiolocatoarele de bord ale avioanelor MIG în zbor** (fenomen confirmat în 5/52 ieșiri) și nu explică baloanele meteo cu reflectoare poliedrice recuperate în vestul țării sau bruiajul vocal în limba rusă la Reșița (`OFF-1994-part7`, L824).
-  2. Testele de la Mangalia (8–12 dec.) și Craiova/Arad/Pitești (aug.–nov.) preced momentul 22 dec. `18:30`, când `OFF-2019` plasează declanșarea operațiunii interne a CMS/MApN.
-- **Concluzie adversarială:** Nu există o dovadă tehnică pentru o singură cauză monolitică. Datele oficiale coroborate impun un **model hibrid bistratificat**: (a) simulare electronică / imitare (inclusiv mijloace interne CAAT și/sau emițătoare mobile pe căi rutiere/feroviare + anomalii externe de bruiaj/sonde), suprapusă peste (b) **diversiune aeriană internă demonstrată** (zboruri neanunțate de la Boteni/Tuzla în interdicție totală de zbor + revopsirea cocardelor ordonată de gen. Iosif Rus).
+**Cum poate fi infirmată:** prin raportul tehnic CAAT din `9 aprilie 1990`, dacă arată că `Almaz-2` putea produce toate fenomenele de mai jos, sau prin jurnale din decembrie 1989 cu alte ore pentru întreruperea comunicațiilor.
 
-## 6. Control istoriografic — Verificarea noutății (Filtrul 5)
-- Disputa „diversiune electronică externă (URSS/SUA)” vs. „simulare internă `Almaz-2`” este prezentă în istoriografie și în polemicile din jurul Rechizitoriului 2019.
-- **Contribuție nouă (`candidat_nou` / corecție de sursă oficială):**
-  1. **Falsificarea cronologică directă a afirmației din `OFF-2019` (`L3121–L3138`) privind monopolul MApN asupra comunicațiilor încă din 22 dec.** prin juxtapunerea cu datele operaționale ale propriului Documentar MApN `S2150/R/26.01.1994` (`OFF-1994-part4`, L632–L638: `25 dec. 11:00` și `22:00`, plus `26 dec.` Unitatea „R”) și cu telefonul guvernamental al lui Iulian Vlad din `22 dec. 23:30`.
-  2. **Detectarea erorii matematice de `142%`** în tabelul de altitudini CAAT din `OFF-1994-part8` (`L124`).
-  3. **Sinteza probatorie a celor 5 anomalii fizice omise de `OFF-2019`** în paralel cu confirmarea duală a ordinului gen. Rus (revopsire cocarde + Ghencea fără ordinul MStM).
+Rechizitoriul este un act de acuzare. Cauza a fost restituită definitiv la parchet la `20 septembrie 2024` și nu există o hotărâre pe fond.
 
-## 7. Verdict și pași următori
-- **Nivel de încredere:** **`Nivel A`** pentru (1) falsificarea cronologică a tezei monopolului comunicațiilor din 22 dec., (2) existența unui model hibrid (anomalii radioelectronice neexplicate de `Almaz-2` + diversiune aeriană internă reală la Boteni/Ghencea) și (3) eroarea de `142%` din `OFF-1994-part8` L124.
-- **Surse suplimentare pentru tranșarea definitivă a stratului tehnic extern vs. intern:** (a) textul integral al raportului CAAT din `09.04.1990` (Institutul pentru Tehnică Militară); (b) OCR și extragerea documentelor primare din `PRM-1989-sri-fond-11408-vol7-unitatea-R.pdf` (deja în `texte/03-documente-primare/`).
+## 2. Elemente pe care explicația prin simulator nu le acoperă evident
+
+1. ținte apărute pe radar în august și noiembrie `1989` și ținte luminoase la Mangalia, `8–12 decembrie` (`Partea VIII, L119`). Raportul le consideră „probabil” o repetiție; este o presupunere a comisiei;
+2. bruiajul radiolocatoarelor de bord. Din `52` de ieșiri ale aviației de vânătoare, numai în `5` au fost descoperite ținte cu radiolocatorul de bord, iar interceptarea nu a reușit din cauza bruiajului; în cabină se aprindea becul „bruiaj activ” (`L128`);
+3. explozia la parametrii țintei a peste `60%` dintre rachetele antiaeriene, fără să fie găsite epave. Raportul CAAT dă `58` de rachete, rechizitoriul `53` (`OFF-2019 L2539–L2540`);
+4. ținte care urmau calea ferată Medgidia–Tulcea, potrivit unui ofițer dintr-o unitate de la Mihail Kogălniceanu (`L140–L141`);
+5. bruiaj cu emisiuni în limba rusă la Reșița, în nopțile de `23–25 decembrie` (`Partea VII, L824`).
+
+Acestea sunt relatări, nu măsurători verificate. Raportul însuși oferă o explicație alternativă pentru punctul 3: bruierea focoaselor radio ale rachetelor.
+
+## 3. Comunicațiile
+
+- **`22 decembrie, 23:30`:** șeful Securității, generalul Iulian Vlad, folosește telefonul guvernamental (`Partea VIII, L131`).
+- **Din `23 decembrie`:** la propunerea generalului de securitate Stelian Pintilie, generalul Ștefan Gușă aprobă întreruperea legăturilor guvernamentale cu alte județe. Generalul Victor Stănculescu ordonă locțiitorului comandantului Unității „R” să desființeze unele telefoane speciale. Conducerea ministerului telecomunicațiilor întrerupe apoi legăturile dintre București și județele cu evenimente (`Partea VII, L134`).
+- **`25 decembrie, 11:00`:** legăturile din rețeaua guvernamentală sunt întrerupte „până la noi ordine” (`Partea IV, L632`).
+- **`25 decembrie, 22:00`:** sunt scoase din funcțiune puncte de interceptare ale MI, iar comunicațiile CAAT sunt secretizate (`L635`).
+- **`26 decembrie`, seara:** Unitatea „R” raportează restabilirea telefoanelor operative (`L638`).
+
+Aceste repere nu se potrivesc cu un monopol complet al MApN încă din `22 decembrie`. Ele arată însă și că ora și întinderea întreruperilor diferă de la un document la altul, chiar în interiorul Raportului Senatului.
+
+## 4. Elicopterele și Cimitirul Ghencea
+
+Rechizitoriul reține că, la `23 decembrie`, comandantul Aviației Militare, generalul Iosif Rus, a ordonat revopsirea însemnelor elicopterelor de la Boteni și că Cimitirul Ghencea, unde se aflau numai forțe MApN, a fost bombardat (`L3808–L3851`). Raportul Senatului confirmă misiunea de la Ghencea și avarierea a două elicoptere de către trupele proprii (`Partea IV, L613`), dar pasajul citat nu menționează revopsirea. Generalul Gușă a declarat că nu a dat el ordinul de ridicare a aviației (`L614`). Este o acuzație a procurorului, nu un fapt stabilit de o instanță.
+
+## 5. Citate din surse
+
+- Ținte înainte de revoluție și tabelul de altitudini CAAT: `[OFF-1994-comisia-senatoriala-part8-extern | T2 | L119–L124]`
+  > *"în lunile august şi noiembrie 1989 sau pe timpul unor zboruri de importanţă deosebită, în zonele Craiova, Arad, Piteşti au apărut pe ecranele radiolocatoarelor de observare numeroase ţinte aeriene [...] Totodată, în perioada 08-12 decembrie 1989 au fost observate în zona Mangalia pe timp de noapte, câteva ţinte aeriene luminoase cu aspect şi evoluţie asemănătoare celor ce au acţionat pe timpul revoluţiei."*
+  > *"până la înălţimea de 500 m au evoluat aprox, 70% din ţintele descoperite; între 500m şi l000m aprox. 12%; între 1000 şi 1500 m aprox. 47%; între 1500 m -2000 m, aprox. 5%; între 2000m şi 3000m – aprox. 8%."*
+- Rachetele antiaeriene și bruiajul radiolocatoarelor de bord: `[OFF-1994-comisia-senatoriala-part8-extern | T2 | L128–L129]`
+  > *"Au fost lansate 58 rachete antiaeriene de diferite tipuri, din care peste 60% au explodat la ţinte, la parametrii determinaţi de mijloacele de radiolocaţie [...] Din cele 52 ieşiri aviaţie de vânătoare, numai în 5 s-au descoperit cu ajutorul radiolocatorului de bord una sau mai multe ţinte. Deşi existau condiţii de interceptare a ţintelor, aceasta nu a fost posibilă datorită bruiajului executat asupra radiolocatoarelor de la bordul avioanelor de vânătoare"*
+- Nota șefului de stat-major al Aviației Militare despre convorbirea din 22 decembrie, ora 23:30: `[OFF-1994-comisia-senatoriala-part8-extern | T1/T2 | L131–L135]`
+  > *"În seara zilei de 22 decembrie 1989, în jurul orei 2330. prin telefonul guvernamental, după ce m-am prezentat, am fost „observat” dur de gl.col. Vlad astfel: „… tovarăşe general, de ce nu doborâţi puhoiul de elicoptere care zboară în toată ţara ? Ce aşteptaţi?”"*
+- Declarația unui ofițer de la Mihail Kogălniceanu: `[OFF-1994-comisia-senatoriala-part8-extern | T2 | L140–L141]`
+  > *"am pus pe hartă punctele succesive de deplasare a ţintelor respecte şi am constatat că de fapt semnalele veneau de pe căile de acces din jurul aerodromului, adică de pe drumurile de ţară, de pe şosea, de pe calea ferată. La un moment dat punând una din ţinte de-a lungul unor puncte succesive aceasta urmărea exact traseul căii ferate de la Medgidia spre Tulcea."*
+- Rechizitoriul despre Almaz-2 / Vozduh și „forţe interne”: `[OFF-2019-parchet-militar-rechizitoriu | T3 | L3699–L3718]`
+  > *"constatându-se că în spaţiul public au apărut materiale scrise prin care se afirma că diversiunea radio-electronică din decembrie 1989 a fost exercitată de către forţe militare interne, cu ajutorul sistemului automatizat Almaz-2 - Vozduh"*
+  > *"se poate concluziona că diversiunea radio-electronică din decembrie 1989 a fost exercitată de pe teritoriul României, de forţe interne."*
+- Rechizitoriul despre comunicații: `[OFF-2019-parchet-militar-rechizitoriu | T3 | L3121–L3138]`
+  > *"pe perioada exercitării inducerii în eroare prin intermediul comunicaţiilor militare, DSS a fost lipsit în mod deliberat de posibilitatea comunicării prin propriul sistem de telefonie."*
+  > *"se desprinde concluzia conform căreia toate comunicaţiile, de pe întregul teritoriu al României, începând cu 22 decembrie, au aparţinut exclusiv MApN."*
+- Documentarul MApN S2150/R/26.01.1994, 25 și 26 decembrie: `[OFF-1994-comisia-senatoriala-part4-bucuresti | T2 | L631–L638]`
+  > *"La orele 1100, din ordinul ministrului apărării naţionale, legăturile din reţeaua telefonică guvernamentală au fost întrerupte până la noi ordine."*
+  > *"La orele 2200, cadre din Comandamentul Trupelor de Transmisiuni, au identificat şi scos din funcţiune, puncte de interceptare-ascultare telefonică-aparţinând M.I. Totodată, au fost luate măsuri de secretizare a tuturor comunicaţiilor ce aparţineau Comandamentului Apărării Antiaeriene a Teritoriului."*
+  > *"În seara aceleiaşi zile unitatea specială R. a M.I. a raportat restabilirea legăturilor prin telefoanele operative.(T.O)"*
+- Rechizitoriul despre revopsirea cocardelor și Ghencea: `[OFF-2019-parchet-militar-rechizitoriu | T3 | L3808–L3851]`
+  > *"la 23.12.1989 gl.lt.(r.) Rus Iosif a dat ordin ca elicopterelor de la Regimentul 61 Boteni să le fie schimbate prin revopsire, cocardele tricolore de pe fuzelaj cu alte însemne, de alt format geometric."*
+  > *"una dintre acestea fiind bombardarea cimitirului Ghencea unde se presupunea că există terorişti. În realitate, în perimetrul acestui cimitir se aflau [...] dispuse doar forţe ale MApN"*
+- Raportul Senatului despre Ghencea și declarația generalului Gușă: `[OFF-1994-comisia-senatoriala-part4-bucuresti | T2 | L613–L614]`
+  > *"în jurul orelor 1200, cu 4 elicoptere, la nimicirea teroriştilor din cimitirul Ghencea. Înaintea ajungerii la obiectiv, datorită lipsei de informare şi cooperare, două elicoptere au fost avariate de efectivele dispuse în apărarea obiectivelor pe deasupra cărora au trecut."*
+  > *"ridicarea aviaţiei se făcea numai de comandantul aviaţiei, acesta primind ordin de la ministrul apărării naţionale sau al şefului M.St.M. Eu nu am dat asemenea ordin"*
+- Reșița, bruiaj în limba rusă: `[OFF-1994-comisia-senatoriala-part7-national | T2 | L824]`
+  > *"Legăturile radio de conducere ale unităţilor militare din municipiu au fost puternic bruiate, în special, în nopţile 23 spre 24 şi 24 spre 25 decembrie 1989, de emisiuni efectuate în limba rusă."*
+
+## 6. Sursele și limitele lor
+
+- **Raportul Senatului și rechizitoriul nu sunt martori independenți** (`HIP-027`). Acordul lor asupra unui fapt, de pildă misiunea de la Ghencea, nu este o dublă confirmare.
+- **Tabelul de altitudini CAAT este greșit.** Cele cinci benzi însumează `142%` (`70 + 12 + 47 + 5 + 8`; `Partea VIII, L124`). Este probabilă o eroare de transcriere, dar numai raportul original o poate confirma.
+- **Rechizitoriul se sprijină, pentru `Almaz-2`, pe „materiale scrise” apărute în spațiul public** (`L3699–L3700`), nu pe o expertiză citată în extras.
+
+## 7. Argumente pentru explicația prin simulare
+
+- `61%` dintre semnale au venit de la stațiile din gama metrică și `33%` de la cele din gama centimetrică, iar unele ținte reapăreau ciclic pe același traseu.
+- La Craiova, `15` ieșiri ale aviației au arătat că majoritatea țintelor erau simulări radioelectronice. Acolo fuseseră combătute cu rachete `17` ținte pe `23 decembrie` și alte `11` pe `24 decembrie` (`Partea VII, L744–L747`).
+- Nu a fost găsită nicio epavă.
+
+Aceste argumente susțin ideea unor ținte false. Ele nu arată cine le-a produs. Raportul Senatului lasă deschise mai multe posibilități: din țară, din afara ei sau „din cosmos” (`Partea VIII, L117`).
+
+## 8. Raportarea la literatură
+
+Disputa dintre diversiunea externă și simularea internă este cunoscută. Eroarea din tabelul CAAT face parte din inventarul erorilor de adunare, clasificat în lucrare drept **posibil nou, de verificat**.
+
+## 9. Documente care ar lămuri chestiunea
+
+Textul integral al raportului CAAT din `9 aprilie 1990` și jurnalele de transmisiuni ale MApN din `22–26 decembrie 1989`.

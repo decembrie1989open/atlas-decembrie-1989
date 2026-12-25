@@ -3,3 +3,6 @@ __pycache__/
 .DS_Store
 *.tmp
 *.log
+
+# Texte cu drepturi rezervate / redistribuire nepermisă: se descarcă local din sursa oficială (vezi texte/README.md)
+texte_externe/

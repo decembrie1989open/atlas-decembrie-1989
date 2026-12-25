@@ -1,9 +1,10 @@
 ---
 id: HIP-019
-titlu: "«Anatomia păcii»: experimente naturale pe perechi-oglindă de orașe vecine și legea celor 4 comutatoare binare ale masacrului post-22 decembrie 1989"
+titlu: "Orașe vecine, bilanțuri diferite: trei perechi de orașe și patru condiții locale după 22 decembrie 1989"
 statut: activă
-nivel_evidenta: A
-tip_corelatie: candidat_nou
+versiune: "v3.2"
+nivel_evidenta: "exploratoriu"
+tip_corelatie: "cunoscut (foc între unități proprii, arme la civili); cuantificat aici pe județe"
 data_formulare: "2026-12-21"
 surse_primare:
   - OFF-1994-comisia-senatoriala-part7-national
@@ -12,71 +13,95 @@ surse_primare:
   - PRM-1989-sri-fond-11408-vol2
   - PRM-1989-sri-fond-11408-vol7-unitatea-R
   - OFF-2019-parchet-militar-rechizitoriu
-ipoteze_conexe: [HIP-008, HIP-014, HIP-016, HIP-017, HIP-018]
+ipoteze_conexe: [HIP-016, HIP-017, HIP-018, HIP-020, HIP-029]
 ---
 
-# HIP-019 — „Anatomia păcii”: perechi-oglindă geografice și legea celor 4 comutatoare binare (`22–27 decembrie 1989`)
+# HIP-019 — Orașe vecine, bilanțuri diferite: patru condiții locale (`22–27 decembrie 1989`)
 
-## 1. Enunțul ipotezei (formulă testabilă)
-Istoriografia Revoluției din 1989 s-a concentrat aproape exclusiv pe orașele în care a curs sânge, ignorând **jumătatea tăcută a României** (`16/40` județe cu `0` morți și `22/40` cu `<=1` mort post-22 dec., inclusiv `5` mari noduri militare!). Aplicând metoda **experimentelor naturale pe perechi-oglindă** (orașe/județe vecine la `20–60 km` distanță, expuse la aceleași emisiuni TVR, la aceeași iarnă, la efective DSS comparabile sau chiar mai mari în orașul pașnic), se izolează **legea celor 4 comutatoare binare** care a decis dacă un nod militar a rămas pașnic (`0–2` morți) sau a explodat într-un masacru (`13–86` morți):
-1. **Comutatorul `C1` — Unitate unică de comandă militară** (un singur comandament MApN recunoscut care aprobă orice dislocare în oraș vs. **comandamente rivale / paralele** care trimit trupe neanunțate);
-2. **Comutatorul `C2` — Zero înarmare a civililor pe bază de buletin** (strângerea strictă a armelor civile și controlul magaziilor vs. distribuirea neevidențiată de arme populației civile și spargerea magaziilor);
-3. **Comutatorul `C3` — Contabilitate transparentă și fizică a efectivelor DSS din `22 dec.` dimineața** (dezarmare cu proces-verbal, predare la MApN și **prezență zilnică controlată în sediu** vs. trimiterea cadrelor acasă / dispariția de la apel, care a transformat imediat absenții în „teroriști invizibili” în mintea armatei);
-4. **Comutatorul `C4` — Protocol de verificare orizontală și disciplină de foc** (contact verbal prealabil între comandanți, patrule mixte MApN+MI și **refuzul ripostei oarbe** vs. deschidere de foc din inițiativă proprie asupra oricărei ținte neidentificate sau amplificare TVR în stradă).
+**Locul în lucrare (v3.2):** Partea a II-a, analiză exploratorie, capitolul 7; Figura 5.
 
-**Predicție testabilă:** În **toate** perechile-oglindă identificate — **Perechea A (`20 km`): `Brăila (35 morți)` vs. `Galați (2 morți)`**; **Perechea B (`60 km`): `Brașov (68 morți)` vs. `Prahova (0 morți)`**; **Perechea C (`30 km`, același județ!): `Turda (12–13 morți)` vs. `Cluj-Napoca (0 morți post-22)`** (plus `Sibiu 86` vs. `Cluj-Napoca 0`) — trecerea de la pace la masacru corespunde comutării a cel puțin **2–4** dintre aceste variabile organizaționale locale, și **NU** unor diferențe de efectiv al Securității sau de poziție geopolitică.
+## 1. Enunțul ipotezei
 
-**Criteriu direct de infirmare:** Ipoteza ar fi infirmată dacă am identifica în România un nod militar major care a menținut simultan **`C1 + C2 + C3 + C4 = ACTIV (verde)`** și a suferit totuși un masacru (`>15` morți post-22 dec.), **sau** un nod militar major în care **`C1 + C2 + C3` au eșuat simultan (roșu)** — cu comandamente rivale, sute de civili înarmați pe buletin și `75%` din cadre MI absente — dar care a rămas totuși cu `0` morți!
+După `22 decembrie`, `16` dintre cele `40` de județe din provincie nu au avut morți, iar `22` au avut cel mult unul. Ipoteza este că violența a rămas limitată acolo unde au fost îndeplinite patru condiții locale:
+
+1. **`C1` — comandă militară unică**, față de comandamente paralele care trimit trupe fără să se anunțe;
+2. **`C2` — nicio distribuire de arme către civili**, față de distribuirea sau luarea armelor din depozite;
+3. **`C3` — evidența și prezența cadrelor DSS**, față de absența lor, care a alimentat suspiciunea armatei;
+4. **`C4` — verificare între unități și disciplină de foc**, față de deschiderea focului din proprie inițiativă.
+
+Comparăm trei perechi de orașe apropiate: Brăila (`35` de morți) și Galați (`2`), Brașov (`68`) și Prahova (`0`), Turda (`12–13`) și Cluj-Napoca (`0`). **Perechile au fost alese după ce rezultatul era cunoscut.** Ele ilustrează o ipoteză, nu o dovedesc.
+
+**Cum poate fi infirmată:** printr-o garnizoană majoră care a îndeplinit toate cele patru condiții și a avut totuși peste `15` morți, sau printr-una în care `C1–C3` au lipsit și nu a murit nimeni.
 
 ---
 
-## 2. Dovezi ancorate verbatim pe cele 3 Perechi-Oglindă
+## 2. Surse și date
 
-### A. Perechea-Oglindă A (`20 km` distanță): `Brăila` (`95` DSS → `35` morți) vs. `Galați` (`147` DSS → `2` morți)
-- **Brăila (`C1=EȘEC`, `C2=EȘEC`, `C3=EȘEC`, `C4=EȘEC`):** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L160–L191]`
-  > *"La efectuarea prezenţei personalului din inspectorat s-a constatat că din unitate lipseau cca. 75% din cadrele şi personalul civil angajat. [...] comandantul Securităţii din Brăila a ordonat în ziua de 22 decembrie 1989 către orele 1400 plecarea la domiciliu a lucrătorilor operativi [...] în primele zile au existat şi s-au manifestat ca atare alte două comandamente militare, unul: condus de gl.mr. Pancea Marin – şeful C.M.J. Brăila, iar celalalt de col. Mihăilescu Gabi – şeful de stat major al G.P. din judeţul Brăila. [...] Trebuie reţinut un alt aspect care a constituit premisa producerii de accidente grave şi anume distribuirea de armament populaţiei civile, pe bază de buletin de identitate."*
-- **Brăila — consecința fatală a lipsei `C4` (`UM 01478` trage într-o subunitate proprie, `7` morți dintr-un foc):** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L179–L179]`
+![Figura 5 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)](../figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png)
+
+### A. Brăila (`35` de morți) și Galați (`2`), la `20 km`
+- **Brăila — personal absent, trei comandamente, arme date pe buletin:** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L160–L191]`
+  > *"La efectuarea prezenţei personalului din inspectorat s-a constatat că din unitate lipseau cca. 75% din cadrele şi personalul civil angajat. [...] comandantul Securităţii din Brăila a ordonat în ziua de 22 decembrie 1989 către orele 1400 plecarea la domiciliu a lucrătorilor operativi [...] în primele zile au existat şi s-au manifestat ca atare alte două comandamente militare, unul: condus de (...) şeful C.M.J. Brăila, iar celalalt de (...) şeful de stat major al G.P. din judeţul Brăila. [...] Trebuie reţinut un alt aspect care a constituit premisa producerii de accidente grave şi anume distribuirea de armament populaţiei civile, pe bază de buletin de identitate."*
+- **Brăila — militari ai `UM 01478` trag asupra unei subunități proprii (`7` morți):** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L179–L179]`
   > *"Militarii din unitate considerând că subunitatea ce se adăpostea lângă monumentul situat în parcul din faţa unităţii sunt terorişti echipaţi în ţinută militară, au deschis foc asupra acestora, din proprie iniţiativa. În urma acestui incident au decedat două persoane civile aflate în zonă, cinci militari în termen şi au fost răniţi alţi cinci."*
-- **Galați (`C1=OK`, `C2=OK`, `C3=OK`, `C4=OK` — deși are cu `55%` mai multe cadre DSS și este direct pe frontiera URSS!):** `[PRM-1989-sri-fond-11408-vol2 | T1 | L17584–L17614]`
+- **Galați — armamentul inventariat, comandament MApN în sediul Securității, cadre prezente zilnic:** `[PRM-1989-sri-fond-11408-vol2 | T1 | L17584–L17614]`
   > *"In ziua de 22,12.1989, din dispoziţia conducerii fostei : securităţii judeţene întreg armamentul individual din dotare a fost | „7 înventariat şi depus la magazia unităţii iar începînd cu orele | 10,00, s-a dispus ridicarea armamentului şi de la garda (formată din militari în termen) [...] muniţia aferentă, au fost predate pe bază de proces - verbal la garnizoana militară, respectiv U.M, 01247 Galaţi [...] toate cadrele fostei securităţi au executat ordinele Ministerului Apărării Naţionale, respectiv ale Comandamentului militar care a fost instalat în se- diul unităţii [...] Pînă în ziua de 30.12.1989 între orele 8,00-16,00 toaţe cadrele au fost prezente în unitate"*
+  Potrivit notei, armamentul individual a fost depus în magazia unității, iar de la ora `10:00` a fost ridicat și cel al gărzii. Predarea către garnizoană, cu proces-verbal, a avut loc în după-amiaza aceleiași zile. Informația provine de la SRI și poate fi părtinitoare.
 
-### B. Perechea-Oglindă B (`60 km` distanță): `Brașov` (`194` DSS → `68` morți) vs. `Prahova` (`190` DSS → `0` morți)
-- **Brașov (`C1=EȘEC` inițial, `C2=EȘEC` masiv, `C3=EȘEC` parțial, `C4=EȘEC` + TVR în stradă):** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L309–L315]`
+La Brăila, celor doi ofițeri activi li s-a adăugat un general în rezervă, care și-a arogat atribuții de comandă (`Partea VII, L188–L190`). Comisia scrie că nu au fost descoperite mijloace de probă despre identitatea unor elemente diversioniste (`L186`). Tot ea lasă deschise două explicații: specialiști în diversiune sau lipsa de profesionalism a celor care conduceau (`L187`).
+
+### B. Brașov (`68` de morți) și Prahova (`0`), la `60 km`
+- **Brașov — `595` de civili înarmați de o unitate militară, alți peste `200` cu arme luate din depozite:** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L309–L315]`
   > *"peste 200 civili, care prin spargerea magaziilor de la sediul Inspectoratului M.I. şi C.J.P. şi-au însuşit armament şi muniţie diferită [...] 595 civili care au primit armament şi muniţie de la U.M. 01107 Braşov pe bază de buletin de identitate sau alte acte personale, greşeală evidentă a comandantului unităţii respective; – 48 cadre din grupul de intervenţie antiteroristă a I.J.M.I. cu armamentul individual; – parte din cadrele de securitate care se aflau în diverse misiuni [...] în zona centrală a municipiului Braşov se aflau peste 2.000 persoane înarmate, din care, aproximativ 1.000 erau civili."*
-- **Prahova (`C1=OK`, `C2=OK`, `C3=OK`, `C4=OK` — chiar sub `5` alarme false directe de tip Otopeni!):** `[PRM-1989-sri-fond-11408-vol7-unitatea-R | T1 | L2030–L2043]`
-  > *"la sosire s-a constatat că în zonă se afla o sub= unitate a MeApeN, ca se deplasa de la Cîmpina către Bucureşti, | Ca urmare a calmului şi prezenţei de spirit s-a evitat conflic- tul între cele două părţi [...] conflictul a fost evitati ca urmare a faptului că un ofiţer de | sscuriiais, înainte de a întra în dispozitiv, a contactat pe | comanâani"* (dublat la Hipodromul Ploiești de refuzul echipajelor ABI de a riposta asupra studenților IPG — `L2074–L2084`, analizat în [HIP-014](HIP-014-misiuni-capcana-si-blocaj-tvr-dss.md), rezultând **`0` morți** în tot județul Prahova!).
+  Un televizor cu amplificare transmitea alarmele mulțimii (`Partea VII, L303–L304`). Decizia parchetului militar citată de CEDO (`§48`) menționează `310.559` cartușe și `39` de morți, dar numai pentru centrul orașului, în noaptea de `22/23 decembrie`.
+- **Prahova — alarme false oprite prin dialog între echipaje:** `[PRM-1989-sri-fond-11408-vol7-unitatea-R | T1 | L2030–L2043]`
+  > *"la sosire s-a constatat că în zonă se afla o sub= unitate a MeApeN, ca se deplasa de la Cîmpina către Bucureşti, | Ca urmare a calmului şi prezenţei de spirit s-a evitat conflic- tul între cele două părţi [...] conflictul a fost evitati ca urmare a faptului că un ofiţer de | sscuriiais, înainte de a întra în dispozitiv, a contactat pe | comanâani"*
+  Același volum descrie cinci alarme false. La Hipodromul Ploiești, echipajele a două autoblindate nu au ripostat când s-a tras asupra lor (`Vol. 7, L2074–L2084`). Și aici sursa este SRI.
 
-### C. Perechea-Oglindă C (`30 km` distanță, același județ!): `Turda` (`12–13` morți) vs. `Cluj-Napoca` (`0` morți post-22)
-- **Turda (`C2=EȘEC` deliberat + anomalie balistică reziduală):** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L844–L844]`
-  > *"Din dispoziţia lui Oprea Eugen, student, preşedintele Comitetului Provizoriu local F.S.N., mai mulţi civili, ignorând opoziţia ofiţerilor ce asigurau paza sediului şi a efectivelor existente în sediul Securităţii Turda, au smuls sigiliile sălilor de armament, au spart lacătele şi au ridicat întregul armament şi muniţia aferentă, existentă în acel loc, le-au transportat la sediul F.S.N. unde le-au distribuit pe bază de buletin, altor persoane civile."*
-- **Cluj-Napoca (`C1=OK`, `C2=OK`, `C3=OK`, `C4=OK` — disciplină absolută a Gărzilor Patriotice și preluare ordonată a Securității):** `[OFF-1994-comisia-senatoriala-part5-cluj | T2 | L291–L292]`
-  > *"În municipiul Cluj-Napoca, s-au distribuit celor 16 întreprinderi 40.940 cartuşe [...] Din cantitatea de muniţie distribuită, au fost consumate 6 cartuşe, în două situaţii"* — și preluarea fără incidente a sediului Securității pe `22 dec., ora 15:00` (`L342`), rezultând **`0` morți post-22 dec.** în Cluj-Napoca!
+### C. Turda (`12–13` morți) și Cluj-Napoca (`0`), la `30 km`
+- **Turda — armele Securității sunt luate și distribuite din dispoziția președintelui local al FSN:** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L844–L844]`
+  > *"Din dispoziţia lui (...) preşedintele Comitetului Provizoriu local F.S.N., mai mulţi civili, ignorând opoziţia ofiţerilor ce asigurau paza sediului şi a efectivelor existente în sediul Securităţii Turda, au smuls sigiliile sălilor de armament, au spart lacătele şi au ridicat întregul armament şi muniţia aferentă, existentă în acel loc, le-au transportat la sediul F.S.N. unde le-au distribuit pe bază de buletin, altor persoane civile."*
+  Tot la Turda sunt consemnate tiruri precise asupra unei unități militare (`Partea VII, L848–L852`). Condițiile `C1–C4` nu le explică.
+- **Cluj-Napoca — gărzile patriotice consumă `6` cartușe:** `[OFF-1994-comisia-senatoriala-part5-cluj | T2 | L291–L292]`
+  > *"În municipiul Cluj-Napoca, s-au distribuit celor 16 întreprinderi 40.940 cartuşe [...] Din cantitatea de muniţie distribuită, au fost consumate 6 cartuşe, în două situaţii"*
+  Sediul Securității a trecut sub controlul armatei și al revoluționarilor la `22 decembrie`, ora `15:00` (`Partea V, L342`). Raportul consemnează totuși, la `24 decembrie`, focuri cu arme automate trase de persoane neidentificate, fără victime (`L278`), și doi răniți după `22 decembrie` (`L398`).
 
-### D. Matricea comparativă a celor 4 Comutatoare Binare
+### D. Tabelul condițiilor
 
-| Pereche-Oglindă (Distanță) | Județ / Oraș | Cadre DSS | `C1` Comandă unică | `C2` Zero arme pe buletin | `C3` DSS inventariat / prezent | `C4` Verificare & disciplină foc | **Morți post-22** |
+| Pereche | Oraș / județ | Cadre DSS | `C1` Comandă unică | `C2` Fără arme la civili | `C3` DSS inventariat și prezent | `C4` Verificare și disciplină de foc | Morți după 22 dec. |
 |---|---|---:|:---:|:---:|:---:|:---:|---:|
-| **Perechea A (`20 km`)** | **Brăila** | `95` | **NU** (`3` com.) | **NU** (buletin) | **NU** (`75%` lipsă) | **NU** (`UM 01478`) | **`35`** |
-| | **Galați** | `147` | **DA** (MApN unic) | **DA** | **DA** (`10:00`+zilnic) | **DA** (mixt MApN) | **`2`** |
-| **Perechea B (`60 km`)** | **Brașov** | `194` | **NU** (22/23) | **NU** (`595+200`) | **NU** (absenți+48) | **NU** (TVR+`310k` gl.) | **`68`** |
-| | **Prahova** | `190` | **DA** | **DA** | **DA** (`100%` control) | **DA** (dialog+non-ripostă) | **`0`** |
-| **Perechea C (`30 km`)** | **Turda** | *(CJ)* | Parțial | **NU** (buletin) | Parțial (spart) | **NU** (+foc ceață) | **`12–13`** |
-| | **Cluj-Napoca** | `236` | **DA** (A.4-a) | **DA** (strânse) | **DA** (`15:00` preluat) | **DA** (`6/40.940` cart.) | **`0`** |
-| **Perechea D (Transilvania)** | **Sibiu** | `143` | **NU** (MApN vs MI) | Parțial | **NU** (asediu IJMI) | **NU** (foc masiv) | **`86`** |
+| **A (`20 km`)** | **Brăila** | 95 | NU (3 comandamente) | NU | NU (75% absenți) | NU (`UM 01478`) | **35** |
+| | **Galați** | 147 | DA | DA | DA | DA | **2** |
+| **B (`60 km`)** | **Brașov** | 194 | NU (`22/23`) | NU (`595` + peste `200`) | NU | NU | **68** |
+| | **Prahova** | 190 | DA | DA | DA | DA (cinci alarme oprite) | **0** |
+| **C (`30 km`)** | **Turda** | *(județul Cluj)* | Parțial | NU | Parțial | NU | **12–13** |
+| | **Cluj-Napoca** | 236 *(județ)* | DA | DA (strânse) | DA | DA | **0** |
+| **Caz separat** | **Sibiu** | 143 | NU | Parțial | NU | NU | **86** |
+
+Codificarea a fost făcută de autor, care cunoștea bilanțul.
 
 ---
 
-## 3. Verificarea prin Protocolul celor 5 Filtre
+## 3. Verificări și limite
 
-1. **Filtrul 1 (Stratificare temporală `T0–T3`):** Comparația încrucișează rapoarte parlamentare (`T2`, `OFF-1994` Părțile V, VI, VII), rapoarte județene `T1` din Fondul SRI 11408 (`Vol. 2` Galați, `Vol. 7` Prahova/Galați) și bilanțul judiciar `T3` (`OFF-2019`). *Control de bias `T1`:* chiar dacă notele SRI din Galați și Prahova tind să-și pună cadrele într-o lumină favorabilă, rezultatul obiectiv (`Galați = 2 morți`, `Prahova = 0 morți`) este certificat independent de Parchetul Militar (`OFF-2019`), iar mecanismele de eșec din Brăila, Brașov și Turda sunt documentate nu de SRI, ci de Comisia Senatorială pe baza dosarelor Procuraturilor Militare (`Dosar 158/P/1990 Brașov`, anchete Arad/Brăila/Turda).
-2. **Filtrul 2 (Eliminare confounder — „ce dacă teroriștii pur și simplu au atacat Brăila/Brașov și au ocolit Galați/Ploiești?”):** *Test contrafactual decisiv:* (a) **Prahova** nu a fost „ocolită” de alarme și crize — a suferit **exact aceleași 5 alarme de tip „desant/teroriști”** cu ABI-uri trimise peste tancuri MApN și foc automat asupra ABI-urilor la Hipodrom, dar **protocoalele `C4`** au menținut bilanțul la `0` morți; (b) în **Brăila**, Comisia Senatorială (`L186`) notează explicit că **nu s-a descoperit nicio probă materială privind teroriști**, iar incidentele letale documentate (`UM 01478`, Marina vs. port, Armată vs. GP, CJP Piața Independenței) au fost **exclusiv consecințe ale eșecului `C1–C4`**; (c) în **Brașov**, `99,65%` din cele `310.559` de cartușe trase au aparținut MApN și GP (`HIP-013`). Totuși, **cazul Turda** (`L848`) obligă la onestitate metodologică: eșecul `C2` (armarea pe buletin) explică haosul stradal, dar **nu explică singur** loviturile chirurgicale în frunte/gât în ceață asupra militarilor `UM 01291` — motiv pentru care `HIP-019` funcționează în tandem cu modelul bistratificat din [HIP-017](HIP-017-orbirea-comunicationala-23dec-si-motorul-bistratificat.md)!
-3. **Filtrul 3 (Control negativ extins):** Metoda se verifică suplimentar pe **`Bacău` (`159` DSS, bază aeriană majoră → `0` morți)** și **`Iași` (`162` DSS, divizie MApN → `1` mort)** vs. **`Buzău` (`86` DSS → `26` morți)** și **`Dolj` (`168` DSS → `22` morți)**, confirmând că niciunul dintre nodurile militare pașnice nu a practicat înarmarea civilă pe buletin sau fractura multi-comandament.
-4. **Filtrul 4 (Audit statistic):** Combinând cele `4` județe provinciale unde este documentată înarmarea pe buletin (`Arad, Brașov, Brăila, Cluj/Turda`), media mortalității este **`33,50`** vs. **`6,64`** în celelalte `36` de județe (`p_rank = 0,0016` pe `20.000` permutări), iar incluzând **București+Ilfov** (`480` morți, unde de asemenea s-au distribuit arme civililor și a existat fractură multi-comandament), aceste `5` zone cu `C2 = EȘEC` concentrează **`614` din cei `853` de morți naționali (`72,0%` din România!)**.
-5. **Filtrul 5 (Noutate istoriografică):** Întoarcerea perspectivei de la întrebarea obsesivă *„Cine a tras în Sibiu/Brașov/București?”* la întrebarea științifică inversă — ***„De ce NU s-au ucis între ei în Galați, Ploiești, Cluj-Napoca, Bacău și Iași?”*** — prin design de **perechi-oglindă controlate geografic** și izolarea celor **4 comutatoare binare** constituie un cadru analitic original (`candidat_nou`), imediat verificabil pe restul celor `40` de județe.
+1. **Rezultatul la nivelul provinciei.** Cele patru județe cu arme distribuite civililor (Arad, Brașov, Brăila, Cluj/Turda) au în medie `33,50` de morți, față de `6,64` în rest (`p_rank = 0,0016`; `0,0096` după corecția Holm). Împreună cu București și Ilfov, ele concentrează `614` dintre cei `853` de morți (`72,0%`).
+2. **Confuzia cu garnizoanele.** Toate patru sunt și județe cu garnizoane majore. **Comparate numai cu celelalte garnizoane, diferența nu este semnificativă** (`33,50` față de `15,21`; `p_mean = 0,1244`; `p_rank = 0,083`; `0,1666` după corecție).
+3. **Sensibilitatea la codificare.** La Arad, armele s-au dat pe tabel nominal, nu pe buletin (`Partea VII, L81`). Sibiul, codificat `0`, a avut o înarmare parțială; recodificarea lui schimbă rezultatul dintre garnizoane (`p_rank < 0,0001`). Județul Cluj reunește două orașe cu situații opuse.
+4. **Sursele.** Condițiile din Galați și Prahova sunt descrise numai de SRI. Numărul morților vine din rechizitoriu. Pentru Brăila, Brașov și Turda sursa este Raportul Senatului.
+5. **Explicații concurente.** Tabelul este compatibil cu panica și focul între unități proprii, dar nu exclude atacuri reale. Garnizoanele puteau fi și ținte. Incidentele neexplicate sunt discutate în [HIP-017](HIP-017-orbirea-comunicationala-23dec-si-motorul-bistratificat.md).
+6. **Statut față de literatură.** Focul între unități proprii și armele date civililor sunt cunoscute. Aici ele sunt cuantificate pe județe.
 
 ---
 
-## 4. Teste viitoare de verificare și infirmare
-1. **Codificarea tuturor celor `18` noduri militare majore pe matricea `C1–C4`:** Extinderea verificării arhivei (jurnale MApN + dosare Procuratura Militară) asupra garnizoanelor `Buzău`, `Dolj`, `Constanța`, `Dâmbovița`, `Caraș-Severin`, `Bacău`, `Bihor`, `Iași` și `Vrancea` pentru a testa dacă scorul `0–4` al eșecului comutatoarelor prezice rangul mortalității cu `Spearman rho > 0,80` (și a vedea dacă există vreo excepție care infirmă legea).
-2. **Verificarea arhivei MApN pentru `Galați` (`UM 01247`) și `Bacău` (Aviație):** Coroborarea din surse `T0` MApN (independente de `T1` SRI) a modului exact în care comandamentul garnizoanei Galați a preluat sediul Securității pe `22 dec.` și a menținut disciplina de foc.
-3. **Analiza micro-istorică a celor `2` decese din Galați și `1` rănit din Prahova:** Stabilirea circumstanțelor exacte ale acestor accidente minime pentru a verifica de ce ele nu au declanșat reacția în lanț observată la `20 km` distanță în Brăila sau la `60 km` în Brașov.
+## 4. Verificări viitoare
+1. Codificarea condițiilor `C1–C4` pentru toate cele `18` garnizoane, de către o persoană care nu cunoaște bilanțul.
+2. Documente MApN din decembrie 1989 pentru Galați și Prahova, independente de SRI.
+3. Circumstanțele celor două decese de la Galați.
+
+---
+
+## 5. Corecții față de v3.1
+- Condițiile nu mai sunt prezentate ca lege, iar perechile nu mai sunt numite experimente naturale.
+- A fost adăugată comparația numai între garnizoane, în care efectul armelor la civili nu este semnificativ.
+- Persoanele de rang mediu sunt indicate prin funcție.
+- Pentru Prahova, trimiterea la o fișă care nu există în repository a fost înlocuită cu liniile din `Vol. 7`.

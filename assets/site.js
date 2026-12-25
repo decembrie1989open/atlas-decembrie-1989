@@ -1,19 +1,19 @@
-/* Shared helpers & 14-plate lightbox for Atlas Decembrie 1989 (Working Paper v3.1) */
+/* Funcții comune și lightbox pentru cele 14 planșe — Atlas Decembrie 1989 (Working Paper v3.2) */
 const FIGURES = [
-  {src:"figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png", cap:"Figura 1 — Anatomia păcii: Perechi-Oglindă, Matricea C1–C4 și impactul C2 = 72,0% (HIP-019)"},
-  {src:"figuri/fig3_doua_revolutii_decuplate_hip018.png", cap:"Figura 2A — Cele două revoluții decuplate: Faza 1 vs. Faza 2 (Pearson r = 0,126 — HIP-018)"},
-  {src:"figuri/fig1_harta_romania_hip016.png", cap:"Figura 2B — Harta letalității post-22 dec. 1989 pe cele 42 de județe și Legea Nodurilor Militare (HIP-016)"},
-  {src:"figuri/fig2_graf_motor_bistratificat_hip017.png", cap:"Figura 3 — Orbirea comunicațională (23 dec.), Motorul Bistratificat și Almaz-2 hibrid (HIP-017 + HIP-007)"},
-  {src:"figuri/fig6_audit_pista_sovietica_v2.png", cap:"Figura 4 — Auditul pe 4 niveluri al pistei sovietice: Malta, Moscova (24 dec.), inflația 0→40.000 și frontiera URSS (HIP-012+010+005)"},
-  {src:"figuri/fig7_audit_matematic_si_cedo_v2.png", cap:"Figura 5 — Auditul matematic al bilanțurilor oficiale (1989–2019) și blocajul judiciar în 6 hotărâri CEDO (HIP-011+013)"},
-  {src:"figuri/fig8_audit_nlp_terorist_20dec_v2.png", cap:"Figura 6 — Audit NLP/lexical: Genetica cuvântului terorist și inversiunea în <2 ore din 20 dec. 1989 (HIP-003)"},
-  {src:"figuri/fig9_anatomia_bucurestiului_480_hip020.png", cap:"Figura 7 — Anatomia Bucureștiului (480 morți = 56,3% din RO): dispozitivul MApN, curba TVR (−89,2% pe 24 dec.) și efectul de pârghie (HIP-020)"},
-  {src:"figuri/fig10_arbore_copiere_hip027.png", cap:"Figura 8 — Pilonul III (Cap. 9): Arborele copierii ascunse SRI → Senat → Parchet 2019 și cele 4 inversiuni alfabetice (p_cond = 1/432, HIP-027)"},
-  {src:"figuri/fig11_selectie_biologica_hip022.png", cap:"Figura 9 — Pilonul III (Cap. 10): Selecția biologică a vinovaților Senat 1994 vs. Parchet 2019 (ρ = +0,040; fără GDPR +0,167, HIP-022)"},
-  {src:"figuri/fig12_asincronie_intuneric_hip028.png", cap:"Figura 10 — Pilonul III (Cap. 11): Asincronia debutului focului terestru pe 14 orașe (13/14 după apus, p_2s = 0,0237, HIP-028)"},
-  {src:"figuri/fig13_semnatura_balistica_hip029.png", cap:"Figura 11 — Pilonul III (Cap. 12): Triada balistică fără adversar organizat (14.617 cartușe/mort, 0 teroriști, 0 simulatoare, HIP-029)"},
-  {src:"figuri/fig14_orbire_cibernetica_hip023.png", cap:"Figura 12 — Pilonul III (Cap. 13): Orbirea cibernetică live T0 (+780 MW ecrane Guvern, 35h Brazi) și dublul control negativ (HIP-023+024)"},
-  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 13 — Arhitectura metodologică v3.1: Abducție asistată de LLM + Verificare Deterministă pe 3 piloni (Secț. 15)"}
+  {src:"figuri/fig10_arbore_copiere_hip027.png", cap:"Figura 1 — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027)"},
+  {src:"figuri/fig7_audit_matematic_si_cedo_v2.png", cap:"Figura 2 — Bilanțurile oficiale, erorile de adunare și soluțiile de neurmărire penală (HIP-011 + HIP-013)"},
+  {src:"figuri/fig8_audit_nlp_terorist_20dec_v2.png", cap:"Figura 3 — Vocabularul teleconferinței și al cuvântării televizate din 20 decembrie și atestările anterioare ale termenului „terorist” (HIP-003)"},
+  {src:"figuri/fig11_selectie_biologica_hip022.png", cap:"Figura 4 — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitoriu și în Raportul Tismăneanu (HIP-022)"},
+  {src:"figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png", cap:"Figura 5 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)"},
+  {src:"figuri/fig3_doua_revolutii_decuplate_hip018.png", cap:"Figura 6A — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018)"},
+  {src:"figuri/fig1_harta_romania_hip016.png", cap:"Figura 6B — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016)"},
+  {src:"figuri/fig2_graf_motor_bistratificat_hip017.png", cap:"Figura 7 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)"},
+  {src:"figuri/fig9_anatomia_bucurestiului_480_hip020.png", cap:"Figura 8 — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020)"},
+  {src:"figuri/fig13_semnatura_balistica_hip029.png", cap:"Figura 9 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)"},
+  {src:"figuri/fig14_orbire_cibernetica_hip023.png", cap:"Figura 10 — Producția reală și cea raportată de energie, 4 decembrie 1989; în dreapta, controalele din Anexa A (HIP-023 + HIP-024)"},
+  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 11 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică și evaluare"},
+  {src:"figuri/fig12_asincronie_intuneric_hip028.png", cap:"Figura 12 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)"},
+  {src:"figuri/fig6_audit_pista_sovietica_v2.png", cap:"Figura 13 — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005)"}
 ];
 
 let lbIdx = 0;
@@ -22,30 +22,52 @@ function norm(s) {
   return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
+let lbOpener = null;
+
 function openLightboxByIdx(i) {
   const lb = document.getElementById("lightbox");
   if (!lb) return;
   lbIdx = (i + FIGURES.length) % FIGURES.length;
   const f = FIGURES[lbIdx];
-  document.getElementById("lightbox-img").src = f.src;
-  document.getElementById("lightbox-cap").textContent = `${lbIdx + 1}/${FIGURES.length} — ${f.cap}`;
+  const img = document.getElementById("lightbox-img");
+  img.src = f.src;
+  img.alt = f.cap;
+  document.getElementById("lightbox-cap").textContent = `${f.cap} (planșa ${lbIdx + 1} din ${FIGURES.length})`;
   const dl = document.getElementById("lightbox-dl");
   if (dl) dl.href = f.src;
+  if (lb.classList.contains("open")) return;
+  lbOpener = document.activeElement;
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-modal", "true");
+  lb.setAttribute("aria-label", "Planșă mărită");
   lb.classList.add("open");
+  const closeBtn = document.getElementById("lb-close");
+  if (closeBtn) closeBtn.focus();
 }
 
 function stepLightbox(d) { openLightboxByIdx(lbIdx + d); }
 function closeLightbox() {
   const lb = document.getElementById("lightbox");
-  if (lb) lb.classList.remove("open");
+  if (!lb || !lb.classList.contains("open")) return;
+  lb.classList.remove("open");
+  if (lbOpener && lbOpener.isConnected) lbOpener.focus();
+  lbOpener = null;
 }
 
 document.addEventListener("keydown", e => {
   const lb = document.getElementById("lightbox");
   if (!lb || !lb.classList.contains("open")) return;
   if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowRight") stepLightbox(1);
-  if (e.key === "ArrowLeft") stepLightbox(-1);
+  if (e.key === "ArrowRight") { e.preventDefault(); stepLightbox(1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); stepLightbox(-1); }
+  if (e.key === "Tab") {
+    /* Focusul rămâne în fereastra deschisă */
+    const items = [...lb.querySelectorAll("button, a[href]")];
+    if (!items.length) return;
+    const pos = items.indexOf(document.activeElement);
+    e.preventDefault();
+    items[(pos + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+  }
 });
 
 window.addEventListener("scroll", () => {
@@ -55,15 +77,36 @@ window.addEventListener("scroll", () => {
   bar.style.width = ((h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100) + "%";
 }, {passive: true});
 
+/* Copiere fără Clipboard API (pagină deschisă local sau permisiune refuzată) */
+function copyFallback(txt) {
+  const ta = document.createElement("textarea");
+  ta.value = txt;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+  ta.remove();
+  return ok;
+}
+
 function copyText(id, btn) {
   const el = document.getElementById(id);
   if (!el) return;
   const txt = el.textContent.trim();
-  navigator.clipboard.writeText(txt).then(() => {
-    const oldHtml = btn.innerHTML;
-    btn.textContent = "Copiat în clipboard";
-    setTimeout(() => { btn.innerHTML = oldHtml; }, 1600);
-  });
+  const report = ok => {
+    if (!btn) return;
+    if (btn.dataset.label === undefined) btn.dataset.label = btn.innerHTML;
+    btn.textContent = ok ? "Copiat în clipboard" : "Copierea nu a reușit; selectați textul manual";
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => { btn.innerHTML = btn.dataset.label; }, ok ? 1600 : 4000);
+  };
+  const viaApi = navigator.clipboard && navigator.clipboard.writeText
+    ? navigator.clipboard.writeText(txt)
+    : Promise.reject(new Error("Clipboard API indisponibil"));
+  viaApi.then(() => report(true)).catch(() => report(copyFallback(txt)));
 }
 
 function openTab(id, btn) {
@@ -73,3 +116,24 @@ function openTab(id, btn) {
   if (panel) panel.classList.add("active");
   if (btn) btn.classList.add("active");
 }
+
+/* Adresele de secțiuni din v3.1 care s-au mutat: trimite la locul actual. */
+const MOVED_SECTIONS = {
+  "index.html": { "presa": "#citare" },
+  "pilon2.html": { "hip-012": "pilon3.html#hip-012" },
+  "pilon3.html": { "hip-027": "pilon2.html#hip-027", "hip-022": "pilon2.html#hip-022" },
+  "metodologie.html": {
+    "corpus-viz": "#corpus", "contrib-sub": "#corpus", "metod-tabs": "#audit", "t-arch": "#audit",
+    "t-sources": "#corpus", "t-stats": "#statistica", "t-filter5": "#audit"
+  },
+  "anexe.html": { "anexa-a": "#anexa-d", "anexa-b": "#anexa-e", "anexa-c": "#resurse" }
+};
+
+function followMovedSection() {
+  const page = location.pathname.split("/").pop() || "index.html";
+  const id = location.hash.slice(1);
+  const target = (MOVED_SECTIONS[page] || {})[id];
+  if (target && !document.getElementById(id)) location.replace(target);
+}
+followMovedSection();
+window.addEventListener("hashchange", followMovedSection);
