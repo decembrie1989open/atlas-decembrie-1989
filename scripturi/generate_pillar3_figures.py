@@ -366,7 +366,7 @@ def make_fig11():
     # ---- RIGHT PANEL TOP: Ballistic Signature (Test C) ----
     rx = split_x + 26
     rw = W - M - rx
-    txt(d, rx, 124, "B. Semnătura balistică fără inamic (Test C · HIP-029)", FSB(14.2), OXFORD)
+    txt(d, rx, 124, "B. Semnătura balistică fără adversar organizat (HIP-029)", FSB(13.6), OXFORD)
     txt(d, rx, 146, "Consum oficial de muniție vs. rata de conversie a „teroriștilor”", FR(11.0), MUTED)
 
     # 3 big KPI cards top right

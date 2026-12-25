@@ -510,7 +510,7 @@ def make_fig1():
     kpis = [
         ("Noduri militare MApN (18 jud.)", "93,0% · p = 0,0001", BURG),
         ("Înarmare pe buletin (4 jud.)", "5,0× · p_rank = 0,0016", BURG),
-        ("Ardere arhive 22 dec. (8 jud.)", "p_rank = 0,57 (nul)", MUTED),
+        ("Ardere arhive 22 dec. (8 jud.)", "p_mean = 0,48 / p_rank = 0,56", MUTED),
         ("Transilvania vs. Moldova / 100 DSS", "13,63 vs. 0,64 (21,3×)", OXFORD),
     ]
     ky = ly + 42

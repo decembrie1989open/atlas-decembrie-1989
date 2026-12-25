@@ -28,7 +28,7 @@ Acest studiu testează **unsprezece ipoteze verificabile și infirmabile** pe un
 
 #### II. „Cele două revoluții decuplate” și Legea Nodurilor Militare MApN ([HIP-018](ipoteze/HIP-018-cele-doua-revolutii-decuplate-16-21-vs-22-27dec.md) + [HIP-016](ipoteze/HIP-016-paradoxul-moldovei-frontiera-urss-si-nodurile-militare.md))
 - Corelația liniară provincială între Faza 1 (`16–21 dec.`) și Faza 2 (`22–27 dec.`) este aproape nulă (`Pearson r = 0,126`, `R² = 1,6%`, `100%` surse non-SRI): **`34` de județe cu zero morți în F1 produc `58,2%` (`217/373`) din morții provinciali ai F2**.
-- **Nodurile militare majore MApN (`18` județe)** concentrează **`93,0%` (`347/373`) din morții provinciei** (`p = 0,0001`; `88,1%` fără Sibiu & Brașov), în timp ce efectivele DSS județene explică sub `10%` (`R² = 9,8%`), iar arderea arhivelor pe `22 dec.` (`8` județe) nu se corelează cu luptele (`p = 0,57`).
+- **Nodurile militare majore MApN (`18` județe)** concentrează **`93,0%` (`347/373`) din morții provinciei** (`p = 0,0001`; `88,1%` fără Sibiu & Brașov), în timp ce efectivele DSS județene explică sub `10%` (`R² = 9,8%`), iar arderea arhivelor pe `22 dec.` (`8` județe) nu se corelează cu luptele (`p_mean = 0,48; p_rank = 0,56`).
 
 ![Figura 2A — Cele două revoluții decuplate](figuri/fig3_doua_revolutii_decuplate_hip018.png)
 ![Figura 2B — Harta celor 42 de județe și Legea Nodurilor Militare](figuri/fig1_harta_romania_hip016.png)
@@ -87,7 +87,7 @@ Acest studiu testează **unsprezece ipoteze verificabile și infirmabile** pe un
 #### IX. Asincronia de `29–58` ore și efectul conjugat întuneric–TVR ([HIP-028](ipoteze/HIP-028-asincronia-declansarii-focului-si-comutatorul-intunericului.md))
 - Debutul focului terestru F2 în cele `14` orașe datate documentar se dispersează pe **`28,75 – 57,75` ore** (`Sibiu 22 dec. 12:15` → `Brăila 23 dec. 17:00` → `Caransebeș 24/25 dec.`), cu zero undă geografică (`ρ = −0,175` față de București), dar concentrare nocturnă suprapusă cu valul TVR: **`13/14 (92,9%)` după apus (`p_2s = 0,0237`, `p_1s = 0,0139`; sensibilitate `N=12`: `p_1s = 0,0307`)** și scântei accidentale documentate la Arad (`23:00`) și Brașov (`02:30`).
 
-#### X. Semnătura balistică a războiului fără inamic ([HIP-029](ipoteze/HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md))
+#### X. Semnătura balistică a războiului fără adversar organizat ([HIP-029](ipoteze/HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md))
 - Triadǎ diagnostică: **`~12.600.000` cartușe** + `53` rachete AA + `78` ieșiri aeriene → **`14.617` cartușe/mort F2** (`~10.417`/mort la Otopeni, `4.535` la Brașov, `6/40.940` la Cluj-Napoca GP → `0` morți), rată de conversie **`0 / >1.000` teroriști dovediți (`0,00%`)** și **`0` simulatoare de foc prezentate fizic** după `30` de ani (singurele structuri dotate în 1989 erau cele `4` batalioane MApN, nu DSS).
 
 #### XI. Orbirea cibernetică live a dictaturii (`1–19 dec.`) și dublul control negativ ([HIP-023](ipoteze/HIP-023-dubla-contabilitate-colaps-energetic-alimentar-vol9-11.md) + [HIP-024](ipoteze/HIP-024-revolta-invizibila-ardere-arhive-contraspionaj-vol10-12-13.md))

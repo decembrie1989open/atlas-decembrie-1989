@@ -1,4 +1,4 @@
-# HIP-029: Semnătura balistică a unui război fără inamic — 14.617 cartușe per mort (12,6 milioane trase), 0,00% conversie a celor >1.000 de arestați și paradoxul fizic al simulatoarelor
+# HIP-029: Semnătura balistică a unui război fără adversar organizat — 14.617 cartușe per mort (12,6 milioane trase), 0,00% conversie a celor >1.000 de arestați și paradoxul fizic al simulatoarelor
 
 - **Status:** `candidat_nou` (Working Paper v3.1 — Pilonul III, Ipoteza X · `Test C`, reproductibil prin `scripturi/analyze_pillar2_pillar3.py`)
 - **Pilon / Modul:** Audit Computațional Transversal — Consum de muniție, balistică comparată și rata de conversie a suspecților
