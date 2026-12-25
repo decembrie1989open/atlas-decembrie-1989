@@ -1,6 +1,6 @@
 # Unsprezece ipoteze structurale și computaționale despre Decembrie 1989 (+ Modulul București): mecanica violenței, arhivele T0–T3, justiția și auditul transversal al corpusului
 
-**Working Paper v3.1 (Open Research — 25 decembrie 2026) | Autor: Inițiativa de Cercetare Deschisă „Decembrie 1989” | Concept DOI: `10.5281/zenodo.25481446`**  
+**Working Paper v3.1 (25 decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv & 38 texte oficiale (`.txt`):** `decembrie1989open.github.io/atlas-decembrie-1989` | **Modul București:** `.../bucuresti.html` | **Contact:** `decembrie1989.open@gmail.com`  
 **Corpus auditat (`CC BY 4.0` / `MIT`):** `1.203.350` cuvinte / `1.221.222` token-uri (`42` surse publice, **`74,2%` non-SRI** + `13/13` vol. SRI) | **`160` ancore verbatim publice (`18` fișe `HIP`, `80,6%` non-SRI, `0` erori)** | `11` planșe editoriale `300 DPI` | `2` scripturi deterministe publice (Pilonii I–III) + `5` teste de sensibilitate + control `N = 41`
 

@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481446.svg)](https://doi.org/10.5281/zenodo.25481446)
 
-> **Inițiativa de Cercetare Deschisă „Decembrie 1989”** — proiect independent, non-partizan, open-data și open-code.  
+> **Decembrie 1989 · Open Data** — proiect independent de analiză de text și date publice (open-data și open-code).  
 > **DOI permanent (Zenodo / CERN):** [https://doi.org/10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)  
 > **Site interactiv (11 ipoteze în 3 piloni, 11 planșe 300 DPI, 42 județe, diagrame corpus & metodologie):** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)  
 > **Modul Special — Anatomia Bucureștiului (`480` morți, `31` obiective MApN, curba TVR):** [decembrie1989open.github.io/atlas-decembrie-1989/bucuresti.html](https://decembrie1989open.github.io/atlas-decembrie-1989/bucuresti.html)  

@@ -1,12 +1,12 @@
-DUAL LICENSE — Inițiativa de Cercetare Deschisă „Decembrie 1989”
+DUAL LICENSE — Decembrie 1989 · Open Data
 
 1. TEXT, DATE ȘI FIGURI (`working-paper/`, `figuri/`, `date/dataset_42_judete_1989.csv`, `ipoteze/`, `extractii/`):
    Creative Commons Attribution 4.0 International (CC BY 4.0)
    https://creativecommons.org/licenses/by/4.0/
 
-   Puteți copia, redistribui, republica în presă și adapta materialele (inclusiv cele 8 planșe la 300 DPI),
+   Puteți copia, redistribui, republica în presă și adapta materialele (inclusiv cele 11 planșe la 300 DPI),
    cu condiția menționării sursei:
-   „Inițiativa de Cercetare Deschisă «Decembrie 1989» — Working Paper v2.0 (CC BY 4.0)”.
+   „Decembrie 1989 · Open Data — Working Paper v3.1 (CC BY 4.0)”.
 
    Notă privind geometria hărții (`date/rou_adm1.geojson`):
    geoBoundaries Global Administrative Database — Romania ADM1 (William & Mary geoLab), licență CC BY 4.0.
@@ -14,7 +14,7 @@ DUAL LICENSE — Inițiativa de Cercetare Deschisă „Decembrie 1989”
 2. COD SURSĂ PYTHON (`scripturi/`):
    MIT License
 
-   Copyright (c) 2026 Inițiativa de Cercetare Deschisă „Decembrie 1989”
+   Copyright (c) 2026 Decembrie 1989 · Open Data
 
    Permission is hereby granted, free of charge, to any person obtaining a copy
    of this software and associated documentation files (the "Software"), to deal

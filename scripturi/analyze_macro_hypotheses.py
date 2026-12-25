@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Analiză cantitativă transversală pe cele 41 de județe + Municipiul București (Decembrie 1989).
-Working Paper v1.0 — Inițiativa de Cercetare Deschisă „Decembrie 1989” (Licență MIT).
+Working Paper v3.1 — Decembrie 1989 · Open Data (Licență MIT).
 
 Testează statistic 4 macro-ipoteze structurale + 5 teste de robustețe/sensibilitate pe date verificate:
   - Morți și răniți post-22 dec. pe județe: Rechizitoriul Parchetului Militar 2019 (L2557–L2570, 853 morți / 2.157 răniți)

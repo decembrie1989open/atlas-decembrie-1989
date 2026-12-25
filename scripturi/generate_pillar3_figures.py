@@ -103,7 +103,7 @@ def header(d, W, kicker, title, subtitle):
 def footer(d, W, H, note):
     line(d, M, H - 36, W - M, H - 36, RULE, 1.0)
     txt(d, M, H - 24, note, FI(10.2), MUTED)
-    txt(d, W - M, H - 24, "Inițiativa „Decembrie 1989” · Working Paper v3.1", FMR(9.6), MUTED, anchor="ra")
+    txt(d, W - M, H - 24, "Decembrie 1989 · Open Data · Working Paper v3.1", FMR(9.6), MUTED, anchor="ra")
 
 
 # ==============================================================================

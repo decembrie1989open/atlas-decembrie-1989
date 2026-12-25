@@ -200,7 +200,7 @@ def editorial_footer(d, W, H, source_text):
     fy = H - 44
     line(d, M, fy, W - M, fy, color=RULE, width=1.0)
     txt(d, M, fy + 13, source_text, FR(12.5), MUTED)
-    txt(d, W - M, fy + 12, "Inițiativa „Decembrie 1989” · Working Paper v3.1", FSI(13.0), MUTED, anchor="rt")
+    txt(d, W - M, fy + 12, "Decembrie 1989 · Open Data · Working Paper v3.1", FSI(13.0), MUTED, anchor="rt")
 
 
 def finish_canvas(img, out_path):
