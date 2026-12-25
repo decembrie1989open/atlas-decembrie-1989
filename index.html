@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Working Paper v2.0: Șase ipoteze structurale și de audit computațional despre Decembrie 1989 (2 piloni) — 42 surse publice (1,2M cuvinte, 74,2% non-SRI), 38 texte oficiale și cod Python reproductibil."/>
+<meta name="description" content="Working Paper v3.1: Unsprezece ipoteze structurale și computaționale despre Decembrie 1989 (3 piloni + Modulul București) — 42 surse publice (1,2M cuvinte, 74,2% non-SRI), 38 texte oficiale, 160 ancore verbatim (0 erori) și cod Python reproductibil."/>
 <meta name="author" content="Inițiativa de Cercetare Deschisă Decembrie 1989"/>
-<meta property="og:title" content="Atlasul cantitativ și de audit computațional al Decembrie 1989 — Working Paper v2.0"/>
-<meta property="og:description" content="Șase ipoteze testabile în doi piloni (92,0% ancore publice non-SRI, 8 planșe 300 DPI, 38 texte oficiale, 42 județe și audit verbatim reproductibil)."/>
+<meta property="og:title" content="Atlasul cantitativ și computațional al Decembrie 1989 — Working Paper v3.1"/>
+<meta property="og:description" content="Unsprezece ipoteze testabile în trei piloni + Modulul București (80,6% ancore publice non-SRI, 11 planșe 300 DPI, 38 texte oficiale, 42 județe și scripturi reproductibile Pilonii I–III)."/>
 <meta property="og:image" content="https://decembrie1989open.github.io/atlas-decembrie-1989/figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png"/>
 <meta property="og:type" content="article"/>
-<title>Atlasul Decembrie 1989 — Working Paper v2.0 (6 ipoteze în 2 piloni)</title>
+<title>Atlasul Decembrie 1989 — Working Paper v3.1 (11 ipoteze în 3 piloni)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
@@ -207,23 +207,24 @@ header.hero h1 {
 .hero-lead strong { color: var(--ink); font-weight: 600; }
 .pillar-preview {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 24px;
   padding: 13px 0;
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
 }
-.pp-col { font-size: 12.8px; color: var(--ink-2); line-height: 1.5; }
+.pp-col { font-size: 12.5px; color: var(--ink-2); line-height: 1.48; }
 .pp-col strong {
   display: block;
-  font-size: 10.8px;
-  letter-spacing: 0.1em;
+  font-size: 10.6px;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--oxford);
   margin-bottom: 3px;
 }
-.pp-col.p2 strong { color: var(--burgundy); }
+.pp-col.p2 strong { color: var(--forest); }
+.pp-col.p3 strong { color: var(--petrol); }
 .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn {
   display: inline-flex;
@@ -379,10 +380,10 @@ header.hero h1 {
   display: flex;
   flex-direction: column;
 }
-.tldr-step.s1 { border-top-color: var(--forest); }
-.tldr-step.s2 { border-top-color: var(--burgundy); }
+.tldr-step.s1 { border-top-color: var(--burgundy); }
+.tldr-step.s2 { border-top-color: var(--forest); }
 .tldr-step.s3 { border-top-color: var(--oxford); }
-.tldr-step.s4 { border-top-color: var(--ochre); }
+.tldr-step.s4 { border-top-color: var(--petrol); }
 .tldr-num {
   font-family: "JetBrains Mono", monospace;
   font-size: 10.6px;
@@ -466,6 +467,7 @@ header.hero h1 {
   border-bottom: 2px solid var(--burgundy);
 }
 .pillar-banner.p2 { background: #1D2B3D; border-bottom-color: var(--forest); }
+.pillar-banner.p3 { background: #14363E; border-bottom-color: var(--petrol); }
 .pillar-banner h2 {
   margin: 0;
   font-family: "Newsreader", Georgia, serif;
@@ -509,6 +511,7 @@ section.band.alt { background: var(--paper); }
   margin-bottom: 6px;
 }
 .kicker.forest { color: var(--forest); }
+.kicker.petrol { color: var(--petrol); }
 section.band h2 {
   margin: 0;
   font-size: clamp(22px, 2.2vw, 33px);
@@ -593,6 +596,31 @@ figcaption strong { color: var(--ink); font-weight: 600; }
   border-bottom: 1px solid var(--rule);
 }
 
+/* Accessible Plain-Language Intro Box (PE SCURT) */
+.hip-tldr {
+  margin: 0 0 16px;
+  padding: 13px 17px;
+  background: #F3F6FA;
+  border: 1px solid #D1DCE8;
+  border-left: 3px solid var(--oxford);
+  font-size: 13.4px;
+  line-height: 1.54;
+  color: var(--ink-2);
+}
+.hip-tldr-head {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.2px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--oxford);
+  margin-bottom: 6px;
+}
+.hip-tldr p { margin: 0 0 5px; }
+.hip-tldr p:last-child { margin-bottom: 0; }
+.hip-tldr strong { color: var(--ink); font-weight: 600; }
+
 /* Thesis & Findings */
 .thesis-quote {
   margin: 0 0 20px;
@@ -605,6 +633,7 @@ figcaption strong { color: var(--ink); font-weight: 600; }
   color: var(--ink);
 }
 .thesis-quote.p2 { border-left-color: var(--forest); }
+.thesis-quote.p3 { border-left-color: var(--petrol); }
 .thesis-label {
   display: block;
   font-family: "Inter", sans-serif;
@@ -616,6 +645,7 @@ figcaption strong { color: var(--ink); font-weight: 600; }
   margin-bottom: 5px;
 }
 .thesis-quote.p2 .thesis-label { color: var(--forest); }
+.thesis-quote.p3 .thesis-label { color: var(--petrol); }
 .finding-list {
   list-style: none;
   margin: 0 0 18px;
@@ -965,23 +995,20 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
   <div class="nav-wrap">
     <a class="brand" href="#">
       <span class="brand-title">Atlas Decembrie 1989</span>
-      <span class="brand-ver">Working Paper v2.1</span>
+      <span class="brand-ver">Working Paper v3.1</span>
     </a>
     <div class="nav-links">
-      <a href="#sinteza">Rezumat</a>
-      <a href="#hip-019">I. Pacea</a>
-      <a href="#hip-018">II. 2 Revoluții</a>
-      <a href="#hip-017">III. 23 Dec.</a>
-      <a href="#hip-012">IV. Pista URSS</a>
-      <a href="#hip-011">V. Matematic &amp; CEDO</a>
-      <a href="#hip-003">VI. NLP „Terorist”</a>
+      <a href="#sinteza">Sinteză</a>
+      <a href="#hip-019">I–III · Pilon I</a>
+      <a href="#hip-012">IV–VI · Pilon II</a>
+      <a href="#hip-027" style="color:var(--petrol); font-weight:600;">VII–XI · Pilon III</a>
       <a href="bucuresti.html" style="color:var(--burgundy); font-weight:600;">București (480)</a>
       <a href="#explorer">Date 42 jud.</a>
       <a href="#metodologie">Metodologie</a>
       <a href="#presa">Citare</a>
-      <a class="nav-cta" href="working-paper/atlas-decembrie-1989-working-paper-v2.pdf" target="_blank">
+      <a class="nav-cta" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">
         <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        PDF v2.1 (16 p.)
+        PDF v3.1 (21 p.)
       </a>
     </div>
   </div>
@@ -993,28 +1020,35 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       <div class="hero-meta">
         <span>Inițiativa de Cercetare Deschisă „Decembrie 1989”</span>
         <span class="sep">/</span>
-        <span>22 decembrie 2026</span>
+        <span>25 decembrie 2026</span>
         <span class="sep">/</span>
         <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank">DOI: 10.5281/zenodo.25481446 &#8599;</a>
       </div>
-      <h1 class="serif">Șase ipoteze structurale și de audit computațional despre Decembrie 1989</h1>
+      <h1 class="serif">Unsprezece ipoteze structurale și computaționale despre Decembrie 1989</h1>
       <p class="hero-lead">
-        O investigație cantitativă, arhivistică și lingvistică deschisă pe toate cele <strong>42 de unități teritoriale</strong> și pe un corpus auditat de <strong>1.203.350 de cuvinte</strong>: <strong>74,2% surse independente de SRI</strong> (Rechizitoriul Parchetului Militar 2019, Raportul Comisiei Senatoriale 1994, 6 hotărâri CEDO, Curtea Supremă 1999, stenogramele Malta și MAE URSS), încrucișate cu toate cele <strong>13/13 volume SRI Fond 11408</strong>.
+        O investigație cantitativă, arhivistică și computațională deschisă pe toate cele <strong>42 de unități teritoriale</strong> și pe un corpus auditat de <strong>1.203.350 de cuvinte / 1.221.222 token-uri</strong>: <strong>74,2% surse independente de SRI</strong> (Rechizitoriul Parchetului Militar 2019, Raportul Comisiei Senatoriale 1994, Raportul Tismăneanu 2006, 6 hotărâri CEDO, Curtea Supremă 1999, stenogramele Malta și MAE URSS), încrucișate cu toate cele <strong>13/13 volume SRI Fond 11408</strong>.
       </p>
       <div class="pillar-preview">
         <div class="pp-col">
-          <strong>Pilonul I · Mecanica violenței și a păcii (I–III)</strong>
-          Anatomia păcii (perechi-oglindă C1–C4), cele două revoluții decuplate + nodurile MApN, orbirea din 23 dec. și infirmarea monopolului Almaz-2.
+          <strong>Pilonul I · Mecanica violenței (I–III)</strong>
+          Anatomia păcii (C1–C4), cele două revoluții decuplate + nodurile MApN, orbirea din 23 dec. și infirmarea monopolului Almaz-2.
         </div>
         <div class="pp-col p2">
-          <strong>Pilonul II · Audit computațional 100% non-SRI (IV–VI)</strong>
-          Demontarea pe 4 niveluri a pistei sovietice (Malta = 0 mențiuni), 4 erori aritmetice oficiale + 126 NUP CEDO, audit NLP „terorist” (20 dec.).
+          <strong>Pilonul II · Audit non-SRI (IV–VI)</strong>
+          Pista sovietică pe 4 niveluri (Malta = 0), 4 erori aritmetice + 126 NUP CEDO, audit NLP „terorist” (20 dec.).
+        </div>
+        <div class="pp-col p3">
+          <strong>Pilonul III · Transversal v3.1 (VII–XI)</strong>
+          Arborele copierii (p_cond = 1/432), selecție biologică (ρ = +0,04 / +0,17), asincronie 29–58h, 14.617 cartușe/mort &amp; orbirea live T0.
         </div>
       </div>
       <div class="cta-row">
-        <a class="btn btn-primary" href="working-paper/atlas-decembrie-1989-working-paper-v2.pdf" target="_blank">
+        <a class="btn btn-primary" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">
           <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Descarcă Working Paper v2.1 (PDF, 16 pag.)
+          Descarcă Working Paper v3.1 (PDF, 21 pag.)
+        </a>
+        <a class="btn" href="#hip-027" style="border-color:var(--petrol); color:var(--petrol);">
+          Pilonul III (nou în v3.1) &#8595;
         </a>
         <a class="btn" href="bucuresti.html" style="border-color:var(--burgundy); color:var(--burgundy);">
           <svg class="ico" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1022,15 +1056,11 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
         </a>
         <a class="btn" href="#explorer">
           <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-          Tabelul celor 42 județe
+          Tabel 42 județe
         </a>
         <a class="btn" href="https://github.com/decembrie1989open/atlas-decembrie-1989/tree/main/texte" target="_blank">
           <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           38 texte oficiale (.txt)
-        </a>
-        <a class="btn" href="date/dataset_42_judete_1989.csv" download>
-          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Date CSV
         </a>
       </div>
     </div>
@@ -1046,6 +1076,8 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
           <button class="plate-tab" onclick="setHeroPlate(4, this)">IV · URSS</button>
           <button class="plate-tab" onclick="setHeroPlate(5, this)">V · CEDO</button>
           <button class="plate-tab" onclick="setHeroPlate(6, this)">VI · NLP</button>
+          <button class="plate-tab" onclick="setHeroPlate(7, this)" style="color:var(--petrol);">VII–VIII · Copiere</button>
+          <button class="plate-tab" onclick="setHeroPlate(8, this)" style="color:var(--petrol);">IX–XI · Balistică</button>
         </div>
         <button class="plate-zoom" onclick="openLightboxByIdx(heroPlateIdx)">
           <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
@@ -1059,70 +1091,70 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
 <div class="ledger-band">
   <div class="ledger-grid">
     <div class="ledger-cell">
-      <div class="ledger-val">1.203.350</div>
-      <div class="ledger-label">cuvinte din <strong>42 de surse publice</strong> (74,2% non-SRI; 38 texte oficiale incluse integral)</div>
-    </div>
-    <div class="ledger-cell">
-      <div class="ledger-val forest">92,0%</div>
-      <div class="ledger-label">din ancorele verbatim ale <strong>Working Paper v2.0</strong> (69/75) provin din <strong>surse non-SRI</strong> (0 erori)</div>
+      <div class="ledger-val">1.221.222</div>
+      <div class="ledger-label">token-uri din <strong>42 surse publice</strong> (74,2% non-SRI; 160 ancore verbatim pe 18 fișe, <strong>0 erori</strong>)</div>
     </div>
     <div class="ledger-cell">
       <div class="ledger-val accent">72,0%</div>
       <div class="ledger-label">din morții României (614/853) în <strong>cele 5 zone cu arme pe buletin</strong>; 93,0% în noduri MApN</div>
     </div>
     <div class="ledger-cell">
-      <div class="ledger-val">0 / 0</div>
-      <div class="ledger-label">apariții <strong>Ceausescu / Bucharest</strong> la Malta (86k car.) și <strong>0× „terorist”</strong> în teleconferința 20 dec.</div>
+      <div class="ledger-val" style="color:var(--petrol);">2.451 cuv.</div>
+      <div class="ledger-label">copiate <strong>Senat → Parchet 2019</strong> + 4 inversiuni identice pe 14 orașe (<strong>p_cond = 1/432</strong>)</div>
     </div>
     <div class="ledger-cell">
-      <div class="ledger-val accent">126 NUP</div>
-      <div class="ledger-label">ordonanțe de clasare sincronizate (1992–1996) în <strong>6 hotărâri CEDO</strong> · 0,35% muniție M.I. Brașov</div>
+      <div class="ledger-val accent">14.617</div>
+      <div class="ledger-label">cartușe trase per mort F2 (12,6 mil. total) · <strong>0 / &gt;1.000 teroriști dovediți</strong> · 0 simulatoare</div>
+    </div>
+    <div class="ledger-cell">
+      <div class="ledger-val forest">13 / 14</div>
+      <div class="ledger-label">orașe cu debut după apus (<strong>p_2s = 0,0237</strong>) · <strong>126 NUP CEDO</strong> · +780 MW fictivi live pe ecrane T0</div>
     </div>
   </div>
 </div>
 
 <!-- EDITORIAL EXECUTIVE SUMMARY -->
-<section id="sinteza" class="tldr-band" aria-label="Rezumat executiv — Sinteza studiului">
+<section id="sinteza" class="tldr-band" aria-label="Sinteza studiului">
   <div class="tldr-box">
     <div class="tldr-head">
       <div>
-        <div class="kicker" style="margin-bottom:2px;">Rezumat executiv &nbsp;·&nbsp; Sinteza studiului</div>
-        <h2>Structura violenței, factorii de stabilitate și limitele anchetelor (22–27 decembrie 1989)</h2>
+        <div class="kicker" style="margin-bottom:2px;">Sinteza studiului</div>
+        <h2>Trei piloni și Modulul București: structura rezultatelor (Working Paper v3.1)</h2>
       </div>
       <a class="band-link" href="#hip-019">Consultă datele și dovezile &#8595;</a>
     </div>
     <p class="tldr-lead">
-      Între 22 și 27 decembrie 1989, după plecarea lui Nicolae Ceaușescu din București, au decedat <strong>853 de persoane</strong> și au fost rănite peste <strong>2.100</strong> — de peste cinci ori mai mult decât în zilele protestelor împotriva regimului (16–21 decembrie). Coroborarea sistematică a peste 1,2 milioane de cuvinte din 42 de surse publice (documente românești oficiale, hotărâri ale Curții Europene a Drepturilor Omului și arhive declasificate din SUA și URSS) conduce la patru constatări principale, deschise verificării independente:
+      Între 22 și 27 decembrie 1989, după plecarea lui Nicolae Ceaușescu, au decedat <strong>853 de persoane</strong> și au fost rănite peste <strong>2.100</strong> — de peste cinci ori mai mult decât în zilele protestelor împotriva regimului (16–21 dec.). Analiza a peste 1,2 milioane de cuvinte din 42 de surse publice (documente oficiale românești, hotărâri CEDO și arhive declasificate din SUA și URSS) este organizată pe patru axe:
     </p>
     <div class="tldr-grid">
       <div class="tldr-step s1">
-        <span class="tldr-num">01 · Ipoteze neconfirmate</span>
-        <h3>Intervenția externă și teza unei rețele județene omogene a Securității</h3>
-        <p>Stenograma declasificată a summitului de la Malta nu îl menționează pe Ceaușescu, iar documentele Ministerului de Externe sovietic consemnează refuzul Moscovei de a interveni militar la 24 decembrie; în plan teritorial, cele șapte județe de la frontiera cu URSS au înregistrat împreună doar <strong>3 decese</strong>. De asemenea, dimensiunea aparatului teritorial al Securității nu explică distribuția victimelor: șase județe cu aproape o mie de cadre (Prahova, Bihor, Iași, Bacău, Argeș, Suceava) au cumulat tot <strong>3 decese</strong>.</p>
-        <a class="tldr-jump" href="#hip-012">Ipotezele II și IV &#8594;</a>
+        <span class="tldr-num">Pilonul I · Ipotezele I–III</span>
+        <h3>Mecanica violenței și condițiile locale ale păcii</h3>
+        <p>Violențele post-22 dec. nu au urmat nici harta protestelor anterioare, nici efectivele Securității județene (6 județe cu aproape 1.000 de cadre au avut împreună 3 morți), ci <strong>marile garnizoane militare</strong> (93% din morții provinciei). Tăierea telefoanelor speciale la <strong>23 dec.</strong> a blocat verificările dintre unități și a amplificat alarmele TV și țintele radar (inexplicabile doar prin Almaz-2). Comparația orașelor vecine (<em>Galați 2 vs. Brăila 35</em>; <em>Prahova 0 vs. Brașov 68</em>) izolează 4 reguli locale: cele 5 zone unde s-au dat arme civililor concentrează <strong>72%</strong> din morții țării.</p>
+        <a class="tldr-jump" href="#hip-019">Explorează Pilonul I &#8594;</a>
       </div>
       <div class="tldr-step s2">
-        <span class="tldr-num">02 · Dinamica violenței</span>
-        <h3>Decuplarea geografică, întreruperea comunicațiilor și focul fratricid</h3>
-        <p>Violențele de după 22 decembrie nu au urmat geografia revoltei inițiale (Timișoara și Cluj-Napoca s-au stabilizat rapid), ci s-au concentrat în marile garnizoane militare rămase calme până la acea dată (Brașov, Brăila, Buzău, Sibiu). Întreruperea liniilor telefonice guvernamentale la <strong>23 decembrie</strong> a blocat verificarea orizontală între unități; în acest context, alarmele difuzate la televiziune, țintele false de pe radare și un număr restrâns de incidente armate rămase neelucidate au generat episoade extinse de foc fratricid.</p>
-        <a class="tldr-jump" href="#hip-017">Ipotezele II și III &#8594;</a>
+        <span class="tldr-num">Pilonul II · Ipotezele IV–VI (non-SRI)</span>
+        <h3>Arhive externe, erori în bilanțuri și blocajul CEDO</h3>
+        <p>Stenograma de la Malta nu îl menționează pe Ceaușescu, arhivele MAE sovietic consemnează refuzul Moscovei de a interveni la 24 dec., iar cele 7 județe de la granița cu URSS au avut împreună doar <strong>3 morți</strong>. Actele oficiale (1989–2019) conțin erori aritmetice și cronologice documentate (inclusiv despre cuvântul „terorist” în 20 dec.), iar hotărârile CEDO arată că subordonarea procurorilor militari față de MApN (1990–2004) a dus la clasarea sincronă a <strong>126 de dosare</strong> și la interzicerea autopsiilor la Brașov.</p>
+        <a class="tldr-jump" href="#hip-012">Explorează Pilonul II &#8594;</a>
       </div>
       <div class="tldr-step s3">
-        <span class="tldr-num">03 · Factorii de stabilitate</span>
-        <h3>Patru condiții instituționale locale care au limitat pierderile</h3>
-        <p>Compararea unor orașe apropiate geografic, expuse acelorași transmisii TV și cu efective comparabile ale Securității (<em>Galați 2 decese față de Brăila 35</em>; <em>Prahova 0 față de Brașov 68</em>; <em>Cluj-Napoca 0 față de Turda 12–13</em>), evidențiază rolul a patru factori locali: <strong>unitatea de comandă militară, nedistribuirea de armament civililor, evidența transparentă a cadrelor Securității și disciplina de verificare înaintea deschiderii focului</strong>. Aproximativ <strong>72%</strong> dintre decese s-au produs în cele cinci zone unde s-a distribuit armament populației civile.</p>
-        <a class="tldr-jump" href="#hip-019">Ipoteza I &#8594;</a>
+        <span class="tldr-num">Modul Special · HIP-020</span>
+        <h3>Anatomia Bucureștiului: 480 de morți (56,3% din țară)</h3>
+        <p>Întrucât Capitala și Ilfovul concentrează peste jumătate din victimele perioadei 22–27 decembrie, ele fac obiectul unei analize dedicate: masarea a <strong>11.032 de militari și 274 de blindate</strong> din 15 garnizoane în patru zone înguste, tripla ambuscadă fratricidă de la MApN, Otopeni (48 morți) și dinamica zilnică de la Televiziune, unde rănirile scăzuseră deja cu <strong>89,2%</strong> pe 24 decembrie — cu o zi înainte de execuția de la Târgoviște.</p>
+        <a class="tldr-jump" href="bucuresti.html" style="color:var(--burgundy); font-weight:600;">Deschide Modulul București &#8594;</a>
       </div>
       <div class="tldr-step s4">
-        <span class="tldr-num">04 · Documente și justiție</span>
-        <h3>Inconsistențe în actele oficiale și cauze instituționale ale blocajului judiciar</h3>
-        <p>Hotărârile definitive ale Curții Europene a Drepturilor Omului rețin că, între 1990 și 2004, procurorii militari au fost subordonați ierarhic Ministerului Apărării — instituția cu cel mai mare consum de muniție —, perioadă în care <strong>126 de dosare</strong> au fost clasate sincron, iar la Brașov s-a consemnat inclusiv ordinul de neefectuare a autopsiilor. În paralel, verificarea internă a documentelor oficiale (1989–2019) semnalează erori aritmetice și neconcordanțe cronologice documentate, inclusiv în Rechizitoriul din 2019.</p>
-        <a class="tldr-jump" href="#hip-011">Ipotezele V și VI &#8594;</a>
+        <span class="tldr-num">Pilonul III · Ipotezele VII–XI</span>
+        <h3>Descoperiri computaționale transversale pe întreg corpusul</h3>
+        <p>Testele deterministe pe toate cele 42 de documente arată că arhivele statului nu sunt martori independenți (Rechizitoriul 2019 moștenește <strong>2.451 cuvinte</strong> și 4 inversiuni identice pe 14 orașe din Senat 1994, <code>p_cond = 1/432</code>; Raportul Tismăneanu e izolat textual), că selecția biologică remodelează lista inculpaților, că focul a debutat asincron pe 29–58h aproape numai noaptea (13/14), că <strong>12,6 mil. cartușe</strong> au produs <strong>0 teroriști dovediți</strong>, iar în 4–19 dec. ecranele Guvernului erau falsificate live pentru a ascunde colapsul energetic.</p>
+        <a class="tldr-jump" href="#hip-027" style="color:var(--petrol); font-weight:600;">Explorează Pilonul III &#8594;</a>
       </div>
     </div>
     <div class="tldr-foot" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
-      <div style="flex:1 1 520px;"><strong>Notă privind Municipiul București și județul Ilfov:</strong> Întrucât Capitala și Ilfovul concentrează peste jumătate dintre victimele perioadei 22–27 decembrie (<strong>480 de decese</strong>), analiza detaliată a dispozitivului militar (peste 11.000 de militari și 274 de blindate), a principalelor focare (MApN, Otopeni, Televiziune, Piața Palatului) și a dinamicii zilnice a pierderilor face obiectul unui modul dedicat.</div>
-      <a class="band-link" href="bucuresti.html" style="border-color:var(--burgundy); color:var(--burgundy); font-weight:600;">Deschide Modulul București &#8594;</a>
+      <div style="flex:1 1 560px;"><strong>Verificare independentă:</strong> Fiecare ipoteză din cei trei piloni și din Modulul București este însoțită de o sinteză scurtă, de sursele primare ancorate la linie (<strong>160 ancore verbatim, 0 erori</strong>), de scripturi Python reproductibile și de criteriul concret care o poate infirma.</div>
+      <a class="band-link" href="#metodologie">Metodologie &amp; reproducere &#8595;</a>
     </div>
   </div>
 </section>
@@ -1134,7 +1166,7 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
         <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
         Statutul studiului
       </h3>
-      <p>Document de lucru deschis spre <strong>verificare independentă și testare critică</strong>. Fiecare dintre cele 6 ipoteze indică explicit proba concretă care o poate infirma; cele 38 texte oficiale, 11 fișe detaliate și scripturile sunt deschise (CC BY 4.0 / MIT).</p>
+      <p>Document de lucru deschis spre <strong>verificare independentă și evaluare critică de către istorici specialiști</strong>. Fiecare dintre cele 11 ipoteze (3 piloni + Modulul București) indică explicit proba concretă care o poate infirma; cele 38 texte oficiale, 18 fișe detaliate (160 ancore verbatim, 0 erori) și scripturile sunt deschise (CC BY 4.0 / MIT).</p>
     </div>
     <div class="note-col">
       <h3>
@@ -1184,6 +1216,12 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       </figure>
     </div>
     <div class="spread-copy">
+      <div class="hip-tldr">
+        <span class="hip-tldr-head">Pe scurt</span>
+        <p><strong>Ce s-a observat:</strong> Orașe vecine, expuse la aceeași televiziune și cu efective comparabile ale Securității, au avut fie zeci de morți, fie aproape zero.</p>
+        <p><strong>Cum s-a ajuns aici:</strong> Comparând direct orașele pașnice cu vecinii lor sângeroși în arhivele parlamentare, CEDO și SRI.</p>
+        <p><strong>Cum s-a probat:</strong> Perechi-oglindă care izolează 4 reguli locale (mai ales neînarmarea civililor) și test statistic pe toate județele.</p>
+      </div>
       <blockquote class="thesis-quote">
         <span class="thesis-label">Enunț testabil · HIP-019</span>
         Întoarcerea întrebării de la <em>„Cine a tras?”</em> la <strong>„De ce nu s-au ucis între ei în jumătatea pașnică a României?”</strong> prin experimente naturale pe orașe vecine (20–60 km) izolează <strong>patru comutatoare binare locale</strong>: <strong>C1</strong> comandă militară unică MApN, <strong>C2</strong> zero arme distribuite civililor pe buletin, <strong>C3</strong> contabilitate fizică transparentă a cadrelor DSS din dimineața de 22 dec. și <strong>C4</strong> verificare orizontală și disciplină de foc.
@@ -1230,6 +1268,12 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       </figure>
     </div>
     <div class="spread-copy">
+      <div class="hip-tldr">
+        <span class="hip-tldr-head">Pe scurt</span>
+        <p><strong>Ce s-a observat:</strong> Violențele de după 22 decembrie nu au urmat nici harta protestelor anterioare, nici dimensiunea Securității județene, ci harta marilor garnizoane ale Armatei.</p>
+        <p><strong>Cum s-a ajuns aici:</strong> Suprapunând pe cele 40 de județe provinciale victimele celor două faze, efectivele Securității și marile noduri militare.</p>
+        <p><strong>Cum s-a probat:</strong> Corelații matematice și 20.000 de simulări aleatorii pe calculator, verificate prin 5 teste de rezervă.</p>
+      </div>
       <blockquote class="thesis-quote">
         <span class="thesis-label">Enunț testabil · HIP-018 + HIP-016</span>
         Decembrie 1989 cuprinde <strong>două fenomene geografic și cauzal decuplate</strong> (<em>Faza 1</em>, 16–21 dec. vs. <em>Faza 2</em>, 22–27 dec.): în cele 40 de județe provinciale, corelația liniară este aproape nulă (<strong>Pearson r = 0,126, R² = 1,6%</strong>), iar <strong>34 de județe cu zero morți în Faza 1 au produs 58,2% (217/373) din morții provinciali ai Fazei 2</strong>. Harta post-22 dec. infirmă totodată teza că mărimea Securității județene a determinat violența (<strong>R² = 9,8%</strong>), factorul structural necesar fiind <strong>nodurile militare majore MApN</strong> (<strong>93,0% din morții provinciei, p = 0,0001</strong>; 88,1% chiar fără Sibiu și Brașov).
@@ -1272,6 +1316,12 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       </figure>
     </div>
     <div class="spread-copy">
+      <div class="hip-tldr">
+        <span class="hip-tldr-head">Pe scurt</span>
+        <p><strong>Ce s-a observat:</strong> Tăierea telefoanelor speciale la 23 decembrie a blocat verificările între unități, iar țintele false de pe radare nu pot fi atribuite exclusiv unui simulator intern al Armatei.</p>
+        <p><strong>Cum s-a ajuns aici:</strong> Încrucișând cronologia comunicațiilor cu documentarul tehnic al Armatei din 1994 și rapoartele piloților.</p>
+        <p><strong>Cum s-a probat:</strong> Verificare cronologică directă a întreruperilor de rețea și 5 anomalii tehnice consemnate oficial în zbor.</p>
+      </div>
       <blockquote class="thesis-quote">
         <span class="thesis-label">Enunț testabil · HIP-017 + HIP-007</span>
         Escaladarea din 23–25 dec. a fost catalizată de tăierea pe <strong>23 decembrie</strong> a legăturilor guvernamentale („S”, „T.O.”) și MI (Pintilie → Gușă + Stănculescu → Danci), producând un <strong>motor bistratificat</strong>. Concomitent, datele tehnice CAAT și Documentarul MApN <code>S2150/R/26.01.1994</code> (<strong>0% SRI</strong>) <strong>infirmă ambele teze de exclusivitate ale Rechizitoriului 2019</strong>: atât monopolul MApN asupra comunicațiilor încă din 22 dec., cât și reducerea diversiunii radioelectronice exclusiv la simularea internă <code>Almaz-2 / Vozduh</code>.
@@ -1321,6 +1371,12 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       </figure>
     </div>
     <div class="spread-copy">
+      <div class="hip-tldr">
+        <span class="hip-tldr-head">Pe scurt</span>
+        <p><strong>Ce s-a observat:</strong> Arhivele americane și sovietice nu arată niciun acord la Malta și nicio dorință a Moscovei de a interveni militar, iar cifra „turiștilor sovietici” a crescut fără acte de frontieră.</p>
+        <p><strong>Cum s-a ajuns aici:</strong> Citind în paralel stenograma Malta, jurnalul diplomatic sovietic din 24 dec., comunicatele de la București și harta victimelor de la graniță.</p>
+        <p><strong>Cum s-a probat:</strong> Căutare exhaustivă de cuvinte în textele originale (fără surse SRI) și test statistic pe județele de frontieră.</p>
+      </div>
       <blockquote class="thesis-quote p2">
         <span class="thesis-label">Enunț testabil · HIP-012 + HIP-010 + HIP-005</span>
         Încrucișarea a <strong>patru arhive independente (100% non-SRI)</strong> — stenograma integrală T0 de la Malta (86.013 car.), jurnalul T0 al adjunctului MAE URSS I.P. Aboimov (24 dec.), stenogramele românești T0 + Raportul Senatului și bilanțul 2019 — <strong>infirmă teza unei înțelegeri la Malta sau a unei intervenții coordonate de Kremlin</strong>, demonstrând o <strong>asimetrie severă</strong>: solicitări unilaterale pro-Moscova ale nucleului CFSN (22–23 dec.) vs. refuzul categoric al URSS (24 dec.), amplificate ulterior printr-o inflație în 4 trepte a „turiștilor” (0 → 40.000).
@@ -1363,6 +1419,12 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       </figure>
     </div>
     <div class="spread-copy">
+      <div class="hip-tldr">
+        <span class="hip-tldr-head">Pe scurt</span>
+        <p><strong>Ce s-a observat:</strong> Bilanțurile oficiale ale statului conțin erori simple de calcul, iar anchetele au fost blocate sincron timp de 14 ani în întreaga țară.</p>
+        <p><strong>Cum s-a ajuns aici:</strong> Recalculând tabelele din rapoartele oficiale (1989–2019) și comparând cronologia celor 6 hotărâri definitive ale CEDO.</p>
+        <p><strong>Cum s-a probat:</strong> Audit aritmetic direct pe sumele declarate și analiză juridică privind subordonarea procurorilor militari față de MApN.</p>
+      </div>
       <blockquote class="thesis-quote p2">
         <span class="thesis-label">Enunț testabil · HIP-011 + HIP-013 (0% SRI)</span>
         Un audit aritmetic determinist al documentelor statului român (1989–2019) depistează <strong>patru erori matematice și contaminări interne verificate la virgulă</strong> (inclusiv +59 răniți în Rechizitoriul 2019 și totalul național lipit eronat drept „București” în Raportul Senatului), dublate de inflația intra-zi de la Târgoviște. Încrucișarea cu <strong>6 hotărâri definitive CEDO</strong> demonstrează cauza instituțională a impunității: <strong>126 NUP-uri sincronizate (1992–1996)</strong> sub subordonarea procurorilor față de MApN (1990–2004), ordinul de interzicere a autopsiilor și balistica Brașov (99,65% MApN+GP vs. 0,35% M.I.).
@@ -1404,6 +1466,12 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       </figure>
     </div>
     <div class="spread-copy">
+      <div class="hip-tldr">
+        <span class="hip-tldr-head">Pe scurt</span>
+        <p><strong>Ce s-a observat:</strong> Ceaușescu nu a folosit termenul „terorist” în teleconferința internă din 20 decembrie și nici nu l-a rostit primul — expresia circula deja de trei zile în Armată.</p>
+        <p><strong>Cum s-a ajuns aici:</strong> Comparând cele două intervenții ale sale din 20 dec. și căutând în tot corpusul cele mai timpurii apariții datate ale cuvântului.</p>
+        <p><strong>Cum s-a probat:</strong> Numărare lexicală exactă pe textele primare din 1989 și reconstituirea lanțului documentar anterior din 17–19 decembrie.</p>
+      </div>
       <blockquote class="thesis-quote p2">
         <span class="thesis-label">Enunț testabil · HIP-003 (Audit NLP)</span>
         Auditul lexical programatic al textelor primare T0 din 20 decembrie 1989 <strong>infirmă două afirmații factuale ale Rechizitoriului Parchetului Militar 2019</strong>: termenul „terorist/teroriști” are <strong>exact 0 apariții</strong> în teleconferința lui Ceaușescu de după-amiază (contrar <code>OFF-2019 L547</code>) și <strong>nu a fost introdus „pentru prima dată”</strong> la ora 19:00 (contrar <code>OFF-2019 L261</code>), circulând deja de 72 de ore în aparatul militar. Între ~17:30 și 19:00 are loc o <strong>inversiune lexicală totală</strong> sincronizată cu invazia SUA din Panama.
@@ -1415,6 +1483,110 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       </ul>
       <div class="refute-note">
         <strong>Criteriu de infirmare:</strong> o ediție completă a teleconferinței din 20 dec. care să conțină pasaje omise cu termenul „terorist”, ori facsimilul filei 65 din Jurnalul Diviziei 18 datat ulterior orei 19:00 din 20 decembrie.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PILONUL III (v3.1) ==================== -->
+<div class="pillar-banner p3">
+  <h2>Pilonul III — Descoperiri computaționale transversale pe întreg corpusul (1,22M token-uri)</h2>
+  <span class="pb-tag">Ipotezele VII – XI (v3.1) · 7-gram fingerprinting, selecție biologică, asincronie, balistică &amp; T0</span>
+</div>
+
+<!-- VII–VIII. HIP-027 & HIP-022 -->
+<section id="hip-027" class="band">
+  <div class="band-header">
+    <div>
+      <div class="kicker petrol">Pilonul III · Ipotezele VII – VIII &nbsp;·&nbsp; HIP-027 &amp; HIP-022 &nbsp;·&nbsp; Filogenetică textuală &amp; Audit actori</div>
+      <h2 class="serif"><span class="roman">VII–VIII.</span>„Arborele copierii ascunse” (p_cond = 1/432) și selecția biologică a vinovaților (ρ = +0,040 / +0,167)</h2>
+    </div>
+    <div class="band-links">
+      <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-027-arborele-copierii-ascunse-text-reuse.md" target="_blank">Fișa HIP-027 &#8599;</a>
+      <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-022-asimetria-memoriei-judiciare-si-sri-vol8.md" target="_blank">Fișa HIP-022 &#8599;</a>
+    </div>
+  </div>
+  <div class="spread">
+    <div class="spread-fig">
+      <figure class="fig-frame">
+        <img src="figuri/fig10_arbore_copiere_si_selectie_biologica.png" alt="Figura 8 — Arborele copierii ascunse (HIP-027) și selecția biologică a vinovaților Senat 1994 vs. Parchet 2019 (HIP-022)" onclick="openLightboxByIdx(7)"/>
+        <figcaption>
+          <span><strong>Figura 8</strong> — 7-gram text-reuse fingerprinting pe 42 de documente (p_cond = 1/432 pe blocuri alfabetice) și decuplarea actorilor (ρ = +0,040; fără 7 GDPR: +0,167).</span>
+          <span class="fig-btns">
+            <button class="fig-btn" onclick="openLightboxByIdx(7)">Mărește</button>
+            <a class="fig-btn" href="figuri/fig10_arbore_copiere_si_selectie_biologica.png" target="_blank">PNG 300 DPI</a>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="spread-copy">
+      <div class="hip-tldr">
+        <span class="hip-tldr-head">Pe scurt · Ipotezele VII și VIII</span>
+        <p><strong>Ce s-a observat:</strong> Rapoartele statului nu sunt martori independenți (Rechizitoriul 2019 moștenește pasaje și structură din Senat 1994), dar lista vinovaților se schimbă radical spre puținii decidenți rămași în viață; Raportul Tismăneanu rămâne izolat și omite majoritatea comandanților militari.</p>
+        <p><strong>Cum s-a ajuns aici:</strong> Scanând toate cele 42 de documente pentru secvențe identice de 7 cuvinte și numărând aparițiile a 26 de lideri în cele trei mari sinteze oficiale.</p>
+        <p><strong>Cum s-a probat:</strong> Inventarierea pasajelor copiate + probabilitatea ordinii identice a orașelor, respectiv comparația clasamentelor (inclusiv fără generalii anonimizați GDPR).</p>
+      </div>
+      <blockquote class="thesis-quote p3">
+        <span class="thesis-label">Enunțuri testabile · HIP-027 &amp; HIP-022 (Pilonul III)</span>
+        Cele 4 mari arhive oficiale ale statului <strong>nu sunt martori independenți</strong>: <em>7-gram text-reuse fingerprinting</em> pe 1.221.222 token-uri demonstrează o filiație liniară <strong><code>SRI (1991–92) → Senat (1994) → Parchet (2019)</code></strong> dublată de izolarea totală a Raportului Tismăneanu (<code>0</code> cuvinte narative comune din 418.830). Paradoxal, deși reciclează scheletul descriptiv al Senatului, Rechizitoriul 2019 decuplează complet lista actorilor-cheie (<strong><code>Spearman ρ = +0,040</code></strong>) prin <strong>selecție biologică</strong>.
+      </blockquote>
+      <ul class="finding-list">
+        <li><strong>Amprenta filogenetică condiționată <code>p_cond = 1 / 432 = 0,0023</code> (HIP-027):</strong> Rechizitoriul 2019 (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L1290-L1914" target="_blank">L1290–1914 &#8599;</a>) citează formal Senatul doar de 4 ori, dar preia <strong>2.451 cuvinte în 104 pasaje verbatim</strong> (inclusiv proză editorială necitită ca citat: <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part1.txt#L234-L235" target="_blank">P. I L234–235 &#8599;</a> → <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L132-L183" target="_blank">OFF-2019 L132–183 &#8599;</a>) și reproduce exact aceleași <strong>4 inversiuni non-alfabetice</strong> în ordinea a <strong>14 orașe provinciale</strong> din <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L1-L100" target="_blank">OFF-1994 Partea VII &#8599;</a> (respingând modelul nul uniform <code>1/14!</code> ca nerealist). La rândul său, Senatul preluase <strong>1.201 cuvinte</strong> din SRI Vol. 7 și Vol. 4 (cu eliminarea avertismentului de lipsă documente), iar Parchetul are <code>0</code> pasaje directe din SRI.</li>
+        <li><strong>Selecția biologică a inculpaților (salt <code>4,24×</code>; sensibilitate GDPR <code>ρ = +0,167</code> — HIP-022):</strong> Ponderea descriptivă a celor <strong>3 inculpați supraviețuitori</strong> (<em>Iliescu, Voican, gl. Iosif Rus</em>) sare de la <strong>11,9%</strong> (158/1.326) în Senat la <strong>50,5%</strong> (190/376) în Parchet, deoarece 6 din cei 9 decidenți reținuți cu infracțiuni contra umanității muriseră deja. Chiar excluzând complet toți cei <strong>7 actori mascați GDPR</strong> (<code>N = 19</code> nemascați), corelația rămâne extrem de slabă (<strong><code>ρ = +0,167</code></strong>).</li>
+        <li><strong>Anonimizare GDPR asimetrică &amp; unghiul mort al Raportului Tismăneanu:</strong> Din 9 generali decedați ai CMS (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L3301-L3315" target="_blank">L3301–3315 &#8599;</a>), 4 sunt numiți și 5 mascați, dar <strong>gl. Mircea Mocanu</strong> este scăpat în clar în dispozitiv (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L5534" target="_blank">L5534 &#8599;</a>), iar <strong>gl. Ștefan Gușă</strong> (160× în Senat) lipsește complet din dispozitiv. În <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2006-comisia-tismaneanu-raport.txt#L44289-L44350" target="_blank">OFF-2006 &#8599;</a>, <strong>13/23 comandanți militari-cheie au 0 mențiuni</strong>.</li>
+      </ul>
+      <div class="refute-note">
+        <strong>Criterii de infirmare:</strong> verificarea dacă <em>Sinteza Parchetelor Militare (1990–1994)</em> conținea deja permutarea celor 14 orașe (prototext comun), respectiv publicarea variantei neanonimizate a Rechizitoriului <code>11/P/2014</code> pentru recalcularea exactă a <code>Spearman ρ</code>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IX–XI. HIP-028, HIP-029, HIP-023 & HIP-024 -->
+<section id="hip-028" class="band alt">
+  <div class="band-header">
+    <div>
+      <div class="kicker petrol">Pilonul III · Ipotezele IX – XI &nbsp;·&nbsp; HIP-028, HIP-029 &amp; HIP-023/024 &nbsp;·&nbsp; Cronologie, Balistică &amp; Audit T0</div>
+      <h2 class="serif"><span class="roman">IX–XI.</span>Asincronia de 29–58 ore (13/14 după apus), 14.617 cartușe/mort și orbirea cibernetică live T0</h2>
+    </div>
+    <div class="band-links">
+      <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-028-asincronia-declansarii-focului-si-comutatorul-intunericului.md" target="_blank">HIP-028 &#8599;</a>
+      <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md" target="_blank">HIP-029 &#8599;</a>
+      <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-023-dubla-contabilitate-colaps-energetic-alimentar-vol9-11.md" target="_blank">HIP-023 &#8599;</a>
+      <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-024-revolta-invizibila-ardere-arhive-contraspionaj-vol10-12-13.md" target="_blank">HIP-024 &#8599;</a>
+    </div>
+  </div>
+  <div class="spread reverse">
+    <div class="spread-fig">
+      <figure class="fig-frame">
+        <img src="figuri/fig11_asincronie_intuneric_balistica_si_colaps.png" alt="Figura 9 — Asincronia debutului focului (HIP-028), semnătura balistică (HIP-029) și orbirea cibernetică T0 (HIP-023)" onclick="openLightboxByIdx(8)"/>
+        <figcaption>
+          <span><strong>Figura 9</strong> — Cronologia pe 14 orașe (p_2s = 0,0237 binomial; N=12: p_1s = 0,031), auditul balistic național (12,6 mil. cartușe) și falsificarea ecranelor Guvernului (SRI Vol. 9).</span>
+          <span class="fig-btns">
+            <button class="fig-btn" onclick="openLightboxByIdx(8)">Mărește</button>
+            <a class="fig-btn" href="figuri/fig11_asincronie_intuneric_balistica_si_colaps.png" target="_blank">PNG 300 DPI</a>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="spread-copy">
+      <div class="hip-tldr">
+        <span class="hip-tldr-head">Pe scurt · Ipotezele IX, X și XI</span>
+        <p><strong>Ce s-a observat:</strong> Focul a debutat decalat pe 2–3 zile, aproape numai noaptea; muniția uriașă trasă contrastează cu absența teroriștilor dovediți și a simulatoarelor; anterior, cifrele energetice erau falsificate live pe ecranele Guvernului, iar arderea arhivelor nu a corelat cu luptele.</p>
+        <p><strong>Cum s-a ajuns aici:</strong> Extrăgând orele de debut pe orașe, centralizând muniția și probele fizice, și citind zilnic notele interne din 1–19 dec. 1989.</p>
+        <p><strong>Cum s-a probat:</strong> Teste binomiale și de distanță pe debutul focului, rapoarte balistice comparate, seria zilnică energetică și un control statistic negativ pe județele cu arhive arse.</p>
+      </div>
+      <blockquote class="thesis-quote p3">
+        <span class="thesis-label">Enunțuri testabile · HIP-028, HIP-029 &amp; HIP-023/024 (Pilonul III)</span>
+        Faza 2 nu a avut o „Oră H” coordonată: focul terestru a debutat asincron pe <strong>28,75 – 57,75 ore</strong> (<code>13/14 = 92,9%</code> după apus, <strong><code>p_2s = 0,0237</code></strong>, <code>p_1s = 0,0139</code>; zero undă geografică <code>ρ = −0,175</code>, efect conjugat cu alarmele TVR). Cele <strong>~12,6 milioane de cartușe</strong> trase (<strong>14.617/mort</strong>) au produs <strong>0 / &gt;1.000 teroriști dovediți</strong> și <strong>0 simulatoare fizice</strong>. Anterior, între <code>4–19 dec.</code>, regimul își falsifica tehnic live chiar <strong>terminalele video din cabinetele Guvernului</strong> pentru a masca colapsul energetic.
+      </blockquote>
+      <ul class="finding-list">
+        <li><strong>Ipoteza IX — Asincronie &amp; efect conjugat întuneric–TVR (100% non-SRI, HIP-028):</strong> Exceptând Sibiul (22 dec. 12:15), toate celelalte 13 orașe cu oră/interval documentat se aprind după apusul de la ~16:45 (mediană <code>22 dec. 23:00</code>, <code>IQR = 8h</code>; sensibilitate <code>N=12</code> fără ore aproximative: <code>11/12</code>, <code>p_1s = 0,0307</code>; fereastra post-12:08: <code>p = 0,00155</code>), suprapus temporal cu valul TVR (<code>18:30–20:30</code>) și scântei accidentale la Arad (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L96" target="_blank">cpt. Memetea, L96 &#8599;</a>) și Brașov (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/DOS-2011-cedo-asociatia-21-decembrie.txt#L86-L90" target="_blank">CEDO L86–90 &#8599;</a>).</li>
+        <li><strong>Ipoteza X — Semnătura balistică fără inamic (100% non-SRI, HIP-029):</strong> <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2535-L2540" target="_blank">OFF-2019 L2535–2540 &#8599;</a> confirmă ~12,6 mil. cartușe, 53 rachete AA și 78 ieșiri aeriene (<code>~500.000</code> cartușe într-o noapte la Otopeni = <code>~10.417</code>/mort propriu; <code>308.352</code> la Brașov; doar <code>6/40.940</code> la Cluj-Napoca GP → 0 morți), <strong>0 teroriști condamnați/uciși din &gt;1.000 arestați</strong> (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L4517-L4537" target="_blank">L4517–4537 &#8599;</a>) și <strong>0 simulatoare de foc văzute sau prezentate fizic</strong> (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L4481-L4502" target="_blank">L4481–4502 &#8599;</a> — dotarea aparținea exclusiv celor 4 batalioane MApN).</li>
+        <li><strong>Ipoteza XI — Orbirea cibernetică live T0 &amp; control negativ (HIP-023 + HIP-024):</strong> Notele zilnice <code>UM 0617</code> (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L2750-L2780" target="_blank">SRI Vol. 9 L2750–2780 &#8599;</a>) consemnează falsificarea cifrelor pe <strong>terminalele video din cabinetele miniștrilor</strong> (<code>+780 MW</code> cărbune fictiv, <code>550 MW</code> hidro ascunși) în timp ce rezerva hidro scădea la <strong>50 zile</strong>, Termocentrala Brazi rămânea cu <strong>35 ore de păcură</strong> (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L5086-L5103" target="_blank">L5086–5103 &#8599;</a>), iar <strong>651 uzine</strong> erau oprite. Dublu control negativ: arderea arhivelor DSS (8 județe) nu corelează cu violența F2 (<code>p_perm = 0,4796</code>), iar Contraspionajul <code>Vol. 10</code> (1–17 dec.) consemnează <strong>0 rețele sovietice</strong>.</li>
+      </ul>
+      <div class="refute-note">
+        <strong>Criterii de infirmare:</strong> jurnale de luptă MApN pe toate cele 41 garnizoane dovedind foc simultan la 18:00–19:00; expertizele balistice integrale pe toate 862 decese F2; seriile <code>UM 0617</code> din dec. 1987–1988 și desecretizarea <code>UM 0110 / UM 0544</code>.
       </div>
     </div>
   </div>
@@ -1474,10 +1646,10 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
 <section id="metodologie" class="band alt">
   <div class="band-header">
     <div>
-      <div class="kicker">Secțiunea 9 &amp; Anexe A–B &nbsp;·&nbsp; Metodologie explicită și analiza corpusului</div>
-      <h2 class="serif">Cum au fost extrase și verificate cele 6 ipoteze: corpusul, aportul surselor și metoda</h2>
+      <div class="kicker">Secțiunea 15 &amp; Anexe A–B &nbsp;·&nbsp; Metodologie explicită și analiza corpusului</div>
+      <h2 class="serif">Cum au fost extrase și verificate cele 11 ipoteze: corpusul, aportul surselor și metoda</h2>
     </div>
-    <a class="band-link" href="working-paper/atlas-decembrie-1989-working-paper-v2.pdf" target="_blank">Secțiunea 10 integrală în PDF (16 p.) &#8599;</a>
+    <a class="band-link" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">Secțiunea 15 integrală în PDF (21 p.) &#8599;</a>
   </div>
 
   <!-- 3-PANEL VISUAL CORPUS & CONTRIBUTION ANALYTICS DASHBOARD -->
@@ -1501,35 +1673,35 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
       <ul class="viz-legend" id="donut-vol-legend"></ul>
     </div>
 
-    <!-- CHART 2: Hypothesis Extraction Contribution Donut (2-mode toggle: v2.0 75 anchors vs. full 139 anchors) -->
+    <!-- CHART 2: Hypothesis Extraction Contribution Donut (2-mode toggle: v3.1 160 anchors vs. v2.0 75 anchors) -->
     <div class="viz-card">
       <div class="viz-head">
         <div>
           <h3>2. Contribuția textelor la extragerea ipotezelor</h3>
-          <p class="viz-sub" id="contrib-sub">75 ancore verbatim publice v2.0 (11 fișe HIP) · 92,0% non-SRI</p>
+          <p class="viz-sub" id="contrib-sub">160 ancore verbatim publice v3.1 (18 fișe HIP) · 80,6% non-SRI</p>
         </div>
         <div class="viz-toggle">
-          <button id="btn-mode-pub" class="active" onclick="setContribMode('pub')">v2.0 (75)</button>
-          <button id="btn-mode-all" onclick="setContribMode('all')">Toate 19 (139)</button>
+          <button id="btn-mode-pub" class="active" onclick="setContribMode('pub')">v3.1 (160)</button>
+          <button id="btn-mode-all" onclick="setContribMode('all')">v2.0 (75)</button>
         </div>
       </div>
       <div class="donut-wrap">
         <svg id="donut-contrib-svg" viewBox="0 0 220 220" aria-label="Diagramă circulară: contribuția surselor la extragerea ipotezelor"></svg>
         <div class="donut-center" id="donut-contrib-center">
-          <div class="donut-big" style="color:#245B43;">92,0%</div>
+          <div class="donut-big" style="color:#245B43;">80,6%</div>
           <div class="donut-lbl">Ancore non-SRI</div>
-          <div class="donut-meta">69 / 75 ancore publice v2.0</div>
+          <div class="donut-meta">129 / 160 ancore publice v3.1</div>
         </div>
       </div>
       <ul class="viz-legend" id="donut-contrib-legend"></ul>
     </div>
 
-    <!-- CHART 3: Per-Hypothesis Contribution Matrix (ALL 6 HYPOTHESES I -> VI) -->
+    <!-- CHART 3: Per-Hypothesis Contribution Matrix (ALL 11 HYPOTHESES I -> XI) -->
     <div class="viz-card">
       <div class="viz-head">
         <div>
-          <h3>3. Aportul surselor pe cele 6 ipoteze (I – VI)</h3>
-          <p class="viz-sub">Pilonul II (IV–VI) este construit integral din surse independente de SRI</p>
+          <h3>3. Aportul surselor pe cei 3 piloni (I – XI)</h3>
+          <p class="viz-sub">Pilonul II (IV–VI) și Testele B–C (IX–X) sunt 100% independente de SRI</p>
         </div>
       </div>
       <div class="hip-bar-list">
@@ -1558,42 +1730,42 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
           </div>
         </div>
         <div class="hip-bar-item">
-          <div class="hb-top"><strong>IV. Pista sovietică (012+010+005)</strong><span style="color:#245B43; font-weight:600;">NON-SRI · Arhive T0 + Senat</span></div>
+          <div class="hb-top"><strong>IV–VI. Pilonul II (URSS, CEDO, NLP)</strong><span style="color:#245B43; font-weight:600;">100% NON-SRI</span></div>
           <div class="hb-track">
-            <div class="hb-seg" style="width:44%; background:#5C4D7D;">Malta &amp; MAE URSS</div>
-            <div class="hb-seg" style="width:32%; background:#1D3557;">Senat</div>
-            <div class="hb-seg" style="width:24%; background:#1B5E6E;">Primare T0</div>
+            <div class="hb-seg" style="width:34%; background:#245B43;">6 CEDO</div>
+            <div class="hb-seg" style="width:33%; background:#5C4D7D;">Malta &amp; T0</div>
+            <div class="hb-seg" style="width:33%; background:#1D3557;">Senat/Parchet</div>
           </div>
         </div>
         <div class="hip-bar-item">
-          <div class="hb-top"><strong>V. Audit matematic &amp; CEDO (011+013)</strong><span style="color:#245B43; font-weight:600;">100% NON-SRI (0% T1)</span></div>
+          <div class="hb-top"><strong>VII–VIII. Arbore copiere &amp; Selecție (027+022)</strong><span>42 surse · OFF-2006 · Vol. 7–8</span></div>
           <div class="hb-track">
-            <div class="hb-seg" style="width:42%; background:#245B43;">6 hotărâri CEDO</div>
+            <div class="hb-seg" style="width:36%; background:#1D3557;">Senat</div>
             <div class="hb-seg" style="width:30%; background:#8B1E24;">Parchet</div>
-            <div class="hb-seg" style="width:28%; background:#1D3557;">Senat / T0</div>
+            <div class="hb-seg" style="width:20%; background:#9B9488;">Tism.</div>
+            <div class="hb-seg" style="width:14%; background:#B07A28;">SRI</div>
           </div>
         </div>
         <div class="hip-bar-item">
-          <div class="hb-top"><strong>VI. Audit NLP „terorist” (HIP-003)</strong><span style="color:#245B43; font-weight:600;">T0 + CSJ + Senat vs. Parchet</span></div>
+          <div class="hb-top"><strong>IX–X. Asincronie &amp; Balistică (028+029)</strong><span style="color:#245B43; font-weight:600;">100% NON-SRI (0% T1)</span></div>
           <div class="hb-track">
-            <div class="hb-seg" style="width:40%; background:#1B5E6E;">T0 20 dec.</div>
-            <div class="hb-seg" style="width:25%; background:#4E7A96;">CSJ 1999</div>
-            <div class="hb-seg" style="width:35%; background:#1D3557;">Senat / Parchet</div>
+            <div class="hb-seg" style="width:52%; background:#1D3557;">Senat 1994</div>
+            <div class="hb-seg" style="width:36%; background:#8B1E24;">Parchet 2019</div>
+            <div class="hb-seg" style="width:12%; background:#245B43;">CEDO</div>
+          </div>
+        </div>
+        <div class="hip-bar-item">
+          <div class="hb-top"><strong>XI. Orbire live T0 &amp; Arhive (023+024)</strong><span style="color:#1B5E6E; font-weight:600;">Note primare T0 UM 0617 + Vol. 10–13</span></div>
+          <div class="hb-track">
+            <div class="hb-seg" style="width:76%; background:#B07A28;">SRI T0 (Vol. 9–13)</div>
+            <div class="hb-seg" style="width:24%; background:#9B9488;">Tism./Parchet</div>
           </div>
         </div>
       </div>
 
       <div class="density-box">
-        <strong>Paradoxul densității informaționale (% ancore ÷ % cuvinte):</strong><br/>
-        Documentele primare T0 (1989), arhivele externe și Parchetul 2019 au doar <strong>9,1%</strong> din cuvinte, dar generează <strong>35,3%</strong> din ancorele bazei (<strong>3,9×</strong> densitate). Raportul Tismăneanu are <strong>34,8%</strong> din cuvinte dar <strong>0,7%</strong> ancore (rol contextual).
-        <div class="density-bars">
-          <div class="d-row"><span>Primare 1989 (T0)</span><strong>6,1×</strong></div>
-          <div class="d-row"><span>Arhive SUA/URSS/UK</span><strong>4,1×</strong></div>
-          <div class="d-row"><span>Curtea Supremă 1999</span><strong>3,2×</strong></div>
-          <div class="d-row"><span>Parchet Militar 2019</span><strong>3,0×</strong></div>
-          <div class="d-row"><span>Senat 1994 (9 vol.)</span><strong>1,5×</strong></div>
-          <div class="d-row"><span>Fond SRI 11408 (T1)</span><strong>0,7×</strong></div>
-        </div>
+        <strong>Distribuția celor 160 ancore publice v3.1 (18 fișe HIP, 0 erori):</strong><br/>
+        Senat 1994 (<strong>59</strong>), Parchet 2019 (<strong>33</strong>), Fond SRI (<strong>31</strong>, incl. 20 din seria zilnică T0 <code>UM 0617</code>/arhive), Tismăneanu 2006 (<strong>10</strong>), Primare T0 (<strong>9</strong>), CEDO (<strong>9</strong>), Arhive externe (<strong>8</strong>), CSJ (<strong>1</strong>) — total <strong>80,6% ancore non-SRI</strong>.
       </div>
     </div>
   </div>
@@ -1607,43 +1779,43 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
     </button>
     <button class="pipe-step" onclick="jumpToTab('t-arch')">
       <span class="pipe-num">ETAPA 02</span>
-      <h4>Abducție LLM transversală</h4>
-      <p>Citire cross-document pe 1,2M cuvinte (RO/EN/FR) și selectarea celor 6 ipoteze testabile în 2 piloni.</p>
+      <h4>Abducție LLM pe 3 piloni</h4>
+      <p>Citire cross-document pe 1,22M token-uri (RO/EN/FR) și selectarea celor 11 ipoteze testabile + Modulul București.</p>
     </button>
     <button class="pipe-step" onclick="jumpToTab('t-sources')">
       <span class="pipe-num">ETAPA 03</span>
       <h4>Audit verbatim (0 erori)</h4>
-      <p><code>audit_corpus.py</code> verifică NFKD toate cele 75 ancore publice (139 totale) direct în texte; Vol. 9 verificat vizual.</p>
+      <p><code>audit_corpus.py</code> verifică NFKD toate cele 160 ancore publice (152 interne + 8 externe) direct în texte; Vol. 9 verificat vizual.</p>
     </button>
     <button class="pipe-step" onclick="jumpToTab('t-stats')">
       <span class="pipe-num">ETAPA 04</span>
-      <h4>Statistică &amp; Audit Pilon II</h4>
-      <p>20.000 permutări (<code>seed=42</code>), Mann-Whitney <code>p_rank</code>, 5 teste robustețe + audit lexical FTS5, aritmetic și 6 CEDO.</p>
+      <h4>Statistică &amp; Audit Pilon II–III</h4>
+      <p>20.000 permutări (<code>seed=42</code>), 7-gram text-reuse (<code>p_cond = 1/432</code>), test binomial bilateral, balistică, audit lexical &amp; 6 CEDO.</p>
     </button>
     <button class="pipe-step" onclick="jumpToTab('t-filter5')">
       <span class="pipe-num">ETAPA 05</span>
-      <h4>Protocolul celor 5 Filtre</h4>
-      <p>Contra-ipoteze, bias T1, limite asumate și Filtrul 5 (<em>Literature Gap Check</em>) copyright-safe în 2 paliere.</p>
+      <h4>Protocolul 5 Filtre &amp; Evaluare</h4>
+      <p>Contra-ipoteze, bias T1, controale negative (arhive, Vol. 10) și transmitere spre evaluare critică către istorici specialiști.</p>
     </button>
   </div>
 
   <div class="tab-bar" id="metod-tabs">
-    <button class="tab-btn active" data-tab="t-arch" onclick="openTab('t-arch', this)">1. Arhitectură &amp; Figura 7</button>
-    <button class="tab-btn" data-tab="t-sources" onclick="openTab('t-sources', this)">2. Surse: 74,2% volum / 92,0% ancore non-SRI</button>
-    <button class="tab-btn" data-tab="t-stats" onclick="openTab('t-stats', this)">3. Statistică Pilon I &amp; Audit Pilon II</button>
+    <button class="tab-btn active" data-tab="t-arch" onclick="openTab('t-arch', this)">1. Arhitectură &amp; Figura 10</button>
+    <button class="tab-btn" data-tab="t-sources" onclick="openTab('t-sources', this)">2. Surse: 74,2% volum / 80,6% ancore non-SRI</button>
+    <button class="tab-btn" data-tab="t-stats" onclick="openTab('t-stats', this)">3. Statistică &amp; Metode Pilon II–III</button>
     <button class="tab-btn" data-tab="t-filter5" onclick="openTab('t-filter5', this)">4. Filtrul 5 &amp; validitate</button>
-    <button class="tab-btn" data-tab="t-abbr" onclick="openTab('t-abbr', this)">5. Index abrevieri (44)</button>
+    <button class="tab-btn" data-tab="t-abbr" onclick="openTab('t-abbr', this)">5. Index abrevieri (51)</button>
     <button class="tab-btn" data-tab="t-bib" onclick="openTab('t-bib', this)">6. Lista celor 42 de surse</button>
   </div>
 
   <!-- TAB 1 -->
   <div id="t-arch" class="tab-panel active">
     <figure class="fig-frame" style="margin-bottom:20px;">
-      <img src="figuri/fig5_metodologie_pipeline.png" alt="Figura 7 — Arhitectura metodologică: Modelul Abducție asistată de LLM + Verificare Deterministă" onclick="openLightboxByIdx(7)"/>
+      <img src="figuri/fig5_metodologie_pipeline.png" alt="Figura 10 — Arhitectura metodologică v3.1: Modelul Abducție asistată de LLM + Verificare Deterministă pe 3 piloni" onclick="openLightboxByIdx(9)"/>
       <figcaption>
-        <span><strong>Figura 7</strong> — Pipeline-ul în 5 etape și separația strictă a rolurilor (Om / LLM / Cod determinist).</span>
+        <span><strong>Figura 10</strong> — Pipeline-ul în 5 etape și separația strictă a rolurilor (Om / LLM / Cod determinist) în Working Paper v3.1.</span>
         <span class="fig-btns">
-          <button class="fig-btn" onclick="openLightboxByIdx(7)">Mărește</button>
+          <button class="fig-btn" onclick="openLightboxByIdx(9)">Mărește</button>
           <a class="fig-btn" href="figuri/fig5_metodologie_pipeline.png" target="_blank">PNG 300 DPI</a>
         </span>
       </figcaption>
@@ -1651,15 +1823,15 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
     <div class="cards-3">
       <div class="m-card">
         <h3>1. Rolul uman (Direcție și prag critic)</h3>
-        <p>Stabilește întrebarea de cercetare, selectează arhitectura pe 2 piloni / 6 ipoteze majore, inspectează vizual tabelele scanate critice (<em>SRI Vol. 9, pag. 3–5</em>) și asumă limitele epistemice.</p>
+        <p>Stabilește întrebarea de cercetare, selectează arhitectura pe 3 piloni / 11 ipoteze majore (eliminând recapitulările descriptive), inspectează vizual tabelele scanate critice (<em>SRI Vol. 9, pag. 3–5</em>) și asumă limitele epistemice.</p>
       </div>
       <div class="m-card">
-        <h3>2. Rolul LLM (Abducție pe 1,2M cuvinte)</h3>
+        <h3>2. Rolul LLM (Abducție pe 1,22M token-uri)</h3>
         <p>Citește transversal texte eterogene în 3 limbi, propune interogări FTS5, conectează contradicții intra-corpus (<code>OFF-2019</code> vs. Malta / Aboimov / <code>S2150/R/1994</code>) și formulează explicații concurente. <strong>Interzis strict:</strong> citare din memorie sau calcul mental.</p>
       </div>
       <div class="m-card">
         <h3>3. Rolul codului determinist (Python / SQLite)</h3>
-        <p>Indexare SQLite FTS5 stratificată T0–T3, audit verbatim linie cu linie (<code>audit_corpus.py</code>: 75 ancore publice / 139 totale, <strong>0 erori</strong>), 20.000 permutări (<code>seed=42</code>) și generare reproductibilă a celor 8 planșe.</p>
+        <p>Indexare SQLite FTS5 stratificată T0–T3, audit verbatim linie cu linie (<code>audit_corpus.py</code>: 152 ancore interne / 160 totale, <strong>0 erori</strong>), 20.000 permutări (<code>seed=42</code>), 7-gram text-reuse și generare reproductibilă a celor 11 planșe.</p>
       </div>
     </div>
   </div>
@@ -1667,8 +1839,8 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
   <!-- TAB 2 -->
   <div id="t-sources" class="tab-panel">
     <div class="m-card" style="margin-bottom:18px;">
-      <h3>Structura reală a corpusului: 74,2% volum non-SRI și 92,0% ancore publice v2.0 non-SRI</h3>
-      <p><strong>893.260 de cuvinte (29 surse, 74,2%) sunt complet independente de SRI</strong>. În cele 11 fișe de ipoteze publicate în <code>Working Paper v2.0</code>, ponderea ancorelor verbatim independente de SRI este de <strong>92,0% (69 din 75 ancore)</strong>.</p>
+      <h3>Structura reală a corpusului: 74,2% volum non-SRI și 80,6% ancore publice v3.1 non-SRI</h3>
+      <p><strong>893.260 de cuvinte (29 surse, 74,2%) sunt complet independente de SRI</strong>. În toate cele 18 fișe de ipoteze publicate în <code>Working Paper v3.1</code>, ponderea ancorelor verbatim independente de SRI este de <strong>80,6% (129 din 160 ancore)</strong> (92,0% în Pilonii I–II; 20 din cele 31 ancore SRI provin din seria zilnică T0 <code>UM 0617</code>/arhive a Ipotezei XI).</p>
       <div class="share-bar">
         <div class="share-seg" style="width:4.1%; background:#1B5E6E;">T0 4%</div>
         <div class="share-seg" style="width:26.6%; background:#1D3557;">T2 Senat &amp; CSJ (26,6%)</div>
@@ -1678,14 +1850,18 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
     </div>
     <div class="table-card">
       <table class="data-grid">
-        <thead><tr><th>Ipoteză (v2.0)</th><th>Surse principale (non-SRI: T0 / T2 / T3)</th><th>Ponderea / rolul Fondului SRI (T1)</th></tr></thead>
+        <thead><tr><th>Ipoteză (v3.1)</th><th>Surse principale (non-SRI: T0 / T2 / T3)</th><th>Ponderea / rolul Fondului SRI (11408)</th></tr></thead>
         <tbody>
           <tr><td><strong>I. Anatomia păcii</strong><br/>HIP-019</td><td>Senat 1994 (T2), CEDO 2011 (T3), Parchet 2019 (T3) — Brăila, Brașov, Turda, Sibiu, Cluj-Napoca și bilanțurile Galați/Prahova.</td><td>Procedurile interne Galați (Vol. 2) și Prahova (Vol. 7), cu avertisment explicit de bias T1.</td></tr>
           <tr><td><strong>II. Două revoluții &amp; Noduri</strong><br/>HIP-018 + 016</td><td>Parchet 2019 (100% victime 42 jud.) + Senat 1994 (F1, noduri MApN, buletin). HIP-018 este 100% non-SRI.</td><td>Control intern DSS (HIP-016): efectivele județene (Vol. 9) și arderea arhivelor (Vol. 2–3).</td></tr>
           <tr><td><strong>III. Orbirea 23 dec. &amp; Almaz-2</strong><br/>HIP-017 + 007</td><td>Senat 1994 (P. IV, VII, VIII) + Documentar MApN S2150/R/1994 + Parchet 2019 — ordinul 23 dec., 5 anomalii CAAT, 3 scântei.</td><td>Coroborare sincronă 23 dec. (Vol. 4, Vol. 7) și blocaj USLA la TVR (Vol. 5).</td></tr>
-          <tr><td><strong>IV. Pista sovietică</strong><br/>HIP-012 + 010 + 005</td><td><span class="tag t-green">NON-SRI</span> Malta NSAEBB298, Jurnal Aboimov CWIHP 10, CC/CFSN, M.O. nr. 1, CPEx, AMAE, Senat 1994, Parchet 2019.</td><td>Doar confirmare negativă auxiliară (0 mențiuni turiști în Vol. 12 Alba/Argeș/Brașov).</td></tr>
+          <tr><td><strong>IV. Pista sovietică</strong><br/>HIP-012 + 010 + 005</td><td><span class="tag t-green">NON-SRI</span> Malta NSAEBB298, Jurnal Aboimov CWIHP 10, CC/CFSN, M.O. nr. 1, CPEx, AMAE, Senat 1994, Parchet 2019.</td><td>Doar confirmare negativă auxiliară (0 mențiuni turiști în Vol. 12).</td></tr>
           <tr><td><strong>V. Audit matematic &amp; CEDO</strong><br/>HIP-011 + 013</td><td><span class="tag t-green">100% NON-SRI</span> Târgoviște, M.O. nr. 2, Senat 1994, Tismăneanu 2006, 6 hotărâri CEDO HUDOC, Parchet 2019.</td><td><strong>Zero (0%).</strong> Nu utilizează niciun document SRI.</td></tr>
           <tr><td><strong>VI. Audit NLP „terorist”</strong><br/>HIP-003</td><td><span class="tag t-green">NON-SRI</span> Teleconferința &amp; Cuvântarea 20 dec. (T0), Sentința CSJ 9/1999, Senat 1994, AMAE, Parchet 2019.</td><td>O singură treaptă auxiliară (Vol. 12, f. 45); ambele infirmări față de OFF-2019 sunt 100% non-SRI.</td></tr>
+          <tr><td><strong>Modul București</strong><br/>HIP-020</td><td>Parchet 2019 (31 obiective, Otopeni, USLA), Senat P. IV (TVR, MApN), M.O. nr. 2, CEDO 2011.</td><td>Blocaj USLA TVR (Vol. 5) și efective/victime centrale DSS (Vol. 9).</td></tr>
+          <tr><td><strong>VII–VIII. Arbore copiere &amp; Selecție</strong><br/>HIP-027 + 022</td><td>Toate 42 surse (OFF-1994, OFF-2006 + Anexa Biografică, OFF-2019 incl. dispozitiv L5462–5558).</td><td>Nod sursă T1 în testul 7-gram (Vol. 4, 7) + continuitate ofițeri (Vol. 8).</td></tr>
+          <tr><td><strong>IX–X. Asincronie &amp; Balistică</strong><br/>HIP-028 + 029</td><td><span class="tag t-green">100% NON-SRI</span> OFF-1994 (P. III–VII, Opinii sep.), OFF-2019 (L2535–2540, L4481–4538), DOS-2011 CEDO.</td><td><strong>Zero (0%).</strong> Nu utilizează niciun document SRI.</td></tr>
+          <tr><td><strong>XI. Orbire live T0 &amp; Control negativ</strong><br/>HIP-023 + 024</td><td>Triangulare cu Raportul Tismăneanu (L31739) și Parchet 2019 (bilanț victime pe județe pentru p = 0,48).</td><td>Sursă primară T0 contemporană: notele zilnice UM 0617 (Vol. 9 &amp; 11), Contraspionaj (Vol. 10), arhive (Vol. 12–13).</td></tr>
         </tbody>
       </table>
     </div>
@@ -1744,6 +1920,21 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
         <p>Codificare structurată pe <strong>6 hotărâri definitive CEDO</strong> (2009–2016, 0% SRI, 5 teatre): datarea sincronă a celor <strong>126 NUP-uri</strong> sub subordonarea procurorilor față de MApN (1990–2004, <em>Elena Apostol L94</em>), balistica Brașov (<code>310.559</code> cartușe: 99,65% MApN+GP vs. 0,35% MI), ordinul anti-autopsii (<code>L76</code>) și controlul <em>Agache</em> (<code>L90</code>).</p>
       </div>
     </div>
+    <h3 class="serif" style="margin:24px 0 12px; font-size:19px; color:var(--petrol);">Metodele computaționale transversale ale Pilonului III (Working Paper v3.1 · <code>analyze_pillar2_pillar3.py</code>)</h3>
+    <div class="cards-3">
+      <div class="m-card" style="border-top:2px solid var(--petrol);">
+        <h3>D. 7-gram text-reuse &amp; Sensibilitate GDPR</h3>
+        <p>Ferestre glisante de 7 cuvinte normalizate NFKD pe 38 texte publice (<code>1.188.793</code> token-uri): filiația <code>SRI → Senat → Parchet</code> (<code>2.451</code> cuv., <strong><code>p_cond = 1/432 = 0,0023</code></strong> condiționat pe blocuri alfabetice, respingând <code>1/14!</code>) și izolarea Tismăneanu. Matricea de 26 actori: <code>ρ = +0,040</code> (excl. 7 mascați GDPR: <code>ρ = +0,167</code>; fără <code>χ²</code> din cauza autocorelării).</p>
+      </div>
+      <div class="m-card" style="border-top:2px solid var(--burgundy);">
+        <h3>E. Binomial bilateral &amp; Triadǎ balistică</h3>
+        <p>Test binomial exact pe 14 orașe contra nopții la solstițiu (<code>62,8%</code> → <strong><code>p_2s = 0,0237</code></strong>, <code>p_1s = 0,0139</code>; sens. <code>N=12</code>: <code>p_1s = 0,0307</code>), <code>ρ = −0,175</code> față de București (efect conjugat întuneric–TVR) și triada balistică (<code>14.617</code> cartușe/mort + <code>0 / &gt;1.000</code> teroriști + <code>0</code> simulatoare).</p>
+      </div>
+      <div class="m-card" style="border-top:2px solid var(--ochre);">
+        <h3>F. Serie T0, Control negativ &amp; Testări multiple</h3>
+        <p>Extragere zi-cu-zi <code>UM 0617</code> (<code>1–19 dec.</code>, necesitând control longitudinal <code>1987–1988</code>), control negativ arhive (<code>p_mean = 0,4804</code>, <code>p_rank = 0,5616</code>) și separarea explicită a pragurilor exploratorii (<code>p = 0,02–0,04</code>) de efectele robuste (<code>p ≤ 0,002</code>).</p>
+      </div>
+    </div>
   </div>
 
   <!-- TAB 4 -->
@@ -1751,16 +1942,16 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
     <div class="cards-2">
       <div class="m-card">
         <h3>De ce este indispensabil Filtrul 5 (Verificarea noutății istoriografice)</h3>
-        <p>O analiză computațională pe arhive primare poate „redescoperi” independent un tipar intuit anterior în monografii clasice (<em>Siani-Davies 2005, Hall 2000, Cesereanu 2004, Ursu–Thomason–Hodor 2019, Deletant 1999</em>). Filtrul 5 previne revendicarea abuzivă de prioritate și confundarea validității empirice cu originalitatea.</p>
-        <p>Din respect față de dreptul de autor, lucrările sub copyright nu intră în Palierul 1 public; ele vor fi colationate separat în Palierul 2 privat pentru a calibra statutul provizoriu <code>candidat_nou</code>.</p>
+        <p>O analiză computațională pe arhive primare poate „redescoperi” independent un tipar intuit anterior în monografii clasice (<em>Peter Siani-Davies, Dragoș Petrescu, Richard Andrew Hall, Ruxandra Cesereanu, Andrei Ursu–Roland O. Thomason–Mădălin Hodor, Dennis Deletant, Florian Banu</em>). Filtrul 5 previne revendicarea abuzivă de prioritate și confundarea validității empirice cu originalitatea.</p>
+        <p>Din respect față de dreptul de autor, lucrările sub copyright nu intră în corpusul public; toate cele 11 ipoteze poartă explicit statutul provizoriu <code>candidat_nou</code> și sunt transmise spre <strong>evaluare critică directă istoricilor specialiști</strong>.</p>
       </div>
       <div class="m-card">
-        <h3>Cele 5 amenințări asumate la validitate și remediile Fazei 2</h3>
-        <p><strong>1. Bias T1 (SRI 1991–92):</strong> triangulare cu jurnalele T0 MApN (<em>UM 01247, Reg. Negoiești, Armata a 2-a</em>).</p>
-        <p><strong>2. Lacuna UM 0544 (DIE/CIE):</strong> inferența HIP-016 vizează strict aparatul teritorial DSS (5.438 cadre).</p>
-        <p><strong>3. Variabile omise:</strong> includerea efectivelor MApN pe garnizoane și a populației urbane în regresii multivariate.</p>
-        <p><strong>4. Capitala (480 morți):</strong> dezagregare dedicată pe focare (Otopeni, MApN, TVR, Palat).</p>
-        <p><strong>5. Filtrul 5 deschis:</strong> colationare sistematică cu literatura secundară în Palierul 2.</p>
+        <h3>Cele 5 amenințări asumate la validitate și cerințele către evaluatori</h3>
+        <p><strong>1. Bias T1 (SRI 1991–92):</strong> triangulare cu jurnalele T0 MApN și comparație longitudinală a notelor <code>UM 0617</code> cu seriile din <code>dec. 1987–1988</code> (<code>HIP-023</code>).</p>
+        <p><strong>2. Lacuna fondurilor <code>UM 0544</code> și <code>UM 0110</code>:</strong> arhivele de informații externe și anti-KGB lipsesc din Fondul SRI 11408.</p>
+        <p><strong>3. Variabile omise &amp; testări multiple:</strong> lipsesc efectivele continue MApN pe garnizoane; pragurile <code>p = 0,02–0,04</code> sunt etichetate explicit drept exploratorii.</p>
+        <p><strong>4. Registre nominale <code>IML</code> &amp; <code>OFF-2019</code> neanonimizat:</strong> Bucureștiul a fost deja dezagregat (<a href="bucuresti.html">Modulul București</a>), dar lipsesc expertizele medico-legale nominale pe cele 862 decese F2 și versiunea fără redacții <code>(...)</code> a Rechizitoriului.</p>
+        <p><strong>5. Filtrul 5 deschis (<code>candidat_nou</code>):</strong> confruntare directă cu monografiile sub copyright și <em>Sinteza Parchetelor Militare (1994)</em> prin evaluare critică academică.</p>
       </div>
     </div>
   </div>
@@ -1821,8 +2012,8 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
         <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         Citare recomandată și preluare în presă (CC BY 4.0)
       </h3>
-      <p>Cele <strong>8 planșe la 300 DPI</strong>, textul și tabelul CSV pot fi preluate gratuit în articole, studii și materiale editoriale cu menționarea sursei:</p>
-      <div id="cite-text" class="cite-block mono">Inițiativa de Cercetare Deschisă „Decembrie 1989” (2026). Șase ipoteze structurale și de audit computațional despre Decembrie 1989 (Working Paper v2.0). Zenodo. https://doi.org/10.5281/zenodo.25481446</div>
+      <p>Cele <strong>11 planșe la 300 DPI</strong>, textul și tabelele CSV pot fi preluate gratuit în articole, studii și materiale editoriale cu menționarea sursei:</p>
+      <div id="cite-text" class="cite-block mono">Inițiativa de Cercetare Deschisă „Decembrie 1989” (2026). Unsprezece ipoteze structurale și computaționale despre Decembrie 1989 (+ Modulul București) — Working Paper v3.1. Zenodo. https://doi.org/10.5281/zenodo.25481446</div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
         <button class="copy-btn" onclick="copyText('cite-text', this)">
           <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -1836,10 +2027,11 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
         <svg class="ico" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
         Reproducerea statisticii și a auditului verbatim (MIT)
       </h3>
-      <p>Scripturile rulează fără dependențe externe (Python 3 standard): verifică toate cele 20.000 de permutări + 5 teste de sensibilitate și toate cele 75 ancore verbatim direct pe cele 38 texte oficiale <code>texte/*.txt</code>:</p>
+      <p>Scripturile rulează fără dependențe externe (Python 3 standard): verifică toate cele 20.000 de permutări + 5 teste de sensibilitate și toate cele 160 ancore verbatim publice (152 interne + 8 externe, 0 erori) direct pe cele 38 texte oficiale <code>texte/*.txt</code>:</p>
       <div id="cmd-text" class="cite-block mono">git clone https://github.com/decembrie1989open/atlas-decembrie-1989.git
 cd atlas-decembrie-1989
 python3 scripturi/analyze_macro_hypotheses.py
+python3 scripturi/analyze_pillar2_pillar3.py
 python3 scripturi/audit_corpus.py</div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
         <button class="copy-btn" onclick="copyText('cmd-text', this)">
@@ -1855,11 +2047,11 @@ python3 scripturi/audit_corpus.py</div>
 <footer>
   <div class="footer-row">
     <div>
-      <strong>Inițiativa de Cercetare Deschisă „Decembrie 1989”</strong> — Working Paper v2.0 (22 decembrie 2026) ·
+      <strong>Inițiativa de Cercetare Deschisă „Decembrie 1989”</strong> — Working Paper v3.1 (25 decembrie 2026) ·
       Licență <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a> (text/date/planșe) &amp; MIT (cod) · Texte oficiale: Legea 8/1996 art. 9 · Hartă: geoBoundaries ADM1
     </div>
     <div>
-      <a href="working-paper/atlas-decembrie-1989-working-paper-v2.pdf" target="_blank">PDF v2.1 (16 p.)</a> &nbsp;·&nbsp;
+      <a href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank">PDF v3.1 (21 p.)</a> &nbsp;·&nbsp;
       <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank">Zenodo DOI</a> &nbsp;·&nbsp;
       <a href="https://github.com/decembrie1989open/atlas-decembrie-1989" target="_blank">GitHub</a> &nbsp;·&nbsp;
       <a href="mailto:decembrie1989.open@gmail.com">decembrie1989.open@gmail.com</a>
@@ -1881,7 +2073,7 @@ python3 scripturi/audit_corpus.py</div>
 </div>
 
 <script>
-/* All 8 Figures ordered sequentially for Working Paper v2.0 */
+/* All 10 Figures on index.html ordered sequentially for Working Paper v3.1 (+ Fig 7 on bucuresti.html) */
 const FIGURES = [
   {src:"figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png", cap:"Figura 1 — Anatomia păcii: Perechi-Oglindă, Matricea C1–C4 și impactul C2 = 72,0% (HIP-019)"},
   {src:"figuri/fig3_doua_revolutii_decuplate_hip018.png", cap:"Figura 2A — Cele două revoluții decuplate: Faza 1 vs. Faza 2 (Pearson r = 0,126 — HIP-018)"},
@@ -1890,7 +2082,9 @@ const FIGURES = [
   {src:"figuri/fig6_audit_pista_sovietica_v2.png", cap:"Figura 4 — Auditul pe 4 niveluri al pistei sovietice: Malta, Moscova (24 dec.), inflația 0→40.000 și frontiera URSS (HIP-012+010+005)"},
   {src:"figuri/fig7_audit_matematic_si_cedo_v2.png", cap:"Figura 5 — Auditul matematic al bilanțurilor oficiale (1989–2019) și blocajul judiciar în 6 hotărâri CEDO (HIP-011+013)"},
   {src:"figuri/fig8_audit_nlp_terorist_20dec_v2.png", cap:"Figura 6 — Audit NLP/lexical: Genetica cuvântului terorist și inversiunea în <2 ore din 20 dec. 1989 (HIP-003)"},
-  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 7 — Arhitectura metodologică: Abducție asistată de LLM + Verificare Deterministă (Secț. 9)"}
+  {src:"figuri/fig10_arbore_copiere_si_selectie_biologica.png", cap:"Figura 8 — Pilonul III: Arborele copierii ascunse (p_cond = 1/432, HIP-027) și selecția biologică a vinovaților (ρ = +0,040; fără GDPR +0,167, HIP-022)"},
+  {src:"figuri/fig11_asincronie_intuneric_balistica_si_colaps.png", cap:"Figura 9 — Pilonul III: Asincronia debutului focului (13/14 după apus, p_2s = 0,0237, HIP-028), semnătura balistică (HIP-029) și orbirea live T0 (HIP-023)"},
+  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 10 — Arhitectura metodologică v3.1: Abducție asistată de LLM + Verificare Deterministă pe 3 piloni (Secț. 15)"}
 ];
 let lbIdx = 0, heroPlateIdx = 0, fig2CurIdx = 1;
 
@@ -2067,8 +2261,9 @@ function renderTable() {
   }).join('');
 }
 
-/* Glossary Data (42 entries) */
+/* Glossary Data (51 entries) */
 const ABBR = [
+  ["7-gram","Secvență continuă de 7 cuvinte normalizate utilizată în text-reuse fingerprinting pentru detectarea copierii textuale între documente (HIP-027)."],
   ["AA","Artilerie / rachete Antiaeriene (subunități CAAT implicate în tragerile pe ținte radar din 23–24 dec.)."],
   ["ABI","Autovehicul Blindat de Intervenție (blindat ușor în dotarea USLA, Miliției și Trupelor de Securitate)."],
   ["Almaz-2 / Vozduh","Interfață sovietică de simulare automatizată pe radarele CAAT de sol (invocată de OFF-2019 ca sursă unică; infirmată ca explicație exclusivă în Ipoteza III)."],
@@ -2080,6 +2275,7 @@ const ABBR = [
   ["CI","Contrainformații (structuri operative DSS / militare; arderea dosarelor CI pe 22 dec.)."],
   ["CJP","Consiliul Județean de Partid / Prefectura."],
   ["CMJ","Centrul Militar Județean (mobilizare și evidență MApN)."],
+  ["CMS","Consiliul Militar Superior al MApN (9 generali decedați listați la OFF-2019 L3301–L3315)."],
   ["CNSAS","Consiliul Național pentru Studierea Arhivelor Securității."],
   ["COMINT","Communications Intelligence — interceptarea comunicațiilor radio."],
   ["CPEx","Comitetul Politic Executiv al CC al PCR (ședința din 17 dec. 1989)."],
@@ -2091,11 +2287,13 @@ const ABBR = [
   ["DSS","Departamentul Securității Statului (11.404 cadre la 22.12.1989 conform SRI Vol. 9, excl. UM 0544)."],
   ["F1 / F2","Cele două faze din HIP-018: F1 = 16–21 dec. (represiune anticeaușistă); F2 = 22–27 dec. (post-fuga dictatorului)."],
   ["FTS5","Full-Text Search 5 — motorul determinist SQLite utilizat pe cele 141.302 linii ale corpusului."],
+  ["GDPR","Regulamentul european privind protecția datelor — invocat pentru anonimizările (...) din OFF-2019 (aplicate asimetric în HIP-022)."],
   ["GP","Gărzile Patriotice (formațiuni paramilitare din întreprinderi și instituții)."],
   ["HIP-NNN / EX-NN","Coduri de trasabilitate: HIP-NNN = ipoteză formalizată; EX-NN = extracție atomică verbatim."],
+  ["HUDOC","Baza de date oficială publică a jurisprudenței Curții Europene a Drepturilor Omului (Strasbourg) — sursa celor 6 hotărâri din Ipoteza V."],
   ["IJMI","Inspectoratul Județean al Ministerului de Interne (Securitatea + Miliția Județeană)."],
   ["IPG","Institutul de Petrol și Gaze din Ploiești (studenții de la barajele Hipodrom Ploiești, 23 dec.)."],
-  ["HUDOC","Baza de date oficială publică a jurisprudenței Curții Europene a Drepturilor Omului (Strasbourg) — sursa celor 6 hotărâri din Ipoteza V."],
+  ["IQR","Interquartile Range (intervalul intercuartilic Q3 − Q1) — măsură robustă a dispersiei temporale (HIP-028: 8,0 ore)."],
   ["KUB (2K12)","Sistem mobil de rachete sol-aer antiaeriene (6 rachete lansate la UM 01459 Medgidia)."],
   ["LLM","Large Language Model — model mare de limbaj utilizat pentru abducție sub control determinist."],
   ["MApN","Ministerul Apărării Naționale (Armata Română)."],
@@ -2106,12 +2304,15 @@ const ABBR = [
   ["NLP","Natural Language Processing — audit lexical computațional pe familii de termeni și inversiuni discursive (Ipoteza VI)."],
   ["NUP","Neînceperea Urmăririi Penale — soluție de clasare aplicată sincron în 126 dosare (1992–1996), anulată după reforma din 2004 (CEDO)."],
   ["OCR","Optical Character Recognition (tesseract-ron + OpenCV adaptiv pe PDF-urile scanate SRI)."],
+  ["OR","Odds Ratio (raportul șanselor) — măsoară amplificarea ponderii celor 3 inculpați vii între Senat 1994 și Parchet 2019 (OR = 7,55, HIP-022)."],
   ["p_mean / p_rank","Valori p bilaterale din 20.000 permutări exacte pe diferența de medii (p_mean), respectiv ranguri Mann-Whitney (p_rank)."],
   ["PTTR","Poștă, Telefoane, Telegraf și Radio."],
   ["r, R², rho","Coeficientul liniar Pearson (r), variația explicată (R² = r²) și corelația de rang Spearman (rho)."],
   ["„S” / „T.O.”","Rețele telefonice speciale guvernamentale („S” = telefon scurt guvernamental; „T.O.” = tehnică operativă)."],
+  ["SPM 1994","Sinteza Parchetelor Militare (1990–1994) — posibil prototext comun al filiației Senat → Parchet 2019 propus spre verificare în HIP-027."],
   ["SRI","Serviciul Român de Informații (declasificarea Fondului 11408 — 13 volume în dec. 2022)."],
   ["T0 – T3","Straturi temporale: T0 contemporan (dec. 1989), T1 SRI (1991–92), T2 parlamentar/judiciar (1994–99), T3 CEDO/rechizitoriu (2006–19)."],
+  ["UM 0110 / UM 0617","Unități centrale DSS: UM 0110 (contraspionaj bloc estic / anti-KGB) și UM 0617 (Direcția a II-a Economică, seria zilnică T0 din SRI Vol. 9 & 11)."],
   ["TAB / TVR / UM / URSS / USLA","Transportor Amfibiu Blindat / Televiziunea Română / Unitate Militară / Uniunea Sovietică / Unitatea Specială de Luptă Antiteroristă (7 din 16 morți DSS = 43,75%)."]
 ];
 function renderAbbr() {
@@ -2197,16 +2398,16 @@ function renderBib() {
   }).join('');
 }
 
-/* Interactive SVG Donut Charts: Corpus Volume vs. Public v2.0 (75 anchors, 92.0% non-SRI) & Full Base (139 anchors, 82.0% non-SRI) */
+/* Interactive SVG Donut Charts: Corpus Volume vs. Public v3.1 (160 anchors, 80.6% non-SRI) & v2.0 (75 anchors, 92.0% non-SRI) */
 const FAMILIES = [
-  {id:"tismaneanu", label:"Comisia Tismăneanu 2006 (T3)", short:"Tismăneanu 2006", color:"#B5AFA4", docs:1,  words:418830, pubA:1,  allA:1},
-  {id:"sri",        label:"Fond SRI 11408 (T1, 13 vol.)",  short:"Fond SRI 11408",  color:"#B07A28", docs:13, words:310090, pubA:6,  allA:25},
-  {id:"senat",      label:"Comisia Senatorială 1994 (T2)", short:"Senat 1994",      color:"#1D3557", docs:9,  words:307500, pubA:33, allA:54},
-  {id:"parchet",    label:"Parchetul Militar 2019 (T3)",   short:"Parchet 2019",    color:"#8B1E24", docs:1,  words:55759,  pubA:11, allA:19},
-  {id:"cedo",       label:"Hotărâri CEDO (T3, 6 cauze)",   short:"CEDO (6 cauze)",  color:"#245B43", docs:6,  words:49724,  pubA:7,  allA:7},
-  {id:"arhive",     label:"Arhive SUA/URSS/UK (T0/T2)",    short:"Arhive externe",  color:"#5C4D7D", docs:4,  words:31968,  pubA:8,  allA:15},
-  {id:"primare",    label:"Documente primare 1989 (T0)",   short:"Primare 1989 T0", color:"#1B5E6E", docs:7,  words:21248,  pubA:8,  allA:15},
-  {id:"csj",        label:"Curtea Supremă 1999 (T2)",      short:"CSJ 1999",        color:"#4E7A96", docs:1,  words:8231,   pubA:1,  allA:3}
+  {id:"tismaneanu", label:"Comisia Tismăneanu 2006 (T3)", short:"Tismăneanu 2006", color:"#B5AFA4", docs:1,  words:418830, pubA:10, allA:1},
+  {id:"sri",        label:"Fond SRI 11408 (T0/T1, 13 vol.)", short:"Fond SRI 11408", color:"#B07A28", docs:13, words:310090, pubA:31, allA:6},
+  {id:"senat",      label:"Comisia Senatorială 1994 (T2)", short:"Senat 1994",      color:"#1D3557", docs:9,  words:307500, pubA:59, allA:33},
+  {id:"parchet",    label:"Parchetul Militar 2019 (T3)",   short:"Parchet 2019",    color:"#8B1E24", docs:1,  words:55759,  pubA:33, allA:11},
+  {id:"cedo",       label:"Hotărâri CEDO (T3, 6 cauze)",   short:"CEDO (6 cauze)",  color:"#245B43", docs:6,  words:49724,  pubA:9,  allA:7},
+  {id:"arhive",     label:"Arhive SUA/URSS/UK (T0/T2)",    short:"Arhive externe",  color:"#5C4D7D", docs:4,  words:31968,  pubA:8,  allA:8},
+  {id:"primare",    label:"Documente primare 1989 (T0)",   short:"Primare 1989 T0", color:"#1B5E6E", docs:7,  words:21248,  pubA:9,  allA:8},
+  {id:"csj",        label:"Curtea Supremă 1999 (T2)",      short:"CSJ 1999",        color:"#4E7A96", docs:1,  words:8231,   pubA:1,  allA:1}
 ];
 const TOT_WORDS = FAMILIES.reduce((s, f) => s + f.words, 0);
 let contribMode = 'pub';
@@ -2263,7 +2464,7 @@ function highlightFamily(fid) {
   volC.innerHTML = `<div class="donut-big" style="color:${f.color};">${wPct}%</div><div class="donut-lbl">${f.short}</div><div class="donut-meta">${f.words.toLocaleString('ro-RO')} cuv. (${f.docs} ${f.docs===1?'sursă':'surse'})</div>`;
 
   const isPub = contribMode === 'pub';
-  const totA = isPub ? 75 : 139;
+  const totA = isPub ? 160 : 75;
   const valA = isPub ? f.pubA : f.allA;
   const aPct = (100 * valA / totA).toFixed(1).replace('.', ',');
   const dens = ((valA / totA) / (f.words / TOT_WORDS)).toFixed(1).replace('.', ',') + '× densitate';
@@ -2276,17 +2477,17 @@ function renderDonuts() {
   buildDonut('donut-vol-svg', 'donut-vol-legend', volItems, TOT_WORDS, 'cuv.');
 
   const isPub = contribMode === 'pub';
-  const totA = isPub ? 75 : 139;
+  const totA = isPub ? 160 : 75;
   const conItems = FAMILIES
     .map(f => ({...f, val: isPub ? f.pubA : f.allA}))
     .filter(f => f.val > 0)
     .sort((a, b) => b.val - a.val);
   conDefaultHtml = isPub
-    ? `<div class="donut-big" style="color:#245B43;">92,0%</div><div class="donut-lbl">Ancore non-SRI</div><div class="donut-meta">69 / 75 ancore publice v2.0</div>`
-    : `<div class="donut-big" style="color:#245B43;">82,0%</div><div class="donut-lbl">Ancore non-SRI</div><div class="donut-meta">114 / 139 ancore (19 ipoteze)</div>`;
+    ? `<div class="donut-big" style="color:#245B43;">80,6%</div><div class="donut-lbl">Ancore non-SRI</div><div class="donut-meta">129 / 160 ancore publice v3.1</div>`
+    : `<div class="donut-big" style="color:#245B43;">92,0%</div><div class="donut-lbl">Ancore non-SRI</div><div class="donut-meta">69 / 75 ancore Pilon I–II (v2.0)</div>`;
   document.getElementById('contrib-sub').textContent = isPub
-    ? '75 ancore verbatim publice v2.0 (11 fișe HIP) · 92,0% non-SRI'
-    : '139 ancore verbatim auditate (toate 19 ipotezele) · 82,0% non-SRI';
+    ? '160 ancore verbatim publice v3.1 (18 fișe HIP) · 80,6% non-SRI'
+    : '75 ancore verbatim Pilon I–II (11 fișe v2.0) · 92,0% non-SRI';
   buildDonut('donut-contrib-svg', 'donut-contrib-legend', conItems, totA, 'anc.');
   highlightFamily(null);
 }

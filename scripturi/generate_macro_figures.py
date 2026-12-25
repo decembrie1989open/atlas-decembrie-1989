@@ -2,7 +2,7 @@
 """
 Generează cele 8 planșe editoriale (300 DPI, 2× supersampling Lanczos, estetică academică
 Financial Times / Nature / Tufte, armonizată cu site-ul interactiv pe hârtie #FAF9F6)
-pentru Working Paper v2.0 — 6 ipoteze în 2 piloni:
+pentru Working Paper v3.0 — 11 ipoteze în 3 piloni (+ Modulul București):
 
   FIGURA 1   -> fig4_anatomia_pacii_perechi_oglinda_hip019.png  (HIP-019)
   FIGURA 2A  -> fig3_doua_revolutii_decuplate_hip018.png        (HIP-018)
@@ -11,7 +11,9 @@ pentru Working Paper v2.0 — 6 ipoteze în 2 piloni:
   FIGURA 4   -> fig6_audit_pista_sovietica_v2.png               (HIP-012 + 010 + 005 + URSS)
   FIGURA 5   -> fig7_audit_matematic_si_cedo_v2.png             (HIP-011 + HIP-013)
   FIGURA 6   -> fig8_audit_nlp_terorist_20dec_v2.png            (HIP-003)
-  FIGURA 7   -> fig5_metodologie_pipeline.png                   (Secțiunea 9 — Metodologie)
+  FIGURA 7   -> fig9_anatomia_bucurestiului_480_hip020.png      (Modul Special București)
+  FIGURA 10  -> fig5_metodologie_pipeline.png                   (Secțiunea 15 — Metodologie v3.0)
+  (FIGURA 8 & FIGURA 9 -> scripturi/generate_pillar3_figures.py — Pilonul III)
 
 Surse geometrice: geoBoundaries ROU ADM1 (CC BY 4.0) — date/rou_adm1.geojson
 Rulare:
@@ -198,7 +200,7 @@ def editorial_footer(d, W, H, source_text):
     fy = H - 44
     line(d, M, fy, W - M, fy, color=RULE, width=1.0)
     txt(d, M, fy + 13, source_text, FR(12.5), MUTED)
-    txt(d, W - M, fy + 12, "Inițiativa „Decembrie 1989” · Working Paper v2.0", FSI(13.0), MUTED, anchor="rt")
+    txt(d, W - M, fy + 12, "Inițiativa „Decembrie 1989” · Working Paper v3.1", FSI(13.0), MUTED, anchor="rt")
 
 
 def finish_canvas(img, out_path):
@@ -954,15 +956,15 @@ def make_fig4():
 
 
 # ==============================================================================
-# FIGURA 7 -> fig5_metodologie_pipeline.png (Arhitectura metodologică v2.0)
+# FIGURA 10 -> fig5_metodologie_pipeline.png (Arhitectura metodologică v3.0)
 # ==============================================================================
 def make_fig5():
     W, H = 1860, 880
     img, d, top = editorial_canvas(
         W, H,
-        "FIGURA 7  ·  SECȚIUNEA 9  ·  METODOLOGIE EXPLICITĂ (v2.0)",
+        "FIGURA 10  ·  SECȚIUNEA 15  ·  METODOLOGIE EXPLICITĂ (v3.1)",
         "Arhitectura „Abducție asistată de LLM + Verificare Deterministă”",
-        "Separarea strictă între generarea de ipoteze (LLM), controlul critic uman și verificarea reproductibilă (FTS5, audit verbatim 0 erori, Python)",
+        "Separarea strictă între generarea de ipoteze (LLM), controlul critic uman și verificarea reproductibilă pe 3 piloni (FTS5, 7-gram, audit verbatim 0 erori)",
         accent=OXFORD,
     )
 
@@ -974,29 +976,29 @@ def make_fig5():
             "13 vol. SRI OCR local + verificare vizuală Vol. 9.",
             "Index SQLite FTS5 (141.302 linii, T0–T3).",
         ], "COD + CONTROL UMAN"),
-        ("02", "Abducție LLM\npe 2 piloni", OXFORD_MID, [
+        ("02", "Abducție LLM\npe 3 piloni", OXFORD_MID, [
             "Lectură transversală RO / EN / FR pe 1,2M cuv.",
             "Perechi-oglindă & noduri militare (Pilonul I).",
-            "Contradicții cross-arhivă OFF-2019 vs. T0 (Pilonul II).",
-            "6 ipoteze majore + criterii explicite de infirmare.",
+            "Contradicții cross-arhivă & CEDO (Pilonul II).",
+            "11 ipoteze + Modul București + teste transversale (P. III).",
         ], "LLM + DIRECȚIE UMANĂ"),
         ("03", "Audit verbatim\nanti-halucinație", FOREST, [
             "Zero citate sau cifre din memoria internă AI.",
             "Normalizare NFKD pe segmente ≥12 caractere.",
-            "75 ancore publice (92,0% non-SRI) / 139 totale.",
+            "160 ancore publice (80,6% non-SRI) pe 18 fișe HIP.",
             "audit_corpus.py raportează 0 erori verificabile.",
         ], "COD DETERMINIST · 0 ERORI"),
-        ("04", "Statistică exactă &\nAudit Pilon II", BURG, [
-            "N = 40: 20.000 permutări (p_mean, Mann-Whitney).",
+        ("04", "Statistică exactă &\nAudit Pilon II–III", BURG, [
+            "N = 40/41: 20.000 permutări (p_mean, Mann-Whitney).",
             "5 teste de sensibilitate (fără Sibiu & Brașov).",
-            "Audit lexical FTS5 (Malta, 20 dec.) & aritmetic.",
-            "Triangulare judiciară pe 6 hotărâri CEDO.",
+            "7-gram text-reuse (p_cond = 1/432), binomial & balistică.",
+            "Audit lexical/aritmetic, CEDO & serie zilnică T0.",
         ], "PYTHON DETERMINIST"),
         ("05", "Protocolul 5 Filtre\n& Open DOI", OCHRE, [
             "F1–F2: stratificare T0–T3, bias T1, confounders.",
-            "F3: control negativ & contra-exemple (Strat 2).",
+            "F3: control negativ & contra-exemple (Strat 2, arhive).",
             "F4: reproductibilitate completă (seed = 42).",
-            "F5: Literature Gap Check în Palierul 2 privat.",
+            "F5: Evaluare critică de către istorici specialiști.",
         ], "CONTROL CRITIC UMAN"),
     ]
 
@@ -1038,7 +1040,7 @@ def make_fig5():
 
     roles = [
         ("1. Omul (Cercetătorul)", INK,
-         "PERMIS: Întrebări, arhitectura pe 6 ipoteze, validare vizuală Vol. 9, respingere artefacte, asumarea limitelor.",
+         "PERMIS: Întrebări, arhitectura pe 11 ipoteze (3 piloni), validare vizuală Vol. 9, respingere artefacte, asumarea limitelor.",
          "LIMITĂ: Imposibilitatea lecturii simultane și exhaustive a 141.302 linii în 3 limbi."),
         ("2. LLM / AI (Motor de abducție)", OXFORD,
          "PERMIS: Lectură transversală pe corpus, propunere interogări FTS5, detectare contradicții și contra-ipoteze.",
@@ -1061,7 +1063,7 @@ def make_fig5():
         p2_col = BURG if "INTERZIS" in p2 else (FOREST if "GARANȚIE" in p2 else MUTED)
         draw_wrapped(d, rx0 + pad_l, ny, p2, FB(13.2) if "INTERZIS" in p2 else FR(13.2), rcol_w - pad_l - pad_r, p2_col, line_h=19.5)
 
-    editorial_footer(d, W, H, "Scripturi deschise (MIT): scripturi/analyze_macro_hypotheses.py · scripturi/audit_corpus.py · scripturi/generate_macro_figures.py · Concept DOI: 10.5281/zenodo.25481446.")
+    editorial_footer(d, W, H, "Scripturi deschise (MIT): analyze_macro_hypotheses.py · analyze_pillar2_pillar3.py · audit_corpus.py · generate_*_figures.py · DOI: 10.5281/zenodo.25481446.")
     finish_canvas(img, OUT_DIR / "fig5_metodologie_pipeline.png")
 
 
@@ -1502,13 +1504,13 @@ def make_fig8():
 
 
 # ==============================================================================
-# FIGURA 8 -> fig9_anatomia_bucurestiului_480_hip020.png (Modul Special București)
+# FIGURA 7 -> fig9_anatomia_bucurestiului_480_hip020.png (Modul Special București)
 # ==============================================================================
 def make_fig9():
     W, H = 1860, 1060
     img, d, top = editorial_canvas(
         W, H,
-        "FIGURA 8  ·  MODUL SPECIAL DEDICAT CAPITALEI  ·  HIP-020",
+        "FIGURA 7  ·  MODUL SPECIAL DEDICAT CAPITALEI  ·  HIP-020",
         "Anatomia Bucureștiului (480 morți = 56,3% din RO): dispozitivul, focarele și curba TVR",
         "Supra-concentrarea a 11.032 militari și 274 blindate (OFF-2019), prăbușirea −89,2% a răniților pe 24 dec. și efectul de pârghie N=40 vs. N=41",
         accent=BURG,
