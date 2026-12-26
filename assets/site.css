@@ -1211,3 +1211,73 @@ a:focus-visible, button:focus-visible, .search-input:focus-visible, .table-scrol
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* ==================== AȘEZARE EDITORIALĂ ====================
+   Deschiderea fiecărei ipoteze: figura mare lângă enunț, verdict și probă, alternând stânga-dreapta.
+   Textul curge dedesubt pe coloane, echilibrate separat pentru fiecare subtitlu. */
+main section.band { padding-top: clamp(44px, 4.8vw, 72px); padding-bottom: clamp(44px, 4.8vw, 72px); }
+main section.band h2 { font-size: clamp(27px, 2.75vw, 42px); line-height: 1.1; text-wrap: balance; }
+main .page-hero h1 { font-size: clamp(31px, 3.5vw, 52px); line-height: 1.06; }
+main .page-hero p.page-lead,
+main .hero-lead { font-family: "Newsreader", Georgia, serif; font-size: clamp(17.5px, 1.4vw, 20.5px); line-height: 1.5; }
+main header.hero h1 { font-size: clamp(32px, 3.7vw, 54px); line-height: 1.05; text-wrap: balance; }
+
+main .spread, main .spread.reverse { gap: clamp(24px, 2.6vw, 40px) clamp(24px, 3vw, 46px); align-items: stretch; }
+main .spread { grid-template-columns: minmax(0, 1.72fr) minmax(320px, 1fr); }
+main .spread.reverse { grid-template-columns: minmax(320px, 1fr) minmax(0, 1.72fr); }
+main .spread .spread-copy { display: contents; }
+main .spread .spread-fig { position: static; order: 0; grid-row: 1; grid-column: 1; }
+main .spread .thesis-quote { grid-row: 1; grid-column: 2; margin: 0; padding: clamp(18px, 1.8vw, 28px); border-left: 0; border-top: 3px solid var(--burgundy); font-size: clamp(16.5px, 1.25vw, 18.5px); line-height: 1.48; }
+main .spread.reverse .spread-fig { order: 0; grid-column: 2; }
+main .spread.reverse .thesis-quote { grid-column: 1; }
+main .spread .thesis-quote.p2 { border-top-color: var(--forest); }
+main .spread .thesis-quote.p3 { border-top-color: var(--petrol); }
+main .spread .finding-prose, main .spread .refute-note, main .spread .finding-list { grid-column: 1 / -1; }
+
+main .finding-prose { columns: 22.5em 3; column-gap: clamp(28px, 2.8vw, 44px); column-rule: 1px solid var(--rule); font-family: "Newsreader", Georgia, serif; font-size: 17px; line-height: 1.54; color: var(--ink); }
+main .finding-prose p { margin: 0 0 .8em; font: inherit; color: inherit; max-width: none; orphans: 3; widows: 3; hyphens: auto; }
+main .finding-prose > p:last-child { margin-bottom: 0; }
+main .finding-prose h3 { column-span: all; margin: 22px 0 14px; padding-top: 14px; border-top: 1px solid var(--rule-strong); font-family: "Newsreader", Georgia, serif; font-size: clamp(20px, 1.65vw, 25px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+main .finding-prose .src-ref, main .finding-prose .src-ext { font-size: 11px; }
+main .spread .refute-note { padding: 16px 22px; border-left: 0; border-top: 2px solid var(--ink); font-size: 14.5px; }
+
+/* Blocurile de text ale celorlalte secțiuni: fără chenar, pe coloane, fără goluri sub blocurile scurte */
+main .cards-2, main .hotspots-grid { display: block; columns: 2 26em; column-gap: clamp(30px, 3.4vw, 56px); }
+main .cards-2 > *, main .hotspots-grid > * { break-inside: avoid; margin-bottom: 30px; }
+main section.band .m-card, main .h-card { background: none; border-width: 0; border-top: 2px solid var(--ink); padding: 14px 0 0; }
+main .h-card { border-top-color: var(--burgundy); }
+main section.band .m-card h3, main .h-card h3 { font-size: clamp(19px, 1.55vw, 23px); line-height: 1.2; }
+main section.band .m-card p, main .h-card p { font-family: "Newsreader", Georgia, serif; font-size: 17px; line-height: 1.53; color: var(--ink); }
+main .annex-body p { font-family: "Newsreader", Georgia, serif; font-size: 16.5px; line-height: 1.54; color: var(--ink); }
+
+/* Sinteza: coloane proporționale cu textul */
+main .tldr-step p { font-family: "Newsreader", Georgia, serif; font-size: 16.2px; line-height: 1.46; color: var(--ink); }
+main .tldr-step h3 { font-size: 19px; }
+@media (min-width: 1121px) {
+  main .tldr-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, .8fr) minmax(0, 1.05fr) minmax(0, 1.4fr); gap: 30px; }
+  main .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+}
+@media (max-width: 1120px) {
+  main .spread, main .spread.reverse { grid-template-columns: minmax(0, 1fr); }
+main .spread .spread-fig, main .spread .thesis-quote,
+main .spread.reverse .spread-fig, main .spread.reverse .thesis-quote,
+  main .spread .finding-prose, main .spread .refute-note, main .spread .finding-list { grid-column: 1; grid-row: auto; }
+}
+
+/* Trimiterile la surse, discrete în text */
+main .finding-prose .src-ref, main .finding-prose .src-ext, main .m-card .src-ref, main .m-card .src-ext, main .h-card .src-ref, main .h-card .src-ext, main .thesis-quote .src-ref, main .thesis-quote .src-ext, main .annex-body p .src-ref, main .annex-body p .src-ext {
+  margin: 0; padding: 0; border: 0; border-radius: 0; background: none;
+  font-family: "Inter", sans-serif; font-size: .73em; font-weight: 500; color: var(--oxford);
+  text-decoration: underline; text-decoration-color: #B4C0CF; text-underline-offset: 3px;
+}
+main .finding-prose .src-ref:hover, main .m-card .src-ref:hover, main .h-card .src-ref:hover, main .thesis-quote .src-ref:hover { color: var(--burgundy); text-decoration-color: currentColor; }
+main .spread .thesis-quote, main .spread .thesis-quote p { font-family: "Newsreader", Georgia, serif; }
+main .hero-below { margin-top: clamp(22px, 2.4vw, 34px); padding-top: clamp(18px, 1.8vw, 26px); border-top: 1px solid var(--rule); }
+main .split-2 .m-card { border-left: 0; padding-left: 0; }
+main .hero-below .hip-tldr { max-width: none; margin: 18px 0 0; }
+main .hero-below > .hip-tldr:first-child { margin-top: 0; }
+main .hero-below .pillar-preview { margin: 0; padding: 0; border: 0; }
+@media (min-width: 1121px) { main .hero-below .pillar-preview { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+main .finding-prose .src-ref, main .finding-prose .src-ext, main .m-card .src-ref, main .m-card .src-ext, main .h-card .src-ref, main .h-card .src-ext, main .thesis-quote .src-ref, main .thesis-quote .src-ext, main .annex-body p .src-ref, main .annex-body p .src-ext { display: inline; white-space: nowrap; }
+main .spread .thesis-quote .verdict-text { font-family: "Newsreader", Georgia, serif; font-size: 1em; line-height: 1.48; color: var(--ink); }
+main section.band .m-card { border-left: 0 !important; }
