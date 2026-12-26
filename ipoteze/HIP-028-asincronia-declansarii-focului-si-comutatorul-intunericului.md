@@ -1,6 +1,6 @@
 # HIP-028: Cronologia primelor focuri după `22 decembrie 1989`
 
-- **Versiune:** v3.3
+- **Versiune:** v3.4
 - **Statut:** descriptiv. Testul statistic din versiunea anterioară a fost retras.
 - **Statut față de literatură:** noutatea nu a fost verificată față de cronologiile existente
 - **Ipoteza:** IX. În orașele cu debut datat, focul a început decalat și, cu o excepție, după apus.

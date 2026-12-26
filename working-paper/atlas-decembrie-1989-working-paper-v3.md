@@ -1,9 +1,9 @@
 # Decembrie 1989 în sursele oficiale: auditul documentelor și geografia violenței după 22 decembrie
 
-**Working Paper v3.3 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
+**Working Paper v3.4 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv și date:** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`  
 **Corpus analizat:** 43 de surse, 1.400.902 de cuvinte (77,9% din afara Fondului SRI): 33 de texte incluse în repository și 10 surse externe, indicate prin link | 186 de ancore către surse, dintre care 178 verificate automat | 14 planșe  
-**Notă de versiune:** v3.3 reorganizează lucrarea în jurul a unsprezece ipoteze, include rechizitoriul din 29 iulie 2022, folosește ca surse complementare ordonanța parchetului militar din 2010, încheierea Înaltei Curți din 14 iunie 2024 și piese din dosar și corectează bilanțul incidentului din noaptea de 26 spre 27 decembrie de la Brăila (capitolul 16 și Anexa D).
+**Notă de versiune:** v3.4 raportează textele comune la lungimea fiecărui document, reformulează Ipoteza VII și reface Figura 8. v3.3 reorganizează lucrarea în jurul a unsprezece ipoteze, include rechizitoriul din 29 iulie 2022, folosește ca surse complementare ordonanța parchetului militar din 2010, încheierea Înaltei Curți din 14 iunie 2024 și piese din dosar și corectează bilanțul incidentului din noaptea de 26 spre 27 decembrie de la Brăila (capitolul 16 și Anexa D).
 
 ---
 
@@ -13,7 +13,7 @@
 >
 > **2. Explicații și evidențe oficiale (Ipotezele IV–VI).** Sursele consultate nu susțin o intervenție sovietică decisă dinainte (IV). Mai multe bilanțuri oficiale conțin totaluri care nu concordă cu componentele lor sau cifre atribuite altui obiect, iar anchetele au fost afectate de lipsa de independență a procurorilor militari (V). Textul publicat al teleconferinței din 20 decembrie nu atestă termenul „terorist”, pe care ambele rechizitorii îl plasează acolo; constatarea rămâne condiționată de volumul XII al dosarului (VI).
 >
-> **3. Documentele și limitele lor (Ipotezele VII–XI).** Raportul Senatului și rechizitoriul din 2019 au în comun 2.451 de cuvinte în pasaje identice, provenite unul din celălalt sau dintr-un izvor comun; în aceste pasaje, acordul lor are valoarea unei singure mărturii (VII). Rechizitoriile concentrează mențiunile nominale asupra celor trei inculpați (VIII). În orașele cu debut datat, focul a început decalat și, cu o excepție, după apus (IX, descriptivă). Consumul de circa 12,6 milioane de cartușe este descris de documentele militare drept excesiv și în mare măsură necontrolat, fără să dovedească absența atacatorilor (X). O notă a Securității economice arată că o parte a conducerii primea date energetice false, iar asocierea dintre distrugerea arhivelor și violență nu a putut fi stabilită (XI).
+> **3. Documentele și limitele lor (Ipotezele VII–XI).** Raportul Senatului și rechizitoriul din 2019 au pasaje comune care ocupă 3,7% din rechizitoriu (2.131 din 56.944 de cuvinte), aproape toate în capitolele care relatează evenimentele, provenite unul din celălalt sau dintr-un izvor comun; în aceste pasaje, acordul lor are valoarea unei singure mărturii (VII). Rechizitoriile concentrează mențiunile nominale asupra celor trei inculpați (VIII). În orașele cu debut datat, focul a început decalat și, cu o excepție, după apus (IX, descriptivă). Consumul de circa 12,6 milioane de cartușe este descris de documentele militare drept excesiv și în mare măsură necontrolat, fără să dovedească absența atacatorilor (X). O notă a Securității economice arată că o parte a conducerii primea date energetice false, iar asocierea dintre distrugerea arhivelor și violență nu a putut fi stabilită (XI).
 >
 > **4. Întinderea concluziilor.** Datele privesc condițiile de amplificare a violenței și nu identifică autorii focurilor neelucidate. Rechizitoriul din 2022 atribuie violența unei induceri în eroare exercitate de noua conducere; probele prezentate susțin existența panicii și a focului fratricid mai bine decât intenția de a le produce.
 
@@ -35,7 +35,7 @@ Studiul deplasează întrebarea de la autori la condiții și urmărește de ce 
 | **IV** | Sursele nu susțin o intervenție sovietică decisă dinainte | Susținută în limitele corpusului | 7 |
 | **V** | Bilanțurile oficiale conțin erori, iar anchetele au fost afectate de lipsa de independență | Susținută | 8 |
 | **VI** | Termenul „terorist” este atribuit fără temei teleconferinței din 20 decembrie | Susținută; condiționată de vol. XII | 9 |
-| **VII** | Documentele oficiale au în comun pasaje întinse, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent | Susținută; direcția preluării incertă | 10 |
+| **VII** | Raportul Senatului și rechizitoriile au pasaje comune, concentrate în relatarea evenimentelor, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent | Susținută; direcția preluării incertă | 10 |
 | **VIII** | Rechizitoriile concentrează mențiunile nominale asupra inculpaților | Susținută; absența corelației cu Senatul (v3.1) a fost infirmată | 11 |
 | **IX** | În orașele cu debut datat, focul a început decalat și, cu o excepție, după apus | Descriptivă; testul inferențial retras | 12 |
 | **X** | Documentele militare descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat | Susținută; nu dovedește absența atacatorilor | 13, 6 |
@@ -473,7 +473,7 @@ După 22 decembrie, cuvântul își schimbă referentul. Aplicat până atunci m
 
 ## 10. Ipoteza VII. Filiația textuală a documentelor oficiale (`HIP-027`)
 
-> **IPOTEZA VII.** Documentele oficiale au în comun pasaje întinse, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent.
+> **IPOTEZA VII.** Raportul Senatului și rechizitoriile au pasaje comune, concentrate în relatarea evenimentelor, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent.
 >
 > **Verdict:** Susținută pentru pasajele comune. Direcția preluării rămâne incertă, din cauza unui posibil izvor comun, *Sinteza Parchetelor Militare*.
 >
@@ -485,19 +485,25 @@ Documentele înrudite trebuie să aibă în comun nu doar fapte, ci și formulă
 
 ![Figura 8 — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027)](../figuri/fig10_arbore_copiere_hip027.png)
 
-| Pereche instituțională | Cuvinte comune (`≥ 12` cuv.) | Pasaje | Natura relației |
-|---|---:|---:|---|
-| **SRI (1991–1992) și Senat (1994)** | `1.201` | `44` | Preluare declarată de comisie |
-| **Marele Stat Major și CAAT (1991) și Senat (1994)** | circa `320` | `16–17` | Preluare declarată numai parțial |
-| **Senat (1994) și Parchet (2019)** | **`2.451`** | **`104`** | Patru citări ale Senatului; restul, fără trimitere |
-| **Senat (1994) și Parchet (2022)** | `2.854` | `121` | Niciun citat atribuit Raportului |
-| **Parchet (2019) și Parchet (2022)** | `37.858` | `764` | Aceeași instituție, același dosar |
-| **SRI (1991–1992) și Parchet (2019)** | `0` | `0` | Nicio preluare directă |
-| **Tismăneanu (2006) și restul corpusului** | `19` | `1` | Numai definiția genocidului din Codul penal |
+| Pereche instituțională | Cuvinte comune (`≥ 12` cuv.) | Pasaje | Pondere în textul mai nou | Natura relației |
+|---|---:|---:|---:|---|
+| **SRI (1991–1992) și Senat (1994)** | `1.201` | `44` | `0,4%` | Preluare declarată de comisie |
+| **Marele Stat Major și CAAT (1991) și Senat (1994)** | circa `320` | `16–17` | `0,1%` | Preluare declarată numai parțial |
+| **Senat (1994) și Parchet (2019)** | **`2.451`** | **`104`** | `3,7%` | Patru citări ale Senatului; restul, fără trimitere |
+| **Senat (1994) și Parchet (2022)** | `2.854` | `121` | `1,2%` | Niciun citat atribuit Raportului |
+| **Parchet (2019) și Parchet (2022)** | `37.858` | `764` | `18,9%` | Aceeași instituție, același dosar |
+| **SRI (1991–1992) și Parchet (2019)** | `0` | `0` | `0%` | Nicio preluare directă |
+| **Tismăneanu (2006) și restul corpusului** | `19` | `1` | `sub 0,01%` | Numai definiția genocidului din Codul penal |
+
+*Cuvintele sunt însumate pe perechi de documente; ponderea este calculată pe cuvinte distincte, fără dublă numărare, și se raportează la lungimea textului mai nou.*
 
 ### Cât din textul comun este probă
 
 Totalul de 2.451 de cuvinte dintre Senat și rechizitoriul din 2019 nu măsoară direct dependența, deoarece numără de două ori pasajele prezente în mai multe părți ale Raportului. În textul rechizitoriului, pasajele comune formează 91 de fragmente distincte, cu 2.131 de cuvinte. Dintre acestea, 149 aparțin citatelor atribuite Senatului, iar 722 reproduc documente și declarații pe care ambele texte le puteau cita separat. Rămân 1.260 de cuvinte de proză proprie, fără trimitere (`date/clasificare_pasaje_senat_rechizitoriu.csv`). Pe acest rest, și nu pe totalul brut, se sprijină argumentul filiației.
+
+Raportat la întregul text, ponderea este redusă. Pasajele comune ocupă 3,7% din extrasul din 2019 (2.131 din 56.944 de cuvinte), iar proza proprie, fără trimitere, 2,2%. În volumul din 2022, partea comună cu Raportul Senatului este de 1,2% (2.536 din 209.726 de cuvinte), iar în Raport, partea comună cu notele SRI este de 0,4%. Distribuția este însă inegală: în capitolele I–VII din 2019, care relatează evenimentele până la cele din orașele din provincie, textul comun reprezintă 10,8%, iar în restul actului, 0,3%. În 2022, capitolele I–VII cuprind 76,5% din textul comun cu Raportul (`date/pozitii_text_comun.csv`).
+
+Dependența nu privește, așadar, ansamblul documentelor, ci pasaje determinate, situate mai ales în partea narativă. Măsurătoarea reține numai formulările identice sau aproape identice și nu surprinde parafrazele, astfel încât procentele sunt valori minime ale textului comun, nu o estimare a întregii informații preluate.
 
 Pasajul cu cea mai mare valoare de indiciu este o caracterizare. Rechizitoriul scrie despre Nicolae Ceaușescu că, *„în megalomania sa paranoică, a rămas insensibil la toate semnalele exterioare, incapabil să recepteze corect sensul istoriei şi prea puţin dispus să se adapteze progresului acesteia. Rezultatul, o izolare totală a ţării noastre pe plan extern, fără precedent în trecutul istoric al României”* (`OFF-2019 L132–L137`). Fraza se află, cu aceeași topică, în Raportul Senatului (Partea I, L234), care conține în plus o incisă; trimiterea lipsește. Două anchete independente pot constata același fapt, dar nu formulează în aceeași ordine a cuvintelor aceeași judecată de valoare. Pentru provincie, 38 de pasaje provin din Părțile V și VII ale Raportului, în care cititorul ar căuta o verificare a evenimentelor locale, și toate aparțin prozei proprii.
 
@@ -776,11 +782,13 @@ Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5
 
 Această organizare a muncii nu a prevenit toate erorile. Versiunea 3.1 conținea afirmații fără acoperire în surse, inclusiv una într-o figură, enumerate în Anexa D. Reviziile ulterioare, realizate tot cu asistență AI, nu înlocuiesc evaluarea unui istoric.
 
-### Modificările din versiunea 3.3
+### Modificările din versiunile 3.3 și 3.4
 
 Versiunea 3.3 readuce, după reverificarea în surse, dovezi valide eliminate în v3.2 și este reorganizată în jurul a unsprezece ipoteze; documentarea suplimentară a trecut în Anexa A.
 
 Corpusul include acum rechizitoriul din 29 iulie 2022, publicat integral, dar neluat în considerare până la această versiune. Setul de date județean este cel din v3.2; codificarea condițiilor C1–C4 a fost refăcută după surse (Anexa A.1). Toate corecturile sunt enumerate în Anexa D.
+
+Versiunea 3.4 raportează textele comune la lungimea fiecărui document, reformulează Ipoteza VII și reface Figura 8. Celelalte rezultate nu se modifică.
 
 ### Statutul lucrării
 
@@ -1122,9 +1130,9 @@ Volumele de mai jos nu fac parte din corpusul analizat automat.
 
 ---
 
-## Anexa D — Erată: ce s-a schimbat față de v3.1 și v3.2
+## Anexa D — Erată: ce s-a schimbat față de v3.1, v3.2 și v3.3
 
-Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile corectate în v3.3, prezente în versiunile publicate anterior (v3.2, v3.1 sau ambele). Setul de date județean nu s-a modificat; dintre testele pe județe s-a corectat numai valoarea privind recodificarea Sibiului.
+Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile corectate în v3.3, prezente în versiunile publicate anterior (v3.2, v3.1 sau ambele), iar al treilea, corecturile din v3.4. Setul de date județean nu s-a modificat; dintre testele pe județe s-a corectat numai valoarea privind recodificarea Sibiului.
 
 ### Corecturi introduse în v3.2
 
@@ -1193,3 +1201,10 @@ Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile
 | Ipoteza I: violența a rămas limitată acolo unde au fost îndeplinite toate cele patru condiții (v3.2) | Niciunul dintre orașele cu bilanț redus nu are toate condițiile documentate; ele explică diferențele numai în parte |
 | Întreruperea legăturilor din `23 decembrie`, prezentată drept cauză a dificultății de a verifica alarmele, fără limita ei cronologică (v3.2) | Nu poate explica luptele din noaptea de `22/23 decembrie`; acolo sursele descriu legături care nu fuseseră organizate (capitolul 5) |
 | Turda: președintele local al Frontului a deschis magazia Securității și a distribuit arme (v3.2) | Din dispoziția lui, mai mulți civili au rupt sigiliile, au luat armele și le-au distribuit (`P. VII L844`) |
+
+### Corecturi introduse în v3.4
+
+| În versiunile anterioare | În v3.4 |
+|---|---|
+| Ipoteza VII: documentele oficiale au în comun „pasaje întinse”; textul comun era dat numai în cifre absolute (v3.3) | Pasajele comune sunt raportate la lungimea documentului (3,7% din rechizitoriul din 2019) și descrise ca fiind concentrate în relatarea evenimentelor |
+| Figura 8: 2.451 de cuvinte comune, însumate pe perechi de documente, cu dublă numărare (v3.1–v3.3) | 2.131 de cuvinte distincte; figura arată ponderea și poziția pasajelor în fiecare document |

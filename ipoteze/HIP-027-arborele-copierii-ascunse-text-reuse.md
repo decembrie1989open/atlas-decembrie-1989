@@ -1,7 +1,7 @@
 # HIP-027: Textele comune dintre notele SRI, Raportul Senatului (1994) și rechizitoriile din 2019 și 2022
 
-- **Versiune:** v3.3
-- **Ipoteza:** VII. Documentele oficiale au în comun pasaje întinse, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent.
+- **Versiune:** v3.4
+- **Ipoteza:** VII. Raportul Senatului și rechizitoriile au pasaje comune, concentrate în relatarea evenimentelor, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent.
 - **Verdict:** Susținută pentru pasajele comune. Direcția preluării rămâne incertă, din cauza unui posibil izvor comun, *Sinteza Parchetelor Militare*.
 - **Locul în lucrare:** capitolul 10, Figura 8; Anexa A.9.
 - **Statutul constatării:** verificare directă în text, reproductibilă
@@ -27,6 +27,8 @@ Am căutat secvențe comune de șapte cuvinte, fără potrivirile din interiorul
 | Tismăneanu (`2006`) și restul corpusului | `84` | `1` | `19` |
 
 Cele `2.451` de cuvinte sunt însumate pe perechi de documente, astfel încât un pasaj prezent în două părți ale Raportului Senatului este numărat de două ori. În textul rechizitoriului, pasajele comune formează `91` de fragmente, cu **`2.131`** de cuvinte distincte: **`1.260`** de proză proprie, fără trimitere la sursă, `722` din documente și declarații pe care ambele texte le puteau cita separat și `149` din citate atribuite Senatului (`date/clasificare_pasaje_senat_rechizitoriu.csv`). Argumentul filiației se sprijină pe cele `1.260`.
+
+Pasajele comune ocupă `3,7%` din cele `56.944` de cuvinte ale rechizitoriului din `2019`: `10,8%` din capitolele I–VII, care relatează evenimentele, și `0,3%` din rest. Partea comună cu Raportul este de `1,2%` în rechizitoriul din `2022`, iar partea comună cu notele SRI, de `0,4%` în Raport. Dependența privește pasaje determinate, nu ansamblul documentelor; parafrazele nu sunt măsurate (`date/pozitii_text_comun.csv`).
 
 1. **SRI și Senat.** `1.067` dintre cele `1.201` de cuvinte vin din `Vol. 7` și apar în Partea VIII (`L71–L100`). Raportul Senatului anunță la `L70` că folosește note SRI, deci preluarea este declarată. Alte circa `320` de cuvinte din aceeași parte vin dintr-o [sinteză militară din `3 mai 1991`](https://romanianrevolutionofdecember1989.com/2025/07/14/), document care nu face parte din corpus.
 2. **Senat și rechizitoriul din `2019`.** Rechizitoriul citează Raportul Senatului de patru ori (`L189`, `L665`, `L691`, `L1027`), dar conține și alte pasaje identice, fără trimitere: Partea I (`L234–L235`), Partea V (`L26`, `L79–L80`) și Partea VII (`L712–L713`).

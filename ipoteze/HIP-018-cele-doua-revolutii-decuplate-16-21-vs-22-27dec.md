@@ -2,7 +2,7 @@
 id: HIP-018
 titlu: "Cele două faze ale violenței (16–21 și 22–27 decembrie 1989): amploare diferită, ordine a județelor moderat corelată"
 statut: activă
-versiune: "v3.3"
+versiune: "v3.4"
 ipoteza: "Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane mari; între acestea nu s-a constatat o legătură cu efectivele Securității județene."
 verdict: "Asociere robustă la variantele de codificare încercate, pe o listă de garnizoane stabilită de autor; nu dovedește cauza."
 incadrare: "capitolul 4, Figura 2A, împreună cu HIP-016; Anexa A.2"
@@ -20,7 +20,7 @@ ipoteze_conexe: [HIP-011, HIP-016, HIP-017, HIP-019]
 
 # HIP-018 — Cele două faze ale violenței: `16–21` și `22–27 decembrie 1989`
 
-**Locul în lucrare (v3.3):** Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane mari; între acestea nu s-a constatat o legătură cu efectivele Securității județene; capitolul 4, Figura 2A, împreună cu HIP-016; Anexa A.2.
+**Locul în lucrare (v3.4):** Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane mari; între acestea nu s-a constatat o legătură cu efectivele Securității județene; capitolul 4, Figura 2A, împreună cu HIP-016; Anexa A.2.
 
 **Verdict:** Asociere robustă la variantele de codificare încercate, pe o listă de garnizoane stabilită de autor; nu dovedește cauza.
 

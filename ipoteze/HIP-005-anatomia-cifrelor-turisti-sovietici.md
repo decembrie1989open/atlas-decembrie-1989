@@ -2,7 +2,7 @@
 id: HIP-005
 titlu: "„Turiștii sovietici” în decembrie 1989: intrările înregistrate, mențiunile din rapoartele SRI și cifrele fără sursă primară"
 data_formulare: 2026-12-20
-versiune: v3.3
+versiune: v3.4
 ipoteza: "Ipoteza IV. Sursele nu susțin o intervenție sovietică decisă dinainte."
 verdict: "Susținută în limitele corpusului. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza lui."
 incadrare: "capitolul 7, Figura 5, împreună cu HIP-010 și HIP-012"

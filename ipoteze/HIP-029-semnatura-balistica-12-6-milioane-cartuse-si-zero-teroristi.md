@@ -1,6 +1,6 @@
 # HIP-029: Muniția consumată în decembrie 1989 raportată la numărul morților
 
-- **Versiune:** v3.3
+- **Versiune:** v3.4
 - **Statut:** indicator descriptiv, fără etalon de comparație
 - **Statut față de literatură:** raport calculat aici; noutatea nu a fost verificată
 - **Ipoteza:** X. Documentele militare descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat.

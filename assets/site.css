@@ -1234,7 +1234,7 @@ main .spread .thesis-quote.p2 { border-top-color: var(--forest); }
 main .spread .thesis-quote.p3 { border-top-color: var(--petrol); }
 main .spread .finding-prose, main .spread .refute-note, main .spread .finding-list { grid-column: 1 / -1; }
 
-main .finding-prose { columns: 22.5em 3; column-gap: clamp(28px, 2.8vw, 44px); column-rule: 1px solid var(--rule); font-family: "Newsreader", Georgia, serif; font-size: 17px; line-height: 1.54; color: var(--ink); }
+main .finding-prose { columns: 22.5em; column-gap: clamp(28px, 2.8vw, 44px); column-rule: 1px solid var(--rule); font-family: "Newsreader", Georgia, serif; font-size: 17px; line-height: 1.54; color: var(--ink); }
 main .finding-prose p { margin: 0 0 .8em; font: inherit; color: inherit; max-width: none; orphans: 3; widows: 3; hyphens: auto; }
 main .finding-prose > p:last-child { margin-bottom: 0; }
 main .finding-prose h3 { column-span: all; margin: 22px 0 14px; padding-top: 14px; border-top: 1px solid var(--rule-strong); font-family: "Newsreader", Georgia, serif; font-size: clamp(20px, 1.65vw, 25px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
@@ -1242,7 +1242,7 @@ main .finding-prose .src-ref, main .finding-prose .src-ext { font-size: 11px; }
 main .spread .refute-note { padding: 16px 22px; border-left: 0; border-top: 2px solid var(--ink); font-size: 14.5px; }
 
 /* Blocurile de text ale celorlalte secțiuni: fără chenar, pe coloane, fără goluri sub blocurile scurte */
-main .cards-2, main .hotspots-grid { display: block; columns: 2 26em; column-gap: clamp(30px, 3.4vw, 56px); }
+main .cards-2, main .hotspots-grid { display: block; columns: 26em; column-gap: clamp(30px, 3.4vw, 56px); }
 main .cards-2 > *, main .hotspots-grid > * { break-inside: avoid; margin-bottom: 30px; }
 main section.band .m-card, main .h-card { background: none; border-width: 0; border-top: 2px solid var(--ink); padding: 14px 0 0; }
 main .h-card { border-top-color: var(--burgundy); }
@@ -1281,3 +1281,72 @@ main .hero-below .pillar-preview { margin: 0; padding: 0; border: 0; }
 main .finding-prose .src-ref, main .finding-prose .src-ext, main .m-card .src-ref, main .m-card .src-ext, main .h-card .src-ref, main .h-card .src-ext, main .thesis-quote .src-ref, main .thesis-quote .src-ext, main .annex-body p .src-ref, main .annex-body p .src-ext { display: inline; white-space: nowrap; }
 main .spread .thesis-quote .verdict-text { font-family: "Newsreader", Georgia, serif; font-size: 1em; line-height: 1.48; color: var(--ink); }
 main section.band .m-card { border-left: 0 !important; }
+
+/* ==================== O SINGURĂ GRILĂ ====================
+   Toată lățimea ecranului; aceeași așezare la fiecare ipoteză; un singur fundal. */
+:root { --gutter: clamp(18px, 2.4vw, 48px); }
+main header.hero, main .page-hero, main section.band, main section.band.alt, main .toc-band, main .tldr-band, main .ledger-band { background: var(--paper); }
+main section.band { padding-top: clamp(34px, 3.4vw, 50px); padding-bottom: clamp(34px, 3.4vw, 50px); }
+main .band-header { margin-bottom: 20px; padding-bottom: 12px; }
+
+/* Antetul paginilor: titlul și introducerea în stânga, nota în dreapta */
+main .page-hero-inner { max-width: none; }
+@media (min-width: 1121px) {
+  main .page-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(28px, 3.4vw, 52px); align-items: start; }
+  main .page-hero-inner > * { grid-column: 1 / -1; }
+  main .page-hero-inner > .page-lead { grid-column: 1; margin-bottom: 20px; }
+  main .page-hero-inner > .hip-tldr { grid-column: 2; margin: 4px 0 20px; }
+  main .page-hero-inner > .page-lead:not(:has(+ .hip-tldr)) { grid-column: 1 / -1; max-width: none; }
+}
+main .hip-tldr { background: none; border: 0; border-top: 2px solid var(--oxford); padding: 12px 0 0; }
+
+/* Ipotezele: figura mereu în stânga, enunțul în dreapta, la aceeași înălțime */
+main .spread, main .spread.reverse { gap: 26px clamp(24px, 2.8vw, 40px); }
+@media (min-width: 1121px) {
+  main .spread, main .spread.reverse { grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); }
+  main .spread .spread-fig, main .spread.reverse .spread-fig { grid-column: 1; }
+  main .spread .thesis-quote, main .spread.reverse .thesis-quote { grid-column: 2; }
+}
+main figure.fig-frame, main .hero-plate { background: none; border: 0; padding: 0; }
+main .hero-plate img { border: 0; background: none; }
+main .spread .thesis-quote { background: none; padding: 14px 0 0; }
+main .thesis-label { letter-spacing: .04em; }
+
+/* Coloanele se umplu egal: textul poate trece dintr-un bloc în coloana următoare */
+main .finding-prose { column-gap: clamp(24px, 2.8vw, 40px); }
+main .finding-prose p { orphans: 2; widows: 2; }
+main .finding-prose h3 { margin: 16px 0 10px; padding-top: 12px; }
+main .cards-2 > *, main .hotspots-grid > * { break-inside: auto; margin-bottom: 22px; }
+main .cards-2 h3, main .hotspots-grid h3 { break-after: avoid; }
+main .cards-2 p, main .hotspots-grid p { orphans: 2; widows: 2; }
+main .band > .m-card:has(p + p) { columns: 26em; column-gap: clamp(30px, 3.4vw, 56px); }
+main .band > .m-card h3 { column-span: all; }
+main .refute-note { background: none; padding: 12px 0 0; border-left: 0; border-top: 2px solid var(--ink); font-size: 14.5px; }
+main .tldr-box { background: none; border: 0; border-top: 2px solid var(--ink); padding: 18px 0 0; }
+main header.hero h1 { font-size: clamp(31px, 3.1vw, 48px); }
+main section.band h2 { font-size: clamp(26px, 2.5vw, 38px); }
+main .hero-below .cta-row { margin: 0 0 18px; }
+main .hero-below .pillar-preview { margin-bottom: 20px; }
+main .pillar-preview .pp-col { background: none; }
+main .h-card > :first-child { break-after: avoid; }
+main .band > .thesis-quote { background: none; border-left: 0; border-top: 3px solid var(--burgundy); padding: 14px 0 0; }
+@media (min-width: 1121px) {
+  main .band > .thesis-quote { columns: 3; column-gap: clamp(24px, 2.8vw, 40px); }
+  main .band > .thesis-quote .thesis-label:not(:first-child) { break-before: column; margin-top: 0 !important; }
+}
+
+/* Introducerea ipotezei: sub figură pe ecrane medii, lângă enunț pe ecrane late */
+main .finding-intro { grid-column: 1 / -1; }
+main .annex-body p { max-width: none; }
+main .annex-body:has(> p + p) { columns: 26em; column-gap: clamp(24px, 2.8vw, 40px); }
+main .annex-body > :not(p) { column-span: all; }
+main .hero-lead, main .page-hero p.page-lead, main .tldr-lead { max-width: none; }
+@media (min-width: 1600px) {
+  main .spread, main .spread.reverse { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  main .spread .spread-fig, main .spread.reverse .spread-fig { grid-column: 1 / span 2; }
+  main .spread .thesis-quote, main .spread.reverse .thesis-quote { grid-column: 3; }
+  main .spread .finding-intro { grid-column: 4; grid-row: 1; columns: auto; border-top: 1px solid var(--rule-strong); padding-top: 12px; }
+}
+main .finding-intro ~ .finding-prose { border-top: 0; padding-top: 0; }
+main .finding-intro ~ .finding-prose > h3:first-child { margin-top: 0; }
+main .spread .refute-note, main section.band.alt .refute-note { background: none; padding: 12px 0 0; }

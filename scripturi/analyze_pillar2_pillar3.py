@@ -690,6 +690,8 @@ def verifica_pasaje_2022(sr_spans19, docs38, linii_2022):
     # 11c. Senat–2022: aceleași texte și praguri ca în Testul A, cu OFF-2022 în locul lui OFF-2019
     toate22, grame, sr22 = text_reuse({**{k: v for k, v in docs38.items() if k != OFF2019}, OFF2022: d22})
     fr22 = reuneste([(s, e, (sid, a, b)) for s, e, sid, a, b, _ in sr22])
+    print("    Capitolele din 2022, partea comună cu Raportul Senatului:")
+    pe_capitole(CAP_2022, lin22, {i for s, e, _ in fr22 for i in range(s, e)})
     verifica_pozitii(poz + [("Rechizitoriu 2022", len(toks22), "Senat 1994", s, e, "") for s, e, _ in fr22])
     prov = [x for x in sr22 if "-part5-" in x[2] or "-part7-" in x[2]]
     print("\n[HIP-027 · Senat–2022] Aceleași praguri, OFF-2022 în locul lui OFF-2019:")

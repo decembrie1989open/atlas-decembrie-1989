@@ -2,7 +2,7 @@
 id: HIP-003
 titlu: "Cuvântul „terorist” în 20 decembrie 1989: textul publicat al teleconferinței, cuvântarea televizată și atestările anterioare"
 data_formulare: 2026-12-20
-versiune: v3.3
+versiune: v3.4
 ipoteza: "Ipoteza VI. Termenul „terorist” este atribuit fără temei teleconferinței din 20 decembrie."
 verdict: "Susținută pe textul disponibil și condiționată de colaționarea cu vol. XII – Documente, p. 2–17, invocat de acuzare în 2022."
 incadrare: "capitolul 9, Figura 7; Anexa A.8"

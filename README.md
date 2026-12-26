@@ -2,9 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481446.svg)](https://doi.org/10.5281/zenodo.25481446)
 
-**Working Paper v3.3 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
+**Working Paper v3.4 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
-- **Lucrarea (PDF, 54 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
+- **Lucrarea (PDF, 55 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
 - **Site interactiv:** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)
 - **DOI (toate versiunile):** [10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)
 - **Contact:** `decembrie1989.open@gmail.com`
@@ -13,7 +13,7 @@ După plecarea lui Nicolae Ceaușescu, între 22 și 27 decembrie 1989, au murit
 
 Datele privesc condițiile de amplificare a violenței și nu identifică autorii focurilor neelucidate. Rechizitoriul din 2019, sursa bilanțului pe județe, și cel din 29 iulie 2022, versiunea de referință a acuzării, sunt acte pe care nicio instanță nu le-a confirmat pe fond; cauza a fost restituită definitiv la parchet la 20 septembrie 2024. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.
 
-Versiunea 3.3 reorganizează lucrarea în jurul a unsprezece ipoteze, include rechizitoriul din 2022 și folosește surse complementare, între care ordonanța parchetului militar din 2010 și încheierea Înaltei Curți din 2024. De asemenea, readuce dovezi și argumente eliminate în v3.2, reverificate în surse, și corectează erori, între care bilanțul incidentului din noaptea de 26 spre 27 decembrie de la Brăila: cinci militari și doi civili. Anexa D enumeră cele 30 de corecturi introduse în v3.2 și cele 28 introduse în v3.3. Setul de date județean nu s-a modificat; dintre testele pe județe s-a corectat numai valoarea privind recodificarea Sibiului.
+Versiunea 3.4 raportează textele comune la lungimea fiecărui document, reformulează Ipoteza VII și reface Figura 8. Versiunea 3.3 reorganizează lucrarea în jurul a unsprezece ipoteze, include rechizitoriul din 2022 și folosește surse complementare, între care ordonanța parchetului militar din 2010 și încheierea Înaltei Curți din 2024. De asemenea, readuce dovezi și argumente eliminate în v3.2, reverificate în surse, și corectează erori, între care bilanțul incidentului din noaptea de 26 spre 27 decembrie de la Brăila: cinci militari și doi civili. Anexa D enumeră cele 30 de corecturi introduse în v3.2 și cele 28 introduse în v3.3. Setul de date județean nu s-a modificat; dintre testele pe județe s-a corectat numai valoarea privind recodificarea Sibiului.
 
 ## Corpusul
 
@@ -37,7 +37,7 @@ Sursele complementare (ordonanța din 2010, încheierea Înaltei Curți din 2024
 | **IV** | Sursele nu susțin o intervenție sovietică decisă dinainte | Susținută în limitele corpusului | 7 | [HIP-012](ipoteze/HIP-012-mitul-malta-panama-doctrina-brejnev.md), [HIP-010](ipoteze/HIP-010-interventia-sovietica-si-contradictia-t0.md), [HIP-005](ipoteze/HIP-005-anatomia-cifrelor-turisti-sovietici.md) |
 | **V** | Bilanțurile oficiale conțin erori, iar anchetele au fost afectate de lipsa de independență | Susținută | 8 | [HIP-011](ipoteze/HIP-011-audit-statistic-si-saltul-victimelor.md), [HIP-013](ipoteze/HIP-013-audit-cedo-blocaj-judiciar-si-brasov.md) |
 | **VI** | Termenul „terorist” este atribuit fără temei teleconferinței din 20 decembrie | Susținută; condiționată de vol. XII | 9 | [HIP-003](ipoteze/HIP-003-teroristi-si-inversiunea-20dec.md) |
-| **VII** | Documentele oficiale au în comun pasaje întinse, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent | Susținută; direcția preluării incertă | 10 | [HIP-027](ipoteze/HIP-027-arborele-copierii-ascunse-text-reuse.md) |
+| **VII** | Raportul Senatului și rechizitoriile au pasaje comune, concentrate în relatarea evenimentelor, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent | Susținută; direcția preluării incertă | 10 | [HIP-027](ipoteze/HIP-027-arborele-copierii-ascunse-text-reuse.md) |
 | **VIII** | Rechizitoriile concentrează mențiunile nominale asupra inculpaților | Susținută; absența corelației cu Senatul (v3.1) a fost infirmată | 11 | [HIP-022](ipoteze/HIP-022-asimetria-memoriei-judiciare-si-sri-vol8.md) |
 | **IX** | În orașele cu debut datat, focul a început decalat și, cu o excepție, după apus | Descriptivă; testul inferențial retras | 12 | [HIP-028](ipoteze/HIP-028-asincronia-declansarii-focului-si-comutatorul-intunericului.md) |
 | **X** | Documentele militare descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat | Susținută; nu dovedește absența atacatorilor | 13, 6 | [HIP-029](ipoteze/HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md) |
@@ -97,7 +97,7 @@ Ambele rechizitorii afirmă că Nicolae Ceaușescu i-a numit „teroriști” pe
 
 ### Ipoteza VII. Filiația textuală a documentelor oficiale ([HIP-027](ipoteze/HIP-027-arborele-copierii-ascunse-text-reuse.md))
 
-Raportul Senatului (1994) și rechizitoriul din 2019 au în comun 2.451 de cuvinte în 104 pasaje și prezintă orașele din provincie cu aceleași patru abateri de la ordinea alfabetică. Fără dubla numărare, în textul rechizitoriului rămân 91 de fragmente, cu 2.131 de cuvinte, dintre care 1.260 de proză proprie, reluată fără trimitere ([clasificarea fiecărui fragment](date/clasificare_pasaje_senat_rechizitoriu.csv)). Al doilea document reia pasaje din primul sau ambele derivă dintr-un text comun; în pasajele comune, acordul lor are valoarea unei singure mărturii. Rechizitoriul din 2022 nu mai citează Raportul, exclus din probe în 2020, dar păstrează 1.159 dintre cele 1.260 de cuvinte. *Sinteza Parchetelor Militare (1990–1994)* este un izvor comun parțial.
+Raportul Senatului (1994) și rechizitoriul din 2019 au în comun 2.451 de cuvinte în 104 pasaje și prezintă orașele din provincie cu aceleași patru abateri de la ordinea alfabetică. Fără dubla numărare, în textul rechizitoriului rămân 91 de fragmente, cu 2.131 de cuvinte (3,7% din rechizitoriu; 10,8% din capitolele care relatează evenimentele și 0,3% din rest), dintre care 1.260 de proză proprie, reluată fără trimitere ([clasificarea fiecărui fragment](date/clasificare_pasaje_senat_rechizitoriu.csv)). Al doilea document reia pasaje din primul sau ambele derivă dintr-un text comun; în pasajele comune, acordul lor are valoarea unei singure mărturii. Rechizitoriul din 2022 nu mai citează Raportul, exclus din probe în 2020, dar păstrează 1.159 dintre cele 1.260 de cuvinte. *Sinteza Parchetelor Militare (1990–1994)* este un izvor comun parțial.
 
 ![Figura 8 — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027)](figuri/fig10_arbore_copiere_hip027.png)
 
@@ -136,7 +136,7 @@ Pentru cele 40 de județe din provincie au fost folosite teste prin permutare (2
 - **Anexa A — Documentare suplimentară**, în ordinea ipotezelor (A.1–A.12): temeiul codificării C1–C4 și verificarea alarmelor în Prahova, evoluția victimelor între cele două faze, rețelele de comunicații și fenomenele radar, localizarea deceselor din București, relatările despre ajutorul militar sovietic, inventarul neconcordanțelor numerice, atestările termenului „terorist”, relațiile textuale, debutul focului în 14 orașe, expertizele criminalistice și producția de energie.
 - **Anexa B — Abrevieri și notații**
 - **Anexa C — Lista celor 43 de surse**, sursele complementare și bibliografia
-- **Anexa D — Erată**: corecturile introduse în v3.2 și în v3.3
+- **Anexa D — Erată**: corecturile introduse în v3.2, v3.3 și v3.4
 
 Abrevierile, sursele și erata sunt disponibile și pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html).
 
@@ -171,7 +171,7 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `metodologie.html` | Metodologia (capitolul 16) și tabelul interactiv al celor 42 de unități teritoriale |
 | `anexe.html` | Abrevieri, surse, bibliografie și erată (Anexele B–D) |
 | `assets/` | Stilurile și scripturile comune ale site-ului |
-| `working-paper/` | Lucrarea v3.3, în Markdown și PDF |
+| `working-paper/` | Lucrarea v3.4, în Markdown și PDF |
 | `texte/` | Cele 33 de texte incluse și descrierea regimului lor juridic |
 | `figuri/` | Cele 14 planșe (PNG, 300 DPI) |
 | `ipoteze/` | Cele 18 fișe de lucru, fiecare cu ipoteza de care aparține, verdictul și ancorele către surse |

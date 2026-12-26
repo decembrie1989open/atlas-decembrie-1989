@@ -2,7 +2,7 @@
 id: HIP-011
 titlu: "Bilanțurile oficiale ale victimelor, 1989–2022: erori de adunare și cifre incompatibile"
 data_formulare: 2026-12-20
-versiune: v3.3
+versiune: v3.4
 ipoteza: "Ipoteza V. Bilanțurile oficiale conțin erori, iar anchetele au fost afectate de lipsa de independență."
 verdict: "Susținută, pentru fiecare dintre cele două afirmații separat. Lipsa de independență explică numai o parte a blocajului judiciar și nu explică erorile de adunare."
 incadrare: "capitolul 8, Figura 6, împreună cu HIP-013; Anexa A.7"
