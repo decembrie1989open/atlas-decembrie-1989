@@ -40,10 +40,10 @@ Sursele complementare (ordonanța din 2010, încheierea Înaltei Curți din 2024
 | **VII** | Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent | Susținută; direcția preluării incertă | 10 | [HIP-027](ipoteze/HIP-027-arborele-copierii-ascunse-text-reuse.md) |
 | **VIII** | Rechizitoriile concentrează mențiunile nominale asupra inculpaților | Susținută; absența corelației cu Senatul (v3.1) a fost infirmată | 11 | [HIP-022](ipoteze/HIP-022-asimetria-memoriei-judiciare-si-sri-vol8.md) |
 | **IX** | În orașele cu debut datat, focul a început decalat și, cu o excepție, după apus | Descriptivă; testul inferențial retras | 12 | [HIP-028](ipoteze/HIP-028-asincronia-declansarii-focului-si-comutatorul-intunericului.md) |
-| **X** | Documentele militare descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat | Susținută; nu dovedește absența atacatorilor | 13, 6 | [HIP-029](ipoteze/HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md) |
+| **X** | Documentele militare descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat | Susținută; nu dovedește absența atacatorilor | 13 | [HIP-029](ipoteze/HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md) |
 | **XI** | Conducerea primea date energetice false; asocierea dintre distrugerea arhivelor și violență nu a putut fi stabilită | Prima: o singură sursă; a doua: neconcludentă | 14 | [HIP-023](ipoteze/HIP-023-dubla-contabilitate-colaps-energetic-alimentar-vol9-11.md), [HIP-024](ipoteze/HIP-024-revolta-invizibila-ardere-arhive-contraspionaj-vol10-12-13.md) |
 
-Cele 480 de decese din București și Ilfov formează un studiu de caz pentru Ipotezele I, III și X (capitolul 6, [HIP-020](ipoteze/HIP-020-anatomia-bucurestiului-480-morti.md)). Primele trei ipoteze alcătuiesc modelul propus, pe două niveluri: declanșarea incidentelor, uneori neelucidată, și amplificarea lor. Ipoteza VII condiționează greutatea probelor pentru toate celelalte. Scara verdictelor este definită în capitolul 1.
+Cele 480 de decese din București și Ilfov formează un studiu de caz pentru Ipotezele I și III (capitolul 6, [HIP-020](ipoteze/HIP-020-anatomia-bucurestiului-480-morti.md)). Primele trei ipoteze alcătuiesc modelul propus, pe două niveluri: declanșarea incidentelor, uneori neelucidată, și amplificarea lor. Ipoteza VII condiționează greutatea probelor pentru toate celelalte. Scara verdictelor este definită în capitolul 1.
 
 ## Partea I. Violența după 22 decembrie
 
@@ -67,7 +67,7 @@ Cele 18 județe cu garnizoane majore concentrează 93,0% dintre morții din prov
 
 ![Figura 3 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)](figuri/fig2_graf_motor_bistratificat_hip017.png)
 
-### București, studiu de caz pentru Ipotezele I, III și X ([HIP-020](ipoteze/HIP-020-anatomia-bucurestiului-480-morti.md))
+### București, studiu de caz pentru Ipotezele I și III ([HIP-020](ipoteze/HIP-020-anatomia-bucurestiului-480-morti.md))
 
 Cele 480 de decese din București și Ilfov reprezintă 56,3% din totalul morților de după 22 decembrie. Incidentele cel mai bine documentate au o structură comună: o coloană chemată în ajutor ajunge în fața unor apărători care nu au fost anunțați și care așteaptă un atac. Cele șase incidente dintre unități proprii cu bilanț separat însumează 74 de morți (15,4%). La Otopeni, unde verificarea coloanei a fost încercată și a eșuat, au murit 48 de persoane; la Boteni, în seara aceleiași zile, o coloană asemănătoare s-a oprit la aproximativ doi kilometri, înaintea contactului, și nu a murit nimeni. Cele două cazuri nu sunt independente. Ordonanța din 2010 permite localizarea a circa 85% dintre cele 409 decese din Capitală; pentru cele mai multe rămân necunoscute împrejurarea și autorul.
 

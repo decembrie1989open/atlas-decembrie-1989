@@ -3,8 +3,8 @@
 - **Versiune:** v3.4
 - **Statut:** studiu de caz; analiză documentară
 - **Statut față de literatură:** cunoscut (foc între unități proprii); cuantificat aici
-- **Studiul de caz:** București, studiu de caz pentru Ipotezele I, III și X
-- **Verdict:** Ipotezele I și III sunt susținute de incidentele cu ambele părți identificate, care acoperă 15,4% dintre decese; Ipoteza X este compatibilă cu datele. Pentru celelalte decese, împrejurarea, autorul și proiectilul rămân de regulă necunoscute.
+- **Studiul de caz:** București, studiu de caz pentru Ipotezele I și III
+- **Verdict:** Ipotezele I și III sunt susținute de incidentele cu ambele părți identificate, care acoperă 15,4% dintre decese. Pentru celelalte decese, împrejurarea, autorul și proiectilul rămân de regulă necunoscute.
 - **Locul în lucrare:** capitolul 6, Figura 4; Anexa A.5.
 - **Surse principale:** `OFF-2019` și `OFF-2022` (rechizitoriile din dosarul nr. `11/P/2014`), `OFF-1994` Partea IV (Raportul Senatului, București), `PRM-1989-monitorul-oficial-nr2-25dec` (`T0`), `DOS-2011-cedo-asociatia-21-decembrie` (`T3`), `PRM-1989-sri-fond-11408-vol5-tvr` și `vol9-efective-dss` (`T1`, surse instituționale posibil părtinitoare).
 
