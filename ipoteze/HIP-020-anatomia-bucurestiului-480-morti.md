@@ -101,9 +101,9 @@ Cele `480` de decese (`409` în București și `71` în Ilfov, `56,3%` din total
 
 ### E. Incidente neexplicate și anchetele
 
-- **Studenții uciși și focul dintre blocuri:** `[OFF-1994-comisia-senatoriala-part4-bucuresti | T2 | L591-L688]`
+- **Studenții uciși și focul dintre blocuri:** `[OFF-1994-comisia-senatoriala-part4-bucuresti | T2 | L591-L689]`
   > *"Patru din studenţii ucişi au fost împuşcaţi în cap şi unul în inima. În unul din cadavre a fost găsit un glonţ atipic armamentului din dotarea armatei [...] am remarcat privind pe geamul de la bucătărie prezenţa unui grup de tineri"*
-  Relatarea despre grupul de tineri aparține unei locatare din zonă (`Partea IV, L688`).
+  Relatarea despre grupul de tineri aparține unei locatare din zonă (`Partea IV, L689`).
 - **Anchetele, potrivit hotărârii CEDO din `2011`:** `[DOS-2011-cedo-asociatia-21-decembrie | T3 | §§32–37 · L57-L65]`
   > *"a anulat, prin decizia din 7 decembrie 2004, ordonanţa din 20 septembrie 1995 pronunţată în dosarul nr. 97/P/1990 [...] jurnalele ţinute de unităţile militare implicate în represiune nu au fost cerute [...] în Bucureşti, în cartierul în care se afla televiziunea publică şi în strada Antiaeriană"*
   Ordonanța din `20 septembrie 1995` a fost anulată la `7 decembrie 2004`. „Eroarea de fapt” este motivul invocat în alte decizii de neurmărire, conexate ulterior la același dosar (`§37`).

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Audit determinist și calcule reproductibile pentru Ipotezele III–XI și Anexa A
-— Atlasul Decembrie 1989 (Working Paper v3.3).
+— Atlasul Decembrie 1989 (Working Paper v3.4).
 
 Fără dependențe externe (doar biblioteca standard Python 3).
 Rulează pe fișierele publice din texte/ și date/; textele cu redistribuire restrânsă
@@ -256,7 +256,7 @@ def text_reuse(docs, perechi=None):
 
 def run_pillar3():
     print("\n" + "=" * 78)
-    print("ANALIZE TRANSVERSALE: TEXTE COMUNE, ACTORI, CRONOLOGIE, MUNIȚIE, ARHIVE (WORKING PAPER v3.3)")
+    print("ANALIZE TRANSVERSALE: TEXTE COMUNE, ACTORI, CRONOLOGIE, MUNIȚIE, ARHIVE (WORKING PAPER v3.4)")
     print("=" * 78)
 
     # 4. HIP-027: Exact 7-gram diagonal-chaining text-reuse fingerprinting across all 38 public .txt files
@@ -355,7 +355,7 @@ def run_pillar3():
         ("Brașov",      26.50, 141, 326, True,  True),
         ("Craiova",     29.50, 183, 255, True,  True),
         ("Brăila",      41.00, 173, 521, True,  True),
-        ("Caransebeș",  70.00, 324,  88, True,  False),
+        ("Caransebeș",  70.00, 324,  88, True,  False),  # oră convențională; sursa nu o consemnează
     ]
     exact = [c for c in cities if c[5]]
     prov = [c for c in exact if c[0] != "București"]
@@ -365,7 +365,7 @@ def run_pillar3():
     dated = [c for c in cities if c[1] is not None]
     n_night = sum(1 for c in dated if c[4])
     print(f"  Orașe cu debut datat: {len(dated)} din {len(cities)} (Buzău: surse divergente, nedatat)")
-    print(f"  Dispersie: {41.00 - 12.25:.2f} ore (Sibiu 22 dec. 12:15 -> Brăila 23 dec. 17:00) | {70.00 - 12.25:.2f} ore incl. Caransebeș")
+    print(f"  Dispersie: {41.00 - 12.25:.2f} ore (Sibiu 22 dec. 12:15 -> Brăila 23 dec. 17:00) | peste două zile până la Caransebeș (oră neconsemnată)")
     print(f"  Debut după apus: {n_night}/{len(dated)} orașe datate (DESCRIPTIV; fără test binomial — orașele nu sunt independente,")
     print("    expuse simultan acelorași emisiuni TVR, iar intervalul 12:08–16:45 de după fugă e prea scurt pentru un model uniform pe 24h)")
     print(f"  Spearman ore vs. distanță București (N={len(exact)}) = {rho_buc:+.4f} | provincie (N={len(prov)}) = {rho_buc_prov:+.4f} | vs. distanță Timișoara = {rho_tm:+.4f}")

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Audit determinist de integritate și verificare verbatim a ancorelor de linie
-pentru repository-ul public Atlasul Decembrie 1989 (Working Paper v3.3).
+pentru repository-ul public Atlasul Decembrie 1989 (Working Paper v3.4).
 
 Fără dependențe externe (Python 3 standard).
 

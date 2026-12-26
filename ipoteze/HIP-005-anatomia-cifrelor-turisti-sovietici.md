@@ -54,8 +54,8 @@ Trebuie separate două afirmații care apar adesea împreună:
 | `SRI Vol. 12`, `L2650` (Dâmbovița) | Intensificarea traficului de autoturisme sovietice |
 | `SRI Vol. 13`, `L536–L542` (Olt) | Număr mare de turiști sovietici în tranzit; puncte de filtru la Slatina pentru numărarea mașinilor care mergeau spre Craiova și Timișoara |
 | `SRI Vol. 13`, `L119–L121` (Hunedoara) | Cetățeni din URSS în tranzit, în număr mai mare decât de obicei |
-| `OFF-1994` Partea I, `L296` (Brăila) | O documentare de presă a MApN din `1992` relatează o coloană de peste `70` de camioane militare pe șoseaua Reni–Giurgiulești, după `18 decembrie` |
-| `PRM-1989-cpex-17dec` | În ședința CPEx din `17 decembrie` nu se vorbește despre turiști sovietici. Se vorbește despre cercuri străine de spionaj, „începînd cu Budapesta” (`L12`) |
+| `OFF-1994` Partea I, `L296` (Brăila) | O documentare de presă a MApN din `1992` relatează o coloană de peste `70` de camioane militare pe șoseaua Reni–Giurgiulești, începând din `18 decembrie` |
+| `PRM-1989-cpex-17dec` | În ședința CPEx din `17 decembrie` nu se vorbește despre turiști sovietici. Se vorbește despre cercuri străine de spionaj, „începînd cu Budapesta” (`L12`). Raportul Senatului (Partea I, `L322`) citează însă din aceeași stenogramă un pasaj absent din textul folosit aici: oprirea turismului, inclusiv din țările socialiste vecine, ai căror turiști „sunt trimişi ca agenţi” |
 
 În teleconferința din `17 decembrie`, Nicolae Ceaușescu a anunțat suspendarea primirii turiștilor străini, fără să îi numească separat pe cei sovietici.
 
@@ -70,7 +70,7 @@ La Argeș, copiile materialelor trimise de Securitatea județeană la București
 
 ## 5. Explicații alternative
 
-Staționarea în afara hotelurilor, invocată ca indiciu al unei misiuni, este semnalată din a doua parte a lunii noiembrie, cu un maxim între `15` și `20 decembrie` (`Partea I, L289`). Numai pentru ultimele zile ea admite și o explicație administrativă, suspendarea primirii turiștilor străini anunțată la `17 decembrie`.
+Staționarea în afara hotelurilor, invocată ca indiciu al unei misiuni, este semnalată de fosta Securitate din Caraș-Severin, unde afluxul de străini a crescut din a doua parte a lunii noiembrie și a atins maximul între `15` și `20 decembrie` (`Partea I, L289`). Numai pentru ultimele zile ea admite și o explicație administrativă, suspendarea primirii turiștilor străini anunțată la `17 decembrie`.
 
 Un fost adjunct al `UM 0110` declară că supravegherea grupurilor de automobile Lada îndreptate spre Iugoslavia nu a relevat „nimic compromiţător” și că nu a fost înregistrată nicio activitate ostilă. Plecarea celor mai mulți i s-a părut totuși „finalul unei misiuni îndeplinite”, iar serviciul i-a socotit atunci o posibilă avangardă a altor forțe, care nu au mai fost identificate (`OFF-2022`, p. 305). Este interpretarea unui martor, nu o constatare.
 

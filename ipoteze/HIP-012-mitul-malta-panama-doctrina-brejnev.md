@@ -19,7 +19,7 @@ surse_implicate:
 
 ## 1. Ipoteza
 
-Nicolae Ceaușescu, în `20 decembrie 1989`, și generalul Ștefan Gușă, în declarația din Raportul Senatului, au legat căderea regimului de întâlnirea Bush–Gorbaciov de la Malta (`2–3 decembrie 1989`).
+Nicolae Ceaușescu, în `20 decembrie 1989`, și generalul Ștefan Gușă, în declarația din Raportul Senatului, au legat evenimentele din România, respectiv soarta lui Ceaușescu, de întâlnirea Bush–Gorbaciov de la Malta (`2–3 decembrie 1989`).
 
 **Stenograma publicată nu conține o asemenea înțelegere.** Numele lui Ceaușescu și Bucureștiul nu apar, iar România este menționată o singură dată (`ARH-1989-nsarchive-malta-summit`, `L1591`). În acel pasaj, președintele Bush dă România drept exemplu de țară în care valorile occidentale nu înseamnă o intruziune a sistemului american.
 

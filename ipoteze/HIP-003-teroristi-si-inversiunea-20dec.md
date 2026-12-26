@@ -25,7 +25,7 @@ surse_implicate:
 
 Două afirmații din rechizitorii nu se potrivesc cu textele din decembrie 1989 disponibile public:
 
-1. **Teleconferința.** Ambele rechizitorii afirmă că Nicolae Ceaușescu i-a numit „teroriști” pe manifestanți în teleconferința din `20 decembrie` (`OFF-2019 L544–L548`; `OFF-2022`, p. 32). În textul publicat al teleconferinței (`PRM-1989-wikisource-10-20dec`, `L90–L106`) cuvântul nu apare. Versiunea din `2022` trimite la vol. XII – Documente, p. 2–17, dar cuvintele pe care le reproduce între ghilimele nu conțin termenul.
+1. **Teleconferința.** Ambele rechizitorii afirmă că Nicolae Ceaușescu i-a numit „teroriști” pe manifestanți în teleconferința din `20 decembrie` (`OFF-2019 L545–L549`; `OFF-2022`, p. 32). În textul publicat al teleconferinței (`PRM-1989-wikisource-10-20dec`, `L90–L106`) cuvântul nu apare. Versiunea din `2022` trimite la vol. XII – Documente, p. 2–17, dar cuvintele pe care le reproduce între ghilimele nu conțin termenul.
 2. **Prima folosire.** Rechizitoriul din `2019` afirmă că termenul a fost folosit „pentru prima dată” în cuvântarea de la ora `19:00` (`L261–L263`). Același text atribuie însă termenul și teleconferinței de mai devreme (`L545–L549`). Afirmația nu este reluată în `2022`. Alte documente atestă termenul în aparatul militar mai devreme, cel mai vechi fiind din `30 august 1989`.
 
 Între cele două texte din `20 decembrie` se schimbă și vocabularul: referirile la marile puteri din teleconferință lipsesc din cuvântarea publică, unde apar în schimb „terorist” și „fascist”.
@@ -36,7 +36,7 @@ Rechizitoriile din `2019` și `2022` sunt acte de acuzare. Cauza a fost restitui
 
 ## 2. Numărătoarea cuvintelor
 
-| Termen | Teleconferința (circa `17:30`, `L90–L106`) | Cuvântarea (`19:00`, `L107–L148`) |
+| Termen | Teleconferința (după-amiaza, `L90–L106`) | Cuvântarea (`19:00`, `L107–L148`) |
 |---|---:|---:|
 | Gorbaciov / Bush / Malta / SUA / Panama | `6 / 3 / 3 / 3 / 2` (`17`) | `0` |
 | Budapesta | `2` | `1` |
@@ -48,9 +48,9 @@ Numărătoarea se reface cu `scripturi/analyze_pillar2_pillar3.py`.
 
 ## 3. Citate din surse
 
-- Afirmațiile din rechizitoriul din 2019: `[OFF-2019-parchet-militar-rechizitoriu | T3 | L261–L263, L544–L548]`
+- Afirmațiile din rechizitoriul din 2019: `[OFF-2019-parchet-militar-rechizitoriu | T3 | L261–L263, L545–L549]`
   > *"La data de 20.12.1989, ora 19:00, Ceauşescu Nicolae s-a adresat poporului [...] folosind pentru prima dată termenul 'terorist'."* (`L261–L263`)
-  > *"În după-amiaza aceleiaşi zile, preşedintele Ceauşescu a ţinut o teleconferinţă cu primii secretari [...] A folosit termenul 'terorişti' pentru a-i numi pe manifestanţii din Timişoara."* (`L544–L548`)
+  > *"În după-amiaza aceleiaşi zile, preşedintele Ceauşescu a ţinut o teleconferinţă cu primii secretari [...] A folosit termenul 'terorişti' pentru a-i numi pe manifestanţii din Timişoara."* (`L545–L549`)
 - Aceeași atribuire în rechizitoriul din 2022, p. 32: `[OFF-2022-parchet-militar-rechizitoriu | T3 | L1457-L1461]`
   > *"În după-amiaza aceleiaşi zile, preşedintele Ceauşescu a ţinut o teleconferinţă [...] A vorbit despre „incidentele grave de la Timişoara, organizate şi dirijate de cercurile revanşarde, revizioniste şi serviciile de spionaj străine”. A folosit termenul „terorişti” pentru a-i numi pe manifestanţii din Timişoara."*
 - Planul de aplicație din 30 august 1989, rezumat de procuror, p. 258: `[OFF-2022-parchet-militar-rechizitoriu | T3 | L11929-L11938]`
@@ -90,7 +90,7 @@ Primele trei atestări au alt sens decât celelalte. Planul din august descrie u
 
 ## 5. Limite și explicații alternative
 
-- **Textul teleconferinței provine dintr-o singură transcriere publicată, cea de pe Wikisource.** Rechizitoriul citează la `L243–L257` un pasaj foarte apropiat de ea, dar aceasta nu dovedește că transcrierea este completă. Este necesară colaționarea cu stenograma sau cu înregistrarea originală.
+- **Textul teleconferinței provine dintr-o singură transcriere publicată, cea de pe Wikisource.** Rechizitoriul citează la `L244–L258` un pasaj foarte apropiat de ea, dar aceasta nu dovedește că transcrierea este completă. Este necesară colaționarea cu stenograma sau cu înregistrarea originală.
 - **Diferența de vocabular poate avea o explicație simplă.** Cuvântarea putea fi redactată dinainte, iar intervenția din teleconferință putea fi improvizată. Omiterea marilor puteri putea fi și o precauție diplomatică.
 - **Atestările anterioare nu arată un lanț de transmitere.** Ele arată numai că termenul circula în aparatul militar înainte de cuvântare. Rechizitoriul din `2022` deduce din planul din august că introducerea elementului „terorist” a fost „facilă” (p. 258); documentul dovedește existența unui scenariu, nu și folosirea lui intenționată.
 - **Sursele nu sunt toate independente.** Teleconferința și cuvântarea provin din aceeași colecție publicată, iar jurnalul Diviziei 18 este cunoscut aici numai prin citarea din sentință.

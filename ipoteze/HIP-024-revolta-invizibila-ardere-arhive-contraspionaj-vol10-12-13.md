@@ -15,7 +15,7 @@ Notele din `Vol. 12` și `13` sunt răspunsuri redactate în `1991` de structuri
 ## 1. Enunțul ipotezei
 
 1. **Arhivele.** Ipoteza inițială era că județele în care s-au distrus arhive ale Securității au avut alt bilanț al morților după `22 decembrie`. Cele opt județe codificate au în medie `4,75` morți, față de `10,47` în celelalte `32` (`p_mean = 0,4820`; `p_rank = 0,5672`; cu Capitala, `p_rank = 0,6697`). **Rezultatul este neconcludent:** nu arată o legătură, dar nici nu o exclude. Cu numai opt județe, testul are putere redusă.
-2. **Contraspionajul.** În `Vol. 10` nu este semnalată o rețea sovietică. Cuvântul „sovietic” apare de trei ori: de două ori despre specialiști sovietici (`L539`, `L560`) și o dată într-o remarcă a unui specialist est-german despre „Moldova sovietică” (`L556`). Aceleași note arată că `124` dintre cei `455` de specialiști străini din obiectivele economice erau din URSS, cel mai numeros grup (`L505–510`). Volumul nu acoperă unitățile specializate, precum `UM 0110`.
+2. **Contraspionajul.** În `Vol. 10` nu este semnalată o rețea sovietică. Cuvântul „sovietic” apare de trei ori: o dată despre un cetățean sovietic venit la recepția unor produse (`L539`), o dată despre un specialist sovietic (`L560`) și o dată într-o remarcă a unui specialist est-german despre „Moldova sovietică” (`L556`). Aceleași note arată că `124` dintre cei `455` de cetățeni străini din obiectivele economice erau din URSS, cel mai numeros grup (`L505–510`). Volumul nu acoperă unitățile specializate, precum `UM 0110`.
 3. **Protestele de dinainte de `22 decembrie`.** Lipsa morților în Faza 1 nu înseamnă lipsa protestelor. Notele consemnează manifeste, refuzuri de salariu și marșuri în județe fără morți în acea perioadă.
 
 **Cum poate fi infirmată:** pentru arhive, printr-o codificare completă și verificată a tuturor județelor, care să arate o asociere; pentru contraspionaj, prin fondurile `UM 0110` și `UM 0544` din decembrie 1989, dacă ele consemnează activități operative sovietice.
@@ -80,5 +80,5 @@ Alte cetățenii apar în același volum de `14` ori (german), de câte `6` ori 
 - **În v3.3:** trimiterea pentru arhiva de la Sibiu este `Vol. 13, L1106–1109`.
 - Testul arhivelor nu mai este prezentat ca un control negativ reușit, ci ca neconcludent. Valorile `p` sunt cele din scriptul public (`0,4820` și `0,5672`).
 - Numai cinci dintre cele opt județe menționează arderea.
-- Una dintre cele trei apariții ale cuvântului „sovietic” aparține unui specialist est-german. A fost adăugat contextul: `124` din `455` de specialiști erau din URSS.
+- Una dintre cele trei apariții ale cuvântului „sovietic” aparține unui specialist est-german. A fost adăugat contextul: `124` din `455` de cetățeni străini erau din URSS.
 - A fost retrasă concluzia că `Vol. 10` ar infirma teza turiștilor sovietici.

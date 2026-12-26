@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generează 9 dintre figurile lucrării (PNG, 300 DPI, 2× supersampling Lanczos).
-Numerotarea urmează cele unsprezece ipoteze din Working Paper v3.3. Legenda
+Numerotarea urmează cele unsprezece ipoteze din Working Paper v3.4. Legenda
 fiecărei figuri este tipărită sub imagine, de aceea imaginile nu conțin număr,
 titlu sau trimitere la capitol.
 
@@ -750,7 +750,7 @@ def make_fig5():
     img, d = canvas(W, H)
     stages = [
         ("1", "Corpusul", OXFORD, "43 de surse", [
-            "1.400.902 de cuvinte, 77,9% în afara Fondului SRI",
+            "1.400.902 cuvinte, 77,9% în afara Fondului SRI",
             "33 de texte incluse, 10 surse externe",
             "patru straturi după data redactării, T0–T3",
         ], "OCR și autor"),
@@ -767,7 +767,7 @@ def make_fig5():
         ("4", "Statistica", BURG, "7 teste principale", [
             "40 de județe, 20.000 de permutări (seed = 42)",
             "corecție Holm–Bonferroni",
-            "cinci variante de codificare a garnizoanelor",
+            "cinci variante de robustețe",
         ], "cod reproductibil"),
         ("5", "Evaluarea", OCHRE, "rămâne de făcut", [
             "recitirea independentă a ancorelor, în context",
@@ -912,7 +912,7 @@ def make_fig7():
     for lbl, val, vtxt, col in [
         ("Târgoviște, în sală", 64000, "64.000", BURG),
         ("Târgoviște, la TVR", 60000, ">60.000", BURG),
-        ("Parchet către CEDO, 2008", 1200, ">1.200", OCHRE),
+        ("Scrisoarea Parchetului, 2008", 1200, ">1.200", OCHRE),
         ("Opinii separate, 1994", 1104, "1.104", OXFORD),
         ("Rechizitoriul din 2019", 1006, "1.006", FOREST),
         ("Rechizitoriul din 2022", 1010, "1.010", FOREST),
@@ -1005,7 +1005,7 @@ def make_fig8():
     y = 78
     line(d, lx0, y, cx - hw, y, color=OXFORD, width=3.0)
     line(d, cx + hw, y, lx1, y, color=BURG, width=3.0)
-    txt(d, cx - hw, y + 24, "Teleconferința, ~17:30", FB(22), OXFORD, anchor="rm")
+    txt(d, cx - hw, y + 24, "Teleconferința, după-amiaza", FB(22), OXFORD, anchor="rm")
     txt(d, cx + hw, y + 24, "Cuvântarea TV, 19:00", FB(22), BURG, anchor="lm")
     y += 52
     for term, vl, vr, col in [
@@ -1134,7 +1134,7 @@ def make_fig9():
         nw = text_wh(d, n, FD(50))[0]
         txt(d, x + nw + 16, y0 + 142, "morți", FR(22), col, anchor="lm")
         draw_wrapped(d, x + 4, y0 + 180, who, FR(22), cw - 24, INK2, line_h=27)
-    source_line(d, W, H, "OFF-2019, L2766–2840 · Raportul Senatului, Partea IV, L660–680, L769–784, L809, L858–861 · OFF-2022, p. 113, 117–118, 154–155.")
+    source_line(d, W, H, "OFF-2019, L2766–2840 · Raportul Senatului, Partea IV, L660–680, L692–698, L769–784, L809, L858–861 · OFF-2022, p. 113, 117–118, 154–155.")
     finish_canvas(img, OUT_DIR / "fig9_anatomia_bucurestiului_480_hip020.png")
 
 

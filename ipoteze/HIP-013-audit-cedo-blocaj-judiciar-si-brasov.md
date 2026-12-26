@@ -33,7 +33,7 @@ Presa a relatat despre trei hotărâri CEDO noi, pronunțate în toamna anului `
 
 1. **Soluțiile de neurmărire.** Anchetele au fost închise la Cluj (`15 octombrie 1992`), Brașov (`28 decembrie 1994`), București (`20 septembrie 1995`) și Timișoara (`29 martie 1996`). La Târgu Secuiesc, între noiembrie `1992` și noiembrie `1997` nu a fost adăugat niciun document la dosar (*Agache*, `§22`). Dosarul nu dispăruse: o inspecție din `1996` l-a găsit „în nelucrare” (`§25`).
 2. **Cele `126` de decizii.** O scrisoare a parchetului din `22 mai 2009` arată că `126` de decizii de neîncepere a urmăririi penale, pronunțate în dosare separate, au fost infirmate, iar dosarele au fost adăugate la dosarul `97/P/1990` (`§36`). **Textul nu spune că deciziile fuseseră emise simultan sau coordonat.**
-3. **Statutul procurorilor militari.** În *Elena Apostol* (`L94`), Curtea reține că, din `1990` și cel puțin până în `2004`, anchetele au fost conduse de procurori militari aflați într-un raport de subordonare în cadrul ierarhiei militare.
+3. **Statutul procurorilor militari.** În *Elena Apostol* (`L94`), Curtea reține că, din `1990` și cel puțin până în `2004`, anchetele au fost conduse de procurori militari aflați într-un raport de subordonare în cadrul ierarhiei militare. În *Asociația „21 Decembrie 1989”*, încălcarea s-a întemeiat pe durata procedurilor, perioadele de inactivitate, neimplicarea rudelor și lipsa informării publice, nu pe lipsa de independență a procurorilor militari; *Elena Apostol* (`§37`) constată aceleași deficiențe.
 4. **Brașov, noaptea de `22/23 decembrie`.** Decizia parchetului militar din `28 decembrie 1994` privește `39` de morți și `82` de răniți din centrul orașului (`§48`).
 5. **Autopsiile.** Un medic militar a declarat în `2008` că primise ordin să nu facă autopsii (`§44`).
 6. **Un contraexemplu.** Un raport parlamentar citat în *Agache* (`§63`) consemnează distrugerea a `38` de posturi de miliție în Harghita și Covasna și uciderea a șapte persoane, dintre care șase cadre „active sau în rezervă” ale Miliției și Securității, fără ca victimele să fi folosit armele. Alte `104` cadre au fost maltratate.
@@ -84,7 +84,7 @@ Cifrele cer trei precizări:
 ## 5. Cronologia anchetelor
 
 - **`1992–1996`:** soluțiile de neurmărire de la Cluj, Brașov, București și Timișoara.
-- **`1997–1999`:** redeschideri la Cluj (`22 septembrie 1997`; *Lăpușan*, `§9`), Târgu Secuiesc (`14 octombrie 1997`), Timișoara (`28 octombrie 1997`; *Șandru*, `§13`) și Brașov (`30 august 1999`, ca incompletă; *Asociația „21 Decembrie 1989”*, `§52`). La Cluj, Timișoara și Brașov, soluțiile au fost infirmate chiar de structurile superioare ale parchetului militar.
+- **`1997–1999`:** redeschideri la Cluj (`22 septembrie 1997`; *Lăpușan*, `§9`), Târgu Secuiesc (redeschidere cerută la `14 octombrie 1997`), Timișoara (`28 octombrie 1997`; *Șandru*, `§13`) și Brașov (`30 august 1999`, ca incompletă; *Asociația „21 Decembrie 1989”*, `§52`). La Cluj, Timișoara și Brașov, soluțiile au fost infirmate chiar de structurile superioare ale parchetului militar.
 - **`2001–2004`:** recursul în anulare din dosarul Timișoara, introdus la `7 august 2001` și admis la `22 martie 2004`.
 - **`7 decembrie 2004`:** punerea sub acuzare a `102` persoane în dosarul `97/P/1990` (`§33`).
 
@@ -96,7 +96,7 @@ Reluarea anchetelor începe deci înainte de reforma din `2004`. Coincidența cu
 - **Probele excluse.** La `9 octombrie 2020`, judecătorul de cameră preliminară a constatat neregularitatea primului rechizitoriu și a exclus din probe rapoartele comisiei senatoriale și *Sinteza Parchetelor Militare*. Restituirea a rămas definitivă la `10 noiembrie 2021`. *Sinteza* a fost readusă la dosar în mai `2022` (p. 316–317).
 - **Al doilea rechizitoriu.** Înalta Curte a constatat neregularitatea lui la `14 iunie 2024` ([încheierea, PDF](https://luju.ro/static/files/2024/iulie/14/ICCJ_Revolutie.pdf)), iar restituirea a rămas definitivă la `20 septembrie 2024`.
 - **Ordonanța din `18 octombrie 2010`**, dată în dosarul `97/P/1990` și infirmată la `15 aprilie 2011`, conține descrierea deceselor caz cu caz ([transcriere de Marius Mioc](https://mariusmioc.wordpress.com/2013/05/23/cercetarile-parchetului-in-dosarul-revolutiei-consideratii-generale/)). Infirmarea a privit competența și indivizibilitatea cauzei.
-- **Expertizele.** Cel puțin șase rapoarte criminalistice din `1990–1991` există în dosar (vezi [HIP-029](HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md)).
+- **Expertizele.** Cel puțin șase rapoarte criminalistice din `1990–1991` există în dosar, iar Parchetul a comunicat că în `2005–2007` au fost efectuate `1.100` de expertize balistice (*Asociația „21 Decembrie 1989”*, `§38`; vezi [HIP-029](HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md)).
 
 - Excluderea probelor, în rechizitoriul din 2022, p. 336: `[OFF-2022-parchet-militar-rechizitoriu | T3 | L15555-L15563]`
   > *"Au fost excluse din materialul de urmărire penală: [...] Rapoartele întocmite de Comisia Senatorială privind evenimentele din Decembrie 1989 şi documentele ce au stat la baza întocmirii acestora; [...] Sinteza aspectelor ce rezultă din analizele efectuate de parchetul militar în perioada 1990-1994 în cauzele privind evenimentele din decembrie 1989"*

@@ -26,7 +26,7 @@ Notele zilnice ale `UM 0617` arată că o parte a conducerii primea date false d
 
 ## 2. Surse și date
 
-![Figura 12 — Producția reală și cea raportată de energie, 4 decembrie 1989; în dreapta, controalele privind arhivele și contraspionajul (HIP-023 + HIP-024)](../figuri/fig14_orbire_cibernetica_hip023.png)
+![Figura 12 — Producția reală și cea raportată de energie, 4 decembrie 1989; în dreapta, controlul privind arhivele; notele de contraspionaj sunt discutate în Anexa A.6 (HIP-023 + HIP-024)](../figuri/fig14_orbire_cibernetica_hip023.png)
 
 ### A. Producția de energie
 

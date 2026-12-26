@@ -61,7 +61,7 @@ ipoteze_conexe: [HIP-005, HIP-010, HIP-017, HIP-018, HIP-019, HIP-024]
 | **Distrugerea arhivelor DSS** (AR, AG, GR, HR, HD, IL, MH, SJ) | 8 | 813 | 38 | 4,75 | 4,67 | `p_mean = 0,4820`, `p_rank = 0,5672` (neconcludent) |
 
 ### C. Distrugerea arhivelor
-Opt județe au raportat distrugerea unor documente în jurul zilei de `22 decembrie`. Numai cinci vorbesc explicit despre ardere. Giurgiu scrie „distruse din ordin”, iar Ialomița și Sălaj „distruse”, fără să menționeze focul. Grupul are în medie mai puțini morți decât restul provinciei, dar cu opt județe testul are putere redusă. Rezultatul este neconcludent: nu arată o legătură și nici nu o exclude. Detaliile sunt în [HIP-024](HIP-024-revolta-invizibila-ardere-arhive-contraspionaj-vol10-12-13.md).
+Opt județe au raportat distrugerea unor documente în jurul zilei de `22 decembrie`. Numai cinci vorbesc explicit despre ardere. Giurgiu scrie „distruse din ordin”, iar Ialomița și Sălaj „distruse”, fără să menționeze focul. Grupul are în medie mai puțini morți decât restul provinciei, dar cu opt județe testul are putere redusă. Sibiul și Sighetu Marmației, unde documentele au ars fără un ordin cunoscut, nu au fost incluse în grup. Rezultatul este neconcludent: nu arată o legătură și nici nu o exclude. Detaliile sunt în [HIP-024](HIP-024-revolta-invizibila-ardere-arhive-contraspionaj-vol10-12-13.md).
 
 ---
 
@@ -70,7 +70,7 @@ Opt județe au raportat distrugerea unor documente în jurul zilei de `22 decemb
 1. **Sursele.** Bilanțul victimelor provine din rechizitoriul din `2019` (`T3`), iar efectivele DSS din documente ale SRI (`T1`). Rechizitoriul este un act de acuzare, nu o hotărâre judecătorească.
 2. **Variabile care lipsesc.** Populația urbană și efectivele militare nu sunt încă incluse în model. Lista garnizoanelor majore este stabilită de autor.
 3. **Garnizoane cu puține victime.** Patru dintre cele `18` județe cu garnizoane majore au avut cel mult un mort (Prahova `0`, Bacău `0`, Bihor `1`, Iași `1`). Prezența unei garnizoane nu este deci suficientă pentru un bilanț ridicat. Condițiile locale sunt discutate în [HIP-019](HIP-019-anatomia-pacii-perechi-oglinda-4-comutatoare.md).
-4. **Stabilitatea rezultatului.** Asocierea cu garnizoanele majore se menține în toate cele cinci variante de codificare (`p_rank ≤ 0,0001`). Capitala este analizată separat, în [HIP-020](HIP-020-anatomia-bucurestiului-480-morti.md), pentru că o singură valoare extremă ar domina corelațiile.
+4. **Stabilitatea rezultatului.** Asocierea cu garnizoanele majore se menține în toate cele cinci variante de robustețe (`p_rank ≤ 0,0001`). Capitala este analizată separat, în [HIP-020](HIP-020-anatomia-bucurestiului-480-morti.md), pentru că o singură valoare extremă ar domina corelațiile.
 5. **Frontiera de est.** Datele nu susțin o acțiune la frontiera cu URSS, dar efectul nu poate fi separat de lipsa garnizoanelor majore. Vezi [HIP-005](HIP-005-anatomia-cifrelor-turisti-sovietici.md) și [HIP-010](HIP-010-interventia-sovietica-si-contradictia-t0.md).
 6. **Statut față de literatură.** Faptul că cei mai mulți morți sunt după `22 decembrie` este cunoscut. Concentrarea lor în județele cu garnizoane majore este cuantificată aici.
 

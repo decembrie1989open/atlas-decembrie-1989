@@ -182,7 +182,7 @@ def make_fig8_hip027():
     a, b = lx + CAP_I*k19, lx + CAP_VIII*k19
     c17 = sum(int(r["sfarsit"]) - int(r["inceput"]) for r in poz if r["document"] == P19 and int(r["inceput"]) < CAP_VIII)
     crest = suma(P19, SEN) - c17
-    for x0, x1, t in [(a, b, f"cap. I–VII, cronologia: {proc(c17, CAP_VIII - CAP_I)}"),
+    for x0, x1, t in [(a, b, f"cap. I–VII, până la 22 dec.: {proc(c17, CAP_VIII - CAP_I)}"),
                       (b + 5, rx1, f"cap. VIII–XIII, probele, dispozitivul: {proc(crest, total(P19) - CAP_VIII)}")]:
         line(d, x0, 247, x1, 247, INK2, 1.4)
         line(d, x0, 242, x0, 247, INK2, 1.4)
@@ -590,7 +590,7 @@ def make_fig12_hip023():
     txt(d, rx, 318, "C. Contraspionajul", FSB(20), OXFORD)
     verdict(316, "valoare limitată")
     txt(d, rx, 364, "Note ale Direcției a III-a, 1–17 decembrie 1989", FR(18), INK2, maxw=rw)
-    txt(d, rx, 404, "Specialiști străini în obiectivele supravegheate", FB(18), INK, maxw=rw)
+    txt(d, rx, 404, "Cetățeni străini în obiectivele supravegheate", FB(18), INK, maxw=rw)
     w = rw * 124 / 455
     rect(d, rx, 434, W - M, 480, fill=STONE_DEEP)
     rect(d, rx, 434, rx + w, 480, fill=PETROL)
