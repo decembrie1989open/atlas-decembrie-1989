@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
 Audit determinist de integritate și verificare verbatim a ancorelor de linie
-pentru repository-ul public Atlasul Decembrie 1989 (Working Paper v3.2).
+pentru repository-ul public Atlasul Decembrie 1989 (Working Paper v3.3).
 
 Fără dependențe externe (Python 3 standard).
 
 Verifică:
-1. Prezența celor 38 de surse oficiale publice (.txt) în directorul texte/.
+1. Prezența surselor oficiale publice (.txt) în directorul texte/ și totalurile corpusului.
 2. Corespondența verbatim (normalizată NFKD, fragmente >= 12 caractere) a fiecărei
    extracții atomice EX-NN din extractii/ la liniile declarate din texte/<source_id>.txt.
 3. Corespondența verbatim a fiecărei ancore `[source_id | ... | Lx–Ly]` din ipoteze/HIP-*.md
@@ -40,6 +40,22 @@ EXTERNAL_ONLY_SOURCES = {
     "DOS-2011-cedo-asociatia-21-decembrie",
     # Transcriere corectată după audio de Marius Mioc (blog personal)
     "PRM-1989-teleconferinta-17dec",
+    # Rechizitoriul din 29 iulie 2022: public pe old.mpublic.ro, cu date personale ale victimelor și martorilor
+    "OFF-2022-parchet-militar-rechizitoriu",
+}
+
+# Numărul de cuvinte al copiilor de lucru (aceeași metodă ca pentru texte/: secvențe separate prin spații).
+CUVINTE_EXTERNE = {
+    "ARH-1989-cwihp-edossier5-romania": 5174,
+    "ARH-1998-cwihp-bulletin10-end-cold-war": 7125,
+    "ARH-1989-nsarchive-malta-summit": 15229,
+    "ARH-1989-uk-fcdo-british-eyes": 4440,
+    "OFF-2006-comisia-tismaneanu-raport": 418830,
+    "DOS-2009-cedo-agache-tg-secuiesc": 6802,
+    "DOS-2009-cedo-sandru-timisoara": 6563,
+    "DOS-2011-cedo-asociatia-21-decembrie": 19309,
+    "PRM-1989-teleconferinta-17dec": 2290,
+    "OFF-2022-parchet-militar-rechizitoriu": 200764,
 }
 
 
@@ -197,6 +213,19 @@ def main():
         print(f"Note externe neincluse (verificabile prin link oficial): {ex_ext + hip_ext}")
 
     all_errors = ex_err + hip_err
+    cuv_sri = sum(len(p.read_text(encoding="utf-8", errors="replace").split())
+                  for p in txt_files if p.stem.startswith("PRM-1989-sri-"))
+    cuv_ext = sum(CUVINTE_EXTERNE.values())
+    total = total_words + cuv_ext
+    print(f"\nTotal corpus: {len(txt_files) + len(CUVINTE_EXTERNE)} surse, {total:,} cuvinte"
+          f" = {len(txt_files)} incluse ({total_words:,}) + {len(CUVINTE_EXTERNE)} externe ({cuv_ext:,})".replace(",", ".").replace("surse.", "surse,"))
+    print(f"Fondul SRI 11408: {cuv_sri:,} cuvinte".replace(",", ".")
+          + f" ({100 * cuv_sri / total:.1f}%); în afara lui: {100 * (total - cuv_sri) / total:.1f}%".replace(".", ","))
+    for sid, n in CUVINTE_EXTERNE.items():
+        p = TEXTE_EXT_DIR / f"{sid}.txt"
+        if p.exists() and (real := len(p.read_text(encoding="utf-8", errors="replace").split())) != n:
+            print(f"Notă: copia locală {sid} are {real} cuvinte, față de {n} în copia de lucru a studiului.")
+
     if all_errors:
         print("\n--- ERORI DETECTATE ---")
         for e in all_errors:

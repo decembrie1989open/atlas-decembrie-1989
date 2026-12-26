@@ -2,8 +2,11 @@
 id: HIP-017
 titlu: "Comunicații întrerupte, alarme și incidente locale după 22 decembrie 1989"
 statut: activă
-versiune: "v3.2"
-nivel_evidenta: "exploratoriu; dovezi documentare, fără test statistic"
+versiune: "v3.3"
+ipoteza: "Ipoteza III. Lipsa legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în lupte."
+verdict: "Mecanism plauzibil; originea semnalelor radar nestabilită."
+incadrare: "capitolul 5, Figura 3, împreună cu HIP-007; Anexa A.3"
+nivel_evidenta: "mecanism plauzibil; dovezi documentare, fără test statistic"
 tip_corelatie: "cunoscut (foc între unități proprii); noutatea rolului atribuit comunicațiilor nu a fost verificată"
 data_formulare: "2026-12-21"
 surse_primare:
@@ -12,30 +15,33 @@ surse_primare:
   - PRM-1989-sri-fond-11408-vol5-tvr
   - PRM-1989-sri-fond-11408-vol4
   - OFF-2019-parchet-militar-rechizitoriu
+  - OFF-2022-parchet-militar-rechizitoriu
 ipoteze_conexe: [HIP-007, HIP-016, HIP-018, HIP-019, HIP-027]
 ---
 
 # HIP-017 — Comunicații întrerupte, alarme și incidente locale după `22 decembrie 1989`
 
-**Locul în lucrare (v3.2):** Partea a II-a, analiză exploratorie, capitolul 9, împreună cu [HIP-007](HIP-007-diversiunea-radioelectronica-si-comunicatiile.md); Figura 7.
+**Locul în lucrare (v3.3):** Ipoteza III. Lipsa legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în lupte; capitolul 5, Figura 3, împreună cu HIP-007; Anexa A.3.
+
+**Verdict:** Mecanism plauzibil; originea semnalelor radar nestabilită.
 
 ## 1. Enunțul ipotezei
 
-Lipsa comunicațiilor, alarmele TVR și mișcările de trupe neanunțate au amplificat incidente locale, dintre care unele rămân neexplicate.
+Lipsa legăturilor dintre unități, alarmele neverificate și mișcările de trupe neanunțate au amplificat incidente locale, dintre care unele rămân neexplicate.
 
-1. **Întreruperea comunicațiilor.** Din `23 decembrie` au fost întrerupte legături telefonice speciale dintre București și mai multe județe. Aceasta a îngreunat verificarea alarmelor. Ora exactă a întreruperii nu este documentată.
+1. **Întreruperea comunicațiilor.** Din `23 decembrie` au fost întrerupte legături telefonice speciale dintre București și mai multe județe. Aceasta a îngreunat verificarea alarmelor. Ora exactă a întreruperii nu este documentată. Măsura nu poate explica luptele din seara și noaptea de `22/23 decembrie` de la București și Brașov, nici confruntarea de la Sibiu; pentru București și Brașov, sursele descriu altă deficiență, legături care nu fuseseră organizate (capitolul 5).
 2. **Amplificarea.** Trei factori apar împreună în surse: alarmele difuzate la TVR, țintele false de pe radare și trimiterea de trupe fără anunțarea unităților aflate la fața locului.
 3. **Incidentele neexplicate.** Câteva atacuri cu victime sunt atribuite de Raportul Senatului unor persoane neidentificate (Turda, Reșița, Arad). Ipoteza le păstrează ca atare. Ele nu dovedesc existența unei organizații, dar nici nu pot fi reduse automat la foc între unități proprii.
 
 Modelul este o interpretare. Ordinea cauzală nu a fost testată, iar o parte dintre surse aparțin lanțului de texte înrudite descris în [HIP-027](HIP-027-arborele-copierii-ascunse-text-reuse.md).
 
-**Cum poate fi infirmată:** prin jurnale din decembrie 1989 cu alte ore pentru întreruperea comunicațiilor sau care arată că legăturile au funcționat, ori prin raportul tehnic CAAT din `9 aprilie 1990`, dacă arată că `Almaz-2` putea produce toate fenomenele radar consemnate.
+**Cum poate fi infirmată:** prin jurnale din decembrie 1989 cu alte ore pentru întreruperea comunicațiilor sau care arată că dispozitivele angajate în lupte aveau legătură între ele ori că focul s-a extins înaintea alarmelor; pentru semnalele radar, prin planșetele punctelor de comandă, dosarele CAAT din `1990` și anexele sintezei din `1991`, confruntate cu un test al mijloacelor din dotare, și prin ordinele privind frecvența de război.
 
 ---
 
 ## 2. Surse și date
 
-![Figura 7 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)](../figuri/fig2_graf_motor_bistratificat_hip017.png)
+![Figura 3 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)](../figuri/fig2_graf_motor_bistratificat_hip017.png)
 
 ### A. Întreruperea comunicațiilor
 - **Raportul Senatului despre decizie și despre Arad:** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L133–L134]`
@@ -51,20 +57,33 @@ Modelul este o interpretare. Ordinea cauzală nu a fost testată, iar o parte di
   - **Reșița (`Vol. 4`, p. 12):** `[PRM-1989-sri-fond-11408-vol4 | T1 | L396–L399]`
     > *"întregul efectiv de securitate din ița s-a aflat sub pază în sediul proprii, unde au fost intrerupte toate legăturile telefonice, neavind posibilitatea să participe la derularea faptelor"*
 
-**Surse divergente.** Rechizitoriul susține că din `22 decembrie` comunicațiile aparțineau exclusiv MApN (`OFF-2019 L3121–L3138`). Un documentar al MApN din `1994` consemnează întreruperea rețelei guvernamentale la `25 decembrie`, ora `11:00` (`OFF-1994` Partea IV, `L632`).
+**Surse divergente.** Ambele rechizitorii susțin că din `22 decembrie` comunicațiile aparțineau exclusiv MApN (`OFF-2019 L3121–L3138`; `OFF-2022`, p. 302–304). Un documentar al MApN din `1994` consemnează întreruperea rețelei guvernamentale la `25 decembrie`, ora `11:00` (`OFF-1994` Partea IV, `L632`). Probele publicate în `2022` susțin numai o parte a afirmației (vezi [HIP-007](HIP-007-diversiunea-radioelectronica-si-comunicatiile.md)).
+
+**O tensiune în rechizitoriul din `2022`.** Un ofițer al Direcției Informații declară că legăturile armatei „au rămas integre” (p. 302), iar Parchetul constată că forțele aduse la sediul MApN nu puteau comunica între ele. Afirmațiile sunt compatibile dacă privesc niveluri diferite: comandamentele puteau transmite ordine și alarme, dar unitățile din teren nu puteau verifica între ele cine se apropie.
+- **Forțele de la sediul MApN, p. 152:** `[OFF-2022-parchet-militar-rechizitoriu | T3 | L7029-L7033]`
+  > *"Aceste forțe, multe aduse din afara Bucureștiului, nu au avut asigurate comunicațiile militare [...] unele de existența celorlalte și nu cunoșteau misiunile la care urmau să participe."*
 
 ### B. Alarme, ținte false și trupe neanunțate
 - **Craiova și Medgidia, rachete antiaeriene:** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L677–L747]`
   > *"U.M. 01459 Medgidia, în urma descoperirii prin aparatura radiotehnică a deschis foc antiaerian cu 6 rachete KUB. [...] din 19 ţinte intrate în zona de foc în ziua de 23 decembrie 1989, 17 au fost combătute cu rachete. [...] În ziua de 24 decembrie 1989 au intrat în zona de foc alte 11 ţinte care au fost combătute cu rachete. [...] aviaţia militară dislocată pe Aerodromul Craiova a executat în zilele de 23 şi 24 decembrie 1989 un număr de 15 ieşiri/avion, ocazie cu care s-a demonstrat că majoritatea ţintelor erau produsul unor simulări radioelectronice."*
-  La Craiova sunt `17 + 11 = 28` de ținte combătute cu rachete. La nivel național, rechizitoriul reține `53` de rachete, iar raportul CAAT `58`. Nu a fost găsită nicio epavă (`Partea VIII, L130`). Raportul Senatului vorbește atât despre simulări, cât și despre bruiaj activ. Ținte au fost descoperite cu radiolocatorul de bord în `5` din cele `52` de ieșiri ale aviației de vânătoare; aprinderile indicatorului „bruiaj activ” sunt menționate, dar nu numărate (`Partea VIII, L129`).
+  La Craiova sunt `17 + 11 = 28` de ținte combătute cu rachete. La nivel național, rechizitoriile rețin `53` de rachete, Raportul Senatului `58`, iar [sinteza militară din `1991`](https://romanianrevolutionofdecember1989.com/2025/07/14/) `59`. Nu a fost găsită nicio epavă de aeronavă (`Partea VIII, L130`), dar au fost găsite baloane meteorologice cu reflectoare și emițătoare (`L147`). Raportul Senatului vorbește atât despre simulări, cât și despre bruiaj activ. Ținte au fost descoperite cu radiolocatorul de bord în `5` din cele `52` de ieșiri ale aviației de vânătoare; aprinderile indicatorului „bruiaj activ” sunt menționate, dar nu numărate (`Partea VIII, L129`).
 - **Brașov, emisiunea TVR redată mulțimii prin stația de amplificare:** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L303–L304]`
   > *"s-a dispus instalarea, pe pervazul unei ferestre a C.J.P. a unui televizor color pentru vizionarea în direct a emisiunii postului naţional de televiziune. Semnalele auditive erau redate în exterior prin staţia de amplificare ce funcţiona în consiliu."*
 - **Eforie Sud, foc între unități care nu se cunoșteau:** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L678–L679]`
   > *"Comandamentul Marinei Militare a dispus trimiterea unei subunităţi din U.M. 02039 Mangalia, fără a cunoaşte că acolo existau unele forţe ce asigurau paza obiectivului. Sosirea subunităţii a fost interpretată de apărători ca acţiune teroristă şi ca urmare au deschis focul asupra acestora. În schimbul de focuri executat şi-a pierdut viaţa (...)"*
 - **Arad, autoblindat al miliției lovit de un TAB al armatei și două detașamente de tancuri aflate față în față:** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L130–L138]`
   > *"automobilul blindat ce se deplasa încet a fost ajuns din urmă de un TAB, condus de (...) de la U.M. 01191 – Lipova care, crezând că în maşină sunt terorişti, a deschis foc de nimicire asupra ABI-ului. A fost ucis cpt. de miliţie (...) [...] S-au numărat 86 de găuri de glonţ în partea din spate a maşinii [...] (...) a trimis 5 tancuri spre Arad fără să anunţe unităţile militare din oraş, astfel că, pe drumul Zădărenilor s-au trezit două detaşamente de tancuri faţă în faţă."*
+  În județul Arad, forțe ale aceleiași părți s-au întâlnit de trei ori în situații în care se puteau lua drept adversar. Pe drumul Zădărenilor, după aprecierea Raportului, focul a fost evitat probabil numai pentru că cei doi comandanți se cunoșteau (`L138`). La Moneasa, două subunități dirijate greșit în teren s-ar fi nimicit reciproc dacă ordinul de foc nu ar fi fost contramandat (`L132`). A treia oară, un transportor venit de la Lipova a tras asupra blindatului miliției (`L130`). Cele trei episoade au o singură sursă și nu măsoară frecvența mecanismului.
+
+- **Coșereni (`23 decembrie`, ora `8:30`).** Un elicopter militar a primit prin radio ordinul fals de a se îndrepta spre un divizion de rachete, avertizat telefonic că va fi atacat; aparatul, asupra căruia s-a tras, a fost avariat și silit să aterizeze (`Partea VIII, L94`, după sinteza militară din `1991`). Autorul apelurilor nu este cunoscut, iar episodul are o singură sursă. Legătura lui cu un semnal radar anume nu este dovedită. Sinteza din `1991` afirmă totuși, în general, că alarmele telefonice false au apărut concomitent cu țintele de pe ecrane (`CAAT-1991, p. 186–187`), iar doi martori declară că apelurile coincideau cu ele ca loc sau ca parametri (`OFF-2022`, p. 261–262, 264); vezi HIP-007.
+- **Reșița, foc propriu prezentat ca atac terorist.** Trei militari au fost uciși de un ofițer și de o santinelă din propriile unități (p. 314–315); cazurile s-au încheiat cu două condamnări la câte `15` ani: `[OFF-2022-parchet-militar-rechizitoriu | T3 | L14574-L14577]`
+  > *"Sunt două cazuri relevante de omor cu autori cunoscuţi de la bun început, prezentate iniţial ca fiind situaţii în care militarii respectivi au fost catalogaţi ca fiind omorâţi de forţele teroriste"*
+  Raportul Senatului atribuia teroriștilor `10` militari uciși la Reșița (`Partea VII, L817–825`). Tabelul pierderilor Regimentului 17 ([scanări](https://rolandothomassonphd.blog/2023/10/29/)) și ordonanța din `2010` (ep. 92, 94) arată că cel puțin două dintre cele patru morți raportate de regiment ca pierderi în luptă nu au fost provocate de un atacator.
 
 ### C. Incidente neexplicate
+
+Rechizitoriul din `2022` nu analizează niciunul dintre cele trei incidente de mai jos.
+
 - **Turda (`22–24 decembrie`), tiruri precise asupra `UM 01291`:** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L848–L852]`
   > *"acţiunile de foc ale teroriştilor erau foarte precise, vizând în special, capul şi gâtul victimelor [...] Au fost împuşcaţi în gât şi cap (...) (lovit în frunte prin casca de oţel) (...) Tragerile au fost executate din exteriorul unităţii de elemente rămase neidentificate."*
 - **Reșița (`23 decembrie`, ora `20:00`), un ARO neidentificat:** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L815–L815]`
@@ -79,8 +98,8 @@ Modelul este o interpretare. Ordinea cauzală nu a fost testată, iar o parte di
 1. **Sursele.** Întreruperea este consemnată de Raportul Senatului (`T2`) și de note SRI din `1991` (`T1`). Cele două nu sunt complet independente, pentru că Senatul a folosit și material SRI (vezi HIP-027).
 2. **Intenție sau dezorganizare.** Scopul declarat era izolarea echipamentelor de ascultare ale Securității. Sursele nu permit să se stabilească dacă a existat altă intenție.
 3. **Efectul asupra numărului de morți** nu a fost măsurat. Nu există o serie orară a victimelor care să poată fi comparată cu orele întreruperii.
-4. **Exemple în sens invers.** La Arad, comandantul unității din Gai a reușit să vorbească direct cu șeful garnizoanei și nu a mai ieșit din cazarmă (`Partea VII, L133`). Pe drumul Zădărenilor, comandanții celor două detașamente se cunoșteau personal. Exemplele sunt compatibile cu ipoteza, dar nu o probează.
-5. **Fenomenele radar.** Rechizitoriul le explică prin simulatorul `Almaz-2 / Vozduh` (`L3699–L3718`). Raportul Senatului consemnează elemente pe care această explicație nu le acoperă evident; ele sunt relatări, nu măsurători verificate, și sunt discutate în HIP-007.
+4. **Recunoașterea reciprocă.** La Arad, comandantul unității din Gai a reușit să vorbească direct cu șeful garnizoanei și nu a mai ieșit din cazarmă (`Partea VII, L133`). Episodul detașamentului de la Ineu este mai puțin concludent: Raportul nu spune dacă unitatea a încercat să ia legătura cu comandantul reținut, iar focul care a ucis un militar a venit de la etajele unor blocuri, din partea unor autori neidentificați (`L133`, `L139`).
+5. **Fenomenele radar.** Rechizitoriul din `2019` le explică prin `Almaz-2 / Vozduh` (`L3699–L3718`), iar cel din `2022` le atribuie MApN (p. 267), fără o expertiză tehnică. Raportul Senatului consemnează elemente pe care această explicație nu le acoperă evident; ele sunt relatări, nu măsurători verificate, și sunt discutate în HIP-007.
 6. **Statut față de literatură.** Focul între unități proprii este cunoscut. Noutatea legăturii dintre întreruperea comunicațiilor și incidente nu a fost verificată față de volumele de specialitate.
 
 ---
@@ -88,11 +107,13 @@ Modelul este o interpretare. Ordinea cauzală nu a fost testată, iar o parte di
 ## 4. Verificări viitoare
 1. Registrele și ordinele din decembrie 1989 privind întreruperea legăturilor, cu ora pentru fiecare județ.
 2. Expertizele balistice și medico-legale pentru Turda, Reșița și Arad.
-3. Raportul tehnic CAAT din `9 aprilie 1990`.
+3. Planșetele punctelor de comandă, dosarele CAAT din `1990`, anexele sintezei din `1991` și ordinele privind frecvența de război.
 
 ---
 
 ## 5. Corecții față de v3.1
+- **În v3.3:** rolul semnalelor radar în luptele de la sol nu mai face parte din enunț: este afirmat de surse, dar nu este dovedit în niciun caz concret.
+- **În v3.3:** întreruperea din `23 decembrie` nu mai este prezentată fără limita ei cronologică: ea nu explică luptele din noaptea de `22/23 decembrie`.
 - Căderea telefoanelor la Arad nu mai este prezentată ca efect al deciziei de la București: Raportul Senatului o atribuie unui ordin al comandantului diviziei.
 - Au fost retrase numărul de „34 de pasaje” cu alarme radar, pe care scripturile publice nu îl reproduc, și estimarea că incidentele neexplicate ar fi avut o pondere neînsemnată.
 - Persoanele de rang mediu și victimele sunt indicate prin funcție sau rol.

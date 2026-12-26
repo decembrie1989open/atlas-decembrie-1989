@@ -542,11 +542,11 @@ section.band h2 {
 .spread {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.46fr) minmax(350px, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(350px, 1.08fr);
   gap: clamp(24px, 3.2vw, 50px);
   align-items: start;
 }
-.spread.reverse { grid-template-columns: minmax(350px, 1fr) minmax(0, 1.46fr); }
+.spread.reverse { grid-template-columns: minmax(350px, 1.08fr) minmax(0, 1fr); }
 .spread.reverse .spread-fig { order: 2; }
 .spread.reverse .spread-copy { order: 1; }
 .spread-fig { position: sticky; top: 70px; }
@@ -1003,6 +1003,10 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
 #lightbox-bar { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; color: #D6D3CD; font-size: 12.8px; text-align: center; }
 #lightbox-bar a { color: #E2C49A; text-decoration: none; }
 
+/* Meniul rămâne pe un singur rând sub 1400 px */
+@media (max-width: 1400px) {
+  .brand-ver { display: none; }
+}
 @media (max-width: 1260px) {
   .viz-grid { grid-template-columns: 1fr; }
   .pipeline-strip { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
@@ -1182,6 +1186,8 @@ a.pp-col.p3 { border-left-color: var(--petrol); }
   .toc-grid, .resource-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 960px) {
+  nav.topbar { position: static; }
+  html { scroll-padding-top: 16px; }
   .nav-wrap { height: auto; padding: 10px var(--gutter); flex-wrap: wrap; gap: 8px; }
   .nav-links {
     width: 100%; overflow-x: auto; padding-bottom: 4px; gap: 14px;

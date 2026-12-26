@@ -1,64 +1,66 @@
-# HIP-022: Pe cine numesc rapoartele — Senat (1994), Raportul Tismăneanu (2006) și rechizitoriul (2019)
+# HIP-022: Pe cine numesc rapoartele — Senat (1994), Raportul Tismăneanu (2006) și rechizitoriile (2019, 2022)
 
-- **Versiune:** v3.2
-- **Încadrare:** Partea I (auditul surselor), capitolul 6, Figura 4
+- **Versiune:** v3.3
+- **Ipoteza:** VIII. Rechizitoriile concentrează mențiunile nominale asupra inculpaților.
+- **Verdict:** Susținută. Afirmația din v3.1 potrivit căreia ierarhia actorilor nu se corelează cu cea din Raportul Senatului a fost infirmată.
+- **Locul în lucrare:** capitolul 11, Figura 9.
 - **Statutul constatării:** numărătoare descriptivă, fără test de semnificație
 - **Statut față de literatură:** neclasificat separat în lucrare; noutatea nu a fost verificată
-- **Surse principale:** `OFF-1994` (opt părți și *Opiniile separate*, `T2`), `OFF-2006` (Raportul Tismăneanu, `T3`), `OFF-2019` (rechizitoriul `11/P/2014`, `T3`). Complementar: `PRM-1989-sri-fond-11408-vol8` și `vol6` (`T1`, sursă instituțională cu interese proprii).
+- **Surse principale:** `OFF-1994` (opt părți și *Opiniile separate*, `T2`), `OFF-2006` (Raportul Tismăneanu, `T3`), `OFF-2019` și `OFF-2022` (rechizitoriile din dosarul `11/P/2014`, `T3`). Complementar: `PRM-1989-sri-fond-11408-vol8` și `vol6` (`T1`, sursă instituțională cu interese proprii).
 
 ---
 
 ## 1. Ipoteza
 
-Cele trei rapoarte distribuie diferit atenția între aceiași `26` de actori:
+Cele patru documente distribuie diferit mențiunile nominale între aceiași `26` de actori:
 
-1. **Corelația dintre Senat și rechizitoriu este slabă.** Corelația de rang este `ρ = +0,075` pentru toți cei `26` de actori și `ρ = +0,167` fără cei `7` actori mascați. Pentru cei `14` actori nemascați cu cel puțin o mențiune în rechizitoriu, ea este `ρ = +0,462`.
-2. **Cei trei inculpați ocupă mai mult loc în rechizitoriu.** Ponderea lor crește de la `11,9%` (`158` din `1.326` de mențiuni) la `50,7%` (`190` din `375`), adică de `4,25` ori.
+1. **Corelația dintre Senat și rechizitoriul din `2022`, cu numele în clar, este moderată.** Corelația de rang este `ρ = +0,488` pentru toți actorii, `+0,398` fără cei `7` mascați în `2019` și `+0,537` fără cei trei inculpați. Pentru extrasul din `2019`, valoarea este `ρ = +0,075` pentru toți cei `26` de actori și `ρ = +0,167` fără cei `7` actori mascați. Corelația slabă din `2019` este, în mare parte, un efect al anonimizării: `11` dintre cei `26` de actori au acolo zero mențiuni, șase dintre ei pentru că sunt mascați.
+2. **Cei trei inculpați ocupă mai mult loc în rechizitoriu.** Ponderea lor crește de la `11,9%` (`158` din `1.326` de mențiuni) la `50,7%` în `2019` (`190` din `375`, de `4,25` ori) și la `45,9%` în `2022` (`587` din `1.279`, de `3,85` ori). În textul propriu al procurorului din `2022`, fără citate, ponderea este de `50,2%`; în citate, de `37,0%`.
 3. **Raportul Tismăneanu aproape că nu menționează comanda militară din decembrie 1989.** `Vasile Milea`, `Ștefan Gușă`, `Nicolae Militaru` și alți comandanți din listă nu apar deloc.
 
-Explicația cea mai simplă pentru primele două constatări este procedurală: numai persoanele în viață pot fi trimise în judecată. Un rechizitoriu vorbește firesc mai mult despre inculpați.
+Explicația cea mai simplă pentru primele două constatări este procedurală: numai persoanele în viață pot fi trimise în judecată. Un rechizitoriu vorbește firesc mai mult despre inculpați. În `2022`, obiectul cauzei a fost limitat la faptele celor trei (p. 22, 341).
 
 Nu aplicăm un test de semnificație, pentru că mențiunile din același text nu sunt independente.
 
-**Cum poate fi infirmată:** prin refacerea numărătorii pe varianta neanonimizată a rechizitoriului sau pe o listă de actori aleasă independent.
+**Cum poate fi infirmată:** prin refacerea numărătorii pe o listă de actori aleasă independent sau pe varianta neanonimizată a rechizitoriului din `2019`. Verificarea pe textul din `2022`, cu numele în clar, a confirmat ponderea inculpaților și a infirmat ideea unei corelații slabe.
 
-**Statutul procedural.** Textul folosit este rechizitoriul din aprilie `2019`. Cauza a fost restituită la parchet prin decizie definitivă în noiembrie `2021`. Un nou rechizitoriu, din `29 iulie 2022`, a fost și el restituit definitiv la `20 septembrie 2024`. Ion Iliescu a murit la `5 august 2025`. Nu există o hotărâre pe fond, iar persoanele acuzate beneficiază de prezumția de nevinovăție.
+**Statutul procedural.** Au fost folosite extrasul anonimizat al rechizitoriului din aprilie `2019` și textul celui din `29 iulie 2022`. Prima cauză a fost restituită la parchet prin decizie definitivă în noiembrie `2021`. Al doilea rechizitoriu a fost și el restituit definitiv la `20 septembrie 2024`. Ion Iliescu a murit la `5 august 2025`. Nu există o hotărâre pe fond, iar persoanele acuzate beneficiază de prezumția de nevinovăție.
 
 ---
 
 ## 2. Mențiunile celor 26 de actori
 
-Ofițerii de rang mediu apar prin funcție. „Mascat” înseamnă că numele este înlocuit cu `(...)` în textul public al rechizitoriului.
+Ofițerii de rang mediu apar prin funcție. „Mascat” înseamnă că numele este înlocuit cu `(...)` în extrasul public din `2019`. Coloana `2022` provine din `date/mentiuni_actori_rapoarte.csv`.
 
-| Actor | Rol în decembrie 1989 | Senat 1994 | Rechizitoriu 2019 | Tismăneanu 2006 | Situația în dispozitivul rechizitoriului (`L5462–L5558`) |
-|---|---|---:|---:|---:|---|
-| **Ion Iliescu** | Președinte CFSN | `107` (`8,1%`) | `132` (`35,2%`) | `50` | Trimis în judecată |
-| **Gelu Voican Voiculescu** | Membru CFSN, viceprim-ministru | `38` (`2,9%`) | `34` (`9,1%`) | `0` | Trimis în judecată |
-| **gl. Iosif Rus** | Comandantul Aviației Militare | `13` (`1,0%`) | `24` (`6,4%`) | `0` | Trimis în judecată |
-| gl. Nicolae Militaru | Ministrul apărării | `69` (`5,2%`) | `38` (`10,1%`) | `0` | Clasare, deces |
-| Emil (Cico) Dumitrescu | Membru CFSN | `9` (`0,7%`) | `22` (`5,9%`) | `0` | Clasare, deces |
-| gl. Nicolae Eftimescu | Șeful Direcției Operații, MStM | `22` (`1,7%`) | `19` (`5,1%`) | `0` | Clasare, deces |
-| Silviu Brucan | Membru CFSN | `32` (`2,4%`) | `19` (`5,1%`) | `10` | Clasare, deces |
-| gl. Ion Hortopan | Comandantul Infanteriei și Tancurilor | `29` (`2,2%`) | `10` (`2,7%`) | `0` | Clasare, deces |
-| gl. Victor Stănculescu | Ministrul apărării, `22 decembrie` | `96` (`7,2%`) | `0` (mascat) | `1` | Clasare, deces; mascat la `L5506` |
-| gl. Vasile Milea | Ministrul apărării până la `22 decembrie` | `232` (`17,5%`) | `20` (`5,3%`) | `0` | Clasare, deces (Faza 1) |
-| gl. Iulian Vlad | Șeful DSS | `86` (`6,5%`) | `16` (`4,3%`) | `4` | Clasare, autoritate de lucru judecat (Faza 1) |
-| Tudor Postelnicu | Ministru de interne | `41` (`3,1%`) | `15` (`4,0%`) | `6` | Clasare, autoritate de lucru judecat (Faza 1) |
-| Petre Roman | Prim-ministru | `22` (`1,7%`) | `19` (`5,1%`) | `2` | Clasare, lipsă de probe |
-| gl. Ștefan Dinu | Șeful Direcției Informații, MStM | `6` (`0,5%`) | `3` (`0,8%`) | `0` | Clasare, lipsă de probe |
-| gl. Mircea Mocanu | Comandantul CAAT | `4` (`0,3%`) | `2` (`0,5%`) | `0` | Clasare, lipsă de probe; mascat la `L3309`, numit la `L5534` |
-| gl. Ștefan Gușă | Șeful MStM | `160` (`12,1%`) | `2` (`0,5%`) (mascat în rest) | `0` | Nu apare; mascat la `L3315` |
-| gl. Mihai Chițac | General trimis la Timișoara | `30` (`2,3%`) | `0` (mascat) | `0` | Judecat separat în dosarul Timișoara |
-| gl. Constantin Nuță | Șeful Miliției | `83` (`6,3%`) | `0` | `0` | Nu apare; decedat în decembrie 1989 |
-| Ion Coman | Secretar al CC al PCR | `48` (`3,6%`) | `0` | `5` | Nu apare |
-| Comandantul garnizoanei Sibiu | Ofițer MApN | `37` (`2,8%`) | `0` (mascat) | `0` | Nu apare nominal |
-| Emil Bobu | Secretar al CC al PCR | `36` (`2,7%`) | `0` | `15` | Nu apare |
-| Șeful de stat-major al USLA | Ofițer DSS | `36` (`2,7%`) | `0` | `0` | Nu apare; decedat în decembrie 1989 |
-| Comandantul USLA | Ofițer DSS | `29` (`2,2%`) | `0` (mascat) | `0` | Nu apare nominal |
-| gl. Ilie Ceaușescu | Adjunct al ministrului apărării | `24` (`1,8%`) | `0` (mascat) | `2` | Nu apare nominal |
-| Dumitru Mazilu | Vicepreședinte CFSN | `21` (`1,6%`) | `0` | `1` | Nu apare |
-| gl. Gheorghe Voinea | Comandantul Armatei 1 | `16` (`1,2%`) | `0` (mascat) | `0` | Nu apare nominal |
-| **Total** | | **`1.326`** | **`375`** | **`96`** | `ρ` (Senat, rechizitoriu) = `+0,075` |
+| Actor | Rol în decembrie 1989 | Senat 1994 | Rechizitoriu 2019 | Rechizitoriu 2022 | Tismăneanu 2006 | Situația în dispozitivul din 2019 (`L5462–L5558`) |
+|---|---|---:|---:|---:|---:|---|
+| **Ion Iliescu** | Președinte CFSN | `107` (`8,1%`) | `132` (`35,2%`) | `353` (`27,6%`) | `50` | Trimis în judecată |
+| **Gelu Voican Voiculescu** | Membru CFSN, viceprim-ministru | `38` (`2,9%`) | `34` (`9,1%`) | `129` (`10,1%`) | `0` | Trimis în judecată |
+| **gl. Iosif Rus** | Comandantul Aviației Militare | `13` (`1,0%`) | `24` (`6,4%`) | `105` (`8,2%`) | `0` | Trimis în judecată |
+| gl. Nicolae Militaru | Ministrul apărării | `69` (`5,2%`) | `38` (`10,1%`) | `125` (`9,8%`) | `0` | Clasare, deces |
+| Emil (Cico) Dumitrescu | Membru CFSN | `9` (`0,7%`) | `22` (`5,9%`) | `29` (`2,3%`) | `0` | Clasare, deces |
+| gl. Nicolae Eftimescu | Șeful Direcției Operații, MStM | `22` (`1,7%`) | `19` (`5,1%`) | `44` (`3,4%`) | `0` | Clasare, deces |
+| Silviu Brucan | Membru CFSN | `32` (`2,4%`) | `19` (`5,1%`) | `26` (`2,0%`) | `10` | Clasare, deces |
+| gl. Ion Hortopan | Comandantul Infanteriei și Tancurilor | `29` (`2,2%`) | `10` (`2,7%`) | `12` (`0,9%`) | `0` | Clasare, deces |
+| gl. Victor Stănculescu | Ministrul apărării, `22 decembrie` | `96` (`7,2%`) | `0` (mascat) | `126` (`9,9%`) | `1` | Clasare, deces; mascat la `L5506` |
+| gl. Vasile Milea | Ministrul apărării până la `22 decembrie` | `232` (`17,5%`) | `20` (`5,3%`) | `41` (`3,2%`) | `0` | Clasare, deces (Faza 1) |
+| gl. Iulian Vlad | Șeful DSS | `86` (`6,5%`) | `16` (`4,3%`) | `39` (`3,0%`) | `4` | Clasare, autoritate de lucru judecat (Faza 1) |
+| Tudor Postelnicu | Ministru de interne | `41` (`3,1%`) | `15` (`4,0%`) | `27` (`2,1%`) | `6` | Clasare, autoritate de lucru judecat (Faza 1) |
+| Petre Roman | Prim-ministru | `22` (`1,7%`) | `19` (`5,1%`) | `27` (`2,1%`) | `2` | Clasare, lipsă de probe |
+| gl. Ștefan Dinu | Șeful Direcției Informații, MStM | `6` (`0,5%`) | `3` (`0,8%`) | `7` (`0,5%`) | `0` | Clasare, lipsă de probe |
+| gl. Mircea Mocanu | Comandantul CAAT | `4` (`0,3%`) | `2` (`0,5%`) | `5` (`0,4%`) | `0` | Clasare, lipsă de probe; mascat la `L3309`, numit la `L5534` |
+| gl. Ștefan Gușă | Șeful MStM | `160` (`12,1%`) | `2` (`0,5%`) (mascat în rest) | `40` (`3,1%`) | `0` | Nu apare; mascat la `L3315` |
+| gl. Mihai Chițac | General trimis la Timișoara | `30` (`2,3%`) | `0` (mascat) | `15` (`1,2%`) | `0` | Judecat separat în dosarul Timișoara |
+| gl. Constantin Nuță | Șeful Miliției | `83` (`6,3%`) | `0` | `7` (`0,5%`) | `0` | Nu apare; decedat în decembrie 1989 |
+| Ion Coman | Secretar al CC al PCR | `48` (`3,6%`) | `0` | `11` (`0,9%`) | `5` | Nu apare |
+| Comandantul garnizoanei Sibiu | Ofițer MApN | `37` (`2,8%`) | `0` (mascat) | `19` (`1,5%`) | `0` | Nu apare nominal |
+| Emil Bobu | Secretar al CC al PCR | `36` (`2,7%`) | `0` | `17` (`1,3%`) | `15` | Nu apare |
+| Șeful de stat-major al USLA | Ofițer DSS | `36` (`2,7%`) | `0` | `44` (`3,4%`) | `0` | Nu apare; decedat în decembrie 1989 |
+| Comandantul USLA | Ofițer DSS | `29` (`2,2%`) | `0` (mascat) | `10` (`0,8%`) | `0` | Nu apare nominal |
+| gl. Ilie Ceaușescu | Adjunct al ministrului apărării | `24` (`1,8%`) | `0` (mascat) | `4` (`0,3%`) | `2` | Nu apare nominal |
+| Dumitru Mazilu | Vicepreședinte CFSN | `21` (`1,6%`) | `0` | `7` (`0,5%`) | `1` | Nu apare |
+| gl. Gheorghe Voinea | Comandantul Armatei 1 | `16` (`1,2%`) | `0` (mascat) | `10` (`0,8%`) | `0` | Nu apare nominal |
+| **Total** | | **`1.326`** | **`375`** | **`1.279`** | **`96`** | `ρ` cu Senatul: `+0,075` (`2019`), `+0,488` (`2022`) |
 
 Coloanele Senat și rechizitoriu se refac cu `scripturi/analyze_pillar2_pillar3.py`.
 
@@ -138,11 +140,11 @@ A treia notă consemnează o afirmație a unei singure persoane. Ea nu este veri
 ## 7. Limite
 
 - **Alegerea celor `26` de actori aparține autorului** și influențează rezultatul.
-- **Mascarea afectează direct numărătoarea.** Un actor cu `0` mențiuni nominale poate fi discutat pe larg în rechizitoriu, cum este cazul generalilor Stănculescu și Gușă.
+- **Mascarea afectează direct numărătoarea.** Un actor cu `0` mențiuni nominale poate fi discutat pe larg în rechizitoriu, cum este cazul generalilor Stănculescu și Gușă. În `2022`, primul are `126` de mențiuni (`9,9%`, a treia valoare din listă), iar al doilea `40`. Cei `7` actori mascați trec de la `2` la `224` de mențiuni.
 - **Numărul mențiunilor nu măsoară responsabilitatea** și nici atenția critică a autorilor.
 - **Cele trei texte au scopuri diferite:** o anchetă parlamentară, un raport despre dictatură și un act de acuzare.
-- **Raportul Senatului și rechizitoriul au pasaje comune** (`HIP-027`), deci nu sunt independente nici din acest punct de vedere.
+- **Raportul Senatului și rechizitoriul au pasaje comune** (`HIP-027`), deci nu sunt independente nici din acest punct de vedere. Nici cele două rechizitorii nu sunt surse independente una de cealaltă.
 
 ## 8. Documente care ar lămuri chestiunea
 
-Rechizitoriul neanonimizat, criteriile de anonimizare și lista nominală a avansărilor din decembrie `1989` – februarie `1990`.
+Rechizitoriul din `2019` neanonimizat, criteriile de anonimizare și lista nominală a avansărilor din decembrie `1989` – februarie `1990`.

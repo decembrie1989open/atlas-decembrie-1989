@@ -1,19 +1,21 @@
 # HIP-023: Cifre raportate și cifre reale în criza energetică (`1–19 decembrie 1989`, `SRI Vol. 9` și `11`)
 
-- **Versiune:** v3.2
-- **Statut:** exploratoriu; analiză documentară, fără serii de comparație
+- **Versiune:** v3.3
+- **Statut:** analiză documentară a unei singure surse, fără serii de comparație
 - **Statut față de literatură:** posibil nou, de verificat (seria zilnică a notelor `UM 0617`); criza economică a anilor 1980 este cunoscută
-- **Locul în lucrare:** Partea a II-a, capitolul 12; Figura 10. Privește contextul revoluției, nu violența de după `22 decembrie`.
+- **Ipoteza:** XI. Conducerea primea date energetice false; asocierea dintre distrugerea arhivelor și violență nu a putut fi stabilită.
+- **Verdict:** Prima parte se întemeiază pe o singură sursă. A doua este neconcludentă: asocierea nu a fost detectată, dar nici exclusă.
+- **Locul în lucrare:** capitolul 14, Figura 12, împreună cu HIP-024; Anexa A.12. Privește contextul revoluției, nu violența de după 22 decembrie.
 - **Surse principale:** `PRM-1989-sri-fond-11408-vol9-efective-dss` și `PRM-1989-sri-fond-11408-vol11` (note zilnice ale Direcției a II-a, `UM 0617`, `T0`); pentru context, `OFF-2006` (Raportul Tismăneanu, `T3`, sursă externă).
 
 ---
 
 ## 1. Enunțul ipotezei
 
-Notele zilnice ale `UM 0617` arată că o parte a conducerii primea date false despre producția de energie.
+Notele zilnice ale `UM 0617` arată că o parte a conducerii primea date false despre structura producției de energie. Era majorată producția pe cărbune și era ascuns consumul rezervelor hidroenergetice; totalul raportat era mai mic decât cel real.
 
-1. **Cifrele raportate.** Pentru `4 decembrie`, nota consemnează o producție pe cărbune de `2.830 MW`, față de `3.610 MW` raportați și `4.250 MW` programați. Alți `550 MW` produși în hidrocentrale nu erau raportați. Potrivit notei, ministerul a recurs și la modificarea cifrelor afișate pe terminalele video din unele cabinete ale Guvernului.
-2. **Rezervele.** Estimarea pentru lacurile de acumulare scade în note de la circa `70` la `50` de zile. La `12 decembrie`, termocentrala Brazi mai avea păcură pentru circa `35` de ore.
+1. **Cifrele raportate.** Pentru `4 decembrie`, nota consemnează o producție pe cărbune de `2.830 MW`, față de `3.610 MW` raportați și `4.250 MW` programați. Alți `550 MW`, obținuți în medie în patru hidrocentrale, nu erau raportați. Tabelele anexate (`Vol. 9`, p. 69–73) dau, pentru o oră fixă a dimineții, un total raportat inferior celui real în fiecare dintre zilele de `4–8 decembrie`. Potrivit notei, ministerul a recurs și la modificarea cifrelor afișate pe terminalele video din unele cabinete ale Guvernului.
+2. **Rezervele.** Estimarea pentru lacurile de acumulare scade în note de la circa `70` la `50` de zile. La `12 decembrie`, termocentrala Brazi mai avea păcură pentru circa `35` de ore. Cele circa `135.000` de tone de păcură din rezerva de stat și din custodie fuseseră consumate anterior, între iulie și noiembrie (`Vol. 9, L5080–5093`).
 3. **Efectele.** O notă din `13 decembrie` consemnează întreruperi la `651` de întreprinderi. La București, restanțele de carne tăiată ajung la `4.871 t` la `19 decembrie`.
 
 **Limita principală.** Afirmația despre terminale provine dintr-o singură notă a unei instituții cu interese proprii. Nu avem note comparabile din anii anteriori și nu știm dacă practica era nouă.
@@ -24,7 +26,7 @@ Notele zilnice ale `UM 0617` arată că o parte a conducerii primea date false d
 
 ## 2. Surse și date
 
-![Figura 10 — Producția reală și cea raportată de energie, 4 decembrie 1989; în dreapta, controalele din Anexa A (HIP-023 + HIP-024)](../figuri/fig14_orbire_cibernetica_hip023.png)
+![Figura 12 — Producția reală și cea raportată de energie, 4 decembrie 1989; în dreapta, controalele privind arhivele și contraspionajul (HIP-023 + HIP-024)](../figuri/fig14_orbire_cibernetica_hip023.png)
 
 ### A. Producția de energie
 
@@ -34,6 +36,16 @@ Notele zilnice ale `UM 0617` arată că o parte a conducerii primea date false d
   > *"în ziua de 4 decembrie a.c., cînd termocen- [...] tralele pe cărbune au produs în realitate 2830 [...] valoarea medie programată, s-a raportat la Guvern că aceste unități [...] au realizat 3610 [...] hidrocentralele Lotru [...] Vidraru, Stejaru [...] au fost continuu menținute în funcţiu- [...] la Guvern nu s-a raportat nimic des- [...] pre folosirea acestor unităţi. [...] în ultimele 10 zile, din lacurile de acumulare de pe [...] a fost consumată o cantitate de circa 200 milioa- [...] acestor rezerve să fie epuizată în întregime în circa 70 de"*
 - **Păcura și rezervele de apă la `12 decembrie` (`Vol. 9`, p. 128):** `[PRM-1989-sri-fond-11408-vol9-efective-dss | T0 | L5086-L5103]`
   > *"în perioada iulie — noiembrie a.c., circa 135 mii tone păcură din rezervoarele unde erau depozitate rezerva de stat şi custodia. [...] la termocentrala Brazi, unde pînă la data de 12 decembrie a.c. se consumase 29.000 tone din custodie şi 5.000 tone din rezerva de stat, cantităţile rămase asigurînd funcţionarea [...] numai pentru circa 35 ore [...] rezervele din acumulări să fie epuizate în urmă- [...] 50 zile, după care deficitul de putere se va accentua."*
+
+- **Totalul raportat și totalul real (`Vol. 9`, p. 69–73; `L2781–L2937`).** Valorile sunt preluate din lucrare, unde au fost citite pe facsimil, deoarece textul OCR este incomplet.
+
+  | Data (`dec. 1989`) | Cărbune, raportat / real (MW) | Hidrocentrale, raportat / real (MW) | Total, raportat / real (MW) |
+  |---|---:|---:|---:|
+  | `4` | `3.659 / 3.053` | `1.132 / 1.996` | `8.489 / 8.686` |
+  | `5` | `3.511 / 3.351` | `808 / 1.986` | `7.962 / 9.006` |
+  | `6` | `3.456 / 3.194` | `1.065 / 1.740` | `8.291 / 8.736` |
+  | `7` | `3.794 / 3.620` | `1.154 / 1.677` | `8.695 / 9.042` |
+  | `8` | `3.240 / 3.234` | `1.618 / 1.704` | `8.558 / 8.609` |
 
 ### B. Industrie, energetică nucleară, spitale
 
@@ -92,6 +104,7 @@ Restanțele sunt cumulate de la începutul lunii, deci cresc în fiecare zi în 
 
 ## 5. Corecții față de v3.1
 
+- **În v3.3:** producția totală raportată era mai mică decât cea reală, nu mai mare. Era majorată producția pe cărbune și ascuns consumul rezervelor hidroenergetice (`Vol. 9`, p. 69–73).
 - În tabel, rândurile „11–12” și „13–15 decembrie” aveau datele decalate, iar o parte dintre livrările zilnice erau greșite. Ele au fost refăcute după note, pentru `10`, `11`, `12` și `15 decembrie`.
 - Cele `651` de întreprinderi se referă la o singură zi, nu la întreaga perioadă.
 - A fost retrasă concluzia că notele dovedesc pierderea capacității de comandă a statului.

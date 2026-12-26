@@ -3,17 +3,46 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Muniție, energie și anexe — Decembrie 1989 · Working Paper v3.2</title>
-<meta name="description" content="Muniția consumată în decembrie 1989, notele Securității economice despre criza energetică și anexele: distrugerea arhivelor, cronologia primelor focuri, pista sovietică."/>
+<title>Partea a III-a. Documentele și limitele lor — Decembrie 1989 · Working Paper v3.3</title>
+<meta name="description" content="Ipotezele VII–XI: filiația textuală dintre Raportul Senatului și rechizitorii, distribuția mențiunilor nominale, cronologia primelor focuri, consumul de circa 12,6 milioane de cartușe, datele energetice false și distrugerea arhivelor."/>
 <meta name="author" content="Decembrie 1989 · Open Data"/>
-<meta property="og:title" content="Muniție, energie și anexe — Decembrie 1989 · Working Paper v3.2"/>
-<meta property="og:description" content="Muniția consumată în decembrie 1989, notele Securității economice despre criza energetică și anexele: distrugerea arhivelor, cronologia primelor focuri, pista sovietică."/>
-<meta property="og:image" content="https://decembrie1989open.github.io/atlas-decembrie-1989/figuri/fig13_semnatura_balistica_hip029.png"/>
+<meta property="og:title" content="Partea a III-a. Documentele și limitele lor — Decembrie 1989 · Working Paper v3.3"/>
+<meta property="og:description" content="Ipotezele VII–XI: filiația textuală dintre Raportul Senatului și rechizitorii, distribuția mențiunilor nominale, cronologia primelor focuri, consumul de circa 12,6 milioane de cartușe, datele energetice false și distrugerea arhivelor."/>
+<meta property="og:image" content="https://decembrie1989open.github.io/atlas-decembrie-1989/figuri/fig10_arbore_copiere_hip027.png"/>
 <meta property="og:type" content="article"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="assets/site.css"/>
+<style>
+/* Text continuu în capitole (numai pe această pagină) */
+.finding-prose { margin: 0 0 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.finding-prose p, .finding-prose li { margin: 0 0 12px; font-size: 14.4px; line-height: 1.64; color: var(--ink-2); }
+.finding-prose h3 { margin: 18px 0 6px; font-family: "Newsreader", Georgia, serif; font-size: 18px; line-height: 1.25; font-weight: 600; color: var(--ink); }
+.finding-prose h3:first-child { margin-top: 0; }
+.finding-prose ol { margin: 0 0 12px; padding-left: 22px; }
+.finding-prose li { margin-bottom: 6px; }
+.finding-prose strong { color: var(--ink); font-weight: 600; }
+.finding-prose a:not([class]) { color: var(--link, #1C3557); text-decoration: underline; text-underline-offset: 2px; }
+/* Detalii din Anexa A și caseta ipotezei (numai pe această pagină) */
+.thesis-quote .thesis-label:not(:first-child) { margin-top: 12px; }
+.thesis-quote p { margin: 0; }
+.thesis-quote .verdict-text { font-family: "Inter", sans-serif; font-size: 13.8px; line-height: 1.56; color: var(--ink-2); }
+.thesis-quote .src-ref, .thesis-quote .src-ext { vertical-align: baseline; }
+details.annex { margin-top: 18px; background: var(--white); border: 1px solid var(--rule); }
+details.annex > summary { padding: 13px 18px; cursor: pointer; font-family: "Newsreader", Georgia, serif; font-size: 16.5px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+details.annex > summary:focus-visible { outline: 3px solid var(--oxford); outline-offset: 2px; }
+details.annex[open] > summary { border-bottom: 1px solid var(--rule); }
+.annex-body { padding: 14px 18px 16px; }
+.annex-body p { margin: 0 0 11px; max-width: 980px; font-size: 13.8px; line-height: 1.6; color: var(--ink-2); }
+.annex-body p:last-child { margin-bottom: 0; }
+.annex-body .table-card { margin: 0 0 14px; }
+.annex-body p strong { color: var(--ink); font-weight: 600; }
+.annex-body a:not([class]), .refute-note a:not([class]) { color: var(--oxford); text-decoration: underline; text-underline-offset: 2px; }
+table.data-grid a:not([class]) { color: var(--oxford); text-underline-offset: 2px; }
+section.band, details.annex, .old-anchor { scroll-margin-top: 64px; }
+@media (max-width: 700px) { section.band, details.annex, .old-anchor { scroll-margin-top: 222px; } }
+</style>
 </head>
 <body>
 <div id="progress-bar"></div>
@@ -22,89 +51,383 @@
   <div class="nav-wrap">
     <a class="brand" href="index.html">
       <span class="brand-title">Atlas Decembrie 1989</span>
-      <span class="brand-ver">Working Paper v3.2</span>
+      <span class="brand-ver">Working Paper v3.3</span>
     </a>
     <div class="nav-links">
       <a href="index.html">Acasă</a>
-      <a href="pilon2.html" class="p2-nav">Partea I</a>
-      <a href="pilon1.html">Partea a II-a</a>
+      <a href="pilon1.html">Partea I · Violența</a>
       <a href="bucuresti.html">București</a>
-      <a href="pilon3.html" class="active p3-nav" aria-current="page">Muniție, energie și anexe</a>
+      <a href="pilon2.html" class="p2-nav">Partea a II-a · Explicații</a>
+      <a href="pilon3.html" class="active p3-nav" aria-current="page">Partea a III-a · Documente</a>
       <a href="metodologie.html" class="ox-nav">Metodologie</a>
-      <a href="anexe.html" class="ox-nav">Abrevieri și surse</a>
+      <a href="anexe.html" class="ox-nav">Abrevieri, surse, erată</a>
       <a class="nav-cta" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        PDF v3.2 (32 p.)
+        PDF v3.3 (54 p.)
       </a>
     </div>
   </div>
 </nav>
 
 <main id="main">
+<span id="hip-012" data-moved="pilon2.html#hip-012"></span>
 <header class="page-hero p3">
   <div class="page-hero-inner">
-    <div class="breadcrumb"><a href="index.html">Atlas Decembrie 1989</a><span>/</span><span>Partea a II-a, capitolele 11–12 · Anexele A–C</span></div>
-    <h1 class="serif">Muniție, energie și anexe</h1>
+    <div class="breadcrumb"><a href="index.html">Atlas Decembrie 1989</a><span>/</span><span>Partea a III-a · Capitolele 10–14 · Ipotezele VII–XI</span></div>
+    <h1 class="serif">Partea a III-a. Documentele și limitele lor</h1>
     <p class="page-lead">
-      Două capitole exploratorii și trei anexe. Niciunul dintre rezultatele de aici nu are un test statistic care să îl susțină: cifrele descriu contextul și arată ce documente lipsesc.
+      Raportul Senatului și rechizitoriul din 2019 au în comun 2.451 de cuvinte în pasaje identice, provenite unul din celălalt sau dintr-un izvor comun; în aceste pasaje, acordul lor are valoarea unei singure mărturii (VII). Rechizitoriile concentrează mențiunile nominale asupra celor trei inculpați (VIII). În orașele cu debut datat, focul a început decalat și, cu o excepție, după apus (IX, descriptivă). Consumul de circa 12,6 milioane de cartușe este descris de documentele militare drept excesiv și în mare măsură necontrolat, fără să dovedească absența atacatorilor (X). O notă a Securității economice arată că o parte a conducerii primea date energetice false, iar asocierea dintre distrugerea arhivelor și violență nu a putut fi stabilită (XI).
     </p>
     <div class="hip-tldr" style="max-width:none;">
-      <span class="hip-tldr-head">Statutul procedural al rechizitoriului</span>
-      <p>Folosim extrasul anonimizat al rechizitoriului nr. <code>11/P/2014</code>, din aprilie 2019. Un rechizitoriu este actul de acuzare al procurorului, nu o hotărâre judecătorească. Înalta Curte a restituit definitiv cauza la parchet în noiembrie 2021. Un nou rechizitoriu, din 29 iulie 2022, a fost și el restituit definitiv la 20 septembrie 2024. Nu există o hotărâre pe fond, iar toate persoanele acuzate beneficiază de prezumția de nevinovăție.</p>
+      <span class="hip-tldr-head">Statutul procedural al rechizitoriilor</span>
+      <p>În dosarul nr. 11/P/2014, Secția Parchetelor Militare a întocmit două rechizitorii. Primul, din 5 aprilie 2019, este disponibil ca extras anonimizat; restituirea lui la parchet a rămas definitivă la 10 noiembrie 2021, pentru neregularități care priveau, între altele, descrierea faptelor și analiza probelor (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=336" target="_blank" rel="noopener">p. 336, 339 &#8599;</a>). Al doilea, semnat la 29 iulie 2022, este public în volumul principal, de 345 de pagini. La 14 iunie 2024, Înalta Curte i-a constatat neregularitatea, cu majoritate de doi la unu (ÎCCJ-2024, <a class="src-ext" href="https://luju.ro/static/files/2024/iulie/14/ICCJ_Revolutie.pdf#page=106" target="_blank" rel="noopener">p. 106–107 &#8599;</a>), pentru motive care privesc claritatea acuzației și folosirea probelor, nu temeinicia lor (<a class="src-ext" href="https://luju.ro/static/files/2024/iulie/14/ICCJ_Revolutie.pdf#page=69" target="_blank" rel="noopener">p. 69 &#8599;</a>). Restituirea definitivă la Parchetul Militar a fost dispusă la 20 septembrie 2024 (<a class="src-ext" href="https://romania.europalibera.org/a/dosarul-revolutiei-retrimis-la-parchet/33127740.html" target="_blank" rel="noopener">Europa Liberă România &#8599;</a>, 20 septembrie 2024). Până la 21 decembrie 2026 nu fusese emis un al treilea rechizitoriu, iar dosarul se afla din nou în refacere (<em>Gândul</em>, 21 decembrie 2026).</p>
+      <p>Niciuna dintre cele două versiuni nu a fost confirmată pe fond, iar afirmațiile lor sunt redate ca susțineri ale acuzării. Inculpații sunt aceiași: Ion Iliescu, decedat la 5 august 2025, Gelu Voican Voiculescu și generalul Iosif Rus. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.</p>
     </div>
     <div class="jump-pills">
-      <a class="jump-pill" href="#hip-029"><span class="jp-num">11</span> Muniția consumată (Fig. 9)</a>
-      <a class="jump-pill" href="#hip-023"><span class="jp-num">12</span> Criza energetică (Fig. 10)</a>
-      <a class="jump-pill" href="#hip-024"><span class="jp-num">A</span> Arhive și contraspionaj</a>
-      <a class="jump-pill" href="#hip-028"><span class="jp-num">B</span> Primele focuri (Fig. 12)</a>
-      <a class="jump-pill" href="#hip-012"><span class="jp-num">C</span> Pista sovietică (Fig. 13)</a>
+      <a class="jump-pill" href="#ipoteza-7"><span class="jp-num">VII</span> Filiația textuală (Fig. 8)</a>
+      <a class="jump-pill" href="#ipoteza-8"><span class="jp-num">VIII</span> Mențiunile nominale (Fig. 9)</a>
+      <a class="jump-pill" href="#ipoteza-9"><span class="jp-num">IX</span> Primele focuri (Fig. 10)</a>
+      <a class="jump-pill" href="#ipoteza-10"><span class="jp-num">X</span> Consumul de muniție (Fig. 11)</a>
+      <a class="jump-pill" href="#ipoteza-11"><span class="jp-num">XI</span> Date energetice și arhive (Fig. 12)</a>
     </div>
   </div>
 </header>
 
-<!-- hip-029 -->
-<section id="hip-029" class="band">
+<!-- Ipoteza VII -->
+<section id="ipoteza-7" class="band">
+  <span id="hip-027" class="old-anchor"></span>
   <div class="band-header">
     <div>
-      <div class="kicker petrol">Partea a II-a · Capitolul 11 &nbsp;·&nbsp; HIP-029</div>
-      <h2 class="serif"><span class="roman">11.</span>Muniția consumată</h2>
+      <div class="kicker petrol">Partea a III-a · Capitolul 10 &nbsp;·&nbsp; HIP-027</div>
+      <h2 class="serif"><span class="roman">10.</span>Ipoteza VII. Filiația textuală a documentelor oficiale</h2>
     </div>
     <div class="band-links">
-      <span class="tag t-ochre">Exploratoriu, descriptiv</span>
-      <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md" target="_blank" rel="noopener">Fișa HIP-029 &#8599;</a>
+      <span class="tag t-green">Susținută</span>
+      <span class="tag t-ochre">Direcția preluării incertă</span>
+      <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-027-arborele-copierii-ascunse-text-reuse.md" target="_blank" rel="noopener">Fișa HIP-027 &#8599;</a>
     </div>
   </div>
   <div class="spread">
     <div class="spread-fig">
       <figure class="fig-frame">
-        <button type="button" class="fig-btn" onclick="openLightboxByIdx(9)" aria-label="Mărește Figura 9">
-          <img src="figuri/fig13_semnatura_balistica_hip029.png" alt="Grafic cu numărul de cartușe raportat la numărul morților: România 14.771, Otopeni 10.417, centrul Brașovului 7.963."/>
+        <button type="button" class="fig-btn" onclick="openLightboxByIdx(8)" aria-label="Mărește Figura 8">
+          <img src="figuri/fig10_arbore_copiere_hip027.png" width="2160" height="975" alt="Schemă cu pasajele comune: 1.201 cuvinte între SRI și Senat, 2.451 între Senat și rechizitoriul din 2019, 2.854 între Senat și rechizitoriul din 2022, 19 între Raportul Tismăneanu și restul corpusului."/>
         </button>
         <figcaption>
-          <span><strong>Figura 9</strong> — Muniția raportată la numărul morților, pe locuri documentate (HIP-029).</span>
+          <span><strong>Figura 8</strong> — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027).</span>
+          <span class="fig-btns">
+            <button type="button" class="fig-btn" onclick="openLightboxByIdx(8)">Mărește</button>
+            <a class="fig-btn" href="figuri/fig10_arbore_copiere_hip027.png" target="_blank" rel="noopener">PNG 300 DPI</a>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="spread-copy">
+      <blockquote class="thesis-quote p3">
+        <span class="thesis-label">Ipoteza VII</span>
+        <p>Documentele oficiale au în comun pasaje întinse, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent.</p>
+        <span class="thesis-label">Verdict</span>
+        <p class="verdict-text">Susținută pentru pasajele comune. Direcția preluării rămâne incertă, din cauza unui posibil izvor comun, <em>Sinteza Parchetelor Militare</em>.</p>
+        <span class="thesis-label">Proba decisivă</span>
+        <p class="verdict-text">1.260 de cuvinte de proză proprie, comune Raportului Senatului și rechizitoriului din 2019, fără trimitere la sursă. Rechizitoriul din 2022 păstrează 1.159 dintre ele, deși Raportul fusese exclus dintre probe.</p>
+      </blockquote>
+      <div class="finding-prose">
+        <p>Valoarea probatorie a unei concordanțe depinde de independența martorilor. Critica de text formulează regula în termeni stricți: o copie nu adaugă nimic mărturiei modelului ei, cu excepția locurilor în care se abate de la el. Aplicată documentelor oficiale despre Decembrie 1989, regula cere ca filiația lor să fie stabilită înaintea oricărei comparații de conținut, întrucât o informație repetată în 1994, în 2019 și în 2022 poate proveni din trei cercetări sau din una singură.</p>
+        <p>Documentele înrudite trebuie să aibă în comun nu doar fapte, ci și formulări și opțiuni de ordonare pe care faptele nu le impun; între documente independente, asemănările ar trebui să se limiteze la piesele citate de amândouă. Pentru verificare au fost căutate secvențe comune de șapte cuvinte în 38 de texte (1.185.296 de unități lexicale), fiind reținute numai pasajele de cel puțin 12 cuvinte dintre instituții diferite. Rechizitoriul din 2022 a fost comparat separat, cu aceleași praguri.</p>
+        <h3>Cât din textul comun este probă</h3>
+        <p>Totalul de 2.451 de cuvinte dintre Senat și rechizitoriul din 2019 nu măsoară direct dependența, deoarece numără de două ori pasajele prezente în mai multe părți ale Raportului. În textul rechizitoriului, pasajele comune formează 91 de fragmente distincte, cu 2.131 de cuvinte. Dintre acestea, 149 aparțin citatelor atribuite Senatului, iar 722 reproduc documente și declarații pe care ambele texte le puteau cita separat. Rămân 1.260 de cuvinte de proză proprie, fără trimitere (<a href="date/clasificare_pasaje_senat_rechizitoriu.csv" download><code>date/clasificare_<wbr/>pasaje_<wbr/>senat_<wbr/>rechizitoriu.csv</code></a>). Pe acest rest, și nu pe totalul brut, se sprijină argumentul filiației.</p>
+        <p>Pasajul cu cea mai mare valoare de indiciu este o caracterizare. Rechizitoriul scrie despre Nicolae Ceaușescu că, <em>„în megalomania sa paranoică, a rămas insensibil la toate semnalele exterioare, incapabil să recepteze corect sensul istoriei şi prea puţin dispus să se adapteze progresului acesteia. Rezultatul, o izolare totală a ţării noastre pe plan extern, fără precedent în trecutul istoric al României”</em> (OFF-2019 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L132-L137" target="_blank" rel="noopener">L132–137 &#8599;</a>). Fraza se află, cu aceeași topică, în Raportul Senatului (Partea I, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part1.txt#L234" target="_blank" rel="noopener">L234 &#8599;</a>), care conține în plus o incisă; trimiterea lipsește. Două anchete independente pot constata același fapt, dar nu formulează în aceeași ordine a cuvintelor aceeași judecată de valoare. Pentru provincie, 38 de pasaje provin din Părțile V și VII ale Raportului, în care cititorul ar căuta o verificare a evenimentelor locale, și toate aparțin prozei proprii.</p>
+        <p>Ordinea orașelor oferă un al doilea indiciu. Ambele documente le grupează după inițială, cu aceleași patru abateri de la ordinea alfabetică: Buzău înainte de Brașov, Constanța înainte de Caransebeș, Lugoj înainte de Hunedoara și Turda înainte de Târgu-Mureș și Târgoviște (OFF-2019 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L1290-L1914" target="_blank" rel="noopener">L1290–1914 &#8599;</a>; OFF-1994 Partea VII, secțiunile 7.1–7.13). Dacă ordinea din fiecare grup ar fi fost aleasă la întâmplare, probabilitatea coincidenței ar fi de 1 / (3! × 3! × 2! × 3!) = 1/432 (0,0023). Premisa este convențională, astfel încât calculul completează argumentul pasajelor comune, fără a-l putea înlocui.</p>
+        <h3>Direcția preluării și explicația concurentă</h3>
+        <p>Textul comun admite două explicații: rechizitoriul a preluat Raportul sau ambele au folosit un text anterior. A doua are un temei documentar. Raportul Senatului trimite de 15 ori la „Sinteza procuraturii”, iar rechizitoriul din 2019 invocă, la rândul lui, „Sinteza aspectelor rezultate din anchetele efectuate de parchetele militare în perioada 1990–1994” (OFF-2019 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L4370-L4373" target="_blank" rel="noopener">L4370–4373 &#8599;</a>). Cele două explicații se pot deosebi prin trei verificări.</p>
+        <p>Prima privește ceea ce unul dintre texte are în plus. Statistica celor 1.425 de suspecți este aceeași în Raport și în rechizitorii, dar numai acestea din urmă redau complet repartiția pe instituții, inclusiv cei 20 de militari MApN omiși de <em>Opiniile separate</em> (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=248" target="_blank" rel="noopener">p. 248 &#8599;</a>). Aici Parchetul nu a preluat cifrele din Raport, ci din propria evidență, reprodusă incomplet de Senat. A doua privește trimiterile. Dintre fragmentele comune cu rechizitoriul din 2019, unul singur provine dintr-un paragraf al Raportului care citează <em>Sinteza</em>, cel despre injuriile adresate militarilor la Lugoj (Partea VII, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L758" target="_blank" rel="noopener">L758 &#8599;</a>). A treia privește ordinea orașelor: paginile din <em>Sinteză</em> indicate de Raport pentru Alba Iulia (218–219), Arad (209), Brăila (225), Constanța (212) și Craiova (196) urmează o succesiune diferită de cea a Raportului și a rechizitoriilor.</p>
+        <p>Rezultatul nu este uniform. Pentru statistici și pentru unele cazuri judiciare, izvorul este materialul Parchetului însuși, iar Raportul Senatului încetează să fie un control extern al acuzării. Pentru seria orașelor și pentru cea mai mare parte a prozei locale, preluarea din Raport rămâne explicația mai economică. Ea nu este dovedită, deoarece textul integral al <em>Sintezei</em> nu a putut fi găsit. Roland O. Thomasson (2020) susține că rechizitoriul din 2019 reproduce textual secțiuni întinse din ea, afirmație neverificabilă fără acest text. Incertitudinea privește însă numai direcția: în ambele variante, pasajele comune au o singură origine.</p>
+        <h3>Rechizitoriul din 2022</h3>
+        <p>Versiunea din 2022 permite observarea aceleiași relații după ce Raportul a fost exclus. Prin încheierea din 9 octombrie 2020, judecătorul a înlăturat din materialul de urmărire penală rapoartele Comisiei Senatoriale și documentele care au stat la baza lor (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=336" target="_blank" rel="noopener">p. 336 &#8599;</a>). În noul act au dispărut toate citatele atribuite Senatului, dar s-au păstrat 62 din cele 65 de fragmente de proză comună fără trimitere, cu 1.159 din 1.260 de cuvinte (<a href="date/clasificare_pasaje_senat_rechizitoriu_2022.csv" download><code>date/clasificare_<wbr/>pasaje_<wbr/>senat_<wbr/>rechizitoriu_<wbr/>2022.csv</code></a>). Parchetul a eliminat proba și citatele, nu și narațiunea comună, a cărei origine nu este indicată nicăieri. <em>Sinteza</em>, exclusă și ea în 2020, a fost readministrată în 2022 (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=316" target="_blank" rel="noopener">p. 316–317 &#8599;</a>), dar Înalta Curte o enumeră printre probele înlăturate din noul act (ÎCCJ-2024, <a class="src-ext" href="https://luju.ro/static/files/2024/iulie/14/ICCJ_Revolutie.pdf#page=86" target="_blank" rel="noopener">p. 86 &#8599;</a>), astfel încât statutul ei probator rămâne neclar.</p>
+        <p>Nici cele două rechizitorii nu se confirmă reciproc: reapar 66,5% din cuvintele extrasului din 2019, dar în proporții inegale: 98,9% din capitolul despre orașele din provincie și numai 44,0% din cel despre inducerea în eroare.</p>
+        <p>Dependența coboară și în amonte de Raport. Partea VIII reproduce note ale SRI „fără a comenta”, cu indicarea dosarului (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part8-extern.txt#L70-L76" target="_blank" rel="noopener">L70–76 &#8599;</a>), astfel încât fostele securități județene apar ca ținte ale dezinformării potrivit unor note întocmite de instituția succesoare. Despre semnalele radar, ea reia o sinteză a Marelui Stat Major și a CAAT din 1991, instituția ale cărei trageri sunt în discuție. Ordonanța din 2010 reia, la rândul ei, aproape literal pasaje din <em>Sinteză</em> (ORD-2010, <a class="src-ext" href="https://mariusmioc.wordpress.com/2017/05/03/cercetarile-parchetului-in-dosarul-revolutiei-154-concluzii/" target="_blank" rel="noopener">ep. 154 &#8599;</a>; <em>Sinteza</em>, <a class="src-ref" href="anexe.html#surse-complementare">p. 267, 299–301, 309</a>, în <em>Tinerama</em>, 11–17 ianuarie 1995) și nu constituie o evaluare nouă. Detaliile acestor relații sunt redate în <a href="#anexa-a9">Anexa A.9</a>.</p>
+        <h3>Regula aplicată în lucrare</h3>
+        <p>Afirmațiile care se întemeiază exclusiv pe acest lanț de texte sunt considerate ca având o singură confirmare, oricâte documente le repetă. Regula are o limită: dependența se stabilește pasaj cu pasaj. Niciun fragment de cel puțin 12 cuvinte nu străbate întregul lanț, de la SRI la rechizitorii, iar acestea conțin și probe administrate după 1994. Nu orice acord dintre ele este o copie. Hotărârile CEDO, documentele din decembrie 1989 și arhivele externe își păstrează valoarea de surse separate și constituie, acolo unde există, termenul de comparație preferat.</p>
+      </div>
+      <div class="refute-note">
+        <strong>Cum poate fi infirmată:</strong> decisivă ar fi colaționarea textului integral al <em>Sintezei Parchetelor Militare (1990–1994)</em>. Dacă ar conține și proza locală, și ordinea orașelor, filiația directă ar trebui reinterpretată în întregime ca descendență dintr-un text comun; concluzia privind lipsa de independență ar rămâne valabilă. Ea ar fi infirmată numai dacă pasajele clasificate drept proză proprie s-ar dovedi citate din documente pe care fiecare instituție le-a consultat separat.
+      </div>
+    </div>
+  </div>
+  <div class="table-card" style="margin-top:26px;">
+    <div class="table-scroll" style="max-height:none;" tabindex="0" role="region" aria-label="Pasaje comune între instituții">
+      <table class="data-grid">
+        <thead><tr><th scope="col" style="cursor:default;">Pereche instituțională</th><th scope="col" class="num" style="cursor:default;">Cuvinte comune (≥ 12 cuv.)</th><th scope="col" class="num" style="cursor:default;">Pasaje</th><th scope="col" style="cursor:default;">Natura relației</th></tr></thead>
+        <tbody>
+          <tr><td><strong>SRI (1991–1992) și Senat (1994)</strong></td><td class="num">1.201</td><td class="num">44</td><td>Preluare declarată de comisie</td></tr>
+          <tr><td><strong>Marele Stat Major și CAAT (1991) și Senat (1994)</strong></td><td class="num">circa 320</td><td class="num">16–17</td><td>Preluare declarată numai parțial</td></tr>
+          <tr><td><strong>Senat (1994) și Parchet (2019)</strong></td><td class="num"><strong>2.451</strong></td><td class="num"><strong>104</strong></td><td>Patru citări ale Senatului; restul, fără trimitere</td></tr>
+          <tr><td><strong>Senat (1994) și Parchet (2022)</strong></td><td class="num">2.854</td><td class="num">121</td><td>Niciun citat atribuit Raportului</td></tr>
+          <tr><td><strong>Parchet (2019) și Parchet (2022)</strong></td><td class="num">37.858</td><td class="num">764</td><td>Aceeași instituție, același dosar</td></tr>
+          <tr><td><strong>SRI (1991–1992) și Parchet (2019)</strong></td><td class="num">0</td><td class="num">0</td><td>Nicio preluare directă</td></tr>
+          <tr><td><strong>Tismăneanu (2006) și restul corpusului</strong></td><td class="num">19</td><td class="num">1</td><td>Numai definiția genocidului din Codul penal</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <details class="annex" id="anexa-a9">
+    <summary>Anexa A.9. Relațiile textuale care completează filiația Senat–Parchet</summary>
+    <div class="annex-body">
+  <p><strong>SRI și Senat.</strong> Dintre cuvintele comune, 1.067 provin din Vol. 7 și apar în Partea VIII (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part8-extern.txt#L71-L100" target="_blank" rel="noopener">L71–100 &#8599;</a>). Un pasaj despre bruiajul de la Reșița apare și în Vol. 4, și în Partea VIII (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part8-extern.txt#L106" target="_blank" rel="noopener">L106 &#8599;</a>).</p>
+  <p><strong>Marele Stat Major, CAAT și Senat.</strong> Sinteza trimisă comisiei la 3 mai 1991 este reluată în Partea VIII cu indicarea dosarului numai pentru două episoade (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part8-extern.txt#L94" target="_blank" rel="noopener">L94 &#8599;</a>, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part8-extern.txt#L98" target="_blank" rel="noopener">L98 &#8599;</a>). Comisia a fost totuși mai prudentă decât modelul ei, precizând că ipotezele nu au, în afara unor sonde meteorologice, probe materiale (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part8-extern.txt#L147" target="_blank" rel="noopener">L147 &#8599;</a>).</p>
+  <p><strong>Adaptarea prozei locale.</strong> La Craiova, 53 de cuvinte consecutive despre coloanele de muncitori sunt practic identice (Partea VII, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L712-L713" target="_blank" rel="noopener">L712–713 &#8599;</a>; OFF-2019 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L1606-L1614" target="_blank" rel="noopener">L1606–1614 &#8599;</a>), dar „fuga dictatorului” devine „fuga cuplului prezidențial”, iar precizarea orei 12:06 dispare. Pasajul se păstrează neschimbat în 2022, fără trimitere (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=62" target="_blank" rel="noopener">p. 62 &#8599;</a>).</p>
+  <p><strong>Modificarea cronologiei.</strong> În capitolul despre orașe, reluat aproape cuvânt cu cuvânt, debutul inducerii în eroare este mutat din jurul orei 18:30 în intervalul 17:00–18:00 (OFF-2019 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L1282-L1289" target="_blank" rel="noopener">L1282–1289 &#8599;</a>; OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=56" target="_blank" rel="noopener">p. 56 &#8599;</a>), fără indicarea probei care a impus schimbarea.</p>
+  <p><strong>Ordonanța din 2010.</strong> Ea are cu <em>Sinteza</em> secvențe identice de până la 24 de cuvinte, dar niciun pasaj comun de cel puțin 12 cuvinte cu Părțile V și VII ale Raportului Senatului. Nu este veriga prin care proza locală a ajuns de la Senat la rechizitorii.</p>
+    </div>
+  </details>
+</section>
+
+<!-- Ipoteza VIII -->
+<section id="ipoteza-8" class="band alt">
+  <span id="hip-022" class="old-anchor"></span>
+  <div class="band-header">
+    <div>
+      <div class="kicker petrol">Partea a III-a · Capitolul 11 &nbsp;·&nbsp; HIP-022</div>
+      <h2 class="serif"><span class="roman">11.</span>Ipoteza VIII. Distribuția mențiunilor nominale în rechizitorii</h2>
+    </div>
+    <div class="band-links">
+      <span class="tag t-green">Susținută</span>
+      <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-022-asimetria-memoriei-judiciare-si-sri-vol8.md" target="_blank" rel="noopener">Fișa HIP-022 &#8599;</a>
+    </div>
+  </div>
+  <div class="spread reverse">
+    <div class="spread-fig">
+      <figure class="fig-frame">
+        <button type="button" class="fig-btn" onclick="openLightboxByIdx(9)" aria-label="Mărește Figura 9">
+          <img src="figuri/fig11_selectie_biologica_hip022.png" width="2160" height="975" alt="Grafic cu numărul de mențiuni ale celor 26 de actori aleși; ponderea celor trei inculpați este de 11,9% în Raportul Senatului, 50,7% în rechizitoriul din 2019 și 45,9% în cel din 2022."/>
+        </button>
+        <figcaption>
+          <span><strong>Figura 9</strong> — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitorii și în Raportul Tismăneanu (HIP-022).</span>
           <span class="fig-btns">
             <button type="button" class="fig-btn" onclick="openLightboxByIdx(9)">Mărește</button>
+            <a class="fig-btn" href="figuri/fig11_selectie_biologica_hip022.png" target="_blank" rel="noopener">PNG 300 DPI</a>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="spread-copy">
+      <blockquote class="thesis-quote p3">
+        <span class="thesis-label">Ipoteza VIII</span>
+        <p>Rechizitoriile concentrează mențiunile nominale asupra inculpaților.</p>
+        <span class="thesis-label">Verdict</span>
+        <p class="verdict-text">Susținută. Afirmația din v3.1 potrivit căreia ierarhia actorilor nu se corelează cu cea din Raportul Senatului a fost infirmată.</p>
+        <span class="thesis-label">Proba decisivă</span>
+        <p class="verdict-text">Cei trei inculpați însumează 11,9% din mențiuni în Raportul Senatului, 50,7% în rechizitoriul din 2019 și 45,9% în cel din 2022, în care niciun nume nu mai este mascat.</p>
+      </blockquote>
+      <div class="finding-prose">
+        <p>Numărătoarea mențiunilor nominale verifică dacă rechizitoriile, care au în comun cu Raportul Senatului o parte din narațiune, au în comun și ierarhia actorilor. Dacă ipoteza este adevărată, ponderea inculpaților trebuie să fie net mai mare în actele de acuzare decât în raportul parlamentar, iar diferența trebuie să se mențină după înlăturarea efectului anonimizării.</p>
+        <p>Au fost numărați 26 de actori, selectați de autor, cu aceleași reguli în toate textele: fiecare desemnare prin numele de familie reprezintă o mențiune, iar omonimele sunt excluse după citirea contextului.</p>
+        <h3>Concentrarea rezistă restituirii numelor</h3>
+        <p>Ponderea inculpaților este de 4,25 ori mai mare decât în Raportul Senatului în 2019 și de 3,85 ori în 2022. Cei șapte actori mascați în extrasul din 2019 concentrau aproape 30% din mențiunile Senatului, astfel încât anonimizarea amplifica diferența. Textul din 2022, în care toți cei 26 de actori sunt numiți, măsoară acest efect: restituirea numelor reduce ponderea inculpaților cu aproximativ zece puncte procentuale, de la 55,6% la 45,9%, dar o lasă de aproape patru ori mai mare decât în Raport. Ea nu provine nici din declarațiile de martori: o separare aproximativă, după ghilimele, arată că inculpații ocupă 37,0% din mențiunile din citate și 50,2% din cele aflate în textul propriu al procurorului.</p>
+        <p>Nu a fost aplicat un test de semnificație, deoarece mențiunile din interiorul aceluiași text nu constituie observații independente. Rezultatul depinde și de alcătuirea listei de actori, care nu a fost stabilită independent.</p>
+        <h3>Rezultatul infirmat din v3.1</h3>
+        <p>Versiunea 3.1 a lucrării interpreta corelația foarte slabă dintre Raportul Senatului și rechizitoriul din 2019 (ρ = +0,040, recalculată ulterior la +0,075) drept dovada a două ierarhii diferite. Interpretarea era greșită. Pe textul din 2022, corelația de rang este de +0,488 pentru toți actorii și de +0,537 fără cei trei inculpați. Valoarea inițială era în mare parte un artefact: 11 dintre cei 26 de actori aveau zero mențiuni în extras, șase din cauza mascării, iar corelația crește și la cei 19 actori nemascați, de la +0,167 la +0,398, extrasul fiind incomplet. Rechizitoriul nu răstoarnă ierarhia actorilor din Raport, ci îi suprapune o concentrare puternică asupra inculpaților.</p>
+        <h3>De ce sunt concentrate mențiunile</h3>
+        <p>Concentrarea ar putea exprima o apreciere istorică a responsabilităților sau o constrângere a procedurii. Explicațiile se deosebesc prin tratamentul celor care nu mai puteau fi judecați. Rechizitoriul din 2019 reține fapte de după 22 decembrie în sarcina a 9 decidenți, dintre care 6 muriseră la data întocmirii lui; trimiterea în judecată a rămas posibilă numai pentru Ion Iliescu, Gelu Voican Voiculescu și generalul Iosif Rus. Pentru Tudor Postelnicu și generalul Iulian Vlad, deja judecați, a operat autoritatea de lucru judecat. Obiectul actului din 2022 se limitează astfel la faptele imputate celor trei (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=22" target="_blank" rel="noopener">p. 22, 341 &#8599;</a>). Durata anchetelor, descrisă în <a href="pilon2.html#ipoteza-5">capitolul 8</a>, a restrâns cercul persoanelor care mai puteau răspunde penal.</p>
+        <p>Delimitarea temporală a acuzării acționează în același sens. Generalul Milea, mort la 22 decembrie, coboară de la 17,5% la 3,2% din mențiuni, în timp ce generalul Militaru, activ după această dată, trece de la 5,2% la 9,8%. Generalul Gușă, șef al Marelui Stat Major și al doilea actor ca frecvență în Raportul Senatului, nu figurează nici în dispozitivul din 2019, nici printre persoanele față de care textul din 2022 amintește soluții de clasare (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=21" target="_blank" rel="noopener">p. 21 &#8599;</a>). Ancheta parlamentară urmărea funcționarea comenzii; actul de acuzare, persoanele a căror răspundere poate fi angajată.</p>
+        <p>Concentrarea reflectă, cel puțin în parte, condițiile răspunderii penale și nu poate fi citită ca o ierarhie istorică a responsabilităților. Ea nu dovedește nici selecția arbitrară, nici netemeinicia acuzației. O reconstituire a comenzii militare întemeiată numai pe rechizitorii ar supraevalua rolul persoanelor aflate încă în viață la data anchetei. Raportul Tismăneanu nu oferă o corecție, deoarece nu menționează 16 dintre cei 26 de actori, absență în parte previzibilă, dat fiind mandatul comisiei.</p>
+      </div>
+      <div class="refute-note">
+        <strong>Cum poate fi infirmată:</strong> prin repetarea numărătorii pe o listă de actori stabilită independent, în care concentrarea asupra inculpaților ar dispărea (datele: <a href="date/mentiuni_actori_rapoarte.csv" download><code>date/mentiuni_<wbr/>actori_<wbr/>rapoarte.csv</code></a>). O corelație apropiată de zero pe o asemenea listă ar repune în discuție și rezultatul care a înlocuit afirmația din v3.1.
+      </div>
+    </div>
+  </div>
+  <div class="table-card" style="margin-top:26px;">
+    <div class="table-scroll" style="max-height:none;" tabindex="0" role="region" aria-label="Mențiunile nominale, indicatori">
+      <table class="data-grid">
+        <thead><tr><th scope="col" style="cursor:default;">Indicator (N = 26 de actori)</th><th scope="col" class="num" style="cursor:default;">Senat 1994</th><th scope="col" class="num" style="cursor:default;">Parchet 2019</th><th scope="col" class="num" style="cursor:default;">Parchet 2022</th></tr></thead>
+        <tbody>
+          <tr><td>Mențiuni, total</td><td class="num">1.326</td><td class="num">375</td><td class="num">1.279</td></tr>
+          <tr><td><strong>Cei trei inculpați</strong></td><td class="num"><strong>158 (11,9%)</strong></td><td class="num"><strong>190 (50,7%)</strong></td><td class="num"><strong>587 (45,9%)</strong></td></tr>
+          <tr><td>Inculpații, fără cei 7 actori mascați în 2019</td><td class="num">16,9%</td><td class="num">50,9%</td><td class="num">55,6%</td></tr>
+          <tr><td>Generalul Milea</td><td class="num">232 (17,5%)</td><td class="num">20 (5,3%)</td><td class="num">41 (3,2%)</td></tr>
+          <tr><td>Generalul Gușă</td><td class="num">160 (12,1%)</td><td class="num">2 (0,5%)</td><td class="num">40 (3,1%)</td></tr>
+          <tr><td>Generalul Stănculescu</td><td class="num">96 (7,2%)</td><td class="num">0 (mascat)</td><td class="num">126 (9,9%)</td></tr>
+          <tr><td>Corelația de rang cu Senatul (ρ)</td><td class="num">—</td><td class="num">+0,075</td><td class="num"><strong>+0,488</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <details class="annex" id="actori">
+    <summary>Mențiunile celor 26 de actori, pe documente</summary>
+    <div class="annex-body">
+  <div class="table-card">
+    <div class="table-scroll" style="max-height:none;" tabindex="0" role="region" aria-label="Mențiunile celor 26 de actori în rapoartele oficiale">
+      <table class="data-grid">
+        <thead><tr><th scope="col" style="cursor:default;">Actor</th><th scope="col" class="num" style="cursor:default;">Senat 1994</th><th scope="col" class="num" style="cursor:default;">Parchet 2019</th><th scope="col" class="num" style="cursor:default;">Parchet 2022</th><th scope="col" style="cursor:default;">Raportul Tismăneanu</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ion Iliescu</strong> <em>(inculpat)</em></td><td class="num">107 (8,1%)</td><td class="num">132 (35,2%)</td><td class="num">353 (27,6%)</td><td>menționat</td></tr>
+          <tr><td><strong>Gelu Voican Voiculescu</strong> <em>(inculpat)</em></td><td class="num">38 (2,9%)</td><td class="num">34 (9,1%)</td><td class="num">129 (10,1%)</td><td>nu este menționat</td></tr>
+          <tr><td><strong>gl. Iosif Rus</strong> <em>(inculpat)</em></td><td class="num">13 (1,0%)</td><td class="num">24 (6,4%)</td><td class="num">105 (8,2%)</td><td>nu este menționat</td></tr>
+          <tr><td>gl. Nicolae Militaru</td><td class="num">69 (5,2%)</td><td class="num">38 (10,1%)</td><td class="num">125 (9,8%)</td><td>nu este menționat</td></tr>
+          <tr><td>Emil (Cico) Dumitrescu</td><td class="num">9 (0,7%)</td><td class="num">22 (5,9%)</td><td class="num">29 (2,3%)</td><td>nu este menționat</td></tr>
+          <tr><td>gl. Nicolae Eftimescu</td><td class="num">22 (1,7%)</td><td class="num">19 (5,1%)</td><td class="num">44 (3,4%)</td><td>nu este menționat</td></tr>
+          <tr><td>Silviu Brucan</td><td class="num">32 (2,4%)</td><td class="num">19 (5,1%)</td><td class="num">26 (2,0%)</td><td>menționat</td></tr>
+          <tr><td>gl. Ion Hortopan</td><td class="num">29 (2,2%)</td><td class="num">10 (2,7%)</td><td class="num">12 (0,9%)</td><td>nu este menționat</td></tr>
+          <tr><td>gl. Victor Stănculescu</td><td class="num">96 (7,2%)</td><td class="num">0 (0,0%) <em>(mascat)</em></td><td class="num">126 (9,9%)</td><td>menționat</td></tr>
+          <tr><td>gl. Vasile Milea</td><td class="num">232 (17,5%)</td><td class="num">20 (5,3%)</td><td class="num">41 (3,2%)</td><td>nu este menționat</td></tr>
+          <tr><td>gl. Iulian Vlad</td><td class="num">86 (6,5%)</td><td class="num">16 (4,3%)</td><td class="num">39 (3,0%)</td><td>menționat</td></tr>
+          <tr><td>Tudor Postelnicu</td><td class="num">41 (3,1%)</td><td class="num">15 (4,0%)</td><td class="num">27 (2,1%)</td><td>menționat</td></tr>
+          <tr><td>Petre Roman</td><td class="num">22 (1,7%)</td><td class="num">19 (5,1%)</td><td class="num">27 (2,1%)</td><td>menționat</td></tr>
+          <tr><td>gl. Ștefan Dinu</td><td class="num">6 (0,5%)</td><td class="num">3 (0,8%)</td><td class="num">7 (0,5%)</td><td>nu este menționat</td></tr>
+          <tr><td>gl. Mircea Mocanu</td><td class="num">4 (0,3%)</td><td class="num">2 (0,5%)</td><td class="num">5 (0,4%)</td><td>nu este menționat</td></tr>
+          <tr><td>gl. Ștefan Gușă</td><td class="num">160 (12,1%)</td><td class="num">2 (0,5%) <em>(mascat)</em></td><td class="num">40 (3,1%)</td><td>nu este menționat</td></tr>
+          <tr><td>gl. Mihai Chițac</td><td class="num">30 (2,3%)</td><td class="num">0 (0,0%) <em>(mascat)</em></td><td class="num">15 (1,2%)</td><td>nu este menționat</td></tr>
+          <tr><td>gl. Constantin Nuță</td><td class="num">83 (6,3%)</td><td class="num">0 (0,0%)</td><td class="num">7 (0,5%)</td><td>nu este menționat</td></tr>
+          <tr><td>Ion Coman</td><td class="num">48 (3,6%)</td><td class="num">0 (0,0%)</td><td class="num">11 (0,9%)</td><td>menționat</td></tr>
+          <tr><td>comandantul garnizoanei Sibiu</td><td class="num">37 (2,8%)</td><td class="num">0 (0,0%) <em>(mascat)</em></td><td class="num">19 (1,5%)</td><td>nu este menționat</td></tr>
+          <tr><td>Emil Bobu</td><td class="num">36 (2,7%)</td><td class="num">0 (0,0%)</td><td class="num">17 (1,3%)</td><td>menționat</td></tr>
+          <tr><td>șeful de stat-major al USLA</td><td class="num">36 (2,7%)</td><td class="num">0 (0,0%)</td><td class="num">44 (3,4%)</td><td>nu este menționat</td></tr>
+          <tr><td>comandantul USLA</td><td class="num">29 (2,2%)</td><td class="num">0 (0,0%) <em>(mascat)</em></td><td class="num">10 (0,8%)</td><td>nu este menționat</td></tr>
+          <tr><td>gl. Ilie Ceaușescu</td><td class="num">24 (1,8%)</td><td class="num">0 (0,0%) <em>(mascat)</em></td><td class="num">4 (0,3%)</td><td>menționat</td></tr>
+          <tr><td>Dumitru Mazilu</td><td class="num">21 (1,6%)</td><td class="num">0 (0,0%)</td><td class="num">7 (0,5%)</td><td>menționat</td></tr>
+          <tr><td>gl. Gheorghe Voinea</td><td class="num">16 (1,2%)</td><td class="num">0 (0,0%) <em>(mascat)</em></td><td class="num">10 (0,8%)</td><td>nu este menționat</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="table-note">Datele: <a href="date/mentiuni_actori_rapoarte.csv" download><code>date/mentiuni_<wbr/>actori_<wbr/>rapoarte.csv</code></a>.</p>
+    </div>
+  </details>
+</section>
+
+<!-- Ipoteza IX -->
+<section id="ipoteza-9" class="band">
+  <span id="hip-028" class="old-anchor"></span>
+  <div class="band-header">
+    <div>
+      <div class="kicker petrol">Partea a III-a · Capitolul 12 &nbsp;·&nbsp; HIP-028</div>
+      <h2 class="serif"><span class="roman">12.</span>Ipoteza IX. Cronologia primelor focuri</h2>
+    </div>
+    <div class="band-links">
+      <span class="tag t-blue">Descriptivă, fără test</span>
+      <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-028-asincronia-declansarii-focului-si-comutatorul-intunericului.md" target="_blank" rel="noopener">Fișa HIP-028 &#8599;</a>
+    </div>
+  </div>
+  <div class="spread">
+    <div class="spread-fig">
+      <figure class="fig-frame">
+        <button type="button" class="fig-btn" onclick="openLightboxByIdx(10)" aria-label="Mărește Figura 10">
+          <img src="figuri/fig12_asincronie_intuneric_hip028.png" width="2160" height="975" alt="Cronologie cu ora primului foc în orașele datate, de la Sibiu, 22 decembrie ora 12:15, până la Brăila, 23 decembrie ora 17:00; Caransebeș este în afara axei, iar Buzău este nedatat."/>
+        </button>
+        <figcaption>
+          <span><strong>Figura 10</strong> — Ora primului foc terestru în orașele cu debut documentat (HIP-028).</span>
+          <span class="fig-btns">
+            <button type="button" class="fig-btn" onclick="openLightboxByIdx(10)">Mărește</button>
+            <a class="fig-btn" href="figuri/fig12_asincronie_intuneric_hip028.png" target="_blank" rel="noopener">PNG 300 DPI</a>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="spread-copy">
+      <blockquote class="thesis-quote p3">
+        <span class="thesis-label">Ipoteza IX</span>
+        <p>În orașele cu debut datat, focul a început decalat și, cu o excepție, după apus.</p>
+        <span class="thesis-label">Verdict</span>
+        <p class="verdict-text">Descriptivă. Testul inferențial publicat anterior a fost retras.</p>
+        <span class="thesis-label">Proba decisivă</span>
+        <p class="verdict-text">Dintre cele 13 orașe cu debut datat, 12 au primul foc după apus, iar între Sibiu și Brăila trec 28,75 de ore.</p>
+      </blockquote>
+      <div class="finding-prose">
+        <p>O declanșare coordonată la nivel național ar trebui să lase debuturi apropiate în timp; declanșările locale, debuturi decalate și contexte diferite. Prima așteptare ar fi confirmată de atacuri simultane, a doua contrazisă de ele. Documentele oficiale permit compararea a 14 orașe, dintre care Buzăul rămâne nedatat, deoarece sursele diverg între seara de 22 decembrie (OFF-2019 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L1408" target="_blank" rel="noopener">L1408 &#8599;</a>) și 23 decembrie, circa 12:00 (Partea VII, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L205" target="_blank" rel="noopener">L205 &#8599;</a>). Tabelul debuturilor se află în <a href="#anexa-a10">Anexa A.10</a>.</p>
+        <h3>De ce a fost retras testul</h3>
+        <p>Versiunile anterioare prezentau debutul nocturn ca rezultat semnificativ statistic (13 din 14 orașe, p = 0,0237). Testul a fost retras pentru că premisele lui nu sunt îndeplinite. Orașele nu constituie observații independente, întrucât au primit aceleași emisiuni TVR, iar ora de început nu este definită uniform în surse. Numărătoarea trebuia și ea corectată, Buzăul neavând o dată sigură; dacă s-ar confirma varianta de la prânz, el ar fi al doilea debut diurn, după Sibiu.</p>
+        <h3>Ce rămâne descriptiv</h3>
+        <p><strong>Decalajul.</strong> La Sibiu focul începe la 22 decembrie, ora 12:15; la Brăila, la 23 decembrie, ora 17:00, potrivit Raportului Senatului (Partea VII, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L166" target="_blank" rel="noopener">L166 &#8599;</a>), sau la 19:50, potrivit rechizitoriului din 2022 (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=246" target="_blank" rel="noopener">p. 246 &#8599;</a>), iar la Caransebeș abia în a treia noapte, la peste două zile după Sibiu. O declanșare la aceeași oră în toate orașele este contrazisă de surse. Decalajul nu exclude o coordonare pe etape sau limitată la câteva localități, mai ales că patru dintre debuturi se situează în după-amiaza și seara de 22 decembrie, înaintea valului de alarme TVR.</p>
+        <p><strong>Întunericul.</strong> Predominanța debuturilor nocturne este certă ca descriere, dar nu are o interpretare unică. Întunericul favoriza deopotrivă erorile de identificare și acțiunea unor atacatori reali. Efectul lui nu poate fi separat nici de cel al Televiziunii: în 9 dintre cele 13 orașe, primul foc este ulterior alarmelor difuzate în jurul orelor 20:30–21:00 (Partea IV, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L903-L918" target="_blank" rel="noopener">L903–918 &#8599;</a>), care au început chiar în prima seară. Hunedoara, Timișoara și București, unde focul le precedă, arată doar că aceste alarme nu au fost o condiție necesară a declanșării.</p>
+        <p><strong>Contextul primului foc.</strong> În unele orașe, sursele leagă începutul sau agravarea focului de forțe aflate de aceeași parte, precum un cartuș de avertisment la Arad sau, după rechizitoriul din 2022, focul involuntar de la Brăila. În altele, precum Reșița, Târgoviște, Craiova sau Turda, Raportul Senatului vorbește despre foc deschis asupra unităților de persoane neidentificate.</p>
+        <p>Cronologia este compatibilă cu declanșări locale într-un climat comun de alarmă și confirmă limita cronologică a Ipotezei III (<a href="pilon1.html#ipoteza-3">capitolul 5</a>): debuturile din seara de 22 decembrie nu pot fi puse pe seama întreruperii telefoanelor, începută abia a doua zi.</p>
+      </div>
+      <div class="refute-note">
+        <strong>Cum poate fi infirmată:</strong> prin jurnale de luptă din decembrie 1989 care ar da alte ore pentru orașele din tabel, mai ales dacă ar arăta atacuri simultane în mai multe orașe în seara de 22 decembrie.
+      </div>
+    </div>
+  </div>
+  <details class="annex" id="anexa-a10" open>
+    <summary>Anexa A.10. Debutul focului terestru în 14 orașe</summary>
+    <div class="annex-body">
+  <div class="table-card">
+    <div class="table-scroll" style="max-height:none;" tabindex="0" role="region" aria-label="Debutul focului terestru în 14 orașe">
+      <table class="data-grid">
+        <thead><tr><th scope="col" style="cursor:default;">Oraș</th><th scope="col" style="cursor:default;">Debutul focului terestru</th><th scope="col" class="num" style="cursor:default;">Distanță Buc.</th><th scope="col" class="num" style="cursor:default;">După apus (16:45)</th><th scope="col" class="num" style="cursor:default;">După TVR (20:30)</th><th scope="col" style="cursor:default;">Contextul consemnat</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sibiu</strong></td><td>22 dec. 12:15</td><td class="num">215 km</td><td class="num"><strong>NU</strong> (zi)</td><td class="num">Nu</td><td>Singurul debut ziua: anunțul sinuciderii lui Milea → confruntare între IJMI și UM 01512</td></tr>
+          <tr><td><strong>Hunedoara</strong></td><td>22 dec. 18:00</td><td class="num">293 km</td><td class="num"><strong>DA</strong></td><td class="num">Nu</td><td>Ținte luminoase + atacuri terestre (Partea VII, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L781" target="_blank" rel="noopener">L781 &#8599;</a>)</td></tr>
+          <tr><td><strong>Timișoara</strong></td><td>22 dec. ~18:15</td><td class="num">409 km</td><td class="num"><strong>DA</strong></td><td class="num">Nu</td><td><em>„Odată cu lăsarea întunericului”</em> (Partea III, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part3-timisoara.txt#L351" target="_blank" rel="noopener">L351 &#8599;</a>)</td></tr>
+          <tr><td><strong>București</strong></td><td>22 dec. 18:30</td><td class="num">0 km</td><td class="num"><strong>DA</strong></td><td class="num">Nu</td><td>Piața Palatului (OFF-2019 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2865" target="_blank" rel="noopener">L2865 &#8599;</a>); 18:30–19:00 în OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=124" target="_blank" rel="noopener">p. 124 &#8599;</a>; circa 18:50 în ORD-2010, <a class="src-ref" href="anexe.html#surse-complementare">ep. 18</a></td></tr>
+          <tr><td><strong>Buzău</strong></td><td>nedatat</td><td class="num">98 km</td><td class="num">—</td><td class="num">—</td><td>Surse divergente: „în seara” de 22 dec. (OFF-2019 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L1408" target="_blank" rel="noopener">L1408 &#8599;</a>) sau 23 dec., circa 12:00 (Partea VII, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L205" target="_blank" rel="noopener">L205 &#8599;</a>)</td></tr>
+          <tr><td><strong>Reșița / Arad</strong></td><td>22 dec. 22:00 / 23:00</td><td class="num">343 / 421 km</td><td class="num"><strong>DA</strong></td><td class="num"><strong>DA</strong></td><td><strong>Arad 23:00:</strong> primul cartuș, tras de un căpitan ca avertisment, potrivit comandantului garnizoanei, care declară că a aprobat tragerea; alți martori vorbesc despre focuri anterioare din clădiri vecine (Partea VII, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L96" target="_blank" rel="noopener">L96 &#8599;</a>)</td></tr>
+          <tr><td><strong>Constanța / Târgoviște</strong></td><td>noaptea 22/23 / 00:15</td><td class="num">203 / 75 km</td><td class="num"><strong>DA</strong></td><td class="num"><strong>DA</strong></td><td>Constanța: tir naval/AA + foc între unități proprii la Eforie Sud; Târgoviște: UM 01417 (Partea VII, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L904" target="_blank" rel="noopener">L904 &#8599;</a>)</td></tr>
+          <tr><td><strong>Turda / Brașov</strong></td><td>23 dec. 02:00 / 02:30</td><td class="num">299 / 141 km</td><td class="num"><strong>DA</strong></td><td class="num"><strong>DA</strong></td><td><strong>Brașov 02:30:</strong> foc asupra unei Dacii 1300 albe (UM 01181, Partea VII, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L316" target="_blank" rel="noopener">L316 &#8599;</a>)</td></tr>
+          <tr><td><strong>Craiova / Brăila / Caransebeș</strong></td><td>23 dec. 05:30 / 17:00 / 24 dec.</td><td class="num">183 / 173 / 324 km</td><td class="num"><strong>DA</strong></td><td class="num"><strong>DA</strong></td><td><strong>Brăila:</strong> la +22,5 ore după București, la apus (Partea VII, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L166" target="_blank" rel="noopener">L166 &#8599;</a>); OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=246" target="_blank" rel="noopener">p. 246 &#8599;</a> indică 19:50; <strong>Caransebeș:</strong> a treia noapte</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p>Datele diferite din 2010 și 2022 privesc mai ales două orașe. La Brăila, acuzarea afirmă că până la focul involuntar de la 19:50 nu se folosise armament ușor, ci numai antiaerian (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=246" target="_blank" rel="noopener">p. 246 &#8599;</a>); ordonanța din 2010 plasează incidentul între 19:30 și 19:40 (ORD-2010, <a class="src-ext" href="https://mariusmioc.wordpress.com/2015/09/30/cercetarile-parchetului-in-dosarul-revolutiei-102-braila/" target="_blank" rel="noopener">ep. 102 &#8599;</a>). La Brașov, acuzarea situează începutul după miezul nopții și îl atribuie unui civil înarmat (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=229" target="_blank" rel="noopener">p. 229–230 &#8599;</a>), ordonanța indică ora 2:40 (<a class="src-ref" href="anexe.html#surse-complementare">ep. 67</a>), iar comandantul garnizoanei declara că auzise primele focuri în jurul orei 24:00 (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=232" target="_blank" rel="noopener">p. 232 &#8599;</a>).</p>
+    </div>
+  </details>
+</section>
+
+<!-- Ipoteza X -->
+<section id="ipoteza-10" class="band alt">
+  <span id="hip-029" class="old-anchor"></span>
+  <div class="band-header">
+    <div>
+      <div class="kicker petrol">Partea a III-a · Capitolul 13 &nbsp;·&nbsp; HIP-029</div>
+      <h2 class="serif"><span class="roman">13.</span>Ipoteza X. Consumul de muniție și focul necontrolat</h2>
+    </div>
+    <div class="band-links">
+      <span class="tag t-green">Susținută</span>
+      <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md" target="_blank" rel="noopener">Fișa HIP-029 &#8599;</a>
+    </div>
+  </div>
+  <div class="spread reverse">
+    <div class="spread-fig">
+      <figure class="fig-frame">
+        <button type="button" class="fig-btn" onclick="openLightboxByIdx(11)" aria-label="Mărește Figura 11">
+          <img src="figuri/fig13_semnatura_balistica_hip029.png" width="2160" height="975" alt="Grafic cu numărul de cartușe raportat la numărul morților: România 14.702, Otopeni 9.961, centrul Brașovului 7.963."/>
+        </button>
+        <figcaption>
+          <span><strong>Figura 11</strong> — Muniția raportată la numărul morților, pe locuri documentate (HIP-029).</span>
+          <span class="fig-btns">
+            <button type="button" class="fig-btn" onclick="openLightboxByIdx(11)">Mărește</button>
             <a class="fig-btn" href="figuri/fig13_semnatura_balistica_hip029.png" target="_blank" rel="noopener">PNG 300 DPI</a>
           </span>
         </figcaption>
       </figure>
     </div>
     <div class="spread-copy">
-      <div class="hip-tldr">
-        <span class="hip-tldr-head">Pe scurt</span>
-        <p>Rechizitoriul estimează circa 12,6 milioane de cartușe trase în decembrie 1989 și afirmă că nu a fost dovedit niciun terorist. Cifrele descriu un consum enorm, dar nu pot demonstra singure că nu au existat atacatori.</p>
-      </div>
       <blockquote class="thesis-quote p3">
-        <span class="thesis-label">Ipoteză</span>
-        Consumul de muniție, lipsa condamnărilor și lipsa simulatoarelor de foc găsite fizic sunt mai ușor de împăcat cu un foc dezorganizat decât cu un război urban împotriva unei forțe numeroase. Raportul cartușe pe mort este orientativ.
+        <span class="thesis-label">Ipoteza X</span>
+        <p>Documentele militare descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat.</p>
+        <span class="thesis-label">Verdict</span>
+        <p class="verdict-text">Susținută; nu dovedește absența atacatorilor.</p>
+        <span class="thesis-label">Proba decisivă</span>
+        <p class="verdict-text">Circa 12,6 milioane de cartușe trase de forțele MApN între 22 și 30 decembrie, împreună cu ordinul Marelui Stat Major din 23 decembrie, care cerea deja „limitarea consumului exagerat de muniţie”.</p>
       </blockquote>
-      <ul class="finding-list">
-        <li><strong>Limitele indicatorului:</strong> muniția națională acoperă zilele 16–27 decembrie, iar numărul morților numai Faza 2. Nu avem un etalon din alte lupte urbane. Volumul de foc nu măsoară letalitatea: câteva focuri țintite pot ucide mai mult decât mii de focuri trase în aer.</li>
-        <li><strong>Ce afirmă rechizitoriul:</strong> nu a fost dovedit niciun terorist (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L4517" target="_blank" rel="noopener">L4517 &#8599;</a>) și nimeni nu a văzut un simulator de foc terestru (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L4481-L4502" target="_blank" rel="noopener">L4481–4502 &#8599;</a>).</li>
-        <li><strong>Suspecții:</strong> <em>Opiniile separate</em> (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-opinii-separate.txt#L953" target="_blank" rel="noopener">L953 &#8599;</a>) vorbesc despre peste 1.000 de suspecți cercetați în stare de arest și scoși de sub urmărire penală din lipsă de dovezi. Având în vedere <a href="pilon2.html#hip-011">starea anchetelor</a>, lipsa dovezilor judiciare este un indiciu, nu o infirmare.</li>
-      </ul>
+      <div class="finding-prose">
+        <p>Dacă focul a fost în mare măsură necontrolat, documentele militare ar trebui să consemneze un consum disproporționat față de ținte și deficiențe de conducere a focului. Un război urban împotriva unei forțe numeroase ar trebui să lase, dimpotrivă, morți, prizonieri și armament ale adversarului în proporții corespunzătoare. Ipoteza ar fi contrazisă dacă aceste urme ar exista sau dacă proiectilele extrase din victime ar proveni în mod semnificativ din arme străine de dotarea unităților din zonă.</p>
+        <h3>Ce susține lipsa de control</h3>
+        <p>Cifra națională arată un foc masiv, tras de armată, nu și lipsa de control. Aceasta rezultă din documentele care îl descriu. La 23 decembrie, ora 9:00, Marele Stat Major ordona „limitarea consumului exagerat de muniţie” (Partea IV, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L611" target="_blank" rel="noopener">L611 &#8599;</a>), ceea ce arată că disproporția era percepută de comandament în timpul evenimentelor. Raportul Senatului o explică prin lipsa conducerii unitare a focului, slaba instrucție, absența aparaturii de ochire pe timp de noapte și necunoașterea adversarului; muniția s-a consumat astfel „pentru lovirea unor obiective izolate” (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L655" target="_blank" rel="noopener">L655 &#8599;</a>). La Brașov, unde consumul este defalcat pe categorii de trăgători, militarii MApN au folosit 86,9% din cartușe, iar decizia parchetului militar le reproșează comandanților că nu stabiliseră mijloace de comunicare între unități (<em>Asociația „21 Decembrie 1989”</em>, <a class="src-ext" href="https://hudoc.echr.coe.int/eng?i=001-123039" target="_blank" rel="noopener">§§48–49 &#8599;</a>).</p>
+        <p>Cea mai directă mărturie provine de la Otopeni. Registrul istoric al Regimentului 321 Mecanizat, ajuns în zona aeroportului în noaptea de 22 spre 23 decembrie, enumeră 478.141 de cartușe și notează că muniția s-a consumat „fără un minim efect”, niciun terorist nefiind ucis sau capturat (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=204" target="_blank" rel="noopener">p. 204–205 &#8599;</a>). Constatarea are greutate, întrucât contrazice interesul unității de a-și justifica acțiunea, chiar dacă unele evidențe de acest fel au fost refăcute ulterior din memorie (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=312" target="_blank" rel="noopener">p. 312 &#8599;</a>).</p>
+        <h3>Ce nu poate decide raportul cartușe/morți</h3>
+        <p>Raportul are o valoare orientativă, deoarece termenii lui nu sunt pe deplin comparabili. La nivel național, numărătorul privește numai armata, iar numitorul include toți morții, indiferent de arma care i-a ucis. La Otopeni, cartușele aparțin unui singur regiment, pe durata unei zile sau a unei nopți de luptă, iar cei 48 de morți au căzut în aproximativ zece minute, sub focul întregului dispozitiv (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=113" target="_blank" rel="noopener">p. 113, 205 &#8599;</a>). În lipsa unor date similare din alte lupte urbane, nici valoarea de 14.702 nu poate fi declarată mare sau mică.</p>
+        <p>O mie de cartușe trase țintit de atacatori ar reprezenta mai puțin de 0,01% din consumul național, deși ar putea fi cauza multor decese. Un număr mic de trăgători care provoacă riposta unor efective numeroase ar produce tot un consum uriaș și puține victime raportat la muniție. Focul dezorganizat și o provocare limitată prezic aceeași valoare, iar consumul nu le poate deosebi. El face puțin plauzibilă numai existența unei forțe adverse numeroase și angajate continuu.</p>
+        <h3>Urmele unui adversar</h3>
+        <p><strong>Suspecții.</strong> Ambele rechizitorii afirmă că nicio instituție nu a putut produce „proba indubitabilă a existenţei măcar a unui singur terorist” (OFF-2019 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L4516-L4519" target="_blank" rel="noopener">L4516–4519 &#8599;</a>; OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=301" target="_blank" rel="noopener">p. 301 &#8599;</a>), formulare care nu exclude existența unor indicii. Lipsa oricărui caz probat între cei 1.425 de suspecți este relevantă împotriva unei forțe numeroase, din care ar fi fost de așteptat măcar câteva. Ea nu lămurește situația unor autori izolați, a căror identificare ar fi depins de cercetări pe care anchetele le-au efectuat incomplet (<a href="pilon2.html#ipoteza-5">capitolul 8</a>). Trecerea de la „nu există probe” (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=247" target="_blank" rel="noopener">p. 247 &#8599;</a>) la „nu au acționat” (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=90" target="_blank" rel="noopener">p. 90, 301 &#8599;</a>) depășește ceea ce poate susține o asemenea anchetă.</p>
+        <p><strong>Morții revendicați.</strong> Contraproba cea mai importantă vine de la unități care au raportat uciderea unor teroriști. Jurnalul Regimentului 70 Geniu Aviație, întocmit în 1991, consemnează 36 de morți la 23–24 decembrie în centrul Capitalei (Dosar, CC, vol. 62, <a class="src-ref" href="anexe.html#surse-complementare">p. 207–214</a>), iar școala militară din Brașov, trei „nimiciți” și doi capturați (Dosar, vol. 105, <a class="src-ref" href="anexe.html#surse-complementare">p. 97</a>). Documentele nu indică identități, arme sau acte de predare, iar ordonanța din 2010, infirmată ulterior, consemnează la București numai patru decedați neidentificați (ORD-2010, <a class="src-ext" href="https://mariusmioc.wordpress.com/2013/05/27/cercetarile-parchetului-in-dosarul-revolutiei-3-situatia-de-fapt-generala/" target="_blank" rel="noopener">ep. 3 &#8599;</a>). Cazul cel mai precis este cel din Piața Iancului: la 23 decembrie, un echipaj USLA a ucis, într-un apartament identificat ca loc din care se trăgea, două persoane îmbrăcate în civil și fără documente. Cadavrele au fost preluate de gărzile patriotice, iar urma lor s-a pierdut; <em>Opiniile separate</em>, care relatează cazul, întreabă unde este armamentul (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-opinii-separate.txt#L907-L908" target="_blank" rel="noopener">L907–908 &#8599;</a>). Aceleași pagini consemnează rănirea a doi militari la MApN de către un individ în combinezon negru, neidentificat (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-opinii-separate.txt#L909-L910" target="_blank" rel="noopener">L909–910 &#8599;</a>). Până la confruntarea cu registrele medico-legale, aceste relatări rămân neverificate: nu pot fi folosite ca probă a existenței atacatorilor, dar nici ignorate.</p>
+        <p><strong>Muniția atipică.</strong> Dintre cele șase expertize criminalistice cunoscute din 1990–1991, trei explică valoarea neobișnuită prin dimensiunea reală a unui glonț sau a unui miez din dotarea armatei, iar două privesc muniție netrasă; numai un glonț de 9 mm rămâne neatribuit (<a href="#anexa-a11">Anexa A.11</a>). Rezultatul reduce valoarea de indiciu a calibrelor „atipice”, dar nu se extinde la toate proiectilele semnalate, între care glonțul găsit în corpul unui student la MApN. Niciunul dintre obiectele examinate nu este legat de o victimă.</p>
+        <p><strong>Simulatoarele de foc.</strong> Existența lor ar explica o parte din consum prin provocare. Ambele rechizitorii susțin că ancheta nu a găsit nicio probă (OFF-2019 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L4481-L4485" target="_blank" rel="noopener">L4481–4485 &#8599;</a>; OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=299" target="_blank" rel="noopener">p. 299 &#8599;</a>), dar Raportul Senatului reproduce declarațiile a doi locuitori din zona Televiziunii care descriu asemenea dispozitive (Partea IV, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L997-L998" target="_blank" rel="noopener">L997–998 &#8599;</a>) și afirmă că unele au fost capturate și predate Procuraturii, unde urma lor s-a pierdut (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L999" target="_blank" rel="noopener">L999 &#8599;</a>). Niciun document nu descrie un exemplar examinat. Lipsa simulatoarelor din dosar nu permite concluzia că ele nu au fost folosite; sursele contradictorii sunt confruntate în <a href="#anexa-a11">Anexa A.11</a>.</p>
+        <p>Consumul de muniție documentează felul în care a tras armata, nu identitatea adversarului. Împreună cu ordinele și registrele care îl descriu, el susține amplificarea violenței prin foc necontrolat și este defavorabil ipotezei unui război împotriva unei forțe numeroase. Între eroare generalizată și provocarea unor trăgători izolați, departajarea ar cere calibrul, traiectoria și distanța pentru fiecare deces.</p>
+      </div>
       <div class="refute-note">
-        <strong>Cum poate fi infirmată:</strong> prin expertize balistice care arată o pondere semnificativă a unor calibre străine de dotarea unităților aflate în zonă.
+        <strong>Cum poate fi infirmată:</strong> prin expertize balistice ale proiectilelor extrase din victime, care ar arăta o pondere semnificativă a unor calibre străine de dotarea unităților aflate în zonă; cele cunoscute nu îndeplinesc condiția. Același efect l-ar avea identificarea celor 36 de morți revendicați la București, dacă ar stabili și faptele lor.
       </div>
     </div>
   </div>
@@ -113,214 +436,128 @@
       <table class="data-grid">
         <thead><tr><th scope="col" style="cursor:default;">Loc</th><th scope="col" class="num" style="cursor:default;">Muniție trasă</th><th scope="col" class="num" style="cursor:default;">Morți</th><th scope="col" class="num" style="cursor:default;">Cartușe pe mort</th><th scope="col" style="cursor:default;">Sursă</th></tr></thead>
         <tbody>
-          <tr><td><strong>România</strong></td><td class="num">circa 12.600.000</td><td class="num">853</td><td class="num">14.771 (cu 862 de morți: 14.617)</td><td><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2535-L2552" target="_blank" rel="noopener">OFF-2019, L2535–2552 &#8599;</a></td></tr>
-          <tr><td><strong>Otopeni</strong></td><td class="num">circa 500.000</td><td class="num">48</td><td class="num">10.417</td><td><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L4528-L4538" target="_blank" rel="noopener">OFF-2019, L4528–4538 &#8599;</a></td></tr>
-          <tr><td><strong>Brașov</strong>, centru, noaptea de 22/23 dec.</td><td class="num">310.559</td><td class="num">39</td><td class="num">7.963</td><td><a class="src-ext" href="https://hudoc.echr.coe.int/eng?i=001-123039" target="_blank" rel="noopener">CEDO 2011, §48 &#8599;</a></td></tr>
-          <tr><td><strong>Cluj-Napoca</strong>, gărzile patriotice</td><td class="num">6 din 40.940</td><td class="num">0</td><td class="num">—</td><td><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part5-cluj.txt#L291-L295" target="_blank" rel="noopener">Partea V, L291–295 &#8599;</a></td></tr>
+          <tr><td><strong>România, 22–30 dec.</strong></td><td class="num">circa 12.600.000 (MApN)</td><td class="num">857</td><td class="num">14.702</td><td>OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=123" target="_blank" rel="noopener">p. 123 &#8599;</a></td></tr>
+          <tr><td><strong>Otopeni</strong></td><td class="num">478.141 (un singur regiment)</td><td class="num">48</td><td class="num">9.961</td><td>OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=113" target="_blank" rel="noopener">p. 113, 205 &#8599;</a> (sumă calculată aici)</td></tr>
+          <tr><td><strong>Brașov, centru, noaptea 22/23 dec.</strong></td><td class="num">310.559</td><td class="num">39</td><td class="num">7.963</td><td><em>Asociația „21 Decembrie 1989”</em>, <a class="src-ext" href="https://hudoc.echr.coe.int/eng?i=001-123039" target="_blank" rel="noopener">§48 &#8599;</a></td></tr>
         </tbody>
       </table>
     </div>
   </div>
+  <details class="annex" id="anexa-a11">
+    <summary>Anexa A.11. Expertizele criminalistice cunoscute și simulatoarele de foc</summary>
+    <div class="annex-body">
+  <div class="table-card">
+    <div class="table-scroll" style="max-height:none;" tabindex="0" role="region" aria-label="Expertizele criminalistice cunoscute și simulatoarele de foc">
+      <table class="data-grid">
+        <thead><tr><th scope="col" style="cursor:default;">Raport</th><th scope="col" style="cursor:default;">Obiect examinat</th><th scope="col" style="cursor:default;">Constatare</th></tr></thead>
+        <tbody>
+          <tr><td>98 / 24 martie 1990</td><td>cinci cartușe din fostul Comitet Central</td><td>muniție de vânătoare Kynoch .375 și RWS 6,5 × 68, netrasă</td></tr>
+          <tr><td>86 / 19 aprilie 1991</td><td>două fragmente din zona Televiziunii</td><td>miezuri de gloanțe de 7,62 mm, scurt și lung</td></tr>
+          <tr><td>146 / 23 mai 1991</td><td>glonț cu diametrul de 5,6 mm</td><td>calibrul 5,45 mm, pentru armament model 86</td></tr>
+          <tr><td>168 / 18 iunie 1991</td><td>glonț de 9 mm lung</td><td>tras; armă neidentificată, între variante și un pistol-mitralieră „Orița” 1941</td></tr>
+          <tr><td>182 / 26 iunie 1991</td><td>corp cu diametrul de 5,9 mm</td><td>miezul de oțel al unui glonț de 7,62 mm scurt, perforant-incendiar</td></tr>
+          <tr><td>193 / 28 iunie 1991</td><td>glonț de 6,5 mm</td><td>muniție de vânătoare, netrasă</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="table-note" style="margin-bottom:12px;">Surse: Dosar, TVR, vol. 99, <a class="src-ref" href="anexe.html#surse-complementare">p. 79</a> și urm., și vol. 100, <a class="src-ref" href="anexe.html#surse-complementare">p. 28–30, 44–46</a>; Dosar, CC, vol. 105, <a class="src-ref" href="anexe.html#surse-complementare">p. 594–600</a>. Rapoartele 86, 146 și 182 sunt cunoscute numai din rezumatul aflat în vol. 99.</p>
+  <p>Obiectele examinate în 1991 au fost predate la peste un an după fapte. Aceeași confuzie apare la Brașov, unde un miez de 7,62 mm fusese prezentat drept proiectil de „UZI” (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=240" target="_blank" rel="noopener">p. 240 &#8599;</a>).</p>
+  <p><strong>Cazul civilului reținut la Brașov.</strong> În dimineața de 23 decembrie, un civil a fost prins cu o armă cu lunetă. El a declarat inițial că o primise de la un ofițer de securitate pentru a trage în manifestanți, apoi și-a retras afirmația și a murit în arest în ianuarie 1990. Arma aparținea unei unități MApN și fusese în dotarea unui soldat ucis în noaptea precedentă, motiv pentru care rechizitoriul din 2022 respinge calificarea de terorist, recunoscând totuși „o stare de fapt confuză” și lipsa de interes a autorităților, până la 27 decembrie, pentru armă și muniție (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=311" target="_blank" rel="noopener">p. 311–312 &#8599;</a>). Cazul nu dovedește existența unei rețele; arată că verificarea materială imediată nu a fost făcută.</p>
+  <p><strong>Simulatoarele.</strong> Rechizitoriul din 2022 neagă existența oricărei probe (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=299" target="_blank" rel="noopener">p. 299 &#8599;</a>), dar reproduce declarațiile a doi foști miniștri ai apărării: potrivit primului, asemenea dispozitive se fabricau în România din anii 1970; potrivit celui de-al doilea, care nu le-a văzut, le deținea numai Batalionul 404 Buzău. O notă nesemnată și nedatată relatează că militari ai acestui batalion au instalat simulatoare în jurul Comitetului Județean din Timișoara (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=300" target="_blank" rel="noopener">p. 300–301 &#8599;</a>), deci înainte de 22 decembrie și de către armată. Sinteza militară din 1991 susține că dispozitivele au fost folosite „pe scară largă” (CAAT-1991, <a class="src-ext" href="https://romanianrevolutionofdecember1989.com/2025/07/14/" target="_blank" rel="noopener">p. 189 &#8599;</a>), iar <em>Sinteza Parchetelor</em> că nu s-au găsit (<a class="src-ref" href="anexe.html#surse-complementare">p. 132</a>).</p>
+    </div>
+  </details>
 </section>
 
-<!-- hip-023 -->
-<section id="hip-023" class="band alt">
+<!-- Ipoteza XI -->
+<section id="ipoteza-11" class="band">
+  <span id="hip-023" class="old-anchor"></span><span id="hip-024" class="old-anchor"></span>
   <div class="band-header">
     <div>
-      <div class="kicker petrol">Partea a II-a · Capitolul 12 &nbsp;·&nbsp; HIP-023</div>
-      <h2 class="serif"><span class="roman">12.</span>Ce știa conducerea despre criza energetică</h2>
+      <div class="kicker petrol">Partea a III-a · Capitolul 14 &nbsp;·&nbsp; HIP-023 + HIP-024</div>
+      <h2 class="serif"><span class="roman">14.</span>Ipoteza XI. Datele energetice false și distrugerea arhivelor</h2>
     </div>
     <div class="band-links">
-      <span class="tag t-ochre">Exploratoriu, o singură sursă</span>
+      <span class="tag t-ochre">Prima parte: o singură sursă</span>
+      <span class="tag t-red">A doua: neconcludentă</span>
       <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-023-dubla-contabilitate-colaps-energetic-alimentar-vol9-11.md" target="_blank" rel="noopener">Fișa HIP-023 &#8599;</a>
-    </div>
-  </div>
-  <div class="spread reverse">
-    <div class="spread-fig">
-      <figure class="fig-frame">
-        <button type="button" class="fig-btn" onclick="openLightboxByIdx(10)" aria-label="Mărește Figura 10">
-          <img src="figuri/fig14_orbire_cibernetica_hip023.png" alt="Grafic pentru 4 decembrie 1989: producție pe cărbune de 2.830 MW, 3.610 MW raportați și 4.250 MW programați; în dreapta, rezultatele despre arhive și contraspionaj."/>
-        </button>
-        <figcaption>
-          <span><strong>Figura 10</strong> — Producția reală și cea raportată de energie, 4 decembrie 1989; în dreapta, controalele din Anexa A (HIP-023 + HIP-024).</span>
-          <span class="fig-btns">
-            <button type="button" class="fig-btn" onclick="openLightboxByIdx(10)">Mărește</button>
-            <a class="fig-btn" href="figuri/fig14_orbire_cibernetica_hip023.png" target="_blank" rel="noopener">PNG 300 DPI</a>
-          </span>
-        </figcaption>
-      </figure>
-    </div>
-    <div class="spread-copy">
-      <div class="hip-tldr">
-        <span class="hip-tldr-head">Pe scurt</span>
-        <p>O notă a Securității economice din decembrie 1989 afirmă că Ministerul Energiei modifica cifrele afișate pe terminalele din cabinetele Guvernului. Este un document primar interesant, dar unic, și nu avem serii comparabile din anii anteriori.</p>
-      </div>
-      <blockquote class="thesis-quote p3">
-        <span class="thesis-label">Ipoteză</span>
-        Notele zilnice ale UM 0617 (1–19 decembrie 1989, SRI Vol. 9 și 11) arată că o parte a conducerii primea date false despre producția de energie. Capitolul privește contextul revoluției, nu violența de după 22 decembrie.
-      </blockquote>
-      <ul class="finding-list">
-        <li><strong>Cifrele raportate:</strong> pentru 4 decembrie, nota consemnează o producție pe cărbune de <strong>2.830 MW</strong>, față de <strong>3.610 MW</strong> raportați și 4.250 MW programați. Alți 550 MW produși în hidrocentrale nu erau raportați. Ministerul „a recurs chiar la modificarea artificială a cifrelor afișate continuu pe ecranele terminalelor video instalate în unele cabinete ale membrilor din conducerea Guvernului” (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L2750-L2780" target="_blank" rel="noopener">SRI Vol. 9, L2750–2780 &#8599;</a>).</li>
-        <li><strong>Rezervele:</strong> rezerva lacurilor scade în note de la circa 70 la 50 de zile. La 12 decembrie, termocentrala Brazi mai avea păcură pentru 35 de ore (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L5086-L5103" target="_blank" rel="noopener">L5086–5103 &#8599;</a>).</li>
-        <li><strong>Efectele:</strong> sunt consemnate 651 de întreprinderi cu întreruperi, 88 de butelii de oxigen impurificate ajunse la spitale (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L4716-L4737" target="_blank" rel="noopener">L4716–4737 &#8599;</a>) și, în București, restanțe de 4.871 t de carne la 19 decembrie (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L698-L726" target="_blank" rel="noopener">L698–726 &#8599;</a>).</li>
-        <li><strong>Limita:</strong> afirmația despre terminale provine dintr-o singură notă a unei instituții cu interese proprii. Nu știm dacă practica era nouă.</li>
-      </ul>
-      <div class="refute-note">
-        <strong>Cum poate fi infirmată:</strong> prin note similare din 1987 și 1988 care arată aceleași practici, caz în care nu ar fi un semn al crizei finale, sau prin documente ale ministerului care contrazic cifrele.
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Anexa A: hip-024 -->
-<section id="hip-024" class="band">
-  <div class="band-header">
-    <div>
-      <div class="kicker petrol">Anexa A &nbsp;·&nbsp; HIP-024</div>
-      <h2 class="serif"><span class="roman">A.</span>Distrugerea arhivelor și notele de contraspionaj</h2>
-    </div>
-    <div class="band-links">
-      <span class="tag t-red">Neconcludent</span>
       <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-024-revolta-invizibila-ardere-arhive-contraspionaj-vol10-12-13.md" target="_blank" rel="noopener">Fișa HIP-024 &#8599;</a>
-    </div>
-  </div>
-  <div class="cards-2">
-    <div class="m-card">
-      <h3>Distrugerea arhivelor</h3>
-      <p>Opt județe au raportat distrugerea unor arhive ale Securității în jurul zilei de 22 decembrie: Arad, Argeș, Giurgiu, Harghita, Hunedoara, Ialomița, Mehedinți și Sălaj. Numai cinci vorbesc explicit despre ardere. Giurgiu scrie „distruse din ordin”, iar Ialomița și Sălaj „distruse”.</p>
-      <p>Aceste județe au în medie 4,75 morți, față de 10,47 în celelalte 32 (<code>p_mean = 0,4820</code>; <code>p_rank = 0,5672</code>). Cu numai opt județe, testul are putere redusă. <strong>Rezultatul nu arată o legătură, dar nici nu o exclude.</strong></p>
-    </div>
-    <div class="m-card">
-      <h3>Contraspionajul</h3>
-      <p>SRI Vol. 10 cuprinde note ale Direcției a III-a pentru 1–17 decembrie 1989. Cuvântul „sovietic” apare de trei ori: de două ori despre specialiști sovietici (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol10.txt#L539" target="_blank" rel="noopener">L539 &#8599;</a>, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol10.txt#L560" target="_blank" rel="noopener">L560 &#8599;</a>) și o dată într-o remarcă a unui specialist est-german despre „Moldova sovietică” (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol10.txt#L556" target="_blank" rel="noopener">L556 &#8599;</a>).</p>
-      <p>Aceleași note arată că 124 dintre cei 455 de specialiști străini din obiectivele economice erau din URSS, cel mai numeros grup (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol10.txt#L505-L510" target="_blank" rel="noopener">L505–510 &#8599;</a>). Nu este semnalată o rețea sovietică, dar volumul nu acoperă unitățile specializate, precum UM 0110.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Anexa B: hip-028 -->
-<section id="hip-028" class="band alt">
-  <div class="band-header">
-    <div>
-      <div class="kicker petrol">Anexa B &nbsp;·&nbsp; HIP-028</div>
-      <h2 class="serif"><span class="roman">B.</span>Cronologia primelor focuri după 22 decembrie</h2>
-    </div>
-    <div class="band-links">
-      <span class="tag t-blue">Descriptiv, fără test</span>
-      <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-028-asincronia-declansarii-focului-si-comutatorul-intunericului.md" target="_blank" rel="noopener">Fișa HIP-028 &#8599;</a>
     </div>
   </div>
   <div class="spread">
     <div class="spread-fig">
       <figure class="fig-frame">
         <button type="button" class="fig-btn" onclick="openLightboxByIdx(12)" aria-label="Mărește Figura 12">
-          <img src="figuri/fig12_asincronie_intuneric_hip028.png" alt="Cronologie cu ora primului foc în orașele datate, de la Sibiu, 22 decembrie ora 12:15, până la Brăila, 23 decembrie ora 17:00; Caransebeș este în afara axei, iar Buzău este nedatat."/>
+          <img src="figuri/fig14_orbire_cibernetica_hip023.png" width="2160" height="975" alt="Grafic pentru 4 decembrie 1989: producție pe cărbune de 2.830 MW, 3.610 MW raportați și 4.250 MW programați; în dreapta, controlul privind arhivele și notele de contraspionaj."/>
         </button>
         <figcaption>
-          <span><strong>Figura 12</strong> — Ora primului foc terestru în orașele cu debut documentat (HIP-028).</span>
+          <span><strong>Figura 12</strong> — Producția reală și cea raportată de energie, 4 decembrie 1989; în dreapta, controlul privind arhivele; notele de contraspionaj sunt discutate în Anexa A.6 (HIP-023 + HIP-024).</span>
           <span class="fig-btns">
             <button type="button" class="fig-btn" onclick="openLightboxByIdx(12)">Mărește</button>
-            <a class="fig-btn" href="figuri/fig12_asincronie_intuneric_hip028.png" target="_blank" rel="noopener">PNG 300 DPI</a>
+            <a class="fig-btn" href="figuri/fig14_orbire_cibernetica_hip023.png" target="_blank" rel="noopener">PNG 300 DPI</a>
           </span>
         </figcaption>
       </figure>
     </div>
     <div class="spread-copy">
-      <div class="hip-tldr">
-        <span class="hip-tldr-head">Pe scurt</span>
-        <p>Dintre cele 13 orașe datate, 12 au primul foc după apus. Între Sibiu și Brăila trec 28,75 de ore; până la Caransebeș, 57,75. Datele nu arată un debut simultan, dar nici nu exclud o coordonare parțială.</p>
+      <blockquote class="thesis-quote p3">
+        <span class="thesis-label">Ipoteza XI</span>
+        <p>Conducerea primea date energetice false; asocierea dintre distrugerea arhivelor și violență nu a putut fi stabilită.</p>
+        <span class="thesis-label">Verdict</span>
+        <p class="verdict-text">Prima parte se întemeiază pe o singură sursă. A doua este neconcludentă: asocierea nu a fost detectată, dar nici exclusă.</p>
+        <span class="thesis-label">Proba decisivă</span>
+        <p class="verdict-text">Pentru prima parte, o notă a Securității economice despre modificarea cifrelor afișate pe terminalele Guvernului, cu tabele pentru 4–8 decembrie. Pentru a doua, o diferență compatibilă cu întâmplarea între 8 și 32 de județe (p_rank = 0,5672).</p>
+      </blockquote>
+      <div class="finding-prose">
+        <p>Cele două părți nu depind una de alta și nu susțin explicația violenței de după 22 decembrie. Prima oferă un caz în care două surse oficiale concordă pentru că au fost puse de acord. A doua verifică presupunerea că distrugerea arhivelor ar fi făcut parte din acțiunea care a produs victimele.</p>
+        <h3>Datele energetice</h3>
+        <p>Dacă raportarea era falsificată, valorile comunicate trebuie să difere sistematic de cele reale, într-un sens care să apropie raportul de plan. Nota Securității economice (UM 0617) descrie exact acest mecanism. Termocentralele pe cărbune produceau sub programul stabilit prin decret, iar conducerea ministerului a dispus, „fără nici o aprobare”, folosirea hidrocentralelor peste prevederi. În ultima săptămână „s-a recurs chiar la modificarea artificială a cifrelor afişate continuu pe ecranele terminalelor video instalate în unele cabinete ale membrilor din conducerea Guvernului, astfel încît acestea să concorde cu cele prezentate în scris” (Vol. 9, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L2735-L2757" target="_blank" rel="noopener">L2735–2757 &#8599;</a>). Terminalele, care puteau servi la verificarea raportului scris, îl confirmau astfel fără să mai fie independente, problemă analogă celei din <a href="#ipoteza-7">capitolul 10</a>.</p>
+        <p>Tabelele anexate precizează ce se ascundea. La 5 decembrie, producția pe cărbune era raportată la 3.511 MW, față de 3.351 reali, iar cea a hidrocentralelor la 808 MW, față de 1.986 (SRI Vol. 9, p. 69–73; seria completă în <a href="#anexa-a12">Anexa A.12</a>). Totalul comunicat era, în fiecare dintre cele cinci zile, inferior celui real. Ministerul nu raporta o producție mai mare, ci ascundea mijlocul prin care se evita deficitul: consumarea unor rezerve de apă necesare în restul iernii. La 8 decembrie diferențe mari nu mai apar, deși nota include și această zi printre cele cu „stări de lucruri similare” (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L2773-L2774" target="_blank" rel="noopener">L2773–2774 &#8599;</a>); documentul nu explică schimbarea.</p>
+        <p>Temeiul rămâne o singură notă, redactată de o instituție care controla ministerul acuzat. Tabelele îi dau consistență internă, nu confirmare externă. Volumul nu arată dacă nota a ajuns la membrii Guvernului, iar conducerea nu era lipsită de orice informație exactă, întrucât notele UM 0617 erau întocmite „în scopul informării factorilor guvernamentali” (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L341-L343" target="_blank" rel="noopener">L341–343 &#8599;</a>). Documentul atestă falsificarea unor date tehnice comunicate unei părți a conducerii. Nu demonstrează că o informare corectă ar fi schimbat deciziile regimului.</p>
+        <h3>Distrugerea arhivelor</h3>
+        <p>Opt județe au raportat distrugerea unor documente ale Securității în jurul zilei de 22 decembrie: Arad, Argeș, Giurgiu, Harghita, Hunedoara, Ialomița, Mehedinți și Sălaj. Dacă ea ar fi făcut parte dintr-o acțiune pregătită, asociată cu violența, aceste județe ar trebui să aibă un alt nivel al victimelor. Ele au înregistrat în medie 4,75 morți, față de 10,47 în celelalte 32 (p_mean = 0,4820; p_rank = 0,5672). Diferența este compatibilă cu întâmplarea, dar un test cu numai opt județe are o putere prea mică pentru a exclude o asociere. În interiorul grupului, 26 dintre cei 38 de morți aparțin Aradului și Hunedoarei, singurele două cu garnizoane majore, distribuție care pare să urmeze factorul descris în <a href="pilon1.html#ipoteza-2">capitolul 4</a>.</p>
+        <p>Variabila însăși este eterogenă. La Argeș au fost arse, la ordin, copii ale unor materiale trimise la București (Vol. 12, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol12-dss-1-21dec.txt#L235-L240" target="_blank" rel="noopener">L235–240 &#8599;</a>), ale căror originale puteau exista la destinatari. La Sibiu, județul din provincie cu cei mai mulți morți, arhiva a ars odată cu clădirea, fără un ordin cunoscut (Vol. 13, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol13.txt#L1106-L1109" target="_blank" rel="noopener">L1106–1109 &#8599;</a>), și a rămas necodificată. O reluare utilă ar trebui să separe ordinul de distrugere, natura documentelor și amploarea pierderii.</p>
       </div>
-      <ul class="finding-list">
-        <li><strong>De ce nu există un test:</strong> orașele nu sunt independente, au primit aceleași emisiuni TVR, iar ora de început nu este definită la fel peste tot. Testul statistic din versiunea anterioară a fost retras.</li>
-        <li><strong>Buzău este nedatat:</strong> sursele diverg între seara de 22 decembrie (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L1408" target="_blank" rel="noopener">OFF-2019, L1408 &#8599;</a>) și 23 decembrie, circa ora 12:00 (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L205" target="_blank" rel="noopener">Partea VII, L205 &#8599;</a>).</li>
-        <li><strong>Întreruperea telefoanelor</strong> are loc în dimineața zilei de 23 decembrie; ora exactă nu este documentată.</li>
-      </ul>
+      <div class="refute-note">
+        <strong>Cum poate fi infirmată:</strong> prima parte, prin documente ale ministerului care contrazic cifrele; note similare din 1987 și 1988 ar infirma numai interpretarea practicii ca semn al crizei finale. A doua, printr-o codificare care separă tipurile de distrugere și care ar arăta o asociere cu numărul morților, menținută și între județele cu garnizoane majore.
+      </div>
     </div>
   </div>
-  <div class="table-card" style="margin-top:26px;">
-    <div class="table-scroll" style="max-height:none;" tabindex="0" role="region" aria-label="Ora primului foc terestru, pe orașe">
+  <details class="annex" id="anexa-a12" open>
+    <summary>Anexa A.12. Producția de energie raportată și cea reală, 4–8 decembrie 1989</summary>
+    <div class="annex-body">
+  <div class="table-card">
+    <div class="table-scroll" style="max-height:none;" tabindex="0" role="region" aria-label="Producția de energie raportată și cea reală, 4–8 decembrie 1989">
       <table class="data-grid">
-        <thead><tr><th scope="col" style="cursor:default;">Oraș</th><th scope="col" style="cursor:default;">Primul foc</th><th scope="col" class="num" style="cursor:default;">Distanță de București</th><th scope="col" style="cursor:default;">După apus (16:45)</th><th scope="col" style="cursor:default;">Contextul consemnat</th></tr></thead>
+        <thead><tr><th scope="col" style="cursor:default;">Data (dec. 1989)</th><th scope="col" class="num" style="cursor:default;">Cărbune, raportat / real (MW)</th><th scope="col" class="num" style="cursor:default;">Hidrocentrale, raportat / real (MW)</th><th scope="col" class="num" style="cursor:default;">Producție totală, raportat / real (MW)</th></tr></thead>
         <tbody>
-          <tr><td><strong>Sibiu</strong></td><td>22 dec. 12:15</td><td class="num">215 km</td><td><strong>Nu</strong></td><td>Singurul debut ziua: confruntare între IJMI și UM 01512</td></tr>
-          <tr><td><strong>Hunedoara</strong></td><td>22 dec. 18:00</td><td class="num">293 km</td><td>Da</td><td>Ținte luminoase și atacuri terestre (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L781" target="_blank" rel="noopener">Partea VII, L781 &#8599;</a>)</td></tr>
-          <tr><td><strong>Timișoara</strong></td><td>22 dec. circa 18:15</td><td class="num">409 km</td><td>Da</td><td>„Odată cu lăsarea întunericului” (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part3-timisoara.txt#L351" target="_blank" rel="noopener">Partea III, L351 &#8599;</a>)</td></tr>
-          <tr><td><strong>București</strong></td><td>22 dec. 18:30</td><td class="num">0 km</td><td>Da</td><td>Piața Palatului (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2865" target="_blank" rel="noopener">OFF-2019, L2865 &#8599;</a>)</td></tr>
-          <tr><td><strong>Buzău</strong></td><td>nedatat</td><td class="num">98 km</td><td>—</td><td>Surse divergente</td></tr>
-          <tr><td><strong>Reșița / Arad</strong></td><td>22 dec. 22:00 / 23:00</td><td class="num">343 / 421 km</td><td>Da</td><td>Arad: primul cartuș, tras de un căpitan ca avertisment (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L96" target="_blank" rel="noopener">Partea VII, L96 &#8599;</a>)</td></tr>
-          <tr><td><strong>Constanța / Târgoviște</strong></td><td>noaptea 22/23 dec. / 00:15</td><td class="num">203 / 75 km</td><td>Da</td><td>Târgoviște: UM 01417 (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L904" target="_blank" rel="noopener">Partea VII, L904 &#8599;</a>)</td></tr>
-          <tr><td><strong>Turda / Brașov</strong></td><td>23 dec. 02:00 / 02:30</td><td class="num">299 / 141 km</td><td>Da</td><td>Brașov: foc de avertisment asupra unei Dacii albe</td></tr>
-          <tr><td><strong>Craiova / Brăila / Caransebeș</strong></td><td>23 dec. 05:30 / 17:00 / 24 dec.</td><td class="num">183 / 173 / 324 km</td><td>Da</td><td>Brăila: la 22,5 ore după București (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L166" target="_blank" rel="noopener">Partea VII, L166 &#8599;</a>)</td></tr>
+          <tr><td>4</td><td class="num">3.659 / 3.053</td><td class="num">1.132 / 1.996</td><td class="num">8.489 / 8.686</td></tr>
+          <tr><td>5</td><td class="num">3.511 / 3.351</td><td class="num">808 / 1.986</td><td class="num">7.962 / 9.006</td></tr>
+          <tr><td>6</td><td class="num">3.456 / 3.194</td><td class="num">1.065 / 1.740</td><td class="num">8.291 / 8.736</td></tr>
+          <tr><td>7</td><td class="num">3.794 / 3.620</td><td class="num">1.154 / 1.677</td><td class="num">8.695 / 9.042</td></tr>
+          <tr><td>8</td><td class="num">3.240 / 3.234</td><td class="num">1.618 / 1.704</td><td class="num">8.558 / 8.609</td></tr>
         </tbody>
       </table>
     </div>
   </div>
-</section>
-
-<!-- hip-012 -->
-<section id="hip-012" class="band">
-  <div class="band-header">
-    <div>
-      <div class="kicker petrol">Anexa C &nbsp;·&nbsp; HIP-012 + HIP-010 + HIP-005</div>
-      <h2 class="serif"><span class="roman">C.</span>Pista sovietică: Malta, Moscova și „turiștii”</h2>
+  <p class="table-note" style="margin-bottom:12px;">Sursa: SRI Vol. 9, p. 69–73, valori citite pe facsimil, deoarece textul OCR (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L2781-L2937" target="_blank" rel="noopener">L2781–2937 &#8599;</a>) este incomplet. Programul zilnic era de 4.250 MW pe cărbune și 1.200 MW în hidrocentrale. Suma componentelor diferă de totalul din document cu cel mult 12 MW.</p>
+  <p>Tabelul surprinde situația la o oră fixă a dimineții. Pentru 4 decembrie, nota indică și valori medii: 2.830 MW produși pe cărbune, față de 4.250 MW programați și 3.610 MW raportați, la care se adaugă 550 MW obținuți în patru hidrocentrale și neraportați (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L2761-L2771" target="_blank" rel="noopener">L2761–2771 &#8599;</a>). Nota aprecia că lacurile de pe râurile interioare s-ar putea epuiza în circa 70 de zile (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L2776-L2780" target="_blank" rel="noopener">L2776–2780 &#8599;</a>); la 12–13 decembrie, estimarea coborâse la 50 de zile (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol9-efective-dss.txt#L5096-L5103" target="_blank" rel="noopener">L5096–5103 &#8599;</a>).</p>
     </div>
-    <div class="band-links">
-      <span class="tag t-blue">Cunoscut; verificat în documente</span>
-      <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-012-mitul-malta-panama-doctrina-brejnev.md" target="_blank" rel="noopener">Fișa HIP-012 &#8599;</a>
-      <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-010-interventia-sovietica-si-contradictia-t0.md" target="_blank" rel="noopener">Fișa HIP-010 &#8599;</a>
-      <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/ipoteze/HIP-005-anatomia-cifrelor-turisti-sovietici.md" target="_blank" rel="noopener">Fișa HIP-005 &#8599;</a>
-    </div>
-  </div>
-  <div class="spread">
-    <div class="spread-fig">
-      <figure class="fig-frame">
-        <button type="button" class="fig-btn" onclick="openLightboxByIdx(13)" aria-label="Mărește Figura 13">
-          <img src="figuri/fig6_audit_pista_sovietica_v2.png" alt="Planșă cu patru verificări: stenograma de la Malta, jurnalul Aboimov din 24 decembrie, intrările de cetățeni sovietici (30.879 în decembrie 1988, 67.530 în decembrie 1989) și județele de frontieră."/>
-        </button>
-        <figcaption>
-          <span><strong>Figura 13</strong> — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005).</span>
-          <span class="fig-btns">
-            <button type="button" class="fig-btn" onclick="openLightboxByIdx(13)">Mărește</button>
-            <a class="fig-btn" href="figuri/fig6_audit_pista_sovietica_v2.png" target="_blank" rel="noopener">PNG 300 DPI</a>
-          </span>
-        </figcaption>
-      </figure>
-    </div>
-    <div class="spread-copy">
-      <div class="hip-tldr">
-        <span class="hip-tldr-head">Pe scurt</span>
-        <p>Lipsa dovezilor pentru o înțelegere la Malta și refuzul sovietic de a interveni sunt cunoscute în literatură. Anexa verifică afirmațiile direct în documente. Sursele consultate nu conțin dovada unei operațiuni conduse de la Kremlin, dar nu exclud activități obișnuite de informații.</p>
-      </div>
-      <blockquote class="thesis-quote p3">
-        <span class="thesis-label">Ipoteză</span>
-        Documentele americane, sovietice și românești accesibile nu susțin o înțelegere privind România la Malta sau o intervenție sovietică în decembrie 1989.
-      </blockquote>
-      <ul class="finding-list">
-        <li><strong>Malta, 2–3 decembrie:</strong> în stenograma publicată (<a class="src-ext" href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB298/index.htm" target="_blank" rel="noopener">National Security Archive &#8599;</a>), numele lui Ceaușescu și Bucureștiul nu apar, iar România este menționată o singură dată. Un document paralel nepublicat ar putea schimba concluzia.</li>
-        <li><strong>București și Moscova, 22–24 decembrie:</strong> la TVR s-a anunțat un ajutor militar sovietic (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L4231" target="_blank" rel="noopener">OFF-2019, L4231 &#8599;</a>). La Moscova, adjunctul ministrului de externe I.P. Aboimov respinge la 24 decembrie ideea unei intervenții și notează că noua conducere română <em>„still lacks clear ideas”</em> (<a class="src-ext" href="https://nsarchive.gwu.edu/sites/default/files/2026-08/when_did_the_cold_war_end-_cwihp_bulletin_10.pdf" target="_blank" rel="noopener">CWIHP Bulletin 10 &#8599;</a>). Jurnalul nu este citat în rechizitoriu. Convorbirea generalului Gușă cu șeful Marelui Stat Major sovietic apare acolo, cu numele mascat (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L4261" target="_blank" rel="noopener">L4261 &#8599;</a>).</li>
-        <li><strong>Intrările de cetățeni sovietici:</strong> Raportul Senatului consemnează pentru decembrie o creștere de la <strong>30.879</strong> în 1988 la <strong>67.530</strong> în 1989, în timp ce totalul intrărilor de străini scade de la 300.879 la 231.967 (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part1.txt#L288" target="_blank" rel="noopener">Partea I, L288 &#8599;</a>). Unele rapoarte SRI menționează și ele turiști sovietici, între altele la Brașov (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/PRM-1989-sri-fond-11408-vol12-dss-1-21dec.txt#L861-L871" target="_blank" rel="noopener">Vol. 12, L861–871 &#8599;</a>). Creșterea este deci documentată.</li>
-        <li><strong>Cifre fără sursă primară:</strong> 10.000–20.000 de „posibili combatanţi” (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part3-timisoara.txt#L37" target="_blank" rel="noopener">Partea III, L37 &#8599;</a>) și circa 40.000 de „agenţi” (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-opinii-separate.txt#L1391" target="_blank" rel="noopener">Opinii separate, L1391 &#8599;</a>).</li>
-        <li><strong>Județele de frontieră:</strong> cele șapte județe au avut 3 morți, dar rezultatul nu este semnificativ după corecție și se confundă cu lipsa garnizoanelor (<a href="pilon1.html#hip-018">capitolul 8</a>).</li>
-      </ul>
-      <div class="refute-note">
-        <strong>Cum poate fi infirmată:</strong> prin documente despre o înțelegere privind România, prin ordine sovietice de intervenție sau prin registre de frontieră care arată rămânerea în țară a unor grupuri mari.
-      </div>
-    </div>
-  </div>
+  </details>
 </section>
 </main>
 
 <nav class="pager-band" aria-label="Navigare între capitole">
   <div class="pager-grid">
-    <a class="pager-link prev" href="bucuresti.html">
+    <a class="pager-link prev" href="pilon2.html">
       <span class="pager-dir">&#8592; Secțiunea anterioară</span>
-      <span class="pager-title">București și Ilfov</span>
-      <span class="pager-sub">Capitolul 10: dispozitiv, incidente, Televiziune</span>
+      <span class="pager-title">Partea a II-a. Explicații și evidențe oficiale</span>
+      <span class="pager-sub">Capitolele 7–9: Ipotezele IV–VI</span>
     </a>
     <a class="pager-link next" href="metodologie.html">
       <span class="pager-dir">Secțiunea următoare &#8594;</span>
       <span class="pager-title">Metodologie</span>
-      <span class="pager-sub">Corpus, statistică, limite și datele pe județe</span>
+      <span class="pager-sub">Capitolul 16 și datele pe județe</span>
     </a>
   </div>
 </nav>
@@ -328,18 +565,18 @@
 <footer>
   <div class="footer-row">
     <div>
-      <strong>Decembrie 1989 · Open Data</strong> — Working Paper v3.2 (decembrie 2026) ·
-      două părți și anexe · 42 de surse · 14 planșe · text și figuri CC BY 4.0, cod MIT; textele-sursă au regim propriu
+      <strong>Decembrie 1989 · Open Data</strong> — Working Paper v3.3 (decembrie 2026) ·
+      trei părți, unsprezece ipoteze și anexe · 43 de surse · 14 planșe · text și figuri CC BY 4.0, cod MIT; textele-sursă au regim propriu
     </div>
     <div>
       <a href="index.html">Acasă</a> &nbsp;·&nbsp;
-      <a href="pilon2.html">Partea I</a> &nbsp;·&nbsp;
-      <a href="pilon1.html">Partea a II-a</a> &nbsp;·&nbsp;
+      <a href="pilon1.html">Partea I · Violența</a> &nbsp;·&nbsp;
       <a href="bucuresti.html">București</a> &nbsp;·&nbsp;
-      <a href="pilon3.html">Muniție, energie și anexe</a> &nbsp;·&nbsp;
+      <a href="pilon2.html">Partea a II-a · Explicații</a> &nbsp;·&nbsp;
+      <a href="pilon3.html">Partea a III-a · Documente</a> &nbsp;·&nbsp;
       <a href="metodologie.html">Metodologie</a> &nbsp;·&nbsp;
-      <a href="anexe.html">Abrevieri și surse</a> &nbsp;·&nbsp;
-      <a href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">PDF v3.2 (32 p.)</a> &nbsp;·&nbsp;
+      <a href="anexe.html">Abrevieri, surse, erată</a> &nbsp;·&nbsp;
+      <a href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">PDF v3.3 (54 p.)</a> &nbsp;·&nbsp;
       <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank" rel="noopener">Zenodo DOI</a>
     </div>
   </div>
@@ -357,5 +594,19 @@
 </div>
 
 <script src="assets/site.js"></script>
+<script>
+/* Deschide detaliul din Anexa A către care trimite adresa. */
+function openHashDetails() {
+  const el = document.getElementById(location.hash.slice(1));
+  if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+}
+openHashDetails();
+window.addEventListener("hashchange", openHashDetails);
+/* După încărcarea fonturilor textul își schimbă înălțimea; poziția ancorei se reface. */
+window.addEventListener("load", () => document.fonts.ready.then(() => {
+  const el = document.getElementById(location.hash.slice(1));
+  if (el) el.scrollIntoView();
+}));
+</script>
 </body>
 </html>

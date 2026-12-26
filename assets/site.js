@@ -1,19 +1,19 @@
-/* Funcții comune și lightbox pentru cele 14 planșe — Atlas Decembrie 1989 (Working Paper v3.2) */
+/* Funcții comune și lightbox pentru cele 14 planșe — Atlas Decembrie 1989 (Working Paper v3.3) */
 const FIGURES = [
-  {src:"figuri/fig10_arbore_copiere_hip027.png", cap:"Figura 1 — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027)"},
-  {src:"figuri/fig7_audit_matematic_si_cedo_v2.png", cap:"Figura 2 — Bilanțurile oficiale, erorile de adunare și soluțiile de neurmărire penală (HIP-011 + HIP-013)"},
-  {src:"figuri/fig8_audit_nlp_terorist_20dec_v2.png", cap:"Figura 3 — Vocabularul teleconferinței și al cuvântării televizate din 20 decembrie și atestările anterioare ale termenului „terorist” (HIP-003)"},
-  {src:"figuri/fig11_selectie_biologica_hip022.png", cap:"Figura 4 — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitoriu și în Raportul Tismăneanu (HIP-022)"},
-  {src:"figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png", cap:"Figura 5 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)"},
-  {src:"figuri/fig3_doua_revolutii_decuplate_hip018.png", cap:"Figura 6A — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018)"},
-  {src:"figuri/fig1_harta_romania_hip016.png", cap:"Figura 6B — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016)"},
-  {src:"figuri/fig2_graf_motor_bistratificat_hip017.png", cap:"Figura 7 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)"},
-  {src:"figuri/fig9_anatomia_bucurestiului_480_hip020.png", cap:"Figura 8 — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020)"},
-  {src:"figuri/fig13_semnatura_balistica_hip029.png", cap:"Figura 9 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)"},
-  {src:"figuri/fig14_orbire_cibernetica_hip023.png", cap:"Figura 10 — Producția reală și cea raportată de energie, 4 decembrie 1989; în dreapta, controalele din Anexa A (HIP-023 + HIP-024)"},
-  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 11 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică și evaluare"},
-  {src:"figuri/fig12_asincronie_intuneric_hip028.png", cap:"Figura 12 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)"},
-  {src:"figuri/fig6_audit_pista_sovietica_v2.png", cap:"Figura 13 — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005)"}
+  {src:"figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png", cap:"Figura 1 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)"},
+  {src:"figuri/fig3_doua_revolutii_decuplate_hip018.png", cap:"Figura 2A — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018)"},
+  {src:"figuri/fig1_harta_romania_hip016.png", cap:"Figura 2B — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016)"},
+  {src:"figuri/fig2_graf_motor_bistratificat_hip017.png", cap:"Figura 3 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)"},
+  {src:"figuri/fig9_anatomia_bucurestiului_480_hip020.png", cap:"Figura 4 — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020)"},
+  {src:"figuri/fig6_audit_pista_sovietica_v2.png", cap:"Figura 5 — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005)"},
+  {src:"figuri/fig7_audit_matematic_si_cedo_v2.png", cap:"Figura 6 — Bilanțurile oficiale, erorile de adunare și soluțiile de neurmărire penală (HIP-011 + HIP-013)"},
+  {src:"figuri/fig8_audit_nlp_terorist_20dec_v2.png", cap:"Figura 7 — Vocabularul teleconferinței și al cuvântării televizate din 20 decembrie și atestările anterioare ale termenului „terorist” (HIP-003)"},
+  {src:"figuri/fig10_arbore_copiere_hip027.png", cap:"Figura 8 — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027)"},
+  {src:"figuri/fig11_selectie_biologica_hip022.png", cap:"Figura 9 — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitorii și în Raportul Tismăneanu (HIP-022)"},
+  {src:"figuri/fig12_asincronie_intuneric_hip028.png", cap:"Figura 10 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)"},
+  {src:"figuri/fig13_semnatura_balistica_hip029.png", cap:"Figura 11 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)"},
+  {src:"figuri/fig14_orbire_cibernetica_hip023.png", cap:"Figura 12 — Producția reală și cea raportată de energie, 4 decembrie 1989; în dreapta, controlul privind arhivele; notele de contraspionaj sunt discutate în Anexa A.6 (HIP-023 + HIP-024)"},
+  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 13 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică și evaluare"}
 ];
 
 let lbIdx = 0;
@@ -117,23 +117,25 @@ function openTab(id, btn) {
   if (btn) btn.classList.add("active");
 }
 
-/* Adresele de secțiuni din v3.1 care s-au mutat: trimite la locul actual. */
+/* Secțiunile mutate față de versiunile anterioare: trimite la locul actual.
+   O ancoră goală cu data-moved, păstrată pe pagina veche, are același efect. */
 const MOVED_SECTIONS = {
   "index.html": { "presa": "#citare" },
-  "pilon2.html": { "hip-012": "pilon3.html#hip-012" },
-  "pilon3.html": { "hip-027": "pilon2.html#hip-027", "hip-022": "pilon2.html#hip-022" },
+  "pilon2.html": { "hip-027": "pilon3.html#hip-027", "hip-022": "pilon3.html#hip-022" },
+  "pilon3.html": { "hip-012": "pilon2.html#hip-012" },
   "metodologie.html": {
     "corpus-viz": "#corpus", "contrib-sub": "#corpus", "metod-tabs": "#audit", "t-arch": "#audit",
     "t-sources": "#corpus", "t-stats": "#statistica", "t-filter5": "#audit"
   },
-  "anexe.html": { "anexa-a": "#anexa-d", "anexa-b": "#anexa-e", "anexa-c": "#resurse" }
+  "anexe.html": { "anexa-a": "#anexa-b" }
 };
 
 function followMovedSection() {
   const page = location.pathname.split("/").pop() || "index.html";
   const id = location.hash.slice(1);
-  const target = (MOVED_SECTIONS[page] || {})[id];
-  if (target && !document.getElementById(id)) location.replace(target);
+  const el = id ? document.getElementById(id) : null;
+  const target = el ? el.dataset.moved : (MOVED_SECTIONS[page] || {})[id];
+  if (target) location.replace(target);
 }
 followMovedSection();
 window.addEventListener("hashchange", followMovedSection);

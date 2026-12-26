@@ -2,8 +2,10 @@
 id: HIP-012
 titlu: "România în stenograma de la Malta (2–3 decembrie 1989) și replica despre „doctrina Brejnev” din 24 decembrie"
 data_formulare: 2026-12-20
-versiune: v3.2
-incadrare: "Anexa C, Figura 13"
+versiune: v3.3
+ipoteza: "Ipoteza IV. Sursele nu susțin o intervenție sovietică decisă dinainte."
+verdict: "Susținută în limitele corpusului. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza lui."
+incadrare: "capitolul 7, Figura 5, împreună cu HIP-005 și HIP-010"
 statut_constatare: "verificare lexicală într-un document publicat"
 statut_noutate: "cunoscut; aici verificat lexical"
 surse_implicate:
@@ -21,6 +23,8 @@ Nicolae Ceaușescu, în `20 decembrie 1989`, și generalul Ștefan Gușă, în d
 
 **Stenograma publicată nu conține o asemenea înțelegere.** Numele lui Ceaușescu și Bucureștiul nu apar, iar România este menționată o singură dată (`ARH-1989-nsarchive-malta-summit`, `L1591`). În acel pasaj, președintele Bush dă România drept exemplu de țară în care valorile occidentale nu înseamnă o intruziune a sistemului american.
 
+Documentele sovietice publicate în `1998` nu exclud alte niveluri de acțiune. Editorul lor american observă că scrisoarea lui Șevardnadze din `20 decembrie` nu exclude acțiuni ale unor eșaloane inferioare, de exemplu ale rezidenței KGB din București, și citează opinia istoricului R. Craig Nation că implicarea serviciilor de securitate sovietice în complot este „a distinct possibility” (`ARH-1998, L343–L357`), fără să o însușească: documentul arată, după el, că informațiile KGB nu ajungeau la vârf.
+
 **Cum poate fi infirmată:** printr-un document despre o înțelegere privind România, de exemplu o consemnare americană paralelă a unei discuții care lipsește din stenograma publicată.
 
 ## 2. Citate din surse
@@ -31,7 +35,7 @@ Nicolae Ceaușescu, în `20 decembrie 1989`, și generalul Ștefan Gușă, în d
   > *"soarta lui Ceauşescu, a fost hotărâtă de alţii, în altă parte judecat, …. omorârea lui s-a făcut de ai noştri , … cred că la Malta"*
 - Singura mențiune a României în stenogramă: `[ARH-1989-nsarchive-malta-summit | T0 | L1587–L1593]`
   > *"Bush: I do not think that we differ on this. We approve of self-determination and the debates that go along with it. I want you to interpret our approach in a positive light: Western values by no means signify the intrusion of our system on Romania, Czechoslovakia, or even the GDR. Gorbachev: That is very important for us."*
-- Panama și „Bush Doctrine” în discuțiile de la Malta: `[ARH-1989-nsarchive-malta-summit | T0 | L754–L835]`
+- Panama, apoi „Bush Doctrine”, în discuția despre sprijinul american acordat guvernului filipinez, la Malta: `[ARH-1989-nsarchive-malta-summit | T0 | L754–L835]`
   > *"There is another malignant issue in Latin America; I would say an open wound. I am speaking of Panama."*
   > *"Gorbachev: Some are beginning to speak about the “Bush Doctrine” that is replacing the “Brezhnev Doctrine.”"*
   > *"We stand for peaceful change; we do not want to interfere, and we are not interfering in the processes that are taking place. Let the people themselves decide their future, without external interference."*
@@ -42,11 +46,11 @@ Nicolae Ceaușescu, în `20 decembrie 1989`, și generalul Ștefan Gușă, în d
 
 ## 3. De la Malta la 24 decembrie: o asemănare de formulare
 
-- **`2–3 decembrie`:** la Malta se discută despre Panama, iar Gorbaciov spune că unii vorbesc despre o „doctrină Bush” care ar înlocui „doctrina Brejnev”.
+- **`2–3 decembrie`:** la Malta, în discuția despre sprijinul acordat de Statele Unite guvernului filipinez, Gorbaciov spune că unii vorbesc despre o „doctrină Bush” care ar înlocui „doctrina Brejnev” (`L802–L817`). Despre Panama se vorbește separat, în aceeași convorbire.
 - **`20 decembrie`:** Statele Unite intervin militar în Panama, la ora `01:00` pe coasta de est, adică `08:00` în România. În teleconferința din aceeași zi, Ceaușescu pune împreună Panama și Malta într-un „plan mai general”. Referirile lipsesc din cuvântarea televizată de la ora `19:00` (`HIP-003`).
 - **`24 decembrie`:** adjunctul ministrului de externe sovietic Aboimov îi spune ambasadorului american Jack Matlock că „doctrina Brejnev” le aparține acum americanilor, „ca dar”.
 
-Replica din `24 decembrie` seamănă cu formula folosită la Malta. Nu avem însă o dovadă că Aboimov o relua intenționat. Tema circula deja în discuțiile diplomatice, iar intervenția din Panama este o explicație suficientă. Versiunea anterioară prezenta legătura ca sigură; aici este numai o observație.
+Replica din `24 decembrie` seamănă cu formula folosită la Malta. Nu avem însă o dovadă că Aboimov o relua intenționat. Tema circula deja în discuțiile diplomatice, iar intervenția din Panama este o explicație suficientă. Versiunea anterioară prezenta legătura ca sigură; aici este numai o observație. **Rectificare în v3.3:** formula „doctrina Bush” apare în discuția despre Filipine, nu în cea despre Panama.
 
 ## 4. Limite
 

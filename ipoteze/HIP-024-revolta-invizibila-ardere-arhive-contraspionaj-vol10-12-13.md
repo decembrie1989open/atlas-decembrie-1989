@@ -1,9 +1,11 @@
 # HIP-024: Distrugerea arhivelor Securității și notele de contraspionaj din decembrie 1989 (`SRI Vol. 10`, `12` și `13`)
 
-- **Versiune:** v3.2
+- **Versiune:** v3.3
 - **Statut:** neconcludent (testul arhivelor); descriptiv (notele de contraspionaj și protestele locale)
 - **Statut față de literatură:** testul pe județe este cuantificat aici; noutatea celorlalte observații nu a fost verificată
-- **Locul în lucrare:** Anexa A; panoul din dreapta al Figurii 10
+- **Ipoteza:** XI. Conducerea primea date energetice false; asocierea dintre distrugerea arhivelor și violență nu a putut fi stabilită.
+- **Verdict:** Prima parte se întemeiază pe o singură sursă. A doua este neconcludentă: asocierea nu a fost detectată, dar nici exclusă.
+- **Locul în lucrare:** capitolul 14, panoul din dreapta al Figurii 12, împreună cu HIP-023; notele de contraspionaj, în Anexa A.6.
 - **Surse principale:** `PRM-1989-sri-fond-11408-vol12-dss-1-21dec`, `PRM-1989-sri-fond-11408-vol13`, `PRM-1989-sri-fond-11408-vol11` (`T1`), `PRM-1989-sri-fond-11408-vol10` (note ale Direcției a III-a, `1–17 decembrie 1989`, `T0`) și `date/dataset_42_judete_1989.csv`.
 
 Notele din `Vol. 12` și `13` sunt răspunsuri redactate în `1991` de structuri ale SRI. Autorii lor aveau interesul să prezinte favorabil activitatea fostei Securități.
@@ -67,14 +69,15 @@ Alte cetățenii apar în același volum de `14` ori (german), de câte `6` ori 
 
 ## 3. Verificări și limite
 
-- **Codificarea.** Gruparea celor opt județe amestecă situații diferite: ardere, distrugere la ordin și distrugere fără detalii. Există și cazuri rămase în afara grupului, precum Sibiul, unde arhiva a ars odată cu clădirea (`Vol. 13, L1106–1110`), și Sighetu Marmației, unde documentele au fost arse la pătrunderea unor grupuri în sediu (`Vol. 3, L6165–6170`).
+- **Codificarea.** Gruparea celor opt județe amestecă situații diferite: ardere, distrugere la ordin și distrugere fără detalii. Există și cazuri rămase în afara grupului, precum Sibiul, unde arhiva a ars odată cu clădirea (`Vol. 13, L1106–1109`), și Sighetu Marmației, unde documentele au fost arse la pătrunderea unor grupuri în sediu (`Vol. 3, L6165–6170`).
 - **Perioada.** `Vol. 10` se oprește la `17 decembrie`. El nu poate spune nimic despre zilele de după `22 decembrie`.
-- **Tăcerea surselor.** Lipsa unei mențiuni nu dovedește lipsa unei activități. Pista sovietică este discutată în Anexa C și în [HIP-005](HIP-005-anatomia-cifrelor-turisti-sovietici.md), [HIP-010](HIP-010-interventia-sovietica-si-contradictia-t0.md) și [HIP-012](HIP-012-mitul-malta-panama-doctrina-brejnev.md).
+- **Tăcerea surselor.** Lipsa unei mențiuni nu dovedește lipsa unei activități. Pista sovietică este discutată în capitolul 7, în Anexa A.6 și în [HIP-005](HIP-005-anatomia-cifrelor-turisti-sovietici.md), [HIP-010](HIP-010-interventia-sovietica-si-contradictia-t0.md) și [HIP-012](HIP-012-mitul-malta-panama-doctrina-brejnev.md).
 
 ---
 
 ## 4. Corecții față de v3.1
 
+- **În v3.3:** trimiterea pentru arhiva de la Sibiu este `Vol. 13, L1106–1109`.
 - Testul arhivelor nu mai este prezentat ca un control negativ reușit, ci ca neconcludent. Valorile `p` sunt cele din scriptul public (`0,4820` și `0,5672`).
 - Numai cinci dintre cele opt județe menționează arderea.
 - Una dintre cele trei apariții ale cuvântului „sovietic” aparține unui specialist est-german. A fost adăugat contextul: `124` din `455` de specialiști erau din URSS.

@@ -2,8 +2,11 @@
 id: HIP-016
 titlu: "Garnizoanele majore, ofițerii de Securitate și frontiera cu URSS: test pe 40 de județe al distribuției morților de după 22 decembrie 1989"
 statut: activă
-versiune: "v3.2"
-nivel_evidenta: "asociere statistică robustă pentru garnizoane; exploratoriu sau nesemnificativ pentru celelalte variabile"
+versiune: "v3.3"
+ipoteza: "Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane mari; între acestea nu s-a constatat o legătură cu efectivele Securității județene."
+verdict: "Asociere robustă la variantele de codificare încercate, pe o listă de garnizoane stabilită de autor; nu dovedește cauza."
+incadrare: "capitolul 4, Figura 2B, împreună cu HIP-018; Anexa A.2"
+nivel_evidenta: "asociere statistică robustă pentru garnizoanele majore; exploratoriu sau nesemnificativ pentru celelalte variabile"
 tip_corelatie: "cuantificat aici"
 data_formulare: "2026-12-21"
 surse_primare:
@@ -17,20 +20,22 @@ ipoteze_conexe: [HIP-005, HIP-010, HIP-017, HIP-018, HIP-019, HIP-024]
 
 # HIP-016 — Garnizoanele majore, ofițerii de Securitate și frontiera cu URSS (test pe 40 de județe)
 
-**Locul în lucrare (v3.2):** Partea a II-a, analiză exploratorie, capitolul 8; Figura 6B. Datele despre arhive sunt reluate în Anexa A, cele despre frontieră în Anexa C.
+**Locul în lucrare (v3.3):** Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane mari; între acestea nu s-a constatat o legătură cu efectivele Securității județene; capitolul 4, Figura 2B, împreună cu HIP-018; Anexa A.2.
+
+**Verdict:** Asociere robustă la variantele de codificare încercate, pe o listă de garnizoane stabilită de autor; nu dovedește cauza.
 
 ## 1. Enunțul ipotezei
 
 În cele `40` de județe din provincie au fost înregistrați după `22 decembrie 1989` `373` de morți și `976` de răniți, din totalul național de `853` de morți și `2.157` de răniți. Ipoteza este că distribuția morților este asociată cu garnizoanele majore mai strâns decât cu numărul ofițerilor de Securitate din județ.
 
-1. **Garnizoanele majore.** Cele `18` județe cu garnizoane majore concentrează `347` dintre cei `373` de morți (`93,0%`). Media este de `19,28` morți pe județ, față de `1,18` în celelalte `22` (`p_mean = 0,0001`; `p_rank = 0,0001`; `p = 0,0007` după corecția Holm). Este cel mai solid rezultat statistic al studiului. El arată o asociere, nu o cauză.
-2. **Armele distribuite civililor.** Cele patru județe codificate (Arad, Brașov, Brăila, Cluj/Turda) au în medie `33,50` de morți, față de `6,64` în rest (`p_rank = 0,0016`). Toate patru au însă garnizoane majore. Comparate numai cu celelalte garnizoane, diferența nu este semnificativă (`33,50` față de `15,21`; `p_rank = 0,083`).
-3. **Ofițerii de Securitate.** Pe toată provincia există o corelație moderată (`r = 0,313`; `ρ = 0,411`, `p = 0,0089`, exploratorie după corecție). Între cele `18` garnizoane ea dispare (`r = −0,005`; `ρ = −0,068`).
+1. **Garnizoanele majore.** Cele `18` județe cu garnizoane majore concentrează `347` dintre cei `373` de morți (`93,0%`). Media este de `19,28` morți pe județ, față de `1,18` în celelalte `22` (`p_mean = 0,0001`; `p_rank = 0,0001`; `p = 0,0007` după corecția Holm). Este cel mai solid rezultat statistic al studiului. El arată o asociere, nu o cauză. Lista garnizoanelor este stabilită de autor, după explorarea acelorași date.
+2. **Armele distribuite civililor.** Cele patru județe codificate (Arad, Brașov, Brăila, Cluj/Turda) au în medie `33,50` de morți, față de `6,64` în rest (`p_rank = 0,0016`). Toate patru au însă garnizoane majore. Comparate numai cu celelalte garnizoane majore, diferența nu este semnificativă (`33,50` față de `15,21`; `p_rank = 0,083`).
+3. **Ofițerii de Securitate.** Pe toată provincia există o corelație moderată (`r = 0,313`; `ρ = 0,411`, `p = 0,0089`, exploratorie după corecție). Între cele `18` garnizoane majore ea dispare (`r = −0,005`; `ρ = −0,068`); cu `18` cazuri, un efect moderat nu poate fi exclus.
 4. **Frontiera cu URSS.** Cele șapte județe (Maramureș, Suceava, Botoșani, Iași, Vaslui, Galați, Tulcea) au avut împreună `3` morți (`p_rank = 0,0285`), dar diferența nu este semnificativă după corecție (`p = 0,0856`). Șase dintre ele nu au garnizoane majore, așa că cele două efecte se confundă.
 
 **Ce nu arată testul.** Variabila „cadre DSS” cuprinde numai ofițerii teritoriali din `SRI Vol. 9`. Nu include Trupele de Securitate, USLA și Direcția a V-a. Rezultatul nu infirmă deci implicarea altor structuri ale Securității. Datele nu identifică autorii focurilor și nu exclud grupuri mici de trăgători.
 
-**Cum poate fi infirmată:** printr-un model cu efectivele reale ale MApN și populația urbană, în care asocierea cu garnizoanele dispare, sau printr-o listă de garnizoane întocmită independent care dă alt rezultat.
+**Cum poate fi infirmată:** printr-un model cu efectivele reale ale MApN și populația urbană, în care asocierea cu garnizoanele majore dispare, sau printr-o listă de garnizoane majore întocmită independent care dă alt rezultat.
 
 ---
 
@@ -41,7 +46,7 @@ ipoteze_conexe: [HIP-005, HIP-010, HIP-017, HIP-018, HIP-019, HIP-024]
   > *"După data de 22 decembrie 1989, au decedat 853 de persoane. [...] Din total, 2157 au fost rănite după data de 22 decembrie 1989. Situaţia pe judeţele ţării, ulterior datei de 22 decembrie 1989, se prezintă astfel: jud. Alba – 11 decedaţi, 22 răniţi; jud. Arad – 19 decedaţi, 35 răniţi [...] jud. Brăila – 35 decedaţi, 81 răniţi; jud. Braşov – 68 decedaţi, 147 răniţi; Bucureşti – 409 decedaţi, 1079 răniţi; jud. Buzău – 26 decedaţi, 57 răniţi [...] jud. Galaţi – 2 decedaţi, 2 răniţi [...] jud. Iaşi – 1 decedat, 1 rănit; Ilfov – 71 decedaţi, 102 răniţi [...] jud. Prahova - 1 rănit; jud. Sibiu – 86 decedaţi, 241 răniţi; jud. Timiş – 19 decedaţi, 79 răniţi"*
 - **Efectivele DSS:** `5.438` de cadre în cele `41` de structuri teritoriale (`Vol. 9`, p. 4) și `16` cadre decedate, niciunul în Moldova (`Vol. 9`, p. 5). Tabelele au fost verificate vizual pe imaginile scanate. Prelucrarea se află în [analyze_macro_hypotheses.py](../scripturi/analyze_macro_hypotheses.py).
 
-![Figura 6B — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016)](../figuri/fig1_harta_romania_hip016.png)
+![Figura 2B — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016)](../figuri/fig1_harta_romania_hip016.png)
 
 ### B. Comparația pe grupuri de județe (`N = 40`)
 
@@ -49,7 +54,7 @@ ipoteze_conexe: [HIP-005, HIP-010, HIP-017, HIP-018, HIP-019, HIP-024]
 |---|---:|---:|---:|---:|---:|---|
 | **Garnizoane majore MApN** | 18 | 2.859 | 347 (`93,0%`) | 19,28 | 12,14 | `p_mean = 0,0001`, `p_rank = 0,0001` |
 | Fără garnizoane majore | 22 | 2.009 | 26 (`7,0%`) | 1,18 | 1,29 | referință |
-| **Arme distribuite civililor** (AR, BV, BR, CJ/Turda) | 4 | 658 | 134 | 33,50 | 20,36 | `p_mean = 0,0110`, `p_rank = 0,0016`; între garnizoane `0,083` |
+| **Arme distribuite civililor** (AR, BV, BR, CJ/Turda) | 4 | 658 | 134 | 33,50 | 20,36 | `p_mean = 0,0110`, `p_rank = 0,0016`; între garnizoane majore `0,083` |
 | **Frontiera cu URSS** (MM, SV, BT, IS, VS, GL, TL) | 7 | 811 | 3 | 0,43 | 0,37 | `p_mean = 0,1069`, `p_rank = 0,0285`; după corecție `0,0856` |
 | **Moldova istorică** (SV, BT, IS, NT, BC, VS, VN, GL) | 8 | 934 | 6 | 0,75 | 0,64 | `p_rank = 0,0576` |
 | **Transilvania** | 11 | 1.394 | 190 | 17,27 | 13,63 | descriptiv |
@@ -65,15 +70,15 @@ Opt județe au raportat distrugerea unor documente în jurul zilei de `22 decemb
 1. **Sursele.** Bilanțul victimelor provine din rechizitoriul din `2019` (`T3`), iar efectivele DSS din documente ale SRI (`T1`). Rechizitoriul este un act de acuzare, nu o hotărâre judecătorească.
 2. **Variabile care lipsesc.** Populația urbană și efectivele militare nu sunt încă incluse în model. Lista garnizoanelor majore este stabilită de autor.
 3. **Garnizoane cu puține victime.** Patru dintre cele `18` județe cu garnizoane majore au avut cel mult un mort (Prahova `0`, Bacău `0`, Bihor `1`, Iași `1`). Prezența unei garnizoane nu este deci suficientă pentru un bilanț ridicat. Condițiile locale sunt discutate în [HIP-019](HIP-019-anatomia-pacii-perechi-oglinda-4-comutatoare.md).
-4. **Stabilitatea rezultatului.** Asocierea cu garnizoanele se menține în toate cele cinci variante de codificare (`p_rank ≤ 0,0001`). Capitala este analizată separat, în [HIP-020](HIP-020-anatomia-bucurestiului-480-morti.md), pentru că o singură valoare extremă ar domina corelațiile.
-5. **Frontiera de est.** Datele nu susțin o acțiune la frontiera cu URSS, dar efectul nu poate fi separat de lipsa garnizoanelor. Vezi [HIP-005](HIP-005-anatomia-cifrelor-turisti-sovietici.md) și [HIP-010](HIP-010-interventia-sovietica-si-contradictia-t0.md).
+4. **Stabilitatea rezultatului.** Asocierea cu garnizoanele majore se menține în toate cele cinci variante de codificare (`p_rank ≤ 0,0001`). Capitala este analizată separat, în [HIP-020](HIP-020-anatomia-bucurestiului-480-morti.md), pentru că o singură valoare extremă ar domina corelațiile.
+5. **Frontiera de est.** Datele nu susțin o acțiune la frontiera cu URSS, dar efectul nu poate fi separat de lipsa garnizoanelor majore. Vezi [HIP-005](HIP-005-anatomia-cifrelor-turisti-sovietici.md) și [HIP-010](HIP-010-interventia-sovietica-si-contradictia-t0.md).
 6. **Statut față de literatură.** Faptul că cei mai mulți morți sunt după `22 decembrie` este cunoscut. Concentrarea lor în județele cu garnizoane majore este cuantificată aici.
 
 ---
 
 ## 4. Verificări viitoare
 1. Un model cu efectivele MApN din decembrie 1989, unitățile antiaeriene și populația urbană a fiecărui județ.
-2. O listă a garnizoanelor întocmită independent, de cineva care nu cunoaște bilanțul.
+2. O listă a garnizoanelor majore întocmită independent, de cineva care nu cunoaște bilanțul.
 3. Date despre Trupele de Securitate, USLA și unitățile centrale ale DSS (`5.966` de cadre la București), absente din testul județean.
 
 ---
@@ -82,5 +87,5 @@ Opt județe au raportat distrugerea unor documente în jurul zilei de `22 decemb
 - Efectivele DSS nu mai sunt prezentate ca infirmare a tezei despre Securitate.
 - Armele la civili și frontiera cu URSS nu mai sunt prezentate ca efecte de sine stătătoare.
 - Distrugerea arhivelor trece de la „fără corelație” la „neconcludent”. Afirmația că niciunul dintre primele șase județe după numărul de morți nu a distrus arhive a fost retrasă: Aradul, inclus în grup, are `19` morți, la fel ca Timișul. A fost retrasă și afirmația că la Sălaj ar fi fost ars un dosar; sursa scrie numai „distruse”.
-- Totalurile cadrelor DSS pe grupuri au fost refăcute după setul de date: `2.859` (garnizoane), `2.009` (celelalte județe) și `813` (distrugerea arhivelor), în loc de `2.863`, `2.005` și `805`.
+- Totalurile cadrelor DSS pe grupuri au fost refăcute după setul de date: `2.859` (garnizoane majore), `2.009` (celelalte județe) și `813` (distrugerea arhivelor), în loc de `2.863`, `2.005` și `805`.
 - Au fost eliminate comparația dintre șase și patru județe alese după cunoașterea bilanțului și ponderea populației Moldovei, care nu avea sursă în corpus.

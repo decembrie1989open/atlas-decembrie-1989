@@ -3,17 +3,28 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Decembrie 1989 în sursele oficiale — Atlas Decembrie 1989, Working Paper v3.2</title>
-<meta name="description" content="Auditul documentelor oficiale despre Decembrie 1989 și o analiză exploratorie a violenței de după 22 decembrie, pe date județene. 42 de surse, 1.200.138 de cuvinte, date și cod deschise."/>
+<title>Decembrie 1989 în sursele oficiale — Atlas Decembrie 1989, Working Paper v3.3</title>
+<meta name="description" content="Unsprezece ipoteze despre violența de după 22 decembrie 1989 și despre documentele oficiale care o descriu, fiecare cu verdictul, proba decisivă și condiția de infirmare. 43 de surse, 1.400.902 de cuvinte, date și cod deschise."/>
 <meta name="author" content="Decembrie 1989 · Open Data"/>
-<meta property="og:title" content="Decembrie 1989 în sursele oficiale — Atlas Decembrie 1989, Working Paper v3.2"/>
-<meta property="og:description" content="Auditul documentelor oficiale despre Decembrie 1989 și o analiză exploratorie a violenței de după 22 decembrie, pe date județene. 42 de surse, 1.200.138 de cuvinte, date și cod deschise."/>
+<meta property="og:title" content="Decembrie 1989 în sursele oficiale — Atlas Decembrie 1989, Working Paper v3.3"/>
+<meta property="og:description" content="Unsprezece ipoteze despre violența de după 22 decembrie 1989 și despre documentele oficiale care o descriu, fiecare cu verdictul, proba decisivă și condiția de infirmare. 43 de surse, 1.400.902 de cuvinte, date și cod deschise."/>
 <meta property="og:image" content="https://decembrie1989open.github.io/atlas-decembrie-1989/figuri/fig1_harta_romania_hip016.png"/>
 <meta property="og:type" content="article"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="assets/site.css"/>
+<style>
+.annex { margin: 18px 0 0; background: var(--white); border: 1px solid var(--rule); }
+.annex > summary { padding: 12px 16px; font-size: 13.6px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.annex > summary:focus-visible { outline: 2px solid var(--oxford); outline-offset: 2px; }
+.annex[open] > summary { border-bottom: 1px solid var(--rule); }
+.annex-body { padding: 14px 16px 16px; }
+.annex-body p { margin: 0 0 11px; font-size: 13.8px; line-height: 1.6; color: var(--ink-2); max-width: 100ch; }
+.annex-body p strong { color: var(--ink); font-weight: 600; }
+.annex-body .table-card { margin: 0 0 14px; }
+.annex-body a:not([class]), .data-grid a:not([class]), .m-card a:not([class]), .refute-note a:not([class]), .table-note a:not([class]), .tldr-foot a:not([class]) { color: var(--link, #1C3557); text-decoration: underline; text-underline-offset: 2px; }
+</style>
 </head>
 <body>
 <div id="progress-bar"></div>
@@ -22,19 +33,19 @@
   <div class="nav-wrap">
     <a class="brand" href="index.html">
       <span class="brand-title">Atlas Decembrie 1989</span>
-      <span class="brand-ver">Working Paper v3.2</span>
+      <span class="brand-ver">Working Paper v3.3</span>
     </a>
     <div class="nav-links">
       <a href="index.html" class="active" aria-current="page">Acasă</a>
-      <a href="pilon2.html" class="p2-nav">Partea I</a>
-      <a href="pilon1.html">Partea a II-a</a>
+      <a href="pilon1.html">Partea I · Violența</a>
       <a href="bucuresti.html">București</a>
-      <a href="pilon3.html" class="p3-nav">Muniție, energie și anexe</a>
+      <a href="pilon2.html" class="p2-nav">Partea a II-a · Explicații</a>
+      <a href="pilon3.html" class="p3-nav">Partea a III-a · Documente</a>
       <a href="metodologie.html" class="ox-nav">Metodologie</a>
-      <a href="anexe.html" class="ox-nav">Abrevieri și surse</a>
+      <a href="anexe.html" class="ox-nav">Abrevieri, surse, erată</a>
       <a class="nav-cta" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        PDF v3.2 (32 p.)
+        PDF v3.3 (54 p.)
       </a>
     </div>
   </div>
@@ -53,61 +64,63 @@
       </div>
       <h1 class="serif">Decembrie 1989 în sursele oficiale: auditul documentelor și geografia violenței după 22 decembrie</h1>
       <p class="hero-lead">
-        Cât de solide și de independente sunt documentele oficiale despre Decembrie 1989? Ce se poate spune, pornind de la ele, despre locurile în care s-a murit? Studiul verifică <strong>42 de surse publice</strong> (1.200.138 de cuvinte, 74,2% din afara Fondului SRI) și explorează datele pe județe. Autorul nu este istoric, iar lucrarea nu a trecut prin evaluare colegială.
+        După plecarea lui Nicolae Ceaușescu, între 22 și 27 decembrie 1989, au murit 853 de persoane potrivit rechizitoriului din 2019, singurul cu un bilanț public complet pe județe, de peste cinci ori mai multe decât în zilele de protest dinainte. Studiul examinează condițiile în care orașe comparabile au avut în acest interval bilanțuri foarte diferite și măsura în care documentele oficiale din care sunt cunoscute aceste condiții se confirmă independent. Rezultatele sunt formulate ca unsprezece ipoteze, fiecare cu verdictul ei.
       </p>
       <div class="hip-tldr">
-        <span class="hip-tldr-head">Versiunea 3.2</span>
-        <p>Această versiune corectează mai multe erori din v3.1, inclusiv afirmații fără acoperire în surse, și separă constatările robuste de cele exploratorii. Toate schimbările sunt enumerate în <a href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/working-paper/atlas-decembrie-1989-working-paper-v3.md#anexa-f--erată-ce-s-a-schimbat-față-de-v31" target="_blank" rel="noopener">erata din Anexa F &#8599;</a>.</p>
+        <span class="hip-tldr-head">Versiunea 3.3</span>
+        <p>Versiunea 3.3 reorganizează lucrarea în jurul a unsprezece ipoteze, include rechizitoriul din 29 iulie 2022, folosește ca surse complementare ordonanța parchetului militar din 2010, încheierea Înaltei Curți din 14 iunie 2024 și piese din dosar și corectează bilanțul incidentului din noaptea de 26 spre 27 decembrie de la Brăila (<a href="metodologie.html#corpus">capitolul 16</a> și <a href="anexe.html#anexa-d">Anexa D</a>).</p>
       </div>
       <div class="pillar-preview pillar-preview-4">
-        <a class="pp-col p2" href="pilon2.html">
-          <strong>Partea I · Auditul surselor &#8594;</strong>
-          Texte comune, erori de adunare, cuvântul „terorist”, actorii numiți.
-        </a>
         <a class="pp-col" href="pilon1.html">
-          <strong>Partea a II-a · După 22 decembrie &#8594;</strong>
-          Orașe vecine, garnizoane, comunicații. Analiză exploratorie.
+          <strong>Partea I. Violența după 22 decembrie &#8594;</strong>
+          Ipotezele I–III: condițiile locale, garnizoanele majore, comunicațiile și alarmele.
         </a>
         <a class="pp-col pbuc" href="bucuresti.html">
-          <strong>București și Ilfov &#8594;</strong>
-          480 de decese, 31 de obiective militare, răniții de la Televiziune.
+          <strong>București &#8594;</strong>
+          Studiu de caz pentru Ipotezele I, III și X.
+        </a>
+        <a class="pp-col p2" href="pilon2.html">
+          <strong>Partea a II-a. Explicații și evidențe oficiale &#8594;</strong>
+          Ipotezele IV–VI: intervenția sovietică, bilanțurile și anchetele, termenul „terorist”.
         </a>
         <a class="pp-col p3" href="pilon3.html">
-          <strong>Muniție, energie și anexe &#8594;</strong>
-          Muniția, notele energetice, arhivele, primele focuri, pista sovietică.
+          <strong>Partea a III-a. Documentele și limitele lor &#8594;</strong>
+          Ipotezele VII–XI: filiația textelor, mențiunile nominale, primele focuri, muniția, energia și arhivele.
         </a>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Descarcă lucrarea (PDF, 32 p.)
+          Descarcă lucrarea (PDF, 54 p.)
         </a>
         <a class="btn" href="metodologie.html">Metodologie</a>
-        <a class="btn" href="anexe.html">Abrevieri și surse</a>
+        <a class="btn" href="anexe.html">Abrevieri, surse, erată</a>
+        <a class="btn" href="#ipoteze">Cele unsprezece ipoteze &#8595;</a>
+        <a class="btn" href="#concluzii">Concluzii &#8595;</a>
         <a class="btn" href="#cuprins">Cuprins &#8595;</a>
       </div>
     </div>
 
     <div class="hero-plate">
       <button type="button" class="fig-btn" onclick="openLightboxByIdx(heroPlateIdx)" aria-label="Mărește figura afișată">
-        <img id="hero-plate-img" src="figuri/fig10_arbore_copiere_hip027.png" alt="Figura 1 — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027)"/>
+        <img id="hero-plate-img" src="figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png" alt="Figura 1 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)"/>
       </button>
       <div class="plate-controls">
         <div class="plate-tabs" role="group" aria-label="Alege figura">
-          <button type="button" class="plate-tab active" aria-pressed="true" onclick="setHeroPlate(0, this)">1 · Texte comune</button>
-          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(1, this)">2 · Bilanțuri</button>
-          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(2, this)">3 · Vocabular</button>
-          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(3, this)">4 · Actori</button>
-          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(4, this)">5 · Orașe</button>
-          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(5, this)">6A · Faze</button>
-          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(6, this)">6B · Harta</button>
-          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(7, this)">7 · Comunicații</button>
-          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(8, this)">8 · București</button>
-          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(9, this)">9 · Muniție</button>
-          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(10, this)">10 · Energie</button>
-          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(11, this)">11 · Metodologie</button>
-          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(12, this)">12 · Cronologie</button>
-          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(13, this)">13 · Pista sovietică</button>
+          <button type="button" class="plate-tab active" aria-pressed="true" onclick="setHeroPlate(0, this)">1 · Orașe</button>
+          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(1, this)">2A · Faze</button>
+          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(2, this)">2B · Harta</button>
+          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(3, this)">3 · Comunicații</button>
+          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(4, this)">4 · București</button>
+          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(5, this)">5 · Pista sovietică</button>
+          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(6, this)">6 · Bilanțuri</button>
+          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(7, this)">7 · Vocabular</button>
+          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(8, this)">8 · Texte comune</button>
+          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(9, this)">9 · Actori</button>
+          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(10, this)">10 · Cronologie</button>
+          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(11, this)">11 · Muniție</button>
+          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(12, this)">12 · Energie</button>
+          <button type="button" class="plate-tab" aria-pressed="false" onclick="setHeroPlate(13, this)">13 · Metodologie</button>
         </div>
         <button type="button" class="plate-zoom" onclick="openLightboxByIdx(heroPlateIdx)">
           <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
@@ -120,24 +133,24 @@
 <div class="ledger-band">
   <div class="ledger-grid">
     <div class="ledger-cell">
-      <div class="ledger-val">1.200.138</div>
-      <div class="ledger-label">de cuvinte din <strong>42 de surse</strong>: 33 de texte incluse, 9 indicate prin link</div>
-    </div>
-    <div class="ledger-cell">
-      <div class="ledger-val" style="color:var(--petrol);">2.451</div>
-      <div class="ledger-label">de cuvinte în <strong>pasaje identice</strong> în Raportul Senatului și în rechizitoriul din 2019</div>
-    </div>
-    <div class="ledger-cell">
-      <div class="ledger-val forest">0</div>
-      <div class="ledger-label">apariții ale cuvântului <strong>„terorist”</strong> în textul publicat al teleconferinței din 20 decembrie</div>
-    </div>
-    <div class="ledger-cell">
       <div class="ledger-val accent">93,0%</div>
-      <div class="ledger-label">dintre morții din provincie, după 22 decembrie, în cele <strong>18 județe cu garnizoane majore</strong></div>
+      <div class="ledger-label">dintre morții de după 22 decembrie din provincie, înregistrați în cele <strong>18 județe cu garnizoane majore</strong></div>
     </div>
     <div class="ledger-cell">
       <div class="ledger-val accent">480 din 853</div>
-      <div class="ledger-label">de morți de după 22 decembrie sunt în <strong>București și Ilfov</strong></div>
+      <div class="ledger-label">de morți de după 22 decembrie, înregistrați în <strong>București și Ilfov</strong></div>
+    </div>
+    <div class="ledger-cell">
+      <div class="ledger-val">1.400.902</div>
+      <div class="ledger-label">de cuvinte din <strong>43 de surse</strong>: 33 de texte incluse, 10 indicate prin link</div>
+    </div>
+    <div class="ledger-cell">
+      <div class="ledger-val" style="color:var(--petrol);">2.451</div>
+      <div class="ledger-label">de cuvinte în <strong>pasaje identice</strong> în Raportul Senatului și în rechizitoriul din 2019, dintre care 1.260 de proză proprie, fără trimitere; 1.159 dintre ele se păstrează în 2022</div>
+    </div>
+    <div class="ledger-cell">
+      <div class="ledger-val forest">0</div>
+      <div class="ledger-label">atestări ale termenului <strong>„terorist”</strong> în textul publicat al teleconferinței din 20 decembrie</div>
     </div>
   </div>
 </div>
@@ -146,59 +159,252 @@
     <div class="tldr-head">
       <div>
         <div class="kicker" style="margin-bottom:2px;">Sinteza studiului</div>
-        <h2>Două părți cu statut diferit</h2>
+        <h2>Rezultatele, pe grupe de ipoteze</h2>
       </div>
-      <a class="band-link" href="#cuprins">Cuprins &#8595;</a>
+      <a class="band-link" href="#ipoteze">Tabelul ipotezelor &#8595;</a>
     </div>
-    <p class="tldr-lead">
-      Între 22 și 27 decembrie 1989, după plecarea lui Nicolae Ceaușescu, au murit <strong>853 de persoane</strong> și au fost rănite <strong>2.157</strong>, potrivit rechizitoriului din 2019 (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2552-L2555" target="_blank" rel="noopener">L2552 &#8599;</a>). Sunt de peste cinci ori mai mulți morți decât în zilele 16–21 decembrie. Prima parte verifică documentele oficiale; a doua explorează, pe date județene, violența de după 22 decembrie.
-    </p>
     <div class="tldr-grid">
       <div class="tldr-step s1">
-        <span class="tldr-num">Partea I · Capitolele 3–6</span>
-        <h3>Auditul surselor</h3>
-        <p>Raportul Senatului și rechizitoriul din 2019 nu sunt surse independente: au în comun <strong>2.451 de cuvinte</strong> în pasaje identice și aceeași ordine neobișnuită a orașelor. Documentele oficiale conțin erori de adunare care se pot verifica direct. Textul publicat al teleconferinței din 20 decembrie nu conține cuvântul „terorist”, deși rechizitoriul afirmă contrariul.</p>
-        <a class="tldr-jump" href="pilon2.html">Deschide Partea I &#8594;</a>
-      </div>
-      <div class="tldr-step s2">
-        <span class="tldr-num">Partea a II-a · Capitolele 7–9</span>
+        <span class="tldr-num">Partea I · Ipotezele I–III</span>
         <h3>Violența după 22 decembrie</h3>
-        <p><strong>93,0%</strong> dintre morții din provincie se află în cele 18 județe cu garnizoane majore, asociere care rezistă corecției pentru teste multiple. Distribuirea de arme către civili este asociată cu mai multe victime la nivelul provinciei, dar nu și atunci când comparăm numai județele cu garnizoane majore.</p>
-        <a class="tldr-jump" href="pilon1.html">Deschide Partea a II-a &#8594;</a>
+        <p>Cele 18 județe cu garnizoane majore concentrează 93,0% dintre morții din provincie, asociere care rezistă corecției pentru teste multiple, dar nu dovedește o cauză; între aceste județe nu s-a constatat o legătură cu efectivele Securității județene (II). Prezența garnizoanei nu este suficientă: în patru dintre aceste județe a murit cel mult o persoană. Compararea a trei perechi de orașe indică patru condiții locale care explică în parte diferențele de bilanț: comanda unică, civilii neînarmați, evidența cadrelor Securității și verificarea reciprocă între unități. Documentele nu le atestă pe toate patru în niciunul dintre orașele cu bilanț redus (I, exploratorie; Turda nu se explică complet). Lipsa legăturilor dintre unități și alarmele neverificate oferă un mecanism plauzibil al transformării unor incidente izolate în lupte; originea semnalelor radar nu este stabilită (III).</p>
+        <a class="tldr-jump" href="pilon1.html">Deschide Partea I &#8594;</a>
       </div>
       <div class="tldr-step s3">
-        <span class="tldr-num">Partea a II-a · Capitolul 10</span>
-        <h3>București și Ilfov</h3>
-        <p>Aici sunt <strong>480 dintre cei 853 de morți</strong>. O mare parte a victimelor documentate provine din incidente între unități care nu se recunoșteau, la sediul MApN și la Otopeni. Alte cazuri rămân neexplicate. La Televiziune, numărul răniților scăzuse puternic încă din 24 decembrie.</p>
+        <span class="tldr-num">Partea I · Capitolul 6</span>
+        <h3>București</h3>
+        <p>În București, unde locul este cunoscut pentru circa 85% dintre decese, incidentele cu ambele părți identificate explică numai o mică parte dintre ele.</p>
         <a class="tldr-jump" href="bucuresti.html">Deschide București &#8594;</a>
       </div>
+      <div class="tldr-step s2">
+        <span class="tldr-num">Partea a II-a · Ipotezele IV–VI</span>
+        <h3>Explicații și evidențe oficiale</h3>
+        <p>Sursele consultate nu susțin o intervenție sovietică decisă dinainte (IV). Mai multe bilanțuri oficiale conțin totaluri care nu concordă cu componentele lor sau cifre atribuite altui obiect, iar anchetele au fost afectate de lipsa de independență a procurorilor militari (V). Textul publicat al teleconferinței din 20 decembrie nu atestă termenul „terorist”, pe care ambele rechizitorii îl plasează acolo; constatarea rămâne condiționată de volumul XII al dosarului (VI).</p>
+        <a class="tldr-jump" href="pilon2.html">Deschide Partea a II-a &#8594;</a>
+      </div>
       <div class="tldr-step s4">
-        <span class="tldr-num">Capitolele 11–12 · Anexele A–C</span>
-        <h3>Muniție, energie și anexe</h3>
-        <p>Rechizitoriul estimează circa <strong>12,6 milioane de cartușe</strong> trase, cifră care nu poate arăta singură dacă au existat atacatori. Anexele tratează distrugerea arhivelor (rezultat neconcludent), cronologia primelor focuri (descriptivă) și pista sovietică.</p>
-        <a class="tldr-jump" href="pilon3.html">Deschide muniția, energia și anexele &#8594;</a>
+        <span class="tldr-num">Partea a III-a · Ipotezele VII–XI</span>
+        <h3>Documentele și limitele lor</h3>
+        <p>Raportul Senatului și rechizitoriul din 2019 au în comun 2.451 de cuvinte în pasaje identice, provenite unul din celălalt sau dintr-un izvor comun; în aceste pasaje, acordul lor are valoarea unei singure mărturii (VII). Rechizitoriile concentrează mențiunile nominale asupra celor trei inculpați (VIII). În orașele cu debut datat, focul a început decalat și, cu o excepție, după apus (IX, descriptivă). Consumul de circa 12,6 milioane de cartușe este descris de documentele militare drept excesiv și în mare măsură necontrolat, fără să dovedească absența atacatorilor (X). O notă a Securității economice arată că o parte a conducerii primea date energetice false, iar asocierea dintre distrugerea arhivelor și violență nu a putut fi stabilită (XI).</p>
+        <a class="tldr-jump" href="pilon3.html">Deschide Partea a III-a &#8594;</a>
       </div>
     </div>
-    <div class="tldr-foot"><strong>Ce nu arată studiul:</strong> nu stabilește vinovății și nu exclude existența unor trăgători organizați. Efectivele județene ale Securității folosite aici cuprind numai ofițeri teritoriali, nu Trupele de Securitate, USLA sau Direcția a V-a.</div>
+    <div class="tldr-foot"><strong>Întinderea concluziilor.</strong> Datele privesc condițiile de amplificare a violenței și nu identifică autorii focurilor neelucidate. Rechizitoriul din 2022 atribuie violența unei induceri în eroare exercitate de noua conducere; probele prezentate susțin existența panicii și a focului fratricid mai bine decât intenția de a le produce.</div>
   </div>
 </section>
 
 <div class="note-band">
   <div class="note-grid">
     <div class="note-col">
-      <h3>Statutul rechizitoriului</h3>
-      <p>Folosim rechizitoriul nr. 11/P/2014, din aprilie 2019. El este actul de acuzare al procurorului, nu o hotărâre. Cauza a fost restituită definitiv la parchet în noiembrie 2021, iar noul rechizitoriu, din 29 iulie 2022, a fost restituit definitiv la 20 septembrie 2024. <strong>Nu există o hotărâre pe fond.</strong> Persoanele acuzate beneficiază de prezumția de nevinovăție.</p>
+      <h3>Statutul rechizitoriilor</h3>
+      <p>În dosarul nr. 11/P/2014, Secția Parchetelor Militare a întocmit două rechizitorii. Niciuna dintre cele două versiuni nu a fost confirmată pe fond, iar afirmațiile lor sunt redate ca susțineri ale acuzării. Inculpații sunt aceiași: Ion Iliescu, decedat la 5 august 2025, Gelu Voican Voiculescu și generalul Iosif Rus. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.</p>
     </div>
     <div class="note-col">
-      <h3>Robust și exploratoriu</h3>
-      <p>„Robust” înseamnă că asocierea rezistă corecției Holm–Bonferroni pentru cele șapte teste principale; nu înseamnă cauzalitate. Constatările din Partea I se verifică direct în texte. Restul analizei este <strong>exploratoriu</strong>. Fiecare capitol spune ce probă l-ar infirma.</p>
+      <h3>Statutul lucrării</h3>
+      <p>Studiul este publicat ca <em>working paper</em>, înainte de <em>peer review</em>. Observațiile și corecturile specialiștilor sunt binevenite și vor fi avute în vedere în versiunile următoare.</p>
     </div>
     <div class="note-col">
       <h3>Folosirea inteligenței artificiale</h3>
-      <p>Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj, folosite pentru căutare, formularea ipotezelor, cod, redactare și revizie. <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/audit_corpus.py" target="_blank" rel="noopener">audit_corpus.py &#8599;</a> verifică numai că textul citat există în sursă, nu și că este interpretat corect. Detalii în <a href="metodologie.html">metodologie</a>.</p>
+      <p>Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5.6 (Anthropic) și Gemini 4 Carbon (Google), cu nivelul de efort setat pe „extra”. Acestea au fost folosite pentru căutarea în corpus, formularea ipotezelor, scrierea codului, redactare și revizie. Autorul a ales întrebările, a decis ce se păstrează și a verificat vizual tabelele esențiale din Vol. 9. Citatele și cifrele sunt verificate cu scripturile publice, nu preluate din memoria modelului.</p>
+      <p style="margin-top:8px;"><a href="metodologie.html#ai">Metodologie</a></p>
     </div>
   </div>
 </div>
+<section id="ipoteze" class="band">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Capitolul 1</div>
+      <h2 class="serif">Cele unsprezece ipoteze</h2>
+    </div>
+    <a class="band-link" href="metodologie.html#statistica">Testele statistice &#8594;</a>
+  </div>
+  <div class="table-card">
+    <div class="table-scroll full" tabindex="0" role="region" aria-label="Cele unsprezece ipoteze, verdictul și capitolul fiecăreia">
+      <table class="data-grid stats">
+        <thead><tr><th scope="col" style="cursor:default;">Nr.</th><th scope="col" style="cursor:default;">Ipoteza</th><th scope="col" style="cursor:default;">Verdict</th><th scope="col" style="cursor:default;">Capitol</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="pilon1.html#ipoteza-1">I</a></th><td>Diferențele de bilanț dintre orașe vecine, după 22 decembrie, se explică în parte prin patru condiții locale: comandă unică, civili neînarmați, evidența cadrelor Securității, verificarea reciprocă</td><td>Exploratorie; Turda nu se explică complet</td><td><a href="pilon1.html#ipoteza-1">3</a>, <a href="bucuresti.html#focare">6</a></td></tr>
+          <tr><th scope="row"><a href="pilon1.html#ipoteza-2">II</a></th><td>Violența de după 22 decembrie s-a concentrat în județele cu garnizoane mari; între acestea nu s-a constatat o legătură cu efectivele Securității județene</td><td>Asociere robustă la variantele de codificare încercate, pe o listă de garnizoane stabilită de autor; nu dovedește cauza</td><td><a href="pilon1.html#ipoteza-2">4</a></td></tr>
+          <tr><th scope="row"><a href="pilon1.html#ipoteza-3">III</a></th><td>Lipsa legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în lupte</td><td>Mecanism plauzibil; originea semnalelor radar nestabilită</td><td><a href="pilon1.html#ipoteza-3">5</a>, <a href="bucuresti.html#focare">6</a></td></tr>
+          <tr><th scope="row"><a href="pilon2.html#ipoteza-4">IV</a></th><td>Sursele nu susțin o intervenție sovietică decisă dinainte</td><td>Susținută în limitele corpusului</td><td><a href="pilon2.html#ipoteza-4">7</a></td></tr>
+          <tr><th scope="row"><a href="pilon2.html#ipoteza-5">V</a></th><td>Bilanțurile oficiale conțin erori, iar anchetele au fost afectate de lipsa de independență</td><td>Susținută</td><td><a href="pilon2.html#ipoteza-5">8</a></td></tr>
+          <tr><th scope="row"><a href="pilon2.html#ipoteza-6">VI</a></th><td>Termenul „terorist” este atribuit fără temei teleconferinței din 20 decembrie</td><td>Susținută; condiționată de vol. XII</td><td><a href="pilon2.html#ipoteza-6">9</a></td></tr>
+          <tr><th scope="row"><a href="pilon3.html#ipoteza-7">VII</a></th><td>Documentele oficiale au în comun pasaje întinse, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent</td><td>Susținută; direcția preluării incertă</td><td><a href="pilon3.html#ipoteza-7">10</a></td></tr>
+          <tr><th scope="row"><a href="pilon3.html#ipoteza-8">VIII</a></th><td>Rechizitoriile concentrează mențiunile nominale asupra inculpaților</td><td>Susținută; absența corelației cu Senatul (v3.1) a fost infirmată</td><td><a href="pilon3.html#ipoteza-8">11</a></td></tr>
+          <tr><th scope="row"><a href="pilon3.html#ipoteza-9">IX</a></th><td>În orașele cu debut datat, focul a început decalat și, cu o excepție, după apus</td><td>Descriptivă; testul inferențial retras</td><td><a href="pilon3.html#ipoteza-9">12</a></td></tr>
+          <tr><th scope="row"><a href="pilon3.html#ipoteza-10">X</a></th><td>Documentele militare descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat</td><td>Susținută; nu dovedește absența atacatorilor</td><td><a href="pilon3.html#ipoteza-10">13</a>, <a href="bucuresti.html#focare">6</a></td></tr>
+          <tr><th scope="row"><a href="pilon3.html#ipoteza-11">XI</a></th><td>Conducerea primea date energetice false; asocierea dintre distrugerea arhivelor și violență nu a putut fi stabilită</td><td>Prima: o singură sursă; a doua: neconcludentă</td><td><a href="pilon3.html#ipoteza-11">14</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="cards-2" style="margin-top:22px;">
+    <div class="m-card">
+      <h3>Relațiile dintre ipoteze</h3>
+      <p>Ipotezele nu au aceeași funcție. Primele trei formează modelul propus, pe două niveluri: declanșarea incidentelor, uneori neelucidată, și amplificarea lor. Ipoteza II stabilește unde s-a concentrat violența, Ipoteza I caută ce deosebește între ele orașele expuse, iar Ipoteza III descrie mecanismul prin care un incident a putut deveni luptă. Ipoteza IV examinează explicația concurentă externă; celelalte explicații concurente sunt confruntate cu modelul în <a href="#literatura">capitolul 2</a>.</p>
+      <p>Ipoteza VII condiționează greutatea probelor pentru toate celelalte. Când mai multe documente preiau același text, ele sunt socotite o singură mărturie, regulă aplicată de la primul capitol, deși demonstrația ei se află în <a href="pilon3.html#ipoteza-7">capitolul 10</a>. Ipotezele V, VI și VIII privesc tot documentele: exactitatea cifrelor, a unui citat și distribuția mențiunilor. Ipotezele IX, X și XI au rol auxiliar. Respingerea lor nu ar afecta modelul; respingerea Ipotezei II l-ar lipsi de temeiul statistic, iar a Ipotezei VII ar cere reevaluarea tuturor concordanțelor.</p>
+    </div>
+    <div class="m-card">
+      <h3>Scara verdictelor</h3>
+      <p><em>Susținută</em> înseamnă că afirmația se verifică direct în documente, prin citire, adunare sau comparație de text; condiția de care depinde este indicată alături. <em>Asociere robustă</em> desemnează o relație statistică ce persistă după corecția pentru teste multiple, fără implicație cauzală. <em>Mecanism plauzibil</em> arată că etapele unei explicații sunt atestate în cazuri concrete, dar nu și frecvența lor. <em>Exploratorie</em> este o ipoteză derivată din puține cazuri, alese după cunoașterea rezultatului. <em>Descriptivă</em> este o ordonare de date fără test inferențial, iar <em>neconcludent</em>, un rezultat care nu permite nici afirmarea, nici respingerea relației. Fiecare capitol indică probele care i-ar infirma ipoteza, în sensul pe care Karl Popper îl dă acestui criteriu.</p>
+      <p>Pentru fiecare ipoteză supusă testării statistice a fost ales un singur test principal, pe ranguri, iar valorile <code>p</code> ale celor șapte teste au fost ajustate prin procedura Holm–Bonferroni. Rezultatele sunt redate în <a href="metodologie.html#statistica">tabelul testelor principale</a>. Ipotezele au fost formulate după explorarea acelorași date, astfel încât valorile <code>p</code> nu au forța unui test planificat dinainte. Procedura este descrisă în <a href="metodologie.html#corpus">capitolul 16</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="intrebarea" class="band alt">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Capitolul 1</div>
+      <h2 class="serif">Întrebarea și sursele</h2>
+    </div>
+  </div>
+  <div class="cards-2">
+    <div class="m-card">
+      <h3>De la autori la condiții</h3>
+      <p>Rechizitoriul din 2019 reține 1.006 morți între 16 și 27 decembrie 1989, dintre care 153 până la 22 decembrie și 853 după această dată (OFF-2019 <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-2019-parchet-militar-rechizitoriu.txt#L2550-L2552" target="_blank" rel="noopener">L2550–2552 &#8599;</a>). Cel din 2022 păstrează cifra primei perioade și indică 857 de morți între 22 decembrie, ora 16:00, și 30 decembrie (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=123" target="_blank" rel="noopener">p. 123, 250 &#8599;</a>). Cea mai mare parte a victimelor aparține intervalului în care regimul nu mai exista, iar armata trecuse de partea noii puteri. Dezbaterea publică și o parte a istoriografiei au căutat explicația acestei disproporții în identitatea trăgătorilor: cadre ale Securității, agenți străini sau executanți ai unei diversiuni a noii conduceri. În forma aceasta, problema nu poate fi rezolvată pe baza surselor accesibile, deoarece anchetele nu au stabilit autorii, iar absența probelor poate fi atribuită deopotrivă inexistenței atacatorilor și insuficienței cercetării judiciare.</p>
+      <p>Studiul deplasează întrebarea de la autori la condiții și urmărește de ce orașe comparabile, expuse acelorași emisiuni ale Televiziunii, au avut după 22 decembrie bilanțuri foarte diferite. Întrebarea privește fapte pe care documentele le consemnează direct: cine exercita comanda, dacă s-au distribuit arme civililor, unde se aflau cadrele Securității, cum erau verificate alarmele. Răspunsul depinde însă de independența surselor: bilanțurile pe județe provin din rechizitoriul din 2019, descrierile situațiilor locale mai ales din Raportul Senatului, iar pentru Galați și Prahova numai din materiale ale Fondului documentar al Serviciului Român de Informații (SRI).</p>
+    </div>
+    <div class="m-card">
+      <h3>Sursele și statutul lor procedural</h3>
+      <p>În dosarul nr. 11/P/2014, Secția Parchetelor Militare a întocmit două rechizitorii. Primul, din 5 aprilie 2019, este disponibil ca extras anonimizat; restituirea lui la parchet a rămas definitivă la 10 noiembrie 2021, pentru neregularități care priveau, între altele, descrierea faptelor și analiza probelor (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=336" target="_blank" rel="noopener">p. 336, 339 &#8599;</a>). Al doilea, semnat la 29 iulie 2022, este public în volumul principal, de 345 de pagini. La 14 iunie 2024, Înalta Curte i-a constatat neregularitatea, cu majoritate de doi la unu (ÎCCJ-2024, <a class="src-ext" href="https://luju.ro/static/files/2024/iulie/14/ICCJ_Revolutie.pdf#page=106" target="_blank" rel="noopener">p. 106–107 &#8599;</a>), pentru motive care privesc claritatea acuzației și folosirea probelor, nu temeinicia lor (<a class="src-ext" href="https://luju.ro/static/files/2024/iulie/14/ICCJ_Revolutie.pdf#page=69" target="_blank" rel="noopener">p. 69 &#8599;</a>). Restituirea definitivă la Parchetul Militar a fost dispusă la 20 septembrie 2024 (<a class="src-ext" href="https://romania.europalibera.org/a/dosarul-revolutiei-retrimis-la-parchet/33127740.html" target="_blank" rel="noopener">Europa Liberă România &#8599;</a>, 20 septembrie 2024). Până la 21 decembrie 2026 nu fusese emis un al treilea rechizitoriu, iar dosarul se afla din nou în refacere (<em>Gândul</em>, 21 decembrie 2026).</p>
+      <p>Rechizitoriul din 2022 este versiunea de referință pentru poziția Parchetului, deoarece înlocuiește actul anterior și formulează mai amplu teza inducerii în eroare. Extrasul din 2019 rămâne baza datelor pe județe, întrucât volumul public din 2022 trimite, pentru situația victimelor, la volumele II–IV, nepublicate (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=123" target="_blank" rel="noopener">p. 123 &#8599;</a>). Aceleiași instituții îi aparține ordonanța din 18 octombrie 2010 (ORD-2010), infirmată la 15 aprilie 2011, singurul text identificat care prezintă victimele caz cu caz; ea este citată după o transcriere privată. Provenind de la aceeași instituție, cele trei acte nu constituie confirmări independente una pentru cealaltă. Ordonanța, încheierea Înaltei Curți și piesele de dosar accesibile numai prin publicări private sunt surse complementare, în afara corpusului măsurat (<a href="metodologie.html#corpus">capitolul 16</a>).</p>
+      <p>Sunt numite persoanele care ocupau funcții de conducere la nivel central, cele inculpate public și cele care dau numele unei hotărâri a Curții Europene a Drepturilor Omului (CEDO); celelalte sunt desemnate prin funcție sau rol, chiar și atunci când numele lor figurează în sursă. Codurile de forma <code>HIP-NNN</code> trimit la fișele din directorul <code>ipoteze/</code>, trimiterile de forma L123, la linia din fișierul text al sursei, iar OFF-2022, p. N, la pagina fișierului PDF. Celelalte coduri de surse sunt explicate în Anexele B și C.</p>
+    </div>
+  </div>
+</section>
+
+<section id="literatura" class="band">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Capitolul 2</div>
+      <h2 class="serif">Literatura și explicațiile concurente</h2>
+    </div>
+  </div>
+  <div class="cards-2" style="margin-bottom:22px;">
+    <div class="m-card">
+      <h3>Ce adaugă studiul</h3>
+      <p>Peter Siani-Davies (2005) oferă reconstrucția de referință a evenimentelor și a miturilor formate în jurul lor, iar Dragoș Petrescu (2010) explică revoluția prin interacțiunea dintre cultură, structură și contingență. Ruxandra Cesereanu (2004) clasifică interpretările în „revoluție pură”, teorii ale conspirației și teorii hibride. Disputa privind perioada de după 22 decembrie se concentrează asupra Securității: Dennis Deletant (1995) descrie aparatul instituției înainte de 1989, Richard Andrew Hall (1997) analizează felul în care versiunile provenite din interiorul ei au modelat relatările ulterioare, iar Andrei Ursu, Roland O. Thomasson și Mădălin Hodor (2019) susțin teza unei contrarevoluții a Securității. Hall și Thomasson publică pe blogurile lor și scanări din dosarul penal, folosite aici sub rezerva că selecția servește această teză. Alex Mihai Stoenescu (2004–2005) plasează evenimentele într-o istorie a loviturilor de stat. Sinteza timpurie a lui Nestor Ratesh (1991) și documentele sovietice publicate în <em>Cold War International History Project Bulletin</em> nr. 10 (1998) completează acest cadru.</p>
+      <p>Studiul adaugă acestei literaturi două operații. Prima urmărește proveniența textelor oficiale: sunt identificate pasajele care circulă de la o instituție la alta și sunt refăcute adunările bilanțurilor. A doua este comparația sistematică între județe, situată între structură și contingență: garnizoanele sunt un dat structural, pe când comanda, distribuirea armelor și verificarea alarmelor au depins de decizii luate local, în câteva ore.</p>
+    </div>
+    <div class="m-card">
+      <h3>Patru explicații și predicțiile lor</h3>
+      <p>Explicațiile aflate în circulație pot fi comparate prin urmele pe care fiecare ar trebui să le fi lăsat în documente și în distribuția victimelor.</p>
+      <p>Distribuția pe județe nu poate decide singură. Prima și ultima explicație prezic aceleași victime și se deosebesc numai prin intenție; a doua nu poate fi testată prin efectivele județene, care exclud Trupele de Securitate, Unitatea Specială de Luptă Antiteroristă (USLA) și Direcția a V-a, iar puțini trăgători pot produce multe victime. Deosebirea trebuie căutată în documentele fiecăreia.</p>
+    </div>
+  </div>
+  <div class="table-card">
+    <div class="table-scroll full" tabindex="0" role="region" aria-label="Cele patru explicații și predicțiile lor">
+      <table class="data-grid stats">
+        <thead><tr><th scope="col" style="cursor:default;">Explicația</th><th scope="col" style="cursor:default;">Ce ar trebui să se observe</th><th scope="col" style="cursor:default;">Ce se observă</th><th scope="col" style="cursor:default;">Ce lipsește ori o contrazice</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Diversiune a noii puteri</th><td>Ordine sau alarme transmise de la centru de persoane care le cunoșteau falsitatea</td><td>Ordine contradictorii, alarme la Televiziunea Română (TVR), tăierea legăturilor telefonice, un scenariu militar din august 1989 asemănător alarmelor</td><td>Proba cunoașterii; focuri anterioare apariției televizate invocate</td></tr>
+          <tr><th scope="row">Contrarevoluție a Securității</th><td>Tir țintit asupra obiectivelor militare, muniție străină de dotarea unităților din zonă, autori identificați</td><td>Tiruri precise la Turda, focuri din blocuri la București, vehicule neidentificate la Reșița și Arad</td><td>Niciun suspect dovedit; niciun proiectil atipic legat printr-o expertiză cunoscută de o victimă</td></tr>
+          <tr><th scope="row">Intervenție străină</th><td>Ordine de intervenție, grupuri rămase în țară, violență asociată căilor de intrare</td><td>Creșterea intrărilor sovietice în decembrie 1989</td><td>Ordinele; numai 3 morți în cele șapte județe de la frontiera de est</td></tr>
+          <tr><th scope="row">Panică și foc între unități proprii</th><td>Victime unde acționau trupe numeroase, fără comandă și comunicații comune; incidente cu ambele părți identificate</td><td>Otopeni, sediul Ministerului Apărării Naționale (MApN), Brăila; concentrarea morților în garnizoane</td><td>O parte dintre primele focuri rămâne neexplicată</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="cards-2" style="margin:22px 0;">
+    <div class="m-card">
+      <h3>Diversiunea noii puteri</h3>
+      <p>În formularea din 2022, acuzarea susține că o „minoritate politico-militară” a indus populația în eroare pentru a prelua și legitima puterea, iar comandanții armatei implicați în represiune au obținut impunitate (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=80" target="_blank" rel="noopener">p. 80 &#8599;</a>). Pasajul central pornește însă de la efect: o „schimbare radicală și bruscă” a modului în care apar victimele „arată că o acțiune a stat la baza schimbării de paradigmă” (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=250" target="_blank" rel="noopener">p. 250 &#8599;</a>). Aceeași schimbare ar fi putut rezulta din prăbușirea comenzii și din înarmarea civililor. Cronologia limitează și ea rolul atribuit Televiziunii: psihoza este legată de apariția lui Ion Iliescu din jurul orei 19:00, dar același text plasează primele focuri din Piața Palatului între 18:30 și 19:00 (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=81" target="_blank" rel="noopener">p. 81, 124, 250 &#8599;</a>), iar la Sibiu se trăgea încă de la prânz (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=66" target="_blank" rel="noopener">p. 66–67 &#8599;</a>).</p>
+      <p>Elementul documentar cel mai important este un plan de difuzare a informațiilor despre inamic, datat 30 august 1989 și folosit într-o aplicație tactică, în care apar scafandri, desant aerian și „Subunităţi de cercetare-diversiune şi terorişti” (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=258" target="_blank" rel="noopener">p. 258 &#8599;</a>). Un ofițer de marină declară că a recunoscut în alarma primită la 23 decembrie un scenariu din acest plan (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=245" target="_blank" rel="noopener">p. 245 &#8599;</a>). Asemănarea se explică fie prin activarea lui deliberată, fie prin interpretarea unor semnale nesigure după un model învățat; decisiv ar fi un ordin de difuzare, pe care rechizitoriul nu îl citează. Mărturia comandantului garnizoanei Brașov arată aceeași limită: avertizat de conducerea armatei că orașul va fi atacat cu tancuri și elicoptere, el a trimis două aparate în recunoaștere și a constatat că zvonurile, „propagate pe linie militară”, nu se confirmă (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=232" target="_blank" rel="noopener">p. 232 &#8599;</a>). Este atestată originea militară a alarmelor, nu și cunoașterea falsității lor de către cei care le transmiteau. Cel mai apropiat de o asemenea probă este cazul coloanei de studenți de la sediul MApN, discutat în <a href="bucuresti.html#focare">capitolul 6</a>.</p>
+    </div>
+    <div class="m-card">
+      <h3>Contrarevoluția Securității</h3>
+      <p>Argumentul documentar cel mai puternic vine de la Turda, unde Raportul Senatului descrie, în condiții de ceață intensă, focuri „foarte precise, vizând în special, capul şi gâtul victimelor”, trase din exteriorul unității (Partea VII, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L848" target="_blank" rel="noopener">L848 &#8599;</a>), descriere al cărei izvor militar este indicat la concluzii (<a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L865" target="_blank" rel="noopener">L865 &#8599;</a>). La sediul MApN, patru dintre cei cinci studenți militari uciși au fost loviți în cap, iar într-unul dintre cadavre s-a găsit un glonț atipic pentru dotarea armatei (Partea IV, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt#L593" target="_blank" rel="noopener">L593 &#8599;</a>). Lipsesc însă urmele pe care le-ar fi lăsat o organizație: dintre cei 1.425 de suspecți, 547 din Securitate și 253 din Ministerul de Interne, niciunul nu a fost dovedit ca terorist (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=248" target="_blank" rel="noopener">p. 248, 301 &#8599;</a>). Ponderea acestei absențe depinde de calitatea anchetelor (<a href="pilon2.html#ipoteza-5">capitolul 8</a>) și este discutată în <a href="pilon3.html#ipoteza-10">capitolul 13</a>.</p>
+    </div>
+    <div class="m-card">
+      <h3>Intervenția străină</h3>
+      <p>Creșterea intrărilor de cetățeni sovietici în decembrie 1989 (Partea I, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part1.txt#L288" target="_blank" rel="noopener">L288 &#8599;</a>) atestă o prezență, nu o acțiune armată. Rechizitoriul din 2022 afirmă că „Nu există nicio probă juridică” a unei participări armate străine la inducerea în eroare (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=304" target="_blank" rel="noopener">p. 304 &#8599;</a>). Ipoteza este tratată în <a href="pilon2.html#ipoteza-4">capitolul 7</a>.</p>
+    </div>
+    <div class="m-card">
+      <h3>Panica și focul între unități proprii</h3>
+      <p>Explicația are avantajul unor incidente în care ambele părți sunt identificate. Limita ei apare chiar în aceste cazuri: la Brăila, în noaptea de 26 spre 27 decembrie, subunitatea luată drept teroristă fusese atacată mai întâi cu foc din clădirile învecinate (Partea VII, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L179" target="_blank" rel="noopener">L179 &#8599;</a>). Eroarea de identificare explică victimele, fără să explice și primul foc.</p>
+    </div>
+  </div>
+    <div class="m-card">
+      <h3>De ce eliminarea alternativelor nu dovedește intenția</h3>
+      <p>Acuzarea își întărește teza excluzând, pe rând, Securitatea, forțele străine și rețeaua internă de rezistență (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=299" target="_blank" rel="noopener">p. 299–311 &#8599;</a>), pentru a conchide că violența „a fost provocată şi indusă în mod intenţionat” (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=315" target="_blank" rel="noopener">p. 315 &#8599;</a>). Excluderile privesc mai ales o acțiune organizată, iar unele sunt slabe: Securitatea este înlăturată și fiindcă armata îi întrerupsese comunicațiile (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=301" target="_blank" rel="noopener">p. 301–304 &#8599;</a>), deși martori citați în același text au primit alarme false pe telefoane de oraș (<a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=258" target="_blank" rel="noopener">p. 258, 266, 273 &#8599;</a>). Chiar admise toate trei, ele nu ar demonstra intenția, deoarece între alternativele examinate lipsește panica neprovocată, singura care prezice aceleași victime și aceleași confuzii ca diversiunea.</p>
+      <p>Raportul Senatului formulează el însuși limita până la care explicațiile pot fi deosebite, în cazul Brăilei, unde evenimentele ar presupune „fie existenţa unor specialişti de înaltă calificare în arta diversiunii, fie cvasitotala lipsă de profesionalism” a celor care trebuiau să controleze situația (Partea VII, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L187" target="_blank" rel="noopener">L187 &#8599;</a>). Distribuția teritorială a morților nu poate decide între acești termeni, dar poate arăta în ce condiții un incident, indiferent de origine, a rămas izolat sau s-a extins.</p>
+    </div>
+  <h3 class="serif" style="margin:30px 0 12px; font-size:21px;">Statutul constatărilor față de literatură</h3>
+  <div class="table-card">
+    <div class="table-scroll full" tabindex="0" role="region" aria-label="Statutul constatărilor față de literatură">
+      <table class="data-grid stats">
+        <thead><tr><th scope="col" style="cursor:default;">Constatare</th><th scope="col" style="cursor:default;">Statut față de literatură</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cei mai mulți morți sunt după 22 decembrie; foc între unități proprii; arme la civili</th><td>Cunoscut; aici cuantificat pe județe</td></tr>
+          <tr><th scope="row">Lipsa dovezilor pentru o înțelegere la Malta; refuzul sovietic de a interveni</th><td>Cunoscut; aici verificat lexical</td></tr>
+          <tr><th scope="row">Blocarea anchetelor în anii 1990</th><td>Cunoscut, inclusiv din hotărârile CEDO</td></tr>
+          <tr><th scope="row">Concentrarea morților în județele cu garnizoane majore</th><td>Cuantificat aici</td></tr>
+          <tr><th scope="row">Textele comune dintre Raportul Senatului și rechizitoriul din 2019</th><td>Posibil nou (de verificat)</td></tr>
+          <tr><th scope="row">Inventarul erorilor de adunare din documentele oficiale</th><td>Posibil nou (de verificat)</td></tr>
+          <tr><th scope="row">Absența cuvântului „terorist” din teleconferința din 20 decembrie</th><td>Posibil nou (de verificat)</td></tr>
+          <tr><th scope="row">Seria zilnică a notelor energetice ale Securității economice (unitatea militară UM 0617)</th><td>Posibil nou (de verificat)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="table-note">Constatările nu au fost confruntate pagină cu pagină cu volumele citate; mențiunea „posibil nou” este o întrebare adresată specialiștilor.</p>
+</section>
+
+<section id="concluzii" class="band alt">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Capitolul 15</div>
+      <h2 class="serif">Concluzii și limite</h2>
+    </div>
+  </div>
+  <div class="cards-2" style="margin-bottom:22px;">
+    <div class="m-card">
+      <h3>Ce stabilește auditul și cum limitează el Partea I</h3>
+      <p>Cele unsprezece ipoteze nu au aceeași tărie. Cele care privesc textele (V, VI, VII și VIII) se verifică prin citire, adunare și comparație și sunt cele mai sigure; cele care explică violența depind de fapte cunoscute numai prin aceste texte. Rezultatele Părții a III-a fixează limita Părții I.</p>
+      <p>Pentru Ipoteza II, limita este redusă. Bilanțul pe județe provine dintr-un singur document, fără o bază nominală publică, iar pentru Sibiu cifrele din 2022 nu concordă cu cele din 2019. Asocierea cu garnizoanele se menține însă și fără acest județ (90,9% dintre morți), iar erorile constatate nu ar putea-o produce decât dacă ar fi distribuite sistematic după prezența garnizoanelor.</p>
+      <p>Pentru Ipoteza I, limita este severă. Galațiul și Prahova, două dintre cele trei cazuri de violență limitată, sunt cunoscute din câte o notă a SRI, iar celelalte orașe, mai ales din Părțile V și VII ale Raportului Senatului, aceleași din care provine o parte a prozei locale a rechizitoriilor. Repetarea descrierii în 2019 și în 2022 nu o confirmă. În plus, niciunul dintre cele trei cazuri nu are toate cele patru condiții documentate. Numai pentru Brașov lipsa legăturilor dintre unități apare și în texte cu altă filiație: decizia parchetului militar citată de CEDO și ordonanța din 2010, care nu are pasaje comune cu cele două părți ale Raportului.</p>
+      <p>Auditul limitează și concluziile negative. Anchetele au fost afectate de lipsa de independență și au rămas incomplete, astfel încât lipsa oricărui terorist dovedit cântărește împotriva unei forțe numeroase, dar nu împotriva unor trăgători izolați. Rechizitoriile, concentrate asupra celor care mai puteau fi judecați, nu pot servi singure la reconstituirea comenzii militare.</p>
+    </div>
+    <div class="m-card">
+      <h3>Ce susțin împreună Ipotezele I–III</h3>
+      <p>Ipoteza II arată unde s-a murit, iar Ipotezele I și III, în ce condiții un incident s-a extins. Luate împreună, ele permit o precizare pe care niciuna nu o oferă separat: factorul care revine cel mai des în cazurile comparabile este recunoașterea reciprocă dinaintea contactului (C4). La Arad, la Boteni și Otopeni, în Prahova și la Cluj-Napoca, situații asemănătoare au avut urmări diferite după cum părțile s-au putut recunoaște sau nu înaintea contactului. Verificarea încercată nu a fost întotdeauna suficientă: la Otopeni ea a eșuat. Exemplele provin din trei surse, Raportul Senatului, rechizitoriul din 2022 și o notă a SRI, deși fiecare caz are, de regulă, o singură sursă.</p>
+      <p>Celelalte condiții au un statut mai slab. Bucureștiul arată că o comandă unică numai formală nu este suficientă, iar Prahova, că verificarea între unități poate corecta un ordin greșit. Efectul distribuirii armelor nu poate fi separat de cel al garnizoanelor, iar evidența cadrelor Securității nu a fost testată și deosebește slab perechile: la Cluj-Napoca, ca la Brăila, cadrele plecaseră la domiciliu în 22 decembrie. Întreruperea telefoanelor a agravat, din 23 decembrie, o lipsă de legături care exista deja.</p>
+      <p>Modelul se oprește în trei puncte. Asocierea este stabilită la nivelul județului, iar mecanismul, la nivelul incidentului; că morții din garnizoane se datorează în majoritate acestui mecanism este o inferență, nu un rezultat. În București și Ilfov, incidentele care îl atestă direct acoperă 15,4% dintre decese. Cazurile au fost alese, în sfârșit, după cunoașterea bilanțului, iar Bacăul, Bihorul și Iașul, garnizoane aproape fără victime, nu au fost codificate.</p>
+    </div>
+    <div class="m-card">
+      <h3>Explicațiile care rămân posibile</h3>
+      <p>Ipotezele IV, IX și X restrâng câmpul explicațiilor, fără să îl închidă. Sursele nu susțin o intervenție sovietică decisă dinainte, cronologia contrazice o declanșare la aceeași oră în toate orașele, iar consumul de muniție și lipsa suspecților dovediți fac puțin plauzibilă o forță adversă numeroasă. Rămân compatibile cu datele trei explicații: panica neprovocată, provocarea unor trăgători puțini, amplificată de ripostă, și alarmarea deliberată de către persoane care îi cunoșteau falsitatea. Toate trei prezic victime în garnizoane, foc între unități proprii și un consum disproporționat; ele pot fi și combinate, de la un oraș la altul.</p>
+      <p>Rechizitoriul din 2022 consolidează descrierea mecanismului comun, nu și alegerea dintre aceste explicații. Intenția este dedusă din amploarea consecințelor, din beneficiile politice și din excluderea altor autori. Vechimea termenului „terorist” în limbajul militar (VI) slăbește această deducție, deoarece arată că așteptarea unui inamic de acest fel preceda preluarea puterii. Ea nu o infirmă: un ordin care să ateste cunoașterea falsității alarmelor ar schimba concluzia. Indiciile cele mai directe, coincidența dintre apelurile telefonice și ecranele radar (<a href="pilon1.html#ipoteza-3">capitolul 5</a>) și alarma privind coloana de studenți (<a href="bucuresti.html#focare">capitolul 6</a>), provin din declarații târzii și nu țin loc de un asemenea ordin.</p>
+    </div>
+    <div class="m-card">
+      <h3>Ce rămâne neexplicat</h3>
+      <p>Modelul nu explică primul foc. Autorii tirurilor precise de la Turda, ai focurilor din vehicule de la Reșița și Arad și ai primelor rafale din Piața Palatului nu pot fi stabiliți din corpus, iar bruiajul radarelor de bord are numai explicații parțiale, neverificate tehnic. Aceste cazuri nu se reduc la foc între unități proprii și nici nu dovedesc, luate împreună, existența unei organizații. Nu se știe nici dacă garnizoanele au fost mai ales sursa violenței sau ținta ei. Datele energetice și arhivele (XI) nu contribuie la explicație.</p>
+    </div>
+  </div>
+  <h3 class="serif" style="margin:30px 0 12px; font-size:21px;">Documente care ar schimba cel mai mult analiza</h3>
+  <div class="table-card">
+    <div class="table-scroll full" tabindex="0" role="region" aria-label="Documente care ar schimba cel mai mult analiza">
+      <table class="data-grid stats">
+        <thead><tr><th scope="col" style="cursor:default;">Document</th><th scope="col" style="cursor:default;">Ce ar stabili</th><th scope="col" style="cursor:default;">Ipoteza pe care o decide</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Jurnalele de luptă ale unităților MApN, decembrie 1989 (109 volume la dosar, OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=247" target="_blank" rel="noopener">p. 247 &#8599;</a>)</th><td>Ora și originea primelor focuri; legăturile dintre unități; condițiile C1–C4 în toate garnizoanele</td><td>I, III, IX</td></tr>
+          <tr><th scope="row">Efectivele reale ale MApN pe garnizoane, împreună cu populația urbană</th><td>Dacă asocierea cu garnizoanele rezistă acestor factori</td><td>II</td></tr>
+          <tr><th scope="row">Volumele II–IV ale rechizitoriului din 2022 (situația morților și a răniților)</th><td>Împrejurarea fiecărui caz; diferența dintre 853 și 857</td><td>V; cazul București</td></tr>
+          <tr><th scope="row">Registrele medico-legale, inclusiv cele privind cadavrele neidentificate</th><td>Proiectilul și distanța; existența celor 36 de „teroriști” revendicați la București și a celor trei de la Brașov</td><td>X; cazul București</td></tr>
+          <tr><th scope="row">Cele 1.100 de expertize balistice din 2005–2007 și rapoartele din 1990–1991</th><td>Legătura dintre armă, proiectil și victimă</td><td>X</td></tr>
+          <tr><th scope="row">Planșetele punctelor de comandă, dosarele CAAT din 1990 și anexele sintezei din 1991</th><td>Originea țintelor radar, în absența înregistrărilor declarate distruse</td><td>III</td></tr>
+          <tr><th scope="row">Tabelele de frontieră, 1–31 decembrie 1989 (vol. XIV Documente, p. 9–42; OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=305" target="_blank" rel="noopener">p. 305 &#8599;</a>)</th><td>Câți cetățeni sovietici au rămas în țară</td><td>IV</td></tr>
+          <tr><th scope="row">Teleconferința din 20 decembrie: înregistrarea sau vol. XII Documente, p. 2–17 (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=32" target="_blank" rel="noopener">p. 32 &#8599;</a>)</th><td>Prezența cuvântului „terorist”</td><td>VI</td></tr>
+          <tr><th scope="row"><em>Sinteza Parchetelor Militare (1990–1994)</em>, text integral (la dosar, OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=316" target="_blank" rel="noopener">p. 316–317 &#8599;</a>)</th><td>Direcția preluărilor dintre textele oficiale</td><td>VII</td></tr>
+          <tr><th scope="row">Încheierea Înaltei Curți din 20 septembrie 2024</th><td>Motivele restituirii și statutul probelor</td><td>VII, prin statutul <em>Sintezei</em></td></tr>
+          <tr><th scope="row">Notele UM 0617 din 1987–1988</th><td>Noutatea falsificării datelor energetice</td><td>XI</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="table-note">Pentru Ipoteza VIII este suficientă repetarea numărătorii pe o listă de actori stabilită independent. Prioritare sunt jurnalele, registrele medico-legale și expertizele. Jurnalele cer însă o critică prealabilă: un fost ministru al apărării și un fost șef al Marelui Stat Major au declarat că unele au fost refăcute după evenimente, cu date nereale, deși acuzarea consideră că multe au rămas autentice (OFF-2022, <a class="src-ext" href="https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf#page=312" target="_blank" rel="noopener">p. 312–314 &#8599;</a>), iar <em>Sinteza</em> constatase că unii comandanți alteraseră documente pentru a acredita „atacuri aşa-zis teroriste” (<a class="src-ext" href="https://romanianrevolutionofdecember1989.com/ioan-itu-masacrul-din-decembrie-89-concluziile-procuraturii-tinerama-11-17-ianuarie-1995-despre-sinteza-aspectelor-rezultate-din-anchetele-efectuate-de-parchetul-militar-in-perioada-19/" target="_blank" rel="noopener">p. 33 &#8599;</a>).</p>
+</section>
 
 <section id="cuprins" class="toc-band">
   <div class="band-header">
@@ -206,79 +412,81 @@
       <div class="kicker">Cuprins</div>
       <h2 class="serif">Capitolele lucrării și paginile site-ului</h2>
     </div>
-    <a class="band-link" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">Lucrarea integrală, PDF (32 p.) &#8599;</a>
+    <a class="band-link" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">Lucrarea integrală, PDF (54 p.) &#8599;</a>
   </div>
   <div class="toc-grid">
-    <div class="toc-group p2">
+    <div class="toc-group">
       <div>
-        <div class="toc-group-kicker">Partea I · Capitolele 3–6</div>
-        <h3>Auditul surselor</h3>
+        <div class="toc-group-kicker">Capitolele 1, 2 și 15</div>
+        <h3>Întrebarea și concluziile</h3>
         <ul class="toc-list">
-          <li><a href="pilon2.html#hip-027"><span class="tl-code">3</span><span>Texte comune între rapoartele oficiale (Fig. 1)</span></a></li>
-          <li><a href="pilon2.html#hip-011"><span class="tl-code">4</span><span>Erori de calcul și anchete blocate (Fig. 2)</span></a></li>
-          <li><a href="pilon2.html#hip-003"><span class="tl-code">5</span><span>Cuvântul „terorist” în 20 decembrie (Fig. 3)</span></a></li>
-          <li><a href="pilon2.html#hip-022"><span class="tl-code">6</span><span>Pe cine numesc rapoartele (Fig. 4)</span></a></li>
+          <li><a href="#ipoteze"><span class="tl-code">1</span><span>Întrebarea, sursele și cele unsprezece ipoteze</span></a></li>
+          <li><a href="#literatura"><span class="tl-code">2</span><span>Literatura și explicațiile concurente</span></a></li>
+          <li><a href="#concluzii"><span class="tl-code">15</span><span>Concluzii și limite</span></a></li>
         </ul>
       </div>
-      <a class="toc-group-cta" href="pilon2.html">Deschide Partea I &#8594;</a>
+      <a class="toc-group-cta" href="#ipoteze">Deschide ipotezele &#8594;</a>
     </div>
     <div class="toc-group">
       <div>
-        <div class="toc-group-kicker">Partea a II-a · Capitolele 7–9</div>
+        <div class="toc-group-kicker">Partea I · Capitolele 3–5</div>
         <h3>Violența după 22 decembrie</h3>
         <ul class="toc-list">
-          <li><a href="pilon1.html#hip-019"><span class="tl-code">7</span><span>Orașe vecine, bilanțuri diferite (Fig. 5)</span></a></li>
-          <li><a href="pilon1.html#hip-018"><span class="tl-code">8</span><span>Garnizoanele și cele două faze (Fig. 6A–6B)</span></a></li>
-          <li><a href="pilon1.html#hip-017"><span class="tl-code">9</span><span>Comunicații tăiate și ținte false (Fig. 7)</span></a></li>
+          <li><a href="pilon1.html#ipoteza-1"><span class="tl-code">3</span><span>Ipoteza I. Condițiile locale și bilanțurile orașelor vecine (Fig. 1)</span></a></li>
+          <li><a href="pilon1.html#ipoteza-2"><span class="tl-code">4</span><span>Ipoteza II. Garnizoanele majore și distribuția teritorială a violenței (Fig. 2A–2B)</span></a></li>
+          <li><a href="pilon1.html#ipoteza-3"><span class="tl-code">5</span><span>Ipoteza III. Comunicațiile întrerupte, alarmele și amplificarea incidentelor (Fig. 3)</span></a></li>
         </ul>
       </div>
-      <a class="toc-group-cta" href="pilon1.html">Deschide Partea a II-a &#8594;</a>
+      <a class="toc-group-cta" href="pilon1.html">Deschide Partea I &#8594;</a>
     </div>
     <div class="toc-group">
       <div>
-        <div class="toc-group-kicker">Partea a II-a · Capitolul 10</div>
-        <h3>București și Ilfov</h3>
+        <div class="toc-group-kicker">Partea I · Capitolul 6</div>
+        <h3>București</h3>
         <ul class="toc-list">
-          <li><a href="bucuresti.html#focare"><span class="tl-code">10</span><span>Incidentele majore (Fig. 8)</span></a></li>
-          <li><a href="bucuresti.html#tvr"><span class="tl-code">10</span><span>Răniții de la Televiziune</span></a></li>
-          <li><a href="bucuresti.html#dispozitiv"><span class="tl-code">10</span><span>Tabel interactiv: 31 de obiective militare</span></a></li>
-          <li><a href="bucuresti.html#audit"><span class="tl-code">10</span><span>De ce Capitala este analizată separat</span></a></li>
+          <li><a href="bucuresti.html#focare"><span class="tl-code">6</span><span>București, studiu de caz pentru Ipotezele I, III și X (Fig. 4)</span></a></li>
+          <li><a href="bucuresti.html#tvr"><span class="tl-code">6</span><span>Televiziunea: distribuția în timp a răniților</span></a></li>
+          <li><a href="bucuresti.html#dispozitiv"><span class="tl-code">6</span><span>Dispozitivul militar: 31 de obiective (tabel interactiv)</span></a></li>
         </ul>
       </div>
       <a class="toc-group-cta" href="bucuresti.html">Deschide București &#8594;</a>
     </div>
-    <div class="toc-group p3">
+    <div class="toc-group p2">
       <div>
-        <div class="toc-group-kicker">Partea a II-a · Capitolele 11–12</div>
-        <h3>Muniție și energie</h3>
+        <div class="toc-group-kicker">Partea a II-a · Capitolele 7–9</div>
+        <h3>Explicații și evidențe oficiale</h3>
         <ul class="toc-list">
-          <li><a href="pilon3.html#hip-029"><span class="tl-code">11</span><span>Muniția consumată (Fig. 9)</span></a></li>
-          <li><a href="pilon3.html#hip-023"><span class="tl-code">12</span><span>Ce știa conducerea despre criza energetică (Fig. 10)</span></a></li>
+          <li><a href="pilon2.html#ipoteza-4"><span class="tl-code">7</span><span>Ipoteza IV. Intervenția sovietică: ce ar cere proba și ce conțin sursele (Fig. 5)</span></a></li>
+          <li><a href="pilon2.html#ipoteza-5"><span class="tl-code">8</span><span>Ipoteza V. Erorile de bilanț și independența anchetelor (Fig. 6)</span></a></li>
+          <li><a href="pilon2.html#ipoteza-6"><span class="tl-code">9</span><span>Ipoteza VI. Termenul „terorist” și teleconferința din 20 decembrie (Fig. 7)</span></a></li>
         </ul>
       </div>
-      <a class="toc-group-cta" href="pilon3.html">Deschide capitolele 11–12 &#8594;</a>
+      <a class="toc-group-cta" href="pilon2.html">Deschide Partea a II-a &#8594;</a>
     </div>
     <div class="toc-group p3">
       <div>
-        <div class="toc-group-kicker">Anexele A–C</div>
-        <h3>Arhive, cronologie, pista sovietică</h3>
+        <div class="toc-group-kicker">Partea a III-a · Capitolele 10–14</div>
+        <h3>Documentele și limitele lor</h3>
         <ul class="toc-list">
-          <li><a href="pilon3.html#hip-024"><span class="tl-code">A</span><span>Distrugerea arhivelor și contraspionajul</span></a></li>
-          <li><a href="pilon3.html#hip-028"><span class="tl-code">B</span><span>Cronologia primelor focuri (Fig. 12)</span></a></li>
-          <li><a href="pilon3.html#hip-012"><span class="tl-code">C</span><span>Malta, Moscova și „turiștii” (Fig. 13)</span></a></li>
+          <li><a href="pilon3.html#ipoteza-7"><span class="tl-code">10</span><span>Ipoteza VII. Filiația textuală a documentelor oficiale (Fig. 8)</span></a></li>
+          <li><a href="pilon3.html#ipoteza-8"><span class="tl-code">11</span><span>Ipoteza VIII. Distribuția mențiunilor nominale în rechizitorii (Fig. 9)</span></a></li>
+          <li><a href="pilon3.html#ipoteza-9"><span class="tl-code">12</span><span>Ipoteza IX. Cronologia primelor focuri (Fig. 10)</span></a></li>
+          <li><a href="pilon3.html#ipoteza-10"><span class="tl-code">13</span><span>Ipoteza X. Consumul de muniție și focul necontrolat (Fig. 11)</span></a></li>
+          <li><a href="pilon3.html#ipoteza-11"><span class="tl-code">14</span><span>Ipoteza XI. Datele energetice false și distrugerea arhivelor (Fig. 12)</span></a></li>
         </ul>
       </div>
-      <a class="toc-group-cta" href="pilon3.html#hip-024">Deschide anexele A–C &#8594;</a>
+      <a class="toc-group-cta" href="pilon3.html">Deschide Partea a III-a &#8594;</a>
     </div>
     <div class="toc-group ox">
       <div>
         <div class="toc-group-kicker">Metodologie și anexe</div>
-        <h3>Date, abrevieri și surse</h3>
+        <h3>Date, abrevieri, surse, erată</h3>
         <ul class="toc-list">
-          <li><a href="metodologie.html"><span class="tl-code">M</span><span>Metodologie și limite (Fig. 11)</span></a></li>
-          <li><a href="metodologie.html#explorer"><span class="tl-code">M</span><span>Tabel interactiv: 42 de județe</span></a></li>
-          <li><a href="anexe.html"><span class="tl-code">D–E</span><span>Abrevieri și lista celor 42 de surse</span></a></li>
-          <li><a href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/working-paper/atlas-decembrie-1989-working-paper-v3.md#anexa-f--erată-ce-s-a-schimbat-față-de-v31" target="_blank" rel="noopener"><span class="tl-code">F</span><span>Erata față de v3.1 (în textul lucrării)</span></a></li>
+          <li><a href="metodologie.html#corpus"><span class="tl-code">16</span><span>Metodologie (Fig. 13)</span></a></li>
+          <li><a href="metodologie.html#explorer"><span class="tl-code">16</span><span>Tabel interactiv: 42 de unități teritoriale</span></a></li>
+          <li><a href="anexe.html#anexa-b"><span class="tl-code">B</span><span>Abrevieri și notații</span></a></li>
+          <li><a href="anexe.html#anexa-c"><span class="tl-code">C</span><span>Lista celor 43 de surse</span></a></li>
+          <li><a href="anexe.html#anexa-d"><span class="tl-code">D</span><span>Erată</span></a></li>
         </ul>
       </div>
       <a class="toc-group-cta" href="metodologie.html">Deschide metodologia &#8594;</a>
@@ -288,12 +496,12 @@
 
 <section id="citare" class="press-band">
   <div class="kicker">Citare și reproducere</div>
-  <h2 class="serif">Cum se citează și cum se verifică</h2>
+  <h2 class="serif">Citarea lucrării și verificarea rezultatelor</h2>
   <div class="press-grid">
     <div class="dark-card" style="min-width:0;">
       <h3>Citare recomandată</h3>
       <p>Textul studiului, tabelele de date și cele 14 planșe pot fi reutilizate cu menționarea sursei (CC BY 4.0). Textele-sursă din directorul <code>texte/</code> nu intră sub această licență.</p>
-      <div id="cite-text" class="cite-block mono">Decembrie 1989 · Open Data (2026). Decembrie 1989 în sursele oficiale: auditul documentelor și geografia violenței după 22 decembrie. Working Paper v3.2. Zenodo. https://doi.org/10.5281/zenodo.25481446</div>
+      <div id="cite-text" class="cite-block mono">Decembrie 1989 · Open Data (2026). Decembrie 1989 în sursele oficiale: auditul documentelor și geografia violenței după 22 decembrie. Working Paper v3.3. Zenodo. https://doi.org/10.5281/zenodo.25481446</div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
         <button type="button" class="copy-btn" onclick="copyText('cite-text', this)">
           <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -304,7 +512,7 @@
     </div>
     <div class="dark-card" style="min-width:0;">
       <h3>Reproducerea cifrelor</h3>
-      <p>Scripturile (licență MIT) refac statistica și verifică citatele. Cele care folosesc sursele externe cer descărcarea lor locală în <code>texte_externe/</code>.</p>
+      <p>Scripturile (licență MIT) permit refacerea cifrelor și a verificărilor. Cele care folosesc sursele externe cer descărcarea prealabilă a acestora în directorul <code>texte_externe/</code>.</p>
       <div id="cmd-text" class="cite-block mono">git clone https://github.com/decembrie1989open/atlas-decembrie-1989.git
 cd atlas-decembrie-1989
 python3 scripturi/analyze_macro_hypotheses.py
@@ -326,13 +534,13 @@ python3 scripturi/audit_corpus.py</div>
   <div class="pager-grid">
     <a class="pager-link prev" href="anexe.html">
       <span class="pager-dir">&#8592; Secțiunea anterioară</span>
-      <span class="pager-title">Abrevieri și surse</span>
-      <span class="pager-sub">Abrevieri și lista celor 42 de surse</span>
+      <span class="pager-title">Abrevieri, surse, erată</span>
+      <span class="pager-sub">Anexele B, C și D</span>
     </a>
-    <a class="pager-link next" href="pilon2.html">
+    <a class="pager-link next" href="pilon1.html">
       <span class="pager-dir">Secțiunea următoare &#8594;</span>
-      <span class="pager-title">Partea I — Auditul surselor</span>
-      <span class="pager-sub">Capitolele 3–6: texte comune, erori, vocabular, actori</span>
+      <span class="pager-title">Partea I. Violența după 22 decembrie</span>
+      <span class="pager-sub">Capitolele 3–5: Ipotezele I–III</span>
     </a>
   </div>
 </nav>
@@ -340,18 +548,18 @@ python3 scripturi/audit_corpus.py</div>
 <footer>
   <div class="footer-row">
     <div>
-      <strong>Decembrie 1989 · Open Data</strong> — Working Paper v3.2 (decembrie 2026) ·
-      două părți și anexe · 42 de surse · 14 planșe · text și figuri CC BY 4.0, cod MIT; textele-sursă au regim propriu
+      <strong>Decembrie 1989 · Open Data</strong> — Working Paper v3.3 (decembrie 2026) ·
+      trei părți, unsprezece ipoteze și anexe · 43 de surse · 14 planșe · text și figuri CC BY 4.0, cod MIT; textele-sursă au regim propriu
     </div>
     <div>
       <a href="index.html">Acasă</a> &nbsp;·&nbsp;
-      <a href="pilon2.html">Partea I</a> &nbsp;·&nbsp;
-      <a href="pilon1.html">Partea a II-a</a> &nbsp;·&nbsp;
+      <a href="pilon1.html">Partea I · Violența</a> &nbsp;·&nbsp;
       <a href="bucuresti.html">București</a> &nbsp;·&nbsp;
-      <a href="pilon3.html">Muniție, energie și anexe</a> &nbsp;·&nbsp;
+      <a href="pilon2.html">Partea a II-a · Explicații</a> &nbsp;·&nbsp;
+      <a href="pilon3.html">Partea a III-a · Documente</a> &nbsp;·&nbsp;
       <a href="metodologie.html">Metodologie</a> &nbsp;·&nbsp;
-      <a href="anexe.html">Abrevieri și surse</a> &nbsp;·&nbsp;
-      <a href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">PDF v3.2 (32 p.)</a> &nbsp;·&nbsp;
+      <a href="anexe.html">Abrevieri, surse, erată</a> &nbsp;·&nbsp;
+      <a href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">PDF v3.3 (54 p.)</a> &nbsp;·&nbsp;
       <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank" rel="noopener">Zenodo DOI</a>
     </div>
   </div>

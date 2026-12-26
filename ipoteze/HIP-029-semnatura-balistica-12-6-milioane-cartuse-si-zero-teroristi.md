@@ -1,38 +1,41 @@
 # HIP-029: Muniția consumată în decembrie 1989 raportată la numărul morților
 
-- **Versiune:** v3.2
-- **Statut:** exploratoriu; indicator descriptiv, fără etalon de comparație
+- **Versiune:** v3.3
+- **Statut:** indicator descriptiv, fără etalon de comparație
 - **Statut față de literatură:** raport calculat aici; noutatea nu a fost verificată
-- **Locul în lucrare:** Partea a II-a, capitolul 11; Figura 9
-- **Surse principale:** `OFF-2019` (`T3`), `OFF-1994` Părțile IV, V, VI, VII și *Opinii separate* (`T2`), `DOS-2011-cedo-asociatia-21-decembrie` (`T3`)
+- **Ipoteza:** X. Documentele militare descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat.
+- **Verdict:** Susținută; nu dovedește absența atacatorilor.
+- **Locul în lucrare:** capitolul 13, Figura 11; Anexa A.11.
+- **Surse principale:** `OFF-2019` și `OFF-2022` (`T3`), `OFF-1994` Părțile IV, V, VI, VII și *Opinii separate* (`T2`), `DOS-2011-cedo-asociatia-21-decembrie` (`T3`)
 
-Rechizitoriul este un act de acuzare, nu o hotărâre judecătorească.
+Rechizitoriile sunt acte de acuzare. Nu există o hotărâre pe fond.
 
 ---
 
 ## 1. Enunțul ipotezei
 
-Consumul de muniție, lipsa condamnărilor și lipsa simulatoarelor de foc găsite fizic sunt mai ușor de împăcat cu un foc dezorganizat decât cu un război urban împotriva unei forțe numeroase. Raportul cartușe pe mort este orientativ.
+Consumul de muniție, lipsa condamnărilor și lipsa, potrivit rechizitoriului, a unor probe materiale despre simulatoarele de foc sunt mai ușor de împăcat cu un foc dezorganizat decât cu un război urban împotriva unei forțe numeroase. Raportul cartușe pe mort este orientativ. Cifra arată un foc masiv, nu și lipsa de control; aceasta rezultă din documentele care îl descriu, între care ordinul Marelui Stat Major din `23 decembrie`, ora `9:00`, care cerea „limitarea consumului exagerat de muniţie” (`Partea IV, L611`), și din aprecierea Raportului Senatului despre lipsa conducerii unitare a focului (`L655`).
 
-1. **La nivel național.** Rechizitoriul estimează circa `12.600.000` de cartușe trase. Raportate la cei `853` de morți ai Fazei 2, ele dau **`14.771`** de cartușe pe mort. Rechizitoriul folosește în alte locuri și cifra de `862` de decese (`L3267`, `L4639`), cu care raportul ar fi `14.617`.
-2. **La Otopeni.** Rechizitoriul reține că un singur regiment a tras aproape o jumătate de milion de cartușe într-o noapte. Raportul este de circa `10.417` la cei `48` de morți.
-3. **La Brașov.** Decizia parchetului militar citată de CEDO (`§48`) privește centrul orașului, în noaptea de `22/23 decembrie`: `270.000` de cartușe trase de militarii MApN, `39.480` de gărzile patriotice și civili și `1.079` de „trupele de miliţie din Securitate”. Totalul este de **`310.559`**, pentru **`39`** de morți, adică `7.963` pe mort.
-4. **Suspecții.** *Opiniile separate* vorbesc despre peste `1.000` de suspecți cercetați în stare de arest și scoși de sub urmărire penală din lipsă de dovezi. Rechizitoriul afirmă că nu a fost dovedit niciun terorist.
+1. **La nivel național.** Rechizitoriul din `2022` atribuie forțelor MApN circa `12.600.000` de cartușe, trase între `22` și `30 decembrie` (p. 123). Raportate la cei `857` de morți din același act, ele dau **`14.702`** cartușe pe mort. Numărătorul privește numai armata, iar numitorul toți morții.
+2. **La Otopeni.** Registrul Regimentului 321 Mecanizat, reprodus în `2022` (p. 204–205), permite calculul exact: `478.141` de cartușe (`464.216` de `7,62 mm` și `13.925` de `14,5 mm`), adică **`9.961`** la cei `48` de morți. Cartușele au fost trase pe durata unei zile sau a unei nopți, iar cei `48` au murit în circa zece minute, sub focul întregului dispozitiv (p. 113). Raportul nu măsoară deci eficiența focului care i-a ucis.
+3. **La Brașov.** Decizia parchetului militar citată de CEDO (`§48`) privește centrul orașului, în noaptea de `22/23 decembrie`: `270.000` de cartușe trase de militarii MApN (`86,9%`), `39.480` de gărzile patriotice și civili (`12,7%`) și `1.079` de „trupele de miliţie din Securitate” (`0,35%`). Totalul este de **`310.559`**, pentru **`39`** de morți, adică `7.963` pe mort.
+4. **Suspecții.** *Opiniile separate* vorbesc despre peste `1.000` de suspecți cercetați în stare de arest și scoși de sub urmărire penală din lipsă de dovezi. Rechizitoriile dau un total de `1.425` de persoane reținute ca suspecte și afirmă că nicio instituție nu a putut produce „proba indubitabilă a existenţei măcar a unui singur terorist” (`OFF-2019 L4516–L4519`; `OFF-2022`, p. 248, 301), formulare care nu exclude existența unor indicii.
+5. **Simulatoarele de foc.** Sursele se contrazic. Ambele rechizitorii afirmă că ancheta nu a identificat nicio persoană care să fi văzut un simulator al armamentului de infanterie (`OFF-2019 L4481–4487`; `OFF-2022`, p. 299). Cel din `2022` reproduce însă, pe pagina următoare, declarația unui fost ministru al apărării potrivit căreia asemenea simulatoare existau în dotarea Batalionului 404 Buzău. Raportul Senatului reproduce declarațiile a doi locuitori care descriu asemenea aparate (`Partea IV, L997–998`) și afirmă că unele au fost capturate (`L999`).
 
 **Ce nu arată indicatorul.** Volumul de foc nu măsoară letalitatea: câteva focuri țintite pot ucide mai mult decât mii de focuri trase în aer. Cifrele nu pot demonstra singure că nu au existat atacatori.
 
-**Cum poate fi infirmată:** prin expertize balistice care arată o pondere semnificativă a unor calibre străine de dotarea unităților aflate în zonă.
+**Cum poate fi infirmată:** prin expertize balistice ale proiectilelor extrase din victime care arată o pondere semnificativă a unor calibre străine de dotarea unităților aflate în zonă, sau prin identificarea celor `36` de morți revendicați la București, dacă ar stabili și faptele lor. Expertizele cunoscute nu îndeplinesc condiția (secțiunea 4).
 
 ---
 
 ## 2. Tabelul indicatorului
 
-![Figura 9 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)](../figuri/fig13_semnatura_balistica_hip029.png)
+![Figura 11 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)](../figuri/fig13_semnatura_balistica_hip029.png)
 
 | Loc | Muniție trasă | Morți | Cartușe pe mort | Sursă |
 |:---|:---:|:---:|:---:|:---|
-| **România** | circa `12.600.000` | `853` | `14.771` (cu `862`: `14.617`) | `OFF-2019 L2535–2552, L3267, L4639` |
-| **Otopeni** | circa `500.000` | `48` | `10.417` | `OFF-2019 L4528–4538, L3867–3873` |
+| **România, `22–30 decembrie`** | circa `12.600.000` (numai MApN) | `857` | `14.702` | `OFF-2022`, p. 123 |
+| **Otopeni, un singur regiment** | `478.141` | `48` | `9.961` | `OFF-2022`, p. 113, 204–205 |
 | **Brașov, centru, noaptea `22/23 decembrie`** | `310.559` | `39` | `7.963` | `DOS-2011`, `§48` |
 | **Cluj-Napoca, gărzile patriotice** | `6` din `40.940` | `0` | — | `OFF-1994` Partea V, `L291–295` |
 
@@ -42,18 +45,24 @@ Rapoartele se refac cu [analyze_pillar2_pillar3.py](../scripturi/analyze_pillar2
 
 ## 3. Citate din surse
 
-- **Consumul național:** `[OFF-2019-parchet-militar-rechizitoriu | T3 | L2535-L2540]`
+- **Consumul național în rechizitoriul din `2022`, p. 123:** `[OFF-2022-parchet-militar-rechizitoriu | T3 | L5642-L5648]`
+  > *"au survenit 857 de decese și 2382 de vătămări fizice [...] În intervalul 22-30 decembrie 1989, forţele MApN au tras aproximativ 12.600.000 de cartuşe"*
+- **Consumul național în rechizitoriul din `2019`:** `[OFF-2019-parchet-militar-rechizitoriu | T3 | L2535-L2540]`
   > *"în perioada Revoluţiei din decembrie 1989, forţele armate ale României au tras aproximativ 12.600.000 de cartuşe! Totodată, în intervalul de timp 22-25 decembrie 1989 s-au executat 52 de ieşiri cu avioanele de vânătoare, 26 de ieşiri cu elicopterele militare [...] De la sol au fost lansate 53 de rachete antiaeriene"*
-  Raportul CAAT menționat de Senat dă `58` de rachete, nu `53` (`Partea VIII, L129`).
+  Numărul rachetelor este `53` în ambele rechizitorii, `58` în Raportul Senatului (`Partea VIII, L129`) și `59` în [sinteza militară din `1991`](https://romanianrevolutionofdecember1989.com/2025/07/14/).
 - **Otopeni:** `[OFF-2019-parchet-militar-rechizitoriu | T3 | L4530-L4538]`
   > *"toate operaţiunile militare din jurul Aeroportului Internaţional Otopeni au reprezentat o tragică situaţie de foc fratricid. Iese în evidenţă că într-o singură noapte, un singur regiment, a executat aproape o jumătate de milion de trageri. [...] nu a fost nimicit sau capturat niciun terorist"*
+- **Otopeni, registrul regimentului, p. 205:** `[OFF-2022-parchet-militar-rechizitoriu | T3 | L9480-L9487]`
+  > *"consumându-se foarte multă muniţie, fără un minim efect [...] cartuş 7,62 mm – 358.228 ; cartuş 7,62 mm trasor – 14.944 ; cartuş 7,62 mm lung – 79.653 ; cartuş 7,62 mm lung şi trasor – 3.493 ; cartuş 7,62 mm B2 – 4.110 ; cartuş 7,62 mm incendiar – 3.788 ; cartuş14,5 mm – 8225; cartuş 14,5 mm B32 – 2554 ; cartuş14,5 mm incendiar – 3146"*
 - **Suspecții cercetați în arest:** `[OFF-1994-comisia-senatoriala-opinii-separate | T2 | L953-L953]`
   > *"Procuratura a cercetat sub stare de arest peste 1000 de suspecţi de terorism care au fost scoşi de sub urmărire penală din lipsă de dovezi."*
 - **Afirmația rechizitoriului despre lipsa dovezilor:** `[OFF-2019-parchet-militar-rechizitoriu | T3 | L4517-L4522]`
   > *"MApN, serviciile de informaţii ale României, justiţia sau mass-media nu au putut produce proba indubitabilă a existenţei măcar a unui singur terorist care să fi acţionat în timpul Revoluţiei."*
 - **Simulatoarele de foc:** `[OFF-2019-parchet-militar-rechizitoriu | T3 | L4481-L4495]`
   > *"pe parcursul prezentei anchete, nu a fost identificată nicio persoană care să fi văzut în realitate un astfel de simulator al armamentului de infanterie. Nu există nicio probă juridică doveditoare a existenţei fizice privind simulatoarele armelor de infanterie. [...] Fiecare dintre aceste corpuri de armată avea un Batalion de cercetare. Nu exista la vremea respectivă o altă forţă internă care să aibă structuri cu această destinaţie"*
-  Rechizitoriul consideră firesc ca batalioanele de cercetare ale armatei să fi avut asemenea simulatoare, dar nu afirmă că le-au folosit. În Raportul Senatului există însă declarații ale unor locuitori care descriu aparate ce produceau zgomot de armă, precum și afirmația că unele ar fi fost capturate (`Partea IV, L995–999`). Contradicția nu este rezolvată.
+  Rechizitoriul din `2019` consideră firesc ca batalioanele de cercetare ale armatei să fi avut asemenea simulatoare, dar nu afirmă că le-au folosit. Raportul Senatului reproduce însă declarațiile a doi locuitori din zona Televiziunii, care descriu persoane ce manipulau cutii cu clape și produceau zgomot și lumini de armă automată (`Partea IV, L997–998`). Același raport afirmă că unele aparate au fost capturate lângă MApN și că, în opinia militarilor, ar fi fost predate Procuraturii (`L999`), iar fostul șef al Securității declarase că „tot Securitatea le avea” (`L995`). [Sinteza militară din `1991`](https://romanianrevolutionofdecember1989.com/2025/07/14/) susține că dispozitivele au fost folosite „pe scară largă” (p. 189), iar *Sinteza Parchetelor*, că nu s-au găsit (p. 132). Contradicția nu este rezolvată.
+- **Simulatoarele, declarația unui fost ministru al apărării, p. 300:** `[OFF-2022-parchet-militar-rechizitoriu | T3 | L13892-L13895]`
+  > *"Ştiu că au existat astfel de simulatoare, însă doar în dotarea Batalionului 404 de la Buzău care avea în cadrul instrucţiei misiuni diverse şi trebuiau să simuleze şi executarea focului. Eu nu le-am văzut niciodată"*
 - **Brașov, consumul consemnat de Raportul Senatului:** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L461-L514]`
   > *"s-au consumat, numai în municipiul Braşov, unde au avut loc schimburi de focuri, 37.273 cartuşe [...] au fost consumate 197 cartuşe cal. 7,62, de un număr de 10 lucrători"*
   Cifra de `37.273` se referă la gărzile patriotice, inclusiv muniția sustrasă, iar perioada indicată în raport este `27 decembrie 1989 – 10 ianuarie 1990`. Ea nu poate fi adunată cu cifrele din documentul CEDO.
@@ -67,7 +76,21 @@ Rapoartele se refac cu [analyze_pillar2_pillar3.py](../scripturi/analyze_pillar2
 
 ## 4. Verificări și limite
 
-- **Perioade diferite.** Muniția națională acoperă zilele `16–27 decembrie`, iar numărul morților numai Faza 2.
+- **Expertizele cunoscute.** Șase rapoarte din `1990–1991` aflate la dosar examinează obiecte considerate „atipice” ([zona Televiziunii](https://rolandothomassonphd.blog/2021/12/11/dosarul-revolutiei-the-past-is-coming-4-documente-originale-anexa-8-rapoarte-expertiza-criminalistica-zona-tvr-si-anexa-5-teroristi-t/); [fostul Comitet Central](https://rolandothomassonphd.blog/2022/05/07/dosarul-revolutiei-the-past-is-coming-56-proces-verbal-01-09-1990-din-cladirea-fostului-c-c-al-p-c-r-gloante-de-tip-magnum-kynoch-calibru-9-mm-si-cartuse-soft-point-635-mm-r-w-s-raport-de/)):
+
+| Raport | Obiect | Constatare |
+|---|---|---|
+| `98 / 24 martie 1990` | cinci cartușe din fostul Comitet Central | muniție de vânătoare, netrasă |
+| `86 / 19 aprilie 1991` | două fragmente, zona Televiziunii | miezuri de gloanțe de `7,62 mm` |
+| `146 / 23 mai 1991` | glonț cu diametrul de `5,6 mm` | calibrul `5,45 mm`, armament model `86` |
+| `168 / 18 iunie 1991` | glonț de `9 mm` lung | tras; armă neidentificată |
+| `182 / 26 iunie 1991` | corp cu diametrul de `5,9 mm` | miezul unui glonț de `7,62 mm` |
+| `193 / 28 iunie 1991` | glonț de `6,5 mm` | muniție de vânătoare, netrasă |
+
+  În trei cazuri, dimensiunea neobișnuită aparține unui glonț sau unui miez din dotarea armatei. Numai glonțul de `9 mm` rămâne neatribuit. Niciun obiect nu este legat de o victimă.
+- **„Teroriștii” revendicați.** [Jurnalul Regimentului 70 Geniu Aviație](https://rolandothomassonphd.blog/2021/12/18/dosarul-revolutiei-the-past-is-coming-8-m-ap-n-c-av-m-aprilie-1991-jurnalul-actiunilor-de-lupta-in-urma-acestor-acituni-victimele-gruparilor-teroriste-s-au-ridicat-la-27-morti-astfel-p/), din `1991`, raportează `36` de morți la București, iar școala militară din Brașov, trei. Documentele nu indică identități sau arme. Ordonanța din `2010` consemnează în Capitală numai patru decedați neidentificați ([ep. 3](https://mariusmioc.wordpress.com/2013/05/27/cercetarile-parchetului-in-dosarul-revolutiei-3-situatia-de-fapt-generala/)).
+- **Piața Iancului, `23 decembrie`.** Este cazul cel mai precis: un echipaj USLA a ucis, într-un apartament identificat ca loc din care se trăgea, două persoane îmbrăcate în civil și fără documente. Cadavrele au fost preluate de gărzile patriotice, iar urma lor s-a pierdut; *Opiniile separate* întreabă unde este armamentul (`L907–L908`). Aceleași pagini consemnează rănirea a doi militari la MApN de către un individ în combinezon negru, neidentificat (`L909–L910`). Până la confruntarea cu registrele medico-legale, relatările rămân neverificate: nu pot fi folosite ca probă a existenței atacatorilor, dar nici ignorate.
+- **Numărător și numitor diferiți.** Cele `12,6` milioane de cartușe aparțin numai forțelor MApN; morții sunt toți cei din intervalul `22 decembrie, ora 16:00 – 30 decembrie`.
 - **Lipsa unui etalon.** Nu avem date comparabile din alte lupte urbane.
 - **Starea anchetelor.** Anchetele au fost ele însele deficitare (vezi [HIP-013](HIP-013-audit-cedo-blocaj-judiciar-si-brasov.md)). Lipsa dovezilor judiciare este un indiciu, nu o infirmare.
 - **Explicație concurentă.** Un număr mic de trăgători organizați ar putea provoca un consum mare de muniție din partea militarilor. Indicatorul nu poate exclude această situație.
@@ -77,13 +100,15 @@ Rapoartele se refac cu [analyze_pillar2_pillar3.py](../scripturi/analyze_pillar2
 
 ## 5. Verificări viitoare
 1. Situația centralizată a muniției consumate, pe garnizoane.
-2. Expertizele balistice, cu calibrul proiectilelor pentru fiecare deces.
+2. Expertizele balistice ale proiectilelor extrase din victime, cu calibrul proiectilelor pentru fiecare deces.
 
 ---
 
 ## 6. Corecții față de v3.1
 
-- România: `14.771` de cartușe pe mort pentru `853` de decese, în loc de `14.617`. Totalul de `1.166` de decese nu avea sursă și a fost eliminat.
+- **În v3.3:** absența oricărei persoane care să fi văzut un simulator este o afirmație a rechizitoriului, nu un fapt stabilit. Raportul Senatului conține două declarații contrare (`Partea IV, L997–998`).
+- **În v3.3:** România, `14.702` cartușe pe mort (`857` de decese, `22–30 decembrie`), în loc de `14.771`; Otopeni, `9.961`, după registrul regimentului, în loc de `10.417`.
+- Totalul de `1.166` de decese nu avea sursă și a fost eliminat.
 - Brașov: `310.559` de cartușe și `39` de morți, în loc de `308.352` și `68`.
 - A fost eliminată „rata de conversie” a suspecților. Lipsa condamnărilor nu dovedește lipsa atacatorilor.
 - A fost retrasă afirmația că numai batalioanele armatei aveau legal simulatoare; rechizitoriul formulează doar o presupunere.

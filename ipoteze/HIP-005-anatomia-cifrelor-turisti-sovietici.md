@@ -2,9 +2,11 @@
 id: HIP-005
 titlu: "„Turiștii sovietici” în decembrie 1989: intrările înregistrate, mențiunile din rapoartele SRI și cifrele fără sursă primară"
 data_formulare: 2026-12-20
-versiune: v3.2
-incadrare: "Anexa C, Figura 13"
-statut_constatare: "verificare documentară, exploratorie"
+versiune: v3.3
+ipoteza: "Ipoteza IV. Sursele nu susțin o intervenție sovietică decisă dinainte."
+verdict: "Susținută în limitele corpusului. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza lui."
+incadrare: "capitolul 7, Figura 5, împreună cu HIP-010 și HIP-012"
+statut_constatare: "verificare documentară"
 statut_noutate: "cunoscut; aici verificat în documente"
 surse_implicate:
   - PRM-1989-cpex-17dec
@@ -67,6 +69,10 @@ La Argeș, copiile materialelor trimise de Securitatea județeană la București
 - **Raportul Senatului preia note SRI**, așa cum arată `HIP-027`. Repetarea unei cifre în ambele nu este o confirmare independentă.
 
 ## 5. Explicații alternative
+
+Staționarea în afara hotelurilor, invocată ca indiciu al unei misiuni, este semnalată din a doua parte a lunii noiembrie, cu un maxim între `15` și `20 decembrie` (`Partea I, L289`). Numai pentru ultimele zile ea admite și o explicație administrativă, suspendarea primirii turiștilor străini anunțată la `17 decembrie`.
+
+Un fost adjunct al `UM 0110` declară că supravegherea grupurilor de automobile Lada îndreptate spre Iugoslavia nu a relevat „nimic compromiţător” și că nu a fost înregistrată nicio activitate ostilă. Plecarea celor mai mulți i s-a părut totuși „finalul unei misiuni îndeplinite”, iar serviciul i-a socotit atunci o posibilă avangardă a altor forțe, care nu au mai fost identificate (`OFF-2022`, p. 305). Este interpretarea unui martor, nu o constatare.
 
 Creșterea poate reflecta tranzitul comercial și turistic spre Iugoslavia, o activitate sporită de informații sau ambele. Datele nu le pot separa. Creșterea intrărilor nu dovedește o operațiune, iar lipsa unei surse pentru cifra de `40.000` nu dovedește că nu au existat activități de informații.
 

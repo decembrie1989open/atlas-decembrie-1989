@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Analiză cantitativă transversală pe cele 41 de județe + Municipiul București (Decembrie 1989).
-Working Paper v3.2 — Decembrie 1989 · Open Data (Licență MIT).
+Working Paper v3.3 — Decembrie 1989 · Open Data (Licență MIT).
 
 Testează statistic 4 macro-ipoteze structurale + 5 teste de robustețe/sensibilitate pe date verificate:
   - Morți și răniți post-22 dec. pe județe: Rechizitoriul Parchetului Militar 2019 (L2557–L2570, 853 morți / 2.157 răniți)
@@ -272,10 +272,15 @@ def main():
     print(f"  Frontieră URSS în noduri ({len(urss_n)} vs {len(nurss_n)}): p_rank={fmt_p(mann_whitney_p(urss_n, nurss_n))} (N=1 -> neinformativ)")
     print(f"  Frontieră URSS: {sum(1 for x in PROVINCIAL_40 if x[8]=='URSS' and x[10]==0)}/{sum(1 for x in PROVINCIAL_40 if x[8]=='URSS')} județe fără nod militar major -> efect confundat")
     print(f"  Efectiv DSS vs. morți în noduri (N={len(in_nod)}): Pearson r={pearson(dss_n, post_n):.3f}, Spearman rho={spearman(dss_n, post_n):.3f}")
+    pre_n = [x[3] for x in in_nod]
+    print(f"  F1 vs. F2 în noduri (N={len(in_nod)}): Spearman rho={spearman(pre_n, post_n):.3f}, p_perm={fmt_p(perm_corr_p(pre_n, post_n, spearman))}")
     sib = [tuple(x[:11] + (1,)) if x[0] == "Sibiu" else x for x in PROVINCIAL_40]
     bul_s = [x[4] for x in sib if x[11] == 1]
     nobul_s = [x[4] for x in sib if x[11] == 0]
-    print(f"  Sensibilitate: Sibiu recodificat distribuire=1 (armare parțială documentată): p_rank={fmt_p(mann_whitney_p(bul_s, nobul_s))}")
+    print(f"  Sensibilitate: Sibiu recodificat distribuire=1 (armare parțială documentată), N=40: p_rank={fmt_p(mann_whitney_p(bul_s, nobul_s))}")
+    bul_sn = [x[4] for x in sib if x[10] == 1 and x[11] == 1]
+    nobul_sn = [x[4] for x in sib if x[10] == 1 and x[11] == 0]
+    print(f"  Sensibilitate: aceeași recodificare, numai între garnizoanele majore (N={len(bul_sn) + len(nobul_sn)}): p_rank={fmt_p(mann_whitney_p(bul_sn, nobul_sn))}")
 
     print("\n=== 3c. TESTE PRIMARE CU CORECȚIE HOLM–BONFERRONI (o singură statistică pe ipoteză, testul pe ranguri) ===")
     prim = {
