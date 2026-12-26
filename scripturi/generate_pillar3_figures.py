@@ -11,6 +11,7 @@ Toate valorile sunt cele din working-paper/atlas-decembrie-1989-working-paper-v3
 Coordonatele sunt logice (1440 x 650); textul nu coboară sub MIN_PX la această lățime.
 (Celelalte 9 planșe -> scripturi/generate_macro_figures.py)
 """
+import csv
 import pathlib
 from PIL import Image, ImageDraw, ImageFont
 
@@ -126,72 +127,85 @@ def save_plate(im, name):
 # ==============================================================================
 # Figura 8 (HIP-027, Ipoteza VII): textele comune dintre documentele oficiale
 # ==============================================================================
+# Limitele capitolelor rechizitoriului din 2019, în unități lexicale (CAP_2019 din analyze_pillar2_pillar3.py)
+CAP_I, CAP_VIII = 842, 19502
+
 def make_fig8_hip027():
     im, d = canvas()
     split_x = 952
     line(d, split_x, 24, split_x, H - 24, RULE, 1.2)
 
-    # A. Rețeaua textelor comune
+    # A. Ponderea textului comun: fiecare bară este documentul întreg, cu pasajele la locul lor
     lx, rx1 = M, 924
-    txt(d, lx, 16, "A. Texte comune, în pasaje de cel puțin 12 cuvinte", FSB(20), OXFORD)
+    bw = rx1 - lx
+    with open(ROOT / "date" / "pozitii_text_comun.csv", encoding="utf-8", newline="") as fh:
+        poz = list(csv.DictReader(fh))
 
-    rect(d, lx, 58, 322, 104, fill=OXFORD_SOFT, outline=OXFORD, width=1.6, radius=6)
-    txt(d, (lx + 322)/2, 81, "SRI (1991–1992)", FB(18), OXFORD, anchor="mm")
-    rect(d, 346, 58, 672, 104, fill=OXFORD_SOFT, outline=OXFORD, width=1.6, radius=6)
-    txt(d, (346 + 672)/2, 81, "Marele Stat Major și CAAT (1991)", FB(18), OXFORD, anchor="mm", maxw=310)
+    def suma(doc, cu, cat=None):
+        return sum(int(r["sfarsit"]) - int(r["inceput"]) for r in poz
+                   if r["document"] == doc and r["comun_cu"] == cu and cat in (None, r["categorie"]))
 
-    for x, a, b in [(64, "1.201 cuvinte, 44 de pasaje", "preluare declarată"),
-                    (370, "circa 320 de cuvinte", "preluare declarată parțial")]:
-        arrow(d, x, 104, x, 172, BURG, 3.4)
-        txt(d, x + 18, 114, a, FB(17), BURG, maxw=256)
-        txt(d, x + 18, 136, b, FR(16.5), INK2, maxw=256)
+    def total(doc):
+        return next(int(r["cuvinte_document"]) for r in poz if r["document"] == doc)
 
-    rect(d, lx, 172, 672, 220, fill=WHITE, outline=INK, width=2.0, radius=6)
-    txt(d, (lx + 672)/2, 196, "Raportul Comisiei Senatoriale (1994)", FB(19), INK, anchor="mm")
+    def proc(n, t):
+        return ro(100 * n / t, 1) + "%"
 
-    # Sinteza Parchetelor: posibil izvor comun
-    rect(d, 722, 124, rx1, 220, fill=OCHRE_SOFT, outline=OCHRE, width=1.4, radius=6)
-    for j, (t, f) in enumerate([("Sinteza Parchetelor", FB(17)), ("Militare (1990–1994)", FB(17)), ("posibil izvor comun", FI(16.5))]):
-        txt(d, (722 + rx1)/2, 148 + j*24, t, f, OCHRE, anchor="mm", maxw=190)
-    arrow(d, 722, 196, 674, 196, OCHRE, 2.4, dash=True)
-    # cadrul comun arată că izvorul posibil privește ambele rechizitorii
-    rect(d, lx - 10, 280, rx1 + 10, 374, fill=STONE, outline=OCHRE, width=1.2, radius=8)
-    arrow(d, 846, 220, 846, 280, OCHRE, 2.4, dash=True)
+    def bara(y0, y1, doc, cu, culori):
+        rect(d, lx, y0, rx1, y1, fill=STONE_DEEP)
+        k = bw / total(doc)
+        for r in poz:
+            if r["document"] == doc and r["comun_cu"] == cu:
+                a, b = lx + int(r["inceput"])*k, lx + int(r["sfarsit"])*k
+                rect(d, a, y0, max(b, a + 1/S), y1, fill=culori[r["categorie"]])
 
-    for x, a, b in [(64, "2.451 de cuvinte, 104 pasaje", "4 citări; restul, fără trimitere"),
-                    (574, "2.854 de cuvinte", "121 de pasaje; niciun citat")]:
-        arrow(d, x, 220, x, 292, BURG, 3.4)
-        txt(d, x + 18, 232, a, FB(17), BURG, maxw=250)
-        txt(d, x + 18, 254, b, FR(16.5), INK2, maxw=250)
+    def antet(y, titlu, doc):
+        txt(d, lx, y, titlu, FB(19), INK)
+        txt(d, rx1, y + 1, f"{ro(total(doc))} de cuvinte = 100%", FR(17), INK2, anchor="ra")
 
-    rect(d, lx, 292, 352, 362, fill=PETROL_SOFT, outline=PETROL, width=1.9, radius=6)
-    txt(d, (lx + 352)/2, 316, "Rechizitoriul din 2019", FB(18.5), PETROL, anchor="mm")
-    txt(d, (lx + 352)/2, 341, "niciun pasaj comun cu SRI", FR(16.5), INK2, anchor="mm")
-    rect(d, 550, 292, rx1, 362, fill=PETROL_SOFT, outline=PETROL, width=1.9, radius=6)
-    txt(d, (550 + rx1)/2, 327, "Rechizitoriul din 2022", FB(18.5), PETROL, anchor="mm")
-    arrow(d, 352, 327, 550, 327, PETROL, 3.4)
-    txt(d, 445, 304, "37.858 de cuvinte", FB(16.5), PETROL, anchor="mm", maxw=180)
-    txt(d, 445, 349, "764 de pasaje", FR(16.5), INK2, anchor="mm")
+    def pondere(y, doc, cu, text, col):
+        n = suma(doc, cu)
+        txt(d, lx, y, proc(n, total(doc)), FSB(25), col)
+        txt(d, lx + 92, y + 9, text.format(ro(n)), FR(17.5), col, maxw=bw - 92)
 
-    # Compoziția textului comun Senat – rechizitoriul din 2019
-    txt(d, lx, 398, "Senat și rechizitoriul din 2019: 2.131 de cuvinte distincte, după natura textului", FB(18), INK, maxw=880)
-    bx0 = lx
-    k = (rx1 - bx0) / 2131.0
-    x = bx0
-    segs = [(1260, "1.260", BURG), (722, "722", WARM_BAR), (149, "149", OXFORD)]
-    for n, lab, col in segs:
-        rect(d, x, 430, x + n*k, 472, fill=col)
-        txt(d, x + n*k/2, 451, lab, FB(20), INK if col == WARM_BAR else WHITE, anchor="mm")
-        x += n*k
-    txt(d, bx0, 480, "proză proprie, fără trimitere", FB(17), BURG)
-    txt(d, bx0 + 1260*k, 480, "documente terțe", FB(17), INK2)
-    txt(d, rx1, 480, "citate atribuite Senatului", FB(17), OXFORD, anchor="ra", maxw=220)
+    txt(d, lx, 16, "A. Cât din fiecare document se regăsește într-unul anterior", FSB(20), OXFORD, maxw=bw)
 
-    txt(d, lx, 522, "Din proza proprie, păstrate în rechizitoriul din 2022:", FB(18), INK)
-    rect(d, bx0, 554, bx0 + 1159*k, 596, fill=BURG)
-    rect(d, bx0 + 1159*k, 554, bx0 + 1260*k, 596, fill=BURG_SOFT, outline=BURG, width=1.2)
-    txt(d, bx0 + 1159*k/2, 575, "1.159", FB(20), WHITE, anchor="mm")
-    txt(d, bx0 + 1260*k + 14, 575, "din 1.260 de cuvinte", FB(17), BURG, anchor="lm")
+    SEN, P19, P22 = "Senat 1994", "Rechizitoriu 2019", "Rechizitoriu 2022"
+    antet(56, "Raportul Comisiei Senatoriale (1994)", SEN)
+    bara(83, 111, SEN, "SRI", {"": OXFORD})
+    pondere(115, SEN, "SRI", "comun cu notele SRI: {} cuvinte, preluare declarată", OXFORD)
+
+    antet(172, "Rechizitoriul din 2019 (extrasul public)", P19)
+    cat = {"proza_proprie": BURG, "document_tert": OCHRE, "citat_senat": OXFORD}
+    bara(199, 239, P19, SEN, cat)
+    k19 = bw / total(P19)
+    a, b = lx + CAP_I*k19, lx + CAP_VIII*k19
+    c17 = sum(int(r["sfarsit"]) - int(r["inceput"]) for r in poz if r["document"] == P19 and int(r["inceput"]) < CAP_VIII)
+    crest = suma(P19, SEN) - c17
+    for x0, x1, t in [(a, b, f"cap. I–VII, cronologia: {proc(c17, CAP_VIII - CAP_I)}"),
+                      (b + 5, rx1, f"cap. VIII–XIII, probele, dispozitivul: {proc(crest, total(P19) - CAP_VIII)}")]:
+        line(d, x0, 247, x1, 247, INK2, 1.4)
+        line(d, x0, 242, x0, 247, INK2, 1.4)
+        line(d, x1, 242, x1, 247, INK2, 1.4)
+        txt(d, (x0 + x1)/2, 252, t, FR(17), INK2, anchor="ma", maxw=x1 - x0)
+    pondere(276, P19, SEN, "comun cu Raportul Senatului: {} de cuvinte, din care:", BURG)
+    x = lx
+    for c, t in [("proza_proprie", "proză fără trimitere"), ("document_tert", "documente terțe"), ("citat_senat", "citate atribuite")]:
+        n = suma(P19, SEN, c)
+        rect(d, x, 319, x + 15, 334, fill=cat[c])
+        s_ = f"{t}: {ro(n)} ({proc(n, total(P19))})"
+        txt(d, x + 22, 316, s_, FR(17), INK2)
+        x += 22 + tw(d, s_, FR(17)) + 26
+
+    antet(368, "Rechizitoriul din 2022 (volumul public)", P22)
+    bara(395, 423, P22, P19, {"": PETROL})
+    pondere(426, P22, P19, "comun cu rechizitoriul din 2019: {} de cuvinte", PETROL)
+    bara(470, 498, P22, SEN, {"": BURG})
+    pondere(501, P22, SEN, "comun cu Raportul Senatului: {} de cuvinte, niciun citat atribuit", BURG)
+
+    rect(d, lx, 554, rx1, 620, fill=OCHRE_SOFT, outline=OCHRE, width=1.2, radius=5)
+    txt(d, lx + 16, 564, "Direcția preluării nu este stabilită: izvor comun posibil, Sinteza Parchetelor Militare", FB(17), OCHRE, maxw=bw - 32)
+    txt(d, lx + 16, 590, "Pasaje de cel puțin 12 cuvinte, fără dublă numărare. Între SRI și rechizitorii: niciunul.", FR(17), INK2, maxw=bw - 32)
 
     # B. Raportul Tismăneanu
     rx = split_x + 28

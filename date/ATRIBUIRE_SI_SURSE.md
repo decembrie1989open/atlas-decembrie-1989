@@ -6,6 +6,7 @@ Fișierele CSV din acest director conțin date construite de autorul studiului (
 - `dataset_bucuresti_dispozitiv_1989.csv` (studiul de caz București, `HIP-020`): cele 31 de obiective militare din București și Ilfov, după rechizitoriu (`OFF-2019 L2766–2840`); gruparea pe zone aparține autorului;
 - `clasificare_pasaje_senat_rechizitoriu.csv`: cele 91 de fragmente din rechizitoriu comune cu Raportul Senatului, clasificate după natura textului (Ipoteza VII, `HIP-027`; vezi punctul 7);
 - `clasificare_pasaje_senat_rechizitoriu_2022.csv`: cele 109 fragmente din rechizitoriul din 2022 comune cu Raportul Senatului, cu aceeași clasificare;
+- `pozitii_text_comun.csv`: poziția fiecărui pasaj comun în Raportul Senatului și în cele două rechizitorii, din care este desenată Figura 8;
 - `mentiuni_actori_rapoarte.csv`: mențiunile celor 26 de actori în Raportul Senatului și în cele două rechizitorii (Ipoteza VIII, `HIP-022`).
 
 Regimul juridic al textelor-sursă este descris în `texte/README.md` și în `LICENSE`. Corpusul analizat cuprinde 43 de surse (1.400.902 cuvinte): 33 de texte incluse (714.376 de cuvinte) și 10 surse externe (686.526 de cuvinte), care nu sunt redistribuite și ale căror adrese sunt reproduse la sfârșitul acestui fișier. Primele șase puncte indică sursele setului de date județean, ale celui privind Capitala și ale hărții.

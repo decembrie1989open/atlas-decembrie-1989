@@ -196,7 +196,7 @@ def run_pillar2():
 PERECHI_POZITII = {("T2_SENAT", "T3_PARCHET19"), ("T2_SENAT", "T3_PARCHET22"), ("T3_PARCHET19", "T3_PARCHET22")}
 
 
-def text_reuse(docs):
+def text_reuse(docs, perechi=None):
     """Secvențe comune de 7 cuvinte între grupuri instituționale, înlănțuite în pasaje de cel puțin 12 cuvinte."""
     N = 7
     inv = defaultdict(list)
@@ -249,7 +249,7 @@ def text_reuse(docs):
             wlen = min(e1 - s1, e2 - s2)
             if wlen >= 12:
                 spans.append((wlen, docs[d1]["grp"], docs[d2]["grp"]))
-                if (docs[d1]["grp"], docs[d2]["grp"]) in PERECHI_POZITII:
+                if (docs[d1]["grp"], docs[d2]["grp"]) in (perechi or PERECHI_POZITII):
                     sr_spans.append((s2, e2, d1, s1, e1, wlen))
     return spans, grp_pair_grams, sr_spans
 
@@ -611,6 +611,42 @@ def run_rechizitoriu_2022(actors, sr_spans19, docs38):
     mentiuni_2022(actors, " ".join(t for _, _, t in linii_2022) if disponibil else None)
 
 
+def verifica_pozitii(randuri):
+    """Pozițiile pasajelor comune, folosite de Figura 8: scrise dacă fișierul lipsește, altfel comparate cu el."""
+    cale = DATE / "pozitii_text_comun.csv"
+    cap = ["document", "cuvinte_document", "comun_cu", "inceput", "sfarsit", "categorie"]
+    if not cale.exists():
+        with open(cale, "w", encoding="utf-8", newline="") as fh:
+            csv.writer(fh, lineterminator="\n").writerows([cap] + randuri)
+    with open(cale, encoding="utf-8", newline="") as fh:
+        if list(csv.reader(fh)) != [cap] + [[str(v) for v in r] for r in randuri]:
+            raise SystemExit("EROARE: pozitii_text_comun.csv nu coincide cu textele.")
+    print(f"  Verificare: pozitii_text_comun.csv = text ({len(randuri)} fragmente).")
+
+
+def ponderi_text_comun(docs38, sr_spans19, lin19):
+    """Cât din fiecare text-țintă ocupă pasajele comune: cuvinte distincte / lungimea textului (Figura 8)."""
+    print("  Ponderea textului comun în textul-țintă (cuvinte distincte, fără dublă numărare):")
+    ac = {i for s, e, *_ in sr_spans19 for i in range(s, e)}
+    print(f"    Senat -> rechizitoriul din 2019: {len(ac)} din {len(lin19)} ({100 * len(ac) / len(lin19):.2f}%)")
+    pe_capitole(CAP_2019, lin19, ac)
+    _, _, sp = text_reuse(docs38, {("T2_SENAT", "T1_SRI")})
+    parti = {d: len(x["toks"]) for d, x in docs38.items() if x["grp"] == "T2_SENAT"}
+    acop = defaultdict(set)
+    for _, _, d, s, e, _ in sp:
+        acop[d].update(range(s, e))
+    n, tot = sum(map(len, acop.values())), sum(parti.values())
+    # poziții: părțile Raportului sunt așezate în ordinea lor, cu Opiniile separate la sfârșit
+    baza, poz = 0, []
+    for d in sorted(parti, key=lambda x: ("opinii" in x, x)):
+        poz += [("Senat 1994", tot, "SRI", baza + s, baza + e, "") for s, e, _ in reuneste([(s, e, None) for _, _, x, s, e, _ in sp if x == d])]
+        baza += parti[d]
+    print(f"    SRI -> Raportul Senatului: {n} din {tot} ({100 * n / tot:.2f}%)")
+    for d, t in parti.items():
+        print(f"      {d.removeprefix('OFF-1994-comisia-senatoriala-'):34s}: {t:6d} cuvinte, comune {len(acop[d]):6d} ({100 * len(acop[d]) / t:5.1f}%)")
+    return poz
+
+
 def verifica_pasaje_2022(sr_spans19, docs38, linii_2022):
     toks22, lin22, pag22 = [], [], []
     for ln, pg, t in linii_2022:
@@ -637,10 +673,14 @@ def verifica_pasaje_2022(sr_spans19, docs38, linii_2022):
     print("    Capitolele din 2022, partea prezentă în extrasul din 2019:")
     pe_capitole(CAP_2022, lin22, ac22)
 
+    poz = ponderi_text_comun(docs38, sr_spans19, lin19)
+
     # 11b. Soarta pasajelor comune Senat–2019
     with open(DATE / "clasificare_pasaje_senat_rechizitoriu.csv", encoding="utf-8", newline="") as fh:
         rows19 = list(csv.DictReader(fh))
     fr19 = reuneste([(s, e, None) for s, e, *_ in sr_spans19])
+    poz += [("Rechizitoriu 2019", len(toks19), "Senat 1994", s, e, r["categorie"]) for (s, e, _), r in zip(fr19, rows19)]
+    poz += [("Rechizitoriu 2022", len(toks22), "Rechizitoriu 2019", s, e, "") for s, e, _ in reuneste([(s, e, None) for s, e, *_ in sp])]
     print("  Pasajele comune Senat–2019, regăsite în 2022:")
     for cat in ("citat_senat", "document_tert", "proza_proprie"):
         sel = [(s, e) for (s, e, _), r in zip(fr19, rows19) if r["categorie"] == cat]
@@ -650,10 +690,11 @@ def verifica_pasaje_2022(sr_spans19, docs38, linii_2022):
     # 11c. Senat–2022: aceleași texte și praguri ca în Testul A, cu OFF-2022 în locul lui OFF-2019
     toate22, grame, sr22 = text_reuse({**{k: v for k, v in docs38.items() if k != OFF2019}, OFF2022: d22})
     fr22 = reuneste([(s, e, (sid, a, b)) for s, e, sid, a, b, _ in sr22])
+    verifica_pozitii(poz + [("Rechizitoriu 2022", len(toks22), "Senat 1994", s, e, "") for s, e, _ in fr22])
     prov = [x for x in sr22 if "-part5-" in x[2] or "-part7-" in x[2]]
     print("\n[HIP-027 · Senat–2022] Aceleași praguri, OFF-2022 în locul lui OFF-2019:")
     print(f"  7-grame unice: {len(grame[('T2_SENAT', 'T3_PARCHET22')])} | pasaje: {len(sr22)} | cuvinte (sumă pe perechi): {sum(x[5] for x in sr22)}")
-    print(f"  În textul din 2022: {len(fr22)} fragmente distincte, {sum(e - s for s, e, _ in fr22)} cuvinte")
+    print(f"  În textul din 2022: {len(fr22)} fragmente distincte, {sum(e - s for s, e, _ in fr22)} din {len(toks22)} cuvinte ({100 * sum(e - s for s, e, _ in fr22) / len(toks22):.2f}%)")
     print(f"  Cu Părțile V și VII: {len(prov)} pasaje, {sum(x[5] for x in prov)} cuvinte")
     sri = [w for w, g1, g2 in toate22 if {g1, g2} == {"T1_SRI", "T3_PARCHET22"}]
     print(f"  SRI–2022: 7-grame unice = {len(grame[('T1_SRI', 'T3_PARCHET22')])} | pasaje: {len(sri)} | cuvinte: {sum(sri)}")
