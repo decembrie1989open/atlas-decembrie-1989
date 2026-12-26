@@ -1,9 +1,9 @@
 # Decembrie 1989 în sursele oficiale: auditul documentelor și geografia violenței după 22 decembrie
 
-**Working Paper v3.8 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
+**Working Paper v3.8.1 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv și date:** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`  
 **Corpus analizat:** 43 de surse, 1.400.902 cuvinte (77,9% din afara Fondului SRI): 33 de texte incluse în repository și 10 surse externe, indicate prin link | 194 de ancore în fișele de ipoteză și 376 de citate în lucrare și pe site, verificate automat | 14 planșe  
-**Notă de versiune:** v3.8 corectează versiunea anterioară după o verificare integrală și integrează documente identificate ulterior: volumul I integral al rechizitoriului din 2019, sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră și proveniența stenogramei din 20 decembrie. Măsurătorile Ipotezelor VII și VIII sunt extinse la volumul integral, iar Ipoteza II este controlată prin populația urbană. Au fost corectate morții din prima fază în trei județe (Alba, Arad și Sibiu), codificarea condițiilor C1–C4 și orele debutului focului în trei orașe. Verdictele se mențin, cu precizări la Ipotezele V.b, VI și VII. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine documentare suplimentară la Ipoteza VII (Anexa A.12); lucrarea cuprinde astfel zece ipoteze. Modificările versiunilor 3.3–3.7 sunt descrise în capitolul 15, iar corecturile, în Anexa D.
+**Notă de versiune:** v3.8 corectează versiunea anterioară după o verificare integrală și integrează documente identificate ulterior: volumul I integral al rechizitoriului din 2019, sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră și proveniența stenogramei din 20 decembrie. Măsurătorile Ipotezelor VII și VIII sunt extinse la volumul integral, iar Ipoteza II este controlată prin populația urbană. Au fost corectate morții din prima fază în trei județe (Alba, Arad și Sibiu), codificarea condițiilor C1–C4 și orele debutului focului în trei orașe. Verdictele se mențin, cu precizări la Ipotezele V.b, VI și VII. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine documentare suplimentară la Ipoteza VII (Anexa A.12); lucrarea cuprinde astfel zece ipoteze. Modificările versiunilor 3.3–3.7 sunt descrise în capitolul 15, iar corecturile, în Anexa D. Versiunea 3.8.1 corectează scara barelor din tabelul județelor de pe site și numărul ipotezelor din subtitlul PDF-ului; datele, testele și verdictele nu se modifică.
 
 ---
 
@@ -833,13 +833,13 @@ Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5
 
 Această organizare a muncii nu a prevenit toate erorile. Versiunea 3.1 conținea afirmații fără acoperire în surse, inclusiv una într-o figură, enumerate în Anexa D. Reviziile ulterioare, realizate tot cu asistență AI, nu înlocuiesc evaluarea unui istoric.
 
-### Modificările din versiunile 3.3–3.8
+### Modificările din versiunile 3.3–3.8.1
 
 Versiunea 3.3 readuce, după reverificarea în surse, dovezi valide eliminate în v3.2, este reorganizată în jurul a unsprezece ipoteze, introduce în corpus rechizitoriul din 29 iulie 2022 și recodifică după surse condițiile C1–C4 (Anexa A.1).
 
 Versiunile 3.4–3.7 nu modifică datele, testele statistice și verdictele. Ele raportează textele comune la lungimea fiecărui document, limitează studiul de caz București la Ipotezele I și III, separă Ipoteza V în V.a și V.b și adoptă normele bibliografice ale Academiei Române.
 
-Versiunea 3.8 integrează documente identificate după publicarea versiunii anterioare: sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră, proveniența stenogramei din 20 decembrie și volumul I integral al rechizitoriului din 2019, la care sunt extinse măsurătorile Ipotezelor VII și VIII. Ea adaugă la Ipoteza II controlul prin populația urbană, introduce controlul automat al citatelor din lucrare și de pe site și corectează cifrele primei faze în trei județe și orele debutului focului în trei orașe. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine Anexa A.12; lucrarea cuprinde zece ipoteze. Corecturile sunt enumerate în Anexa D.
+Versiunea 3.8 integrează documente identificate după publicarea versiunii anterioare: sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră, proveniența stenogramei din 20 decembrie și volumul I integral al rechizitoriului din 2019, la care sunt extinse măsurătorile Ipotezelor VII și VIII. Ea adaugă la Ipoteza II controlul prin populația urbană, introduce controlul automat al citatelor din lucrare și de pe site și corectează cifrele primei faze în trei județe și orele debutului focului în trei orașe. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine Anexa A.12; lucrarea cuprinde zece ipoteze. Versiunea 3.8.1 corectează scara barelor din tabelul județelor de pe site și numărul ipotezelor din subtitlul PDF-ului; datele, testele și verdictele nu se modifică. Corecturile sunt enumerate în Anexa D.
 
 ### Statutul lucrării
 
@@ -1302,7 +1302,7 @@ Lista cuprinde izvoarele și lucrările citate sau incluse în corpus. Codul din
 
 ## Anexa D — Erată: ce s-a schimbat față de versiunile anterioare
 
-Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile corectate în v3.3, prezente în versiunile publicate anterior (v3.2, v3.1 sau ambele), al treilea, corecturile din v3.4, ale unor erori prezente în v3.3 și, în parte, în versiunile anterioare, al patrulea, corecturile din v3.6, privind descrierea a două surse, al cincilea, o corectură din v3.7, iar al șaselea, cele 69 de corecturi din v3.8, rezultate din verificarea integrală a lucrării și din documentele identificate ulterior. Sunt înregistrate numai afirmațiile publicate anterior și corectate, nu și completările. Până la v3.7, setul de date județean nu s-a modificat, iar dintre testele pe județe s-a corectat numai valoarea privind recodificarea Sibiului; v3.8 corectează morții din Faza 1 în trei județe și testul care depinde de ei.
+Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile corectate în v3.3, prezente în versiunile publicate anterior (v3.2, v3.1 sau ambele), al treilea, corecturile din v3.4, ale unor erori prezente în v3.3 și, în parte, în versiunile anterioare, al patrulea, corecturile din v3.6, privind descrierea a două surse, al cincilea, o corectură din v3.7, al șaselea, cele 69 de corecturi din v3.8, rezultate din verificarea integrală a lucrării și din documentele identificate ulterior, iar al șaptelea, două corecturi din v3.8.1, privind un grafic de pe site și subtitlul PDF-ului. Sunt înregistrate numai afirmațiile publicate anterior și corectate, nu și completările. Până la v3.7, setul de date județean nu s-a modificat, iar dintre testele pe județe s-a corectat numai valoarea privind recodificarea Sibiului; v3.8 corectează morții din Faza 1 în trei județe și testul care depinde de ei.
 
 ### Corecturi introduse în v3.2
 
@@ -1478,3 +1478,10 @@ Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile
 | Consumul de muniție, prezentat ca argument împotriva unei forțe adverse numeroase (v3.3–v3.7) | Argumentul este absența morților, a prizonierilor și a armamentului confirmați documentar; consumul nu deosebește focul dezorganizat de provocarea limitată |
 | Consumul de circa 12,6 milioane de cartușe, descris în rezumat de „documentele militare” drept excesiv și în mare măsură necontrolat (v3.3–v3.7) | Aprecierea totalului aparține actelor de anchetă; documentele militare cunoscute semnalează un consum exagerat și nerespectarea regimului de foc, fără să aprecieze totalul național |
 | Ipoteza X, infirmabilă prin expertize balistice care ar indica muniție străină (v3.2–v3.7) | Infirmabilă prin documente din care ar rezulta că cea mai mare parte a consumului provine din trageri conduse asupra unor ținte confirmate; expertizele privesc existența adversarului |
+
+### Corecturi introduse în v3.8.1
+
+| În versiunile anterioare | În v3.8.1 |
+|---|---|
+| Tabelul județelor de pe site: bara Bucureștiului (409 morți) avea aceeași lungime cu a Sibiului (86), deoarece scara era limitată la 86; valorile de la 1 la 4 aveau, de asemenea, bare egale (v2.0–v3.8) | Scară unică, de la 0 la 409, fără lungime minimă; cifrele din tabel erau corecte și nu se modifică |
+| Subtitlul PDF-ului anunța „unsprezece ipoteze” (v3.8) | Zece ipoteze; restul lucrării indica numărul corect |
