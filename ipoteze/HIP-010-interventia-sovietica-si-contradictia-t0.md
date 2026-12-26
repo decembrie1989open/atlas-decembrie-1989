@@ -2,9 +2,9 @@
 id: HIP-010
 titlu: "București și Moscova, 22–24 decembrie 1989: anunțul unui ajutor militar și refuzul sovietic de a interveni"
 data_formulare: 2026-12-20
-versiune: v3.6
-ipoteza: "Ipoteza IV. Sursele nu susțin o intervenție sovietică decisă dinainte."
-verdict: "Susținută în limitele corpusului. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza lui."
+versiune: v3.7
+ipoteza: "Ipoteza IV. Sursele nu susțin o intervenție sovietică decisă în prealabil."
+verdict: "Susținută în limitele corpusului. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza acestuia."
 incadrare: "capitolul 7, Figura 5, împreună cu HIP-005 și HIP-012; Anexa A.6"
 statut_constatare: "verificare documentară"
 statut_noutate: "cunoscut; aici verificat lexical"
@@ -72,7 +72,7 @@ Rechizitoriile sunt acte de acuzare. Cauza a fost restituită definitiv la parch
 ## 4. Sursele și limitele lor
 
 - **Declarația martorului din `2017` este cea mai directă probă românească din corpus.** Ea atestă o întrebare exploratorie, nu o cerere formală. Ordinul îi este atribuit generalului Eftimescu, iar inițiativa lui Ion Iliescu și a generalului Militaru rămâne o deducție a acuzării. Convorbirea este ulterioară anunțului TVR de la `10:30`. Forța probei este limitată de cei `27` de ani scurși.
-- **Trupele de la frontieră.** Rechizitoriile deduc existența cererii și din prezența unor trupe sovietice la granița de est (`OFF-2019 L4271–L4275`; `OFF-2022`, p. 275). Declarațiile din `2017–2018` (p. 271–275) nu descriu același fapt. Unele vorbesc despre o ofertă a grănicerilor sovietici și despre refuzul românesc, una despre cererea unui responsabil local din Maramureș de a permite intrarea trupelor sovietice, altele despre anunțarea unor elicoptere sau coloane sovietice ori despre zgomote de șenile, neconfirmate, la frontieră. Un martor de la Botoșani leagă întâlnirea de anunțul TVR (p. 271). Această explicație nu acoperă relatările care plasează oferta, refuzul sau anunțul desantului încă din noaptea de `22` spre `23 decembrie` (p. 275; `Partea III, L35`; `Partea IV, L580–L581`).
+- **Trupele de la frontieră.** Rechizitoriile deduc existența cererii și din prezența unor trupe sovietice la granița de est (`OFF-2019 L4271–L4275`; `OFF-2022`, p. 275). Declarațiile din `2017–2018` (p. 271–275) nu descriu același fapt. Unele menționează o ofertă a grănicerilor sovietici și refuzul românesc, una, cererea unui responsabil local din Maramureș de a permite intrarea trupelor sovietice, altele, anunțarea unor elicoptere sau coloane sovietice ori zgomote de șenile, neconfirmate, la frontieră. Un martor de la Botoșani leagă întâlnirea de anunțul TVR (p. 271). Această explicație nu acoperă relatările care plasează oferta, refuzul sau anunțul desantului încă din noaptea de `22` spre `23 decembrie` (p. 275; `Partea III, L35`; `Partea IV, L580–L581`).
 - **Raportul Senatului și rechizitoriul sunt texte înrudite** (`HIP-027`). Pasajele lor despre dreptul de semnătură în cadrul Tratatului de la Varșovia sunt foarte apropiate.
 - **Declarația generalului Gușă este ulterioară evenimentelor** și îl privește direct.
 - **Afirmația generalului Militaru despre cele „șase luni” este o declarație politică** făcută într-o discuție agitată. Nu dovedește singură existența unei organizații.
@@ -81,7 +81,7 @@ Rechizitoriile sunt acte de acuzare. Cauza a fost restituită definitiv la parch
 
 ## 5. Concluzie
 
-Sursele consultate nu conțin dovada unei operațiuni conduse de la Kremlin și arată un refuz diplomatic explicit la `24 decembrie`. Rechizitoriul din `2022` constată, la rândul lui, că nu există „nicio probă juridică” privind participarea unor forțe armate străine (p. 304). Sursele nu exclud activități obișnuite de informații și nu lămuresc cine a inițiat anunțul televizat din `23 decembrie`. Pentru zilele anterioare prăbușirii regimului, corpusul conține creșterea intrărilor, relatări despre grupuri rămase în unele județe (`Partea I, L287, L289–L290`) și, probabil, zgomote neconfirmate la frontieră (`OFF-2022`, p. 273); niciuna nu este specifică unei intervenții militare.
+Sursele consultate nu conțin dovada unei operațiuni conduse de la Kremlin și arată un refuz diplomatic explicit la `24 decembrie`. Rechizitoriul din `2022` constată, la rândul lui, că nu există „nicio probă juridică” privind participarea unor forțe armate străine (p. 304). Sursele nu exclud activități obișnuite de informații și nu lămuresc cine a inițiat anunțul televizat din `23 decembrie`. Pentru zilele anterioare prăbușirii regimului, corpusul conține creșterea intrărilor, relatări despre grupuri rămase în unele județe (`Partea I, L287, L289–L290`) și, probabil, zgomote neconfirmate la frontieră (`OFF-2022`, p. 273); niciunul dintre aceste elemente nu este specific unei intervenții militare.
 
 ## 6. Raportarea la literatură
 

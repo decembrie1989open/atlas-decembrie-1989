@@ -1,9 +1,9 @@
 # HIP-028: Cronologia primelor focuri după `22 decembrie 1989`
 
-- **Versiune:** v3.6
+- **Versiune:** v3.7
 - **Statut:** descriptiv. Testul statistic din versiunea anterioară a fost retras.
 - **Statut față de literatură:** noutatea nu a fost verificată față de cronologiile existente
-- **Ipoteza:** IX. În orașele cu debut datat, focul a început decalat și, cu o excepție, după apus.
+- **Ipoteza:** IX. În orașele pentru care debutul tirurilor este datat, acesta s-a produs la ore diferite și, cu o singură excepție, după apusul soarelui.
 - **Verdict:** Descriptivă. Testul inferențial publicat anterior a fost retras.
 - **Locul în lucrare:** capitolul 12, Figura 10; Anexa A.10.
 - **Surse principale:** `OFF-1994` Părțile III, IV, V, VI, VII (`T2`), `OFF-2019`, `OFF-2022` și `DOS-2011-cedo-asociatia-21-decembrie` (`T3`)

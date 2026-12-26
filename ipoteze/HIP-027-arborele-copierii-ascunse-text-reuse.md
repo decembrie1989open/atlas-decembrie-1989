@@ -1,6 +1,6 @@
 # HIP-027: Textele comune dintre notele SRI, Raportul Senatului (1994) și rechizitoriile din 2019 și 2022
 
-- **Versiune:** v3.6
+- **Versiune:** v3.7
 - **Ipoteza:** VII. Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent.
 - **Verdict:** Susținută pentru pasajele comune. Direcția preluării rămâne incertă, din cauza unui posibil izvor comun, *Sinteza Parchetelor Militare*.
 - **Locul în lucrare:** capitolul 10, Figura 8; Anexa A.9.
@@ -12,7 +12,7 @@
 
 ## 1. Ipoteza
 
-Volumele SRI (`1991–1992`), Raportul Senatului (`1994`) și rechizitoriile (`2019`, `2022`) formează un lanț de texte înrudite, prin preluare sau printr-un izvor comun. Acolo unde au pasaje comune, acordul dintre ele nu este o confirmare independentă. Dependența se stabilește pasaj cu pasaj: niciun fragment de cel puțin `12` cuvinte nu străbate întregul lanț.
+Volumele SRI (`1991–1992`), Raportul Senatului (`1994`) și rechizitoriile (`2019`, `2022`) formează un lanț de texte înrudite, prin preluare sau printr-un izvor comun. Acolo unde au pasaje comune, acordul dintre ele nu este o confirmare independentă. Dependența se stabilește pasaj cu pasaj: niciun fragment de cel puțin `12` cuvinte nu este comun întregului lanț.
 
 Am căutat secvențe comune de șapte cuvinte, fără potrivirile din interiorul aceleiași instituții, și am reținut pasajele de cel puțin `12` cuvinte.
 

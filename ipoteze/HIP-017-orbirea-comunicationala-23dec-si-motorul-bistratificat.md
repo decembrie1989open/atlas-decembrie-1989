@@ -2,8 +2,8 @@
 id: HIP-017
 titlu: "Comunicații întrerupte, alarme și incidente locale după 22 decembrie 1989"
 statut: activă
-versiune: "v3.6"
-ipoteza: "Ipoteza III. Lipsa legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în lupte."
+versiune: "v3.7"
+ipoteza: "Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate."
 verdict: "Mecanism plauzibil; originea semnalelor radar nestabilită."
 incadrare: "capitolul 5, Figura 3, împreună cu HIP-007; Anexa A.3"
 nivel_evidenta: "mecanism plauzibil; dovezi documentare, fără test statistic"
@@ -21,7 +21,7 @@ ipoteze_conexe: [HIP-007, HIP-016, HIP-018, HIP-019, HIP-027]
 
 # HIP-017 — Comunicații întrerupte, alarme și incidente locale după `22 decembrie 1989`
 
-**Locul în lucrare (v3.6):** Ipoteza III. Lipsa legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în lupte; capitolul 5, Figura 3, împreună cu HIP-007; Anexa A.3.
+**Locul în lucrare (v3.7):** Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate; capitolul 5, Figura 3, împreună cu HIP-007; Anexa A.3.
 
 **Verdict:** Mecanism plauzibil; originea semnalelor radar nestabilită.
 
@@ -73,9 +73,9 @@ Modelul este o interpretare. Ordinea cauzală nu a fost testată, iar o parte di
   > *"Comandamentul Marinei Militare a dispus trimiterea unei subunităţi din U.M. 02039 Mangalia, fără a cunoaşte că acolo existau unele forţe ce asigurau paza obiectivului. Sosirea subunităţii a fost interpretată de apărători ca acţiune teroristă şi ca urmare au deschis focul asupra acestora. În schimbul de focuri executat şi-a pierdut viaţa (...)"*
 - **Arad, autoblindat al miliției lovit de un TAB al armatei și două detașamente de tancuri aflate față în față:** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L130–L138]`
   > *"automobilul blindat ce se deplasa încet a fost ajuns din urmă de un TAB, condus de (...) de la U.M. 01191 – Lipova care, crezând că în maşină sunt terorişti, a deschis foc de nimicire asupra ABI-ului. A fost ucis cpt. de miliţie (...) [...] S-au numărat 86 de găuri de glonţ în partea din spate a maşinii [...] (...) a trimis 5 tancuri spre Arad fără să anunţe unităţile militare din oraş, astfel că, pe drumul Zădărenilor s-au trezit două detaşamente de tancuri faţă în faţă."*
-  În județul Arad, forțe ale aceleiași părți s-au întâlnit de trei ori în situații în care se puteau lua drept adversar. Pe drumul Zădărenilor, după aprecierea Raportului, focul a fost evitat probabil numai pentru că cei doi comandanți se cunoșteau (`L138`). La Moneasa, două subunități dirijate greșit în teren s-ar fi nimicit reciproc dacă ordinul de foc nu ar fi fost contramandat (`L132`). A treia oară, un transportor venit de la Lipova a tras asupra blindatului miliției (`L130`). Cele trei episoade au o singură sursă și nu măsoară frecvența mecanismului.
+  În județul Arad, forțe ale aceleiași părți s-au întâlnit de trei ori în situații în care se puteau confunda reciproc cu adversarul. Pe drumul Zădărenilor, după aprecierea Raportului, focul a fost evitat probabil numai pentru că cei doi comandanți se cunoșteau (`L138`). La Moneasa, două subunități dirijate greșit în teren s-ar fi nimicit reciproc dacă ordinul de foc nu ar fi fost contramandat (`L132`). A treia oară, un transportor venit de la Lipova a tras asupra blindatului miliției (`L130`). Cele trei episoade au o singură sursă și nu măsoară frecvența mecanismului.
 
-- **Coșereni (`23 decembrie`, ora `8:30`).** Un elicopter militar a primit prin radio ordinul fals de a se îndrepta spre un divizion de rachete, avertizat telefonic că va fi atacat; aparatul, asupra căruia s-a tras, a fost avariat și silit să aterizeze (`Partea VIII, L94`, după sinteza militară din `1991`). Autorul apelurilor nu este cunoscut, iar episodul are o singură sursă. Legătura lui cu un semnal radar anume nu este dovedită. Sinteza din `1991` afirmă totuși, în general, că alarmele telefonice false au apărut concomitent cu țintele de pe ecrane (`CAAT-1991, p. 186–187`), iar doi martori declară că apelurile coincideau cu ele ca loc sau ca parametri (`OFF-2022`, p. 261–262, 264); vezi HIP-007.
+- **Coșereni (`23 decembrie`, ora `8:30`).** Un elicopter militar a primit prin radio ordinul fals de a se îndrepta spre un divizion de rachete, avertizat telefonic că va fi atacat; aparatul, asupra căruia s-a tras, a fost avariat și silit să aterizeze (`Partea VIII, L94`, după sinteza militară din `1991`). Autorul apelurilor nu este cunoscut, iar episodul are o singură sursă. Legătura lui cu un semnal radar anume nu este dovedită. Sinteza din `1991` afirmă totuși, în general, că alarmele telefonice false au apărut concomitent cu țintele de pe ecrane (`CAAT-1991, p. 186–187`), iar doi martori declară că apelurile coincideau cu acestea în privința locului sau a parametrilor (`OFF-2022`, p. 261–262, 264); vezi HIP-007.
 - **Reșița, foc propriu prezentat ca atac terorist.** Trei militari au fost uciși de un ofițer și de o santinelă din propriile unități (p. 314–315); cazurile s-au încheiat cu două condamnări la câte `15` ani: `[OFF-2022-parchet-militar-rechizitoriu | T3 | L14574-L14577]`
   > *"Sunt două cazuri relevante de omor cu autori cunoscuţi de la bun început, prezentate iniţial ca fiind situaţii în care militarii respectivi au fost catalogaţi ca fiind omorâţi de forţele teroriste"*
   Raportul Senatului atribuia teroriștilor `10` militari uciși la Reșița (`Partea VII, L817–825`). Tabelul pierderilor Regimentului 17 ([scanări](https://rolandothomassonphd.blog/2023/10/29/)) și ordonanța din `2010` (ep. 92, 94) arată că cel puțin două dintre cele patru morți raportate de regiment ca pierderi în luptă nu au fost provocate de un atacator.

@@ -2,9 +2,9 @@
 id: HIP-012
 titlu: "România în stenograma de la Malta (2–3 decembrie 1989) și replica despre „doctrina Brejnev” din 24 decembrie"
 data_formulare: 2026-12-20
-versiune: v3.6
-ipoteza: "Ipoteza IV. Sursele nu susțin o intervenție sovietică decisă dinainte."
-verdict: "Susținută în limitele corpusului. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza lui."
+versiune: v3.7
+ipoteza: "Ipoteza IV. Sursele nu susțin o intervenție sovietică decisă în prealabil."
+verdict: "Susținută în limitele corpusului. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza acestuia."
 incadrare: "capitolul 7, Figura 5, împreună cu HIP-005 și HIP-010"
 statut_constatare: "verificare lexicală într-un document publicat"
 statut_noutate: "cunoscut; aici verificat lexical"
@@ -23,7 +23,7 @@ Nicolae Ceaușescu, în `20 decembrie 1989`, și generalul Ștefan Gușă, în d
 
 **Stenograma publicată nu conține o asemenea înțelegere.** Numele lui Ceaușescu și Bucureștiul nu apar, iar România este menționată o singură dată (`ARH-1989-nsarchive-malta-summit`, `L1591`). În acel pasaj, președintele Bush dă România drept exemplu de țară în care valorile occidentale nu înseamnă o intruziune a sistemului american.
 
-Documentele sovietice publicate în `1998` nu exclud alte niveluri de acțiune. Editorul lor american observă că scrisoarea lui Șevardnadze din `20 decembrie` nu exclude acțiuni ale unor eșaloane inferioare, de exemplu ale rezidenței KGB din București, și citează opinia istoricului R. Craig Nation că implicarea serviciilor de securitate sovietice în complot este „a distinct possibility” (`ARH-1998, L343–L357`), fără să o însușească: documentul arată, după el, că informațiile KGB nu ajungeau la vârf.
+Documentele sovietice publicate în `1998` nu exclud alte niveluri de acțiune. Editorul lor american observă că scrisoarea lui Șevardnadze din `20 decembrie` nu exclude acțiuni ale unor eșaloane inferioare, de exemplu ale rezidenței KGB din București, și citează opinia istoricului R. Craig Nation că implicarea serviciilor de securitate sovietice în complot este „a distinct possibility” (`ARH-1998, L343–L357`), fără să și-o însușească: în opinia sa, documentul arată că informațiile KGB nu ajungeau la conducerea politică.
 
 **Cum poate fi infirmată:** printr-un document despre o înțelegere privind România, de exemplu o consemnare americană paralelă a unei discuții care lipsește din stenograma publicată.
 

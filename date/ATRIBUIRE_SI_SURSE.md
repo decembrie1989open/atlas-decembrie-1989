@@ -1,4 +1,4 @@
-# Atribuire și surse ale datelor agregate (v3.6)
+# Atribuire și surse ale datelor agregate (v3.7)
 
 Fișierele CSV din acest director conțin date construite de autorul studiului (CC BY 4.0) pe baza surselor de mai jos:
 

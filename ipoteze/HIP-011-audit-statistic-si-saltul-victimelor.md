@@ -2,9 +2,9 @@
 id: HIP-011
 titlu: "Bilanțurile oficiale ale victimelor, 1989–2022: erori de adunare și cifre incompatibile"
 data_formulare: 2026-12-20
-versiune: v3.6
+versiune: v3.7
 ipoteza: "Ipoteza V.a. Bilanțurile oficiale conțin erori."
-verdict: "Susținută; se verifică prin adunare și comparație."
+verdict: "Susținută; verificabilă prin recalcularea totalurilor și prin compararea documentelor."
 incadrare: "capitolul 8, Figura 6, împreună cu HIP-013; Anexa A.7"
 statut_constatare: "verificare aritmetică directă"
 statut_noutate: "inventarul erorilor: posibil nou (de verificat); proporția morților după 22 decembrie: cunoscută"
@@ -24,7 +24,7 @@ surse_implicate:
 
 Bilanțurile oficiale publicate între `1989` și `2022` conțin erori interne care pot fi verificate prin simplă adunare. Toate converg totuși asupra unui fapt cunoscut: circa `85%` dintre morți sunt de după plecarea lui Nicolae Ceaușescu (`853` din `1.006` în rechizitoriul din `2019`; `857` din `1.010` în cel din `2022`; `942` din `1.104` în *Opiniile separate* și în Raportul Tismăneanu).
 
-**Cum poate fi infirmată:** prin refacerea adunărilor la liniile citate sau prin tabelele originale, dacă arată că diferențele provin din transcriere.
+**Cum poate fi infirmată:** prin recalcularea totalurilor la liniile citate sau prin tabelele originale, dacă arată că diferențele provin din transcriere.
 
 Rechizitoriile sunt acte de acuzare. Cauza a fost restituită definitiv la parchet la `20 septembrie 2024` și nu există o hotărâre pe fond.
 

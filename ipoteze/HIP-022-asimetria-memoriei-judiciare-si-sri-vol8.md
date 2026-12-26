@@ -1,6 +1,6 @@
 # HIP-022: Pe cine numesc rapoartele — Senat (1994), Raportul Tismăneanu (2006) și rechizitoriile (2019, 2022)
 
-- **Versiune:** v3.6
+- **Versiune:** v3.7
 - **Ipoteza:** VIII. Rechizitoriile concentrează mențiunile nominale asupra inculpaților.
 - **Verdict:** Susținută. Afirmația din v3.1 potrivit căreia ierarhia actorilor nu se corelează cu cea din Raportul Senatului a fost infirmată.
 - **Locul în lucrare:** capitolul 11, Figura 9.
@@ -16,7 +16,7 @@ Cele patru documente distribuie diferit mențiunile nominale între aceiași `26
 
 1. **Corelația dintre Senat și rechizitoriul din `2022`, cu numele în clar, este moderată.** Corelația de rang este `ρ = +0,488` pentru toți actorii, `+0,398` fără cei `7` mascați în `2019` și `+0,537` fără cei trei inculpați. Pentru extrasul din `2019`, valoarea este `ρ = +0,075` pentru toți cei `26` de actori și `ρ = +0,167` fără cei `7` actori mascați. Corelația slabă din `2019` este, în mare parte, un efect al extrasului din `2019`, anonimizat și incomplet: `11` dintre cei `26` de actori au acolo zero mențiuni, șase dintre ei pentru că sunt mascați.
 2. **Cei trei inculpați ocupă mai mult loc în rechizitoriu.** Ponderea lor crește de la `11,9%` (`158` din `1.326` de mențiuni) la `50,7%` în `2019` (`190` din `375`, de `4,25` ori) și la `45,9%` în `2022` (`587` din `1.279`, de `3,85` ori). În textul propriu al procurorului din `2022`, fără citate, ponderea este de `50,2%`; în citate, de `37,0%`.
-3. **Raportul Tismăneanu aproape că nu menționează comanda militară din decembrie 1989.** `Vasile Milea`, `Ștefan Gușă`, `Nicolae Militaru` și alți comandanți din listă nu apar deloc.
+3. **Raportul Tismăneanu menționează doar marginal comanda militară din decembrie 1989.** `Vasile Milea`, `Ștefan Gușă`, `Nicolae Militaru` și alți comandanți din listă nu apar deloc.
 
 Explicația cea mai simplă pentru primele două constatări este procedurală: numai persoanele în viață pot fi trimise în judecată. Un rechizitoriu vorbește firesc mai mult despre inculpați. În `2022`, obiectul cauzei a fost limitat la faptele celor trei (p. 22, 341).
 

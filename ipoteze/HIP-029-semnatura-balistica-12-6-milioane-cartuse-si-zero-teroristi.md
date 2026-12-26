@@ -1,6 +1,6 @@
 # HIP-029: Muniția consumată în decembrie 1989 raportată la numărul morților
 
-- **Versiune:** v3.6
+- **Versiune:** v3.7
 - **Statut:** indicator descriptiv, fără etalon de comparație
 - **Statut față de literatură:** raport calculat aici; noutatea nu a fost verificată
 - **Ipoteza:** X. Documentele militare descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat.
@@ -32,7 +32,7 @@ Consumul de muniție, lipsa condamnărilor și lipsa, potrivit rechizitoriului, 
 
 ![Figura 11 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)](../figuri/fig13_semnatura_balistica_hip029.png)
 
-| Loc | Muniție trasă | Morți | Cartușe pe mort | Sursă |
+| Loc | Muniție trasă | Morți | Cartușe la un deces | Sursă |
 |:---|:---:|:---:|:---:|:---|
 | **România, `22–30 decembrie`** | circa `12.600.000` (numai MApN) | `857` | `14.702` | `OFF-2022`, p. 123 |
 | **Otopeni, un singur regiment** | `478.141` | `48` | `9.961` | `OFF-2022`, p. 113, 204–205 |
@@ -89,7 +89,7 @@ Rapoartele se refac cu [analyze_pillar2_pillar3.py](../scripturi/analyze_pillar2
 
   În trei cazuri, dimensiunea neobișnuită aparține unui glonț sau unui miez din dotarea armatei. Numai glonțul de `9 mm` rămâne neatribuit. Niciun obiect nu este legat de o victimă.
 - **„Teroriștii” revendicați.** [Jurnalul Regimentului 70 Geniu Aviație](https://rolandothomassonphd.blog/2021/12/18/dosarul-revolutiei-the-past-is-coming-8-m-ap-n-c-av-m-aprilie-1991-jurnalul-actiunilor-de-lupta-in-urma-acestor-acituni-victimele-gruparilor-teroriste-s-au-ridicat-la-27-morti-astfel-p/), din `1991`, raportează `36` de morți la București, iar școala militară din Brașov, trei. Documentele nu indică identități sau arme. Ordonanța din `2010` consemnează în Capitală numai patru decedați neidentificați ([ep. 3](https://mariusmioc.wordpress.com/2013/05/27/cercetarile-parchetului-in-dosarul-revolutiei-3-situatia-de-fapt-generala/)).
-- **Piața Iancului, `23 decembrie`.** Este cazul cel mai precis: un echipaj USLA a ucis, într-un apartament identificat ca loc din care se trăgea, două persoane îmbrăcate în civil și fără documente. Cadavrele au fost preluate de gărzile patriotice, iar urma lor s-a pierdut; *Opiniile separate* întreabă unde este armamentul (`L907–L908`). Aceleași pagini consemnează rănirea a doi militari la MApN de către un individ în combinezon negru, neidentificat (`L909–L910`). Până la confruntarea cu registrele medico-legale, relatările rămân neverificate: nu pot fi folosite ca probă a existenței atacatorilor, dar nici ignorate.
+- **Piața Iancului, `23 decembrie`.** Este cazul cel mai precis: un echipaj USLA a ucis, într-un apartament identificat ca loc din care se trăgea, două persoane îmbrăcate în civil și fără documente. Cadavrele au fost preluate de gărzile patriotice, iar destinația lor ulterioară nu este cunoscută; *Opiniile separate* ridică problema locului în care se află armamentul (`L907–L908`). Aceleași pagini consemnează rănirea a doi militari la MApN de către un individ în combinezon negru, neidentificat (`L909–L910`). Până la confruntarea cu registrele medico-legale, relatările rămân neverificate: nu pot fi folosite ca probă a existenței atacatorilor, dar nici ignorate.
 - **Numărător și numitor diferiți.** Cele `12,6` milioane de cartușe aparțin numai forțelor MApN; morții sunt toți cei din intervalul `22 decembrie, ora 16:00 – 30 decembrie`.
 - **Lipsa unui etalon.** Nu avem date comparabile din alte lupte urbane.
 - **Starea anchetelor.** Anchetele au fost ele însele deficitare (vezi [HIP-013](HIP-013-audit-cedo-blocaj-judiciar-si-brasov.md)). Lipsa dovezilor judiciare este un indiciu, nu o infirmare.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generează 9 dintre figurile lucrării (PNG, 300 DPI, 2× supersampling Lanczos).
-Numerotarea urmează cele unsprezece ipoteze din Working Paper v3.6. Legenda
+Numerotarea urmează cele unsprezece ipoteze din Working Paper v3.7. Legenda
 fiecărei figuri este tipărită sub imagine, de aceea imaginile nu conțin număr,
 titlu sau trimitere la capitol.
 
@@ -470,7 +470,7 @@ def make_fig2():
     y = y0 + 142
     for head, body in [
         ("Turda, 22/23 dec.", "Militari loviți în cap, pe ceață densă, din afara unității UM 01291 (VII, L846–853)."),
-        ("Reșița", "Foc dintr-un ARO aflat în fruntea unei coloane de ambulanțe; un militar ucis (VII, L815)."),
+        ("Reșița", "Foc dintr-un autoturism ARO aflat în fruntea unei coloane de ambulanțe; un militar ucis (VII, L815)."),
         ("Arad", "Foc dintr-o Dacia fără număr de circulație; un subofițer de miliție ucis (VII, L129)."),
     ]:
         line(d, ax0 + 20, y - 14, ax1 - 20, y - 14, color=RULE_STRONG)
@@ -483,7 +483,7 @@ def make_fig2():
     rect(d, bx0, y0, bx1, y0 + 6, fill=OXFORD)
     txt(d, bx0 + 20, y0 + 32, "NIVELUL 2", FB(22), OXFORD, anchor="lm")
     txt(d, bx0 + 20, y0 + 66, "Amplificarea", FSB(29), INK, anchor="lm")
-    txt(d, bx0 + 20, y0 + 94, "Unitățile nu pot verifica între ele cine se apropie", FI(24), INK2)
+    txt(d, bx0 + 20, y0 + 94, "Unitățile nu își pot verifica reciproc identitatea", FI(24), INK2)
     y = y0 + 142
     for head, body in [
         ("Legături neorganizate sau întrerupte",
@@ -530,7 +530,7 @@ def make_fig2():
             y += 58
         draw_arrow(d, bx1 + 8, (top + bot) / 2, cx0 - 6, (top + bot) / 2, color=col, width=4.0, head_len=18, head_w=11)
 
-    txt(d, M, 768, "Trecerea de la semnalul radar la lupta terestră este veriga cel mai slab documentată; ponderea mecanismului în ansamblul deceselor nu este cunoscută.", FR(22), INK2, anchor="lm")
+    txt(d, M, 768, "Trecerea de la semnalul radar la lupta terestră este etapa cel mai puțin documentată; ponderea mecanismului în ansamblul deceselor nu este cunoscută.", FR(22), INK2, anchor="lm")
     source_line(d, W, H, "Raportul Senatului, 1994 (Partea VII, VIII) · rechizitoriile din 2019 și 2022 · ORD-2010, ep. 67 · CAAT-1991 · SRI, Vol. 2 și 7. Morți după 22 decembrie.")
     finish_canvas(img, OUT_DIR / "fig2_graf_motor_bistratificat_hip017.png")
 
@@ -738,7 +738,7 @@ def make_fig4():
                 txt(d, x, mid + 18, sub, FR(21), INK2, anchor="mm")
         cy += rh + 1
     txt(d, M, cy + 22, "Cluj-Napoca: 236 de ofițeri în întregul județ Cluj, care include Turda. Codificare realizată de autor, după cunoașterea bilanțurilor.", FR(21), INK2, anchor="lm")
-    txt(d, M, cy + 52, "„Neconsemnat”: sursele nu descriu condiția; nu înseamnă că ea a lipsit. Temeiul fiecărei celule: Anexa A.1.", FR(21), INK2, anchor="lm")
+    txt(d, M, cy + 52, "„Neconsemnat”: sursele nu descriu condiția; nu înseamnă că ea a lipsit. Temeiul fiecărei codificări: Anexa A.1.", FR(21), INK2, anchor="lm")
     finish_canvas(img, OUT_DIR / "fig4_anatomia_pacii_perechi_oglinda_hip019.png")
 
 

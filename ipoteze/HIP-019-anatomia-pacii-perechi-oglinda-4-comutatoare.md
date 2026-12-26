@@ -2,9 +2,9 @@
 id: HIP-019
 titlu: "Orașe vecine, bilanțuri diferite: trei perechi de orașe și patru condiții locale după 22 decembrie 1989"
 statut: activă
-versiune: "v3.6"
-ipoteza: "Ipoteza I. Diferențele de bilanț dintre orașe vecine, după 22 decembrie, se explică în parte prin patru condiții locale: comandă unică, civili neînarmați, evidența cadrelor Securității, verificarea reciprocă."
-verdict: "Exploratorie; Turda nu se explică complet."
+versiune: "v3.7"
+ipoteza: "Ipoteza I. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități."
+verdict: "Exploratorie; cazul Turda rămâne parțial neexplicat."
 incadrare: "capitolul 3, Figura 1; Anexa A.1"
 nivel_evidenta: "exploratoriu"
 tip_corelatie: "cunoscut (foc între unități proprii, arme la civili); cuantificat aici pe județe"
@@ -22,13 +22,13 @@ ipoteze_conexe: [HIP-016, HIP-017, HIP-018, HIP-020, HIP-029]
 
 # HIP-019 — Orașe vecine, bilanțuri diferite: patru condiții locale (`22–27 decembrie 1989`)
 
-**Locul în lucrare (v3.6):** Ipoteza I. Diferențele de bilanț dintre orașe vecine, după 22 decembrie, se explică în parte prin patru condiții locale: comandă unică, civili neînarmați, evidența cadrelor Securității, verificarea reciprocă; capitolul 3, Figura 1; Anexa A.1.
+**Locul în lucrare (v3.7):** Ipoteza I. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități; capitolul 3, Figura 1; Anexa A.1.
 
-**Verdict:** Exploratorie; Turda nu se explică complet.
+**Verdict:** Exploratorie; cazul Turda rămâne parțial neexplicat.
 
 ## 1. Enunțul ipotezei
 
-După `22 decembrie`, `16` dintre cele `40` de județe din provincie nu au avut morți, iar `22` au avut cel mult unul. Ipoteza este că diferențele de bilanț dintre orașe vecine se explică în parte prin patru condiții locale. Dacă este adevărată, condițiile trebuie să fie îndeplinite mai des în orașele cu bilanț redus decât în perechile lor. Ea privește amplificarea violenței, nu originea primelor focuri:
+După `22 decembrie`, `16` dintre cele `40` de județe din provincie nu au avut morți, iar `22` au avut cel mult unul. Ipoteza este că diferențele de bilanț dintre orașe vecine se explică în parte prin patru condiții locale. Dacă este adevărată, condițiile trebuie să fie îndeplinite mai frecvent în orașele cu bilanț redus decât în perechile lor. Ea privește amplificarea violenței, nu originea primelor focuri:
 
 1. **`C1` — comandă militară unică**, față de comandamente paralele care trimit trupe fără să se anunțe;
 2. **`C2` — civili neînarmați**, față de distribuirea sau luarea armelor din depozite;
@@ -37,7 +37,7 @@ După `22 decembrie`, `16` dintre cele `40` de județe din provincie nu au avut 
 
 Comparăm două perechi de orașe apropiate și o pereche de județe limitrofe: Brăila (`35` de morți) și Galați (`2`), Brașov (`68`) și Prahova (`0`), Turda (`12–13`) și Cluj-Napoca (`0`). **Perechile au fost alese după ce rezultatul era cunoscut.** Ele ilustrează o ipoteză, nu o dovedesc.
 
-**Cum poate fi infirmată:** printr-o garnizoană majoră care a îndeplinit toate cele patru condiții și a înregistrat totuși un număr de morți peste media garnizoanelor majore (`19,28`), prag convențional, sau printr-una în care `C1–C3` au lipsit fără ca cineva să moară.
+**Cum poate fi infirmată:** printr-o garnizoană majoră care a îndeplinit toate cele patru condiții și a înregistrat totuși un număr de morți peste media garnizoanelor majore (`19,28`), prag convențional, sau printr-una în care `C1–C3` au lipsit fără să se înregistreze decese.
 
 ---
 
@@ -95,9 +95,9 @@ La Brăila, celor doi ofițeri activi li s-a adăugat un general în rezervă, c
 | | **Cluj-Napoca** | 236 *(județ)* | Da | Parțial | Parțial; da din 23 dec. | Da | **0** |
 | **Termen de control** | **Sibiu** | 143 | Nu | Parțial | Nu | Nu | **86** |
 
-„Neconsemnat” arată că sursele nu descriu condiția, nu că ea a lipsit. Temeiul fiecărei celule este indicat în Anexa A.1 a lucrării.
+„Neconsemnat” indică faptul că sursele nu documentează condiția, nu că aceasta nu era îndeplinită. Temeiul fiecărei codificări este indicat în Anexa A.1 a lucrării.
 
-Niciunul dintre cele trei cazuri cu bilanț redus nu are toate cele patru condiții documentate. Cel mai clar le deosebesc de perechile lor comanda unică (`C1`), consemnată în toate trei, și verificarea reciprocă (`C4`), consemnată în întregime la Prahova și Cluj-Napoca și parțial la Galați. `C2` și `C3` deosebesc perechile mai slab decât sugerează bilanțurile.
+Niciunul dintre cele trei cazuri cu bilanț redus nu are toate cele patru condiții documentate. Cel mai clar le deosebesc de perechile lor comanda unică (`C1`), consemnată în toate trei, și verificarea reciprocă (`C4`), consemnată în întregime la Prahova și Cluj-Napoca și parțial la Galați. `C2` și `C3` diferențiază orașele comparate mai puțin decât ar fi de așteptat pe baza diferențelor dintre bilanțuri.
 
 Codificarea a fost făcută de autor, care cunoștea bilanțul. La Brăila, `C3` se sprijină pe ordinul prin care lucrătorii operativi ai Securității au fost trimiși la domiciliu; procentul de `75%` din `Partea VII, L160` privește cadrele și personalul civil ale întregului Inspectorat al Ministerului de Interne.
 

@@ -2,9 +2,9 @@
 id: HIP-018
 titlu: "Cele două faze ale violenței (16–21 și 22–27 decembrie 1989): amploare diferită, ordine a județelor moderat corelată"
 statut: activă
-versiune: "v3.6"
-ipoteza: "Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane mari; între acestea nu s-a constatat o legătură cu efectivele Securității județene."
-verdict: "Asociere robustă la variantele de codificare încercate, pe o listă de garnizoane stabilită de autor; nu dovedește cauza."
+versiune: "v3.7"
+ipoteza: "Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane majore; în interiorul acestui grup nu s-a constatat o corelație cu efectivele Securității județene."
+verdict: "Asociere robustă în variantele de codificare testate, pe baza unei liste de garnizoane stabilite de autor; relația cauzală nu este demonstrată."
 incadrare: "capitolul 4, Figura 2A, împreună cu HIP-016; Anexa A.2"
 nivel_evidenta: "asociere de rang robustă; interpretare exploratorie"
 tip_corelatie: "cunoscut (cei mai mulți morți sunt după 22 decembrie); cuantificat aici pe județe"
@@ -20,9 +20,9 @@ ipoteze_conexe: [HIP-011, HIP-016, HIP-017, HIP-019]
 
 # HIP-018 — Cele două faze ale violenței: `16–21` și `22–27 decembrie 1989`
 
-**Locul în lucrare (v3.6):** Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane mari; între acestea nu s-a constatat o legătură cu efectivele Securității județene; capitolul 4, Figura 2A, împreună cu HIP-016; Anexa A.2.
+**Locul în lucrare (v3.7):** Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane majore; în interiorul acestui grup nu s-a constatat o corelație cu efectivele Securității județene; capitolul 4, Figura 2A, împreună cu HIP-016; Anexa A.2.
 
-**Verdict:** Asociere robustă la variantele de codificare încercate, pe o listă de garnizoane stabilită de autor; nu dovedește cauza.
+**Verdict:** Asociere robustă în variantele de codificare testate, pe baza unei liste de garnizoane stabilite de autor; relația cauzală nu este demonstrată.
 
 ## 1. Enunțul ipotezei
 
@@ -77,7 +77,7 @@ Datele provin din [analyze_macro_hypotheses.py](../scripturi/analyze_macro_hypot
 ## 3. Verificări și limite
 
 1. **Sursele.** Pragul dintre faze este plecarea lui Nicolae Ceaușescu, la prânzul zilei de `22 decembrie`. Bilanțul vine din rechizitoriu, care reține `153` de morți până la `22 decembrie`. Setul de date pe județe însumează `163`: `115` în provincie și `48` în București.
-2. **Garnizoanele.** Toate cele șase județe cu morți în Faza 1 (Arad, Caraș-Severin, Cluj, Mureș, Sibiu, Timiș) au garnizoane majore. Continuitatea observată pe ansamblul provinciei (`ρ = 0,467`) provine în bună parte din prezența acelorași garnizoane: între ele, `ρ = 0,231` (`p = 0,3535`). Dintre cei `217` morți din județele fără morți în Faza 1, `191` aparțin celor `12` județe cu garnizoane majore și `26` celorlalte `22`.
+2. **Garnizoanele.** Toate cele șase județe cu morți în Faza 1 (Arad, Caraș-Severin, Cluj, Mureș, Sibiu, Timiș) au garnizoane majore. Continuitatea observată pe ansamblul provinciei (`ρ = 0,467`) provine în mare măsură din prezența acelorași garnizoane: între ele, `ρ = 0,231` (`p = 0,3535`). Dintre cei `217` morți din județele fără morți în Faza 1, `191` aparțin celor `12` județe cu garnizoane majore și `26` celorlalte `22`.
 3. **Explicația propusă pentru Timișoara și Cluj-Napoca.** Este posibil ca legăturile stabilite deja între armată și manifestanți să fi redus riscul în Faza 2. Ideea este plauzibilă, dar nu a fost testată. Sibiul, care a avut și el morți în Faza 1, nu urmează acest tipar.
 4. **Rechizitoriul din `2022`.** Bilanțul lui, `857` de morți și `2.382` de răniți, privește intervalul `22 decembrie, ora 16:00 – 30 decembrie` (p. 123) și nu este repartizat pe județe în volumul public, astfel încât analiza folosește mai departe datele din `2019`. Orele `12:06–16:00` din `22 decembrie`, în care se situează o parte dintre victimele de la Sibiu (p. 66), nu aparțin formal niciunuia dintre cele două totaluri. Cifrele locale din `2022` nu acoperă toate decesele: la Sibiu, `67` față de `86`.
 5. **Influența Capitalei.** Cu Bucureștiul și Ilfovul incluse (`N = 41`), `r` crește la `0,510` din cauza unui singur punct, iar `ρ` devine `0,521`.

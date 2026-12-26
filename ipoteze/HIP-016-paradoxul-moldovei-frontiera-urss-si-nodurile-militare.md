@@ -2,9 +2,9 @@
 id: HIP-016
 titlu: "Garnizoanele majore, ofițerii de Securitate și frontiera cu URSS: test pe 40 de județe al distribuției morților de după 22 decembrie 1989"
 statut: activă
-versiune: "v3.6"
-ipoteza: "Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane mari; între acestea nu s-a constatat o legătură cu efectivele Securității județene."
-verdict: "Asociere robustă la variantele de codificare încercate, pe o listă de garnizoane stabilită de autor; nu dovedește cauza."
+versiune: "v3.7"
+ipoteza: "Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane majore; în interiorul acestui grup nu s-a constatat o corelație cu efectivele Securității județene."
+verdict: "Asociere robustă în variantele de codificare testate, pe baza unei liste de garnizoane stabilite de autor; relația cauzală nu este demonstrată."
 incadrare: "capitolul 4, Figura 2B, împreună cu HIP-018; Anexa A.2"
 nivel_evidenta: "asociere statistică robustă pentru garnizoanele majore; exploratoriu sau nesemnificativ pentru celelalte variabile"
 tip_corelatie: "cuantificat aici"
@@ -20,9 +20,9 @@ ipoteze_conexe: [HIP-005, HIP-010, HIP-017, HIP-018, HIP-019, HIP-024]
 
 # HIP-016 — Garnizoanele majore, ofițerii de Securitate și frontiera cu URSS (test pe 40 de județe)
 
-**Locul în lucrare (v3.6):** Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane mari; între acestea nu s-a constatat o legătură cu efectivele Securității județene; capitolul 4, Figura 2B, împreună cu HIP-018; Anexa A.2.
+**Locul în lucrare (v3.7):** Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane majore; în interiorul acestui grup nu s-a constatat o corelație cu efectivele Securității județene; capitolul 4, Figura 2B, împreună cu HIP-018; Anexa A.2.
 
-**Verdict:** Asociere robustă la variantele de codificare încercate, pe o listă de garnizoane stabilită de autor; nu dovedește cauza.
+**Verdict:** Asociere robustă în variantele de codificare testate, pe baza unei liste de garnizoane stabilite de autor; relația cauzală nu este demonstrată.
 
 ## 1. Enunțul ipotezei
 

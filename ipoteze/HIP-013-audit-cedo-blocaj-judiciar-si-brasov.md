@@ -2,7 +2,7 @@
 id: HIP-013
 titlu: "Anchetele despre Decembrie 1989 în șase hotărâri CEDO (2009–2016)"
 data_formulare: 2026-12-20
-versiune: v3.6
+versiune: v3.7
 ipoteza: "Ipoteza V.b. Anchetele au fost afectate de lipsa de independență."
 verdict: "Susținută; explică numai o parte a blocajului judiciar."
 incadrare: "capitolul 8, Figura 6, împreună cu HIP-011"

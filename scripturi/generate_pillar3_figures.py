@@ -452,8 +452,8 @@ def make_fig10_hip028():
 def make_fig11_hip029():
     im, d = canvas()
 
-    # A. Cartușe pe mort
-    txt(d, M, 14, "A. Cartușe pe mort", FSB(25), OXFORD)
+    # A. Cartușe la un deces
+    txt(d, M, 14, "A. Cartușe la un deces", FSB(25), OXFORD)
     bx0 = 372
     bmax = 560
     y = 66
@@ -476,7 +476,7 @@ def make_fig11_hip029():
 
     # B. Brașov, pe categorii de trăgători; suspecții
     rx1 = split_x - 30
-    txt(d, M, 330, "B. Brașov: cine a tras cartușele", FSB(25), OXFORD)
+    txt(d, M, 330, "B. Brașov: cartușe, pe categorii de trăgători", FSB(25), OXFORD)
     bw = rx1 - M
     w1 = bw * 0.869
     rect(d, M, 380, M + w1, 432, fill=OXFORD)
@@ -592,7 +592,7 @@ def make_fig12_hip023():
             txt(d, (xb + 8) if dif > 0 else (xa - 8), yy + 15, et, FB(18), col, anchor="lm" if dif > 0 else "rm")
         y += 90
     rect(d, rx, 566, W - M, 616, fill=STONE, outline=RULE_STRONG, width=1.2, radius=5)
-    txt(d, rx + rw/2, 591, "Cărbune raportat în plus, hidrocentrale în minus", FB(18), INK2, anchor="mm", maxw=rw - 16)
+    txt(d, rx + rw/2, 591, "Cărbune: supraraportare; hidrocentrale: subraportare", FB(18), INK2, anchor="mm", maxw=rw - 16)
 
     save_plate(im, "fig14_orbire_cibernetica_hip023.png")
 
