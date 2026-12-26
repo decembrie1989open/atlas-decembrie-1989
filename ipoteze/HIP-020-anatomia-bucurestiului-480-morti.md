@@ -1,6 +1,6 @@
 # HIP-020: București și Ilfov (`480` de morți, `22–27 decembrie 1989`)
 
-- **Versiune:** v3.5
+- **Versiune:** v3.6
 - **Statut:** studiu de caz; analiză documentară
 - **Statut față de literatură:** cunoscut (foc între unități proprii); cuantificat aici
 - **Studiul de caz:** București, studiu de caz pentru Ipotezele I și III

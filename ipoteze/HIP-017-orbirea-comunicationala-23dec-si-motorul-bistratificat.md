@@ -2,7 +2,7 @@
 id: HIP-017
 titlu: "Comunicații întrerupte, alarme și incidente locale după 22 decembrie 1989"
 statut: activă
-versiune: "v3.5"
+versiune: "v3.6"
 ipoteza: "Ipoteza III. Lipsa legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în lupte."
 verdict: "Mecanism plauzibil; originea semnalelor radar nestabilită."
 incadrare: "capitolul 5, Figura 3, împreună cu HIP-007; Anexa A.3"
@@ -21,7 +21,7 @@ ipoteze_conexe: [HIP-007, HIP-016, HIP-018, HIP-019, HIP-027]
 
 # HIP-017 — Comunicații întrerupte, alarme și incidente locale după `22 decembrie 1989`
 
-**Locul în lucrare (v3.5):** Ipoteza III. Lipsa legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în lupte; capitolul 5, Figura 3, împreună cu HIP-007; Anexa A.3.
+**Locul în lucrare (v3.6):** Ipoteza III. Lipsa legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în lupte; capitolul 5, Figura 3, împreună cu HIP-007; Anexa A.3.
 
 **Verdict:** Mecanism plauzibil; originea semnalelor radar nestabilită.
 

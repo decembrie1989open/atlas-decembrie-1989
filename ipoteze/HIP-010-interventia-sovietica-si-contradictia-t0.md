@@ -2,7 +2,7 @@
 id: HIP-010
 titlu: "București și Moscova, 22–24 decembrie 1989: anunțul unui ajutor militar și refuzul sovietic de a interveni"
 data_formulare: 2026-12-20
-versiune: v3.5
+versiune: v3.6
 ipoteza: "Ipoteza IV. Sursele nu susțin o intervenție sovietică decisă dinainte."
 verdict: "Susținută în limitele corpusului. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza lui."
 incadrare: "capitolul 7, Figura 5, împreună cu HIP-005 și HIP-012; Anexa A.6"

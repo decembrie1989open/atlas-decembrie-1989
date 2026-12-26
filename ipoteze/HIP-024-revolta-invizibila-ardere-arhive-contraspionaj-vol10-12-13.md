@@ -1,6 +1,6 @@
 # HIP-024: Distrugerea arhivelor Securității și notele de contraspionaj din decembrie 1989 (`SRI Vol. 10`, `12` și `13`)
 
-- **Versiune:** v3.5
+- **Versiune:** v3.6
 - **Statut:** neconcludent (testul arhivelor); descriptiv (notele de contraspionaj și protestele locale)
 - **Statut față de literatură:** testul pe județe este cuantificat aici; noutatea celorlalte observații nu a fost verificată
 - **Ipoteza:** XI. Conducerea primea date energetice false; asocierea dintre distrugerea arhivelor și violență nu a putut fi stabilită.

@@ -1,6 +1,6 @@
-# Corpusul textelor-sursă (v3.5)
+# Corpusul textelor-sursă (v3.6)
 
-Corpusul analizat cuprinde **43 de surse (1.400.902 cuvinte)**. Acest director conține **33 de fișiere `.txt` (714.376 de cuvinte)**; celelalte **10 surse (686.526 de cuvinte)** nu sunt redistribuite, cele mai multe din motive de drept de autor, și pot fi consultate prin linkurile de mai jos.
+Corpusul analizat cuprinde **43 de surse (1.400.902 cuvinte)**. Acest director conține **33 de fișiere `.txt` (714.376 de cuvinte)**; celelalte **10 surse (686.526 de cuvinte)** nu sunt redistribuite, cele mai multe din motive de drept de autor, și pot fi consultate prin linkurile de mai jos, accesate la 26 decembrie 2026.
 
 Fișierele sunt în format text UTF-8. Numerotarea liniilor este stabilă, întrucât la ea se raportează toate ancorele de tip `L123–L130` din `ipoteze/`, din lucrare și de pe site; din acest motiv, elementele de interfață ale paginilor web de origine (meniuri Wikisource, reclame și etichete Ziaristi Online) au fost înlocuite cu linii goale, nu șterse.
 
@@ -31,7 +31,7 @@ Proveniența textelor condiționează folosirea lor. Volumele SRI sunt transcrie
 | `ARH-1989-cwihp-edossier5-romania` | CWIHP e-Dossier No. 5 | drepturi editoriale | [Wilson Center](https://www.wilsoncenter.org/sites/default/files/media/documents/publication/e-dossier5.pdf) |
 | `ARH-1998-cwihp-bulletin10-end-cold-war` | CWIHP Bulletin No. 10 | drepturi editoriale | [NSA / GWU](https://nsarchive.gwu.edu/sites/default/files/2026-08/when_did_the_cold_war_end-_cwihp_bulletin_10.pdf) |
 | `ARH-1989-nsarchive-malta-summit` | National Security Archive, Malta Summit (NSAEBB298) | drepturi editoriale | [NSA / GWU](https://nsarchive2.gwu.edu/NSAEBB/NSAEBB298/index.htm) |
-| `ARH-1989-uk-fcdo-british-eyes` | FCDO Historians, documente britanice | drepturi Crown | [gov.uk](https://www.gov.uk/government/organisations/foreign-commonwealth-development-office) |
+| `ARH-1989-uk-fcdo-british-eyes` | Bernard Marshall, mărturie publicată la 12 decembrie 2014 în seria *Romanian Revolution through British Eyes* | drepturi de autor | [blogurile FCDO](https://blogs.fcdo.gov.uk/paulbrummell/2014/12/12/romanian-revolution-through-british-eyes-bernard-marshall-two-days-of-the-romanian-christmas-revolution-in-december-1989-chapter-i/) |
 
 ### Reproducerea completă cu surse externe
 

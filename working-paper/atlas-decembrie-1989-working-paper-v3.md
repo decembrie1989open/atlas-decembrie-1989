@@ -1,9 +1,9 @@
 # Decembrie 1989 în sursele oficiale: auditul documentelor și geografia violenței după 22 decembrie
 
-**Working Paper v3.5 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
+**Working Paper v3.6 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv și date:** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`  
 **Corpus analizat:** 43 de surse, 1.400.902 cuvinte (77,9% din afara Fondului SRI): 33 de texte incluse în repository și 10 surse externe, indicate prin link | 186 de ancore către surse, dintre care 178 verificate automat | 14 planșe  
-**Notă de versiune:** v3.5 prezintă Bucureștiul ca studiu de caz numai pentru Ipotezele I și III; proba privind consumul de muniție de la Otopeni este analizată la Ipoteza X (capitolul 13). v3.4 raportează textele comune la lungimea fiecărui document, reformulează Ipoteza VII, reface Figura 8 și corectează erori de citare și de atribuire (Anexa D). v3.3 reorganizează lucrarea în jurul a unsprezece ipoteze, include rechizitoriul din 29 iulie 2022, folosește ca surse complementare ordonanța parchetului militar din 2010, încheierea Înaltei Curți din 14 iunie 2024 și piese din dosar și corectează bilanțul incidentului din noaptea de 26 spre 27 decembrie de la Brăila (capitolul 16 și Anexa D).
+**Notă de versiune:** v3.6 explică sistemul de citare, prezintă bibliografia după normele Academiei Române și corectează datarea și încadrarea unei surse britanice (Anexa D). v3.5 prezintă Bucureștiul ca studiu de caz numai pentru Ipotezele I și III; proba privind consumul de muniție de la Otopeni este analizată la Ipoteza X (capitolul 13). v3.4 raportează textele comune la lungimea fiecărui document, reformulează Ipoteza VII, reface Figura 8 și corectează erori de citare și de atribuire (Anexa D). v3.3 reorganizează lucrarea în jurul a unsprezece ipoteze, include rechizitoriul din 29 iulie 2022, folosește ca surse complementare ordonanța parchetului militar din 2010, încheierea Înaltei Curți din 14 iunie 2024 și piese din dosar și corectează bilanțul incidentului din noaptea de 26 spre 27 decembrie de la Brăila (capitolul 16 și Anexa D).
 
 ---
 
@@ -739,13 +739,19 @@ Pentru Ipoteza VIII este suficientă repetarea numărătorii pe o listă de acto
 
 ### Corpusul
 
-Au fost analizate 43 de surse, însumând 1.400.902 cuvinte. Dintre acestea, 33 de texte (714.376 de cuvinte) sunt incluse în repository, iar alte 10 surse (686.526) sunt indicate prin link, cele mai multe din motive de drept de autor: rechizitoriul din 2022, Raportul Tismăneanu, trei traduceri CEDO, o transcriere a teleconferinței din 17 decembrie și patru arhive externe. Fondul SRI 11408 reprezintă 22,1% din cuvinte. Volumele SRI au fost citite prin recunoaștere optică a caracterelor (OCR), iar tabelele esențiale din Vol. 9 au fost verificate vizual pe scanuri.
+Au fost analizate 43 de surse, însumând 1.400.902 cuvinte. Dintre acestea, 33 de texte (714.376 de cuvinte) sunt incluse în repository, iar alte 10 surse (686.526) sunt indicate prin link, cele mai multe din motive de drept de autor: rechizitoriul din 2022, Raportul Tismăneanu, trei traduceri CEDO, o transcriere a teleconferinței din 17 decembrie și patru surse străine (trei ediții de documente și o mărturie). Fondul SRI 11408 reprezintă 22,1% din cuvinte. Volumele SRI au fost citite prin recunoaștere optică a caracterelor (OCR), iar tabelele esențiale din Vol. 9 au fost verificate vizual pe scanuri.
 
 Sursele sunt grupate după momentul redactării: `T0` (decembrie 1989), `T1` (SRI, 1991–1992), `T2` (anchete și sentințe, 1994–1999) și `T3` (2006–2022). Clasificarea separă documentele contemporane de reconstituirile ulterioare. Încadrarea se face pe volum; unele volume SRI cuprind și note redactate în decembrie 1989, precum seria `UM 0617`, semnalate ca atare în text.
 
 ### Surse complementare
 
 Ordonanța din 2010, încheierea Înaltei Curți din 2024, sinteza militară din 1991, fragmentele din *Sinteza Parchetelor* și scanările din dosarul penal nu fac parte din corpus și nu intră în nicio numărătoare sau test statistic al lui; sunt citate prin link (Anexa C). Accesul la ele este indirect. Ordonanța a fost transcrisă de Marius Mioc în 154 de episoade, cu omisiuni semnalate; originalul nu a putut fi consultat. Sinteza militară și scanările provin de pe blogurile lui Richard Andrew Hall și Roland O. Thomasson, care susțin existența teroriștilor și aleg piesele în acest sens. O piesă publicată poate dovedi existența și conținutul unui document, nu frecvența unui fenomen în dosar. Rapoartele de unitate sunt tratate ca afirmații ale părții care le-a redactat.
+
+### Sistemul de citare
+
+Sursele sunt citate în text printr-un cod format, de regulă, din tipul și anul documentului, urmat de linia din fișierul-text (`OFF-2019 L2551`) sau de pagina documentului (`OFF-2022, p. 250`). Codurile înlocuiesc notele de subsol, deoarece permit verificarea automată a citatelor; titlurile complete se află în Anexa C. Numerotarea liniilor aparține fișierelor din repository, nu documentelor originale. Literatura secundară este citată prin autor și an.
+
+Bibliografia urmează normele de citare ale Academiei Române, în varianta recomandată de Facultatea de Istorie a Universității din București: titlul cu italice, apoi locul, editura și anul, cu izvoarele separate de lucrări. Pentru sursele electronice este indicată data accesării, 26 decembrie 2026.
 
 ### Setul de date județean
 
@@ -780,7 +786,7 @@ Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5
 
 Această organizare a muncii nu a prevenit toate erorile. Versiunea 3.1 conținea afirmații fără acoperire în surse, inclusiv una într-o figură, enumerate în Anexa D. Reviziile ulterioare, realizate tot cu asistență AI, nu înlocuiesc evaluarea unui istoric.
 
-### Modificările din versiunile 3.3–3.5
+### Modificările din versiunile 3.3–3.6
 
 Versiunea 3.3 readuce, după reverificarea în surse, dovezi valide eliminate în v3.2 și este reorganizată în jurul a unsprezece ipoteze; documentarea suplimentară a trecut în Anexa A.
 
@@ -789,6 +795,8 @@ Din v3.3, corpusul include rechizitoriul din 29 iulie 2022, publicat integral, d
 Versiunea 3.4 raportează textele comune la lungimea fiecărui document, reformulează Ipoteza VII, reface Figura 8 și corectează erori de citare și de atribuire (Anexa D). Datele, testele statistice și verdictele nu se modifică.
 
 Versiunea 3.5 prezintă Bucureștiul ca studiu de caz numai pentru Ipotezele I și III; proba privind consumul de muniție de la Otopeni este analizată la Ipoteza X (capitolul 13). Probele și verdictele ipotezelor rămân aceleași.
+
+Versiunea 3.6 explică sistemul de citare, prezintă bibliografia după normele Academiei Române și corectează datarea și încadrarea unei surse britanice (Anexa D). Datele, testele statistice și verdictele nu se modifică.
 
 ### Statutul lucrării
 
@@ -1043,14 +1051,14 @@ Tabelul surprinde situația la o oră fixă a dimineții. Pentru 4 decembrie, no
 
 ## Anexa C — Lista celor 43 de surse (`1.400.902` cuvinte)
 
-Documentele FCDO, din decembrie 1989, sunt grupate în T2 ca arhivă diplomatică editată ulterior. Sursele marcate „extern” nu sunt redistribuite în repository; `date/ATRIBUIRE_SI_SURSE.md` indică adresele lor. Numărul cuvintelor este cel de după eliminarea elementelor de pagină web.
+Mărturia publicată de FCDO este grupată în T3 după data redactării, 2014; codul ei a fost păstrat pentru stabilitatea trimiterilor. Sursele marcate „extern” nu sunt redistribuite în repository; `date/ATRIBUIRE_SI_SURSE.md` indică adresele lor. Adresele electronice din această anexă au fost accesate la 26 decembrie 2026. Numărul cuvintelor este cel de după eliminarea elementelor de pagină web.
 
 | Strat / ID sursă | Titlu complet și proveniență arhivistică | Datare | Limbă | Cuvinte |
 |---|---|---|---:|---:|
 | *Strat `T0` — Surse primare contemporane (`10` surse, `47.710` cuvinte)* | | | | |
 | `ARH-1989-cwihp-edossier5-romania` | CWIHP e-Dossier No. 5: *New Evidence on the 1989 Crisis in Romania* (Telegrame AMAE `18–22 dec. 1989`) · *extern* | `1989-12` | EN | `5.174` |
 | `ARH-1989-nsarchive-malta-summit` | National Security Archive (`NSAEBB298`): *Bush and Gorbachev at Malta* (`2–3 dec. 1989`) & Jurnalul Cerniaev (`2 ian. 1990`) · *extern* | `1989-12` | EN | `15.229` |
-| `ARH-1998-cwihp-bulletin10-end-cold-war` | CWIHP Bulletin No. 10: Documente MAE URSS (Șevardnadze, Aboimov, Veres, Matlock, `20–24 dec. 1989`) · *extern* | `1989-12` | EN | `7.125` |
+| `ARH-1998-cwihp-bulletin10-end-cold-war` | CWIHP Bulletin No. 10: studiul lui Thomas Blanton (1998) și documente MAE URSS (Șevardnadze, Aboimov, Veres, Matlock, `20–24 dec. 1989`) · *extern* | `1989-12` | EN | `7.125` |
 | `PRM-1989-cc-cfsn-22dec` | Stenograma convorbirilor avute în sediul CC al PCR, `22 decembrie 1989`, înainte de constituirea CFSN | `1989-12-22` | RO | `940` |
 | `PRM-1989-cpex-17dec` | Stenograma ședinței Comitetului Politic Executiv (CPEx) al CC al PCR din `17 decembrie 1989` | `1989-12-17` | RO | `4.118` |
 | `PRM-1989-monitorul-oficial-nr1-22dec` | *Monitorul Oficial al României* nr. 1 din `22 decembrie 1989` — Comunicatul către țară al CFSN | `1989-12-22` | RO | `1.072` |
@@ -1072,8 +1080,7 @@ Documentele FCDO, din decembrie 1989, sunt grupate în T2 ca arhivă diplomatic�
 | `PRM-1989-sri-fond-11408-vol11` | Fond Documentar SRI — Dosar `11408`, **Vol. 11** (rapoarte operative centrale și județene) | `1989/1991` | RO | `13.155` |
 | `PRM-1989-sri-fond-11408-vol12-dss-1-21dec` | Fond Documentar SRI — Dosar `11408`, **Vol. 12** (activitatea unităților DSS în `1–21 dec. 1989`, incl. Dâmbovița) | `1989/1991` | RO | `14.044` |
 | `PRM-1989-sri-fond-11408-vol13` | Fond Documentar SRI — Dosar `11408`, **Vol. 13** (rapoarte județene, incl. Harghita/Covasna & distrugeri de arhive) | `1989/1991` | RO | `9.477` |
-| *Strat `T2` — Anchete parlamentare, judiciare și arhive diplomatice (`11` surse, `318.025` de cuvinte)* | | | | |
-| `ARH-1989-uk-fcdo-british-eyes` | UK Foreign, Commonwealth & Development Office Historians: *Romanian Revolution through British Eyes* · *extern* | `1989-12` | EN | `4.440` |
+| *Strat `T2` — Anchete parlamentare și judiciare (`10` surse, `313.585` de cuvinte)* | | | | |
 | `DOS-1999-csj-sentinta9-timisoara` | Curtea Supremă de Justiție, Sentința nr. `9/1999` (Dosar `2955/1998` — Lotul Timișoara: Stănculescu & Chițac) | `1999-07` | RO | `8.231` |
 | `OFF-1994-comisia-senatoriala-part1` | Senatul României, Raportul Comisiei Senatoriale „Decembrie 1989” — **Partea I** (Context intern și internațional) | `1994` | RO | `9.685` |
 | `OFF-1994-comisia-senatoriala-part2-media` | Raportul Comisiei Senatoriale — **Partea II** (Rolul mass-mediei internaționale) | `1994` | RO | `4.048` |
@@ -1084,12 +1091,13 @@ Documentele FCDO, din decembrie 1989, sunt grupate în T2 ca arhivă diplomatic�
 | `OFF-1994-comisia-senatoriala-part7-national` | Raportul Comisiei Senatoriale — **Partea VII** (Nivel național: Arad, Brăila, Brașov, Constanța, Dolj, Reșița, Turda ș.a.) | `1994` | RO | `46.082` |
 | `OFF-1994-comisia-senatoriala-part8-extern` | Raportul Comisiei Senatoriale — **Partea VIII** (Diversiune și servicii externe) | `1994` | RO | `38.162` |
 | `OFF-1994-comisia-senatoriala-opinii-separate` | Raportul Comisiei Senatoriale — **Opinii separate** (concluzii minoritare și anexe) | `1994` | RO | `86.116` |
-| *Strat `T3` — Sinteze instituționale, jurisprudență CEDO și rechizitorii (`9` surse, `725.077` de cuvinte)* | | | | |
+| *Strat `T3` — Sinteze instituționale, jurisprudență CEDO, rechizitorii și o mărturie (`10` surse, `729.517` cuvinte)* | | | | |
 | `OFF-2006-comisia-tismaneanu-raport` | Comisia Prezidențială pentru Analiza Dictaturii Comuniste din România (Raport final, text integral) · *extern* | `2006-12` | RO | `418.830` |
 | `DOS-2009-cedo-agache-tg-secuiesc` | Hotărârea CEDO — *Agache și alții c. României* (Târgu Secuiesc, trad. oficială CSM/IER) · *extern* | `2009-10` | RO | `6.802` |
 | `DOS-2009-cedo-sandru-timisoara` | Hotărârea CEDO — *Șandru și alții c. României* (Timișoara, trad. oficială CSM/IER) · *extern* | `2009-12` | RO | `6.563` |
 | `DOS-2011-cedo-lapusan-cluj` | Arrêt CEDH — *Affaire Lăpușan et autres c. Roumanie* (Cluj-Napoca, original oficial HUDOC) | `2011-03` | FR | `6.965` |
 | `DOS-2011-cedo-asociatia-21-decembrie` | Hotărârea CEDO — *Asociația „21 Decembrie 1989” și alții c. României* (incl. balistica Brașov, trad. oficială CSM/IER) · *extern* | `2011-05` | RO | `19.309` |
+| `ARH-1989-uk-fcdo-british-eyes` | Bernard Marshall, *Two Days of the Romanian Christmas Revolution in December 1989*, cap. I (mărturie a unui fost angajat al ambasadei britanice, seria *Romanian Revolution through British Eyes*, blogurile FCDO) · *extern* | `2014-12` | EN | `4.440` |
 | `DOS-2016-cedo-elena-apostol` | ECtHR Judgment — *Elena Apostol and Others v. Romania* (HUDOC) | `2016-02` | EN | `4.459` |
 | `DOS-2016-cedo-ecaterina-mirea` | ECtHR Judgment — *Ecaterina Mirea and Others v. Romania* (HUDOC) | `2016-04` | EN | `5.626` |
 | `OFF-2019-parchet-militar-rechizitoriu` | Secția Parchetelor Militare (PÎCCJ), *Rechizitoriul din Dosarul Revoluției nr. 11/P/2014* (`42` județe post-22 dec.) | `2019-04` | RO | `55.759` |
@@ -1116,23 +1124,69 @@ Documentele de mai jos nu sunt incluse în cele 43 de surse și în numărul de 
 
 ### Bibliografie
 
-Volumele de mai jos nu fac parte din corpusul analizat automat.
+Lista cuprinde izvoarele și lucrările citate. Codul dintre paranteze drepte este forma prescurtată folosită în text; lista completă a fișierelor se află în tabelul de la începutul anexei. Lucrările de la punctul II nu fac parte din corpusul analizat automat.
 
-- Cesereanu, Ruxandra. *Decembrie ’89. Deconstrucția unei revoluții*. Iași: Polirom, 2004.
-- *Cold War International History Project Bulletin*, nr. 10. Washington: Woodrow Wilson Center, 1998.
-- Deletant, Dennis. *Ceaușescu and the Securitate: Coercion and Dissent in Romania, 1965–1989*. Armonk: M.E. Sharpe, 1995.
-- Hall, Richard Andrew. *Rewriting the Revolution: Authoritarian Regime-State Relations and the Triumph of Securitate Revisionism in Post-Ceaușescu Romania*. Teză de doctorat, Indiana University, 1997.
-- Petrescu, Dragoș. *Explaining the Romanian Revolution of 1989: Culture, Structure, and Contingency*. București: Editura Enciclopedică, 2010.
-- Ratesh, Nestor. *Romania: The Entangled Revolution*. The Washington Papers, 1991.
-- Siani-Davies, Peter. *The Romanian Revolution of December 1989*. Ithaca: Cornell University Press, 2005.
-- Stoenescu, Alex Mihai. *Istoria loviturilor de stat în România*, vol. 4, *Revoluția din decembrie 1989 – o tragedie românească*, 2 părți. București: RAO, 2004–2005.
-- Ursu, Andrei, Roland O. Thomasson și Mădălin Hodor. *Trăgători și mistificatori. Contrarevoluția Securității în decembrie 1989*. Iași: Polirom, 2019.
+**I. Izvoare**
+
+*I.1. Documente de arhivă și piese de dosar, consultate în copii publicate online*
+
+- Serviciul Român de Informații, Fondul Documentar 11408, vol. 1–13, desecretizat la 22 decembrie 2022, [sri.ro](https://www.sri.ro/assets/files/dosare-desecretizate/22.12.2022/Vol1.pdf) (vol. 1), accesat la 26 decembrie 2026. [`PRM-1989-sri-fond-11408`]
+- Institutul Central pentru Tehnică Militară, *Constatări, concluzii și propuneri rezultate din acțiunile de luptă desfășurate în perioada 15–28 decembrie 1989*, 2 aprilie 1990, dosarul penal, Documente, vol. IV, scanări, [blogul lui Richard Andrew Hall](https://romanianrevolutionofdecember1989.com/2025/06/04/comandamentul-apararii-antiaeriene-a-teritoriului-c-a-a-t-9-aprilie-1990-constatari-concluzii-propunere-rezultate-din-actiunile-de-lupta-desfasurata-in-perioada-15-28-decembrie-1989/), accesat la 26 decembrie 2026. [`ICTM-1990`]
+- Marele Stat Major, sinteza acțiunilor din 22 decembrie 1989 – 17 ianuarie 1990, 3 mai 1991, scanări, [blogul lui Richard Andrew Hall](https://romanianrevolutionofdecember1989.com/2025/07/14/), accesat la 26 decembrie 2026. [`CAAT-1991`]
+- Dosarul penal, piese din volumele 62, 99, 100 și 105 și din Documente, vol. X, scanări, blogul lui Roland O. Thomasson, accesat la 26 decembrie 2026; adresa fiecărei piese se află în tabelul surselor complementare. [`Dosar`]
+
+*I.2. Documente parlamentare și judiciare*
+
+- Senatul României, Comisia Senatorială „Decembrie 1989”, *Raport privind acțiunile desfășurate în Revoluția din decembrie 1989*, 1994, părțile I–VIII și *Opinii separate*, după republicarea online Ziariști Online. [`OFF-1994`]
+- Curtea Supremă de Justiție, Secția penală, sentința nr. 9/1999, dosar nr. 2955/1998, [procesulcomunismului.com](https://www.procesulcomunismului.com/marturii/fonduri/mmioc/curteasup/docs/0300cupr.htm), accesat la 26 decembrie 2026. [`DOS-1999`]
+- Comisia Prezidențială pentru Analiza Dictaturii Comuniste din România, *Raport final*, coord. Vladimir Tismăneanu, București, 2006, [Internet Archive](https://archive.org/details/ComisiaPrezidentialaPentruAnalizaDictaturiiComunisteDinRomania-Raport), accesat la 26 decembrie 2026. [`OFF-2006`]
+- Curtea Europeană a Drepturilor Omului, *Agache și alții c. României*, nr. 2712/02, 20 octombrie 2009, [HUDOC](https://hudoc.echr.coe.int/eng?i=001-123265), accesat la 26 decembrie 2026. [`DOS-2009-cedo-agache`]
+- Curtea Europeană a Drepturilor Omului, *Șandru și alții c. României*, nr. 22465/03, 8 decembrie 2009, [HUDOC](https://hudoc.echr.coe.int/eng?i=001-123654), accesat la 26 decembrie 2026. [`DOS-2009-cedo-sandru`]
+- Curtea Europeană a Drepturilor Omului, *Lăpușan și alții c. României*, nr. 29007/06 ș.a., 8 martie 2011, [HUDOC](https://hudoc.echr.coe.int/eng?i=001-103780), accesat la 26 decembrie 2026. [`DOS-2011-cedo-lapusan`]
+- Curtea Europeană a Drepturilor Omului, *Asociația „21 Decembrie 1989” și alții c. României*, nr. 33810/07 și 18817/08, 24 mai 2011, [HUDOC](https://hudoc.echr.coe.int/eng?i=001-123039), accesat la 26 decembrie 2026. [`DOS-2011-cedo-asociatia-21-decembrie`]
+- Curtea Europeană a Drepturilor Omului, *Elena Apostol și alții c. României*, nr. 24093/14 ș.a., 23 februarie 2016, [HUDOC](https://hudoc.echr.coe.int/eng?i=001-160863), accesat la 26 decembrie 2026. [`DOS-2016-cedo-elena-apostol`]
+- Curtea Europeană a Drepturilor Omului, *Ecaterina Mirea și alții c. României*, nr. 43626/13 ș.a., 12 aprilie 2016, [HUDOC](https://hudoc.echr.coe.int/eng?i=001-161984), accesat la 26 decembrie 2026. [`DOS-2016-cedo-ecaterina-mirea`]
+- Parchetul de pe lângă Înalta Curte de Casație și Justiție, Secția Parchetelor Militare, ordonanța din 18 octombrie 2010, dosar nr. 97/P/1990, transcriere de Marius Mioc, [*Cercetările Parchetului în dosarul revoluției*](https://mariusmioc.wordpress.com/2013/05/23/cercetarile-parchetului-in-dosarul-revolutiei-consideratii-generale/), 2013–2017, accesat la 26 decembrie 2026. [`ORD-2010`]
+- Parchetul de pe lângă Înalta Curte de Casație și Justiție, Secția Parchetelor Militare, rechizitoriul din 5 aprilie 2019, dosar nr. 11/P/2014, extras public anonimizat. [`OFF-2019`]
+- Parchetul de pe lângă Înalta Curte de Casație și Justiție, Secția Parchetelor Militare, rechizitoriul din 29 iulie 2022, dosar nr. 11/P/2014, volumul public, 345 p., [mpublic.ro](https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf), accesat la 26 decembrie 2026. [`OFF-2022`]
+- Înalta Curte de Casație și Justiție, încheierea din 14 iunie 2024, dosar nr. 1687/1/2022/a2, 145 p., [*Luju*](https://luju.ro/static/files/2024/iulie/14/ICCJ_Revolutie.pdf), accesat la 26 decembrie 2026. [`ÎCCJ-2024`]
+
+*I.3. Stenograme și ediții de documente*
+
+- Stenograma ședinței Comitetului Politic Executiv al CC al PCR din 17 decembrie 1989, republicare online. [`PRM-1989-cpex-17dec`]
+- Teleconferința lui Nicolae Ceaușescu din 17 decembrie 1989, transcriere de Marius Mioc, [blogul lui Marius Mioc](https://mariusmioc.wordpress.com/2010/01/26/ceausescu-17-decembrie-1989-intr-o-ora-trebuie-restabilita-complet-ordinea-la-timisoara-audio/), 26 ianuarie 2010, accesat la 26 decembrie 2026. [`PRM-1989-teleconferinta-17dec`]
+- „Monitorul Oficial al României”, nr. 1, 22 decembrie 1989, și nr. 2, 25 decembrie 1989, Wikisource ([nr. 1](https://ro.wikisource.org/wiki/Monitorul_Oficial_al_Rom%C3%A2niei_nr._1/1989), [nr. 2](https://ro.wikisource.org/wiki/Monitorul_Oficial_al_Rom%C3%A2niei_nr._2/1989)), accesat la 26 decembrie 2026. [`PRM-1989-monitorul-oficial`]
+- Stenograma convorbirilor avute în sediul CC al PCR la 22 decembrie 1989, [Wikisource](https://ro.wikisource.org/wiki/Stenograma_convorbirilor_avute_%C3%AEn_sediul_CC_al_PCR,_%C3%AEnainte_de_constituirea_CFSN), accesat la 26 decembrie 2026. [`PRM-1989-cc-cfsn-22dec`]
+- Stenograma procesului de la Târgoviște, 25 decembrie 1989, [Wikisource](https://ro.wikisource.org/wiki/Stenograma_procesului_Ceau%C8%99escu), accesat la 26 decembrie 2026. [`PRM-1989-proces-targoviste-25dec`]
+- Documente din 10–20 decembrie 1989, [Wikisource](https://ro.wikisource.org/wiki/Revolu%C8%9Bia_rom%C3%A2n%C4%83_din_1989), accesat la 26 decembrie 2026. [`PRM-1989-wikisource-10-20dec`]
+- Blanton, Thomas, *When Did the Cold War End?*, în „Cold War International History Project Bulletin”, nr. 10, martie 1998, p. 184–191, cu documente sovietice traduse de Vladislav Zubok, [National Security Archive](https://nsarchive.gwu.edu/sites/default/files/2026-08/when_did_the_cold_war_end-_cwihp_bulletin_10.pdf), accesat la 26 decembrie 2026. [`ARH-1998`]
+- Munteanu, Mircea (ed.), *New Evidence on the 1989 Crisis in Romania*, CWIHP e-Dossier nr. 5, Washington, Woodrow Wilson International Center for Scholars, 2001, [Wilson Center](https://www.wilsoncenter.org/sites/default/files/media/documents/publication/e-dossier5.pdf), accesat la 26 decembrie 2026. [`ARH-1989-cwihp`]
+- Savranskaya, Svetlana, Thomas Blanton (ed.), *Bush and Gorbachev at Malta*, National Security Archive Electronic Briefing Book nr. 298, 3 decembrie 2009, [National Security Archive](https://nsarchive2.gwu.edu/NSAEBB/NSAEBB298/index.htm), accesat la 26 decembrie 2026. [`ARH-1989-nsarchive`]
+
+*I.4. Presă, mărturii și texte online*
+
+- Ardelean, Adrian, *Dosarul Revoluției, cu Ion Iliescu și Gelu Voican Voiculescu inculpați, retrimis la Parchetul Militar. Decizie definitivă*, [Europa Liberă România](https://romania.europalibera.org/a/dosarul-revolutiei-retrimis-la-parchet/33127740.html), 20 septembrie 2024, accesat la 26 decembrie 2026.
+- Itu, Ioan, *Masacrul din decembrie ’89: Concluziile Procuraturii*, în „Tinerama”, 11–17 ianuarie 1995, reprodus pe [blogul lui Richard Andrew Hall](https://romanianrevolutionofdecember1989.com/ioan-itu-masacrul-din-decembrie-89-concluziile-procuraturii-tinerama-11-17-ianuarie-1995-despre-sinteza-aspectelor-rezultate-din-anchetele-efectuate-de-parchetul-militar-in-perioada-19/), accesat la 26 decembrie 2026. [*Sinteza*]
+- Marshall, Bernard, *Two Days of the Romanian Christmas Revolution in December 1989 (Chapter I)*, în seria „Romanian Revolution through British Eyes”, [blogurile FCDO](https://blogs.fcdo.gov.uk/paulbrummell/2014/12/12/romanian-revolution-through-british-eyes-bernard-marshall-two-days-of-the-romanian-christmas-revolution-in-december-1989-chapter-i/), 12 decembrie 2014, accesat la 26 decembrie 2026. [`ARH-1989-uk-fcdo`]
+- Mioc, Marius, *Diversiunea radio-electronică – o opinie a Parchetului Militar*, [blogul lui Marius Mioc](https://mariusmioc.wordpress.com/2010/01/28/diversiunea-radio-electronica-o-opinie-a-parchetului-militar/), 28 ianuarie 2010, accesat la 26 decembrie 2026. [*Sinteza*]
+- Thomasson, Roland O., *How the Securitate Won the War for the History of December 1989: A Detailed, Sourced Analysis of the SPM Rechizitoriu in the Dosarul Revolutiei of 5 April 2019 (I)*, [blogul lui Roland O. Thomasson](https://rolandothomassonphd.blog/2020/10/01/how-the-securitate-won-the-war-for-the-history-of-december-1989-a-detailed-sourced-analysis-of-the-spm-rechizitoriu-in-the-dosarul-revolutiei-of-5-april-2019-i/), 1 octombrie 2020, accesat la 26 decembrie 2026.
+
+**II. Lucrări**
+
+- Cesereanu, Ruxandra, *Decembrie ’89. Deconstrucția unei revoluții*, Iași, Polirom, 2004.
+- Deletant, Dennis, *Ceaușescu and the Securitate: Coercion and Dissent in Romania, 1965–1989*, Armonk, M.E. Sharpe, 1995.
+- Hall, Richard Andrew, *Rewriting the Revolution: Authoritarian Regime-State Relations and the Triumph of Securitate Revisionism in Post-Ceaușescu Romania*, teză de doctorat, Indiana University, 1997.
+- Petrescu, Dragoș, *Explaining the Romanian Revolution of 1989: Culture, Structure, and Contingency*, București, Editura Enciclopedică, 2010.
+- Ratesh, Nestor, *Romania: The Entangled Revolution*, The Washington Papers, 152, New York, Praeger, 1991.
+- Siani-Davies, Peter, *The Romanian Revolution of December 1989*, Ithaca, Cornell University Press, 2005.
+- Stoenescu, Alex Mihai, *Istoria loviturilor de stat în România*, vol. 4, *Revoluția din decembrie 1989 – o tragedie românească*, 2 părți, București, RAO, 2004–2005.
+- Ursu, Andrei, Roland O. Thomasson, în colaborare cu Mădălin Hodor, *Trăgători și mistificatori. Contrarevoluția Securității în decembrie 1989*, Iași, Polirom, 2019.
 
 ---
 
-## Anexa D — Erată: ce s-a schimbat față de v3.1, v3.2 și v3.3
+## Anexa D — Erată: ce s-a schimbat față de versiunile anterioare
 
-Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile corectate în v3.3, prezente în versiunile publicate anterior (v3.2, v3.1 sau ambele), iar al treilea, corecturile din v3.4, ale unor erori prezente în v3.3 și, în parte, în versiunile anterioare. Setul de date județean nu s-a modificat; dintre testele pe județe s-a corectat numai valoarea privind recodificarea Sibiului.
+Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile corectate în v3.3, prezente în versiunile publicate anterior (v3.2, v3.1 sau ambele), al treilea, corecturile din v3.4, ale unor erori prezente în v3.3 și, în parte, în versiunile anterioare, iar al patrulea, corecturile din v3.6, privind descrierea a două surse. Setul de date județean nu s-a modificat; dintre testele pe județe s-a corectat numai valoarea privind recodificarea Sibiului.
 
 ### Corecturi introduse în v3.2
 
@@ -1221,3 +1275,10 @@ Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile
 | Sibiul, județul din provincie cu cei mai mulți morți | Numai după 22 decembrie; pe ansamblul celor două faze, Timișul are 94, iar Sibiul, 90 |
 | Raportul Tismăneanu, indicat ca analizat numai în secțiunile despre Decembrie 1989 | A fost analizat textul integral (418.830 de cuvinte) |
 | 38 de pasaje comune despre provincie; sinteza CAAT, citată la p. 266 și 269 | 37 de fragmente distincte; numai p. 269 |
+
+### Corecturi introduse în v3.6
+
+| În versiunile anterioare | În v3.6 |
+|---|---|
+| Sursa `ARH-1989-uk-fcdo-british-eyes`, prezentată ca documente diplomatice britanice din decembrie 1989, încadrată în T2, cu un link general către FCDO | Este mărturia unui fost angajat al ambasadei, publicată la 12 decembrie 2014; trece în T3, cu linkul exact. Nicio ipoteză nu se întemeiază pe ea |
+| CWIHP Bulletin nr. 10, descris numai prin documentele sovietice pe care le reproduce | Textul cuprinde și studiul lui Thomas Blanton din 1998, indicat acum ca atare |

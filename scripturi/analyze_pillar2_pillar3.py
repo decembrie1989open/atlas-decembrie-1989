@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Audit determinist și calcule reproductibile pentru Ipotezele III–XI și Anexa A
-— Atlasul Decembrie 1989 (Working Paper v3.5).
+— Atlasul Decembrie 1989 (Working Paper v3.6).
 
 Fără dependențe externe (doar biblioteca standard Python 3).
 Rulează pe fișierele publice din texte/ și date/; textele cu redistribuire restrânsă
@@ -256,7 +256,7 @@ def text_reuse(docs, perechi=None):
 
 def run_pillar3():
     print("\n" + "=" * 78)
-    print("ANALIZE TRANSVERSALE: TEXTE COMUNE, ACTORI, CRONOLOGIE, MUNIȚIE, ARHIVE (WORKING PAPER v3.5)")
+    print("ANALIZE TRANSVERSALE: TEXTE COMUNE, ACTORI, CRONOLOGIE, MUNIȚIE, ARHIVE (WORKING PAPER v3.6)")
     print("=" * 78)
 
     # 4. HIP-027: Exact 7-gram diagonal-chaining text-reuse fingerprinting across all 38 public .txt files

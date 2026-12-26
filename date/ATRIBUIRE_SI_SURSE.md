@@ -1,4 +1,4 @@
-# Atribuire și surse ale datelor agregate (v3.5)
+# Atribuire și surse ale datelor agregate (v3.6)
 
 Fișierele CSV din acest director conțin date construite de autorul studiului (CC BY 4.0) pe baza surselor de mai jos:
 
@@ -31,7 +31,7 @@ Regimul juridic al textelor-sursă este descris în `texte/README.md` și în `L
 
 ## Adresele celor 10 surse externe
 
-Motivele pentru care aceste surse nu sunt redistribuite sunt expuse în `texte/README.md`.
+Motivele pentru care aceste surse nu sunt redistribuite sunt expuse în `texte/README.md`. Adresele au fost accesate la 26 decembrie 2026.
 
 | ID | Adresă |
 |---|---|
@@ -44,11 +44,11 @@ Motivele pentru care aceste surse nu sunt redistribuite sunt expuse în `texte/R
 | `ARH-1989-cwihp-edossier5-romania` | [Wilson Center](https://www.wilsoncenter.org/sites/default/files/media/documents/publication/e-dossier5.pdf) |
 | `ARH-1998-cwihp-bulletin10-end-cold-war` | [NSA / GWU](https://nsarchive.gwu.edu/sites/default/files/2026-08/when_did_the_cold_war_end-_cwihp_bulletin_10.pdf) |
 | `ARH-1989-nsarchive-malta-summit` | [NSA / GWU](https://nsarchive2.gwu.edu/NSAEBB/NSAEBB298/index.htm) |
-| `ARH-1989-uk-fcdo-british-eyes` | [gov.uk](https://www.gov.uk/government/organisations/foreign-commonwealth-development-office) |
+| `ARH-1989-uk-fcdo-british-eyes` | [blogurile FCDO](https://blogs.fcdo.gov.uk/paulbrummell/2014/12/12/romanian-revolution-through-british-eyes-bernard-marshall-two-days-of-the-romanian-christmas-revolution-in-december-1989-chapter-i/) |
 
 ## Surse complementare, în afara corpusului
 
-Documentele de mai jos sunt citate prin link în lucrare și în fișe. Nu fac parte din cele 43 de surse și nu intră în numărul de cuvinte, în numărători sau în teste. Accesul la ele este indirect: ordonanța din 2010 este cunoscută printr-o transcriere, iar documentele militare și piesele din dosar, prin scanări publicate pe bloguri care susțin existența teroriștilor și selectează piesele în acest sens.
+Documentele de mai jos sunt citate prin link în lucrare și în fișe. Nu fac parte din cele 43 de surse și nu intră în numărul de cuvinte, în numărători sau în teste. Accesul la ele este indirect: ordonanța din 2010 este cunoscută printr-o transcriere, iar documentele militare și piesele din dosar, prin scanări publicate pe bloguri care susțin existența teroriștilor și selectează piesele în acest sens. Adresele au fost accesate la 26 decembrie 2026.
 
 | Formă de citare | Document | Acces |
 |---|---|---|
