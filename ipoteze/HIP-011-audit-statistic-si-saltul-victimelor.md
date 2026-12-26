@@ -2,7 +2,7 @@
 id: HIP-011
 titlu: "Bilanțurile oficiale ale victimelor, 1989–2022: erori de adunare și cifre incompatibile"
 data_formulare: 2026-12-20
-versiune: v3.7
+versiune: v3.8
 ipoteza: "Ipoteza V.a. Bilanțurile oficiale conțin erori."
 verdict: "Susținută; verificabilă prin recalcularea totalurilor și prin compararea documentelor."
 incadrare: "capitolul 8, Figura 6, împreună cu HIP-013; Anexa A.7"
@@ -32,12 +32,12 @@ Rechizitoriile sunt acte de acuzare. Cauza a fost restituită definitiv la parch
 
 | Document | Morți total | Până la 22 dec. | După 22 dec. | Răniți total | Neconcordanță |
 |---|---:|---:|---:|---:|---|
-| Stenograma de la Târgoviște și comunicatul TVR (`25 dec. 1989`) | `64.000` / `>60.000` | — | — | — | Cifre diferite în aceeași zi: `64.000` și `400` de milioane de dolari în sală (`L135`, `L196`); peste `60.000` și peste un miliard în comunicat (`L343–L347`) |
-| Senat, Partea IV (`1994`, `L657`) | `1.104`* | — | `1.104`* | `3.352`* | Total național, prezentat în capitolul despre București și datat „După 22 decembrie 1989”; textul vorbește despre populația civilă, fără a numi orașul: `107 + 997 = 1.104` și `312 + 3.040 = 3.352` |
+| Stenograma de la Târgoviște și comunicatul TVR (`25 dec. 1989`) | `64.000` / `>60.000` de victime | — | — | — | Cifre diferite în aceeași zi: `64.000` și `400` de milioane de dolari în sală (`L135`, `L196`); peste `60.000` și peste un miliard în comunicat (`L343–L347`) |
+| Senat, Partea IV (`1994`, `L657`) | `1.104`* | — | `1.104`* | `3.352`* | Total național, prezentat în capitolul despre București și datat „După 22 decembrie 1989”, deși *Opiniile separate* îl împart în `162` și `942` (`L1565`); textul vorbește despre populația civilă, fără a numi orașul: `107 + 997 = 1.104` și `312 + 3.040 = 3.352` |
 | Senat, Opinii separate (`1994`, `L902`, `L913–L932`) | `1.104` | `162` | `942` (`85,3%`) | `3.352` | Răniți în București `127` în loc de `1.275`; repartiția teritorială a suspecților, `1.146 + 727 = 1.873`, nu corespunde totalului de `1.425` |
 | Raportul Tismăneanu (`2006`, `L43124`) | `1.104` | `162` | `942` (`85,3%`) | — | Aceleași cifre ca în *Opiniile separate* |
 | Parchetul militar, scrisoare citată de CEDO (`2008`) | `>1.200` | — | — | `>5.000` | Cu circa `200` de morți și `2.000` de răniți mai mult decât în rechizitoriu (vezi `HIP-013`) |
-| Rechizitoriul (`2019`, `L2550–L2555`) | `1.006` | `153` | `853` (`84,8%`) | `2.988` | `890` de răniți până la `22 decembrie`, în loc de `831`: `890` este numărul celor reținuți (`L827–828`). Cu valoarea corectă, `831 + 2.157 = 2.988` |
+| Rechizitoriul (`2019`, `L2550–L2555`) | `1.006` | `153` | `853` (`84,8%`) | `2.988` | `890` de răniți până la `22 decembrie`, în loc de `831`: `890` este numărul celor reținuți (`L827–828`). Cu valoarea corectă, `831 + 2.157 = 2.988`. În alte pasaje, același act indică `862` de morți după `22 decembrie` (`L3267`, `L4639`) |
 | Rechizitoriul (`2022`, p. 44, 123, 250) | `1.010` | `153` | `857` (`84,9%`) | `3.213` | Sume calculate aici: `153 + 857` și `831 + 2.382`. Intervalul de după `22 decembrie` este `ora 16:00 – 30 decembrie`; orele `12:06–16:00` nu aparțin niciunui total |
 
 \* Cifre naționale prezentate în capitolul despre București.
@@ -47,8 +47,8 @@ Rechizitoriile sunt acte de acuzare. Cauza a fost restituită definitiv la parch
 1. **Târgoviște.** Cifrele de victime depășesc de peste `50` de ori bilanțurile ulterioare. Dispozitivul publicat al sentinței cuprinde mențiunea „Cu drept de recurs” (`L362`), deși execuția a urmat imediat. Decretul de instituire a tribunalului poartă data de `24 decembrie`, iar funcția de președinte al CFSN a fost dobândită oficial la `26 decembrie`. *Opiniile separate* deduc de aici că actul a fost antedatat (`L986–L988`).
 2. **București.** Bilanțul Capitalei după `22 decembrie` este de `495` de morți în *Opiniile separate* și de `480` în rechizitoriu, cu Ilfov (`409 + 71`), nu de `1.104`.
 3. **Opiniile separate.** Totalul coloanei (`495 + 1.275 = 1.770`) și totalul rândului (`604 + 503 + 1.275 + 970 = 3.352`) arată că lipsește ultima cifră din `1.275`. Este, probabil, o greșeală de tipar.
-4. **Suspecții.** Totalul de `1.425` se verifică pe statut (`820 + 580 + 25`) și pe apartenență, dacă se includ cei `20` de militari MApN (`253 + 547 + 20 + 605`; `OFF-2022`, p. 248). *Opiniile separate* omit această categorie și îi atribuie armatei pe cei `253` din Ministerul de Interne (`L902`).
-5. **Rechizitoriul din `2019`.** Pentru perioada de după `22 decembrie` apar trei perechi de cifre: `853` de morți și `2.157` de răniți în cazul lui Ion Iliescu; `853` și `2.150` într-un alt caz (`L3606`); `814` și `2.135` în cazul generalului Iosif Rus (`L3877`). Textul nu explică diferențele. În `2022`, celor trei inculpați li se atribuie aceleași consecințe: `857` de decese, `2.382` de răniri, `585` de privări de libertate și `409` cazuri de suferințe mari (p. 322–323).
+4. **Suspecții.** Totalul de `1.425` se verifică pe statut (`820 + 580 + 25`) și pe apartenență, dacă se includ cei `20` de militari MApN (`253 + 547 + 20 + 605`; `OFF-2022`, p. 248). *Opiniile separate* omit această categorie și îi atribuie armatei pe cei `253` din Ministerul de Interne (`L902`); structura identică a unei enumerări din sinteza Parchetului (`SINT-1992`, p. 25) face mai probabilă o eroare de transcriere.
+5. **Rechizitoriul din `2019`.** Pentru perioada de după `22 decembrie` apar patru perechi de cifre: `853` de morți și `2.157` de răniți în cazul lui Ion Iliescu; `862` și `2.150` în partea de sinteză (`L4639`; `862` și la `L3267`); `853` și `2.150` într-un alt caz (`L3606`); `814` și `2.135` în cazul generalului Iosif Rus (`L3877`). Textul nu explică diferențele; tabelul pe județe confirmă valorile `853` și `2.157`. În `2022`, celor trei inculpați li se atribuie aceleași consecințe: `857` de decese, `2.382` de răniri, `585` de privări de libertate și `409` cazuri de suferințe mari (p. 322–323).
 6. **De la `2019` la `2022`.** Creșterea cu `4` morți și `225` de răniți nu este semnalată și nu este explicată. Tabelele nominale se află în volumele V–VIII ale rechizitoriului (p. 339), care nu sunt publice.
 
 ### Alte neconcordanțe din documente
@@ -79,6 +79,9 @@ Rechizitoriile sunt acte de acuzare. Cauza a fost restituită definitiv la parch
   > *"Anume: 1104 morţi; 162 până la 22 decembrie 1989 şi 942 între 22 şi 27 decembrie."*
 - Rechizitoriul, bilanțul național: `[OFF-2019-parchet-militar-rechizitoriu | T3 | L2550–L2555]`
   > *"totalul persoanelor decedate în intervalul 16-27.12.1989 a fost de 1006, din care 153 până la 22 decembrie 1989. După data de 22 decembrie 1989, au decedat 853 de persoane. În acelaşi timp, în intervalul 16-27.12.1989, au fost rănite 2988 de persoane, din care 890 până la 22 decembrie 1989. Din total, 2157 au fost rănite după data de 22 decembrie 1989."*
+- Rechizitoriul, al doilea total al morților de după 22 decembrie: `[OFF-2019-parchet-militar-rechizitoriu | T3 | L3267–L3268, L4638–L4640]`
+  > *"din totalul celor 862 de persoane ucise după 22 decembrie 1989"*
+  > *"862 de decese (civili şi militari), 2150 răniţi"*
 - Rechizitoriul, cazul unui alt inculpat, decedat: `[OFF-2019-parchet-militar-rechizitoriu | T3 | L3606–L3607]`
   > *"principala cauză a 853 de decese, 2150 răniri, lipsirea gravă de libertate a 489 de persoane"*
 - Rechizitoriul, cazul generalului Iosif Rus: `[OFF-2019-parchet-militar-rechizitoriu | T3 | L3876–L3878]`

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Analiză cantitativă transversală pe cele 41 de județe + Municipiul București (Decembrie 1989).
-Working Paper v3.7 — Decembrie 1989 · Open Data (Licență MIT).
+Working Paper v3.8 — Decembrie 1989 · Open Data (Licență MIT).
 
 Testează statistic 4 macro-ipoteze structurale + 5 teste de robustețe/sensibilitate pe date verificate:
   - Morți și răniți post-22 dec. pe județe: Rechizitoriul Parchetului Militar 2019 (L2557–L2570, 853 morți / 2.157 răniți)
@@ -28,8 +28,8 @@ import random
 # (judet, iso, dss_22dec, pre22_dead, post22_dead, post22_wnd, dss_dead, regiune, frontiera, ardere_ordin_22dec, nod_militar_major, inarmare_buletin)
 # Notă: Harghita + Covasna apar cumulat în OFF-2019 (2 morți, 8 răniți) -> alocare 1/1 în baza de calcul (testată 2/0 în Sens. 5).
 PROVINCIAL_40 = [
-    ("Alba",             "RO-AB",  97,  0, 11,  22, 0, "Transilvania", "INT",  0, 0, 0),
-    ("Arad",             "RO-AR", 133,  3, 19,  35, 0, "Banat-Cris",   "HU",   1, 1, 1),
+    ("Alba",             "RO-AB",  97,  2, 11,  22, 0, "Transilvania", "INT",  0, 0, 0),
+    ("Arad",             "RO-AR", 133,  0, 19,  35, 0, "Banat-Cris",   "HU",   1, 1, 1),
     ("Arges",            "RO-AG", 147,  0,  1,   6, 0, "Muntenia-OD",  "INT",  1, 0, 0),
     ("Bacau",            "RO-BC", 159,  0,  0,   1, 0, "Moldova",      "INT",  0, 1, 0),
     ("Bihor",            "RO-BH", 173,  0,  1,   2, 0, "Banat-Cris",   "HU",   0, 1, 0),
@@ -60,7 +60,7 @@ PROVINCIAL_40 = [
     ("Prahova",          "RO-PH", 190,  0,  0,   1, 0, "Muntenia-OD",  "INT",  0, 1, 0),
     ("Satu Mare",        "RO-SM", 107,  0,  0,   0, 0, "Banat-Cris",   "HU",   0, 0, 0),
     ("Salaj",            "RO-SJ",  63,  0,  0,   0, 0, "Transilvania", "INT",  1, 0, 0),
-    ("Sibiu",            "RO-SB", 143,  4, 86, 241, 2, "Transilvania", "INT",  0, 1, 0),
+    ("Sibiu",            "RO-SB", 143,  6, 86, 241, 2, "Transilvania", "INT",  0, 1, 0),
     ("Suceava",          "RO-SV", 145,  0,  0,   0, 0, "Moldova",      "URSS", 0, 0, 0),
     ("Teleorman",        "RO-TR",  85,  0,  0,   0, 0, "Muntenia-OD",  "BG",   0, 0, 0),
     ("Timis",            "RO-TM", 250, 75, 19,  79, 0, "Banat-Cris",   "YU",   0, 1, 0),
@@ -169,6 +169,9 @@ def export_csv(out_path: pathlib.Path):
         "ardere_arhive_ordin_22dec", "nod_militar_major", "inarmare_civili_buletin", "observatii",
     ]
     notes = {
+        "Alba": "Faza 1: 2 cadre de militie ucise la Cugir, 21 dec. (OFF-1994, Partea VII, L12-14)",
+        "Sibiu": "Faza 1: 4 morti in municipiul Sibiu si 2 la Cisnadie, 21 dec. (OFF-1994, Partea VI, L44)",
+        "Timis": "Faza 1: 73 morti la Timisoara si 2 la Lugoj",
         "Cluj": "0 morti post-22 in mun. Cluj-Napoca; 12-13 morti in Turda (armare pe buletin)",
         "Harghita": "In OFF-2019 Harghita+Covasna apar cumulat (2 morti, 8 raniti); alocat 1/1 (testat 2/0 in sensibilitate)",
         "Covasna": "In OFF-2019 Harghita+Covasna apar cumulat (2 morti, 8 raniti); alocat 1/1 (testat 2/0 in sensibilitate)",
@@ -204,6 +207,48 @@ def run_sensitivity_block(label, rows):
     )
 
 
+def partial_corr(r_xy, r_xz, r_yz):
+    return (r_xy - r_xz * r_yz) / math.sqrt((1 - r_xz ** 2) * (1 - r_yz ** 2))
+
+
+def control_populatie_urbana(rows, label, n_perm=20000, seed=42):
+    """Asocierea garnizoană–decese după controlul populației urbane (recensământul din 7 ianuarie 1992).
+
+    Permutările statutului de garnizoană se fac în interiorul cvartilelor de populație urbană."""
+    path = pathlib.Path(__file__).resolve().parent.parent / "date" / "populatie_urbana_1992.csv"
+    with open(path, encoding="utf-8") as f:
+        pop = {r["iso_code"]: int(r["populatie_urbana_1992"]) for r in csv.DictReader(f)}
+    y, nod, u = [x[4] for x in rows], [x[10] for x in rows], [pop[x[1]] for x in rows]
+    n = len(rows)
+    ry, ru = rank_arr(y), rank_arr(u)
+    r_un = pearson(ru, ry)
+
+    def partial(z):
+        return partial_corr(pearson(ry, z), r_un, pearson(z, ru))
+
+    obs = partial(nod)
+    order = sorted(range(n), key=lambda i: u[i])
+    strata = [[order[i] for i in range(n) if i * 4 // n == k] for k in range(4)]
+    rng = random.Random(seed)
+    ge = 0
+    for _ in range(n_perm):
+        z = list(nod)
+        for s in strata:
+            v = [nod[i] for i in s]
+            rng.shuffle(v)
+            for i, w in zip(s, v):
+                z[i] = w
+        if abs(partial(z)) >= abs(obs) - 1e-12:
+            ge += 1
+    rata = {}
+    for k in (1, 0):
+        rata[k] = 1e5 * sum(a for a, b in zip(y, nod) if b == k) / sum(a for a, b in zip(u, nod) if b == k)
+    print(f"  [{label}, N={n}] garnizoană–morți rho={pearson(ry, nod):.3f}; populație–morți rho={r_un:.3f}; "
+          f"parțială rho={obs:.3f}, p={fmt_p((ge + 1) / (n_perm + 1))}")
+    print(f"      morți la 100.000 de locuitori din mediul urban: cu garnizoană majoră {rata[1]:.2f}, fără {rata[0]:.2f}; "
+          f"garnizoane pe cvartile de populație: {[sum(nod[i] for i in s) for s in strata]}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--export-csv", type=pathlib.Path, default=None, help="Exportă setul de date complet pe 42 de județe în format CSV.")
@@ -222,7 +267,7 @@ def main():
 
     print("\n=== 2. TEST MACRO-IPOTEZA 1 (N = 40 PROVINCIE, 20.000 PERMUTĂRI) ===")
     r_dss, rho_dss = pearson(dss, post), spearman(dss, post)
-    print(f"  Efectiv DSS (ofițeri teritoriali, SRI Vol. 9; exclude Trupele de Securitate, USLA, Dir. V) vs. Morți post-22: "
+    print(f"  Efectiv DSS (cadre teritoriale: ofițeri, maiștri militari și subofițeri, SRI Vol. 9, p. 4; exclude Trupele de Securitate, USLA, Dir. V) vs. Morți post-22: "
           f"Pearson r={r_dss:.3f} (R²={r_dss**2:.3f}, p_perm={fmt_p(perm_corr_p(dss, post, pearson))}), "
           f"Spearman rho={rho_dss:.3f} (p_perm={fmt_p(perm_corr_p(dss, post, spearman))})")
 
@@ -257,6 +302,8 @@ def main():
     print(f"  Faza 1 vs. Faza 2 pe scară log(1+x): r={pearson(lpre, lpost):.3f} (p_perm={fmt_p(perm_corr_p(lpre, lpost, pearson))})")
     print("  Interpretare: ordinea (rangurile) județelor e moderat corelată între faze; ceea ce se decuplează este magnitudinea (ex. Timiș 75->19, Cluj 26->12).")
     print(f"  Județe cu 0 morți în F1 ({len(z_pre)} jud.): {sum(z_pre)}/{sum(post)} ({100*sum(z_pre)/sum(post):.1f}%) din morții F2")
+    z1, z0 = [x[4] for x in PROVINCIAL_40 if x[3] == 0 and x[10] == 1], [x[4] for x in PROVINCIAL_40 if x[3] == 0 and x[10] == 0]
+    print(f"    dintre care cu garnizoană majoră {len(z1)} jud.: {sum(z1)}; fără {len(z0)} jud.: {sum(z0)}")
 
     print("\n=== 3b. ANALIZĂ STRATIFICATĂ ÎN INTERIORUL NODURILOR MILITARE (controlul confuziei cu nod_militar_major) ===")
     in_nod = [x for x in PROVINCIAL_40 if x[10] == 1]
@@ -281,6 +328,32 @@ def main():
     bul_sn = [x[4] for x in sib if x[10] == 1 and x[11] == 1]
     nobul_sn = [x[4] for x in sib if x[10] == 1 and x[11] == 0]
     print(f"  Sensibilitate: aceeași recodificare, numai între garnizoanele majore (N={len(bul_sn) + len(nobul_sn)}): p_rank={fmt_p(mann_whitney_p(bul_sn, nobul_sn))}")
+
+    # Variabila consemnează distribuirea atestată de surse; 0 înseamnă „neconsemnată”, nu „absentă”.
+    # Județele cu secțiuni dedicate unor localități în Raportul Senatului (Părțile III, V–VII):
+    SECTIUNI_RAPORT = {"Alba", "Arad", "Braila", "Brasov", "Buzau", "Caras-Severin", "Cluj", "Constanta", "Dambovita", "Dolj",
+                       "Hunedoara", "Mures", "Sibiu", "Timis"}
+    doc = [x for x in PROVINCIAL_40 if x[0] in SECTIUNI_RAPORT]
+    assert len(doc) == len(SECTIUNI_RAPORT)
+    b1, b0 = [x[4] for x in doc if x[11] == 1], [x[4] for x in doc if x[11] == 0]
+    print(f"  Numai județele cu secțiuni dedicate în Raportul Senatului (N={len(doc)}; minimum {min(b1 + b0)} morți): {len(b1)} vs {len(b0)}, "
+          f"media {sum(b1)/len(b1):.2f} vs {sum(b0)/len(b0):.2f}, p_rank={fmt_p(mann_whitney_p(b1, b0))}; celelalte {40 - len(doc)}: maximum "
+          f"{max(x[4] for x in PROVINCIAL_40 if x[0] not in SECTIUNI_RAPORT)} morți")
+    for lbl, plus in (("Timiș", {"Timis"}), ("Timiș și Sibiu", {"Timis", "Sibiu"})):
+        rec = [(x[4], x[11] == 1 or x[0] in plus, x[10] == 1) for x in PROVINCIAL_40]
+        a1, a0 = [v for v, b, _ in rec if b], [v for v, b, _ in rec if not b]
+        n1, n0 = [v for v, b, g in rec if b and g], [v for v, b, g in rec if not b and g]
+        print(f"  Sensibilitate: {lbl} cu distribuire=1: N=40 {sum(a1)/len(a1):.2f} vs {sum(a0)/len(a0):.2f}, p_rank={fmt_p(mann_whitney_p(a1, a0))} | "
+              f"în noduri {sum(n1)/len(n1):.2f} vs {sum(n0)/len(n0):.2f}, p_rank={fmt_p(mann_whitney_p(n1, n0))}")
+    out_nod = [x for x in PROVINCIAL_40 if x[10] == 0]
+    d0, m0 = [x[2] for x in out_nod], [x[4] for x in out_nod]
+    print(f"  Efectiv DSS vs. morți în afara nodurilor (N={len(out_nod)}): Spearman rho={spearman(d0, m0):.3f} (p_perm={fmt_p(perm_corr_p(d0, m0, spearman))})")
+    ponderi, ps = [], []
+    for g in in_nod:
+        a = [x[4] for x in PROVINCIAL_40 if x[10] == 1 and x[0] != g[0]]
+        b = [x[4] for x in PROVINCIAL_40 if x[10] == 0 or x[0] == g[0]]
+        ponderi.append(100 * sum(a) / sum(post)); ps.append(mann_whitney_p(a, b))
+    print(f"  Fiecare garnizoană recodificată, pe rând, drept 0: pondere {min(ponderi):.1f}–{max(ponderi):.1f}%, p_rank maxim={fmt_p(max(ps))}")
 
     print("\n=== 3c. TESTE PRIMARE CU CORECȚIE HOLM–BONFERRONI (o singură statistică pe ipoteză, testul pe ranguri) ===")
     prim = {
@@ -332,6 +405,11 @@ def main():
     print(f"  Noduri militare: {sum(nod41)}/{sum(post41)} ({100*sum(nod41)/sum(post41):.1f}%), p_rank={fmt_p(mann_whitney_p(nod41, nonod41))}")
     print(f"  Distribuire arme civili: p_rank={fmt_p(mann_whitney_p(bul41, nobul41))} | Frontieră URSS: p_rank={fmt_p(mann_whitney_p(urss41, nurss41))}")
     print("  Interpretare: Pearson pe N=41 e dominat de un singur punct (pârghie); testele pe ranguri sunt stabile.")
+
+    print("\n=== 7. CONTROL PRIN POPULAȚIA URBANĂ (RECENSĂMÂNTUL DIN 7 IANUARIE 1992; TEST SUPLIMENTAR, ÎN AFARA FAMILIEI HOLM) ===")
+    for lbl, excl in (("Provincie", ()), ("Fără Sibiu", ("Sibiu",)), ("Fără Sibiu și Brașov", ("Sibiu", "Brasov")),
+                      ("Fără Sibiu, Brașov și Timiș", ("Sibiu", "Brasov", "Timis"))):
+        control_populatie_urbana([x for x in PROVINCIAL_40 if x[0] not in excl], lbl)
 
 
 if __name__ == "__main__":

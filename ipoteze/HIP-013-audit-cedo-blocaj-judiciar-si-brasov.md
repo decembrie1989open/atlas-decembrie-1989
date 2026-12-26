@@ -2,9 +2,9 @@
 id: HIP-013
 titlu: "Anchetele despre Decembrie 1989 în șase hotărâri CEDO (2009–2016)"
 data_formulare: 2026-12-20
-versiune: v3.7
-ipoteza: "Ipoteza V.b. Anchetele au fost afectate de lipsa de independență."
-verdict: "Susținută; explică numai o parte a blocajului judiciar."
+versiune: v3.8
+ipoteza: "Ipoteza V.b. Anchetele au fost conduse, cel puțin până în 2004, de procurori militari fără independență ierarhică față de instituția cercetată."
+verdict: "Susținută ca deficiență instituțională constatată de Curte; efectul asupra soluțiilor nu este dovedit și explică numai o parte a blocajului judiciar."
 incadrare: "capitolul 8, Figura 6, împreună cu HIP-011"
 statut_constatare: "verificare documentară directă"
 statut_noutate: "cunoscut, inclusiv din hotărârile CEDO"
@@ -25,7 +25,7 @@ surse_implicate:
 
 Șase hotărâri CEDO pronunțate între `2009` și `2016` descriu anchete închise în anii 1990 și reluate ulterior, într-o perioadă în care procurorii militari făceau parte din ierarhia militară. Ele oferă o explicație instituțională parțială pentru slăbiciunea anchetelor, fără să stabilească autorii faptelor. Subordonarea militară nu explică toate cazurile: la Târgu Secuiesc ancheta aparținea procurorilor civili (*Agache*, `§9`).
 
-**Cum poate fi infirmată:** prin documente care arată că anchetele au fost închise din motive independente de statutul procurorilor.
+**Cum poate fi infirmată:** prin acte care arată că procurorii militari nu erau subordonați ierarhic. Ponderea acestui factor în soluțiile de închidere ar fi redusă de documente care indică alte motive.
 
 Presa a relatat despre trei hotărâri CEDO noi, pronunțate în toamna anului `2026` (*Gîndilă*, *Sandu* și *Chirca*). Ele nu sunt incluse în corpus.
 
@@ -33,10 +33,11 @@ Presa a relatat despre trei hotărâri CEDO noi, pronunțate în toamna anului `
 
 1. **Soluțiile de neurmărire.** Anchetele au fost închise la Cluj (`15 octombrie 1992`), Brașov (`28 decembrie 1994`), București (`20 septembrie 1995`) și Timișoara (`29 martie 1996`). La Târgu Secuiesc, între noiembrie `1992` și noiembrie `1997` nu a fost adăugat niciun document la dosar (*Agache*, `§22`). Dosarul nu dispăruse: o inspecție din `1996` l-a găsit „în nelucrare” (`§25`).
 2. **Cele `126` de decizii.** O scrisoare a parchetului din `22 mai 2009` arată că `126` de decizii de neîncepere a urmăririi penale, pronunțate în dosare separate, au fost infirmate, iar dosarele au fost adăugate la dosarul `97/P/1990` (`§36`). **Textul nu spune că deciziile fuseseră emise simultan sau coordonat.**
-3. **Statutul procurorilor militari.** În *Elena Apostol* (`L94`), Curtea reține că, din `1990` și cel puțin până în `2004`, anchetele au fost conduse de procurori militari aflați într-un raport de subordonare în cadrul ierarhiei militare. În *Asociația „21 Decembrie 1989”*, încălcarea s-a întemeiat pe durata procedurilor, perioadele de inactivitate, neimplicarea rudelor și lipsa informării publice, nu pe lipsa de independență a procurorilor militari; *Elena Apostol* (`§37`) constată aceleași deficiențe.
+3. **Statutul procurorilor militari.** În *Elena Apostol* (`§36`, `L94`), Curtea reține că, din `1990` și cel puțin până în `2004`, anchetele au fost conduse de procurori militari aflați într-un raport de subordonare în cadrul ierarhiei militare. În cazul Timișoarei, procurorii militari erau „subordonaţi acuzaţilor care, în perioada 1990-1991, au fost miniştri ai apărării şi internelor” (*Șandru*, `§74`). Potrivit Curții (*Elena Apostol*, `§37`), încălcarea constatată în *Asociația „21 Decembrie 1989”* s-a întemeiat pe durata procedurilor, perioadele de inactivitate, neimplicarea rudelor și lipsa informării publice, nu pe chestiunea independenței procurorilor militari; aceleași deficiențe apar și în *Elena Apostol*. Constatarea privește condițiile anchetei; efectul asupra soluțiilor nu este dovedit.
 4. **Brașov, noaptea de `22/23 decembrie`.** Decizia parchetului militar din `28 decembrie 1994` privește `39` de morți și `82` de răniți din centrul orașului (`§48`).
-5. **Autopsiile.** Un medic militar a declarat în `2008` că primise ordin să nu facă autopsii (`§44`).
-6. **Un contraexemplu.** Un raport parlamentar citat în *Agache* (`§63`) consemnează distrugerea a `38` de posturi de miliție în Harghita și Covasna și uciderea a șapte persoane, dintre care șase cadre „active sau în rezervă” ale Miliției și Securității, fără ca victimele să fi folosit armele. Alte `104` cadre au fost maltratate.
+5. **O intervenție afirmată la Cluj-Napoca.** Rechizitoriul din `2019` susține, după declarația din `1994` a procurorului militar șef, că ministrul apărării, generalul Victor Stănculescu, ar fi cerut și obținut trecerea acestuia în rezervă (`OFF-2019-I`, p. 285–286). Textul din `2022` nu reia cazul.
+6. **Autopsiile.** Un medic militar a declarat în `2008` că primise ordin să nu facă autopsii (`§44`).
+7. **Un contraexemplu.** Un raport parlamentar citat în *Agache* (`§63`) consemnează distrugerea a `38` de posturi de miliție în Harghita și Covasna și uciderea a șapte persoane, dintre care șase cadre „active sau în rezervă” ale Miliției și Securității, fără ca victimele să fi folosit armele. Alte `104` cadre au fost maltratate.
 
 **Rectificare față de v3.1.** Versiunea anterioară descria un „tipar sincron” de clasări. Formularea este retrasă. Datele de mai sus se întind pe mai bine de trei ani, iar scrisoarea despre cele `126` de decizii nu conține datele la care acestea au fost emise.
 

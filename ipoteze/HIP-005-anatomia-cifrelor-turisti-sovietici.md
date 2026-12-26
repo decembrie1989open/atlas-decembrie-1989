@@ -2,7 +2,7 @@
 id: HIP-005
 titlu: "„Turiștii sovietici” în decembrie 1989: intrările înregistrate, mențiunile din rapoartele SRI și cifrele fără sursă primară"
 data_formulare: 2026-12-20
-versiune: v3.7
+versiune: v3.8
 ipoteza: "Ipoteza IV. Sursele nu susțin o intervenție sovietică decisă în prealabil."
 verdict: "Susținută în limitele corpusului. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza acestuia."
 incadrare: "capitolul 7, Figura 5, împreună cu HIP-010 și HIP-012"
@@ -55,6 +55,7 @@ Trebuie separate două afirmații care apar adesea împreună:
 | `SRI Vol. 13`, `L536–L542` (Olt) | Număr mare de turiști sovietici în tranzit; puncte de filtru la Slatina pentru numărarea mașinilor care mergeau spre Craiova și Timișoara |
 | `SRI Vol. 13`, `L119–L121` (Hunedoara) | Cetățeni din URSS în tranzit, în număr mai mare decât de obicei |
 | `OFF-1994` Partea I, `L296` (Brăila) | O documentare de presă a MApN din `1992` relatează o coloană de peste `70` de camioane militare pe șoseaua Reni–Giurgiulești, începând din `18 decembrie` |
+| `OFF-1994` Partea I, `L292` (Brăila); Partea VII, `L504` (Brașov) | Echipaje de `2–3` bărbați în autoturisme; la Brașov, evitarea cazării |
 | `PRM-1989-cpex-17dec` | În ședința CPEx din `17 decembrie` nu se vorbește despre turiști sovietici. Se vorbește despre cercuri străine de spionaj, „începînd cu Budapesta” (`L12`). Raportul Senatului (Partea I, `L322`) citează însă din aceeași stenogramă un pasaj absent din textul folosit aici: oprirea turismului, inclusiv din țările socialiste vecine, ai căror turiști „sunt trimişi ca agenţi” |
 
 În teleconferința din `17 decembrie`, Nicolae Ceaușescu a anunțat suspendarea primirii turiștilor străini, fără să îi numească separat pe cei sovietici.
@@ -70,9 +71,9 @@ La Argeș, copiile materialelor trimise de Securitatea județeană la București
 
 ## 5. Explicații alternative
 
-Staționarea în afara hotelurilor, invocată ca indiciu al unei misiuni, este semnalată de fosta Securitate din Caraș-Severin, unde afluxul de străini a crescut din a doua parte a lunii noiembrie și a atins maximul între `15` și `20 decembrie` (`Partea I, L289`). Numai pentru ultimele zile ea admite și o explicație administrativă, suspendarea primirii turiștilor străini anunțată la `17 decembrie`.
+Staționarea în afara hotelurilor, invocată ca indiciu al unei misiuni, este semnalată în Timiș, Caraș-Severin, Brăila și Brașov (`Partea I, L287, L289, L292`; `Partea VII, L504`) și de un martor din `UM 0110` (`OFF-2022`, p. 305). În Caraș-Severin, afluxul de străini a crescut din a doua parte a lunii noiembrie și a atins maximul între `15` și `20 decembrie` (`Partea I, L289`). Numai pentru ultimele zile ea admite și o explicație administrativă, suspendarea primirii turiștilor străini anunțată la `17 decembrie`.
 
-Un fost adjunct al `UM 0110` declară că supravegherea grupurilor de automobile Lada îndreptate spre Iugoslavia nu a relevat „nimic compromiţător” și că nu a fost înregistrată nicio activitate ostilă. Plecarea celor mai mulți i s-a părut totuși „finalul unei misiuni îndeplinite”, iar serviciul i-a considerat atunci o posibilă avangardă a altor forțe, care nu au mai fost identificate (`OFF-2022`, p. 305). Este interpretarea unui martor, nu o constatare.
+Un fost adjunct al `UM 0110` descrie grupuri de automobile Lada îndreptate spre Iugoslavia, ocupate în majoritate de bărbați sub 50 de ani, cu „ţinută atletică” și vorbitori, în general, de limba română. El declară că supravegherea lor nu a relevat „nimic compromiţător” și că nu a fost înregistrată nicio activitate ostilă. Plecarea celor mai mulți i s-a părut totuși „finalul unei misiuni îndeplinite”, iar serviciul i-a considerat atunci o posibilă avangardă a altor forțe, care nu au mai fost identificate (`OFF-2022`, p. 305). Este interpretarea unui martor, nu o constatare.
 
 Creșterea poate reflecta tranzitul comercial și turistic spre Iugoslavia, o activitate sporită de informații sau ambele. Datele nu le pot separa. Creșterea intrărilor nu dovedește o operațiune, iar lipsa unei surse pentru cifra de `40.000` nu dovedește că nu au existat activități de informații.
 
@@ -85,3 +86,11 @@ Discuția critică despre „turiștii sovietici” este cunoscută în istoriog
 ## 7. Documente care ar lămuri chestiunea
 
 Evidențele zilnice ale punctelor de trecere a frontierei pentru `1–31 decembrie 1989`, cu intrări și ieșiri pe cetățenii, și anexele Raportului Senatului la care trimite `L288`.
+
+## Completări în v3.8
+
+Un extras din situația Ministerului de Interne nr. 80755 din 1 aprilie 1991 indică, pentru `22–30 decembrie`, `12.589` de intrări și `14.081` de ieșiri ale cetățenilor sovietici (sold `−1.492`); aproximativ `70%` dintre intrări (`8.769`) erau în tranzit.
+
+Pentru întreaga lună, Siani-Davies indică, după Nicolaescu, `69.022` de intrări și `72.875` de ieșiri (sold `−3.853`), față de `30.879` și `32.672` în decembrie `1988` (sold `−1.793`). Totalul intrărilor depășește cifra Senatului cu `1.492`, exact soldul intervalului `22–30 decembrie`; probabil, ieșirile acestui interval au fost adunate în locul intrărilor. Deducția nu a fost confruntată cu tabelele originale.
+
+Teza contrară, că circa `25.000` de persoane ar fi rămas în țară, multe până în toamna anului `1990` (Lavinia Betea și Larry Watts, citați în *Adevărul*, 23 decembrie 2024), nu este confirmată de aceste cifre, dar nici exclusă: numărul celor aflați în țară la 1 decembrie rămâne necunoscut, iar comandantul trupelor de grăniceri declară că, după `22 decembrie`, punctele de trecere au funcționat „cu un minim de control” (`OFF-2019-I`, p. 428).

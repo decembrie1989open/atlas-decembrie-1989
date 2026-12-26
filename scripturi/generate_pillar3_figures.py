@@ -4,7 +4,7 @@
   - Figura 9  -> fig11_selectie_biologica_hip022.png   (HIP-022, Ipoteza VIII)
   - Figura 10 -> fig12_asincronie_intuneric_hip028.png (HIP-028, Ipoteza IX)
   - Figura 11 -> fig13_semnatura_balistica_hip029.png  (HIP-029, Ipoteza X)
-  - Figura 12 -> fig14_orbire_cibernetica_hip023.png   (HIP-023, Ipoteza XI)
+  - Figura 13 -> fig14_orbire_cibernetica_hip023.png   (HIP-023, Anexa A.12)
 
 Numărul și legenda figurii sunt tipărite de lucrare sub imagine și nu apar în imagine.
 Toate valorile sunt cele din working-paper/atlas-decembrie-1989-working-paper-v3.md.
@@ -127,23 +127,28 @@ def save_plate(im, name):
 # ==============================================================================
 # Figura 8 (HIP-027, Ipoteza VII): textele comune dintre documentele oficiale
 # ==============================================================================
-# Limitele capitolelor rechizitoriului din 2019, în unități lexicale (CAP_2019 din analyze_pillar2_pillar3.py)
-CAP_I, CAP_VIII = 842, 19502
+# Limitele capitolelor I–VII în volumul integral din 2019, în unități lexicale (CAP_2019I din analyze_pillar2_pillar3.py)
+CAP_I, CAP_VIII = 921, 42730
+SINTEZA_SOFT = "#A9C7B8"
 
 def make_fig8_hip027():
     im, d = canvas()
     split_x = 952
     line(d, split_x, 24, split_x, H - 24, RULE, 1.2)
 
-    # A. Ponderea textului comun: fiecare bară este documentul întreg, cu pasajele la locul lor
+    # A. Textul comun, în ambele sensuri: fiecare bară este documentul întreg, cu pasajele la locul lor
     lx, rx1 = M, 924
     bw = rx1 - lx
-    with open(ROOT / "date" / "pozitii_text_comun.csv", encoding="utf-8", newline="") as fh:
-        poz = list(csv.DictReader(fh))
+    poz = []
+    for f in ("pozitii_text_comun.csv", "pozitii_text_comun_2019_integral.csv"):
+        with open(ROOT / "date" / f, encoding="utf-8", newline="") as fh:
+            poz += list(csv.DictReader(fh))
+
+    def randuri(doc, cu):
+        return [r for r in poz if r["document"] == doc and r["comun_cu"] == cu]
 
     def suma(doc, cu, cat=None):
-        return sum(int(r["sfarsit"]) - int(r["inceput"]) for r in poz
-                   if r["document"] == doc and r["comun_cu"] == cu and cat in (None, r["categorie"]))
+        return sum(int(r["sfarsit"]) - int(r["inceput"]) for r in randuri(doc, cu) if cat in (None, r["categorie"]))
 
     def total(doc):
         return next(int(r["cuvinte_document"]) for r in poz if r["document"] == doc)
@@ -151,61 +156,68 @@ def make_fig8_hip027():
     def proc(n, t):
         return ro(100 * n / t, 1) + "%"
 
-    def bara(y0, y1, doc, cu, culori):
+    def bara(y0, y1, doc, straturi):
         rect(d, lx, y0, rx1, y1, fill=STONE_DEEP)
         k = bw / total(doc)
-        for r in poz:
-            if r["document"] == doc and r["comun_cu"] == cu:
+        for cu, culori in straturi:
+            for r in randuri(doc, cu):
                 a, b = lx + int(r["inceput"])*k, lx + int(r["sfarsit"])*k
-                rect(d, a, y0, max(b, a + 1/S), y1, fill=culori[r["categorie"]])
+                rect(d, a, y0, max(b, a + 1/S), y1, fill=culori if isinstance(culori, str) else culori[r["categorie"]])
 
     def antet(y, titlu, doc):
         txt(d, lx, y, titlu, FB(19), INK)
         txt(d, rx1, y + 1, f"{ro(total(doc))} de cuvinte = 100%", FR(17), INK2, anchor="ra")
 
-    def pondere(y, doc, cu, text, col):
+    def pondere(x, y, doc, cu, text, col, latime):
         n = suma(doc, cu)
-        txt(d, lx, y, proc(n, total(doc)), FSB(25), col)
-        txt(d, lx + 92, y + 9, text.format(ro(n)), FR(17.5), col, maxw=bw - 92)
+        s_ = proc(n, total(doc))
+        txt(d, x, y, s_, FSB(25), col)
+        dx = tw(d, s_, FSB(25)) + 10
+        txt(d, x + dx, y + 9, text.format(ro(n)), FR(17), col, maxw=latime - dx)
 
-    txt(d, lx, 16, "A. Cât din fiecare document se regăsește într-unul anterior", FSB(20), OXFORD, maxw=bw)
+    txt(d, lx, 16, "A. Cât din fiecare document se regăsește în celelalte", FSB(20), OXFORD, maxw=bw)
+    SEN, P19, P22, SIN = "Senat 1994", "Rechizitoriu 2019 integral", "Rechizitoriu 2022", "Sinteza 1990-1994"
+    x2 = lx + bw/2 + 6
 
-    SEN, P19, P22 = "Senat 1994", "Rechizitoriu 2019", "Rechizitoriu 2022"
-    antet(56, "Raportul Comisiei Senatoriale (1994)", SEN)
-    bara(83, 111, SEN, "SRI", {"": OXFORD})
-    pondere(115, SEN, "SRI", "comun cu notele SRI: {} cuvinte, preluare declarată", OXFORD)
+    antet(52, "Raportul Comisiei Senatoriale (1994)", SEN)
+    bara(78, 108, SEN, [("SRI", OXFORD), (P19, BURG)])
+    pondere(lx, 112, SEN, "SRI", "provine din notele SRI: {} cuvinte", OXFORD, bw/2 - 10)
+    pondere(x2, 112, SEN, P19, "se regăsește în rechizitoriul din 2019: {}", BURG, bw/2 - 10)
 
-    antet(172, "Rechizitoriul din 2019 (extrasul public)", P19)
-    cat = {"proza_proprie": BURG, "document_tert": OCHRE, "citat_senat": OXFORD}
-    bara(199, 239, P19, SEN, cat)
+    antet(166, "Rechizitoriul din 2019 (volumul I integral)", P19)
+    cat = {"proza_neatribuita": BURG, "document_tert": OCHRE, "citat_senat": OXFORD, "sinteza_parchet": FOREST}
+    bara(192, 234, P19, [(SIN, SINTEZA_SOFT), (SEN, cat)])
     k19 = bw / total(P19)
     a, b = lx + CAP_I*k19, lx + CAP_VIII*k19
-    c17 = sum(int(r["sfarsit"]) - int(r["inceput"]) for r in poz if r["document"] == P19 and int(r["inceput"]) < CAP_VIII)
+    c17 = sum(int(r["sfarsit"]) - int(r["inceput"]) for r in randuri(P19, SEN) if int(r["inceput"]) < CAP_VIII)
     crest = suma(P19, SEN) - c17
-    for x0, x1, t in [(a, b, f"cap. I–VII, până la 22 dec.: {proc(c17, CAP_VIII - CAP_I)}"),
-                      (b + 5, rx1, f"cap. VIII–XIII, probele, dispozitivul: {proc(crest, total(P19) - CAP_VIII)}")]:
-        line(d, x0, 247, x1, 247, INK2, 1.4)
-        line(d, x0, 242, x0, 247, INK2, 1.4)
-        line(d, x1, 242, x1, 247, INK2, 1.4)
-        txt(d, (x0 + x1)/2, 252, t, FR(17), INK2, anchor="ma", maxw=x1 - x0)
-    pondere(276, P19, SEN, "comun cu Raportul Senatului: {} de cuvinte, din care:", BURG)
+    for x0, x1, t in [(a, b, f"cap. I–VII: {proc(c17, CAP_VIII - CAP_I)}"),
+                      (b + 5, rx1, f"evenimentele de după 22 decembrie, probele, dispozitivul: {proc(crest, total(P19) - (CAP_VIII - CAP_I))}")]:
+        line(d, x0, 242, x1, 242, INK2, 1.4)
+        line(d, x0, 237, x0, 242, INK2, 1.4)
+        line(d, x1, 237, x1, 242, INK2, 1.4)
+        txt(d, (x0 + x1)/2, 246, t, FR(17), INK2, anchor="ma", maxw=x1 - x0)
+    pondere(lx, 270, P19, SEN, "comun cu Raportul: {} de cuvinte, din care:", BURG, bw/2 + 40)
+    rect(d, x2 + 62, 279, x2 + 77, 294, fill=SINTEZA_SOFT)
+    pondere(x2 + 83, 270, P19, SIN, "citat din Sinteza*: {} cuvinte", FOREST, bw/2 - 90)
     x = lx
-    for c, t in [("proza_proprie", "proză fără trimitere"), ("document_tert", "documente terțe"), ("citat_senat", "citate atribuite")]:
-        n = suma(P19, SEN, c)
-        rect(d, x, 319, x + 15, 334, fill=cat[c])
-        s_ = f"{t}: {ro(n)} ({proc(n, total(P19))})"
-        txt(d, x + 22, 316, s_, FR(17), INK2)
-        x += 22 + tw(d, s_, FR(17)) + 26
+    for c, t in [("proza_neatribuita", "proză neatribuită"), ("citat_senat", "citate atribuite"), ("document_tert", "documente terțe"), ("sinteza_parchet", "text din Sinteza*")]:
+        rect(d, x, 313, x + 15, 328, fill=cat[c])
+        s_ = f"{t}: {ro(suma(P19, SEN, c))}"
+        txt(d, x + 21, 310, s_, FR(17), INK2)
+        x += 21 + tw(d, s_, FR(17)) + 22
 
-    antet(368, "Rechizitoriul din 2022 (volumul public)", P22)
-    bara(395, 423, P22, P19, {"": PETROL})
-    pondere(426, P22, P19, "comun cu rechizitoriul din 2019: {} de cuvinte", PETROL)
-    bara(470, 498, P22, SEN, {"": BURG})
-    pondere(501, P22, SEN, "comun cu Raportul Senatului: {} de cuvinte, niciun citat atribuit", BURG)
+    antet(362, "Rechizitoriul din 2022 (volumul public)", P22)
+    bara(388, 430, P22, [(P19, "#8FB3BC"), (SEN, BURG)])
+    pondere(lx, 434, P22, P19, "comun cu rechizitoriul din 2019: {} de cuvinte; din acesta reapar " + proc(suma(P19, P22), total(P19)), PETROL, bw)
+    pondere(lx, 468, P22, SEN, "comun cu Raportul Senatului: {} de cuvinte, niciun citat atribuit", BURG, bw)
 
-    rect(d, lx, 554, rx1, 620, fill=OCHRE_SOFT, outline=OCHRE, width=1.2, radius=5)
-    txt(d, lx + 16, 564, "Direcția preluării nu este stabilită: izvor comun posibil, Sinteza Parchetelor Militare", FB(17), OCHRE, maxw=bw - 32)
-    txt(d, lx + 16, 590, "Pasaje de cel puțin 12 cuvinte, fără dublă numărare. Între SRI și rechizitorii: niciunul.", FR(17), INK2, maxw=bw - 32)
+    rect(d, lx, 520, rx1, 622, fill=OCHRE_SOFT, outline=OCHRE, width=1.2, radius=5)
+    for j, (t, f, c) in enumerate([
+            ("Izvor comun dovedit: Sinteza, pentru 215 cuvinte. Pentru rest, direcția preluării este incertă.", FB(17), OCHRE),
+            ("*Sinteza Parchetelor Militare (1990–1994), folosită și de Comisia Senatorială.", FR(17), INK2),
+            ("Pasaje de cel puțin 12 cuvinte, fără dublă numărare. Între SRI și rechizitorii: niciunul.", FR(17), INK2)]):
+        txt(d, lx + 16, 531 + j*28, t, f, c, maxw=bw - 32)
 
     # B. Raportul Tismăneanu
     rx = split_x + 28
@@ -237,7 +249,7 @@ def make_fig8_hip027():
         y += h + 9
     rect(d, rx, 540, W - M, 612, fill=OXFORD_SOFT, outline=OXFORD, width=1.4, radius=5)
     txt(d, rx + rw/2, 563, "1 / (3! × 3! × 2! × 3!) = 1/432", FMB(18), OXFORD, anchor="mm", maxw=rw - 16)
-    txt(d, rx + rw/2, 591, "probabilitatea coincidenței (0,0023)", FR(17), INK2, anchor="mm", maxw=rw - 16)
+    txt(d, rx + rw/2, 591, "probabilitate orientativă: 0,0023", FR(17), INK2, anchor="mm", maxw=rw - 16)
 
     save_plate(im, "fig10_arbore_copiere_hip027.png")
 
@@ -260,38 +272,29 @@ def make_fig9_hip022():
     txt(d, split_x - 22, 45, "Raportul", FB(16), MUTED, anchor="ra")
     txt(d, split_x - 22, 63, "Tismăneanu", FB(16), MUTED, anchor="ra")
 
-    # (nume, mențiuni Senat / 1.326, 2019 / 375, 2022 / 1.279, mascat în 2019, absent din Tismăneanu, inculpat)
-    # sursa: date/mentiuni_actori_rapoarte.csv
-    data = [
-        ("Ion Iliescu",            107, 132, 353, False, False, True),
-        ("Gelu Voican Voiculescu",  38,  34, 129, False, True,  True),
-        ("gl. Iosif Rus",           13,  24, 105, False, True,  True),
-        ("gl. Nicolae Militaru",    69,  38, 125, False, True,  False),
-        ("gl. Victor Stănculescu",  96,   0, 126, True,  False, False),
-        ("gl. Nicolae Eftimescu",   22,  19,  44, False, True,  False),
-        ("gl. Vasile Milea",       232,  20,  41, False, True,  False),
-        ("gl. Ștefan Gușă",        160,   2,  40, True,  True,  False),
-        ("cmdt. garnizoanei Sibiu", 37,   0,  19, True,  True,  False),
-        ("gl. Constantin Nuță",     83,   0,   7, False, True,  False),
-    ]
+    with open(ROOT / "date" / "mentiuni_actori_rapoarte.csv", encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    serii = [("senat_1994", OXFORD, OXFORD), ("rechizitoriu_2019_integral", WARM_BAR, INK2), ("rechizitoriu_2022", BURG, BURG)]
+    tot = {c: sum(int(r[c]) for r in rows) for c, _, _ in serii}
+    actori = ["Ion Iliescu", "Gelu Voican Voiculescu", "gl. Iosif Rus", "gl. Nicolae Militaru", "gl. Victor Stănculescu",
+              "gl. Nicolae Eftimescu", "gl. Vasile Milea", "gl. Ștefan Gușă", "comandantul garnizoanei Sibiu", "gl. Constantin Nuță"]
+    data = [next(r for r in rows if r["actor"] == a) for a in actori]
     bx0 = lx + 222
     bmax = 530
-    max_pct = 36.0
+    max_pct = 30.0
     y0, row_h = 86, 54
-    for name, ns, n19, n22, masked, absent, ind in data:
+    for r in data:
+        ind, absent = r["inculpat"] == "da", r["absent_din_tismaneanu"] == "da"
+        name = r["actor"].replace("comandantul", "cmdt.")
         if ind:
             rect(d, lx - 8, y0, split_x - 14, y0 + row_h - 3, fill=BURG_SOFT)
         txt(d, lx, y0 + 25, name, FB(17.5) if ind else FR(17.5), BURG if ind else INK, anchor="lm", maxw=214)
-        for k, (n, tot, col, tc) in enumerate([(ns, 1326, OXFORD, OXFORD), (n19, 375, WARM_BAR, INK2), (n22, 1279, BURG, BURG)]):
-            pct = 100.0 * n / tot
+        for k, (c, col, tc) in enumerate(serii):
+            pct = 100.0 * int(r[c]) / tot[c]
             by = y0 + 2 + k*16
-            w = bmax * pct / max_pct
-            if n:
-                rect(d, bx0, by, bx0 + max(2, w), by + 13, fill=col)
-            lab = f"{ro(pct, 1)}%" if n else "0"
-            if masked and k == 1:
-                lab += " (mascat)"
-            txt(d, bx0 + (max(2, w) if n else 0) + 6, by + 6.5, lab, FB(16), tc, anchor="lm")
+            w = max(2, bmax * pct / max_pct)
+            rect(d, bx0, by, bx0 + w, by + 13, fill=col)
+            txt(d, bx0 + w + 6, by + 6.5, f"{ro(pct, 1)}%", FB(16), tc, anchor="lm")
         txt(d, split_x - 22, y0 + 25, "absent" if absent else "menționat", FR(16.5), MUTED if absent else FOREST, anchor="rm")
         y0 += row_h
         if not ind:
@@ -303,9 +306,11 @@ def make_fig9_hip022():
     rw = W - M - rx
     txt(d, rx, 16, "B. Cei trei inculpați, împreună", FSB(20), OXFORD, maxw=rw)
     y = 58
-    for lab, pct, col, tc in [("Senat 1994", 11.9, OXFORD, OXFORD), ("Parchet 2019", 50.7, WARM_BAR, INK2), ("Parchet 2022", 45.9, BURG, BURG)]:
+    inc = {c: 100.0 * sum(int(r[c]) for r in rows if r["inculpat"] == "da") / tot[c] for c in tot}
+    for lab, (c, col, tc) in zip(("Senat 1994", "Parchet 2019", "Parchet 2022"), serii):
+        pct = inc[c]
         txt(d, rx, y + 17, lab, FB(17), tc, anchor="lm")
-        w = 170 * pct / 50.7
+        w = 170 * pct / max(inc.values())
         rect(d, rx + 118, y, rx + 118 + w, y + 34, fill=col)
         txt(d, rx + 118 + w + 8, y + 17, f"{ro(pct, 1)}%", FB(20), tc, anchor="lm", maxw=rw - 118 - w - 8)
         y += 44
@@ -314,12 +319,12 @@ def make_fig9_hip022():
     line(d, rx, 206, W - M, 206, RULE, 1.2)
     txt(d, rx, 218, "C. Corelația de rang cu Senatul", FSB(20), OXFORD, maxw=rw)
     cw = (rw - 14) / 2
-    for i, (lab, val, col, bg) in enumerate([("2019", "+0,075", INK2, STONE), ("2022", "+0,488", BURG, BURG_SOFT)]):
+    for i, (lab, val, col, bg) in enumerate([("2019", "+0,399", INK2, STONE), ("2022", "+0,435", BURG, BURG_SOFT)]):
         cx = rx + i*(cw + 14)
         rect(d, cx, 258, cx + cw, 340, fill=bg, outline=col, width=1.3, radius=6)
         txt(d, cx + cw/2, 278, f"Parchet {lab}", FB(17), col, anchor="mm")
         txt(d, cx + cw/2, 312, f"ρ = {val}", FMB(20), col, anchor="mm", maxw=cw - 10)
-    txt(d, rx, 352, "toți cei 26 de actori", FR(17), INK2)
+    txt(d, rx, 352, "26 de actori; în extrasul din 2019: +0,089", FR(17), INK2, maxw=rw)
 
     # D. Actori fără mențiuni nominale
     line(d, rx, 392, W - M, 392, RULE, 1.2)
@@ -353,7 +358,8 @@ def make_fig10_hip028():
     # Legenda culorilor
     x = M
     for lab, col, hollow in [("ziua", OCHRE, False), ("după apus, înaintea alarmelor TVR", OXFORD, False),
-                             ("după alarmele TVR", BURG, False), ("ora din rechizitoriul din 2022", BURG, True)]:
+                             ("în intervalul alarmelor", PETROL, False), ("după alarmele TVR", BURG, False),
+                             ("ora din rechizitoriul din 2022", BURG, True)]:
         dot(d, x + 8, 26, 7.5, PAPER if hollow else col, col, 2.2)
         txt(d, x + 22, 26, lab, FR(17), INK2, anchor="lm")
         x += 22 + tw(d, lab, FR(17)) + 34
@@ -366,17 +372,17 @@ def make_fig10_hip028():
 
     # (oraș, distanța față de București, ora, notă, culoare)
     cities = [
-        ("Sibiu",       "215 km", 12.25, "12:15, IJMI și UM 01512", OCHRE),
-        ("Hunedoara",   "293 km", 18.00, "18:00, ținte luminoase și atacuri terestre", OXFORD),
-        ("Timișoara",   "409 km", 18.25, "circa 18:15, „odată cu lăsarea întunericului”", OXFORD),
+        ("Sibiu",       "215 km", 12.00, "circa 12:00, foc asupra mulțimii", OCHRE),
         ("București",   "0 km",   18.50, "18:30, Piața Palatului", OXFORD),
+        ("Timișoara",   "409 km", 19.00, "după 19:00, Piața Operei", OXFORD),
+        ("Hunedoara",   "293 km", 20.67, "20:40, ținte aeriene și atacuri asupra cazărmilor", PETROL),
         ("Reșița",      "343 km", 22.00, "22:00, foc asupra unităților militare", BURG),
         ("Arad",        "421 km", 23.00, "23:00, cartuș de avertisment; există versiuni concurente", BURG),
-        ("Constanța",   "203 km", None,  "în cursul nopții, tir naval și antiaerian; foc între unități proprii la Eforie Sud", BURG),
+        ("Constanța",   "203 km", None,  "oră neconsemnată; tir naval și antiaerian", MUTED),
         ("Târgoviște",  "75 km",  24.25, "00:15, UM 01417", BURG),
         ("Turda",       "299 km", 26.00, "02:00, UM 01291", BURG),
         ("Brașov",      "141 km", 26.50, "02:30, foc asupra unei Dacii 1300", BURG),
-        ("Craiova",     "183 km", 29.50, "05:30, foc asupra unităților militare", BURG),
+        ("Craiova",     "183 km", 29.50, "cel târziu 05:30, foc asupra unităților militare", BURG),
         ("Brăila",      "173 km", 41.00, "17:00 (Senat) sau 19:50 (rechizitoriul din 2022)", BURG),
         ("Buzău",       "98 km",  None,  "nedatat, surse divergente", MUTED),
         ("Caransebeș",  "324 km", None,  "a treia noapte, la peste două zile după Sibiu", BURG),
@@ -386,7 +392,7 @@ def make_fig10_hip028():
     for i in range(len(cities)):
         line(d, px0, ry0 + i*step, px1, ry0 + i*step, RULE, 0.8)
 
-    dashed(d, hx(20.5), py0 + 30, hx(20.5), py1, BURG, 2.0)
+    rect(d, hx(20.5), py0 + 30, hx(21.0), py1, fill="#EBCFD1")
     dashed(d, hx(12.1), py0 + 30, hx(12.1), py1, MUTED, 1.4)
 
     def nota(x, y, s, font, fill, anchor="lm"):
@@ -408,8 +414,9 @@ def make_fig10_hip028():
         txt(d, M, ry, name, FB(18), MUTED if name == "Buzău" else INK, anchor="lm")
         txt(d, px0 - 14, ry, dist, FR(16.5), MUTED, anchor="rm")
         if name == "Constanța":
-            rect(d, hx(21.5), ry - 7, hx(26.0), ry + 7, fill=BURG_SOFT, outline=BURG, width=1.8, radius=4)
-            nota(hx(26.0) + 10, ry, note, FR(17), INK2)
+            # noaptea de 22/23 dec., de la apus la răsărit; sursa nu indică ora (Senat, Partea VII, L657–679)
+            rect(d, hx(16.75), ry - 7, hx(31.83), ry + 7, fill=STONE, outline=RULE_STRONG, width=1.4, radius=4)
+            nota(hx(31.83) + 10, ry, note, FR(17), INK2)
         elif name == "Buzău":
             # seara de 22 dec. (OFF-2019 L1408) – 23 dec., circa 12:00 (Senat, Partea VII, L205)
             x0b, x1b = hx(16.75), hx(36.0)
@@ -431,10 +438,10 @@ def make_fig10_hip028():
             dot(d, hx(hr), ry, r, col)
             dot(d, hx(43.83), ry, r, NIGHT_BG, col, 2.4)
         else:
-            nota(hx(hr) + 14, ry, note, FR(17), INK2)
+            nota(max(hx(hr) + 14, hx(21.0) + 6) if name == "Hunedoara" else hx(hr) + 14, ry, note, FR(17), INK2)
             dot(d, hx(hr), ry, r, col)
 
-    nota(hx(20.5) + 8, ry0, "alarmele TVR (20:30)", FB(17), BURG)
+    nota(hx(21.0) + 8, ry0, "alarmele TVR (20:30–21:00)", FB(17), BURG)
     nota(hx(12.1) + 8, ry0 + 13*step, "plecarea lui N. Ceaușescu (12:06)", FI(16.5), MUTED)
 
     line(d, px0, py1, px1, py1, INK, 1.6)
@@ -512,7 +519,7 @@ def make_fig11_hip029():
 
 
 # ==============================================================================
-# Figura 12 (HIP-023, Ipoteza XI): producția de energie raportată și cea reală
+# Figura 13 (HIP-023, Anexa A.12): producția de energie raportată și cea reală
 # ==============================================================================
 def make_fig12_hip023():
     im, d = canvas()

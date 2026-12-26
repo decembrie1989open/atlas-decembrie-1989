@@ -2,9 +2,9 @@
 id: HIP-003
 titlu: "Cuvântul „terorist” în 20 decembrie 1989: textul publicat al teleconferinței, cuvântarea televizată și atestările anterioare"
 data_formulare: 2026-12-20
-versiune: v3.7
-ipoteza: "Ipoteza VI. Termenul „terorist” este atribuit fără temei teleconferinței din 20 decembrie."
-verdict: "Susținută pe textul disponibil și condiționată de colaționarea cu vol. XII – Documente, p. 2–17, invocat de acuzare în 2022."
+versiune: v3.8
+ipoteza: "Ipoteza VI. Termenul „terorist” este atribuit teleconferinței din 20 decembrie fără temei în textul disponibil."
+verdict: "Susținută pe textul disponibil, o stenogramă refăcută la 4 ianuarie 1990, și condiționată de colaționarea cu vol. XII – Documente, p. 2–17, invocat de acuzare."
 incadrare: "capitolul 9, Figura 7; Anexa A.8"
 statut_constatare: "verificare directă în text, sub rezerva colaționării cu stenograma originală"
 statut_noutate: "posibil nou (de verificat)"
@@ -16,6 +16,8 @@ surse_implicate:
   - ARH-1989-cwihp-edossier5-romania
   - OFF-1994-comisia-senatoriala-part3-timisoara
   - OFF-1994-comisia-senatoriala-opinii-separate
+  - PRM-1989-sri-fond-11408-vol3
+  - PRM-1989-sri-fond-11408-vol9-efective-dss
   - PRM-1989-sri-fond-11408-vol12-dss-1-21dec
 ---
 
@@ -25,12 +27,12 @@ surse_implicate:
 
 Două afirmații din rechizitorii nu se potrivesc cu textele din decembrie 1989 disponibile public:
 
-1. **Teleconferința.** Ambele rechizitorii afirmă că Nicolae Ceaușescu i-a numit „teroriști” pe manifestanți în teleconferința din `20 decembrie` (`OFF-2019 L545–L549`; `OFF-2022`, p. 32). În textul publicat al teleconferinței (`PRM-1989-wikisource-10-20dec`, `L90–L106`) cuvântul nu apare. Versiunea din `2022` trimite la vol. XII – Documente, p. 2–17, dar cuvintele pe care le reproduce între ghilimele nu conțin termenul.
-2. **Prima folosire.** Rechizitoriul din `2019` afirmă că termenul a fost folosit „pentru prima dată” în cuvântarea de la ora `19:00` (`L261–L263`). Același text atribuie însă termenul și teleconferinței de mai devreme (`L545–L549`). Afirmația nu este reluată în `2022`. Alte documente atestă termenul în aparatul militar mai devreme, cel mai vechi fiind din `30 august 1989`.
+1. **Teleconferința.** Ambele rechizitorii afirmă că Nicolae Ceaușescu i-a numit „teroriști” pe manifestanți în teleconferința din `20 decembrie` (`OFF-2019 L545–L549`; `OFF-2022`, p. 32). În textul publicat al teleconferinței (`PRM-1989-wikisource-10-20dec`, `L90–L106`) cuvântul nu apare. Textul integral din `2019` (`OFF-2019-I`, p. 47) și cel din `2022` trimit la vol. XII – Documente, p. 2–17, dar cuvintele pe care le reproduce între ghilimele nu conțin termenul.
+2. **Prima folosire.** Rechizitoriul din `2019` afirmă că termenul a fost folosit „pentru prima dată” în cuvântarea de la ora `19:00` (`L261–L263`). Același text atribuie însă termenul și teleconferinței de mai devreme (`L545–L549`). În alt loc, el se referă la prima folosire publică (`L4462–L4464`), formă pe care atestările interne nu o contrazic. Afirmația nu este reluată în `2022`. Alte documente atestă termenul în aparatul militar mai devreme, cel mai vechi fiind din `30 august 1989`.
 
 Între cele două texte din `20 decembrie` se schimbă și vocabularul: referirile la marile puteri din teleconferință lipsesc din cuvântarea publică, unde apar în schimb „terorist” și „fascist”.
 
-**Cum poate fi infirmată:** prin filele 2–17 din vol. XII – Documente al dosarului, printr-o altă stenogramă completă sau printr-o înregistrare a teleconferinței în care termenul apare, ori prin facsimile care datează atestările anterioare după ora `19:00` din `20 decembrie`.
+**Cum poate fi infirmată:** prin filele 2–17 din vol. XII – Documente al dosarului, prin stenograma inițială, predată la `20 decembrie` în două exemplare, sau printr-o înregistrare a teleconferinței în care termenul apare, ori prin facsimile care datează atestările anterioare după ora `19:00` din `20 decembrie`.
 
 Rechizitoriile din `2019` și `2022` sunt acte de acuzare. Cauza a fost restituită definitiv la parchet la `20 septembrie 2024` și nu există o hotărâre pe fond.
 
@@ -78,21 +80,24 @@ Numărătoarea se reface cu `scripturi/analyze_pillar2_pillar3.py`.
 | Dată | Document | Cum este datat |
 |---|---|---|
 | `30 august 1989` | Plan de aplicație obținut de la Statul Major al Forțelor Navale, „subunităţi de cercetare-diversiune şi terorişti” (`OFF-2022`, p. 258) | Explicit, dar cunoscut numai prin rezumatul procurorului |
+| `5 decembrie 1989` | Radiogramă a Securității județului Tulcea, înaintea vizitei în Iran: nicio persoană nu fusese identificată că s-ar putea deda la „acţiuni de atentat, teroriste, protestatare” (`SRI Vol. 3`, p. 385, f. 352) | Explicit; copie de epocă, verificată pe imagine |
+| `5 decembrie 1989` | Notă despre străinii aflați la studii: „grupări terorist-diversioniste” (`SRI Vol. 9`, p. 147, f. 123) | Explicit, cu ziua completată de mână; document original, verificat pe imagine |
+| `16 decembrie 1989` | Raport al Securității județului Tulcea: „prevenirii actelor teroriste” (`SRI Vol. 3`, p. 380, f. 347) | Explicit; document original, verificat pe imagine |
 | `17 decembrie, 15:15` | Marele Stat Major cere trusele din „completele de luptă antiteroristă” (`OFF-1994` Partea III, `L121`) | Explicit în sursă |
-| `17 decembrie`, seara | IJMI Dâmbovița, atac „diversionist-terorist” (`SRI Vol. 12`, p. 50, f. 45) | **Dedus din context** |
+| `17 decembrie`, seara | IJMI Dâmbovița, atac „diversionist-terorist” (`SRI Vol. 12`, p. 50, f. 45) | **Dedus din context; notă întocmită după `22 decembrie`**, deoarece numește Departamentul Securității Statului „fostul” |
 | `18 decembrie, 06:15` | Generalul Gușă, „elemente străine, specializate în acţiuni de diversiune şi terorism” (`Opinii separate`, `L533`) | Explicit în sursă |
 | `18–19 decembrie` | Generalul Mihai Chițac, „formarea grupurilor de terorişti” (Sentința CSJ `9/1999`, `L535–L542`) | **Dedus din ordinea filelor** |
 | `19 decembrie, 12:00–13:00` | Generalul Ilie Ceaușescu, „elemente teroriste” (`Opinii separate`, `L605`) | Explicit în sursă |
 
 Data ordinului atribuit generalului Chițac este dedusă astfel: fila anterioară a jurnalului (p. 64) consemnează că „s-a tras la Catedrală”, fapt petrecut în seara de `18 decembrie` (`OFF-2019 L489–L497`). Sentința nu indică însă data filei 65.
 
-Primele trei atestări au alt sens decât celelalte. Planul din august descrie un inamic de exercițiu, „luptă antiteroristă” denumește o dotare militară, iar nota de la Dâmbovița se referă la un atac posibil. Numai documentele din `18` și `19 decembrie` aplică termenul evenimentelor de la Timișoara. Între ultimul dintre ele și cuvântare trec cel puțin `30` de ore.
+Lista nu este exhaustivă, deoarece textul volumelor SRI provine din recunoașterea optică a caracterelor. Primele șase atestări au alt sens decât celelalte. Planul din august descrie un inamic de exercițiu, documentele Securității privesc măsuri de prevenire, „luptă antiteroristă” denumește o dotare militară, iar nota de la Dâmbovița se referă la un atac posibil. Numai documentele din `18` și `19 decembrie` aplică termenul evenimentelor de la Timișoara. Între ultimul dintre ele și cuvântare trec cel puțin `30` de ore.
 
 ## 5. Limite și explicații alternative
 
-- **Textul teleconferinței provine dintr-o singură transcriere publicată, cea de pe Wikisource.** Rechizitoriul citează la `L244–L258` un pasaj foarte apropiat de ea, dar aceasta nu dovedește că transcrierea este completă. Este necesară colaționarea cu stenograma sau cu înregistrarea originală.
+- **Textul teleconferinței este cunoscut dintr-o singură stenogramă, publicată pe Wikisource și în *Revista 22*.** Rechizitoriul citează la `L244–L258` un pasaj aproape identic cu versiunea din *Revista 22*, probabil din aceeași stenogramă; citatul nu constituie o confirmare independentă. Este necesară colaționarea cu stenograma sau cu înregistrarea originală.
 - **Diferența de vocabular poate avea o explicație simplă.** Cuvântarea putea fi redactată dinainte, iar intervenția din teleconferință putea fi improvizată. Omiterea marilor puteri putea fi și o precauție diplomatică.
-- **Atestările anterioare nu arată un lanț de transmitere.** Ele arată numai că termenul circula în aparatul militar înainte de cuvântare. Rechizitoriul din `2022` deduce din planul din august că introducerea elementului „terorist” a fost „facilă” (p. 258); documentul dovedește existența unui scenariu, nu și folosirea lui intenționată.
+- **Atestările anterioare nu arată un lanț de transmitere.** Ele arată numai că termenul circula în armată și în Securitate înainte de cuvântare. Rechizitoriul din `2022` deduce din planul din august că introducerea elementului „terorist” a fost „facilă” (p. 258); documentul dovedește existența unui scenariu, nu și folosirea lui intenționată.
 - **Sursele nu sunt toate independente.** Teleconferința și cuvântarea provin din aceeași colecție publicată, iar jurnalul Diviziei 18 este cunoscut aici numai prin citarea din sentință.
 
 ## 6. Raportarea la literatură
@@ -105,3 +110,11 @@ Este cunoscut faptul că Nicolae Ceaușescu a folosit termenul în cuvântarea d
 - înregistrarea sau stenograma originală a teleconferinței din `20 decembrie`;
 - facsimilul filelor 60–66 din jurnalul de operațiuni al Diviziei 18 Mecanizate;
 - nota întâlnirii cu cadrele de la Timișoara din `19 decembrie`.
+
+## Completări în v3.8
+
+Stenograma teleconferinței a fost refăcută la 4 ianuarie 1990, la Ministerul Apărării Naționale, din memorie și pe baza notelor stenografiate. Versiunea publicată de *Revista 22* după dosarul de arhivă nu conține nici ea rădăcina „teror-”, absentă și din teleconferința din 21 decembrie, ținută după cuvântare.
+
+Relatările unor participanți atribuie teleconferinței afirmații absente din textul publicat: „condamnarea” Timișoarei la exil (`Opinii separate`, `L660`; Partea III, `L293`) și ordinul de a se trage „la picioare” (Partea V, `L159`), acesta din urmă regăsit în ședința CPEx din `17 decembrie` (`PRM-1989-cpex-17dec`, `L93`, `L138`). Niciuna nu menționează termenul „terorist”.
+
+La `20 ianuarie 1990`, un ofițer de la Otopeni declara că primise la `22 decembrie`, în jurul orei `15:00`, misiunea de a interveni „împotriva eventualilor terorişti” (`OFF-2019-I`, p. 248). Dacă termenul figura în ordin, ordinea dintre acesta și primele mesaje televizate nu poate fi stabilită; este dovedită vechimea cuvântului, nu și a noului sens.

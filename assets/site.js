@@ -1,4 +1,4 @@
-/* Funcții comune și lightbox pentru cele 14 planșe — Atlas Decembrie 1989 (Working Paper v3.5) */
+/* Funcții comune și lightbox pentru cele 14 planșe — Atlas Decembrie 1989 (Working Paper v3.8) */
 const FIGURES = [
   {src:"figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png", cap:"Figura 1 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)"},
   {src:"figuri/fig3_doua_revolutii_decuplate_hip018.png", cap:"Figura 2A — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018)"},
@@ -12,8 +12,8 @@ const FIGURES = [
   {src:"figuri/fig11_selectie_biologica_hip022.png", cap:"Figura 9 — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitorii și în Raportul Tismăneanu (HIP-022)"},
   {src:"figuri/fig12_asincronie_intuneric_hip028.png", cap:"Figura 10 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)"},
   {src:"figuri/fig13_semnatura_balistica_hip029.png", cap:"Figura 11 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)"},
-  {src:"figuri/fig14_orbire_cibernetica_hip023.png", cap:"Figura 12 — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023)"},
-  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 13 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică și evaluare"}
+  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 12 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică și evaluare"},
+  {src:"figuri/fig14_orbire_cibernetica_hip023.png", cap:"Figura 13 — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023)"}
 ];
 
 let lbIdx = 0;
@@ -134,6 +134,7 @@ function followMovedSection() {
   const page = location.pathname.split("/").pop() || "index.html";
   const id = location.hash.slice(1);
   const el = id ? document.getElementById(id) : null;
+  if (el && el.tagName === "DETAILS") el.open = true;
   const target = el ? el.dataset.moved : (MOVED_SECTIONS[page] || {})[id];
   if (target) location.replace(target);
 }

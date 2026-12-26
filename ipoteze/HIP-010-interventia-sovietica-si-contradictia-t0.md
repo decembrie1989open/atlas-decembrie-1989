@@ -2,7 +2,7 @@
 id: HIP-010
 titlu: "București și Moscova, 22–24 decembrie 1989: anunțul unui ajutor militar și refuzul sovietic de a interveni"
 data_formulare: 2026-12-20
-versiune: v3.7
+versiune: v3.8
 ipoteza: "Ipoteza IV. Sursele nu susțin o intervenție sovietică decisă în prealabil."
 verdict: "Susținută în limitele corpusului. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza acestuia."
 incadrare: "capitolul 7, Figura 5, împreună cu HIP-005 și HIP-012; Anexa A.6"
@@ -12,6 +12,7 @@ surse_implicate:
   - PRM-1989-cc-cfsn-22dec
   - PRM-1989-monitorul-oficial-nr1-22dec
   - OFF-1994-comisia-senatoriala-part4-bucuresti
+  - OFF-1994-comisia-senatoriala-opinii-separate
   - OFF-2019-parchet-militar-rechizitoriu
   - OFF-2022-parchet-militar-rechizitoriu
   - ARH-1998-cwihp-bulletin10-end-cold-war
@@ -25,7 +26,7 @@ Rechizitoriul din `2019` susține că un „grup complotist” sprijinit de URSS
 
 Documentele din decembrie 1989 arată o relație asimetrică:
 
-1. **La București** există contacte cu Ambasada sovietică, un angajament public față de Tratatul de la Varșovia și un anunț televizat despre un ajutor militar sovietic.
+1. **La București** există contacte cu Ambasada sovietică, un angajament public față de Tratatul de la Varșovia, un anunț televizat despre un ajutor militar sovietic și o întrebare exploratorie adresată Marelui Stat Major sovietic.
 2. **La Moscova**, adjunctul ministrului de externe I.P. Aboimov respinge la `24 decembrie` ideea unei intervenții și notează că noua conducere română nu are încă idei clare despre nevoile sale.
 
 Niciun rechizitoriu nu citează jurnalul lui Aboimov. Convorbirea generalului Ștefan Gușă cu șeful Marelui Stat Major sovietic, generalul Moiseev, **apare** însă în ambele: în `2019`, cu numele mascat, „generalul (…) – Şeful Marelui Stat Major al Armatei URSS” (`L4261`), iar în `2022`, cu numele în clar (p. 270–271).
@@ -49,6 +50,19 @@ Rechizitoriile sunt acte de acuzare. Cauza a fost restituită definitiv la parch
 - Declarația generalului Gușă și convorbirea din 23 decembrie, în Raportul Senatului: `[OFF-1994-comisia-senatoriala-part4-bucuresti | T2 | L581–L584]`
   > *"Ca şef al M.St.M., nu voi admite niciodată să se ceară ajutor militar de la nimeni… s-a cerut clar măcar o brigadă de desant şi Militaru ştie, de ce ascunde treaba asta ?"*
   > *"Acest refuz a fost repetat şi în ziua de 23 decembrie 1989, când a revenit la sediul M.Ap.N., de unde a purtat, prin translator, o convorbire telefonică cu şeful M.St.M. al Armatei Sovietice, gl. Moiseev."*
+- Cronologia atribuită fondului MApN din decembrie 1989, reprodusă în *Opiniile separate* după volumul *Armata în Revoluția din decembrie 1989*, p. 260: `[OFF-1994-comisia-senatoriala-opinii-separate | T2 | L1047–L1050]`
+  > *"la graniţa româno-sovietică nu se concentrează nici un fel de trupe şi nu se intenţionează desfăşurarea vreunei activităţi militare în apropierea graniţei. Sunt gata să acorde sprijin în orice domeniu."*
+  > *"din cabinetul ministrului apărării naţionale, în prezenţa unor reprezentanţi ai conducerii F.S.N.. se tatonează poziţia armatei sovietice. În acest scop, gl.lt. Nicolae Eftimescu s-a adresat telefonic şefului M.St.M. al URSS, întrebându-l dacă s-ar putea conta pe un ajutor militar sovietic împotriva teroriştilor."*
+  > *"nu a solicitat şi nu va solicita ajutor militar sovietic."*
+- Generalul Gușă, interviu reprodus în *Opiniile separate*: `[OFF-1994-comisia-senatoriala-opinii-separate | T2 | L1056–L1064]`
+  > *"Fusese cerut ajutor sovietic inclusiv în faţa mea. Mai bine zis, cred că intenţionau să o facă prin mine."*
+  > *"Grupa de conducere a ţării, în frunte cu Ion Iliescu."*
+- Generalul Eftimescu, în fața comisiei senatoriale: `[OFF-1994-comisia-senatoriala-opinii-separate | T2 | L1094]`
+  > *"s-ar putea conta, la nevoie, în situaţia că va fi necesar, în urma unei solicitări, pe o eventuală participare cu forţe specializate pentru combaterea teroriştilor."*
+- Ion Iliescu, în fața comisiei senatoriale: `[OFF-1994-comisia-senatoriala-opinii-separate | T2 | L1098]`
+  > *"Este o minciună sfruntată, fără vreun temei şi fără vreun suport."*
+- M.S. Gorbaciov, Moscova, 24 decembrie: `[OFF-1994-comisia-senatoriala-opinii-separate | T2 | L1107–L1108]`
+  > *"Frontul Salvării Naţionale consideră că pentru completarea stocului insuficient de muniţii este necesar un ajutor din afara ţării."*
 - Mesajul TVR din 23 decembrie și acuzația din rechizitoriu: `[OFF-2019-parchet-militar-rechizitoriu | T3 | L4231–L4247]`
   > *"În cursul zilei de 23 decembrie 1989, aproximativ orele 10:30, crainicul TVR (...) a transmis „în direct” următorul mesaj: „Suntem informaţi că s-a luat legătura cu Ambasada Sovietică, care ne-a promis ajutor militar imediat, întrucât agenţii străine şi-au permis să trimită elicoptere cu oameni înarmaţi, cu scopul de a distruge ceea ce poporul român a cucerit.”"*
   > *"existând chiar probe că o astfel de intervenţie a fost solicitată la 23 decembrie 1989 de către Iliescu Ion şi generalul Militaru Nicolae, adică tocmai de către liderii „grupului complotist Iliescu” susţinut de URSS."*
@@ -64,15 +78,17 @@ Rechizitoriile sunt acte de acuzare. Cauza a fost restituită definitiv la parch
 ## 3. Cronologie
 
 - **`22 decembrie`:** în discuțiile din sediul CC, Ion Iliescu spune că a luat legătura cu Ambasada sovietică. Generalul Militaru afirmă că Frontul acționează de șase luni. Comunicatul către țară menționează Tratatul de la Varșovia.
-- **`22` spre `23 decembrie`:** generalul Gușă refuză, printr-un interpret, ajutorul sovietic (`OFF-1994` Partea IV, `L581`).
+- **`22 decembrie`, ora `18:40`:** comandamentul sovietic comunică faptul că la frontieră nu se concentrează trupe și se declară gata să acorde „sprijin în orice domeniu” (`Opinii separate`, `L1047`).
+- **`22` spre `23 decembrie`:** potrivit Raportului Senatului, generalul Gușă refuză, printr-un interpret, ajutorul sovietic (`OFF-1994` Partea IV, `L580–L581`); el însuși plasa refuzul la `23 decembrie` (`Opinii separate`, `L1056`).
 - **`23 decembrie`, circa `10:30`:** TVR anunță că Ambasada sovietică a promis ajutor militar (`OFF-2019 L4230–L4234`). În aceeași zi, generalul Gușă repetă refuzul în convorbirea cu șeful Marelui Stat Major sovietic și îi comunică și ministrului ungar al apărării că nu este nevoie de ajutor (`Partea IV, L581–L584`).
-- **`23 decembrie`, la prânz (potrivit martorului din `2017`):** în cabinetul ministrului, în prezența lui Ion Iliescu, a lui Petre Roman și a generalului Militaru, generalul Eftimescu ordonă o întrebare către Moiseev despre un eventual ajutor. După două-trei ore, generalul Gușă transmite prin același ofițer că nu a cerut și nu va cere ajutor (`OFF-2022`, p. 270).
+- **`23 decembrie`, la prânz (potrivit cronologiei MApN și martorului din `2017`):** în cabinetul ministrului, în prezența unor reprezentanți ai conducerii FSN, între care martorul îi numește pe Ion Iliescu, Petre Roman și generalul Militaru, generalul Eftimescu dispune o întrebare către Moiseev despre un eventual ajutor. După două-trei ore, generalul Gușă transmite prin același ofițer că nu a cerut și nu va cere ajutor (`OFF-2022`, p. 270).
 - **`24 decembrie`, Moscova:** Aboimov îi spune ambasadorului SUA că Uniunea Sovietică nu are în vedere, „nici măcar teoretic”, o intervenție.
 
 ## 4. Sursele și limitele lor
 
-- **Declarația martorului din `2017` este cea mai directă probă românească din corpus.** Ea atestă o întrebare exploratorie, nu o cerere formală. Ordinul îi este atribuit generalului Eftimescu, iar inițiativa lui Ion Iliescu și a generalului Militaru rămâne o deducție a acuzării. Convorbirea este ulterioară anunțului TVR de la `10:30`. Forța probei este limitată de cei `27` de ani scurși.
-- **Trupele de la frontieră.** Rechizitoriile deduc existența cererii și din prezența unor trupe sovietice la granița de est (`OFF-2019 L4271–L4275`; `OFF-2022`, p. 275). Declarațiile din `2017–2018` (p. 271–275) nu descriu același fapt. Unele menționează o ofertă a grănicerilor sovietici și refuzul românesc, una, cererea unui responsabil local din Maramureș de a permite intrarea trupelor sovietice, altele, anunțarea unor elicoptere sau coloane sovietice ori zgomote de șenile, neconfirmate, la frontieră. Un martor de la Botoșani leagă întâlnirea de anunțul TVR (p. 271). Această explicație nu acoperă relatările care plasează oferta, refuzul sau anunțul desantului încă din noaptea de `22` spre `23 decembrie` (p. 275; `Partea III, L35`; `Partea IV, L580–L581`).
+- **Cronologia atribuită fondului MApN este textul cel mai apropiat de evenimente.** Este cunoscută numai prin *Opiniile separate*, care o preiau dintr-un volum al armatei. Ea atestă o întrebare exploratorie, nu o cerere formală. Declarația lui Eftimescu și cea a martorului din `2017` repetă aproape aceeași formulă și nu constituie, potrivit criteriului din `HIP-027`, confirmări independente. Convorbirea este ulterioară anunțului TVR de la `10:30`.
+- **Inițiativa politică este contestată.** Generalul Gușă o atribuia grupului de conducere, în frunte cu Ion Iliescu (`Opinii separate`, `L1060–L1064`). Un alt general, care declara că nu știe rusă, afirma că asistase la o convorbire telefonică a lui Ion Iliescu cu Moscova, în seara de `22` spre `23 decembrie`, dar se contrazicea în privința datei și a prezenței lui Gușă (`L1072–L1090`). Ion Iliescu a negat (`L1098–L1105`). Mărturiile sunt ulterioare și provin de la persoane implicate.
+- **Trupele de la frontieră.** Rechizitoriile deduc existența cererii și din prezența unor trupe sovietice la granița de est (`OFF-2019 L4271–L4275`; `OFF-2022`, p. 275). Declarațiile din `2017–2018` (p. 271–275) nu descriu același fapt. Unele menționează o ofertă a grănicerilor sovietici și refuzul românesc, una, cererea unui responsabil local din Maramureș de a permite intrarea trupelor sovietice, altele, anunțarea unor elicoptere sau coloane sovietice, două rețele radio atribuite unor regimente de tancuri ori zgomote de șenile, acestea din urmă neconfirmate. Un martor de la Botoșani leagă întâlnirea de anunțul TVR (p. 271). Această explicație nu acoperă relatările care plasează oferta, refuzul sau anunțul desantului încă din noaptea de `22` spre `23 decembrie` (p. 275; `Partea III, L35`; `Partea IV, L580–L581`).
 - **Raportul Senatului și rechizitoriul sunt texte înrudite** (`HIP-027`). Pasajele lor despre dreptul de semnătură în cadrul Tratatului de la Varșovia sunt foarte apropiate.
 - **Declarația generalului Gușă este ulterioară evenimentelor** și îl privește direct.
 - **Afirmația generalului Militaru despre cele „șase luni” este o declarație politică** făcută într-o discuție agitată. Nu dovedește singură existența unei organizații.
@@ -81,7 +97,7 @@ Rechizitoriile sunt acte de acuzare. Cauza a fost restituită definitiv la parch
 
 ## 5. Concluzie
 
-Sursele consultate nu conțin dovada unei operațiuni conduse de la Kremlin și arată un refuz diplomatic explicit la `24 decembrie`. Rechizitoriul din `2022` constată, la rândul lui, că nu există „nicio probă juridică” privind participarea unor forțe armate străine (p. 304). Sursele nu exclud activități obișnuite de informații și nu lămuresc cine a inițiat anunțul televizat din `23 decembrie`. Pentru zilele anterioare prăbușirii regimului, corpusul conține creșterea intrărilor, relatări despre grupuri rămase în unele județe (`Partea I, L287, L289–L290`) și, probabil, zgomote neconfirmate la frontieră (`OFF-2022`, p. 273); niciunul dintre aceste elemente nu este specific unei intervenții militare.
+Sursele consultate nu conțin dovada unei operațiuni conduse de la Kremlin și arată un refuz diplomatic explicit la `24 decembrie`. Rechizitoriul din `2022` constată, la rândul lui, că nu există „nicio probă juridică” privind participarea unor forțe armate străine (p. 304). Sursele nu exclud activități de informații și nu lămuresc nici cine a inițiat anunțul televizat din `23 decembrie`, nici cui îi aparține inițiativa politică a întrebării către Moiseev. Pentru zilele anterioare prăbușirii regimului, corpusul conține creșterea intrărilor, grupuri rămase în unele județe (`Partea I, L287, L289–L292`), o coloană de peste `70` de camioane militare pe șoseaua Reni–Giurgiulești (`L296`), aplicații în zona Cernăuți și lansări navale de rachete (`L295`) și, probabil, zgomote neconfirmate la frontieră (`OFF-2022`, p. 273). Partea a VIII-a a Raportului adaugă evacuarea unui bloc în care locuiau diplomați sovietici și arderea unor documente la consulatul din Constanța (`L267`) și consideră posibilă implicarea KGB și a serviciului sovietic de informații militare, GRU (`L270`). Aceste elemente sunt compatibile și cu o activitate informativă sau cu măsuri de precauție; niciunul nu atestă o decizie de intervenție.
 
 ## 6. Raportarea la literatură
 

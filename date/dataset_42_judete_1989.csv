@@ -1,6 +1,6 @@
 judet,iso_code,efective_dss_22dec,morti_pre22_dec,morti_post22_dec,raniti_post22_dec,morti_cadre_dss,regiune,frontiera_1989,ardere_arhive_ordin_22dec,nod_militar_major,inarmare_civili_buletin,observatii
-Alba,RO-AB,97,0,11,22,0,Transilvania,INT,0,0,0,
-Arad,RO-AR,133,3,19,35,0,Banat-Cris,HU,1,1,1,
+Alba,RO-AB,97,2,11,22,0,Transilvania,INT,0,0,0,"Faza 1: 2 cadre de militie ucise la Cugir, 21 dec. (OFF-1994, Partea VII, L12-14)"
+Arad,RO-AR,133,0,19,35,0,Banat-Cris,HU,1,1,1,
 Arges,RO-AG,147,0,1,6,0,Muntenia-OD,INT,1,0,0,
 Bacau,RO-BC,159,0,0,1,0,Moldova,INT,0,1,0,
 Bihor,RO-BH,173,0,1,2,0,Banat-Cris,HU,0,1,0,
@@ -31,10 +31,10 @@ Olt,RO-OT,79,0,0,0,0,Muntenia-OD,BG,0,0,0,
 Prahova,RO-PH,190,0,0,1,0,Muntenia-OD,INT,0,1,0,
 Satu Mare,RO-SM,107,0,0,0,0,Banat-Cris,HU,0,0,0,
 Salaj,RO-SJ,63,0,0,0,0,Transilvania,INT,1,0,0,
-Sibiu,RO-SB,143,4,86,241,2,Transilvania,INT,0,1,0,
+Sibiu,RO-SB,143,6,86,241,2,Transilvania,INT,0,1,0,"Faza 1: 4 morti in municipiul Sibiu si 2 la Cisnadie, 21 dec. (OFF-1994, Partea VI, L44)"
 Suceava,RO-SV,145,0,0,0,0,Moldova,URSS,0,0,0,
 Teleorman,RO-TR,85,0,0,0,0,Muntenia-OD,BG,0,0,0,
-Timis,RO-TM,250,75,19,79,0,Banat-Cris,YU,0,1,0,
+Timis,RO-TM,250,75,19,79,0,Banat-Cris,YU,0,1,0,Faza 1: 73 morti la Timisoara si 2 la Lugoj
 Tulcea,RO-TL,78,0,0,0,0,Muntenia-OD,URSS,0,0,0,
 Vaslui,RO-VS,80,0,0,0,0,Moldova,URSS,0,0,0,
 Valcea,RO-VL,84,0,0,2,0,Muntenia-OD,INT,0,0,0,

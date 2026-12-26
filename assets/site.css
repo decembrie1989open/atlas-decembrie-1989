@@ -1350,3 +1350,6 @@ main .hero-lead, main .page-hero p.page-lead, main .tldr-lead { max-width: none;
 main .finding-intro ~ .finding-prose { border-top: 0; padding-top: 0; }
 main .finding-intro ~ .finding-prose > h3:first-child { margin-top: 0; }
 main .spread .refute-note, main section.band.alt .refute-note { background: none; padding: 12px 0 0; }
+
+/* Numele lungi de fișiere se pot întrerupe pe ecrane înguste. */
+code { overflow-wrap: anywhere; }

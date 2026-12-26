@@ -1,32 +1,32 @@
 # HIP-023: Cifre raportate și cifre reale în criza energetică (`1–19 decembrie 1989`, `SRI Vol. 9` și `11`)
 
-- **Versiune:** v3.7
+- **Versiune:** v3.8
 - **Statut:** analiză documentară a unei singure surse, fără serii de comparație
 - **Statut față de literatură:** posibil nou, de verificat (seria zilnică a notelor `UM 0617`); criza economică a anilor 1980 este cunoscută
-- **Ipoteza:** XI. O parte a conducerii primea date false privind producția de energie.
+- **Statut în lucrare:** documentare suplimentară la Ipoteza VII (până la v3.7, Ipoteza XI). O parte a conducerii primea date false privind producția de energie.
 - **Verdict:** Atestată de o singură sursă; neconfirmată independent.
-- **Locul în lucrare:** capitolul 14, Figura 12; Anexa A.12. Privește contextul revoluției, nu violența de după 22 decembrie.
+- **Locul în lucrare:** Anexa A.12, Figura 13. Privește contextul revoluției, nu violența de după 22 decembrie.
 - **Surse principale:** `PRM-1989-sri-fond-11408-vol9-efective-dss` și `PRM-1989-sri-fond-11408-vol11` (note zilnice ale Direcției a II-a, `UM 0617`, `T0`); pentru context, `OFF-2006` (Raportul Tismăneanu, `T3`, sursă externă).
 
 ---
 
-## 1. Enunțul ipotezei
+## 1. Constatarea
 
 Notele zilnice ale `UM 0617` arată că o parte a conducerii primea date false despre structura producției de energie. Era majorată producția pe cărbune și era ascuns consumul rezervelor hidroenergetice; totalul raportat era mai mic decât cel real.
 
-1. **Cifrele raportate.** Pentru `4 decembrie`, nota consemnează o producție pe cărbune de `2.830 MW`, față de `3.610 MW` raportați și `4.250 MW` programați. Alți `550 MW`, obținuți în medie în patru hidrocentrale, nu erau raportați. Tabelele anexate (`Vol. 9`, p. 69–73) dau, pentru o oră fixă a dimineții, un total raportat inferior celui real în fiecare dintre zilele de `4–8 decembrie`. Potrivit notei, ministerul a recurs și la modificarea cifrelor afișate pe terminalele video din unele cabinete ale Guvernului.
+1. **Cifrele raportate.** Pentru `4 decembrie`, nota consemnează o producție pe cărbune de `2.830 MW`, față de `3.610 MW` raportați și `4.250 MW` programați. Alți `550 MW`, obținuți în medie în patru hidrocentrale, nu erau raportați. Tabelele anexate (`Vol. 9`, p. 69–73) dau, pentru ora `06:30` (la `8 decembrie`, `06:00`), un total raportat inferior celui real în fiecare dintre zilele de `4–8 decembrie`. Potrivit notei, ministerul a recurs și la modificarea cifrelor afișate pe terminalele video din unele cabinete ale Guvernului.
 2. **Rezervele.** Estimarea pentru lacurile de acumulare scade în note de la circa `70` la `50` de zile. La `12 decembrie`, termocentrala Brazi mai avea păcură pentru circa `35` de ore. Cele circa `135.000` de tone de păcură din rezerva de stat și din custodie fuseseră consumate anterior, între iulie și noiembrie (`Vol. 9, L5080–5093`).
 3. **Efectele.** O notă din `13 decembrie` consemnează întreruperi la `651` de întreprinderi. La București, restanțele de carne tăiată ajung la `4.871 t` la `19 decembrie`.
 
 **Limita principală.** Afirmația despre terminale provine dintr-o singură notă a unei instituții cu interese proprii. Nu avem note comparabile din anii anteriori și nu știm dacă practica era nouă.
 
-**Cum poate fi infirmată:** prin note similare din `1987` și `1988` care arată aceleași practici, caz în care nu ar fi un semn al crizei finale, sau prin documente ale ministerului care contrazic cifrele.
+**Cum poate fi infirmată:** prin documente ale ministerului care contrazic cifrele.
 
 ---
 
 ## 2. Surse și date
 
-![Figura 12 — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023)](../figuri/fig14_orbire_cibernetica_hip023.png)
+![Figura 13 — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023)](../figuri/fig14_orbire_cibernetica_hip023.png)
 
 ### A. Producția de energie
 
@@ -96,6 +96,7 @@ Restanțele sunt cumulate de la începutul lunii, deci cresc în fiecare zi în 
 
 ## 4. Verificări și limite
 
+- **Data notei.** Nota poartă data olografă de `6 decembrie` (`Vol. 9`, p. 68), deși textul și tabelele descriu și zilele de `7` și `8 decembrie`. Fie data este greșită, fie documentul a fost completat ulterior.
 - **Explicație alternativă.** Situația poate reflecta o stare obișnuită a iernilor din anii 1980, descrisă și de Raportul Tismăneanu. Fără notele din anii anteriori, nu putem arăta că decembrie 1989 a fost diferit.
 - **Legătura cu revoluția.** Notele nu explică declanșarea protestelor de la Timișoara și nu spun nimic despre violența de după `22 decembrie`.
 - **Interesul autorilor.** Notele aparțin Securității economice, care controla activitatea ministerelor. Ele trebuie confruntate cu documentele Ministerului Energiei Electrice.

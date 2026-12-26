@@ -1,6 +1,6 @@
 # HIP-024: Distrugerea arhivelor Securității și notele de contraspionaj din decembrie 1989 (`SRI Vol. 10`, `12` și `13`)
 
-- **Versiune:** v3.7
+- **Versiune:** v3.8
 - **Statut:** neconcludent (testul arhivelor); descriptiv (notele de contraspionaj și protestele locale)
 - **Statut față de literatură:** testul pe județe este cuantificat aici; noutatea celorlalte observații nu a fost verificată
 - **Ipoteza:** II, ca test de control: asocierea dintre distrugerea arhivelor Securității și numărul morților.
@@ -48,8 +48,8 @@ Opt județe au raportat distrugeri: Arad, Argeș, Giurgiu, Harghita, Hunedoara, 
 
 | Grup (`N = 40`) | Județe | Morți Faza 1 (total / medie) | Morți Faza 2 (total / medie) | Test pentru Faza 2 |
 |:---|:---:|:---:|:---:|:---|
-| Au raportat distrugeri | `8` | `3` / `0,38` | `38` / `4,75` | `p_mean = 0,4820`; `p_rank = 0,5672`; `U = 145` |
-| Celelalte județe | `32` | `112` / `3,50` | `335` / `10,47` | referință |
+| Au raportat distrugeri | `8` | `0` / `0,00` | `38` / `4,75` | `p_mean = 0,4820`; `p_rank = 0,5672`; `U = 145` |
+| Celelalte județe | `32` | `116` / `3,63` | `335` / `10,47` | referință |
 
 ### C. Notele de contraspionaj (`Vol. 10`)
 
@@ -69,7 +69,7 @@ Alte cetățenii apar în același volum de `14` ori (german), de câte `6` ori 
 
 ## 3. Verificări și limite
 
-- **Codificarea.** Gruparea celor opt județe amestecă situații diferite: ardere, distrugere la ordin și distrugere fără detalii. Există și cazuri rămase în afara grupului, precum Sibiul, unde arhiva a ars odată cu clădirea (`Vol. 13, L1106–1109`), și Sighetu Marmației, unde documentele au fost arse la pătrunderea unor grupuri în sediu (`Vol. 3, L6165–6170`).
+- **Codificarea.** Valoarea `0` arată numai că sursele nu consemnează o distrugere. Gruparea celor opt județe amestecă situații diferite: ardere, distrugere la ordin și distrugere fără detalii. Există și cazuri rămase în afara grupului, precum Sibiul, unde arhiva a ars odată cu clădirea (`Vol. 13, L1106–1109`), și Sighetu Marmației, unde documentele au fost arse la pătrunderea unor grupuri în sediu (`Vol. 3, L6165–6170`).
 - **Perioada.** `Vol. 10` se oprește la `17 decembrie`. El nu poate spune nimic despre zilele de după `22 decembrie`.
 - **Tăcerea surselor.** Lipsa unei mențiuni nu dovedește lipsa unei activități. Pista sovietică este discutată în capitolul 7, în Anexa A.6 și în [HIP-005](HIP-005-anatomia-cifrelor-turisti-sovietici.md), [HIP-010](HIP-010-interventia-sovietica-si-contradictia-t0.md) și [HIP-012](HIP-012-mitul-malta-panama-doctrina-brejnev.md).
 

@@ -2,7 +2,7 @@
 id: HIP-012
 titlu: "România în stenograma de la Malta (2–3 decembrie 1989) și replica despre „doctrina Brejnev” din 24 decembrie"
 data_formulare: 2026-12-20
-versiune: v3.7
+versiune: v3.8
 ipoteza: "Ipoteza IV. Sursele nu susțin o intervenție sovietică decisă în prealabil."
 verdict: "Susținută în limitele corpusului. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza acestuia."
 incadrare: "capitolul 7, Figura 5, împreună cu HIP-005 și HIP-010"
@@ -11,7 +11,9 @@ statut_noutate: "cunoscut; aici verificat lexical"
 surse_implicate:
   - ARH-1989-nsarchive-malta-summit
   - PRM-1989-wikisource-10-20dec
+  - OFF-1994-comisia-senatoriala-part1
   - OFF-1994-comisia-senatoriala-part4-bucuresti
+  - OFF-1994-comisia-senatoriala-part8-extern
   - ARH-1998-cwihp-bulletin10-end-cold-war
 ---
 
@@ -19,16 +21,20 @@ surse_implicate:
 
 ## 1. Ipoteza
 
-Nicolae Ceaușescu, în `20 decembrie 1989`, și generalul Ștefan Gușă, în declarația din Raportul Senatului, au legat evenimentele din România, respectiv soarta lui Ceaușescu, de întâlnirea Bush–Gorbaciov de la Malta (`2–3 decembrie 1989`).
+Supoziția unei înțelegeri este anterioară întâlnirii: o notă a Securității din `1 decembrie 1989` anticipa discutarea unor „noi presiuni coordonate” asupra unor țări socialiste, între care România (`OFF-1994` Partea I, `L252`). Nicolae Ceaușescu, la `20 decembrie 1989`, generalul Ștefan Gușă și fostul șef al Securității, în declarațiile din Raportul Senatului, au legat apoi evenimentele din România, respectiv soarta lui Ceaușescu, de întâlnirea Bush–Gorbaciov de la Malta (`2–3 decembrie 1989`).
 
 **Stenograma publicată nu conține o asemenea înțelegere.** Numele lui Ceaușescu și Bucureștiul nu apar, iar România este menționată o singură dată (`ARH-1989-nsarchive-malta-summit`, `L1591`). În acel pasaj, președintele Bush dă România drept exemplu de țară în care valorile occidentale nu înseamnă o intruziune a sistemului american.
 
-Documentele sovietice publicate în `1998` nu exclud alte niveluri de acțiune. Editorul lor american observă că scrisoarea lui Șevardnadze din `20 decembrie` nu exclude acțiuni ale unor eșaloane inferioare, de exemplu ale rezidenței KGB din București, și citează opinia istoricului R. Craig Nation că implicarea serviciilor de securitate sovietice în complot este „a distinct possibility” (`ARH-1998, L343–L357`), fără să și-o însușească: în opinia sa, documentul arată că informațiile KGB nu ajungeau la conducerea politică.
+Documentele sovietice publicate în `1998` nu exclud alte niveluri de acțiune. Editorul lor american observă că scrisoarea lui Șevardnadze din `20 decembrie` nu exclude acțiuni ale unor eșaloane inferioare, de exemplu ale rezidenței KGB din București, și citează opinia istoricului R. Craig Nation că implicarea serviciilor de securitate sovietice în complot este „a distinct possibility” (`ARH-1998, L343–L357`), fără să și-o însușească: documentul îi sugerează, dimpotrivă, că KGB nu furniza conducerii informații de calitate (`L351–L352`).
 
 **Cum poate fi infirmată:** printr-un document despre o înțelegere privind România, de exemplu o consemnare americană paralelă a unei discuții care lipsește din stenograma publicată.
 
 ## 2. Citate din surse
 
+- Nota Securității din 1 decembrie 1989, în Raportul Senatului: `[OFF-1994-comisia-senatoriala-part1 | T2 | L252]`
+  > *"la întâlnirea dintre Bush şi Gorbaciov ar urma să se discute şi problema exercitării de noi presiuni coordonate asupra acelor ţări socialiste care nu au trecut la aplicarea de „reforme reale”, fiind avute în vedere îndeosebi R.P. Chineza, Cuba şi România."*
+- Fostul șef al Securității despre Malta, în Raportul Senatului: `[OFF-1994-comisia-senatoriala-part8-extern | T2 | L291]`
+  > *"în esenţă la Malta s-a discutat situaţia din România şi s-au trasat probleme cu privire la România."*
 - Nicolae Ceaușescu, teleconferința din 20 decembrie: `[PRM-1989-wikisource-10-20dec | T0 | L96–L97]`
   > *"Chiar presedintele SUA a declarat ca a discutat de problemele Romaniei cu Gorbaciov la Malta. Gorbaciov nu a zis nimic, ceea ce inseamna ca l-a aprobat. Acum dupa declansarea atacurilor SUA, impotriva Republicii Panama, reiese clar ca si evenimentele acestea de la noi fac parte din planul mai general"*
 - Declarația generalului Gușă în fața comisiei senatoriale: `[OFF-1994-comisia-senatoriala-part4-bucuresti | T2 | L625]`
@@ -57,7 +63,8 @@ Replica din `24 decembrie` seamănă cu formula folosită la Malta. Nu avem îns
 - **Absența din stenogramă nu dovedește că subiectul nu a fost atins deloc.** Un document paralel nepublicat ar putea schimba concluzia.
 - **Jurnalul lui Cerniaev** vorbește despre rolul armatei sovietice după Malta. El nu spune nimic despre România în pasajul citat și nu poate infirma singur o discuție separată.
 - **Declarația lui Ceaușescu se referă la o afirmație publică a președintelui Bush**, potrivit căreia ar fi discutat despre România cu Gorbaciov. Stenograma publicată nu arată o asemenea discuție, dar declarația lui Bush nu face parte din corpus și nu a fost verificată aici.
-- **Declarația generalului Gușă este o opinie** („cred că la Malta”), nu o mărturie directă.
+- **Declarația generalului Gușă este o opinie** („cred că la Malta”), nu o mărturie directă. Declarația fostului șef al Securității nu este însoțită, în fragmentul reprodus, de un document.
+- **Nota din `1 decembrie` este o anticipare.** Ea arată ce aștepta Securitatea de la întâlnire, nu ce s-a discutat acolo.
 - Sursele externe nu sunt incluse în repository. Citatele lor se verifică la adresele indicate în `date/ATRIBUIRE_SI_SURSE.md`.
 
 ## 5. Raportarea la literatură

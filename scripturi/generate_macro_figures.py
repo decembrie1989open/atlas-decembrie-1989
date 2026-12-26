@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generează 9 dintre figurile lucrării (PNG, 300 DPI, 2× supersampling Lanczos).
-Numerotarea urmează cele unsprezece ipoteze din Working Paper v3.7. Legenda
+Numerotarea urmează cele zece ipoteze din Working Paper v3.8. Legenda
 fiecărei figuri este tipărită sub imagine, de aceea imaginile nu conțin număr,
 titlu sau trimitere la capitol.
 
@@ -13,7 +13,7 @@ titlu sau trimitere la capitol.
   Fig. 5   -> fig6_audit_pista_sovietica_v2.png               (Ipoteza IV · HIP-012 + HIP-010 + HIP-005)
   Fig. 6   -> fig7_audit_matematic_si_cedo_v2.png             (Ipoteza V · HIP-011 + HIP-013)
   Fig. 7   -> fig8_audit_nlp_terorist_20dec_v2.png            (Ipoteza VI · HIP-003)
-  Fig. 13  -> fig5_metodologie_pipeline.png                   (Metodologie)
+  Fig. 12  -> fig5_metodologie_pipeline.png                   (Metodologie)
   (Fig. 8–12 -> scripturi/generate_pillar3_figures.py)
 
 Lizibilitate: în PDF imaginea are cel mult 78 mm înălțime și 173 mm lățime.
@@ -225,8 +225,8 @@ def draw_switch_glyph(d, cx, cy, state):
 # ==============================================================================
 # shapeName -> (iso_short, dss, pre22, post22, region, border, burn, hub, buletin)
 COUNTY_DATA = {
-    "ALBA":            ("AB",  97,  0, 11, "Transilvania", "INT",  0, 0, 0),
-    "ARAD":            ("AR", 133,  3, 19, "Banat-Cris",   "HU",   1, 1, 1),
+    "ALBA":            ("AB",  97,  2, 11, "Transilvania", "INT",  0, 0, 0),
+    "ARAD":            ("AR", 133,  0, 19, "Banat-Cris",   "HU",   1, 1, 1),
     "ARGES":           ("AG", 147,  0,  1, "Muntenia-OD",  "INT",  1, 0, 0),
     "BACAU":           ("BC", 159,  0,  0, "Moldova",      "INT",  0, 1, 0),
     "BIHOR":           ("BH", 173,  0,  1, "Banat-Cris",   "HU",   0, 1, 0),
@@ -259,7 +259,7 @@ COUNTY_DATA = {
     "PRAHOVA":         ("PH", 190,  0,  0, "Muntenia-OD",  "INT",  0, 1, 0),
     "SALAJ":           ("SJ",  63,  0,  0, "Transilvania", "INT",  1, 0, 0),
     "SATU MARE":       ("SM", 107,  0,  0, "Banat-Cris",   "HU",   0, 0, 0),
-    "SIBIU":           ("SB", 143,  4, 86, "Transilvania", "INT",  0, 1, 0),
+    "SIBIU":           ("SB", 143,  6, 86, "Transilvania", "INT",  0, 1, 0),
     "SUCEAVA":         ("SV", 145,  0,  0, "Moldova",      "URSS", 0, 0, 0),
     "TELEORMAN":       ("TR",  85,  0,  0, "Muntenia-OD",  "BG",   0, 0, 0),
     "TIMIS":           ("TM", 250, 75, 19, "Banat-Cris",   "YU",   0, 1, 0),
@@ -396,13 +396,13 @@ def make_fig1():
     txt(d, M + 46, ly + 38, "județ la frontiera cu URSS", FR(24), INK2, anchor="lm")
     txt(d, M + 420, ly + 38, "* arme distribuite civililor (4 județe din provincie)", FR(24), INK2, anchor="lm")
 
-    # Panoul din dreapta: ofițeri de Securitate și morți, pe județe
+    # Panoul din dreapta: cadre de Securitate și morți, pe județe
     vx = 1186
     line(d, vx, 24, vx, H - 24, color=RULE_STRONG, width=1.2)
     rx0, rx1 = vx + 30, W - M
-    txt(d, rx0, 26, "Ofițeri de Securitate și morți", FSB(29), INK)
+    txt(d, rx0, 26, "Cadre de Securitate și morți", FSB(29), INK)
     rect(d, rx0, 80, rx0 + 26, 98, fill=WARM_BAR)
-    txt(d, rx0 + 36, 89, "ofițeri teritoriali", FR(24), INK2, anchor="lm")
+    txt(d, rx0 + 36, 89, "cadre teritoriale", FR(24), INK2, anchor="lm")
     rect(d, rx0 + 262, 80, rx0 + 275, 98, fill=FOREST)
     rect(d, rx0 + 275, 80, rx0 + 288, 98, fill=BURG)
     txt(d, rx0 + 298, 89, "morți după 22 dec.", FR(24), INK2, anchor="lm")
@@ -438,7 +438,7 @@ def make_fig1():
     txt(d, rx0, y + 12, "° garnizoană majoră", FR(24), INK2, anchor="lm")
     y += 36
     line(d, rx0, y, rx1, y, color=INK, width=1.6)
-    txt(d, rx0, y + 22, "Corelația ofițeri–morți", FB(24), INK, anchor="lm")
+    txt(d, rx0, y + 22, "Corelația cadre–morți", FB(24), INK, anchor="lm")
     txt(d, rx1 - 160, y + 22, "r", FSI(25), INK, anchor="rm")
     txt(d, rx1, y + 22, "ρ", FSI(25), INK, anchor="rm")
     for lbl, r_, rho, col in [("provincie (40 de județe)", "0,313", "0,411", INK),
@@ -469,7 +469,7 @@ def make_fig2():
     txt(d, ax0 + 20, y0 + 94, "Focuri cu autori neidentificați", FI(24), INK2)
     y = y0 + 142
     for head, body in [
-        ("Turda, 22/23 dec.", "Militari loviți în cap, pe ceață densă, din afara unității UM 01291 (VII, L846–853)."),
+        ("Turda, 22/23 dec.", "Militari loviți în cap, din afara unității (VII, L846–853); versiune contestată de parchetele militare."),
         ("Reșița", "Foc dintr-un autoturism ARO aflat în fruntea unei coloane de ambulanțe; un militar ucis (VII, L815)."),
         ("Arad", "Foc dintr-o Dacia fără număr de circulație; un subofițer de miliție ucis (VII, L129)."),
     ]:
@@ -487,11 +487,11 @@ def make_fig2():
     y = y0 + 142
     for head, body in [
         ("Legături neorganizate sau întrerupte",
-         "Brașov: frecvența și parolele radio nu fuseseră stabilite. Din 23 dec., legăturile guvernamentale cu județele „unde existau evenimente” sunt întrerupte (VII, L134)."),
+         "Brașov: frecvența și parolele radio nu fuseseră stabilite. Rețele ale Securității sunt întrerupte din 22 dec., legăturile guvernamentale cu județele, din 23 dec. (VII, L134)."),
         ("Alarme neverificate",
-         "Ținte radar simulate, de origine nestabilită. Alarme transmise prin stația de amplificare (Brăila) sau prin telefon (Coșereni)."),
+         "Ținte radar în majoritate simulate, de origine nestabilită. Alarme transmise prin stația de amplificare (Brăila) sau prin telefon (Coșereni)."),
         ("Deplasări neanunțate",
-         "Eforie Sud: subunitate trimisă la un obiectiv deja păzit; un ofițer ucis (VII, L678–679). Sediul MApN: trei coloane chemate în ajutor, primite cu foc."),
+         "Eforie Sud: subunitate trimisă la un obiectiv deja păzit; un ofițer ucis (VII, L678–679). Sediul MApN: trei formațiuni chemate în ajutor, supuse focului apărătorilor."),
         ("Controlul rețelelor",
          "Rechizitoriile îl atribuie exclusiv MApN din 22 dec.; probele citate confirmă afirmația numai în parte."),
     ]:
@@ -509,13 +509,13 @@ def make_fig2():
             ("județul Sibiu", "86 de morți"),
             ("județul Brașov", "68 de morți"),
             ("județul Brăila", "35 de morți"),
-            ("Otopeni, verificare eșuată", "48 de morți"),
+            ("Otopeni, apărători neinformați", "48 de morți"),
         ]),
         (split + 10, y1, FOREST_SOFT, FOREST, "VERIFICARE CONSEMNATĂ (C4)", "Escaladare evitată", [
-            ("județul Prahova", "niciun mort"),
-            ("Cluj-Napoca", "niciun mort"),
+            ("județul Prahova, parțial", "niciun mort"),
+            ("Cluj-Napoca, parțial", "niciun mort"),
             ("județul Galați, parțial", "2 morți"),
-            ("Boteni, coloană oprită", "niciun mort"),
+            ("Boteni, recunoaștere directă", "niciun mort"),
         ]),
     ]:
         rect(d, cx0, top, cx1, bot, fill=soft, outline=RULE)
@@ -531,7 +531,7 @@ def make_fig2():
         draw_arrow(d, bx1 + 8, (top + bot) / 2, cx0 - 6, (top + bot) / 2, color=col, width=4.0, head_len=18, head_w=11)
 
     txt(d, M, 768, "Trecerea de la semnalul radar la lupta terestră este etapa cel mai puțin documentată; ponderea mecanismului în ansamblul deceselor nu este cunoscută.", FR(22), INK2, anchor="lm")
-    source_line(d, W, H, "Raportul Senatului, 1994 (Partea VII, VIII) · rechizitoriile din 2019 și 2022 · ORD-2010, ep. 67 · CAAT-1991 · SRI, Vol. 2 și 7. Morți după 22 decembrie.")
+    source_line(d, W, H, "Raportul Senatului, 1994 (Partea VII, VIII) · rechizitoriile din 2019 și 2022 · ORD-2010, ep. 67 · CAAT-1991 · SRI, Vol. 2 și 7. Pentru județe: totalul morților după 22 decembrie.")
     finish_canvas(img, OUT_DIR / "fig2_graf_motor_bistratificat_hip017.png")
 
 
@@ -575,12 +575,12 @@ def make_fig3():
     tx = sx(33)
     rect(d, tx, sy(82), gx1, sy(47), fill=WHITE, outline=RULE_STRONG)
     rect(d, tx, sy(82), tx + 6, sy(47), fill=OXFORD)
-    txt(d, tx + 24, sy(77.8), "Amploare: r = 0,126 (p = 0,12)", FB(24), OXFORD, anchor="lm")
-    txt(d, tx + 24, sy(72.6), "Ordine: ρ = 0,467 (p = 0,0016)", FB(24), OXFORD, anchor="lm")
-    txt(d, tx + 24, sy(67.6), "între 18 garnizoane: ρ = 0,231 (p = 0,35)", FR(22), INK2, anchor="lm")
+    txt(d, tx + 24, sy(77.8), "Amploare: r = 0,141 (p = 0,11)", FB(24), OXFORD, anchor="lm")
+    txt(d, tx + 24, sy(72.6), "Ordine: ρ = 0,443 (p = 0,0043)", FB(24), OXFORD, anchor="lm")
+    txt(d, tx + 24, sy(67.6), "între 18 garnizoane: ρ = 0,194 (p = 0,44)", FR(22), INK2, anchor="lm")
     line(d, tx + 24, sy(63.6), gx1 - 20, sy(63.6), color=RULE)
     txt(d, tx + 24, sy(59.4), "34 de județe fără morți în Faza 1:", FR(24), INK, anchor="lm")
-    txt(d, tx + 24, sy(54.2), "217 din 373 de morți (58,2%)", FB(24), BURG, anchor="lm")
+    txt(d, tx + 24, sy(54.2), "225 din 373 de morți (60,3%)", FB(24), BURG, anchor="lm")
     txt(d, tx + 24, sy(49.8), "în Faza 2", FR(24), INK, anchor="lm")
 
     for pre, post, name in pts_40:
@@ -589,7 +589,7 @@ def make_fig3():
             col, r = BURG, 10.0
         elif name == "SIBIU":
             col, r = "#580F14", 11.5
-        elif name in ("TIMIS", "CLUJ", "MURES"):
+        elif name in ("TIMIS", "CLUJ"):
             col, r = FOREST, 10.0
         elif post >= 15:
             col, r = OCHRE, 9.5
@@ -597,16 +597,18 @@ def make_fig3():
     circle(d, sx(26), sy(0), 10, fill=PAPER, outline=FOREST, width=3.2)
 
     for xv, yv, label, dx, dy, anc, col in [
-        (4, 86, "Sibiu", 20, 0, "lm", "#580F14"),
+        (6, 86, "Sibiu", 20, 0, "lm", "#580F14"),
         (0, 68, "Brașov", 20, 0, "lm", BURG),
         (0, 35, "Brăila", 20, 0, "lm", BURG),
         (0, 26, "Buzău", 20, -3, "lm", BURG),
         (0, 22, "Dolj", 20, -5, "lm", BURG),
-        (3, 19, "Arad", 18, 0, "lm", OCHRE),
+        (0, 19, "Arad", 20, -1, "lm", BURG),
         (75, 19, "Timiș", 0, 32, "mm", FOREST),
         (26, 12, "jud. Cluj", 18, 12, "lm", FOREST),
         (26, 0, "Cluj-Napoca (municipiu)", 20, -20, "lm", FOREST),
-        (6, 4, "Mureș", 18, 2, "lm", FOREST),
+        (6, 4, "Mureș", 18, 2, "lm", INK2),
+        (1, 16, "Caraș-Severin", 18, 3, "lm", OCHRE),
+        (2, 11, "Alba", 16, -7, "lm", INK2),
     ]:
         txt(d, sx(xv) + dx, sy(yv) + dy, label, FB(24), col, anchor=anc)
 
@@ -637,14 +639,14 @@ def make_fig3():
         ("SECTION", "Scădere după 22 decembrie", FOREST),
         ("Timiș", 75, 19, "−74,7%", FOREST),
         ("Cluj-Napoca", 26, 0, "−100,0%", FOREST),
-        ("Mureș", 6, 4, "−33,3%", FOREST),
         ("SECTION", "Creștere după 22 decembrie", BURG),
-        ("Sibiu", 4, 86, "+2.050%", BURG),
+        ("Sibiu", 6, 86, "+1.333%", BURG),
         ("Brașov", 0, 68, "de la 0", BURG),
         ("Brăila", 0, 35, "de la 0", BURG),
         ("Buzău", 0, 26, "de la 0", BURG),
         ("Dolj", 0, 22, "de la 0", BURG),
         ("Constanța", 0, 18, "de la 0", BURG),
+        ("Alba", 2, 11, "+450,0%", BURG),
     ]:
         if item[0] == "SECTION":
             _, stit, scol = item
@@ -684,7 +686,7 @@ def make_fig4():
     bar_x0, bar_max = 372, 210
     col_xs = [826, 1106, 1386, 1676]
     txt(d, M + 14, hy + 34, "Oraș / județ", FB(22), INK, anchor="lm")
-    txt(d, 282, hy + 21, "Ofițeri de", FB(21), INK, anchor="mm")
+    txt(d, 282, hy + 21, "Cadre de", FB(21), INK, anchor="mm")
     txt(d, 282, hy + 47, "Securitate", FB(21), INK, anchor="mm")
     txt(d, bar_x0, hy + 21, "Morți după", FB(21), INK, anchor="lm")
     txt(d, bar_x0, hy + 47, "22 decembrie", FB(21), INK, anchor="lm")
@@ -698,15 +700,15 @@ def make_fig4():
     rows = [
         ("PAIR", "Perechea A · la 20 km distanță"),
         ("Brăila", "95", 35, False, (NU, "trei comandamente"), (NU, "arme pe buletin"), (NU, "trimiși la domiciliu"), (NU, "deplasări neanunțate")),
-        ("Galați", "147", 2, True, (DA, "comandament militar"), (NC, ""), (DA, "prezenți zilnic"), (PA, "informații verificate")),
+        ("Galați", "147", 2, True, (PA, "conflict cu consiliul local"), (NC, ""), (DA, "prezenți zilnic"), (PA, "informații verificate")),
         ("PAIR", "Perechea B · ambele cu garnizoane majore"),
-        ("Brașov", "194", 68, False, (PA, "numai formal"), (NU, "595 înarmați de o unitate"), (PA, "circa 40 de absenți"), (NU, "foc necontrolat")),
-        ("Prahova", "190", 0, True, (DA, "un singur reprezentant"), (NC, "civili înarmați semnalați"), (DA, "prezenți la ora 8:00"), (DA, "contact direct")),
+        ("Brașov", "194", 68, False, (PA, "numai formal"), (NU, "595 înarmați de o unitate"), (PA, "circa 40 de absenți"), (NU, "fără frecvențe și parole")),
+        ("Prahova", "190", 0, True, (PA, "un singur canal de ordine"), (NC, "civili înarmați semnalați"), (DA, "prezenți la ora 8:00"), (PA, "contact direct, în parte")),
         ("PAIR", "Perechea C · la 30 km distanță, în același județ"),
-        ("Turda", "(CJ)", 13, False, (PA, "pichete și pază comune"), (NU, "arme pe buletin"), (PA, "12 ofițeri, sub protecție"), (NC, "zvonuri cercetate")),
-        ("Cluj-Napoca", "236", 0, True, (DA, "Armata a 4-a"), (PA, "strânse din 24 dec."), (PA, "da din 23 dec."), (DA, "telefon, patrule")),
+        ("Turda", "(jud. Cluj)", 13, False, (PA, "pichete și pază comune"), (NU, "arme pe buletin"), (PA, "12 ofițeri, sub protecție"), (PA, "nu, după parchetele militare")),
+        ("Cluj-Napoca", "236", 0, True, (DA, "Armata a 4-a"), (PA, "strânse din 24 dec."), (PA, "da din 23 dec."), (PA, "telefon, patrule")),
         ("PAIR", "Termen de control"),
-        ("Sibiu", "143", 86, False, (NU, "fără coordonare"), (PA, "arme la întreprinderi"), (NU, "ieșire neanunțată"), (NU, "foc asupra cadrelor")),
+        ("Sibiu", "143", 86, False, (NU, "fără coordonare"), (PA, "arme la întreprinderi"), (NU, "ieșiți din sedii"), (NU, "dispozitiv neavertizat")),
     ]
     cy = hy + 72
     rh = 74
@@ -737,13 +739,13 @@ def make_fig4():
             if sub:
                 txt(d, x, mid + 18, sub, FR(21), INK2, anchor="mm")
         cy += rh + 1
-    txt(d, M, cy + 22, "Cluj-Napoca: 236 de ofițeri în întregul județ Cluj, care include Turda. Codificare realizată de autor, după cunoașterea bilanțurilor.", FR(21), INK2, anchor="lm")
+    txt(d, M, cy + 22, "Cluj-Napoca: 236 de cadre în întregul județ Cluj, care include Turda. Codificare realizată de autor, după cunoașterea bilanțurilor.", FR(21), INK2, anchor="lm")
     txt(d, M, cy + 52, "„Neconsemnat”: sursele nu descriu condiția; nu înseamnă că ea a lipsit. Temeiul fiecărei codificări: Anexa A.1.", FR(21), INK2, anchor="lm")
     finish_canvas(img, OUT_DIR / "fig4_anatomia_pacii_perechi_oglinda_hip019.png")
 
 
 # ==============================================================================
-# Fig. 13 -> fig5_metodologie_pipeline.png (etapele de lucru)
+# Fig. 12 -> fig5_metodologie_pipeline.png (etapele de lucru)
 # ==============================================================================
 def make_fig5():
     W, H = 1860, 660
@@ -754,20 +756,20 @@ def make_fig5():
             "33 de texte incluse, 10 surse externe",
             "patru straturi după data redactării, T0–T3",
         ], "OCR și autor"),
-        ("2", "Ipotezele", VIOLET, "11 ipoteze", [
+        ("2", "Ipotezele", VIOLET, "10 ipoteze", [
             "formulate după explorarea acelorași date",
             "fiecare cu verdict și cu probele care ar infirma-o",
             "autorul alege întrebările și decide ce se păstrează",
         ], "modele de limbaj și autor"),
-        ("3", "Citatele", FOREST, "186 de ancore", [
-            "178 verificate automat, 8 în arhive externe",
-            "segmente de cel puțin 12 caractere, căutate în sursă",
+        ("3", "Citatele", FOREST, "control automat", [
+            "194 de ancore în fișe",
+            "489 de texte între ghilimele: 376 de citate regăsite la locul indicat, 113 declarate separat",
             "se verifică existența citatului, nu interpretarea",
         ], "cod reproductibil"),
         ("4", "Statistica", BURG, "7 teste principale", [
             "40 de județe, 20.000 de permutări (seed = 42)",
             "corecție Holm–Bonferroni",
-            "cinci variante de robustețe",
+            "variante de codificare și controlul populației urbane",
         ], "cod reproductibil"),
         ("5", "Evaluarea", OCHRE, "rămâne de făcut", [
             "recitirea independentă a ancorelor, în context",
@@ -866,7 +868,7 @@ def make_fig6():
         rect(d, lx0, y + 34, lx1, y + 66, fill=STONE_DEEP)
         rect(d, lx0, y + 34, lx0 + bw_all * part / whole, y + 66, fill=PETROL)
         y += 96
-    draw_wrapped(d, lx0, y + 6, "p = 0,0285; după corecție 0,0856, nesemnificativ. Șase dintre cele șapte județe nu au garnizoană majoră, astfel încât cei doi factori nu pot fi separați.", FR(22), bw_all, INK2, line_h=30)
+    draw_wrapped(d, lx0, y + 6, "p = 0,0285; după corecție 0,0856, nesemnificativ. Șase dintre cele șapte județe nu au garnizoană majoră; cei doi factori nu pot fi separați.", FR(22), bw_all, INK2, line_h=30)
 
     # 4. Cronologia ajutorului
     y = hy + 20
@@ -875,19 +877,20 @@ def make_fig6():
     sxp = rx0 + 172
     ev = [
         ("20 dec.", "Moscova", OXFORD, "Șevardnadze: evenimentele se pot judeca numai după știrile agențiilor de presă, mai ales occidentale."),
-        ("23 dec., 10:30", "București", BURG, "Televiziunea: Ambasada sovietică „ne-a promis ajutor militar imediat”."),
-        ("23 dec., prânz", "București", BURG, "Întrebare către gen. Moiseev; răspuns: „numai la nivelul guvernelor” (martor, 2017)."),
-        ("24 dec.", "Moscova", OXFORD, "Aboimov: intervenția nu este avută în vedere nici teoretic; „doctrina Brejnev” aparține acum americanilor."),
+        ("22 dec., 18:40", "Moscova", OXFORD, "La frontieră „nu se concentrează nici un fel de trupe”; „sprijin în orice domeniu” (cronologia MApN)."),
+        ("23 dec., 10:30", "București", BURG, "Televiziunea: „s-a luat legătura cu Ambasada Sovietică, care ne-a promis ajutor militar imediat”."),
+        ("23 dec., prânz", "București", BURG, "Întrebare către gen. Moiseev; răspuns: „numai între cele două guverne” (cronologia MApN; martor, 2017)."),
+        ("24 dec.", "Moscova", OXFORD, "Aboimov: intervenția nu este avută în vedere nici teoretic. Gorbaciov: Frontul consideră necesar „un ajutor din afara ţării”."),
     ]
-    step = 84
-    line(d, sxp, y + 14, sxp, y + 14 + 3 * step, color=RULE_STRONG, width=2.4)
+    step = 67
+    line(d, sxp, y + 14, sxp, y + 14 + 4 * step, color=RULE_STRONG, width=2.4)
     for dt, where, col, body in ev:
         txt(d, sxp - 20, y + 14, dt, FB(21), col, anchor="rm")
         txt(d, sxp - 20, y + 42, where, FR(21), col, anchor="rm")
         circle(d, sxp, y + 14, 9, fill=col, outline=PAPER, width=2.0)
         draw_wrapped(d, sxp + 24, y + 4, body, FR(22), rx1 - sxp - 24, INK2, line_h=29)
         y += step
-    source_line(d, W, H, "MALTA-1989, L1589–1592 · Raportul Senatului, 1994 · ARH-1998, L532–541, L948–968 · rechizitoriile din 2019 (L4230–4234) și 2022 (p. 270).")
+    source_line(d, W, H, "ARH-1989-nsarchive, L1589–1592 · Raportul Senatului și Opinii separate (L1047–1049, L1107–1108), 1994 · ARH-1998, L532–541, L948–968 · rechizitoriile din 2019 (L4230–4234) și 2022 (p. 270).")
     finish_canvas(img, OUT_DIR / "fig6_audit_pista_sovietica_v2.png")
 
 
@@ -904,7 +907,7 @@ def make_fig7():
     rx0, rx1 = vx + 32, W - M
 
     # 1. Bilanțurile
-    txt(d, lx0, 22, "1. Morții, în documentele oficiale", FSB(26), INK)
+    txt(d, lx0, 22, "1. Morți și „victime” în documentele oficiale", FSB(26), INK)
     txt(d, lx1, 38, "scară logaritmică", FR(21), MUTED, anchor="rm")
     log_min, log_max = math.log10(200), math.log10(64000)
     bx, bmax = lx0 + 392, 310
@@ -930,21 +933,22 @@ def make_fig7():
     for src, formula, note in [
         ("Opinii separate, L927", "495 + 1.275 = 1.770", "Răniții din București sunt trecuți 127, nu 1.275."),
         ("Senat, Partea IV, L781", "51, nu 49", "Morții de la Otopeni: enumerarea depășește totalul declarat."),
-        ("Senat, Partea IV, L657", "107 + 997 = 1.104", "Total național, plasat în capitolul despre București."),
+        ("Senat, Partea IV, L657", "107 + 997 = 1.104", "Total național, datat „După 22 decembrie 1989” în capitolul despre București."),
         ("Rechizitoriul din 2019, L2553", "831 + 2.157 = 2.988", "În text, 890 (numărul celor reținuți) în loc de 831 de răniți."),
+        ("Rechizitoriul din 2019, L2552, L4639", "853 și 862", "Morți după 22 decembrie: două totaluri; suma pe județe este 853."),
     ]:
         line(d, rx0, y, rx1, y, color=RULE)
-        txt(d, rx0, y + 24, src, FB(23), INK, anchor="lm")
-        txt(d, rx1, y + 24, formula, FB(24), BURG, anchor="rm")
-        txt(d, rx0, y + 55, note, FR(22), INK2, anchor="lm")
-        y += 78
+        txt(d, rx0, y + 19, src, FB(23), INK, anchor="lm")
+        txt(d, rx1, y + 19, formula, FB(24), BURG, anchor="rm")
+        txt(d, rx0, y + 46, note, FR(22), INK2, anchor="lm")
+        y += 63
 
     # 3. Soluțiile de neurmărire, pe axa timpului
     txt(d, M, hy + 18, "3. Soluțiile de neurmărire penală și infirmarea lor", FSB(26), INK)
     tx0, tx1 = M + 250, W - M - 330
     ay = hy + 94
 
-    def X(yr): return tx0 + (yr - 1990.0) / 26.0 * (tx1 - tx0)
+    def X(yr): return tx0 + (yr - 1990.0) / 26.5 * (tx1 - tx0)
 
     rows_y0, step = ay + 8, 51
     by1 = rows_y0 + 5 * step
@@ -958,7 +962,7 @@ def make_fig7():
     data = [
         ("Cluj-Napoca", [1992.79], 1997.73, "infirmată în 1997"),
         ("Brașov", [1994.99], 1999.66, "infirmată în 1999, incompletă"),
-        ("București", [1995.72], 2004.93, "redeschis; închis în 2010 și 2015"),
+        ("București", [1995.72], 2004.93, "redeschis în 2004, 2011 și 2016"),
         ("Timișoara", [1996.24], 1997.82, "infirmată în 1997"),
         ("Târgu Secuiesc", None, None, "niciun document, 1992–1997"),
     ]
@@ -973,7 +977,8 @@ def make_fig7():
         else:
             draw_dashed_poly(d, [(X(1992.85), yy), (X(1997.85), yy)], OCHRE, width=6.0, dash=12, gap=7)
         if city == "București":
-            for yr in (2010.5, 2015.5):
+            for yr, inf in ((2010.80, 2011.29), (2015.79, 2016.26)):   # 18.10.2010, 15.04.2011; 14.10.2015, 5.04.2016
+                circle(d, X(inf), yy, 10, fill=WHITE, outline=FOREST, width=4.0)
                 circle(d, X(yr), yy, 10, fill=BURG, outline=WHITE, width=2.0)
         txt(d, W - M, yy, note, FR(21), INK2, anchor="rm")
 
@@ -1034,20 +1039,21 @@ def make_fig8():
     rx0, rx1 = vx + 32, W - M
     txt(d, rx0, 22, "B. Atestările termenului înaintea cuvântării", FSB(26), INK)
     sxp = rx0 + 204
-    y0, step = 84, 104
+    y0, step = 84, 90
     chain = [
         ("30 august", "", PETROL, "Plan pentru o aplicație tactică", "„subunităţi de cercetare-diversiune şi terorişti”"),
+        ("5 și 16 dec.", "", PETROL, "Securitatea, trei documente", "„acţiuni de atentat, teroriste”; „grupări terorist-diversioniste”"),
         ("17 dec., 15:15", "", OXFORD, "Marele Stat Major", "truse din „completele de luptă antiteroristă”"),
-        ("17 dec., seara", "dată dedusă", PETROL, "IJMI Dâmbovița", "instrucțiuni pentru un atac „diversionist-terorist”"),
+        ("17 dec., seara", "notă ulterioară", PETROL, "IJMI Dâmbovița", "atac „diversionist-terorist”; notă întocmită după 22 decembrie"),
         ("18 dec., 06:15", "", OXFORD, "Gen. Ștefan Gușă", "„elemente străine, specializate în acțiuni de diversiune și terorism”"),
         ("18–19 dec.", "dată dedusă", OXFORD, "Ordin atribuit gen. Mihai Chițac", "„pentru a nu se permite formarea grupurilor de teroriști”"),
         ("19 dec., 12–13", "", OXFORD, "Gen. Ilie Ceaușescu, la Timișoara", "„elemente teroriste”"),
         ("20 dec., 19:00", "", BURG, "Nicolae Ceaușescu, cuvântarea televizată", "termenul apare de șase ori"),
     ]
-    line(d, sxp, y0 + 14, sxp, y0 + 14 + 6 * step, color=RULE_STRONG, width=2.4)
+    line(d, sxp, y0 + 14, sxp, y0 + 14 + 7 * step, color=RULE_STRONG, width=2.4)
     for i, (dt, extra, col, who, quote) in enumerate(chain):
         ny = y0 + i * step
-        if i == 6:
+        if i == 7:
             rect(d, rx0, ny - 16, rx1, ny + 66, fill=BURG_SOFT)
             line(d, sxp, ny - 16, sxp, ny + 14, color=RULE_STRONG, width=2.4)
         txt(d, sxp - 22, ny + 14, dt, FB(22), col, anchor="rm")
@@ -1056,7 +1062,7 @@ def make_fig8():
         circle(d, sxp, ny + 14, 10, fill=col, outline=PAPER, width=2.4)
         txt(d, sxp + 26, ny + 14, who, FSB(23), INK, anchor="lm")
         txt(d, sxp + 26, ny + 45, quote, FR(22), INK2, anchor="lm")
-    source_line(d, W, H, "PRM-1989, L90–148 · OFF-2022, p. 258 · Raportul Senatului, Partea III, L121, și Opinii separate, L533, L605 · SRI, Vol. 12, f. 45 · Sentința CSJ nr. 9/1999, L535–542.")
+    source_line(d, W, H, "PRM-1989-wikisource, L90–148 · OFF-2022, p. 258 · Partea III, L121 · Opinii separate, L533, L605 · SRI, Vol. 3, f. 347, 352; Vol. 9, f. 123; Vol. 12, f. 45 · Sentința CSJ nr. 9/1999, L535–542.")
     finish_canvas(img, OUT_DIR / "fig8_audit_nlp_terorist_20dec_v2.png")
 
 
@@ -1082,7 +1088,7 @@ def make_fig9():
         ("Televiziunea", 1591, BURG),
         ("Școala Băneasa, Radio, CAAT", 1381, OXFORD_MID),
         ("CC, Piața Palatului, Telefoane", 1229, OXFORD_MID),
-        ("Alte 21 de obiective", 3048, WARM_BAR),
+        ("Alte 20 de obiective, alte locuri", 3048, WARM_BAR),
     ]:
         line(d, lx0, y, lx1, y, color=RULE)
         txt(d, lx0, y + 28, lbl, FR(23), INK, anchor="lm")
@@ -1110,15 +1116,15 @@ def make_fig9():
     txt(d, mx + 14, 212, "soților Ceaușescu", FR(22), INK2, anchor="lm")
 
     # 3. Incidentele între unități proprii
-    txt(d, M, hy + 18, "3. Șase incidente între unități proprii: 74 din cei 480 de morți (15,4%). Termen de comparație: Boteni", FSB(26), INK)
+    txt(d, M, hy + 18, "3. Șase incidente între unități proprii: cel puțin 74 din cei 480 de morți (15,4%). Termen de comparație: Boteni", FSB(26), INK)
     ev = [
         ("22 dec., 23:30", "Sediul MApN", "7", "subunitate a Regimentului de Gardă", BURG),
         ("22 dec., 23:45", "Sediul MApN", "4", "parașutiști din Buzău", BURG),
         ("23 dec., 01:00", "Sediul MApN", "5", "studenți ai Academiei Tehnice Militare", BURG),
         ("23 dec., 04:00", "Televiziune", "3", "companie neanunțată, UM 02658", BURG),
-        ("23 dec., 06:30", "Otopeni", "48", "trupe de Securitate; verificare încercată, eșuată", BURG),
+        ("23 dec., 06:30", "Otopeni", "48", "trupe de Securitate; recunoaștere necomunicată", BURG),
         ("23/24 dec.", "Sediul MApN", "7", "echipaje USLA", BURG),
-        ("23 dec., seara", "Boteni", "0", "oprire la 2 km, înaintea telefoanelor", FOREST),
+        ("23 dec., seara", "Boteni", "0", "trupe primite de comandantul bazei", FOREST),
     ]
     cw = (W - 2 * M) / 7.0
     y0 = hy + 76
