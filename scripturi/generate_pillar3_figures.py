@@ -4,7 +4,7 @@
   - Figura 9  -> fig11_selectie_biologica_hip022.png   (HIP-022, Ipoteza VIII)
   - Figura 10 -> fig12_asincronie_intuneric_hip028.png (HIP-028, Ipoteza IX)
   - Figura 11 -> fig13_semnatura_balistica_hip029.png  (HIP-029, Ipoteza X)
-  - Figura 12 -> fig14_orbire_cibernetica_hip023.png   (HIP-023 + HIP-024, Ipoteza XI)
+  - Figura 12 -> fig14_orbire_cibernetica_hip023.png   (HIP-023, Ipoteza XI)
 
 Numărul și legenda figurii sunt tipărite de lucrare sub imagine și nu apar în imagine.
 Toate valorile sunt cele din working-paper/atlas-decembrie-1989-working-paper-v3.md.
@@ -512,7 +512,7 @@ def make_fig11_hip029():
 
 
 # ==============================================================================
-# Figura 12 (HIP-023 + HIP-024, Ipoteza XI): producția de energie; arhivele și contraspionajul
+# Figura 12 (HIP-023, Ipoteza XI): producția de energie raportată și cea reală
 # ==============================================================================
 def make_fig12_hip023():
     im, d = canvas()
@@ -565,42 +565,34 @@ def make_fig12_hip023():
     rect(d, M, 566, split_x - 30, 616, fill=PETROL_SOFT, outline=PETROL, width=1.3, radius=5)
     txt(d, (M + split_x - 30)/2, 591, "Rezerva lacurilor, estimată: circa 70 de zile, apoi 50 (12–13 decembrie)", FB(18), PETROL, anchor="mm", maxw=split_x - 90)
 
-    def verdict(yv, eticheta="neconcludent"):
-        rect(d, W - M - 150, yv, W - M, yv + 32, fill=OCHRE_SOFT, outline=OCHRE, width=1.3, radius=5)
-        txt(d, W - M - 75, yv + 16, eticheta, FB(18), OCHRE, anchor="mm")
-
-    # B. Distrugerea arhivelor
+    # B. Diferența raportat - real, 4–8 decembrie (Anexa A.12)
     rx = split_x + 28
     rw = W - M - rx
-    txt(d, rx, 16, "B. Distrugerea arhivelor", FSB(20), OXFORD)
-    verdict(14)
-    txt(d, rx, 62, "Morți pe județ, în medie, după 22 decembrie", FR(18), INK2, maxw=rw)
-    y = 98
-    for lab, val, col in [("8 județe cu distrugeri", 4.75, FOREST), ("celelalte 32 de județe", 10.47, OXFORD)]:
-        txt(d, rx, y + 20, lab, FR(18), INK, anchor="lm", maxw=194)
-        w = 240 * val / 10.47
-        rect(d, rx + 200, y, rx + 200 + w, y + 40, fill=col)
-        txt(d, rx + 200 + w + 10, y + 20, ro(val, 2), FB(20), col, anchor="lm", maxw=rw - 210 - w)
-        y += 54
-    rect(d, rx, 218, W - M, 266, fill=STONE, outline=RULE_STRONG, width=1.2, radius=5)
-    txt(d, rx + rw/2, 242, "p_mean = 0,4820    p_rank = 0,5672", FMB(18), INK2, anchor="mm", maxw=rw - 16)
-
-    # C. Notele de contraspionaj
-    line(d, rx, 298, W - M, 298, RULE, 1.2)
-    txt(d, rx, 318, "C. Contraspionajul", FSB(20), OXFORD)
-    verdict(316, "valoare limitată")
-    txt(d, rx, 364, "Note ale Direcției a III-a, 1–17 decembrie 1989", FR(18), INK2, maxw=rw)
-    txt(d, rx, 404, "Cetățeni străini în obiectivele supravegheate", FB(18), INK, maxw=rw)
-    w = rw * 124 / 455
-    rect(d, rx, 434, W - M, 480, fill=STONE_DEEP)
-    rect(d, rx, 434, rx + w, 480, fill=PETROL)
-    txt(d, rx + w/2, 457, "124", FB(21), WHITE, anchor="mm")
-    txt(d, rx, 488, "din URSS", FB(18), PETROL)
-    txt(d, W - M, 488, "total: 455", FB(18), INK2, anchor="ra")
-    rect(d, rx, 540, W - M, 616, fill=STONE, outline=RULE_STRONG, width=1.2, radius=5)
-    txt(d, rx + 34, 578, "3", FB(38), BURG, anchor="mm")
-    txt(d, rx + 66, 565, "apariții ale termenului „sovietic”;", FB(18), INK, anchor="lm", maxw=rw - 76)
-    txt(d, rx + 66, 590, "contextele nu indică o activitate ostilă", FR(18), INK2, anchor="lm", maxw=rw - 76)
+    txt(d, rx, 16, "B. Raportat minus real, 4–8 decembrie (MW)", FSB(20), OXFORD, maxw=rw)
+    x = rx
+    for lab, col in [("cărbune", BURG), ("hidrocentrale", PETROL)]:
+        rect(d, x, 54, x + 18, 70, fill=col)
+        txt(d, x + 25, 62, lab, FB(17), col, anchor="lm")
+        x += 25 + tw(d, lab, FB(17)) + 30
+    serie = [  # zi, (cărbune raportat, real), (hidrocentrale raportat, real)
+        (4, (3659, 3053), (1132, 1996)), (5, (3511, 3351), (808, 1986)), (6, (3456, 3194), (1065, 1740)),
+        (7, (3794, 3620), (1154, 1677)), (8, (3240, 3234), (1618, 1704))]
+    lab_w, val_w = 74, 74
+    sc_b = (rw - lab_w - 2*val_w) / (1178 + 606)
+    x0 = rx + lab_w + val_w + 1178*sc_b
+    line(d, x0, 92, x0, 548, INK2, 1.6)
+    y = 100
+    for zi, carb, hidro in serie:
+        txt(d, rx, y + 33, f"{zi} dec.", FB(18), INK, anchor="lm")
+        for k, ((rap, real), col) in enumerate([(carb, BURG), (hidro, PETROL)]):
+            dif, yy = rap - real, y + k*34
+            xa, xb = sorted((x0, x0 + dif*sc_b))
+            rect(d, xa, yy, max(xb, xa + 2), yy + 30, fill=col)
+            et = ("+" if dif > 0 else "−") + ro(abs(dif))
+            txt(d, (xb + 8) if dif > 0 else (xa - 8), yy + 15, et, FB(18), col, anchor="lm" if dif > 0 else "rm")
+        y += 90
+    rect(d, rx, 566, W - M, 616, fill=STONE, outline=RULE_STRONG, width=1.2, radius=5)
+    txt(d, rx + rw/2, 591, "Cărbune raportat în plus, hidrocentrale în minus", FB(18), INK2, anchor="mm", maxw=rw - 16)
 
     save_plate(im, "fig14_orbire_cibernetica_hip023.png")
 

@@ -208,7 +208,7 @@
   <div class="cards-2">
     <div class="m-card"><p>Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5.6 (Anthropic) și Gemini 4 Carbon (Google), cu nivelul de efort setat pe „extra”. Acestea au fost folosite pentru căutarea în corpus, formularea ipotezelor, scrierea codului, redactare și revizie. Autorul a ales întrebările, a decis ce se păstrează și a verificat vizual tabelele esențiale din Vol. 9. Citatele și cifrele sunt verificate cu scripturile publice, nu preluate din memoria modelului.</p></div>
     <div class="m-card"><p>Această organizare a muncii nu a prevenit toate erorile. Versiunea 3.1 conținea afirmații fără acoperire în surse, inclusiv una într-o figură, enumerate în <a href="anexe.html#anexa-d">Anexa D</a>. Reviziile ulterioare, realizate tot cu asistență AI, nu înlocuiesc evaluarea unui istoric.</p></div>
-    <div class="m-card"><h3>Modificările din versiunile 3.3–3.6</h3><p>Versiunea 3.3 readuce, după reverificarea în surse, dovezi valide eliminate în v3.2 și este reorganizată în jurul a unsprezece ipoteze; documentarea suplimentară a trecut în Anexa A.</p><p>Din v3.3, corpusul include rechizitoriul din 29 iulie 2022, publicat integral, dar neluat în considerare în versiunile anterioare. Setul de date județean este cel din v3.2; codificarea condițiilor C1–C4 a fost refăcută după surse (<a href="pilon1.html#anexa-a1">Anexa A.1</a>). Toate corecturile sunt enumerate în <a href="anexe.html#anexa-d">Anexa D</a>.</p><p>Versiunea 3.4 raportează textele comune la lungimea fiecărui document, reformulează Ipoteza VII, reface Figura 8 și corectează erori de citare și de atribuire (Anexa D). Datele, testele statistice și verdictele nu se modifică.</p><p>Versiunea 3.5 prezintă Bucureștiul ca studiu de caz numai pentru Ipotezele I și III; proba privind consumul de muniție de la Otopeni este analizată la Ipoteza X (capitolul 13). Probele și verdictele ipotezelor rămân aceleași.</p><p>Versiunea 3.6 explică sistemul de citare, prezintă bibliografia după normele Academiei Române și corectează datarea și încadrarea unei surse britanice (Anexa D). Datele, testele statistice și verdictele nu se modifică.</p></div>
+    <div class="m-card"><h3>Modificările din versiunile 3.3–3.6</h3><p>Versiunea 3.3 readuce, după reverificarea în surse, dovezi valide eliminate în v3.2 și este reorganizată în jurul a unsprezece ipoteze; documentarea suplimentară a trecut în Anexa A.</p><p>Din v3.3, corpusul include rechizitoriul din 29 iulie 2022, publicat integral, dar neluat în considerare în versiunile anterioare. Setul de date județean este cel din v3.2; codificarea condițiilor C1–C4 a fost refăcută după surse (<a href="pilon1.html#anexa-a1">Anexa A.1</a>). Toate corecturile sunt enumerate în <a href="anexe.html#anexa-d">Anexa D</a>.</p><p>Versiunea 3.4 raportează textele comune la lungimea fiecărui document, reformulează Ipoteza VII, reface Figura 8 și corectează erori de citare și de atribuire (Anexa D). Datele, testele statistice și verdictele nu se modifică.</p><p>Versiunea 3.5 prezintă Bucureștiul ca studiu de caz numai pentru Ipotezele I și III; proba privind consumul de muniție de la Otopeni este analizată la Ipoteza X (capitolul 13). Probele și verdictele ipotezelor rămân aceleași.</p><p>Versiunea 3.6 explică sistemul de citare, prezintă bibliografia după normele Academiei Române și corectează datarea și încadrarea unei surse britanice (Anexa D); separă Ipoteza V în V.a și V.b și mută testul privind arhivele de la Ipoteza XI la Ipoteza II. Datele, testele statistice și verdictele nu se modifică.</p></div>
     <div class="m-card"><h3>Statutul lucrării</h3><p>Studiul este publicat ca <em>working paper</em>, înainte de <em>peer review</em>. Observațiile și corecturile specialiștilor sunt binevenite și vor fi avute în vedere în versiunile următoare.</p></div>
   </div>
 </section>
@@ -457,7 +457,7 @@ const FAMILIES = [
 ];
 const CHAPTERS = [
   {t:"Ipoteza I · Orașe vecine", hip:"HIP-019", a:{"sri": 2, "senat": 5, "parchet": 3}},
-  {t:"Ipoteza II · Garnizoane", hip:"HIP-018 + HIP-016", a:{"senat": 3, "parchet": 2}},
+  {t:"Ipoteza II · Garnizoane", hip:"HIP-018 + HIP-016 + HIP-024", a:{"sri": 10, "senat": 3, "parchet": 2}},
   {t:"Ipoteza III · Comunicații și alarme", hip:"HIP-017 + HIP-007", a:{"sri": 4, "senat": 15, "parchet": 8}},
   {t:"București · Studiu de caz", hip:"HIP-020", a:{"sri": 1, "senat": 9, "parchet": 13, "cedo": 1, "primare": 1}},
   {t:"Ipoteza IV · Intervenția sovietică", hip:"HIP-012 + HIP-010 + HIP-005", a:{"senat": 5, "parchet": 2, "arhive": 7, "primare": 4}},
@@ -467,7 +467,7 @@ const CHAPTERS = [
   {t:"Ipoteza VIII · Mențiuni nominale", hip:"HIP-022", a:{"tismaneanu": 8, "sri": 3, "senat": 1, "parchet": 6}},
   {t:"Ipoteza IX · Primele focuri", hip:"HIP-028", a:{"senat": 8, "cedo": 1}},
   {t:"Ipoteza X · Muniție", hip:"HIP-029", a:{"senat": 4, "parchet": 7}},
-  {t:"Ipoteza XI · Energie și arhive", hip:"HIP-023 + HIP-024", a:{"tismaneanu": 1, "sri": 20}}
+  {t:"Ipoteza XI · Date energetice", hip:"HIP-023", a:{"tismaneanu": 1, "sri": 10}}
 ];
 const TOT_WORDS = FAMILIES.reduce((s, f) => s + f.words, 0);
 const TOT_ANCHORS = FAMILIES.reduce((s, f) => s + f.anchors, 0);

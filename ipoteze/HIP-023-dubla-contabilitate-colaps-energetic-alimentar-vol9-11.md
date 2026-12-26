@@ -3,9 +3,9 @@
 - **Versiune:** v3.6
 - **Statut:** analiză documentară a unei singure surse, fără serii de comparație
 - **Statut față de literatură:** posibil nou, de verificat (seria zilnică a notelor `UM 0617`); criza economică a anilor 1980 este cunoscută
-- **Ipoteza:** XI. Conducerea primea date energetice false; asocierea dintre distrugerea arhivelor și violență nu a putut fi stabilită.
-- **Verdict:** Prima parte se întemeiază pe o singură sursă. A doua este neconcludentă: asocierea nu a fost detectată, dar nici exclusă.
-- **Locul în lucrare:** capitolul 14, Figura 12, împreună cu HIP-024; Anexa A.12. Privește contextul revoluției, nu violența de după 22 decembrie.
+- **Ipoteza:** XI. O parte a conducerii primea date energetice false.
+- **Verdict:** Atestată de o singură sursă; neconfirmată independent.
+- **Locul în lucrare:** capitolul 14, Figura 12; Anexa A.12. Privește contextul revoluției, nu violența de după 22 decembrie.
 - **Surse principale:** `PRM-1989-sri-fond-11408-vol9-efective-dss` și `PRM-1989-sri-fond-11408-vol11` (note zilnice ale Direcției a II-a, `UM 0617`, `T0`); pentru context, `OFF-2006` (Raportul Tismăneanu, `T3`, sursă externă).
 
 ---
@@ -26,7 +26,7 @@ Notele zilnice ale `UM 0617` arată că o parte a conducerii primea date false d
 
 ## 2. Surse și date
 
-![Figura 12 — Producția reală și cea raportată de energie, 4 decembrie 1989; în dreapta, controlul privind arhivele; notele de contraspionaj sunt discutate în Anexa A.6 (HIP-023 + HIP-024)](../figuri/fig14_orbire_cibernetica_hip023.png)
+![Figura 12 — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023)](../figuri/fig14_orbire_cibernetica_hip023.png)
 
 ### A. Producția de energie
 

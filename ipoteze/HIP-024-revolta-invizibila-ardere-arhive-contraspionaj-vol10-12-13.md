@@ -3,9 +3,9 @@
 - **Versiune:** v3.6
 - **Statut:** neconcludent (testul arhivelor); descriptiv (notele de contraspionaj și protestele locale)
 - **Statut față de literatură:** testul pe județe este cuantificat aici; noutatea celorlalte observații nu a fost verificată
-- **Ipoteza:** XI. Conducerea primea date energetice false; asocierea dintre distrugerea arhivelor și violență nu a putut fi stabilită.
-- **Verdict:** Prima parte se întemeiază pe o singură sursă. A doua este neconcludentă: asocierea nu a fost detectată, dar nici exclusă.
-- **Locul în lucrare:** capitolul 14, panoul din dreapta al Figurii 12, împreună cu HIP-023; notele de contraspionaj, în Anexa A.6.
+- **Ipoteza:** II, ca test de control: asocierea dintre distrugerea arhivelor Securității și numărul morților.
+- **Verdict:** Neconcludent: asocierea nu a fost detectată, dar nici exclusă.
+- **Locul în lucrare:** capitolul 4, împreună cu HIP-018 și HIP-016; notele de contraspionaj, în Anexa A.6.
 - **Surse principale:** `PRM-1989-sri-fond-11408-vol12-dss-1-21dec`, `PRM-1989-sri-fond-11408-vol13`, `PRM-1989-sri-fond-11408-vol11` (`T1`), `PRM-1989-sri-fond-11408-vol10` (note ale Direcției a III-a, `1–17 decembrie 1989`, `T0`) și `date/dataset_42_judete_1989.csv`.
 
 Notele din `Vol. 12` și `13` sunt răspunsuri redactate în `1991` de structuri ale SRI. Autorii lor aveau interesul să prezinte favorabil activitatea fostei Securități.

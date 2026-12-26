@@ -12,7 +12,7 @@ const FIGURES = [
   {src:"figuri/fig11_selectie_biologica_hip022.png", cap:"Figura 9 — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitorii și în Raportul Tismăneanu (HIP-022)"},
   {src:"figuri/fig12_asincronie_intuneric_hip028.png", cap:"Figura 10 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)"},
   {src:"figuri/fig13_semnatura_balistica_hip029.png", cap:"Figura 11 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)"},
-  {src:"figuri/fig14_orbire_cibernetica_hip023.png", cap:"Figura 12 — Producția reală și cea raportată de energie, 4 decembrie 1989; în dreapta, controlul privind arhivele; notele de contraspionaj sunt discutate în Anexa A.6 (HIP-023 + HIP-024)"},
+  {src:"figuri/fig14_orbire_cibernetica_hip023.png", cap:"Figura 12 — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023)"},
   {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 13 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică și evaluare"}
 ];
 

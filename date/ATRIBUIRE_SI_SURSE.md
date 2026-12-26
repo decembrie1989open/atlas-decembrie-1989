@@ -2,7 +2,7 @@
 
 Fișierele CSV din acest director conțin date construite de autorul studiului (CC BY 4.0) pe baza surselor de mai jos:
 
-- `dataset_42_judete_1989.csv` (Ipotezele I, II și XI): efectivele teritoriale ale DSS, morții din cele două faze, răniții de după 22 decembrie și variabilele binare codificate de autor (garnizoană majoră, distribuire de arme către civili, distrugere de arhive), pentru cele 42 de unități teritoriale;
+- `dataset_42_judete_1989.csv` (Ipotezele I și II): efectivele teritoriale ale DSS, morții din cele două faze, răniții de după 22 decembrie și variabilele binare codificate de autor (garnizoană majoră, distribuire de arme către civili, distrugere de arhive), pentru cele 42 de unități teritoriale;
 - `dataset_bucuresti_dispozitiv_1989.csv` (studiul de caz București, `HIP-020`): cele 31 de obiective militare din București și Ilfov, după rechizitoriu (`OFF-2019 L2766–2840`); gruparea pe zone aparține autorului;
 - `clasificare_pasaje_senat_rechizitoriu.csv`: cele 91 de fragmente din rechizitoriu comune cu Raportul Senatului, clasificate după natura textului (Ipoteza VII, `HIP-027`; vezi punctul 7);
 - `clasificare_pasaje_senat_rechizitoriu_2022.csv`: cele 109 fragmente din rechizitoriul din 2022 comune cu Raportul Senatului, cu aceeași clasificare;
