@@ -2,7 +2,7 @@
 id: HIP-019
 titlu: "Orașe vecine, bilanțuri diferite: trei perechi de orașe și patru condiții locale după 22 decembrie 1989"
 statut: activă
-versiune: "v3.4"
+versiune: "v3.5"
 ipoteza: "Ipoteza I. Diferențele de bilanț dintre orașe vecine, după 22 decembrie, se explică în parte prin patru condiții locale: comandă unică, civili neînarmați, evidența cadrelor Securității, verificarea reciprocă."
 verdict: "Exploratorie; Turda nu se explică complet."
 incadrare: "capitolul 3, Figura 1; Anexa A.1"
@@ -22,7 +22,7 @@ ipoteze_conexe: [HIP-016, HIP-017, HIP-018, HIP-020, HIP-029]
 
 # HIP-019 — Orașe vecine, bilanțuri diferite: patru condiții locale (`22–27 decembrie 1989`)
 
-**Locul în lucrare (v3.4):** Ipoteza I. Diferențele de bilanț dintre orașe vecine, după 22 decembrie, se explică în parte prin patru condiții locale: comandă unică, civili neînarmați, evidența cadrelor Securității, verificarea reciprocă; capitolul 3, Figura 1; Anexa A.1.
+**Locul în lucrare (v3.5):** Ipoteza I. Diferențele de bilanț dintre orașe vecine, după 22 decembrie, se explică în parte prin patru condiții locale: comandă unică, civili neînarmați, evidența cadrelor Securității, verificarea reciprocă; capitolul 3, Figura 1; Anexa A.1.
 
 **Verdict:** Exploratorie; Turda nu se explică complet.
 

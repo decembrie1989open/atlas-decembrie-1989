@@ -2,7 +2,7 @@
 id: HIP-012
 titlu: "România în stenograma de la Malta (2–3 decembrie 1989) și replica despre „doctrina Brejnev” din 24 decembrie"
 data_formulare: 2026-12-20
-versiune: v3.4
+versiune: v3.5
 ipoteza: "Ipoteza IV. Sursele nu susțin o intervenție sovietică decisă dinainte."
 verdict: "Susținută în limitele corpusului. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza lui."
 incadrare: "capitolul 7, Figura 5, împreună cu HIP-005 și HIP-010"

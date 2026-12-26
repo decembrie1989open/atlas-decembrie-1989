@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generează 9 dintre figurile lucrării (PNG, 300 DPI, 2× supersampling Lanczos).
-Numerotarea urmează cele unsprezece ipoteze din Working Paper v3.4. Legenda
+Numerotarea urmează cele unsprezece ipoteze din Working Paper v3.5. Legenda
 fiecărei figuri este tipărită sub imagine, de aceea imaginile nu conțin număr,
 titlu sau trimitere la capitol.
 

@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481446.svg)](https://doi.org/10.5281/zenodo.25481446)
 
-**Working Paper v3.4 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
+**Working Paper v3.5 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
 - **Lucrarea (PDF, 57 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
 - **Site interactiv:** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)
@@ -13,7 +13,7 @@ După plecarea lui Nicolae Ceaușescu, între 22 și 27 decembrie 1989, au murit
 
 Datele privesc condițiile de amplificare a violenței și nu identifică autorii focurilor neelucidate. Rechizitoriul din 2019, sursa bilanțului pe județe, și cel din 29 iulie 2022, versiunea de referință a acuzării, sunt acte pe care nicio instanță nu le-a confirmat pe fond; cauza a fost restituită definitiv la parchet la 20 septembrie 2024. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.
 
-Versiunea 3.4 raportează textele comune la lungimea fiecărui document, reformulează Ipoteza VII, reface Figura 8 și corectează erori de citare și de atribuire (Anexa D). Versiunea 3.3 reorganizează lucrarea în jurul a unsprezece ipoteze, include rechizitoriul din 2022 și folosește surse complementare, între care ordonanța parchetului militar din 2010 și încheierea Înaltei Curți din 2024. De asemenea, readuce dovezi și argumente eliminate în v3.2, reverificate în surse, și corectează erori, între care bilanțul incidentului din noaptea de 26 spre 27 decembrie de la Brăila: cinci militari și doi civili. Anexa D enumeră cele 30 de corecturi introduse în v3.2 și cele 28 introduse în v3.3 și cele 15 din v3.4. Setul de date județean nu s-a modificat; dintre testele pe județe s-a corectat numai valoarea privind recodificarea Sibiului.
+Versiunea 3.5 prezintă Bucureștiul ca studiu de caz numai pentru Ipotezele I și III; proba privind consumul de muniție de la Otopeni este analizată la Ipoteza X (capitolul 13). Versiunea 3.4 raportează textele comune la lungimea fiecărui document, reformulează Ipoteza VII, reface Figura 8 și corectează erori de citare și de atribuire (Anexa D). Versiunea 3.3 reorganizează lucrarea în jurul a unsprezece ipoteze, include rechizitoriul din 2022 și folosește surse complementare, între care ordonanța parchetului militar din 2010 și încheierea Înaltei Curți din 2024. De asemenea, readuce dovezi și argumente eliminate în v3.2, reverificate în surse, și corectează erori, între care bilanțul incidentului din noaptea de 26 spre 27 decembrie de la Brăila: cinci militari și doi civili. Anexa D enumeră cele 30 de corecturi introduse în v3.2 și cele 28 introduse în v3.3 și cele 15 din v3.4. Setul de date județean nu s-a modificat; dintre testele pe județe s-a corectat numai valoarea privind recodificarea Sibiului.
 
 ## Corpusul
 
@@ -171,7 +171,7 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `metodologie.html` | Metodologia (capitolul 16) și tabelul interactiv al celor 42 de unități teritoriale |
 | `anexe.html` | Abrevieri, surse, bibliografie și erată (Anexele B–D) |
 | `assets/` | Stilurile și scripturile comune ale site-ului |
-| `working-paper/` | Lucrarea v3.4, în Markdown și PDF |
+| `working-paper/` | Lucrarea v3.5, în Markdown și PDF |
 | `texte/` | Cele 33 de texte incluse și descrierea regimului lor juridic |
 | `figuri/` | Cele 14 planșe (PNG, 300 DPI) |
 | `ipoteze/` | Cele 18 fișe de lucru, fiecare cu ipoteza de care aparține, verdictul și ancorele către surse |

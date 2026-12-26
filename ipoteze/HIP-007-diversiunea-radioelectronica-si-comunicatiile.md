@@ -2,7 +2,7 @@
 id: HIP-007
 titlu: "Fenomenele radar și comunicațiile, 22–26 decembrie 1989: ce explică și ce nu explică rechizitoriile din 2019 și 2022"
 data_formulare: 2026-12-20
-versiune: v3.4
+versiune: v3.5
 ipoteza: "Ipoteza III. Lipsa legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în lupte."
 verdict: "Mecanism plauzibil; originea semnalelor radar nestabilită."
 incadrare: "capitolul 5, Figura 3, împreună cu HIP-017; Anexele A.3 și A.4"

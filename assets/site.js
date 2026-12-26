@@ -1,4 +1,4 @@
-/* Funcții comune și lightbox pentru cele 14 planșe — Atlas Decembrie 1989 (Working Paper v3.4) */
+/* Funcții comune și lightbox pentru cele 14 planșe — Atlas Decembrie 1989 (Working Paper v3.5) */
 const FIGURES = [
   {src:"figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png", cap:"Figura 1 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)"},
   {src:"figuri/fig3_doua_revolutii_decuplate_hip018.png", cap:"Figura 2A — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018)"},

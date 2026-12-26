@@ -1,4 +1,4 @@
-# Corpusul textelor-sursă (v3.4)
+# Corpusul textelor-sursă (v3.5)
 
 Corpusul analizat cuprinde **43 de surse (1.400.902 cuvinte)**. Acest director conține **33 de fișiere `.txt` (714.376 de cuvinte)**; celelalte **10 surse (686.526 de cuvinte)** nu sunt redistribuite, cele mai multe din motive de drept de autor, și pot fi consultate prin linkurile de mai jos.
 

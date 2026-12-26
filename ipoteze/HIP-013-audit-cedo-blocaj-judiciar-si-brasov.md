@@ -2,7 +2,7 @@
 id: HIP-013
 titlu: "Anchetele despre Decembrie 1989 în șase hotărâri CEDO (2009–2016)"
 data_formulare: 2026-12-20
-versiune: v3.4
+versiune: v3.5
 ipoteza: "Ipoteza V. Bilanțurile oficiale conțin erori, iar anchetele au fost afectate de lipsa de independență."
 verdict: "Susținută, pentru fiecare dintre cele două afirmații separat. Lipsa de independență explică numai o parte a blocajului judiciar și nu explică erorile de adunare."
 incadrare: "capitolul 8, Figura 6, împreună cu HIP-011"

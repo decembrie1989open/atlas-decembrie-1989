@@ -1,6 +1,6 @@
 # HIP-023: Cifre raportate și cifre reale în criza energetică (`1–19 decembrie 1989`, `SRI Vol. 9` și `11`)
 
-- **Versiune:** v3.4
+- **Versiune:** v3.5
 - **Statut:** analiză documentară a unei singure surse, fără serii de comparație
 - **Statut față de literatură:** posibil nou, de verificat (seria zilnică a notelor `UM 0617`); criza economică a anilor 1980 este cunoscută
 - **Ipoteza:** XI. Conducerea primea date energetice false; asocierea dintre distrugerea arhivelor și violență nu a putut fi stabilită.

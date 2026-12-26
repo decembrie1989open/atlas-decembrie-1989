@@ -1,9 +1,9 @@
 # Decembrie 1989 în sursele oficiale: auditul documentelor și geografia violenței după 22 decembrie
 
-**Working Paper v3.4 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
+**Working Paper v3.5 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv și date:** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`  
 **Corpus analizat:** 43 de surse, 1.400.902 cuvinte (77,9% din afara Fondului SRI): 33 de texte incluse în repository și 10 surse externe, indicate prin link | 186 de ancore către surse, dintre care 178 verificate automat | 14 planșe  
-**Notă de versiune:** v3.4 raportează textele comune la lungimea fiecărui document, reformulează Ipoteza VII, reface Figura 8 și corectează erori de citare și de atribuire (Anexa D). v3.3 reorganizează lucrarea în jurul a unsprezece ipoteze, include rechizitoriul din 29 iulie 2022, folosește ca surse complementare ordonanța parchetului militar din 2010, încheierea Înaltei Curți din 14 iunie 2024 și piese din dosar și corectează bilanțul incidentului din noaptea de 26 spre 27 decembrie de la Brăila (capitolul 16 și Anexa D).
+**Notă de versiune:** v3.5 prezintă Bucureștiul ca studiu de caz numai pentru Ipotezele I și III; proba privind consumul de muniție de la Otopeni este analizată la Ipoteza X (capitolul 13). v3.4 raportează textele comune la lungimea fiecărui document, reformulează Ipoteza VII, reface Figura 8 și corectează erori de citare și de atribuire (Anexa D). v3.3 reorganizează lucrarea în jurul a unsprezece ipoteze, include rechizitoriul din 29 iulie 2022, folosește ca surse complementare ordonanța parchetului militar din 2010, încheierea Înaltei Curți din 14 iunie 2024 și piese din dosar și corectează bilanțul incidentului din noaptea de 26 spre 27 decembrie de la Brăila (capitolul 16 și Anexa D).
 
 ---
 
@@ -780,13 +780,15 @@ Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5
 
 Această organizare a muncii nu a prevenit toate erorile. Versiunea 3.1 conținea afirmații fără acoperire în surse, inclusiv una într-o figură, enumerate în Anexa D. Reviziile ulterioare, realizate tot cu asistență AI, nu înlocuiesc evaluarea unui istoric.
 
-### Modificările din versiunile 3.3 și 3.4
+### Modificările din versiunile 3.3–3.5
 
 Versiunea 3.3 readuce, după reverificarea în surse, dovezi valide eliminate în v3.2 și este reorganizată în jurul a unsprezece ipoteze; documentarea suplimentară a trecut în Anexa A.
 
 Din v3.3, corpusul include rechizitoriul din 29 iulie 2022, publicat integral, dar neluat în considerare în versiunile anterioare. Setul de date județean este cel din v3.2; codificarea condițiilor C1–C4 a fost refăcută după surse (Anexa A.1). Toate corecturile sunt enumerate în Anexa D.
 
 Versiunea 3.4 raportează textele comune la lungimea fiecărui document, reformulează Ipoteza VII, reface Figura 8 și corectează erori de citare și de atribuire (Anexa D). Datele, testele statistice și verdictele nu se modifică.
+
+Versiunea 3.5 prezintă Bucureștiul ca studiu de caz numai pentru Ipotezele I și III; proba privind consumul de muniție de la Otopeni este analizată la Ipoteza X (capitolul 13). Probele și verdictele ipotezelor rămân aceleași.
 
 ### Statutul lucrării
 
