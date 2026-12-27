@@ -45,7 +45,7 @@ Regulile stabile ale studiului, pentru oricine lucrează la el, om sau model de 
 | Un verdict | capitolul 1, capitolul ipotezei, fișa `HIP`, README, site-ul |
 | Un procedeu nou | capitolele 3–6 și `metodologie.html`, exemplul de calcul, secțiunea privind inteligența artificială |
 | O afirmație greșită | Anexa D și un rând în `teste/afirmatii_retrase.csv` |
-| Versiunea | README, `.zenodo.json`, notele de versiune, Anexa D, PDF-ul |
+| Versiunea | README, `.zenodo.json`, `CITATION.cff`, `LICENSE`, notele de versiune, Anexa D, PDF-ul |
 
 ## 8. Testele de regresie
 - `python3 -B teste/ruleaza.py` înaintea fiecărui commit; `--publicare` înaintea publicării. Nu se face commit cu teste nereușite.
