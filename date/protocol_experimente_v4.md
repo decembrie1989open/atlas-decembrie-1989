@@ -75,6 +75,14 @@ Kappa Cohen și alfa Krippendorff ordinal între `fara` și `fara_2`, între cel
 - **Instrucțiunile** codificatorului se află în mesaj, înaintea fragmentelor, fiindcă acest client nu permite înlocuirea instrucțiunilor proprii. La Claude, ele au înlocuit instrucțiunile de sistem. O diferență între modele poate proveni și de aici.
 - **Contextul:** întrebat ce informații a primit, modelul nu a indicat nimic despre studiu. Fiecare lot pornește într-un director gol. Un răspuns pentru care modelul a folosit instrumente se respinge.
 
+**27 decembrie 2026, înaintea rulării repetate cu Gemini.** Testele, pragurile, fragmentele și instrucțiunile nu se schimbă.
+
+- **Modelul:** Gemini 4 Hydrogen, nivelul mediu de raționament (`gemini-4-hydrogen-medium`), în locul lui `gemini-4-carbon-medium`. Motivul este costul: după primele 50 dintre cele 335 de loturi rulate cu Carbon, limita de utilizare de cinci ore era epuizată, iar cea săptămânală scăzuse cu 30 de puncte procentuale. Nivelul cel mai jos de raționament a fost exclus de autor.
+- **Cele 50 de loturi rulate cu Carbon** au fost verificate numai ca format. Codurile lor nu au fost citite, nu intră în calcul și nu se amestecă cu cele noi; toate cele 335 de loturi se rulează din nou.
+- **Ordinea** loturilor este amestecată (`seed = 42`), pentru ca o întrerupere să nu atingă o singură condiție. Rularea se poate întinde pe mai multe zile.
+- **Oprirea** depinde numai de limitele de utilizare, nu de rezultate. Testele se calculează după ce fiecare lot are un răspuns acceptat sau a epuizat cele trei încercări; dacă rularea nu se încheie, se raportează ca incompletă, fără teste.
+- **Consecința alegerii:** o diferență față de Claude poate proveni și din capacitatea mai mică a modelului, nu numai din producătorul lui.
+
 ## Rezultate
 **27 decembrie 2026, Claude Opus 5.6.** 360 de loturi, toate acceptate la prima încercare; niciun cod lipsă. Datele: `date/experimente_v4/`; ieșirea completă: `teste/referinta/experimente_v4.txt`.
 
