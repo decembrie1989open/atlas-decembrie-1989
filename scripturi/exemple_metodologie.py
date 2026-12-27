@@ -167,7 +167,7 @@ def acord():
         r = [l.strip().split(",") for l in f][1:]
     a, b, n = [x[1] for x in r], [x[2] for x in r], len(r)
     po, pe = sum(x == y for x, y in zip(a, b)) / n, 0
-    for c in sorted(set(a) | set(b), key=lambda c: -a.count(c)):
+    for c in sorted(set(a) | set(b), key=lambda c: (-a.count(c), c)):
         q = a.count(c) * b.count(c) / n ** 2
         pe += q
         print(f"  {c:32s} {a.count(c):3d} {b.count(c):3d}   {nr(q, 3)}")

@@ -1,0 +1,8 @@
+id,tipar,versiune,motiv
+R001,"3\.047 ≠ 2\.988",v3.2,"Totalul 2.988 este exact; 890 este numărul persoanelor reținute"
+R002,"14\.771",v3.2,"Raportul cartușe la un deces este 14.702 (857 de morți)"
+R003,"10\.417",v3.2,"Otopeni: 9.961, din 478.141 de cartușe înregistrate"
+R004,"25 \(6,9%\) pot fi atribuite",v3.9.2,"București: 18 decese (5,0%) după recitirea din v4.0"
+R005,"36 \(9,9%\)",v3.9.2,"București: 35 de decese (9,7%) după recitirea din v4.0"
+R006,"284 \(78,5%\)",v3.9.2,"București: 293 de decese (80,9%) după recitirea din v4.0"
+R007,"nu mai conține erori de adunare\.",v3.9.2,"Rechizitoriul din 2022 are două cifre diferite pentru persoanele reținute"

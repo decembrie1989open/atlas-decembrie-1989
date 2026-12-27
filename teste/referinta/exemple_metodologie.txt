@@ -1,0 +1,87 @@
+EXEMPLELE DE CALCUL DIN CAPITOLUL 15
+
+[1] TESTUL PRIN PERMUTARE
+  Braila + Buzau          30,50   2,67  diferența  27,83  <- împărțirea reală
+  Galati + Tulcea          1,00  22,33  diferența  21,33
+  Ialomita + Tulcea        3,00  21,00  diferența  18,00
+  Ialomita + Galati        4,00  20,33  diferența  16,33
+  Braila + Ialomita       20,50   9,33  diferența  11,17
+  Braila + Galati         18,50  10,67  diferența   7,83
+  Braila + Tulcea         17,50  11,33  diferența   6,17
+  Buzau + Ialomita        16,00  12,33  diferența   3,67
+  Buzau + Tulcea          13,00  14,33  diferența   1,33
+  Buzau + Galati          14,00  13,67  diferența   0,33
+  p = 1 / 10 = 0,10
+  Toate județele: 18 din 40, 113,380,261,800 de împărțiri; medii 19,28 și 1,18, diferența 18,10; p = (1 + 1) / 20.001 = 0,0001
+
+[2] RANGURILE
+  Braila     35 morți  locul 1
+  Buzau      26 morți  locul 2
+  Ialomita    6 morți  locul 3
+  Galati      2 morți  locul 4
+  Tulcea      0 morți  locul 5
+  Locul mediu: 1,50 cu garnizoană, 4,00 fără
+  Brăila cu 350 de morți: media grupului 188,00, locurile neschimbate
+  Provincia: Arad 6.5, Timiș 6.5; locul mediu 12,2 și 27,3
+
+[3] CORELAȚIA
+  Galati    cadre 147 (locul 1)  morți  2 (locul 4)  diferența 3, pătratul 9
+  Braila    cadre  95 (locul 2)  morți 35 (locul 1)  diferența 1, pătratul 1
+  Buzau     cadre  86 (locul 3)  morți 26 (locul 2)  diferența 1, pătratul 1
+  Tulcea    cadre  78 (locul 4)  morți  0 (locul 5)  diferența 1, pătratul 1
+  Ialomita  cadre  64 (locul 5)  morți  6 (locul 3)  diferența 2, pătratul 4
+  ρ = 1 - 6 × 16 / (5 × (5² - 1)) = 0,20  (scriptul: 0,20)
+  r = -0,12; fără Galați, r = 0,82, ρ = 0,80
+  provincie, N = 40: r = 0,313, ρ = 0,411, p = 0,0089
+  garnizoane majore, N = 18: r = -0,005, ρ = -0,068, p = 0,7833
+
+[4] CORECȚIA HOLM-BONFERRONI
+  0,95^7 = 0,698; 1 - 0,95^7 = 0,302
+  Garnizoane majore                  0,0001 × 7 = 0,0007  corectat 0,0007  sub 0,05
+  Arme la civili                     0,0016 × 6 = 0,0096  corectat 0,0096  sub 0,05
+  Fazele 1 și 2                      0,0043 × 5 = 0,0217  corectat 0,0217  sub 0,05
+  Cadre de Securitate                0,0089 × 4 = 0,0356  corectat 0,0356  sub 0,05
+  Frontiera cu URSS                  0,0285 × 3 = 0,0856  corectat 0,0856  peste 0,05
+  Arme la civili, între garnizoane   0,0833 × 2 = 0,1666  corectat 0,1666  peste 0,05
+  Distrugerea arhivelor              0,5672 × 1 = 0,5672  corectat 0,5672  peste 0,05
+
+[5] CONTROLUL PRIN POPULAȚIA URBANĂ
+  Grupul 1 (93,077-159,090): cu garnizoană 1 județe, 3 morți, media 3,00; fără 9 județe, 12 morți, media 1,33
+  Grupul 2 (163,236-210,947): cu garnizoană 3 județe, 52 morți, media 17,33; fără 7 județe, 0 morți, media 0,00
+  Grupul 3 (228,372-314,681): cu garnizoană 5 județe, 145 morți, media 29,00; fără 5 județe, 12 morți, media 2,40
+  Grupul 4 (371,305-550,360): cu garnizoană 9 județe, 147 morți, media 16,33; fără 1 județe, 2 morți, media 2,00
+  cu garnizoană: 347 / 6,181,364 × 100.000 = 5,61
+  fără: 26 / 4,123,511 × 100.000 = 0,63
+  Corelația parțială: (0,674 - 0,410 × 0,640) / √[(1 - 0,410²) × (1 - 0,640²)] = 0,587
+
+[6] VARIANTELE DE CODIFICARE
+  Codificarea de bază    347 / 373 = 93,0%
+  Cu Galațiul inclus     349 / 373 = 93,6%
+  Fără Sibiu             261 / 287 = 90,9%
+  Fără Sibiu și Brașov   193 / 219 = 88,1%
+  Sibiu + Brașov: 154 / 373 = 41,3%
+
+[7] REZULTATUL NECONCLUDENT
+  3 aruncări cu același rezultat: 2 / 8 = 0,250
+  6 aruncări cu același rezultat: 2 / 64 = 0,031
+  Arhive: 38 / 8 = 4,75; 335 / 32 = 10,47; diferența 5,72; p_mean = 0,4820, p_rank = 0,5672
+
+[8] COMPARAREA TEXTELOR
+  Pasaj comun: de a ocupa un dispozitiv de blocare in sprijinul fortelor de ordine (12 cuvinte, 12 - 7 + 1 = 6 secvențe)
+    1-7: de a ocupa un dispozitiv de blocare
+    2-8: a ocupa un dispozitiv de blocare in
+    3-9: ocupa un dispozitiv de blocare in sprijinul
+    4-10: un dispozitiv de blocare in sprijinul fortelor
+    5-11: dispozitiv de blocare in sprijinul fortelor de
+    6-12: de blocare in sprijinul fortelor de ordine
+  Ordinile a trei orașe: Turda, Târgu-Mureș, Târgoviște; Turda, Târgoviște, Târgu-Mureș; Târgu-Mureș, Turda, Târgoviște; Târgu-Mureș, Târgoviște, Turda; Târgoviște, Turda, Târgu-Mureș; Târgoviște, Târgu-Mureș, Turda
+  3! × 3! × 2! × 3! = 432; 1 / 432 = 0,0023
+
+[9] ACORDUL ÎNTRE CODIFICATORI ȘI TESTUL EXACT FISHER
+  autor_neidentificat               58  56   0,627
+  foc_militar_asupra_civililor       7   8   0,011
+  foc_propriu_documentat             3   4   0,002
+  persoana_in_uniforma_garzi         3   3   0,002
+  manevrare_imprudenta_accident      1   1   0,000
+  Acord observat 0,958; așteptat 0,642; kappa = 0,884
+  Fisher, șase întâlniri: 2 / 20 = 0,10

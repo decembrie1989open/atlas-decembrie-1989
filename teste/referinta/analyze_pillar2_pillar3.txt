@@ -1,0 +1,310 @@
+==============================================================================
+AUDITUL SURSELOR — VERIFICARE LEXICAL ȘI ARITMETIC (SURSE NON-SRI)
+==============================================================================
+
+[HIP-003] Audit lexical 20 decembrie 1989 (L90-106 Teleconferință vs. L107-148 Cuvântare):
+  gorbaciov   : Teleconferință =  6 | Cuvântare TV =  0
+  bush        : Teleconferință =  3 | Cuvântare TV =  0
+  malta       : Teleconferință =  3 | Cuvântare TV =  0
+  sua         : Teleconferință =  3 | Cuvântare TV =  0
+  panama      : Teleconferință =  2 | Cuvântare TV =  0
+  terorist*   : Teleconferință =  0 | Cuvântare TV =  6
+  fascist*    : Teleconferință =  0 | Cuvântare TV =  3
+  huligan*    : Teleconferință =  1 | Cuvântare TV =  1
+  TOTAL mari puteri (Gorbaciov/Bush/Malta/SUA/Panama): 17 -> 0
+
+[HIP-010] Verificare martori T0 sovietici în Rechizitoriul 2019:
+  Aboimov = 0 | Moiseev (în clar) = 0 (notă: convorbirea Moiseev–Gușă apare la L4261, cu numele anonimizat „generalul (…) – Şeful Marelui Stat Major al Armatei URSS”)
+
+[HIP-011 / 007 / 020 / 029] Verificări aritmetice exacte:
+  Senat P. IV L657 (național lipit drept București): 107 + 997 = 1104; 312 + 3040 = 3352
+  Senat Opinii sep. L902 (suspecți, repartiție teritorială): 1146 + 727 = 1873 vs. 1425 declarat (delta = +448)
+    Totalul se verifică pe statut (820 + 580 + 25 = 1425) și pe apartenență, cu cei 20 de militari MApN din OFF-2022, p. 248 (253 + 547 + 20 + 605 = 1425)
+  OFF-2019 L2553 (răniți total): 831 + 2157 = 2988 = total declarat; „890” este numărul celor reținuți (L827–828), trecut în locul răniților (delta = +59)
+  Senat P. VII L866 (Turda): 13 morți + 31 răniți = 44 vs. 34 declarat (delta = +10)
+  Senat P. VIII L124 (altitudini CAAT, 5 benzi): 70 + 12 + 47 + 5 + 8 = 142% (vs. 100%)
+  OFF-2019 București (31 obiective): mil=11032 (decl. 11032), tanc=166 (decl. 166), TAB=96 (decl. 108, delta=-12)
+
+==============================================================================
+ANALIZE TRANSVERSALE: TEXTE COMUNE, ACTORI, CRONOLOGIE, MUNIȚIE, ARHIVE (WORKING PAPER v3.8)
+==============================================================================
+
+[HIP-027 · Test A] 7-gram text-reuse fingerprinting (33 texte publice + 9 texte externe descărcate local):
+  Total token-uri normalizate (42 texte): 1,217,725
+  T2_SENAT      <-> T3_PARCHET19 : 7-grame unice=1692 | pasaje>=12w=104 | cuvinte=2451
+  T1_SRI        <-> T2_SENAT     : 7-grame unice= 748 | pasaje>=12w= 44 | cuvinte=1201
+  T1_SRI        <-> T3_PARCHET19 : 7-grame unice=  23 | pasaje>=12w=  0 | cuvinte=   0
+  T3_TISM       <-> restul       : 7-grame unice (deduplicate)=  93 | pasaje>=12w=  2 | cuvinte=  34
+  Probabilitate condiționată pe blocuri alfabetice (4 inversiuni identice: B, C, H/L, T): 1 / 432 = 0.00231
+  (Notă metodologică: modelul nul uniform 1/14! = 1.15e-11 este RESPINS deoarece lista e cvasi-alfabetică.)
+
+[HIP-028 · Test B] Asincronia debutului focului F2 (N=14 orașe; descriptiv, fără test):
+  Orașe cu debut datat: 13 din 14 (Buzău: surse divergente, nedatat)
+  Dispersie: circa 29 de ore (Sibiu 22 dec., circa 12:00 -> Brăila 23 dec. 17:00) | București–Brăila: 22.5 ore | peste două zile până la Caransebeș (oră neconsemnată)
+  Față de alarmele TVR (20:30–21:00): înainte 3, în același interval 1, după 8, fără oră 1
+  Debut după apus: 12/13 orașe datate (DESCRIPTIV; fără test binomial — orașele nu sunt independente,
+    expuse simultan acelorași emisiuni TVR, iar intervalul 12:06–16:45 de după fugă e prea scurt pentru un model uniform pe 24h)
+  Spearman ore vs. distanță București (N=11) = -0.1818 | provincie (N=10) = -0.5152 | vs. distanță Timișoara = +0.3818
+
+[HIP-029 · Test C] Semnătura balistică (descriptiv; fără etalon extern pentru lupte urbane):
+  România, 22–30 dec.: ~12.600.000 (MApN; în OFF-2019 L2535–2541: „forţele armate ale României”, 6 zile) / 857 (OFF-2022, p. 123) = 14,702 cartușe/mort  [numărătorul privește numai MApN, numitorul toți morții]
+  Otopeni:    478,141 (Regimentul 321 Mecanizat, fără 867 de cartușe de iluminare; OFF-2022, p. 205) / 48 (p. 113) = 9,961 cartușe/mort
+  Brașov, noaptea 22/23 dec., centru (CEDO §48): 270.000 MApN + 39.480 GP/civili + 1.079 trupe MI = 310,559 cartușe / 39 morți = 7,963 | MI = 0.35%
+  Cluj-Napoca GP: 6 / 40.940 cartușe = 0.015% (Senat P. V L291–295) -> 0 morți post-22
+
+[HIP-024] Dublu control negativ (arderea arhivelor DSS & Contraspionaj Vol. 10):
+  Arderea arhivelor (raportată în SRI Vol. 2–3, 12–13) N=40 (8 vs 32), putere statistică redusă -> rezultat neconcludent: medie 4.75 vs 10.47 | U=145.0/256 | p_mean=0.4820 | p_rank=0.5672
+  Control N=41 (+ București+Ilfov): p_rank=0.6697
+  SRI Vol. 10 (Direcția a III-a Contraspionaj, 1–17 dec. 1989) mențiuni:
+    german (RFG/RDG): 14
+    francez        :  6
+    american/SUA   :  6
+    turc           :  5
+    sovietic/URSS  :  3
+
+==============================================================================
+CAPITOLUL 10: RECHIZITORIUL DIN 2019, EXTRASUL ANONIMIZAT (CONTROL)
+==============================================================================
+
+[HIP-027 · extras 2019] Pasaje comune cu Raportul Senatului, fără dublă numărare:
+  Sumă pe perechi de documente: 104 pasaje, 2451 cuvinte
+  În textul extrasului: 91 fragmente distincte, 2131 cuvinte
+  Verificare: clasificare_pasaje_senat_rechizitoriu.csv = text (91 fragmente). Categoriile sunt atribuite manual.
+    citat_senat      :   6 fragmente,  149 cuvinte
+    document_tert    :  20 fragmente,  722 cuvinte
+    sinteza_parchet  :   1 fragmente,   23 cuvinte
+    proza_neatribuita:  64 fragmente, 1237 cuvinte
+    total            :  91 fragmente, 2131 cuvinte
+
+==============================================================================
+CAPITOLUL 10: RECHIZITORIUL DIN 5 APRILIE 2019, VOLUMUL I INTEGRAL (OFF-2019-I)
+==============================================================================
+
+[HIP-027 · Senat–2019 integral]
+  7-grame unice: 4773 | pasaje: 195 | cuvinte (sumă pe perechi): 6310
+  În textul din 2019: 178 fragmente distincte, 5836 din 160443 cuvinte (3.64%)
+  În Raportul Senatului, pasajele comune cu Rechizitoriu 2019 integral ocupă 6381 din 317719 de cuvinte (2.01%)
+  T1_SRI   –2019 (integral): 37 7-grame unice, 0 pasaje, 0 cuvinte
+  T3_TISM  –2019 (integral): 36 7-grame unice, 1 pasaje, 23 cuvinte
+  T2_CSJ99 –2019 (integral): 9 7-grame unice, 1 pasaje, 16 cuvinte
+  T3_CEDO  –2019 (integral): 30 7-grame unice, 5 pasaje, 73 cuvinte
+    Capitolele din 2019, partea comună cu Raportul Senatului:
+      obiectul cauzei (p. 1)            :    921 cuvinte, comune      0 (  0.0%)
+      I context (p. 5)                  :   4253 cuvinte, comune   2135 ( 50.2%)
+      II grupul Iliescu (p. 19)         :   6781 cuvinte, comune      0 (  0.0%)
+      III Timișoara (p. 38)             :   3901 cuvinte, comune    585 ( 15.0%)
+      IV 21 dec. (p. 52)                :   8706 cuvinte, comune    157 (  1.8%)
+      V 22 dec. dimineața (p. 78)       :   7040 cuvinte, comune    223 (  3.2%)
+      VI 12:06-16:00 (p. 97)            :   3665 cuvinte, comune    426 ( 11.6%)
+      VII orașe (p. 109)                :   7463 cuvinte, comune    782 ( 10.5%)
+      VIII preluarea puterii (p. 135)   :   6355 cuvinte, comune    193 (  3.0%)
+      IX inducerea în eroare (p. 154)   :  84467 cuvinte, comune   1110 (  1.3%)
+      X URSS (p. 413)                   :   5635 cuvinte, comune     27 (  0.5%)
+      XI filosovietism (p. 429)         :   2540 cuvinte, comune      0 (  0.0%)
+      XII rețineri (p. 437)             :   1913 cuvinte, comune    140 (  7.3%)
+      XIII teroriști (p. 443)           :   2687 cuvinte, comune     58 (  2.2%)
+      probe, drept, dispozitiv (p. 452) :  14116 cuvinte, comune      0 (  0.0%)
+      I–VII: 4308 din 41809 (10.3%), adică 73.8% din textul comun | restul actului: 1528 din 118634 (1.3%)
+  Pagini care citează Raportul sau concluziile membrilor Comisiei: 8, 51, 54, 79, 97, 128, 251, 255, 269, 270, 395, 447
+
+[HIP-027 · Sinteza Parchetelor Militare (1990–1994), citată între ghilimele în 2019]
+  Sibiu                     : p. 129–129,  113 cuvinte, din care comune cu Raportul Senatului 0
+  București                 : p. 184–195, 3618 cuvinte, din care comune cu Raportul Senatului 0
+  orașele                   : p. 195–210, 4644 cuvinte, din care comune cu Raportul Senatului 13
+  civilul reținut la Brașov : p. 302–303,  617 cuvinte, din care comune cu Raportul Senatului 85
+  persoane reținute         : p. 438–440,  548 cuvinte, din care comune cu Raportul Senatului 76
+  concluzia despre rețineri : p. 440–440,   65 cuvinte, din care comune cu Raportul Senatului 41
+  total                     : 9605 cuvinte (6.0% din volum), din care comune cu Raportul Senatului 215
+
+[HIP-027 · 2019 integral–2022]
+  7-grame unice: 93005 | pasaje: 1020 | din 2019 reapar 100804 din 160443 cuvinte (62.8%) | în 2022 ocupă 105532 din 209726 (50.3%)
+    Capitolele din 2019, partea regăsită în 2022:
+      obiectul cauzei (p. 1)            :    921 cuvinte, comune    554 ( 60.2%)
+      I context (p. 5)                  :   4253 cuvinte, comune     82 (  1.9%)
+      II grupul Iliescu (p. 19)         :   6781 cuvinte, comune   2829 ( 41.7%)
+      III Timișoara (p. 38)             :   3901 cuvinte, comune   3750 ( 96.1%)
+      IV 21 dec. (p. 52)                :   8706 cuvinte, comune   5815 ( 66.8%)
+      V 22 dec. dimineața (p. 78)       :   7040 cuvinte, comune   3448 ( 49.0%)
+      VI 12:06-16:00 (p. 97)            :   3665 cuvinte, comune   3346 ( 91.3%)
+      VII orașe (p. 109)                :   7463 cuvinte, comune   7094 ( 95.1%)
+      VIII preluarea puterii (p. 135)   :   6355 cuvinte, comune   4807 ( 75.6%)
+      IX inducerea în eroare (p. 154)   :  84467 cuvinte, comune  49810 ( 59.0%)
+      X URSS (p. 413)                   :   5635 cuvinte, comune   3686 ( 65.4%)
+      XI filosovietism (p. 429)         :   2540 cuvinte, comune   2296 ( 90.4%)
+      XII rețineri (p. 437)             :   1913 cuvinte, comune    866 ( 45.3%)
+      XIII teroriști (p. 443)           :   2687 cuvinte, comune   2081 ( 77.4%)
+      probe, drept, dispozitiv (p. 452) :  14116 cuvinte, comune  10340 ( 73.3%)
+    Sinteza, Sibiu                     : 0 din 113 cuvinte reluate
+    Sinteza, București                 : 21 din 3618 cuvinte reluate (p. 254: 21)
+    Sinteza, orașele                   : 3528 din 4644 cuvinte reluate (p. 229: 547, 230: 605, 231: 499, 232: 140, 242: 189, 243: 399, 244: 434, 245: 224, 246: 430, 247: 32, 254: 44)
+    Sinteza, civilul reținut la Brașov : 560 din 617 cuvinte reluate (p. 311: 418, 312: 150)
+    Sinteza, persoane reținute         : 0 din 548 cuvinte reluate
+    Sinteza, concluzia despre rețineri : 0 din 65 cuvinte reluate
+
+[HIP-027 · Senat–2019 integral, pe categorii]
+  Verificare: clasificare_pasaje_senat_rechizitoriu_2019_integral.csv = text (178 fragmente). Categoriile sunt atribuite manual.
+    citat_senat      :  45 fragmente, 2543 cuvinte | în 2022:   0 fragmente,    0 cuvinte
+    document_tert    :  53 fragmente, 1746 cuvinte | în 2022:  28 fragmente,  903 cuvinte
+    sinteza_parchet  :  14 fragmente,  238 cuvinte | în 2022:   6 fragmente,  108 cuvinte
+    proza_neatribuita:  66 fragmente, 1309 cuvinte | în 2022:  62 fragmente, 1185 cuvinte
+    total            : 178 fragmente, 5836 cuvinte
+    Proza neatribuită (0.8% din volum): p. 6–134; pe părți ale Raportului: opinii-separate 1 fragmente, 13 cuvinte; part1 4 fragmente, 122 cuvinte; part3-timisoara 14 fragmente, 266 cuvinte; part4-bucuresti 10 fragmente, 163 cuvinte; part5-cluj 4 fragmente, 106 cuvinte; part7-national 33 fragmente, 639 cuvinte
+  Fragmente comune Senat–2019 (integral) din paragrafe în care Senatul trimite la Parchet: 9, 159 cuvinte (p. 122, p. 208, p. 253, p. 253, p. 302, p. 302, p. 302, p. 303, p. 303)
+    din care proză neatribuită: 1 (p. 122, part7-national:L758-L758)
+  Verificare: pozitii_text_comun_2019_integral.csv = text (1338 rânduri).
+
+==============================================================================
+CAPITOLUL 10: RECHIZITORIUL DIN 29 IULIE 2022 (OFF-2022)
+==============================================================================
+
+[HIP-027 · extras 2019–2022] Pasaje comune (≥12 cuvinte, fără dublă numărare):
+  Pasaje: 764 | din extras reapar 37858 din 56944 cuvinte (66.5%) | în 2022 ocupă 39553 din 209726 (18.9%)
+  Semne de omisiune (...) în extras: 472
+    Capitolele din extras, partea regăsită în 2022:
+      I-II                              :   5071 cuvinte, comune   3293 ( 64.9%)
+      III Timișoara                     :    723 cuvinte, comune    593 ( 82.0%)
+      IV 21 dec.                        :   2654 cuvinte, comune   1526 ( 57.5%)
+      V 22 dec. dimineața               :   1047 cuvinte, comune    941 ( 89.9%)
+      VI 12:06-16:00                    :   2522 cuvinte, comune   2402 ( 95.2%)
+      VII orașe                         :   6643 cuvinte, comune   6572 ( 98.9%)
+      VIII preluarea puterii            :    360 cuvinte, comune    309 ( 85.8%)
+      IX inducerea în eroare            :  22899 cuvinte, comune  10074 ( 44.0%)
+      X URSS                            :    879 cuvinte, comune    715 ( 81.3%)
+      XI filosovietism                  :    229 cuvinte, comune    168 ( 73.4%)
+      XII rețineri                      :   1220 cuvinte, comune    793 ( 65.0%)
+      XIII teroriști                    :    910 cuvinte, comune    756 ( 83.1%)
+      probe, drept, dispozitiv          :  10945 cuvinte, comune   9193 ( 84.0%)
+  Ponderea textului comun în textul-țintă (cuvinte distincte, fără dublă numărare):
+    Senat -> extrasul din 2019: 2131 din 56944 (3.74%)
+      I-II                              :   5071 cuvinte, comune    562 ( 11.1%)
+      III Timișoara                     :    723 cuvinte, comune    139 ( 19.2%)
+      IV 21 dec.                        :   2654 cuvinte, comune    153 (  5.8%)
+      V 22 dec. dimineața               :   1047 cuvinte, comune     62 (  5.9%)
+      VI 12:06-16:00                    :   2522 cuvinte, comune    383 ( 15.2%)
+      VII orașe                         :   6643 cuvinte, comune    721 ( 10.9%)
+      VIII preluarea puterii            :    360 cuvinte, comune      0 (  0.0%)
+      IX inducerea în eroare            :  22899 cuvinte, comune     88 (  0.4%)
+      X URSS                            :    879 cuvinte, comune      0 (  0.0%)
+      XI filosovietism                  :    229 cuvinte, comune      0 (  0.0%)
+      XII rețineri                      :   1220 cuvinte, comune     23 (  1.9%)
+      XIII teroriști                    :    910 cuvinte, comune      0 (  0.0%)
+      probe, drept, dispozitiv          :  10945 cuvinte, comune      0 (  0.0%)
+      I–VII: 2020 din 18660 (10.8%), adică 94.8% din textul comun | restul actului: 111 din 38284 (0.3%)
+  În Raportul Senatului, pasajele comune cu SRI ocupă 1173 din 317719 de cuvinte (0.37%)
+      part1                             :  10200 cuvinte, comune     81 (  0.8%)
+      part8-extern                      :  39613 cuvinte, comune   1092 (  2.8%)
+  Pasajele comune Senat–extras, regăsite în 2022:
+    citat_senat      :  0 din  6 fragmente,    0 din  149 cuvinte
+    document_tert    : 14 din 20 fragmente,  568 din  722 cuvinte
+    sinteza_parchet  :  1 din  1 fragmente,   23 din   23 cuvinte
+    proza_neatribuita: 61 din 64 fragmente, 1136 din 1237 cuvinte
+
+[HIP-027 · Senat–2022] Aceleași praguri:
+  7-grame unice: 1959 | pasaje: 121 | cuvinte (sumă pe perechi): 2854
+  În textul din 2022: 109 fragmente distincte, 2536 din 209726 cuvinte (1.21%)
+  În Raportul Senatului, pasajele comune cu Rechizitoriu 2022 ocupă 2657 din 317719 de cuvinte (0.84%)
+    Capitolele din 2022, partea comună cu Raportul Senatului:
+      I introducere                     :  13205 cuvinte, comune    149 (  1.1%)
+      II grupul Iliescu                 :   2892 cuvinte, comune      0 (  0.0%)
+      III Timișoara                     :   3838 cuvinte, comune    533 ( 13.9%)
+      IV 21 dec.                        :   5848 cuvinte, comune     45 (  0.8%)
+      V 22 dec. dimineața               :   3541 cuvinte, comune     62 (  1.8%)
+      VI 12:06-16:00                    :   3386 cuvinte, comune    408 ( 12.0%)
+      VII orașe                         :   7125 cuvinte, comune    743 ( 10.4%)
+      VIII preluarea puterii            :   5502 cuvinte, comune    193 (  3.5%)
+      IX inducerea în eroare            :   1185 cuvinte, comune      0 (  0.0%)
+      X faptele inculpaților            :  24171 cuvinte, comune    156 (  0.6%)
+      XI consecințe                     :  85234 cuvinte, comune     23 (  0.0%)
+      XII cauzalitate                   :   2597 cuvinte, comune      0 (  0.0%)
+      XIII mobil                        :   2776 cuvinte, comune     63 (  2.3%)
+      XIV alte elemente                 :  23930 cuvinte, comune     73 (  0.3%)
+      XV teroriști                      :   9725 cuvinte, comune     88 (  0.9%)
+      XVI-XXI probe, drept, dispozitiv  :  14521 cuvinte, comune      0 (  0.0%)
+      I–VII: 1940 din 39835 (4.9%), adică 76.5% din textul comun | restul actului: 596 din 169891 (0.4%)
+  SRI–2022: 7-grame unice 45 | pasaje 0 | cuvinte 0
+  Verificare: pozitii_text_comun.csv = text (602 rânduri).
+  Verificare: clasificare_pasaje_senat_rechizitoriu_2022.csv = text (109 fragmente). Categoriile sunt atribuite manual.
+    citat_senat      :   0 fragmente,    0 cuvinte
+    document_tert    :  43 fragmente, 1271 cuvinte
+    sinteza_parchet  :   6 fragmente,  111 cuvinte
+    proza_neatribuita:  60 fragmente, 1154 cuvinte
+    total            : 109 fragmente, 2536 cuvinte
+    Absente din volumul integral din 2019: 7 fragmente, 149 cuvinte; proză neatribuită: 0
+  Fragmente comune Senat–2022 din paragrafe în care Senatul trimite la Parchet: 6, 107 cuvinte (p. 63, p. 311, p. 311, p. 311, p. 311, p. 311)
+    din care proză neatribuită: 1 (p. 63, part7-national:L758-L758)
+  OFF-2022: „Comisia/Comisiei Senatoriale” = 6; „Sinteza aspectelor” = 5
+
+[HIP-027 · izvor comun] Trimiteri ale Raportului Senatului la materialele Parchetului:
+  „Sinteza procuraturii”: 15 (din care 10 în Partea VII) | „Raportul Procuraturii, pag.”: 4
+  Paginile „Sintezei” indicate în Partea VII, în ordinea secțiunilor: Alba-Iulia 218-219; Arad 209; Arad 76; Brăila 225; Constanţa 212; Craiova 196; Lugoj 65; Târgu-Mureş 91-92 şi 206; Târgovişte 240
+
+[HIP-027 · surse complementare] Pasaje de cel puțin 12 cuvinte, grafia î/â unificată:
+  CAAT-1991–SENAT-1994: 16 pasaje, 398 cuvinte; distincte în CAAT-1991: 398 din 3085 (12.9%) | part8-extern: 16, 398
+  SINT-1992–SENAT-1994: 48 pasaje, 1805 cuvinte; distincte în SINT-1992: 1819 din 12826 (14.2%) | opinii-separate: 38, 1505; part8-extern: 10, 300
+  SINT-1992–Sinteza: 8 pasaje, 121 cuvinte; distincte în SINT-1992: 122 din 12826 (1.0%) | p. 27: 1, 18; p. 28: 1, 12; p. 29: 1, 12; p. 30: 4, 61; p. 31: 1, 18
+  SINT-1992–OFF-2019-I: 9 pasaje, 144 cuvinte; distincte în SINT-1992: 145 din 12826 (1.1%) | p. 27: 2, 41; p. 28: 1, 12; p. 29: 1, 12; p. 30: 4, 61; p. 31: 1, 18
+  SINT-1992–OFF-2022: 1 pasaje, 23 cuvinte; distincte în SINT-1992: 23 din 12826 (0.2%) | p. 27: 1, 23
+  SINT-1992–CAAT-1991: 1 pasaje, 12 cuvinte; distincte în SINT-1992: 12 din 12826 (0.1%) | p. 35: 1, 12
+  SINT-1992–ORD-2015: 6 pasaje, 136 cuvinte; distincte în SINT-1992: 103 din 12826 (0.8%) | p. 34: 2, 57; p. 35: 4, 79
+  Sinteza–SENAT-1994: 13 pasaje, 215 cuvinte; distincte în Sinteza: 215 din 9605 (2.2%) | part7-national: 1, 13; opinii-separate: 12, 202
+  ORD-2010–SENAT-1994: 16 pasaje, 325 cuvinte; distincte în ORD-2010: 330 din 452521 (0.1%) | part1: 4, 88; opinii-separate: 7, 153; part4-bucuresti: 5, 84
+  ORD-2010–Sinteza: 26 pasaje, 520 cuvinte; distincte în ORD-2010: 523 din 452521 (0.1%) | ep. 18: 1, 16; ep. 41: 1, 13; ep. 55: 1, 22; ep. 67: 21, 434; ep. 87: 2, 35
+  Verificare: pozitii_text_comun_sinteza1992.csv = text (65 rânduri: CAAT-1991, OFF-2019-I, OFF-2022, ORD-2015, SENAT-1994 opinii-separate, SENAT-1994 part8-extern)
+
+==============================================================================
+CAPITOLUL 11: MENȚIUNILE CELOR 26 DE ACTORI (HIP-022)
+==============================================================================
+
+  Verificare: senat_1994 = numărătoarea din text
+  Verificare: rechizitoriu_2019 = numărătoarea din text
+  Verificare: rechizitoriu_2019_integral = numărătoarea din text
+  Verificare: rechizitoriu_2022 = numărătoarea din text
+  Grad de general urmat de semnul mascării, în extras: 85 ocurențe
+
+  Mențiuni pe actor (Senat | 2019 extras | 2019 integral | 2022):
+    Ion Iliescu                   :  107 ( 8.3%) |  132 (35.1%) |  344 (24.4%) |  353 (27.9%)
+    Gelu Voican Voiculescu        :   35 ( 2.7%) |   34 ( 9.0%) |   62 ( 4.4%) |  113 ( 8.9%)
+    gl. Iosif Rus                 :   16 ( 1.2%) |   25 ( 6.6%) |   61 ( 4.3%) |  106 ( 8.4%)
+    gl. Nicolae Militaru          :   60 ( 4.7%) |   38 (10.1%) |  178 (12.6%) |  125 ( 9.9%)
+    Emil (Cico) Dumitrescu        :    8 ( 0.6%) |   22 ( 5.9%) |   44 ( 3.1%) |   29 ( 2.3%)
+    gl. Nicolae Eftimescu         :   22 ( 1.7%) |   19 ( 5.1%) |   52 ( 3.7%) |   44 ( 3.5%)
+    Silviu Brucan                 :   31 ( 2.4%) |   19 ( 5.1%) |   58 ( 4.1%) |   26 ( 2.1%)
+    gl. Ion Hortopan              :   29 ( 2.3%) |   10 ( 2.7%) |   19 ( 1.3%) |   12 ( 0.9%)
+    gl. Victor Stănculescu        :   96 ( 7.5%) |    0 ( 0.0%) |  161 (11.4%) |  126 (10.0%)
+    gl. Vasile Milea              :  225 (17.5%) |   20 ( 5.3%) |   69 ( 4.9%) |   41 ( 3.2%)
+    gl. Iulian Vlad               :   77 ( 6.0%) |   16 ( 4.3%) |   41 ( 2.9%) |   39 ( 3.1%)
+    Tudor Postelnicu              :   40 ( 3.1%) |   15 ( 4.0%) |   25 ( 1.8%) |   27 ( 2.1%)
+    Petre Roman                   :   23 ( 1.8%) |   19 ( 5.1%) |   49 ( 3.5%) |   27 ( 2.1%)
+    gl. Ștefan Dinu               :    6 ( 0.5%) |    3 ( 0.8%) |    9 ( 0.6%) |    7 ( 0.6%)
+    gl. Mircea Mocanu             :    5 ( 0.4%) |    2 ( 0.5%) |   10 ( 0.7%) |    5 ( 0.4%)
+    gl. Ștefan Gușă               :  160 (12.5%) |    2 ( 0.5%) |   61 ( 4.3%) |   40 ( 3.2%)
+    gl. Mihai Chițac              :   30 ( 2.3%) |    0 ( 0.0%) |   16 ( 1.1%) |   15 ( 1.2%)
+    gl. Constantin Nuță           :   79 ( 6.2%) |    0 ( 0.0%) |    7 ( 0.5%) |    7 ( 0.6%)
+    Ion Coman                     :   60 ( 4.7%) |    0 ( 0.0%) |    6 ( 0.4%) |   11 ( 0.9%)
+    comandantul garnizoanei Sibiu :   34 ( 2.7%) |    0 ( 0.0%) |   12 ( 0.9%) |   19 ( 1.5%)
+    Emil Bobu                     :   36 ( 2.8%) |    0 ( 0.0%) |   16 ( 1.1%) |   17 ( 1.3%)
+    șeful de stat-major al USLA   :   23 ( 1.8%) |    0 ( 0.0%) |   58 ( 4.1%) |   44 ( 3.5%)
+    comandantul USLA              :   28 ( 2.2%) |    0 ( 0.0%) |   21 ( 1.5%) |   10 ( 0.8%)
+    gl. Ilie Ceaușescu            :   24 ( 1.9%) |    0 ( 0.0%) |    6 ( 0.4%) |    4 ( 0.3%)
+    Dumitru Mazilu                :   21 ( 1.6%) |    0 ( 0.0%) |   11 ( 0.8%) |    7 ( 0.6%)
+    gl. Gheorghe Voinea           :    8 ( 0.6%) |    0 ( 0.0%) |   13 ( 0.9%) |   10 ( 0.8%)
+  Ponderi:
+    Senat                       : total 1283 | inculpați 158 (12.3%) | inculpați, fără cei 7 mascați 17.5% | cei 7: 380 (29.6%) | actori fără mențiuni 0
+    2019, extras                : total  376 | inculpați 191 (50.8%) | inculpați, fără cei 7 mascați 51.1% | cei 7: 2 ( 0.5%) | actori fără mențiuni 11
+    2019, integral              : total 1409 | inculpați 467 (33.1%) | inculpați, fără cei 7 mascați 41.7% | cei 7: 290 (20.6%) | actori fără mențiuni 0
+    2022                        : total 1264 | inculpați 572 (45.3%) | inculpați, fără cei 7 mascați 55.0% | cei 7: 224 (17.7%) | actori fără mențiuni 0
+    2019, integral, în citate   : total  569 | inculpați 196 (34.4%) | inculpați, fără cei 7 mascați 42.8% | cei 7: 111 (19.5%) | actori fără mențiuni 2
+    2019, integral, text propriu: total  840 | inculpați 271 (32.3%) | inculpați, fără cei 7 mascați 41.0% | cei 7: 179 (21.3%) | actori fără mențiuni 0
+    2022, în citate             : total  414 | inculpați 153 (37.0%) | inculpați, fără cei 7 mascați 45.1% | cei 7: 75 (18.1%) | actori fără mențiuni 3
+    2022, text propriu          : total  850 | inculpați 419 (49.3%) | inculpați, fără cei 7 mascați 59.8% | cei 7: 149 (17.5%) | actori fără mențiuni 0
+    Ponderea inculpaților față de Senat: 2019, extras 4.12x | 2019, integral 2.69x | 2022 3.67x
+  Corelația de rang (Spearman):
+    Senat – 2019, extras: N=26 +0.089 | fără inculpați (N=23) +0.022 | fără cei 7 (N=19) +0.149
+    Senat – 2019, integral: N=26 +0.399 | fără inculpați (N=23) +0.366 | fără cei 7 (N=19) +0.262
+    Senat – 2022: N=26 +0.435 | fără inculpați (N=23) +0.449 | fără cei 7 (N=19) +0.317
+    2019, integral – 2022: N=26 +0.928 | fără inculpați (N=23) +0.905 | fără cei 7 (N=19) +0.910
+    2019, extras – 2019, integral: N=26 +0.671 | fără inculpați (N=23) +0.563 | fără cei 7 (N=19) +0.831
+    Senat – 2019, integral, text propriu: N=26 +0.438 | fără inculpați (N=23) +0.438 | fără cei 7 (N=19) +0.285
+    Senat – 2022, text propriu: N=26 +0.544 | fără inculpați (N=23) +0.630 | fără cei 7 (N=19) +0.433
+  (Nu se aplică un test de semnificație: mențiunile aceluiași text nu sunt independente.)
+  Cei 16 actori absenți din OFF-2006: Senat 768 | 2019, extras 175 | 2019, integral 692 | 2022 627

@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Testele de regresie ale studiului: verifică dacă o modificare a stricat ceva ce era stabilit.
+  python3 -B teste/ruleaza.py                 înaintea fiecărui commit
+  python3 -B teste/ruleaza.py --publicare     și înaintea publicării (adaugă site-ul și versiunile)
+  python3 -B teste/ruleaza.py --actualizeaza  acceptă noile rezultate și trimiteri ca referință; numai după verificare
+  --fara-externe   omite ceea ce cere textele nepublicate în repository (texte_externe/)
+Testele constată schimbarea, nu adevărul: o cifră greșită, dar neschimbată, trece."""
+import csv,difflib,re,subprocess,sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+R=Path(__file__).resolve().parent.parent; REF=R/'teste/referinta'; ARG=set(sys.argv[1:])
+LP='working-paper/atlas-decembrie-1989-working-paper-v3.md'; T=(R/LP).read_text(encoding='utf8')
+CORP,ERATA=T.split('\n## Anexa D',1); EXT=(R/'texte_externe').exists()
+nr=lambda x,z:f'{x:.{z}f}'.replace('.',',')
+def citeste(f):
+    with open(R/f,encoding='utf8') as h: return list(csv.DictReader(h))
+def git(*a): return subprocess.run(['git','-C',str(R),*a],capture_output=True,text=True)
+def ruleaza(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s)],capture_output=True,text=True)
+REZ=['analyze_macro_hypotheses.py','exemple_metodologie.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
+with ThreadPoolExecutor(5) as ex: IES=dict(ex.map(ruleaza,REZ+AUD))
+TESTE=[]
+ISTORIC=re.compile(r'în loc de|publicate în v|[Vv]ersiun')   # rândurile din fișe care citează valoarea veche ca atare
+def test(nume,grup='baza'): return lambda f:TESTE.append((nume,grup,f)) or f
+def capitole():
+    return {int(m[1]):m[0] for m in re.finditer(r'^## (\d+)\. .*?(?=^## |\Z)',CORP,re.M|re.S)}
+
+@test('Rezultatele scripturilor sunt cele de referință')
+def _():
+    e=[]
+    for s in REZ:
+        if s=='analyze_pillar2_pillar3.py' and not EXT:
+            if '--fara-externe' not in ARG: e.append(s+': lipsește texte_externe/ (vezi texte/README.md) sau rulați cu --fara-externe')
+            continue
+        p=REF/(s[:-3]+'.txt'); o=IES[s]
+        if o.returncode: e.append(f'{s}: ieșire {o.returncode}: {o.stderr.strip()[-200:]}'); continue
+        if '--actualizeaza' in ARG: p.write_text(o.stdout,encoding='utf8')
+        d=[l for l in difflib.unified_diff((p.read_text(encoding='utf8') if p.exists() else '').split('\n'),o.stdout.split('\n'),lineterm='',n=0) if l[:1] in '+-' and l[:3] not in('+++','---')]
+        e+=[f'{s}: {l[:170]}' for l in d[:8]]
+    return e
+@test('Citatele se află în surse, la locul indicat')
+def _():
+    e=[f'{s}: '+' '.join(IES[s].stdout.split('\n')[-3:])[:300] for s in AUD if IES[s].returncode]
+    if not EXT and '--fara-externe' not in ARG: e.append('texte_externe/ lipsește: o parte dintre citate nu a fost verificată')
+    return e
+@test('Cifrele din text se regăsesc în date')
+def _():
+    C=Counter()
+    for r in citeste('date/decese_ordonanta_2015_agregat.csv'):
+        if r['zona']=='București': C[r['imprejurare']]+=int(r['decese'])
+    n=sum(C.values()); fp,fm,an=(C[k] for k in('foc_propriu_documentat','foc_militar_asupra_civililor','autor_neidentificat'))
+    J=[r for r in citeste('date/dataset_42_judete_1989.csv')]; P=[r for r in J if not r['judet'].startswith(('Bucure','Ilfov'))]
+    m=sum(int(r['morti_post22_dec']) for r in P); g=sum(int(r['morti_post22_dec']) for r in P if r['nod_militar_major']=='1')
+    K=citeste('date/teste_v4/t3_coduri.csv'); a=[r['cod_1'] for r in K]; b=[r['cod_2'] for r in K]; ac=sum(x==y for x,y in zip(a,b)); pe=sum(a.count(c)*b.count(c) for c in set(a)|set(b))/len(K)**2
+    A={f'Dintre cele {n} de decese din București':'totalul deceselor din București',f'{fp} ({nr(100*fp/n,1)}%) pot fi atribuite focului între unități proprii':'focul propriu',
+       f'{fm} ({nr(100*fm/n,1)}%), focului militarilor':'focul asupra civililor',f'pentru {an} ({nr(100*an/n,1)}%)':'decesele fără autor',
+       f'{nr(100*g/m,1)}% ({g} din {m})':'ponderea garnizoanelor',f'coincid în {ac} de cazuri (kappa Cohen {nr((ac/len(K)-pe)/(1-pe),3)}':'acordul T3',
+       f"{sum(int(r['morti_post22_dec']) for r in J)} de morți":'totalul din setul de date'}
+    return [f'{v}: textul nu conține „{k}”, valoarea calculată din date' for k,v in A.items() if k not in CORP]
+@test('Afirmațiile retrase nu reapar')
+def _():
+    e=[]; F={LP:CORP,**{str(p.relative_to(R)):p.read_text(encoding='utf8') for p in (R/'ipoteze').glob('*.md')}}; V={}
+    for r in citeste('teste/afirmatii_retrase.csv'):
+        t=re.compile(r['tipar'])
+        e+=[f"{r['id']} în {f}: „{x[0][:80]}” ({r['motiv']})" for f,s in F.items() for x in t.finditer(s) if f==LP or not ISTORIC.search(s[s.rfind('\n',0,x.start())+1:(s+'\n').find('\n',x.end())])]
+        v=r['versiune']
+        if v not in V: V[v]=git('show',f'{v}:{LP}').stdout
+        if not V[v]: e.append(f"{r['id']}: versiunea {v} nu este disponibilă (git fetch --tags)")
+        elif not t.search(V[v]): e.append(f"{r['id']}: tiparul nu se găsește nici în {v}, deci testul nu ar prinde eroarea")
+    return e
+@test('Fiecare ipoteză are tipul probei, verdict și criteriu de infirmare')
+def _():
+    e=[]; H=[[c.strip() for c in l.strip('|').split('|')] for l in CORP.split('\n') if re.match(r'\| \*\*[IVX]+(\.[ab])?\*\* \|',l)][:11]; C=capitole()
+    if len(H)<11: e.append(f'tabelul din capitolul 1 are {len(H)} ipoteze, nu 11')
+    for h in H:
+        if len(h)!=5: e.append(f'{h[0]}: {len(h)} coloane, nu 5'); continue
+        if not h[2].startswith(('Statistică','Deterministă','Documentară','Descriptivă')): e.append(f'{h[0]}: tip de probă necunoscut „{h[2]}”')
+        c=C.get(int(h[4].split(',')[0]),''); v=re.findall(r'> \*\*Verdict:\*\* (.+)',c); q=h[3].split(';')[0].split(' în ')[0].split(' ca ')[0].split(' pe ')[0].strip('. ')
+        if not any(x.startswith(q) for x in v): e.append(f'{h[0]}: verdictul din tabel („{q}”) nu este cel din capitolul {h[4]}')
+        if 'poate fi infirmat' not in c: e.append(f'{h[0]}: capitolul {h[4]} nu arată cum poate fi infirmată')
+    return e
+@test('Verdictele din fișe sunt cele din lucrare')
+def _():
+    V={v.strip().rstrip('.') for v in re.findall(r'> \*\*Verdict:\*\* (.+)',CORP)}; e=[]
+    for p in sorted((R/'ipoteze').glob('*.md')):
+        m=re.search(r'^verdict: "(.+)"',p.read_text(encoding='utf8'),re.M)
+        if m and m[1].rstrip('.') not in V: e.append(f'{p.name[:7]}: „{m[1][:110]}”')
+    return e
+@test('Trimiterile interne există')
+def _():
+    A=set(re.findall(r'^### A\.(\d+)',CORP,re.M)); C=capitole()
+    e=[f'Anexa A.{x} nu există' for x in sorted(set(re.findall(r'Anexa A\.(\d+)',CORP))-A)]+[f'capitolul {x} nu există' for x in sorted({int(x) for x in re.findall(r'\bcapitolul (\d+)',CORP)}-set(C))]
+    return e+[f'fișierul {f} nu există' for f in sorted(set(re.findall(r'`((?:date|scripturi|teste)/[\w./-]+\.\w+)`',CORP))) if not (R/f).exists()]
+@test('Procedeele folosite sunt descrise în metodologie')
+def _():
+    M=capitole()[15]; P=(R/'date/protocol_teste_v4.md').read_text(encoding='utf8')
+    e=[f'testul {t} din protocol lipsește din capitolul 15' for t in re.findall(r'^## (T\d\w?)\. ',P,re.M) if f'| {t} |' not in M]
+    e+=[f'scriptul {p.name} lipsește din capitolul 15' for p in sorted((R/'scripturi').glob('*.py')) if p.name not in M]
+    return e+(['codificatorii sunt modele de limbaj; nu se numesc „independenți”'] if re.search(r'codificator\w* independen',CORP) else [])
+@test('Protocolul și bilanțul preced codurile')
+def _():
+    def primul(f): return git('log','--diff-filter=A','--format=%H','--',f).stdout.split()[-1:]
+    e=[]
+    for a,b in(('date/protocol_teste_v4.md','date/teste_v4/t3_coduri.csv'),('scripturi/teste_v4.py','date/teste_v4/t3_coduri.csv'),('date/teste_v4/t1_bilant.csv','date/teste_v4/t1_coduri.csv'),('date/protocol_teste_v4.md','date/teste_v4/t2_episoade.csv')):
+        x,y=primul(a),primul(b)
+        if y and (not x or x==y or git('merge-base','--is-ancestor',x[0],y[0]).returncode): e.append(f'{b} nu are înaintea lui {a}')
+    return e
+@test('Nicio trimitere la surse nu a dispărut neobservată')
+def _():
+    p=REF/'trimiteri.txt'; N=Counter(re.findall(r'(?:OFF|ORD|SINT|STEN|MI|CAAT|DOS|PRM)-\d{4}[\w-]*,? (?:p|ep)\. \d+|OFF-\d{4} L\d+|Partea [IVX]+, L\d+|Vol\. \d+, L\d+',CORP))
+    if '--actualizeaza' in ARG: p.write_text('\n'.join(f'{k}\t{v}' for k,v in sorted(N.items()))+'\n',encoding='utf8')
+    V=dict(l.split('\t') for l in p.read_text(encoding='utf8').split('\n') if l) if p.exists() else {}
+    x=[k for k in V if k not in N]; return ([f'{len(x)} trimiteri au dispărut: '+'; '.join(x[:12])] if x else []) if V else ['lipsește referința; rulați o dată cu --actualizeaza']
+@test('Site-ul și versiunile corespund lucrării','publicare')
+def _():
+    e=[]; S={p.name:re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',p.read_text(encoding='utf8'))) for p in R.glob('*.html')}; tot=' '.join(S.values())
+    e+=[f"{r['id']} în {f}: {r['motiv']}" for r in citeste('teste/afirmatii_retrase.csv') for f,s in S.items() if re.search(r['tipar'],s) and f!='metodologie.html']
+    e+=[f'verdict absent de pe site: „{v[:90]}”' for v in re.findall(r'> \*\*Verdict:\*\* (.+)',CORP) if re.sub(r'[*`]','',v).strip()[:60] not in tot]
+    v=re.search(r'Working Paper v([\d.]+)',(R/'README.md').read_text(encoding='utf8')); z=re.search(r'"version": *"v?([\d.]+)"',(R/'.zenodo.json').read_text(encoding='utf8')); u=re.findall(r'\| În v([\d.]+) \|',ERATA)[-1:]
+    x={'README':v and v[1],'.zenodo.json':z and z[1],'Anexa D':u and u[0]}
+    return e+([f'versiuni diferite: {x}'] if len({str(k).removesuffix('.0') for k in x.values()})>1 else [])
+
+if __name__=='__main__':
+    rau=0
+    for n,g,f in TESTE:
+        if g=='publicare' and '--publicare' not in ARG: continue
+        e=f(); rau+=bool(e); print(('[EROARE] ' if e else '[OK]     ')+n); [print('           -',x) for x in e[:15]]
+    print(f'\n{"Toate testele au trecut." if not rau else str(rau)+" teste nu au trecut."}'); sys.exit(rau>0)
