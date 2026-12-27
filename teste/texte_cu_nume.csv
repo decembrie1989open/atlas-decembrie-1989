@@ -1,8 +1,8 @@
-fisier,nume_admise,motiv
-texte/DOS-1999-csj-sentinta9-timisoara.txt,1,"document oficial, publicat integral înainte de v4.0"
-texte/OFF-1994-comisia-senatoriala-opinii-separate.txt,3,"document oficial, publicat integral înainte de v4.0"
-texte/OFF-1994-comisia-senatoriala-part3-timisoara.txt,2,"document oficial, publicat integral înainte de v4.0"
-texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt,2,"document oficial, publicat integral înainte de v4.0"
-texte/OFF-1994-comisia-senatoriala-part5-cluj.txt,1,"document oficial, publicat integral înainte de v4.0"
-texte/OFF-1994-comisia-senatoriala-part8-extern.txt,8,"document oficial, publicat integral înainte de v4.0"
-texte/PRM-1989-sri-fond-11408-vol3.txt,1,"document oficial, publicat integral înainte de v4.0"
+fisier,sha256,motiv
+texte/DOS-1999-csj-sentinta9-timisoara.txt,a4fad3d631c2a222b6991eff0fca008a8c093afb43d3d5ab907aefa85de1045d,"document oficial, publicat integral înainte de v4.0"
+texte/OFF-1994-comisia-senatoriala-opinii-separate.txt,6b37aeb8d7b80d44dc20e3a3c10ac801a6d7b0766e5e35220e491c117cda0c52,"document oficial, publicat integral înainte de v4.0"
+texte/OFF-1994-comisia-senatoriala-part3-timisoara.txt,52b8af3f9a1d84cee7a8d1d144f6a513e92a29f4d1055052d39ba2ce67dcd3cd,"document oficial, publicat integral înainte de v4.0"
+texte/OFF-1994-comisia-senatoriala-part4-bucuresti.txt,73ead836abcd3e91c0687f53d8bfb10e42240efcfe01b718561eee8a2fa44ad1,"document oficial, publicat integral înainte de v4.0"
+texte/OFF-1994-comisia-senatoriala-part5-cluj.txt,e6a48ed6dc010a775cdbf596ae7c498531053b431c135faaa65b8ebccd556a7e,"document oficial, publicat integral înainte de v4.0"
+texte/OFF-1994-comisia-senatoriala-part8-extern.txt,164e0c0b8f084457bd5e58e8c6a0bd249acd35ad0c06ef2a19d6881af2dd3c5e,"document oficial, publicat integral înainte de v4.0"
+texte/PRM-1989-sri-fond-11408-vol3.txt,13f5766510768914e92abc6ad0f2a1e7e1b670b2ac9e5921a979d3930318b3e6,"document oficial, publicat integral înainte de v4.0"

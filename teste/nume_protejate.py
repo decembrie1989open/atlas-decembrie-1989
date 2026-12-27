@@ -5,7 +5,7 @@
 import csv,hashlib,html,re,subprocess,sys,unicodedata
 from pathlib import Path
 R=Path(__file__).resolve().parent.parent
-BINAR={'.png','.jpg','.jpeg','.webp','.ico','.woff','.woff2'}   # fără text de verificat; se verifică numai numele fișierului
+BINAR={'.png':b'\x89PNG','.jpg':b'\xff\xd8\xff','.jpeg':b'\xff\xd8\xff','.webp':b'RIFF','.ico':b'\0\0\1\0','.woff':b'wOFF','.woff2':b'wOF2'}
 def lista():
     p=R.parent/'handoff-v3.3/nume-protejate.txt'
     return [l for l in p.read_text(encoding='utf8').split('\n') if l.strip()] if p.exists() else None
@@ -20,28 +20,36 @@ class Cautare:
         # și textul brut (atribute, comentarii), și cel fără marcaje (nume despărțite de etichete)
         return sorted({i for t in {text,re.sub(r'<[^>]*>',' ',text)} for w in [cuvinte(t)] for k,a in enumerate(w) for c,i in s.d.get(a,()) if tuple(w[k:k+len(c)])==c})
 def text(nume,octeti):
+    brut=octeti.decode('utf8','replace')+' \n '+octeti.decode('latin-1')   # metadatele imaginilor și ale PDF-urilor
     x=Path(nume).suffix.lower()
-    if x in BINAR: return ''
-    if x=='.pdf':
-        r=subprocess.run(['pdftotext','-','-'],input=octeti,capture_output=True)
-        if r.returncode: raise ValueError('PDF care nu poate fi citit')
-        return r.stdout.decode('utf8')
+    if octeti[:5]==b'%PDF-' or x=='.pdf':
+        for p in(['pdftotext','-','-'],['pdfinfo','-']):
+            r=subprocess.run(p,input=octeti,capture_output=True)
+            if r.returncode: raise ValueError('PDF care nu poate fi citit')
+            brut+=' \n '+r.stdout.decode('utf8','replace')
+        return brut
+    if x in BINAR:
+        if not octeti.startswith(BINAR[x]): raise ValueError('conținutul nu corespunde extensiei')
+        return brut
     return octeti.decode('utf8')
-def admise(): return {r['fisier']:int(r['nume_admise']) for r in csv.DictReader(open(R/'teste/texte_cu_nume.csv',encoding='utf8'))}
+def admise(): return {r['fisier']:r['sha256'] for r in csv.DictReader(open(R/'teste/texte_cu_nume.csv',encoding='utf8'))}
 def verifica(c,nume,octeti,A,unde=''):
+    # excepția este legată de conținutul exact: orice modificare a unui document declarat îl aduce din nou la verificare
+    if A.get(nume)==hashlib.sha256(octeti).hexdigest(): return []
     try: g=c(nume+' \n '+text(nume,octeti))
-    except (ValueError,OSError) as x: return [f'{unde}{nume}: nu poate fi verificat ({type(x).__name__})']
-    return [] if len(g)==A.get(nume,0) else [f'{unde}un nume din lista protejată (rândul {i}), în fișierul nr. {hash_scurt(nume)}' if c(nume) else f'{unde}{nume}: un nume din lista protejată (rândul {i})' for i in g] or [f'{unde}{nume}: {A[nume]} nume declarate, niciunul găsit']
+    except (ValueError,OSError) as x: return [f'{unde}{hash_scurt(nume) if c(nume) else nume}: nu poate fi verificat ({x if type(x) is ValueError else type(x).__name__})']
+    n=f'fișierul cu codul {hash_scurt(nume)}' if c(nume) else nume
+    return [f'{unde}{n}: un nume din lista protejată (rândul {i})' for i in g]
 def hash_scurt(x): return hashlib.sha256(x.encode()).hexdigest()[:8]
 def director(c):
-    # documentele oficiale deja publicate conțin nume; numărul lor este declarat, iar orice nume în plus este semnalat
+    # documentele oficiale deja publicate conțin nume; ele sunt declarate prin suma de control
     A=admise(); F=[(str(f.relative_to(R)),f) for f in sorted(R.rglob('*')) if f.is_file()]
     return [x for q,f in F if q.split('/')[0] not in('.git','texte_externe') and '__pycache__' not in q for x in verifica(c,q,f.read_bytes(),A)]
 def git(*a): return subprocess.run(['git',*a],capture_output=True,check=True).stdout
 def commituri(c,arg):
     e=[]; A=admise(); vazut=set()
     for h in git('rev-list',*arg).decode().split():
-        u=f'commitul {h[:8]}: '; e+=[f'{u}un nume din lista protejată în mesaj sau la autor (rândul {i})' for i in c(git('show','-s','--format=%an%n%cn%n%B',h).decode('utf8','replace'))]
+        u=f'commitul {h[:8]}: '; e+=[f'{u}un nume din lista protejată în mesaj sau la autor (rândul {i})' for i in c(git('cat-file','commit',h).decode('utf8','replace'))]
         # fiecare fișier adăugat sau modificat, întreg, așa cum era în acel commit
         P=git('diff-tree','-r','-m','--root','-z','--no-commit-id','--no-renames','--diff-filter=d',h).decode('utf8','surrogateescape').split('\0')
         for meta,q in zip(P[::2],P[1::2]):
