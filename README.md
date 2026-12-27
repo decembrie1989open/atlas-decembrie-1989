@@ -165,6 +165,7 @@ python3 scripturi/exemple_metodologie.py
 # Testele T1–T3 și experimentele E1–E4
 python3 scripturi/teste_v4.py date/teste_v4
 python3 scripturi/experimente_v4.py
+python3 scripturi/extrage_fragmente.py
 
 # Citatele din fișele de ipoteză și din extrase
 python3 scripturi/audit_corpus.py
@@ -202,6 +203,7 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `figuri/` | Cele 14 planșe (PNG, 300 DPI) și, în `figuri/scheme/`, imaginile celor 12 figuri explicative (M1–M5, G1–G4, C1–C3), care pe site și în PDF sunt text |
 | `ipoteze/` | Cele 18 fișe de lucru, fiecare cu ipoteza de care aparține, verdictul și ancorele către surse |
 | `date/` | Datele pe județe și pe obiectivele din București, populația urbană din 1992, decesele de la Timișoara după 22 decembrie, totalurile din ordonanța din 2015, clasificarea pasajelor comune Raportului Senatului și rechizitoriilor, mențiunile actorilor, lista textelor între ghilimele care nu sunt citate din surse, codurile și răspunsurile din testele T1–T3 și din experimentele E1–E4, cu protocoalele lor, geometria hărții, atribuirea surselor. `DICTIONAR.md` explică fiecare coloană și fiecare cod |
+| `texte_mascate/` | Textele fără nume folosite la codificare: 18 pachete și cele 229 de fragmente ale experimentelor E1–E4 |
 | `scripturi/` | Scripturile de analiză și audit și cele care generează planșele, figurile explicative și textul site-ului |
 | `teste/` | Testele de regresie, rezultatele de referință și lista afirmațiilor retrase |
 | `extractii/` | Extrase verbatim din surse |

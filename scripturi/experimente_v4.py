@@ -7,7 +7,7 @@ Folosire: python3 -B scripturi/experimente_v4.py [DIR]   (implicit date/experime
   strat.csv     : id,strat                            (explicit / ambiguu / fara)
   fragmente_agregat.csv : oras,conditie,sursa,paragrafe_eligibile,fragmente,cuvinte_medii
   Codificatorii umani, dacă există, apar în e2.csv cu numele „om-…”, varianta „fara”.
-  Bilanțurile și codurile T1 se citesc din date/teste_v4/. Fișierele nu conțin textul fragmentelor.
+  Bilanțurile și codurile T1 se citesc din date/teste_v4/. Textul fragmentelor se află în texte_mascate/fragmente.csv.
   python3 -B scripturi/experimente_v4.py --proba   verifică analiza pe date fictive"""
 import csv,os,random,statistics as st,sys,tempfile
 from collections import defaultdict

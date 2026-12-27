@@ -19,7 +19,7 @@ def citeste(f):
     with open(R/f,encoding='utf8') as h: return list(csv.DictReader(h))
 def git(*a): return subprocess.run(['git','-C',str(R),*a],capture_output=True,text=True)
 def ruleaza(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s),*(['date/teste_v4'] if s=='teste_v4.py' else [])],cwd=R,capture_output=True,text=True)
-REZ=['teste_v4.py','experimente_v4.py','analyze_macro_hypotheses.py','exemple_metodologie.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
+REZ=['teste_v4.py','extrage_fragmente.py','experimente_v4.py','analyze_macro_hypotheses.py','exemple_metodologie.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
 CONTROL=[p.name for p in sorted((R/'scripturi').glob('*.py')) if "'--proba'" in p.read_text(encoding='utf8')]
 def proba(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s),'--proba'],cwd=R,capture_output=True,text=True)
 LENTE=['analyze_pillar2_pillar3.py','experimente_v4.py','analyze_macro_hypotheses.py']; ordine=lambda L:sorted(L,key=lambda s:LENTE.index(s) if s in LENTE else 9)
@@ -146,9 +146,17 @@ def _():
     unic('teste_v4/t2_episoade.csv','id'); camp('teste_v4/t2_episoade.csv',din('da','nu','NC'),'verificare_a','verificare_b','alarma'); camp('teste_v4/t2_episoade.csv',din('da','nu'),'foc','discutabil','scurt','indiciu')
     unic('teste_v4/t3_coduri.csv','caz'); camp('decese_ordonanta_2015_agregat.csv',intreg,'decese'); unic('decese_timisoara_post22.csv','id')
     return e
+@test('Fragmentele publicate sunt cele codificate')
+def _():
+    D={r['id']:r for r in citeste('texte_mascate/fragmente.csv')}; e=[]
+    for f in('strat','e1','e2'):
+        L=citeste(f'date/experimente_v4/{f}.csv'); e+=[f'{f}.csv: {len(set(D)^{r["id"] for r in L})} coduri fără pereche în fragmente.csv'] if set(D)!={r['id'] for r in L} else []
+        e+=[f'{f}.csv, {r["id"]}: alt oraș sau altă condiție decât în fragmente.csv' for r in L if 'oras' in r and r['id'] in D and (r['oras'],r['conditie'])!=(D[r['id']]['oras'],D[r['id']]['conditie'])][:5]
+    q=re.search(r'arăta astfel:\n\n> (.+)',CORP); n=lambda s:re.sub(r'\W+',' ',s)
+    return e+([] if q and any(n(q[1])==n(r['text']) for r in D.values()) else ['exemplul din capitolul 5 nu este un fragment publicat'])
 @test('Dicționarul explică fiecare fișier, coloană și cod din date')
 def _():
-    e=[]; S={m[1]:m[2] for m in re.finditer(r'^### `([^`]+)`\n(.*?)(?=^##|\Z)',(R/'date/DICTIONAR.md').read_text(encoding='utf8'),re.M|re.S)}; F={str(p.relative_to(R/'date')) for p in (R/'date').rglob('*.csv')}
+    e=[]; S={m[1]:m[2] for m in re.finditer(r'^### `([^`]+)`\n(.*?)(?=^##|\Z)',(R/'date/DICTIONAR.md').read_text(encoding='utf8'),re.M|re.S)}; F={str(p.relative_to(R/'date')) for p in (R/'date').rglob('*.csv')}|{f'../texte_mascate/{p.name}' for p in (R/'texte_mascate').glob('*.csv')}
     e+=[f'{f}: lipsește din dicționar' for f in sorted(F-set(S))]+[f'{f}: este în dicționar, dar nu în date' for f in sorted(set(S)-F)]
     for f in sorted(F&set(S)):
         with open(R/'date'/f,encoding='utf8') as h: L=list(csv.reader(h))

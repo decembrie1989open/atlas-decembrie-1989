@@ -52,7 +52,7 @@ Acest depozit conține patru categorii de materiale, cu regimuri juridice diferi
 
 3. TEXTE-SURSĂ — NU sunt acoperite de licențele de la pct. 1–2
 
-   Se aplică: `texte/*.txt`.
+   Se aplică: `texte/*.txt` și `texte_mascate/`.
 
    Cele 33 de fișiere `.txt` din `texte/` sunt incluse exclusiv pentru verificarea
    reproductibilă a citatelor. Regimul lor diferă după categorie (detalii complete,
@@ -82,6 +82,10 @@ Acest depozit conține patru categorii de materiale, cu regimuri juridice diferi
    (2006), trei traduceri CSM/IER ale unor hotărâri CEDO (republicare permisă
    exclusiv prin HUDOC) și transcrierea teleconferinței din 17 dec. 1989 (blogul
    Marius Mioc). Procedura de descărcare locală este descrisă în `texte/README.md`.
+
+   Pachetele și fragmentele din `texte_mascate/` sunt extrase din Raportul Comisiei
+   Senatoriale (lit. b) și din volumele SRI (lit. a), cu numele înlocuite prin etichete.
+   Ele păstrează regimul documentului din care provin.
 
    Dacă sunteți titularul unor drepturi asupra vreunui fișier și considerați că
    includerea lui nu este permisă, scrieți la decembrie1989.open@gmail.com;

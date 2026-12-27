@@ -83,6 +83,12 @@ Kappa Cohen și alfa Krippendorff ordinal între `fara` și `fara_2`, între cel
 - **Oprirea** depinde numai de limitele de utilizare, nu de rezultate. Testele se calculează după ce fiecare lot are un răspuns acceptat sau a epuizat cele trei încercări; dacă rularea nu se încheie, se raportează ca incompletă, fără teste.
 - **Consecința alegerii:** o diferență față de Claude poate proveni și din capacitatea mai mică a modelului, nu numai din producătorul lui.
 
+**28 decembrie 2026, după rezultate.** Testele, pragurile, fragmentele și codurile nu se schimbă.
+
+- **Publicarea materialelor:** textele celor 229 de fragmente, pachetele mascate din care provin, instrucțiunile și programul de extragere nu fuseseră publicate odată cu rezultatele. Ele se află acum în `texte_mascate/`, `date/experimente_v4/instructiuni/` și `scripturi/extrage_fragmente.py`. Programul reface identic fragmentele și loturile trimise modelelor.
+- **Ce rămâne nepublicat:** lista înlocuirilor făcute la mascare, deoarece conține nume de persoane. Din cele 75.866 de cuvinte ale pachetelor, 897 (1,2%) nu se află la rândul indicat din sursă; ele provin din reformulări și din corectarea erorilor OCR.
+- **Codificatorii umani:** codurile modelelor sunt publice, alături de codul fiecărui fragment. Persoanele care vor codifica primesc fragmentele cu alte coduri și fără acces la aceste fișiere.
+
 ## Rezultate
 **27 decembrie 2026, Claude Opus 5.6.** 360 de loturi, toate acceptate la prima încercare; niciun cod lipsă. Datele: `date/experimente_v4/`; ieșirea completă: `teste/referinta/experimente_v4.txt`.
 

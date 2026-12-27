@@ -1,6 +1,6 @@
 # Dicționarul datelor
 
-Fișierul explică fiecare coloană din fișierele CSV ale acestui director: ce înseamnă și ce valori poate avea. Sursele datelor sunt descrise în `ATRIBUIRE_SI_SURSE.md`, iar regulile de codificare, în `protocol_teste_v4.md` și `protocol_experimente_v4.md`. Un test de regresie verifică, la fiecare modificare, dacă fiecare fișier și fiecare coloană sunt explicate, dacă numărul rândurilor este cel indicat și dacă în date apar numai valorile enumerate aici.
+Fișierul explică fiecare coloană din fișierele CSV ale acestui director și ale directorului `texte_mascate/`: ce înseamnă și ce valori poate avea. Sursele datelor sunt descrise în `ATRIBUIRE_SI_SURSE.md`, iar regulile de codificare, în `protocol_teste_v4.md` și `protocol_experimente_v4.md`. Un test de regresie verifică, la fiecare modificare, dacă fiecare fișier și fiecare coloană sunt explicate, dacă numărul rândurilor este cel indicat și dacă în date apar numai valorile enumerate aici.
 
 **Cum se citește.** Fiecare fișier este un tabel: primul rând cuprinde numele coloanelor, iar celelalte, câte un caz. Fișierele se deschid în orice program de calcul tabelar, cu separatorul virgulă și codarea UTF-8. *Codul* este categoria atribuită unui caz după o regulă scrisă, iar *codificatorul*, cel care o atribuie. `NC` înseamnă că textul nu permite un răspuns; nu este același lucru cu `0` sau `nu`.
 
@@ -150,7 +150,33 @@ Rânduri: 102. Un rând este o întâlnire între două forțe aflate de aceeaș
 
 ## Experimentele E1–E4
 
-Fragmentele din aceste fișiere sunt paragrafe mascate, fiecare legat de o singură condiție (`C1`, `C2` sau `C3`). Textele lor nu sunt publicate. Claude a primit toate cele 229 de fragmente, Gemini numai pe cele 205 din Raportul Senatului. Coloana `id` leagă fișierele între ele.
+Fragmentele din aceste fișiere sunt paragrafe mascate, fiecare legat de o singură condiție (`C1`, `C2` sau `C3`). Textele lor se află în `texte_mascate/fragmente.csv`, iar instrucțiunile primite de modele, în `experimente_v4/instructiuni/`. Claude a primit toate cele 229 de fragmente, Gemini numai pe cele 205 din Raportul Senatului. Coloana `id` leagă fișierele între ele.
+
+### `../texte_mascate/pachete.csv`
+Rânduri: 18. Un rând este un pachet: secțiunea despre un oraș din Raportul Senatului sau o notă a SRI, mascată pentru testul T1. Textele se află în `texte_mascate/pachete/`. Mascarea a înlocuit numele cu etichete și a scos mențiunile despre victime. Lista înlocuirilor conține nume de persoane și nu este publicată; oricine poate însă compara fiecare paragraf cu rândul indicat din `texte/`.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `cod` | codul pachetului și numele fișierului său | text |
+| `oras` | orașul | text |
+| `analiza` | locul în testul T1 | `principală` = secțiune din Raportul Senatului; `secundară` = notă a SRI |
+| `sursa` | fișierul din `texte/` din care provine | text |
+| `linii_sursa` | rândurile secțiunii în acel fișier | text |
+| `paragrafe` | numărul paragrafelor | număr întreg |
+| `cuvinte` | numărul cuvintelor | număr întreg |
+| `paragraf_linie` | rândul din sursă al fiecărui paragraf, de exemplu `§1=L868` | text |
+
+### `../texte_mascate/fragmente.csv`
+Rânduri: 229. Un rând este un fragment, așa cum l-au primit modelele. Extras din pachete de `scripturi/extrage_fragmente.py`, fără intervenție manuală. Textele sunt mascate, nu anonimizate: documentele din care provin sunt publice, iar persoanele pot fi regăsite în ele.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `id` | codul fragmentului | text |
+| `conditie` | condiția | `C1` = comandă unică; `C2` = civili neînarmați; `C3` = evidența cadrelor Securității |
+| `oras` | orașul | text |
+| `paragraf_sursa` | pachetul și paragraful din care provine | text |
+| `cuvinte` | lungimea, în cuvinte | număr întreg |
+| `text` | textul mascat | text |
 
 ### `experimente_v4/fragmente_agregat.csv`
 Rânduri: 54. Un rând este un oraș și o condiție. Date calculate la extragerea fragmentelor.

@@ -410,6 +410,7 @@ Calculul privind ordinea orașelor (capitolul 12) pornește de la numărul ordin
 | `analyze_pillar2_pillar3.py` | Compară textele, reface adunările din documentele oficiale, numără cuvintele și mențiunile actorilor, ordonează orele debutului și raportează muniția la numărul morților | Ipotezele III–X și Anexa A |
 | `exemple_metodologie.py` | Calculează exemplele din această secțiune | Capitolul 4 |
 | `teste_v4.py` | Calculează acordul între codificatori, corelația de rang pentru orașe și testul exact Fisher, după protocolul prealabil | Ipotezele I și III; Anexa A.5 |
+| `extrage_fragmente.py` | Extrage fragmentele experimentelor din textele mascate și compară textele mascate cu sursele | Capitolul 5 |
 | `experimente_v4.py` | Calculează recunoașterea orașelor de către modelul-codificator, influența informației primite asupra codului și testul pe orașe refăcut cu fragmente (`date/protocol_experimente_v4.md`) | Capitolul 5 |
 | `genereaza_actori.py` | Construiește pagina actorilor din tabelul relațiilor, fiecare cu sursa și tipul ei de probă; nu calculează un rezultat și nu este folosit ca probă pentru o ipoteză | Pagina actorilor |
 | `genereaza_site.py`, `legaturi.py` | Scriu textul lucrării în paginile site-ului și transformă trimiterile în linkuri; la fiecare modificare verifică dacă paginile sunt identice cu lucrarea și dacă niciun paragraf nu lipsește | Site-ul |
@@ -477,7 +478,7 @@ T3b este o corectură hotărâtă după rezultatul T3, nu un test. Dezacordurile
 
 ### Măsurarea efectului pe care îl are recunoașterea orașului
 
-Recunoașterea orașelor ridică două întrebări: cât de des recunoaște modelul un oraș dintr-un text mascat și dacă această cunoaștere îi modifică codurile. Ele au fost examinate prin patru experimente, numite E1–E4, după un protocol fixat înaintea rulării (`date/protocol_experimente_v4.md`). Din secțiunile Raportului și din două note ale SRI au fost extrase 229 de fragmente scurte, fiecare pentru o singură condiție și cel mult opt pentru un oraș și o condiție, fără nume, ore și mențiuni despre victime. Un fragment despre Arad (Raportul Senatului, Partea VII, L81) arăta astfel:
+Recunoașterea orașelor ridică două întrebări: cât de des recunoaște modelul un oraș dintr-un text mascat și dacă această cunoaștere îi modifică codurile. Ele au fost examinate prin patru experimente, numite E1–E4, după un protocol fixat înaintea rulării (`date/protocol_experimente_v4.md`). Din secțiunile Raportului și din două note ale SRI au fost extrase 229 de fragmente scurte, fiecare pentru o singură condiție și cel mult opt pentru un oraș și o condiție, fără nume, ore și mențiuni despre victime. Fragmentele, instrucțiunile și programul de extragere sunt publice (`date/DICTIONAR.md`). Un fragment despre Arad (Raportul Senatului, Partea VII, L81) arăta astfel:
 
 > Amplificându-se zvonurile potrivit cărora sediul urma să fie atacat, iar efectivul de militari pus la dispoziție era insuficient pentru apărarea clădirii (doar 14 militari), col. [OFIȚER] de la gărzi a dispus distribuirea de armament și muniție, din depozitul G.P. civililor aflați în sediu. Distribuția s-a făcut pe baza de tabel nominal.
 
@@ -573,9 +574,9 @@ Un test care nu eșuează niciodată nu dovedește nimic. De aceea, fiecare test
 
 ### Reproducere
 
-Reproducerea înseamnă refacerea rezultatelor de către altcineva, cu aceleași date și aceleași programe. Datele și programele sunt publice. `analyze_macro_hypotheses.py` reface testele pe județe, `analyze_pillar2_pillar3.py`, comparațiile de texte, bilanțurile și frecvențele, `teste_v4.py`, testele T1–T3, `experimente_v4.py`, experimentele E1–E4, iar `exemple_metodologie.py`, exemplele din capitolul 4. `audit_corpus.py` și `audit_citate.py` verifică citatele. Programele care folosesc surse nepublicate în repository, adică în directorul public al proiectului, cer descărcarea prealabilă a acestora în `texte_externe/`.
+Reproducerea înseamnă refacerea rezultatelor de către altcineva, cu aceleași date și aceleași programe. Datele și programele sunt publice. `analyze_macro_hypotheses.py` reface testele pe județe, `analyze_pillar2_pillar3.py`, comparațiile de texte, bilanțurile și frecvențele, `teste_v4.py`, testele T1–T3, `extrage_fragmente.py`, fragmentele date modelelor, `experimente_v4.py`, experimentele E1–E4, iar `exemple_metodologie.py`, exemplele din capitolul 4. `audit_corpus.py` și `audit_citate.py` verifică citatele. Programele care folosesc surse nepublicate în repository, adică în directorul public al proiectului, cer descărcarea prealabilă a acestora în `texte_externe/`.
 
-Codificările făcute de modelul de limbaj nu pot fi refăcute identic, deoarece răspunsurile lui variază de la o rulare la alta. Sunt publicate, de aceea, codurile obținute, iar calculele pornesc de la ele. Fișierul `date/DICTIONAR.md` explică fiecare coloană și fiecare cod din tabelele cu date și arată care dintre ele sunt preluate din surse, calculate sau codificate. Un test verifică dacă explicațiile corespund tabelelor.
+Codificările făcute de modelul de limbaj nu pot fi refăcute identic, deoarece răspunsurile lui variază de la o rulare la alta. Sunt publicate, de aceea, codurile obținute, iar calculele pornesc de la ele. Lista numelor înlocuite la mascarea textelor nu este publică, pentru protecția persoanelor; mascarea poate fi verificată prin comparația fiecărui paragraf cu sursa lui. Fișierul `date/DICTIONAR.md` explică fiecare coloană și fiecare cod din tabelele cu date și arată care dintre ele sunt preluate din surse, calculate sau codificate. Un test verifică dacă explicațiile corespund tabelelor.
 
 ### Statutul lucrării
 
