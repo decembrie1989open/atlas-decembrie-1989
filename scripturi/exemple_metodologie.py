@@ -161,9 +161,25 @@ def texte():
     print(f"  3! × 3! × 2! × 3! = {6 * 6 * 2 * 6}; 1 / 432 = {nr(1 / 432, 4)}")
 
 
+def acord():
+    print("\n[9] ACORDUL ÎNTRE CODIFICATORI ȘI TESTUL EXACT FISHER")
+    with open(RADACINA / "date" / "teste_v4" / "t3_coduri.csv", encoding="utf-8") as f:
+        r = [l.strip().split(",") for l in f][1:]
+    a, b, n = [x[1] for x in r], [x[2] for x in r], len(r)
+    po, pe = sum(x == y for x, y in zip(a, b)) / n, 0
+    for c in sorted(set(a) | set(b), key=lambda c: -a.count(c)):
+        q = a.count(c) * b.count(c) / n ** 2
+        pe += q
+        print(f"  {c:32s} {a.count(c):3d} {b.count(c):3d}   {nr(q, 3)}")
+    print(f"  Acord observat {nr(po, 3)}; așteptat {nr(pe, 3)}; kappa = {nr((po - pe) / (1 - pe), 3)}")
+    m = len(list(itertools.combinations(range(6), 3)))
+    print(f"  Fisher, șase întâlniri: 2 / {m} = {nr(2 / m)}")
+
+
 if __name__ == "__main__":
     d = citeste()
     print("EXEMPLELE DE CALCUL DIN CAPITOLUL 15")
     for f in (permutare, ranguri, corelatie, teste_multiple, populatie, variante, neconcludent):
         f(d)
     texte()
+    acord()

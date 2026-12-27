@@ -63,7 +63,7 @@ Pentru fiecare relație examinată statistic a fost ales un singur test principa
 | Frontiera cu URSS și morți | `0,0285` | `0,0856` | Nesemnificativ după corecție |
 | Distrugerea arhivelor și morți | `0,5672` | `0,5672` | Neconcludent |
 
-Ipotezele au fost formulate după explorarea acelorași date, astfel încât valorile `p` nu au caracterul confirmator al unui test stabilit anterior analizei. Procedura este descrisă în capitolul 15.
+Ipotezele au fost formulate după explorarea acelorași date, astfel încât valorile `p` nu au caracterul confirmator al unui test stabilit anterior analizei. Procedura este descrisă în capitolul 15, împreună cu testele T1–T3, stabilite printr-un protocol anterior codificării.
 
 ### Sursele și statutul lor procedural
 
@@ -842,6 +842,25 @@ Scriptul `audit_citate.py` controlează textele puse între ghilimele în lucrar
 
 Interpretarea, contextul omis, exactitatea transcrierii OCR și fidelitatea republicării Raportului Senatului față de original rămân în afara verificării. Nu sunt controlate parafrazele, cifrele preluate din surse fără ghilimele și textul planșelor. Comparația ignoră diacriticele, restituite în citatele din texte care nu le au. Pentru ancorele cu mai multe pasaje este căutat întregul interval dintre ele. O recitire independentă, în context, a tuturor ancorelor nu a fost efectuată. Piesele citate sub forma `Dosar` au fost reverificate numai după notele de lucru.
 
+### Protocolul prealabil și codificarea oarbă
+
+Unele ipoteze depind de încadrări făcute prin lectură: dacă o condiție locală era îndeplinită, dacă o verificare era posibilă, cine a tras. Până la versiunea 3.10, ele aparțineau unui singur autor, care cunoștea bilanțurile, astfel încât rezultatul putea influența codul. Versiunea 4.0 introduce trei măsuri de control.
+
+**Protocolul prealabil.** Cazurile incluse, regula de codificare, testul, pragurile și rezultatul care ar contrazice ipoteza au fost stabilite în scris înaintea codificării (`date/protocol_teste_v4.md`). Tot atunci a fost scris scriptul de calcul, verificat pe date fictive. Precizările și abaterile ulterioare sunt consemnate în același fișier, cu motivul lor. Protocolul nu a fost depus într-un registru public, iar la redactarea lui erau cunoscute bilanțurile și prima codificare. El limitează alegerile făcute după aflarea rezultatului, dar nu echivalează cu un test pe date noi.
+
+**Separarea rolurilor.** Pregătirea textelor, codificarea și comparația cu bilanțul sunt etape distincte. Pentru orașe și pentru întâlnirile dintre unități, codificatorii primesc, în ordine aleatorie, texte fără nume de locuri, persoane și unități și fără mențiuni despre victime sau deznodământ; ipoteza și prima codificare nu le sunt comunicate. Pentru decesele din București sunt ascunse numele și prima codificare. Bilanțul fiecărui oraș a fost fixat separat, înaintea codificării, după o regulă unică pentru sursele contradictorii.
+
+**Codificatorii.** Codificatorii sunt instanțe separate ale unui model de limbaj (Claude Opus 5.6), fără acces la redactarea lucrării și la răspunsurile celorlalte instanțe. Ei nu sunt evaluatori independenți în sensul obișnuit: fiind același model, pot repeta aceleași erori, iar texte despre decembrie 1989 pot face parte din datele lor de antrenare. Codificatorii orașelor indică, de aceea, ce orașe au recunoscut, iar calculul este refăcut fără ele. Procedura verifică aplicarea constantă a regulii și reduce influența bilanțului cunoscut; nu înlocuiește codificarea de către persoane.
+
+| Test | Ipoteza | Unitățile codificate | Codificatori | Măsura |
+|---|---|---|---|---|
+| T1 | I | Cele 16 orașe cu secțiune proprie în Raportul Senatului | Trei | Alfa Krippendorff; corelație de rang, cu test prin permutare |
+| T2 | III | Întâlnirile dintre forțe aflate de aceeași parte, cu sau fără foc | Doi | Kappa Cohen; testul exact Fisher |
+| T3 | I și III, cazul București | 72 dintre cele 362 de decese, alese aleatoriu | Unul, față de prima codificare | Kappa Cohen |
+| T3b | I și III, cazul București | Toate cele 362 de decese | Trei, fiecare cu altă parte a cazurilor | Verificarea fiecărei diferențe în ordonanță |
+
+T3b este o corectură hotărâtă după rezultatul T3, nu un test. Dezacordurile nu sunt îndreptate înaintea calculării acordului, iar rezultatele nefavorabile se raportează în aceleași condiții ca cele favorabile.
+
 ### Procedeele de calcul și scripturile
 
 Secțiunea explică procedeele folosite în lucrare pentru cititorii fără pregătire statistică. Fiecare procedeu este aplicat mai întâi pe un exemplu redus, care poate fi refăcut cu creionul pe hârtie, apoi este prezentat rezultatul din lucrare. Exemplele servesc numai explicației și nu constituie probe; cifrele lor sunt calculate de scriptul `exemple_metodologie.py`. Specificațiile tehnice se află în secțiunea următoare.
@@ -971,6 +990,27 @@ Ponderea variază între 88,1% și 93,6%, iar concluzia rămâne aceeași.
 
 *Rezultatul din lucrare.* Ponderea de 93,0% (347 din 373) arată unde s-au concentrat decesele, nu cine a tras într-un caz anume și nici dacă victima se afla în apropierea unei unități militare. Atribuirea unui rezultat de grup cazurilor individuale se numește *eroare ecologică*.
 
+**Acordul între codificatori (kappa și alfa).** Doi codificatori pot coincide și din întâmplare, mai ales când o categorie este mult mai frecventă decât celelalte. *Kappa Cohen* scade din acordul observat acordul așteptat din întâmplare. Valoarea 1 înseamnă acord complet, iar 0, un acord egal cu cel întâmplător.
+
+*Exemplu de calcul.* La reluarea celor 72 de decese din București, codurile coincid în 69 de cazuri, adică în proporție de 0,958. Ponderile categoriilor la cei doi codificatori:
+
+| Categoria | Prima codificare | A doua codificare | Coincidențe așteptate din întâmplare |
+|---|---:|---:|---:|
+| Autor neidentificat | 58 | 56 | (58 / 72) × (56 / 72) = 0,627 |
+| Foc asupra civililor | 7 | 8 | 0,011 |
+| Foc între unități proprii | 3 | 4 | 0,002 |
+| Persoană în uniforma gărzilor | 3 | 3 | 0,002 |
+| Manevrare imprudentă | 1 | 1 | 0,000 |
+| **Total** | **72** | **72** | **0,642** |
+
+Kappa este (0,958 − 0,642) / (1 − 0,642) = 0,884, calculat cu valorile nerotunjite.
+
+*Rezultatul din lucrare.* Valoarea depășește pragul de 0,60 fixat în protocol. Un acord ridicat nu exclude însă o eroare comună sau una sistematică: două dintre cele trei dezacorduri au arătat că prima codificare nu folosise frazele care introduc listele de victime (Anexa A.5). Pentru orașe este folosită *alfa Krippendorff*, care admite mai mult de doi codificatori, categorii ordonate și date lipsă; sub 0,667, condiția respectivă nu este interpretată.
+
+**Testul exact Fisher.** Pentru tabele cu puține cazuri, probabilitatea poate fi calculată exact, prin enumerarea tuturor repartizărilor posibile.
+
+*Exemplu de calcul.* Într-un caz fictiv, din șase întâlniri între unități, trei au avut un mijloc de verificare și nu s-au soldat cu foc, iar trei nu l-au avut și s-au soldat cu foc. Cele trei întâlniri cu foc pot fi alese din șase în 20 de moduri, dintre care două separă complet grupurile. Valoarea `p` este 2 / 20 = 0,10: nici separarea perfectă nu trece pragul de 0,05 când cazurile sunt atât de puține. Protocolul cere, de aceea, cel puțin zece episoade.
+
 **Compararea textelor.** Scriptul caută formulările comune unor documente provenite de la instituții diferite. Textele sunt transformate în șiruri de cuvinte, fără majuscule, diacritice și punctuație, iar șirurile sunt comparate în secvențe de câte șapte cuvinte.
 
 *Exemplu de calcul.* Rechizitoriul din 2019 menționează „misiunea ordonată de ministrul apărării de a ocupa un dispozitiv de blocare în sprijinul forţelor de ordine” (`OFF-2019 L754–755`), iar Raportul Senatului, „misiunea de a ocupa un dispozitiv de blocare în sprijinul forţelor de ordine” (Partea IV, L189). Partea comună are 12 cuvinte și conține 12 − 7 + 1 = 6 secvențe de câte șapte:
@@ -997,6 +1037,7 @@ Calculul privind ordinea orașelor (capitolul 10) pornește de la numărul ordin
 | `analyze_macro_hypotheses.py` | Citește setul de date județean și populația urbană; calculează mediile, rangurile, corelațiile, valorile `p`, corecția Holm și variantele de codificare | Ipoteza II și testele din capitolele 1, 3 și 4 |
 | `analyze_pillar2_pillar3.py` | Compară textele, reface adunările din documentele oficiale, numără cuvintele și mențiunile actorilor, ordonează orele debutului și raportează muniția la numărul morților | Ipotezele III–X și Anexa A |
 | `exemple_metodologie.py` | Calculează exemplele din această secțiune | Capitolul 15 |
+| `teste_v4.py` | Calculează acordul între codificatori, corelația de rang pentru orașe și testul exact Fisher, după protocolul prealabil | Ipotezele I și III; Anexa A.5 |
 | `audit_corpus.py` | Caută în surse pasajele citate în fișele de ipoteză și în extrase | Fișele de ipoteză |
 | `audit_citate.py` | Caută în surse textele puse între ghilimele | Lucrarea și site-ul |
 | `extrage_rechizitoriu_2019.py` | Extrage textul rechizitoriului din 2019 din fișierul PDF difuzat de presă | Ipotezele VII și VIII |
@@ -1021,21 +1062,21 @@ Asocierea cu garnizoanele rămâne stabilă în cinci variante de robustețe, in
 
 Corecția Holm–Bonferroni (Holm 1979) pentru cele șapte teste principale este prezentată în capitolul 1; testele secundare nu sunt corectate. Patru verificări adăugate în v3.8 se află în afara acestei familii. Controlul prin populația urbană calculează corelația parțială de rang și permută statutul de garnizoană numai între județe din aceeași cvartilă de populație (capitolul 4). Recodificarea fiecărei garnizoane, pe rând, drept județ fără garnizoană majoră păstrează asocierea (cel puțin 70,0% dintre morți; `p_rank` de cel mult 0,0002). În cele 22 de județe fără garnizoană majoră, efectivele Securității nu se asociază cu numărul morților (ρ = 0,041; p = 0,85). Rezultatul privind armele distribuite civililor este sensibil la codificare: nu mai este semnificativ în cele 14 județe cu secțiuni proprii în Raportul Senatului, unde absența mențiunii poate fi interpretată (`p_rank` = 0,2533), dar devine semnificativ și între garnizoane dacă este recodificat Sibiul, unde distribuirea a fost parțială (`p_rank` = 0,0101).
 
-Variabilele binare ale județelor, condițiile `C1–C4`, clasificarea pasajelor comune și încadrarea deceselor au fost codificate de un singur autor, care cunoștea bilanțurile, fără un al doilea evaluator și fără o măsură a acordului. Confirmarea ar cere o listă a garnizoanelor și o codificare a condițiilor `C1–C4` realizate de persoane care nu cunosc bilanțul.
+Variabilele binare ale județelor, condițiile `C1–C4`, clasificarea pasajelor comune și încadrarea deceselor au fost codificate inițial de un singur autor, care cunoștea bilanțurile. Condițiile `C1–C4` și încadrarea deceselor sunt supuse, în versiunea 4.0, codificării oarbe descrise mai sus. Lista garnizoanelor, distribuirea armelor, distrugerea arhivelor și clasificarea pasajelor comune rămân fără un al doilea codificator și fără o măsură a acordului. Confirmarea ar cere ca lista garnizoanelor și codificarea condițiilor să fie refăcute de persoane care nu cunosc bilanțul.
 
 ### Folosirea inteligenței artificiale
 
-Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5.6 (Anthropic) și Gemini 4 Carbon (Google), cu nivelul de efort setat pe „extra”. Acestea au fost folosite pentru căutarea în corpus, formularea ipotezelor, scrierea codului, redactare și revizie. Autorul a ales întrebările, a stabilit conținutul reținut și a verificat vizual tabelele esențiale din Vol. 9. Citatele și cifrele calculate sunt verificate cu scripturile publice, nu preluate din memoria modelului.
+Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5.6 (Anthropic) și Gemini 4 Carbon (Google), cu nivelul de efort setat pe „extra”. Acestea au fost folosite pentru căutarea în corpus, formularea ipotezelor, scrierea codului, redactare și revizie. În versiunea 4.0, instanțe separate ale modelului Claude Opus 5.6 au fost folosite și drept codificatori, în condițiile descrise la secțiunea privind codificarea oarbă. Autorul a ales întrebările, a stabilit conținutul reținut și a verificat vizual tabelele esențiale din Vol. 9. Citatele și cifrele calculate sunt verificate cu scripturile publice, nu preluate din memoria modelului.
 
 Această organizare a muncii nu a prevenit toate erorile. Versiunea 3.1 conținea afirmații fără acoperire în surse, inclusiv una într-o figură, enumerate în Anexa D. Reviziile ulterioare, realizate tot cu asistență AI, nu înlocuiesc evaluarea unui istoric.
 
-### Modificările din versiunile 3.3–3.10
+### Modificările din versiunile 3.3–4.0
 
 Versiunea 3.3 readuce, după reverificarea în surse, dovezi valide eliminate în v3.2, este reorganizată în jurul a unsprezece ipoteze, introduce în corpus rechizitoriul din 29 iulie 2022 și recodifică după surse condițiile C1–C4 (Anexa A.1).
 
 Versiunile 3.4–3.7 nu modifică datele, testele statistice și verdictele. Ele raportează textele comune la lungimea fiecărui document, limitează studiul de caz București la Ipotezele I și III, separă Ipoteza V în V.a și V.b și adoptă normele bibliografice ale Academiei Române.
 
-Versiunea 3.8 integrează documente identificate după publicarea versiunii anterioare: sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră, proveniența stenogramei din 20 decembrie și volumul I integral al rechizitoriului din 2019, la care sunt extinse măsurătorile Ipotezelor VII și VIII. Ea adaugă la Ipoteza II controlul prin populația urbană, introduce controlul automat al citatelor din lucrare și de pe site și corectează cifrele primei faze în trei județe și orele debutului focului în trei orașe. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine Anexa A.12; lucrarea cuprinde zece ipoteze. Versiunea 3.8.1 corectează scara barelor din tabelul județelor de pe site și numărul ipotezelor din subtitlul PDF-ului; datele, testele și verdictele nu se modifică. Versiunea 3.8.2 adaugă în PDF cuprinsul și linkurile către capitole, ipoteze, anexe și surse, fără modificări de conținut. Versiunea 3.9 explică, în capitolul 15, procedeele statistice și scripturile folosite, fără modificări ale datelor, testelor sau verdictelor. Versiunea 3.9.1 adaugă, în capitolul 8, numărul dosarelor închise fără trimitere în judecată, fără modificări ale verdictelor. Versiunea 3.9.2 adaugă, în capitolul 15, câte un exemplu de calcul pentru fiecare procedeu statistic, fără modificări ale datelor, testelor sau verdictelor. Versiunea 3.10 rezultă din confruntarea inversă, pagină cu pagină, a rechizitoriului din 2022 cu lucrarea, pentru a identifica ceea ce rechizitoriul afirmă, iar lucrarea omitea. Ea redă integral argumentul acuzării privind intenția, adaugă cronologia anchetelor și legăturile sovietice atribuite noii conduceri și restrânge formularea Ipotezelor I și III. Datele, testele statistice și încadrarea verdictelor nu se modifică; la Ipoteza IV, verdictul menționează declarațiile contrare. Capitolele 5, 6 și 13 sunt reordonate în jurul consecințelor observabile ale ipotezelor, iar detaliile documentare trec în anexe. Corecturile sunt enumerate în Anexa D.
+Versiunea 3.8 integrează documente identificate după publicarea versiunii anterioare: sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră, proveniența stenogramei din 20 decembrie și volumul I integral al rechizitoriului din 2019, la care sunt extinse măsurătorile Ipotezelor VII și VIII. Ea adaugă la Ipoteza II controlul prin populația urbană, introduce controlul automat al citatelor din lucrare și de pe site și corectează cifrele primei faze în trei județe și orele debutului focului în trei orașe. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine Anexa A.12; lucrarea cuprinde zece ipoteze. Versiunea 3.8.1 corectează scara barelor din tabelul județelor de pe site și numărul ipotezelor din subtitlul PDF-ului; datele, testele și verdictele nu se modifică. Versiunea 3.8.2 adaugă în PDF cuprinsul și linkurile către capitole, ipoteze, anexe și surse, fără modificări de conținut. Versiunea 3.9 explică, în capitolul 15, procedeele statistice și scripturile folosite, fără modificări ale datelor, testelor sau verdictelor. Versiunea 3.9.1 adaugă, în capitolul 8, numărul dosarelor închise fără trimitere în judecată, fără modificări ale verdictelor. Versiunea 3.9.2 adaugă, în capitolul 15, câte un exemplu de calcul pentru fiecare procedeu statistic, fără modificări ale datelor, testelor sau verdictelor. Versiunea 3.10 rezultă din confruntarea inversă, pagină cu pagină, a rechizitoriului din 2022 cu lucrarea, pentru a identifica ceea ce rechizitoriul afirmă, iar lucrarea omitea. Ea redă integral argumentul acuzării privind intenția, adaugă cronologia anchetelor și legăturile sovietice atribuite noii conduceri și restrânge formularea Ipotezelor I și III. Datele, testele statistice și încadrarea verdictelor nu se modifică; la Ipoteza IV, verdictul menționează declarațiile contrare. Capitolele 5, 6 și 13 sunt reordonate în jurul consecințelor observabile ale ipotezelor, iar detaliile documentare trec în anexe. Corecturile sunt enumerate în Anexa D. Versiunea 4.0 indică pentru fiecare ipoteză tipul probei și supune codificarea condițiilor locale, a întâlnirilor dintre unități și a deceselor din București unui protocol prealabil, cu codificatori separați.
 
 ### Statutul lucrării
 
@@ -1043,7 +1084,7 @@ Studiul este publicat ca *working paper*, înainte de *peer review*. Observații
 
 ### Reproducere
 
-Scripturile `analyze_macro_hypotheses.py` (testele pe județe, corecția Holm, variantele de codificare și verificările suplimentare), `analyze_pillar2_pillar3.py` (textele comune, bilanțurile, frecvențele lexicale, mențiunile actorilor, orele debutului și consumul de muniție), `exemple_metodologie.py` (exemplele din prezentul capitol), `audit_corpus.py` (ancorele din fișe) și `audit_citate.py` (citatele din lucrare și de pe site) permit refacerea cifrelor și a verificărilor. Cele care folosesc sursele externe necesită descărcarea prealabilă a acestora în directorul `texte_externe/`.
+Scripturile `analyze_macro_hypotheses.py` (testele pe județe, corecția Holm, variantele de codificare și verificările suplimentare), `analyze_pillar2_pillar3.py` (textele comune, bilanțurile, frecvențele lexicale, mențiunile actorilor, orele debutului și consumul de muniție), `exemple_metodologie.py` (exemplele din prezentul capitol), `teste_v4.py` (testele T1–T3, pe datele din `date/teste_v4/`), `audit_corpus.py` (ancorele din fișe) și `audit_citate.py` (citatele din lucrare și de pe site) permit refacerea cifrelor și a verificărilor. Cele care folosesc sursele externe necesită descărcarea prealabilă a acestora în directorul `texte_externe/`.
 
 ---
 
