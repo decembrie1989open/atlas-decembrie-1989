@@ -306,7 +306,7 @@ Rânduri: 26. Un rând este o persoană cu funcție publică. Mențiunile sunt n
 ## Controlul citatelor
 
 ### `citate_exceptii.csv`
-Rânduri: 32. Un rând este un text dintre ghilimele care nu poate fi căutat ca atare în surse. Lista este folosită de `scripturi/audit_citate.py`.
+Rânduri: 33. Un rând este un text dintre ghilimele care nu poate fi căutat ca atare în surse. Lista este folosită de `scripturi/audit_citate.py`.
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
