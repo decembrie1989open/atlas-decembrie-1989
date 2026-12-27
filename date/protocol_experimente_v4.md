@@ -58,5 +58,13 @@ Kappa Cohen și alfa Krippendorff ordinal între `fara` și `fara_2`, între cel
 3. Verdictul Ipotezei I nu depășește asocierea exploratorie: fragmentele descriu situația din timpul violenței, iar Raportul a fost scris de autori care cunoșteau bilanțul.
 4. Corecția Holm se aplică celor trei teste principale: E2-1, E2-2 și T1b, pentru Claude. Rezultatele cu Gemini sunt o repetare și se raportează separat.
 
-## Abateri
-Niciuna la data fixării.
+## Precizări și abateri
+**27 decembrie 2026, după extragerea fragmentelor și înaintea oricărei rulări.** Regulile au fost stabilite numai pe baza textelor.
+
+- **Fragmentele:** 229, din 15 localități ale Raportului și din notele SRI. Alba Iulia și Lugoj nu au niciun fragment, iar Caransebeș are prea puține pentru un scor. Buzău și Hunedoara nu au un bilanț sigur. La E4 rămân cel mult 11 orașe, față de minimul de zece; pierderile sunt mai ales în grupa cu bilanț mic.
+- **Selecția:** paragrafele care descriu și perioada dinaintea orei 12:06 se exclud. Au fost excluși termenii cu alt sens („recomandat”, „ordine publică”, „cadre” militare). Paragrafele fără dată o preiau pe a celui precedent, cu reguli pentru orele de după miezul nopții. Mențiunile despre București și Timișoara devin [ALT ORAȘ]; două mențiuni rămase despre ucideri au fost eliminate.
+- **Orașul fals** se extrage separat pentru fiecare fragment. Localitatea fictivă este „Dorvești”.
+- **Statistica:** diferențele se mediază pe fragmente, iar semnele se permută pe orașe. Diferența `adevarat` − `fara` trebuie să fie neglijabilă atât brută, cât și orientată după grupa de bilanț, pentru ca efectele opuse să nu se anuleze. Un test principal care nu se poate calcula intră în corecția Holm cu p = 1. În kappa, NC este o categorie.
+- **E1:** doi cititori; corelația dintre bilanțul orașului ales și cel real se calculează pe orașe. Întrebarea despre bilanțurile cunoscute se pune separat, fără fragmente.
+- **Gemini** nu primește fragmentele din notele SRI (Galați, Ploiești). Cele 40 de fragmente codificate individual provin numai din Raport.
+- **Efortul de raționament** al modelului este cel implicit al interfeței; protocolul nu îl fixase.

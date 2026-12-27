@@ -294,6 +294,7 @@ Calculul privind ordinea orașelor (capitolul 12) pornește de la numărul ordin
 | `analyze_pillar2_pillar3.py` | Compară textele, reface adunările din documentele oficiale, numără cuvintele și mențiunile actorilor, ordonează orele debutului și raportează muniția la numărul morților | Ipotezele III–X și Anexa A |
 | `exemple_metodologie.py` | Calculează exemplele din această secțiune | Capitolul 4 |
 | `teste_v4.py` | Calculează acordul între codificatori, corelația de rang pentru orașe și testul exact Fisher, după protocolul prealabil | Ipotezele I și III; Anexa A.5 |
+| `experimente_v4.py` | Calculează recunoașterea orașelor de către modelul-codificator, influența informației primite asupra codului și testul pe orașe refăcut cu fragmente (`date/protocol_experimente_v4.md`) | Capitolul 5 |
 | `audit_corpus.py` | Caută în surse pasajele citate în fișele de ipoteză și în extrase | Fișele de ipoteză |
 | `audit_citate.py` | Caută în surse textele puse între ghilimele | Lucrarea și site-ul |
 | `extrage_rechizitoriu_2019.py` | Extrage textul rechizitoriului din 2019 din fișierul PDF difuzat de presă | Ipotezele VII și VIII |
