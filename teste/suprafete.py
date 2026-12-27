@@ -1,22 +1,26 @@
 """Consecvența dintre suprafețe: lucrarea, fișele, site-ul, README, .zenodo.json, PDF-ul și datele. Folosit de ruleaza.py."""
-import csv,html,json,re,subprocess,unicodedata
+import csv,html,json,re,subprocess,sys,unicodedata
 from collections import defaultdict
 from pathlib import Path
 R=Path(__file__).resolve().parent.parent; LP='working-paper/atlas-decembrie-1989-working-paper-v3.md'
 NR=re.compile(r'(?<![\w.,/–-])\d{1,3}(?:\.\d{3})+(?:,\d+)?(?!\w)|(?<![\w.,/])\d+,\d+(?!\w)|(?<![\w.,/:–-])\d{2,}(?![\w.,:/–-]*\d)(?!\w)')
+sys.path.insert(0,str(R/'scripturi')); import genereaza_figuri
 citeste=lambda f:(R/f).read_text(encoding='utf8')
 nr=lambda s:{m[0] for m in NR.finditer(s)}
 def curat(s,web=False,erata=False):
     if web:
-        s=re.sub(r'(?s)<(script|style|title)\b.*?</\1>',' ',s); s=re.sub(r'(?s)<!--.*?-->|</?(?:em|strong|code|wbr|sup|sub)\b[^>]*>','',s)   # elementele din interiorul cuvintelor nu le despart
+        s=genereaza_figuri.fara_gradatii(s); s=re.sub(r'(?s)<(script|style|title)\b.*?</\1>',' ',s); s=re.sub(r'(?s)<!--.*?-->|</?(?:em|strong|code|wbr|sup|sub)\b[^>]*>','',s)   # elementele din interiorul cuvintelor nu le despart
         if not erata: s=re.split(r'<h[1-4][^>]*>[^<]*Erat[ăa]',s)[0]
         s=html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'</?(?:p|li|h\d|tr|div|figcaption|section|summary|dt|dd|table)\b[^>]*>','\n',re.sub(r'(?s)<t([dh])\b[^>]*>(.*?)</t\1>',lambda m:' | '+re.sub(r'<(?:/?(?:p|div|li|ul|ol)|br)\b[^>]*>',' ',re.sub(r'\s+',' ',m[2])),s))))
     else: s=re.sub(r'\[([^\]]*)\]\([^)]*\)',r'\1',s)
     return re.sub(r'[^\S\n]+',' ',re.sub(r'[`*]','',re.sub(r'https?://\S+',' ',s)))
 def englez(s): return re.sub(r'\d[\d.,]*\d',lambda m:m[0].translate(str.maketrans('.,',',.')),s)
-def suprafete():
+def fara_figuri(s):
+    """Pagina fără figurile explicative; textul lor este verificat separat, față de date. Legenda, scrisă în lucrare, rămâne."""
+    return re.sub(r'(?s)(<figure class="fx-fig"[^>]*>).*?(<figcaption>)',r'\1\2',s)
+def suprafete(figuri=True):
     T=citeste(LP); S={'fișa '+p.name[:7]:curat(p.read_text(encoding='utf8')) for p in sorted((R/'ipoteze').glob('*.md'))}
-    S|={p.name:curat(p.read_text(encoding='utf8'),True) for p in sorted(R.glob('*.html'))}; S['README.md']=curat(citeste('README.md'))
+    S|={p.name:curat((lambda s:s if figuri else fara_figuri(s))(p.read_text(encoding='utf8')),True) for p in sorted(R.glob('*.html'))}; S['README.md']=curat(citeste('README.md'))
     d=json.loads(citeste('.zenodo.json'))['description']; a=re.split(r'<strong>EN:',d); S['.zenodo.json']=curat(a[0],True)+(englez(curat(a[1],True)) if len(a)>1 else '')
     return curat(T.split('\n## Anexa D',1)[0]),curat(T.split('\n## Anexa D',1)[1]),S
 CITAT=re.compile(r'(?m)^\s*>.*$|„[^”\n]{0,1200}”|"[^"\n]{0,1200}"|«[^»\n]*»')   # citatele sunt verificate în surse de audit_citate.py

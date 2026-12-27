@@ -164,8 +164,8 @@ def _():
     return e
 @test('Figurile, linkurile interne și ancorele există')
 def _():
-    d=(R/LP).parent; e=[f'figura {x} lipsește' for x in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',CORP) if not (d/x).exists()]; I=set(re.findall(r'!\[Figura (\d+[A-Z]?)',CORP))
-    e+=[f'Figura {x} este citată, dar nu există' for x in sorted(set(re.findall(r'\bFigura (\d+[A-Z]?)',CORP))-I)]
+    d=(R/LP).parent; e=[f'figura {x} lipsește' for x in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',CORP) if not (d/x).exists()]; I=set(re.findall(r'!\[Figura ([MGC]?\d+[A-Z]?)',CORP))
+    e+=[f'Figura {x} este citată, dar nu există' for x in sorted(set(re.findall(r'\bFigura ([MGC]?\d+[A-Z]?)\b',CORP))-I)]
     H={p.name:p.read_text(encoding='utf8') for p in R.glob('*.html')}; A={f:set(re.findall(r'\bid="([^"]+)"',s)) for f,s in H.items()}
     for f,s in H.items():
         for h in re.findall(r'(?:href|src)="([^"]+)"',s):
@@ -220,14 +220,53 @@ def _():
     e+=[f'totalul corecturilor: README {D}, anexe.html {sorted(S)}, în Anexa D {tot}'] if D!=[str(tot)] or S!={str(tot)} else []
     e+=[f'anexe.html: tabelul {t} nu intră în numărătoare' for t in re.findall(r'<tbody id="(errata\d*-tbody)"',h) if f'#{t} tr' not in h]
     a,b=tab(T,4),tab(r,3); return e+[f'README, Ipoteza {k}: capitolul {b.get(k)}, în lucrare {a[k]}' for k in a if a[k]!=b.get(k)]
-@test('Planșele de pe prima pagină au numărul, titlul și imaginea din lucrare')
+@test('Caruselul cuprinde toate planșele, cu numărul, legenda, imaginea și ipoteza lor')
 def _():
-    P={'1 · Orașe':'fig4_','2A · Faze':'fig3_','2B · Harta':'fig1_','3 · Comunicații':'fig2_','4 · București':'fig9_','5 · Pista sovietică':'fig6_','6 · Bilanțuri':'fig7_','7 · Vocabular':'fig8_','8 · Texte comune':'fig10_','9 · Actori':'fig11_','10 · Cronologie':'fig12_','11 · Muniție':'fig13_','12 · Etapele':'fig5_','13 · Energie':'fig14_'}
-    F=re.findall(r'src:"figuri/([^"]+)", cap:"([^"]+)"',(R/'assets/site.js').read_text(encoding='utf8')); h=(R/'index.html').read_text(encoding='utf8'); B=[(int(i),t) for i,t in re.findall(r'setHeroPlate\((\d+), this\)">([^<]+)</button>',h)]
-    e=[] if [t for _,t in B]==list(P) and len(F)==len(P) else [f'butoanele sau planșele nu sunt cele așteptate: {[t for _,t in B]}']
-    e+=[f'butonul „{t}” deschide {F[i][0]}' for i,t in B if i>=len(F) or not F[i][0].startswith(P.get(t,'?')) or not F[i][1].startswith('Figura '+t.split(' ')[0]+' —')]
-    L={b.split('/')[-1]:a for a,b in re.findall(r'!\[(Figura [^\]]+)\]\(([^)]+)\)',T)}
-    return e+[f'{f}: legenda de pe site nu este cea din lucrare' for f,c in F if L.get(f)!=c]
+    F=re.findall(r'src:"(figuri/[^"]+)", cap:"([^"]+)"',(R/'assets/site.js').read_text(encoding='utf8')); h=(R/'index.html').read_text(encoding='utf8'); L={b.split('../')[-1]:a for a,b in re.findall(r'!\[(Figura \d[^\]]+)\]\(([^)]+)\)',T)}
+    e=[f'{f}: legenda de pe site nu este cea din lucrare' for f,c in F if L.get(f)!=c]+[f'{f} lipsește din lista planșelor' for f in L if f not in dict(F)]
+    P=re.findall(r'(?s)<figure class="car-pag".*?</figure>',h); M=re.findall(r'class="car-mini" aria-label="Figura (\w+), ([^"]+)"><img src="figuri/mini/([^"]+)"[^>]*/><span><b>(\w+)</b> ([^<]+)</span>',h)
+    if not len(P)==len(M)==len(L): e.append(f'{len(L)} planșe în lucrare, {len(P)} în carusel, {len(M)} miniaturi')
+    for i,(p,m) in enumerate(zip(P,M),1):
+        src=re.search(r'<img src="([^"]+)"',p)[1]; n=re.search(r'<strong>Figura (\w+)</strong>',p)[1]; K={int(x) for x in re.findall(r'openLightboxByIdx\((\d+)\)',p)}; et=re.search(r'class="car-et">([^<]+)',p)[1]; u=re.search(r'<a href="([^"#]+)#([^"]+)">Vezi',p)
+        if not L.get(src,'').startswith(f'Figura {n} —'): e.append(f'planșa {i}: imaginea {src} are legenda Figurii {n}')
+        if {F[k][0] for k in K}!={src}: e.append(f'Figura {n}: mărirea deschide altă planșă')
+        if (m[0],m[3],m[1],'figuri/'+m[2])!=(n,n,m[4],src): e.append(f'Figura {n}: miniatura este {m}')
+        if f'aria-label="{i} din {len(P)}"' not in p: e.append(f'Figura {n}: poziția din carusel este greșită')
+        q=re.search(r'enunt ([IVX]+)',p); 
+        if q and (et!=f'Ipoteza {q[1]}' or u[2]!=f'ipoteza-{["I","II","III","IV","V","VI","VII","VIII","IX","X"].index(q[1])+1}'): e.append(f'Figura {n}: eticheta „{et}”, enunțul Ipotezei {q[1]} și linkul {u[1]}#{u[2]} nu se potrivesc')
+        if f'id="{u[2]}"' not in (R/u[1]).read_text(encoding='utf8'): e.append(f'Figura {n}: {u[1]}#{u[2]} nu există')
+    return e
+FARA_STIL={'prev','fisa-id','rel-t','biblio','chip-n','sort-ind','t1','r1','r2','r3'}   # folosite de scripturi sau ca repere, fără înfățișare proprie
+@test('Fiecare clasă folosită pe site are un stil')
+def _():
+    st=lambda s:set(re.findall(r'\.(-?[A-Za-z_][\w-]*)',s)); C=st(''.join((R/f).read_text(encoding='utf8') for f in ('assets/site.css','assets/figuri.css'))); e=[]
+    for p in sorted(R.glob('*.html')):
+        s=p.read_text(encoding='utf8'); F={c for a in re.findall(r'class="([^"${}]*)"',s) for c in a.split()}-C-st(' '.join(re.findall(r'(?s)<style.*?</style>',s)))-FARA_STIL
+        e+=[f'{p.name}: clasa „{c}” nu are stil' for c in sorted(F) if not re.fullmatch(r'fx-[mgc]\d',c)]
+    return e
+@test('Niciun element nu iese din ecran, de la 360 la 1440 px','publicare')
+def _():
+    import genereaza_figuri,latime
+    try: c=genereaza_figuri.chrome()
+    except SystemExit: return None   # pe GitHub nu există Chromium
+    return latime.depasiri(R,c)
+@test('Figurile explicative corespund datelor, lucrării și imaginilor lor')
+def _():
+    sys.path.insert(0,str(R/'scripturi')); import genereaza_figuri as G
+    try: X={k:G.figura(k) for k in G.FIGURI}
+    except ValueError as x: return [f'o figură nu se mai poate compune: {x}']
+    e=[t for _,t in G.probleme()]; A={m[1]:m[2] for m in re.finditer(r'!\[Figura ([MGC]\d) — ([^\]]+)\]\(\.\./figuri/scheme/([mgc]\d)\.png\)',T) if m[1].lower()==m[3]}
+    if list(A)!=list(X): e.append(f'figurile din lucrare sunt {list(A)}')
+    P={'M':'metodologie.html','G':'ghid.html','C':'concluzii.html'}; norma=lambda t:re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',t)).replace('\xa0',' ')
+    for k,x in X.items():   # orice cifră din figură se află în capitolul ei; sunt exceptate gradațiile axelor și fragmentele de document, citite direct din fișier
+        cap=re.search(rf'(?ms)^## (\d+)\.(?:(?!^## ).)*?!\[Figura {k} —',T)[1]; C=re.search(rf'(?ms)^## {cap}\. .*?(?=^## )',T)[0]; C=re.sub(r'!\[.*?\]\(.*?\)','',C); t=re.sub(r'OFF-2019, L[\d–]+|Partea [IVX]+, L\d+','',norma(G.fara_gradatii(x)))
+        lipsa=[n for n in dict.fromkeys(re.findall(r'(?<![\w,.])\d+(?:[.,]\d+)*',t)) if not re.search(rf'(?<![\d,.]){re.escape(n)}(?![\d]|[,.]\d)',C.replace('–',' ').replace('`',''))]
+        e+=[f'Figura {k}: {n} nu se află în capitolul {cap}' for n in lipsa]
+        h=(R/P[k[0]]).read_text(encoding='utf8'); m=re.findall(rf'(?s)<figure class="fx-fig" id="fig-{k.lower()}">(.*?)</figure>',h)
+        if len(m)!=1 or re.sub(r'\W','',norma(x)) not in re.sub(r'\W','',norma(m[0]).replace('↗','').replace('&#8599;','')): e.append(f'{P[k[0]]}: Figura {k} lipsește sau diferă de cea calculată')
+        if 'assets/figuri.css' not in h: e.append(f'{P[k[0]]}: lipsesc stilurile figurilor')
+        if '<p' in x: e.append(f'Figura {k} conține <p> și ar prelua stilul paginii')
+    return e
 @test('Fiecare fotografie are autor, sursă, regim juridic și temeiul identificării')
 def _():
     h=(R/'actori.html').read_text(encoding='utf8'); F={p.stem for p in (R/'img-actori').glob('*.jpg')}; e=[]
@@ -267,7 +306,7 @@ def _():
     n=[int(x) for x in re.findall(r'^## (\d+)\. ',CORP,re.M)]; return [] if n==list(range(1,len(n)+1)) else [f'lipsesc capitolele {sorted(set(range(1,max(n)+1))-set(n))}']
 @test('Textul site-ului este cel din lucrare')
 def _():
-    P,D,S=suprafete.suprafete(); n,e=suprafete.text_vechi(P,S,suprafete.admise()[0],D); return ([f'{len(e)} din {n} fraze ale site-ului diferă de lucrare:'] if e else [])+e
+    P,D,S=suprafete.suprafete(figuri=False); n,e=suprafete.text_vechi(P,S,suprafete.admise()[0],D); return ([f'{len(e)} din {n} fraze ale site-ului diferă de lucrare:'] if e else [])+e
 @test('Cifrele controlului de citate din capitolul 3 sunt cele calculate','publicare')
 def _():
     o=IES['audit_citate.py'].stdout; R3=lambda n:[int(x) for x in re.search(rf'(?m)^{n} +([\d ]+)$',o)[1].split()]

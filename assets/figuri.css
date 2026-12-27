@@ -1,0 +1,110 @@
+/* Figurile explicative M1–M5, G1–G4, C1–C3 (scripturi/genereaza_figuri.py): aceleași reguli pe site, în PDF și în imagini. Mărimile sunt în em, deci figura urmează textul. */
+.fx { --a: #2560A8; --b: #B8761F; --rau: #8B1E24; --bun: #245B43; --cer: #16181D; --cer2: #3A3F4B; --sters: #5E6472; --linie: #C5BEB2; --fond: #F3F0EA; container-type: inline-size; font-size: 14.5px; line-height: 1.45; color: var(--cer); text-align: left; hyphens: manual; }
+.fx *, .fx *::before { box-sizing: border-box; }
+.fx ul, .fx ol, .fx li, .fx dl, .fx dt, .fx dd { margin: 0; padding: 0; font: inherit; max-width: none; color: inherit; text-align: left; text-indent: 0; }
+.fx i { font-style: normal; } .fx b { font-weight: 700; }
+.fx small { font-size: .86em; color: var(--sters); font-weight: 400; }
+.fx .fx-t { font-size: 1.16em; font-weight: 700; line-height: 1.3; margin: 0 0 1em; }
+.fx .fx-h { font-weight: 700; line-height: 1.3; }
+.fx .fx-h small, .fx .fx-q small, .fx .cap small, .fx .fx-vd small { display: block; margin-top: .2em; line-height: 1.35; }
+.fx .fx-jos { display: flex; flex-wrap: wrap; gap: .4em 1.8em; margin-top: .95em; font-size: .92em; color: var(--cer2); }
+.fx-n { display: inline-flex; align-items: center; justify-content: center; width: 1.65em; height: 1.65em; margin-right: .5em; border-radius: 50%; background: var(--cer); color: #FFF; font-size: .84em; line-height: 1; flex: none; }
+
+/* histograma */
+.fx-hist { padding-left: 3.2em; }
+.fx-plan { position: relative; height: 15em; border-bottom: 1px solid var(--cer2); }
+.fx-gr { position: absolute; left: 0; right: 0; border-top: 1px solid #E1DCD2; }
+.fx-gr span { position: absolute; right: calc(100% + .5em); top: -.75em; }
+.fx-ax { font-size: .88em; color: var(--sters); font-variant-numeric: tabular-nums; }
+.fx-bare { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 2px; }
+.fx-bare i { flex: 1; background: #7E9CC4; border-radius: 2px 2px 0 0; }
+.fx-vl { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--rau); }
+.fx-vl.slab { border-left: 1px dashed var(--rau); }
+.fx-vt { position: absolute; top: 0; width: 18em; padding-right: .7em; text-align: right; font-size: .95em; line-height: 1.35; color: var(--cer2); }
+.fx-vt b { color: var(--rau); }
+.fx-axa { position: relative; height: 1.7em; }
+.fx-axa span { position: absolute; top: .3em; transform: translateX(-50%); }
+
+/* intervale și bare orizontale */
+.fx-ri { display: grid; grid-template-columns: 13em minmax(0, 1fr) 16em; align-items: center; column-gap: 1.1em; }
+.fx-pista { position: relative; display: block; height: 2.3em; border-left: 1px solid var(--linie); }
+.fx-ri.cap .fx-pista, .fx-ri.axa .fx-pista { height: 1.7em; border: 0; }
+.fx-ri.axa .fx-pista { border-top: 1px solid var(--cer2); }
+.fx-ri.axa .fx-pista span { position: absolute; top: .3em; transform: translateX(-50%); }
+.fx-nota { position: absolute; bottom: .1em; transform: translateX(-50%); white-space: nowrap; font-size: .9em; color: var(--cer2); }
+.fx-zona { position: absolute; top: 0; bottom: 0; } .fx-zona.rea { background: #F6E9E7; } .fx-zona.buna { background: #E3EFE7; }
+.fx-prag { position: absolute; top: 0; bottom: 0; border-left: 1.5px solid var(--rau); } .fx-prag.slab { border-left: 1px dashed var(--sters); }
+.fx-int { position: absolute; top: 50%; height: 2px; margin-top: -1px; }
+.fx-int::before { content: ""; position: absolute; inset: -.32em 0; border: solid currentColor; border-width: 0 2px; }
+.fx-int.a { background: var(--a); color: var(--a); } .fx-int.b { background: var(--b); color: var(--b); }
+.fx-pct { position: absolute; top: 50%; width: .8em; height: .8em; margin: -.4em 0 0 -.4em; border-radius: 50%; background: var(--a); box-shadow: 0 0 0 2px #FAF9F6; }
+.fx-pct.b { background: var(--b); border-radius: 1px; transform: rotate(45deg); }
+.fx-val { font-variant-numeric: tabular-nums; } .fx-et { line-height: 1.25; }
+.fx .fx-gt { font-weight: 700; margin: .9em 0 .25em; } .fx .fx-iv > .fx-gt:first-child { margin-top: 0; }
+.fx-iv.rez { margin-top: 1.2em; padding-top: 1em; border-top: 1px solid var(--linie); }
+.fx-pista.plina { height: 1.2em; margin: .35em 0; border: 0; background: #E7E2D8; }
+.fx-b { position: absolute; left: 0; top: 0; bottom: 0; background: var(--a); border-radius: 0 3px 3px 0; }
+
+/* două texte alăturate */
+.fx-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2em; }
+.fx-2 > div { border-top: 2px solid var(--cer); padding-top: .7em; }
+.fx-2 .fx-h span { display: block; margin-top: .15em; font-weight: 400; font-size: .88em; color: var(--sters); }
+.fx .fx-src { margin-top: .7em; font-family: Newsreader, "Noto Serif", Georgia, serif; font-size: 1.08em; line-height: 1.62; }
+.fx mark { background: #DCE8F5; color: inherit; padding: .1em .12em; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.fx mark.n { background: #F6E7CF; } .fx mark.d { background: #F3DAD8; text-decoration: line-through; text-decoration-color: var(--rau); } .fx mark.k { background: #D9EBDF; }
+.fx .fx-stop { margin-top: .8em; padding: .5em .8em; border-left: 3px solid var(--rau); background: #FBF3F3; font-size: .93em; }
+
+/* etape, arbore, faze */
+.fx-flux { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4em; }
+.fx-cas { position: relative; border: 1px solid var(--linie); border-top: 3px solid var(--cer); background: #FFF; padding: .9em 1em 1em; }
+.fx-cas .fx-h { display: flex; align-items: flex-start; }
+.fx-cas + .fx-cas::before { content: ""; position: absolute; left: -1.75em; top: 1.15em; width: 1.1em; height: 1.1em; background: var(--cer2); clip-path: polygon(0 38%, 55% 38%, 55% 10%, 100% 50%, 55% 90%, 55% 62%, 0 62%); }
+.fx-flux.trei { gap: 1em; } .fx-flux.trei .fx-cas { border-top-color: var(--bun); } .fx-flux.trei .fx-cas::before { content: none; }
+.fx dt { margin-top: .75em; font-size: .86em; font-weight: 700; color: var(--sters); }
+.fx dt.da { color: var(--bun); } .fx dt.nu { color: var(--rau); } .fx dt.lim { color: #7C4F12; }
+.fx dd { line-height: 1.42; }
+.fx-arb { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4em; padding-top: 1.5em; }
+.fx-arb::before { content: ""; position: absolute; top: 0; left: 16%; right: 16%; border-top: 2px solid var(--cer); }
+.fx-ram { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: .9em; align-content: start; }
+.fx-ram::before { content: ""; position: absolute; top: -1.5em; left: 50%; height: 1.5em; border-left: 2px solid var(--cer); }
+.fx .fx-q { padding: .8em 1em; border: 1px solid var(--cer); background: #FFF; font-weight: 700; line-height: 1.3; }
+.fx .fx-pr { padding: .75em 1em; background: var(--cer); color: #FFF; font-weight: 700; line-height: 1.3; }
+.fx .fx-pr small { display: block; color: #D5D9E2; margin-bottom: .1em; }
+.fx-ram dl { padding: 0 1em; } .fx-ram dt:first-child { margin-top: 0; }
+.fx-faze { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 1.8em; }
+.fx-faza { border-top: 3px solid var(--cer); padding-top: .7em; }
+.fx ol { list-style: none; } .fx .fx-faza li { display: flex; align-items: flex-start; margin: .7em 0 0; padding: 0; line-height: 1.4; }
+.fx .fx-faza li i { font-style: italic; }
+
+/* tabele de comparație */
+.fx-r { display: grid; grid-template-columns: 8em 1fr 1.25fr 1fr; gap: 0 1.6em; padding: .85em 0; border-top: 1px solid var(--linie); }
+.fx-gr3 .cap { padding: 0 0 .5em; border: 0; font-weight: 700; color: var(--cer2); } .fx-gr3 .cap > span { font-size: .93em; } .fx-r.cap + .fx-r { border-top: 2px solid var(--cer); }
+.fx-reg { font-weight: 700; }
+.fx-mb { display: grid; grid-template-columns: 1fr auto; gap: .15em .6em; align-items: center; margin-top: .6em; } .fx-mb small { grid-column: 1 / -1; }
+.fx-mb > i { height: .75em; background: #E7E2D8; } .fx-mb > i > i { display: block; height: 100%; background: var(--a); border-radius: 0 2px 2px 0; } .fx-mb > i > i.rau { background: var(--rau); }
+.verd .fx-r { grid-template-columns: 9.5em repeat(4, 1fr); gap: 0 .9em; padding: .6em 0; }
+.fx-ip { display: grid; grid-template-columns: 2.7em 1fr; align-items: start; padding: .45em .55em; margin-bottom: .4em; border-left: 3px solid var(--a); background: #EEF3F9; line-height: 1.33; font-size: .95em; }
+.fx-ip small { display: block; } .fx-gol { background: none; }
+.fx-elim .fx-r { grid-template-columns: 1fr 1.5fr 12em; align-items: start; } .fx-elim .fx-r:first-child { border-top: 2px solid var(--cer); }
+.fx-elim .fx-vd { font-weight: 700; color: var(--rau); }
+.fx .fx-sep { margin: 1.1em 0 .7em; padding-top: .8em; border-top: 2px solid var(--cer); font-weight: 700; color: var(--bun); }
+.fx .fx-comun { margin-top: .9em; padding: .75em 1em; background: var(--fond); } .fx .fx-comun.dec { margin-top: .5em; }
+.fx-trepte { display: grid; grid-template-columns: 1fr 1fr 1.7fr; gap: 1.5em; }
+.fx-tr { border-top: 4px solid var(--bun); padding-top: .75em; } .fx-tr.t2 { border-top-color: var(--b); } .fx-tr.t3 { border-top-color: var(--rau); }
+.fx ul { list-style: none; } .fx .fx-tr li { margin: .75em 0 0; padding: .6em 0 0; border-top: 1px solid var(--linie); font-size: 1em; line-height: 1.4; } .fx .fx-tr li::before { content: none; }
+.fx-doc li { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; } .fx-doc li span:last-child { position: relative; padding-left: 1.5em; color: var(--cer2); }
+.fx-doc li span:last-child::before { content: ""; position: absolute; left: 0; top: .2em; width: 1em; height: 1em; background: var(--sters); clip-path: polygon(0 38%, 55% 38%, 55% 10%, 100% 50%, 55% 90%, 55% 62%, 0 62%); }
+
+/* ecrane înguste: totul pe o coloană */
+@container (max-width: 44em) {
+  .fx-2, .fx-flux, .fx-arb, .fx-faze, .fx-trepte { grid-template-columns: 1fr; gap: 1.6em; }
+  .fx-flux.trei { gap: .6em; }
+  .fx-arb { padding-top: 0; } .fx-arb::before, .fx-ram::before { content: none; } .fx-ram { display: block; } .fx .fx-pr { margin: 0 0 .8em; }
+  .fx-cas + .fx-cas::before { left: 1em; top: -1.4em; transform: rotate(90deg); }
+  .fx-ri { grid-template-columns: 1fr auto; } .fx-ri .fx-pista { grid-column: 1 / -1; grid-row: 2; } .fx-ri.cap .fx-pista, .fx-ri.axa .fx-pista { grid-row: 1; } .fx-ri.cap > :not(.fx-pista), .fx-ri.axa > :not(.fx-pista) { display: none; }
+  .fx-ri + .fx-ri { margin-top: .5em; } .fx-ri.axa, .fx-ri.cap + .fx-ri { margin-top: 0; } .fx-pista.plina { grid-row: 2; }
+  .fx-m1 .fx-plan { margin-top: 4.6em; } .fx-m1 .fx-vt { top: -4.4em; right: 0 !important; width: 100%; padding: 0; } .fx-m1 .fx-hist { padding-left: 2.9em; }
+  .fx-m4 .fx-ri.cap .fx-pista { height: 3em; } .fx-m4 .fx-nota:first-child { bottom: 1.45em; } .fx-m4 .fx-val { text-align: right; } .fx-m4 .fx-val small { display: block; }
+  .fx-r, .verd .fx-r, .fx-elim .fx-r { grid-template-columns: 1fr; gap: .6em; } .fx-gr3 .cap, .fx-gol { display: none; } .fx-gr3 .cap + .fx-r { border-top: 2px solid var(--cer); }
+  .fx-gr3 [data-et]::before { content: attr(data-et); display: block; font-size: .86em; font-weight: 700; color: var(--sters); }
+}

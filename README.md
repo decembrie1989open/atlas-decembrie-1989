@@ -4,7 +4,7 @@
 
 **Working Paper v4.1 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
-- **Lucrarea (PDF, 107 pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
+- **Lucrarea (PDF, 113 pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
 - **Site interactiv:** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)
 - **DOI (toate versiunile):** [10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)
 - **Contact:** `decembrie1989.open@gmail.com`
@@ -27,7 +27,7 @@ v4.1 completează v4.0, fără modificarea verdictelor. Experimentele E1–E4 au
 | Surse externe, indicate prin link | 10 | 686.526 |
 | **Total analizat** | **43** | **1.400.902** |
 
-Fondul SRI 11408, declasificat la 22 decembrie 2022, reprezintă 22,1% dintre cuvinte; restul de 77,9% provine din alte surse. Fișele din `ipoteze/` conțin 194 de ancore către surse, iar lucrarea și site-ul, 603 texte între ghilimele, dintre care 474 sunt citate din surse; restul sunt titluri, termeni și formulări proprii, enumerate în [`date/citate_exceptii.csv`](date/citate_exceptii.csv). Ancorele și citatele sunt verificate automat. Verificarea stabilește numai că textul citat există în sursă, la locul indicat; interpretarea și contextul omis rămân în afara ei. Raportul Senatului este folosit după o republicare online neoficială (Ziariști Online), necolaționată cu originalul; proveniența fiecărui text este descrisă în [`texte/README.md`](texte/README.md).
+Fondul SRI 11408, declasificat la 22 decembrie 2022, reprezintă 22,1% dintre cuvinte; restul de 77,9% provine din alte surse. Fișele din `ipoteze/` conțin 194 de ancore către surse, iar lucrarea și site-ul, 605 texte între ghilimele, dintre care 474 sunt citate din surse; restul sunt titluri, termeni și formulări proprii, enumerate în [`date/citate_exceptii.csv`](date/citate_exceptii.csv). Ancorele și citatele sunt verificate automat. Verificarea stabilește numai că textul citat există în sursă, la locul indicat; interpretarea și contextul omis rămân în afara ei. Raportul Senatului este folosit după o republicare online neoficială (Ziariști Online), necolaționată cu originalul; proveniența fiecărui text este descrisă în [`texte/README.md`](texte/README.md).
 
 Sursele complementare oficiale (volumul I integral al rechizitoriului din 2019, ordonanțele din 2010 și 2015, sinteza Parchetelor Militare din 1992, încheierea Înaltei Curți din 2024, stenograma refăcută a teleconferinței din 20 decembrie, tabelul de frontieră din 1991, recensământul din 1992, documente militare din 1990–1991, fragmente din *Sinteza Parchetelor Militare* și scanări din dosarul penal) și cele neoficiale (în primul rând cartea lui Romeo Bălan despre victimele de la Timișoara) sunt citate prin link. Ele nu fac parte din corpus și nu intră în numărul de cuvinte sau în testele principale. Volumul I integral al rechizitoriului din 2019 servește măsurătorilor Ipotezelor VII și VIII, sinteza din 1992, unei comparații textuale, iar recensământul, controlului suplimentar al Ipotezei II. Lista lor se află în [`date/ATRIBUIRE_SI_SURSE.md`](date/ATRIBUIRE_SI_SURSE.md).
 
@@ -199,10 +199,10 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `assets/` | Stilurile și scripturile comune ale site-ului |
 | `working-paper/` | Lucrarea v4.1, în Markdown și PDF |
 | `texte/` | Cele 33 de texte incluse și descrierea regimului lor juridic |
-| `figuri/` | Cele 14 planșe (PNG, 300 DPI) |
+| `figuri/` | Cele 14 planșe (PNG, 300 DPI) și, în `figuri/scheme/`, imaginile celor 12 figuri explicative (M1–M5, G1–G4, C1–C3), care pe site și în PDF sunt text |
 | `ipoteze/` | Cele 18 fișe de lucru, fiecare cu ipoteza de care aparține, verdictul și ancorele către surse |
 | `date/` | Datele pe județe și pe obiectivele din București, populația urbană din 1992, decesele de la Timișoara după 22 decembrie, totalurile din ordonanța din 2015, clasificarea pasajelor comune Raportului Senatului și rechizitoriilor, mențiunile actorilor, lista textelor între ghilimele care nu sunt citate din surse, codurile și răspunsurile din testele T1–T3 și din experimentele E1–E4, cu protocoalele lor, geometria hărții, atribuirea surselor. `DICTIONAR.md` explică fiecare coloană și fiecare cod |
-| `scripturi/` | Scripturile de analiză și audit și cele care generează planșele și textul site-ului |
+| `scripturi/` | Scripturile de analiză și audit și cele care generează planșele, figurile explicative și textul site-ului |
 | `teste/` | Testele de regresie, rezultatele de referință și lista afirmațiilor retrase |
 | `extractii/` | Extrase verbatim din surse |
 

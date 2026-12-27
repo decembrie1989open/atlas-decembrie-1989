@@ -6,7 +6,7 @@
 
 O zonă marcată:   <!-- lucrare: LOC | CE | opțiuni -->…<!-- /lucrare -->
   LOC   numărul capitolului (8), anexa (A.2, B, C, D), „sinteza”
-  CE    titlu · titlu-intreg (cu „Ipoteza I.”) · numar · nota (LOC antet) · caseta [k] · intro · text · infirmare [k] · tabel k · legenda k · randuri k · sectiune: Titlul · procedee · surse · lista
+  CE    titlu · titlu-intreg (cu „Ipoteza I.”) · numar · nota (LOC antet) · caseta [k] · intro · text · infirmare [k] · tabel k · legenda k · randuri k · sectiune: Titlul · procedee · surse · lista · enunt II (propoziția ipotezei, până la primul „;”)
         „sectiune: Titlul / 2” sau „/ Începutul grupei” alege o grupă, adică paragrafele de după un titlu îngroșat de la începutul unui paragraf (0 = cele dinaintea primului)
   opțiuni  tabele (tabelele rămân în text) · fara-titlu · carduri · rand (casete pe rânduri, cu tabele) · grupa-titlu · stats · p=1-2 (paragrafele indicate) · f=1-3 (frazele indicate) · fara-lead (fără titlul îngroșat) · inline (fără <p>)
 """
@@ -15,7 +15,7 @@ from collections import defaultdict
 from collections import Counter
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent)); sys.dont_write_bytecode=True
-import legaturi
+import genereaza_figuri as figuri, legaturi
 R=legaturi.R; PAGINI=('index.html','concluzii.html','metodologie.html','ghid.html','pilon1.html','bucuresti.html','pilon2.html','pilon3.html','anexe.html')
 # Adresa fiecărui capitol și a fiecărei anexe. Adresele publicate nu se schimbă, chiar dacă numărul capitolului se schimbă.
 TINTE={'1':'index.html#ipoteze','2':'metodologie.html#literatura-metodei','19':'ghid.html#ghid','3':'metodologie.html#corpus','4':'metodologie.html#procedee','5':'metodologie.html#codificare','6':'metodologie.html#reproducere','7':'concluzii.html#literatura','8':'pilon1.html#ipoteza-2',
@@ -73,6 +73,7 @@ def blocuri(md):
             if sect and re.match(r'\*\*[^*]+\.\*\* ',l): gr+=1
             pune('p',l)
     return B
+schema=lambda b:b.fel=='figura' and figuri.nume(b.src[1])   # „M1” pentru o figură explicativă: pe site intră întreagă, la locul ei din text
 celule=lambda l:[c.strip() for c in re.split(r'(?<!\\)\|',l.strip()[1:-1])]
 def tabel(b,titlu):
     a=celule(b.src[0]); num=[x.endswith(':') and not x.startswith(':') for x in celule(b.src[1])]; tot=b.cap=='3'
@@ -101,6 +102,7 @@ def randare(B):
         elif b.fel=='citat': b.html='<blockquote class="text-exemplu">'+''.join(f'<p>{linie(x)}</p>' for x in b.src)+'</blockquote>'
         elif b.fel=='tabel': k=b.sect or b.cap; n[b.cap,k]+=1; b.html=tabel(b,re.sub(r'[`*]','',b.sect or fara_hip(next(x.src for x in B if x.cap==b.cap and x.fel=='titlu')))+(f', tabelul {n[b.cap,k]}' if n[b.cap,k]>1 else ''))
         elif b.fel=='lista': b.html='<ul class="finding-list">\n'+'\n'.join(f'<li>{linie(x,tot)}</li>' for x in b.src)+'\n</ul>'
+        elif schema(b): k=schema(b); b.html=f'<figure class="fx-fig" id="fig-{k.lower()}">{figuri.figura(k)}<figcaption><strong>Figura {k}</strong> — {linie(b.src[0].split(" — ",1)[1])}.</figcaption></figure>'
         elif b.fel=='figura': t=b.src[0].split(' — ',1); b.html=f'<p><strong>{linie(t[0])}</strong> — {linie(t[1])}{"" if t[1].endswith(".") else "."}</p>'
         elif re.fullmatch(r'\*[^*].*[^*]\*',b.src) and b.src.count('*')%2==0 and not re.match(r'\*[^*]+\* ?[^*]',b.src): b.html=f'<p class="table-note">{re.sub(chr(92)+"b_([^_<>]+)_"+chr(92)+"b","<em>"+chr(92)+"1</em>",linie(b.src[1:-1]))}</p>'
         else: b.html=f'<p>{linie(b.src,tot)}</p>'
@@ -125,7 +127,7 @@ def alege(B,loc,ce,op):
     """Blocurile cerute de un marcaj."""
     C=[b for b in B if b.cap==loc]
     if not C: raise ValueError(f'{loc}: nu există în lucrare')
-    m=re.fullmatch(r'(caseta|infirmare|nota|titlu-intreg|numar|tabel|legenda|randuri|intro|text|titlu|procedee|surse|lista|erata)(?: (\d+))?|sectiune: (.+?)(?: / (.+))?',ce)
+    m=re.fullmatch(r'(caseta|infirmare|nota|enunt [IVX]+(?:\.[ab])?|titlu-intreg|numar|tabel|legenda|randuri|intro|text|titlu|procedee|surse|lista|erata)(?: (\d+))?|sectiune: (.+?)(?: / (.+))?',ce)
     if not m: raise ValueError(f'marcaj necunoscut: {loc} | {ce}')
     if m[3]:
         S=[b for b in C if b.sect==m[3]]
@@ -138,8 +140,9 @@ def alege(B,loc,ce,op):
         if 'p' in op: a,_,z=op['p'].partition('-'); P=[b for b in S if b.fel=='p'][int(a)-1:int(z or(a if not _ else 99))]; S=[b for b in S if b in P or b.fel=='h3']
         return S
     if 'p' in op: a,_,z=op['p'].partition('-'); C=[b for b in C if b.fel=='p' and (b.sect is None)][int(a)-1:int(z or a)]
+    if m[1].startswith('enunt'): return [[b for b in C if b.fel=='tabel'][1]]
     fel,k=m[1],int(m[2] or 1); D={'caseta':'caseta','infirmare':'infirmare','tabel':'tabel','randuri':'tabel','legenda':'figura','titlu':'titlu','titlu-intreg':'titlu','numar':'titlu','nota':'nota'}
-    if fel in D: X=[b for b in C if b.fel==D[fel]]; X=X if fel=='infirmare' and not m[2] else X[k-1:k]
+    if fel in D: X=[b for b in C if b.fel==D[fel] and not schema(b)]; X=X if fel=='infirmare' and not m[2] else X[k-1:k]
     elif fel=='intro': X=[b for b in C if b.sect is None and b.fel in('p','lista')]
     elif fel=='surse': X=[b for b in C if b.fel=='tabel'][:1]
     elif fel=='procedee': X=[b for b in C if b.sect==C_PROC]
@@ -167,19 +170,19 @@ def procedee(S):
     for g in G[1:]:
         t,p=lead(g[0])
         if t=='Scripturile': continue
-        P={'':[p],'Exemplu de calcul':[],'Rezultatul din lucrare':[]}; k=''
+        P={'':[p],'fig':[],'Exemplu de calcul':[],'Rezultatul din lucrare':[]}; k=''
         for b in g[1:]:
             h=tab(b) if b.fel=='tabel' else b.html; m=re.match(r'<p><em>(Exemplu de calcul|Rezultatul din lucrare)\.</em> (.*)',h,re.S)
             if m: k=m[1]; h='<p>'+m[2]
-            P[k].append(h)
-        o.append(f'<div class="proc"><div class="proc-idea"><h3>{t}</h3>{"".join(P[""])}</div>'+f'<details class="mai-mult"><summary>{" și ".join(n if i==0 else n[0].lower()+n[1:] for i,n in enumerate(n for n in ("Exemplu de calcul","Rezultatul din lucrare") if P[n]))}</summary>'+''.join(f'<div class="proc-{c}"><h4>{n}</h4>{"".join(P[n])}</div>' for n,c in (('Exemplu de calcul','ex'),('Rezultatul din lucrare','res')) if P[n])+'</details></div>')
+            P['fig' if schema(b) else k].append(h)
+        o.append(f'<div class="proc"><div class="proc-idea"><h3>{t}</h3>{"".join(P[""])}</div>{"".join(P["fig"])}'+f'<details class="mai-mult"><summary>{" și ".join(n if i==0 else n[0].lower()+n[1:] for i,n in enumerate(n for n in ("Exemplu de calcul","Rezultatul din lucrare") if P[n]))}</summary>'+''.join(f'<div class="proc-{c}"><h4>{n}</h4>{"".join(P[n])}</div>' for n,c in (('Exemplu de calcul','ex'),('Rezultatul din lucrare','res')) if P[n])+'</details></div>')
     return '\n'.join(o)
 ORIGINALE={'PRM-1989-monitorul-oficial-nr1-22dec':'https://ro.wikisource.org/wiki/Monitorul_Oficial_al_Rom%C3%A2niei_nr._1/1989','PRM-1989-monitorul-oficial-nr2-25dec':'https://ro.wikisource.org/wiki/Monitorul_Oficial_al_Rom%C3%A2niei_nr._2/1989',
  'PRM-1989-cc-cfsn-22dec':'https://ro.wikisource.org/wiki/Stenograma_convorbirilor_avute_%C3%AEn_sediul_CC_al_PCR,_%C3%AEnainte_de_constituirea_CFSN','PRM-1989-proces-targoviste-25dec':'https://ro.wikisource.org/wiki/Stenograma_procesului_Ceau%C8%99escu',
  'PRM-1989-wikisource-10-20dec':'https://ro.wikisource.org/wiki/Revolu%C8%9Bia_rom%C3%A2n%C4%83_din_1989','DOS-1999-csj-sentinta9-timisoara':'https://www.procesulcomunismului.com/marturii/fonduri/mmioc/curteasup/docs/0300cupr.htm'}   # paginile de origine ale textelor incluse
 def surse(b):
     """Rândurile listei surselor: stratul, numărul de cuvinte și accesul se deduc din Anexa C și din tabelul de atribuire."""
-    o=[]; st=''; CL={'T0':'t-blue','T1':'t-forest','T2':'t-ochre','T3':'t-red'}
+    o=[]; st=''; CL={'T0':'t-blue','T1':'t-green','T2':'t-ochre','T3':'t-red'}
     for r,h in zip(b.src[2:],re.findall(r'<tr[^>]*>.*?</tr>',b.html.split('<tbody>')[1],re.S)):
         c=celule(r); m=re.match(r'\*Strat `(T\d)`',c[0])
         if m: st=m[1]; continue
@@ -193,8 +196,8 @@ def surse(b):
     return '\n'.join(o)
 def zona(B,marcaj):
     p=[x.strip() for x in marcaj.split('|')]; loc,ce=p[0],p[1]; op=dict((x.split('=',1)+[''])[:2] for x in (p[2].split() if len(p)>2 else [])); X=alege(B,loc,ce,op); fel=ce.split()[0]
-    T='tabele' in op or 'rand' in op or fel in('tabel','procedee','randuri','surse','erata'); F=fel=='legenda'
-    Y=[b for b in X if (b.fel!='tabel' or T) and (b.fel!='figura' or F)]
+    T='tabele' in op or 'rand' in op or fel in('tabel','procedee','randuri','surse','erata','enunt'); F=fel=='legenda'
+    Y=[b for b in X if (b.fel!='tabel' or T) and (b.fel!='figura' or F or schema(b))]
     if fel=='procedee': Y=[b for b in Y if b.fel=='h3' or b.grupa!=max(x.grupa for x in X)]
     for b in Y:
         if not(b.fel=='h3' and ('fara-titlu' in op or 'carduri' in op or 'rand' in op)) and 'f' not in op: b.folosit+=1
@@ -202,6 +205,7 @@ def zona(B,marcaj):
         P=[b for b in Y if b.fel=='p']; o=[]
         for b in P: h=lead(b)[1] if 'fara-lead' in op else b.html; o.append(fraze(b,h,op['f']) if 'f' in op else h)
         return ' '.join(re.sub(r'^<p>|</p>$','',x) for x in o) if 'inline' in op else '\n'.join(o)
+    if fel=='enunt': return linie(next(c[1] for c in map(celule,Y[0].src[2:]) if c[0].strip('*')==ce.split()[1]).split(';')[0]+'.')
     if fel=='numar': return loc
     if fel=='titlu-intreg': return linie(re.sub(r'^[0-9]+[.] ','',fara_hip(Y[0].src)))
     if fel=='titlu': return re.sub(r'</?h2>','',Y[0].html)
@@ -217,9 +221,9 @@ def zona(B,marcaj):
             while len(g)>1 and g[-1].fel=='tabel': c.insert(0,g.pop())
             G+=[g]+([c] if c else [])   # tabelul de la sfârșit stă separat
         for g in G:
-            if g[0].fel=='tabel' or not g[0].grupa: o.append([' intro',''.join(b.html for b in g)]); continue
+            if g[0].fel in('tabel','figura') or not g[0].grupa: o.append([' intro',''.join(b.html for b in g)]); continue
             t,q=lead(g[0]); x=f'<h3>{t}</h3>'+q+''.join(b.html for b in g[1:])
-            o.append([' lat' if any(b.fel in('tabel','citat','lista') for b in g) or len(re.sub(r'<[^>]+>',' ',x).split())>150 else '',x])
+            o.append([' lat' if any(b.fel in('tabel','citat','lista','figura') for b in g) or len(re.sub(r'<[^>]+>',' ',x).split())>150 else '',x])
         k=0
         while k<len(o):
             if not o[k][0] and (k+1==len(o) or o[k+1][0]): o[k][0]=' lat' if len(re.sub(r'<[^>]+>',' ',o[k][1]).split())>90 else ' lat scurt'
