@@ -113,12 +113,13 @@ def _():
     x=[k for k in V if k not in N]; return ([f'{len(x)} trimiteri au dispărut: '+'; '.join(x[:12])] if x else []) if V else ['lipsește referința; rulați o dată cu --actualizeaza']
 @test('Site-ul și versiunile corespund lucrării','publicare')
 def _():
-    e=[]; S={p.name:re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',p.read_text(encoding='utf8'))) for p in R.glob('*.html')}; tot=' '.join(S.values())
+    # tabelele de erată de pe site citează legitim formele vechi
+    e=[]; S={p.name:re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',re.split(r'<h[1-4][^>]*>[^<]*Erat[ăa]',p.read_text(encoding='utf8'))[0])) for p in R.glob('*.html')}; tot=' '.join(S.values())
     e+=[f"{r['id']} în {f}: {r['motiv']}" for r in citeste('teste/afirmatii_retrase.csv') for f,s in S.items() if re.search(r['tipar'],s) and f!='metodologie.html']
     e+=[f'verdict absent de pe site: „{v[:90]}”' for v in re.findall(r'> \*\*Verdict:\*\* (.+)',CORP) if re.sub(r'[*`]','',v).strip()[:60] not in tot]
     v=re.search(r'Working Paper v([\d.]+)',(R/'README.md').read_text(encoding='utf8')); z=re.search(r'"version": *"v?([\d.]+)"',(R/'.zenodo.json').read_text(encoding='utf8')); u=re.findall(r'\| În v([\d.]+) \|',ERATA)[-1:]
     x={'README':v and v[1],'.zenodo.json':z and z[1],'Anexa D':u and u[0]}
-    return e+([f'versiuni diferite: {x}'] if len({str(k).removesuffix('.0') for k in x.values()})>1 else [])
+    return e+([f'versiuni diferite: {x}'] if len({k.removesuffix('.0') for k in x.values() if k})>1 else [])
 
 if __name__=='__main__':
     rau=0
