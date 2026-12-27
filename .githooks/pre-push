@@ -1,9 +1,13 @@
 #!/bin/sh
 # Niciun push cu teste nereușite; către main se adaugă testele de publicare.
 zero=0000000000000000000000000000000000000000
-while read -r _ sha ref _; do
+la=$1; dir=$(dirname "$0")
+while read -r _ sha ref vechi; do
   [ "$sha" = "$zero" ] && continue
   sha=$(git rev-parse "$sha^{commit}")
   case $ref in refs/heads/main|refs/tags/*) o=--publicare;; *) o=;; esac
-  "$(dirname "$0")/verifica" "$sha" $o </dev/null || { echo "Push oprit: $ref"; exit 1; }
+  # toate commiturile care devin publice, nu numai ultimul: un nume șters ulterior rămâne în istoric
+  if [ "$vechi" != "$zero" ] && git cat-file -e "$vechi" 2>/dev/null; then baza="^$vechi"; else baza="--not --remotes=$la"; fi
+  python3 -B "$(git rev-parse --show-toplevel)/teste/nume_protejate.py" --commituri "$sha" $baza </dev/null || { echo "Push oprit: $ref conține nume protejate sau lista lipsește."; exit 1; }
+  "$dir/verifica" "$sha" $o </dev/null || { echo "Push oprit: $ref"; exit 1; }
 done

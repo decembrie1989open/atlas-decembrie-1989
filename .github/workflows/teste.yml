@@ -16,4 +16,4 @@ jobs:
         with:
           python-version: "3.12"
       # Textele cu drepturi rezervate și lista numelor protejate nu sunt publice; testele lor rulează numai local.
-      - run: python3 -B teste/ruleaza.py --fara-externe ${{ github.ref == 'refs/heads/main' && '--publicare' || '' }}
+      - run: python3 -B teste/ruleaza.py --fara-externe --fara-lista-nume ${{ github.ref == 'refs/heads/main' && '--publicare' || '' }}

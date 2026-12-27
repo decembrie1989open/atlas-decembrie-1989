@@ -4,11 +4,13 @@
   python3 -B teste/ruleaza.py --publicare     și înaintea publicării (adaugă site-ul și versiunile)
   python3 -B teste/ruleaza.py --actualizeaza  acceptă noile rezultate și trimiteri ca referință; numai după verificare
   --fara-externe   omite ceea ce cere textele nepublicate în repository (texte_externe/)
+  --fara-lista-nume   numai pe GitHub: lista numelor protejate nu este publică
 Testele constată schimbarea, nu adevărul: o cifră greșită, dar neschimbată, trece."""
-import csv,difflib,re,subprocess,sys,unicodedata
+import csv,difflib,re,subprocess,sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent)); import nume_protejate
 R=Path(__file__).resolve().parent.parent; REF=R/'teste/referinta'; ARG=set(sys.argv[1:])
 LP='working-paper/atlas-decembrie-1989-working-paper-v3.md'; T=(R/LP).read_text(encoding='utf8')
 CORP,ERATA=T.split('\n## Anexa D',1); EXT=(R/'texte_externe').exists()
@@ -165,16 +167,9 @@ def _():
     n=[int(x) for x in re.findall(r'^## (\d+)\. ',CORP,re.M)]; return [] if n==sorted(set(n)) else [f'ordinea capitolelor: {n}']
 @test('Niciun nume al persoanelor protejate nu apare în fișierele publice')
 def _():
-    # lista rămâne locală; fără ea testul nu se poate face
-    p=next((q for q in (R.parent/'handoff-v3.3/nume-protejate.txt',) if q.exists()),None)
-    if not p: return [] if '--fara-externe' in ARG else ['lipsește lista locală handoff-v3.3/nume-protejate.txt']
-    n=lambda x:' '.join(re.sub(r'[^a-z]+',' ',unicodedata.normalize('NFKD',x.lower()).encode('ascii','ignore').decode()).split()); L={n(l) for l in p.read_text(encoding='utf8').split('\n') if l.strip()}
-    e=[]
-    for f in R.rglob('*'):
-        q=str(f.relative_to(R))
-        if f.suffix not in('.md','.html','.csv','.json','.py','.txt','.cff') or q.startswith(('texte/','texte_externe','.git')): continue
-        s=f' {n(f.read_text(encoding="utf8"))} '; e+=[f'{q}: un nume din lista protejată (rândul {i})' for i,x in enumerate(sorted(L),1) if f' {x} ' in s]
-    return e
+    n=nume_protejate.lista()
+    if n is None: return None if '--fara-lista-nume' in ARG else ['lipsește lista locală handoff-v3.3/nume-protejate.txt; pe GitHub se folosește --fara-lista-nume']
+    return nume_protejate.director(nume_protejate.Cautare(n))
 @test('Numerotarea capitolelor nu are goluri','publicare')
 def _():
     n=[int(x) for x in re.findall(r'^## (\d+)\. ',CORP,re.M)]; return [] if n==list(range(1,len(n)+1)) else [f'lipsesc capitolele {sorted(set(range(1,max(n)+1))-set(n))}']
@@ -192,5 +187,5 @@ if __name__=='__main__':
     rau=0
     for n,g,f in TESTE:
         if g=='publicare' and '--publicare' not in ARG: continue
-        e=f(); rau+=bool(e); print(('[EROARE] ' if e else '[OK]     ')+n); [print('           -',x) for x in e[:15]]
+        e=f(); rau+=bool(e); print(('[EROARE] ' if e else '[OMIS]   ' if e is None else '[OK]     ')+n); [print('           -',x) for x in (e or [])[:15]]
     print(f'\n{"Toate testele au trecut." if not rau else str(rau)+" teste nu au trecut."}'); sys.exit(rau>0)
