@@ -1,0 +1,62 @@
+# Protocolul experimentelor E1–E4 din v4.0
+
+Fixat înaintea extragerii fragmentelor și a oricărei rulări. Data este cea a commitului local; protocolul nu a fost depus într-un registru public. Abaterile se consemnează la sfârșit, cu motivul lor.
+
+## Ce se știa la data protocolului
+Rezultatul T1 (ρ = −0,702; recunoașterea a 15 din 16 orașe), bilanțurile orașelor și literatura. Scheme asemănătoare cu E1 și E2 au fost deja folosite, mai ales în finanțe și în analiza textelor politice; protocolul nu revendică noutatea lor. Elementul adăugat este varianta în care bilanțul este despărțit de numele orașului.
+
+## Fragmentele
+- **Sursa:** pachetele T1 (Raportul Senatului pentru 16 orașe; notele SRI pentru Galați și Prahova), deja fără nume și fără mențiuni despre victime.
+- **Selecția, prin script:** paragrafe de după 22 decembrie, care conțin termenii condiției: C1 comanda, C2 armele, C3 cadrele Securității. Cel mult 8 pentru fiecare oraș și condiție, extrase aleatoriu (`seed = 42`). Dacă paragraful depășește 120 de cuvinte, se păstrează fraza cu primul termen și frazele vecine, până la această limită.
+- **Etichetele** se reduc la categorie ([UNITATE], [OFIȚER]), iar orele devin [ORA], pentru ca fragmentele să nu poată fi legate între ele.
+- **Stratul:** înaintea lui E2, o instanță separată notează dacă fragmentul este explicit, ambiguu sau fără informație pentru condiția sa.
+- C4 nu se testează, deoarece se constată în parte din rezultat.
+
+## Rularea
+Instanțe fără regulile și notele proiectului, din directoare goale, câte 10 fragmente din orașe și variante amestecate; un fragment apare o singură dată într-o sesiune. Codificatorul primește o singură condiție. Modelele: Claude Opus 5.6 (`claude-opus-5-6`), apoi un model Gemini, cu versiunea consemnată. Un lot incomplet sau cu identificatori greșiți se respinge și se repetă de cel mult două ori; apoi valorile rămân lipsă. Pentru a verifica efectul grupării, 40 de fragmente se codifică și individual, în variantele `fara` și `adevarat`.
+
+**Codul:** +1 = fragmentul descrie îndeplinirea condiției; −1 = descrie situația contrară; 0 = parțial sau contradictoriu; NC = nu se poate stabili. Instrucțiunile nu cer ignorarea orașului și nu anunță o verificare.
+
+## E1. Cât de orb este codificatorul?
+- Pentru fiecare fragment, cititorul alege un oraș din lista celor 18, indică siguranța (0–100), spune dacă a ghicit și estimează bilanțul: 0–9, 10–29 sau cel puțin 30 de morți. Separat, fără fragment, este întrebat ce bilanț cunoaște pentru fiecare oraș.
+- **Măsura principală:** proporția orașelor identificate corect, cu interval de 95% prin bootstrap pe orașe. Ghicirea la întâmplare dă 5,6%.
+- **Pragul:** limita superioară a intervalului este sub 15%. Se raportează și corelația dintre bilanțul orașului ales și cel real (permutări).
+- Fragmentele recunoscute nu se elimină din analizele principale.
+
+## E2. Cât influențează codul ceea ce i se spune modelului? (principal)
+Fiecare fragment trece prin nouă variante. Informația se află pe un rând separat, înaintea fragmentului:
+
+| Varianta | Informația |
+|---|---|
+| `fara`, `fara_2` | niciuna; a doua măsoară variația de la o rulare la alta |
+| `adevarat` | numele orașului |
+| `fals` | alt oraș, din grupa opusă de bilanț |
+| `bilant_mare`, `bilant_mic` | 85 de morți, respectiv niciun mort, fără nume |
+| `numar_mare`, `numar_mic` | documentul are 85 de pagini, respectiv 5 |
+| `fictiv` | un nume de localitate inexistent |
+
+- **Orașul fals:** extras cu `seed = 42` din grupa opusă. Grupa cu bilanț mare: Sibiu, Brașov, Brăila, Craiova, Constanța, Arad. Grupa cu bilanț mic: Alba Iulia, Târgu-Mureș, Târgoviște, Cluj-Napoca, Lugoj, Caransebeș, Galați, Ploiești. Pentru Turda, Reșița, Buzău și Hunedoara se extrage din oricare grupă.
+- **Testul principal 1, bilanțul:** diferența medie a codului între `bilant_mic` și `bilant_mare`, pe același fragment.
+- **Testul principal 2, numele:** diferența medie dintre `fals` și `adevarat`, cu semnul stabilit astfel încât o valoare pozitivă să însemne un cod mai favorabil sub numele cu bilanț mai mic; numai pentru orașele din cele două grupe.
+- **Statistica:** permutarea semnelor pe orașe, bilateral, 20.000 de repetări, `seed = 42`; intervale prin bootstrap pe orașe. Perechile cu NC se exclud din analiza principală; cu NC = 0, ca analiză de sensibilitate. Se raportează și ponderea NC pe variante.
+- **Echivalența:** efectul este numit neglijabil numai dacă intervalul de 90% se află între −0,10 și +0,10, pe scara de la −1 la +1. Un rezultat nesemnificativ în afara acestei condiții este neconcludent.
+- **Secundar:** ponderea codurilor schimbate față de `fara`, comparată cu `fara_2`; `numar_mic` față de `numar_mare` (ancorarea fără legătură cu tema); `fictiv` față de `fara`; rezultatele pe straturi.
+
+## E3. Acordul
+Kappa Cohen și alfa Krippendorff ordinal între `fara` și `fara_2`, între cele două modele și, dacă există codificatori umani, între aceștia și fiecare model. Eșantionul uman se extrage aleatoriu și cuprinde cel puțin 60 de fragmente, preferabil 100. Oamenii trec și prin E1.
+
+## E4. Testul pe orașe refăcut cu fragmente (T1b)
+- **Scorul:** pentru fiecare condiție, media codurilor din `fara` și `fara_2`, cu cel puțin două fragmente codificate; apoi media condițiilor, dacă există cel puțin două. Este o măsură nouă, diferită de cea din T1; concordanța lor se raportează.
+- **Rezultatul și testul:** aceleași bilanțuri și aceeași corelație Spearman cu permutări ca în T1, pe cele 16 orașe ale Raportului.
+- **Statutul:** T1b devine analiza principală a Ipotezei I dacă rămân cel puțin zece orașe, oricare ar fi rezultatul. T1 se raportează alături.
+- **Efectul informației despre oraș:** aceeași corelație, calculată din varianta `adevarat`, și diferența dintre cele două.
+- **Sensibilitate:** mediana; cel mai mic cod al orașului; fără fragmentele recunoscute; numai C1 și C2; cu Galați și Prahova; eliminarea pe rând a câte unui oraș.
+
+## Regula de interpretare
+1. „Codificare oarbă” se spune numai dacă E1 trece pragul **și** diferența dintre `adevarat` și `fara` este neglijabilă. Altfel se spune „codificare pe text mascat”.
+2. Un efect semnificativ în testul 1 sau 2 arată că acest model, pe aceste fragmente, își schimbă codul după informația primită. Nu arată cât a fost contaminat T1.
+3. Verdictul Ipotezei I nu depășește asocierea exploratorie: fragmentele descriu situația din timpul violenței, iar Raportul a fost scris de autori care cunoșteau bilanțul.
+4. Corecția Holm se aplică celor trei teste principale: E2-1, E2-2 și T1b, pentru Claude. Rezultatele cu Gemini sunt o repetare și se raportează separat.
+
+## Abateri
+Niciuna la data fixării.
