@@ -29,9 +29,9 @@ Studiul deplasează analiza de la identitatea autorilor la condițiile locale ș
 
 | Nr. | Ipoteza | Tipul probei | Verdict | Capitol |
 |---|---|---|---|:---:|
-| **I** | Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități | Documentară: comparație de cazuri | Exploratorie; cazul Turda rămâne parțial neexplicat | 3, 6 |
+| **I** | Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități | Documentară: comparație de cazuri; test statistic exploratoriu | Exploratorie; cazul Turda rămâne parțial neexplicat | 3, 6 |
 | **II** | Violența de după 22 decembrie s-a concentrat în județele cu garnizoane majore; în interiorul acestui grup nu s-a constatat o corelație cu efectivele Securității județene | Statistică: teste prin permutări | Asociere robustă în variantele de codificare testate, pe baza unei liste de garnizoane stabilite de autor; relația cauzală nu este demonstrată | 4 |
-| **III** | Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate | Documentară: cazuri atestate | Mecanism plauzibil; originea semnalelor radar nestabilită | 5, 6 |
+| **III** | Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate | Documentară: cazuri atestate; statistică, pentru rolul verificării | Mecanism plauzibil; originea semnalelor radar nestabilită | 5, 6 |
 | **IV** | Sursele nu susțin o intervenție sovietică decisă în prealabil | Documentară | Susținută în limitele corpusului | 7 |
 | **V.a** | Bilanțurile oficiale conțin erori | Deterministă: recalculare | Susținută; verificabilă prin recalcularea totalurilor și prin compararea documentelor | 8 |
 | **V.b** | Anchetele au fost conduse, cel puțin până în 2004, de procurori militari fără independență ierarhică față de instituția cercetată | Documentară: constatare judiciară | Susținută ca deficiență instituțională constatată de CEDO; efectul asupra soluțiilor nu este dovedit | 8 |
@@ -205,6 +205,18 @@ Valoarea zero arată, în plus, numai că sursele nu consemnează o distribuire 
 
 Comparația perechilor nu stabilește care dintre condiții este necesară, nu măsoară efectul lor în celelalte județe cu garnizoane majore și nu decide între explicațiile opuse date pentru Turda de armată și de parchetele militare.
 
+### Testul pe orașele din Raportul Senatului
+
+Perechile compară orașe alese după cunoașterea bilanțului. Pentru a limita acest efect, condițiile au fost recodificate la toate cele 16 orașe cu secțiune proprie în Raport, de trei codificatori care nu au primit ipoteza, codurile anterioare și bilanțul, după un protocol fixat în prealabil (capitolul 15). Scorul reunește C1, C2 și C3; C4 a fost exclusă, deoarece se constată în parte din rezultat. Analiza principală cuprinde 12 orașe: Buzăul și Hunedoara nu au un total sigur al morților, iar pentru Alba Iulia și Lugoj textul nu permite codificarea.
+
+Orașele în care condițiile erau mai bine îndeplinite au avut mai puțini morți (ρ = −0,702; p = 0,0142). Relația nu depinde de un singur oraș: la eliminarea pe rând a fiecăruia, ρ rămâne între −0,826 și −0,655. Ea este compatibilă cu ipoteza, dar nu o confirmă, din trei motive:
+
+- **Mascarea a fost insuficientă.** În 24 dintre cele 54 de codificări (cele 16 orașe, la care se adaugă Galațiul și Prahova), codificatorul știa sau bănuia bilanțul. Dacă se păstrează numai codurile celor care nu au recunoscut orașul, rămân șase orașe, iar relația nu mai este vizibilă (ρ = −0,213; p = 0,74).
+- **Ordinea în timp nu este stabilită.** Numai cu condițiile atestate înaintea primului foc rămân opt orașe, iar relația nu este semnificativă (ρ = −0,463; p = 0,25). Violența putea ea însăși să dezorganizeze comanda și evidența cadrelor.
+- **Rezultatul depinde în parte de cazurile extreme.** Fără Sibiu și Brașov, ρ este −0,625, iar p = 0,0608.
+
+Acordul dintre codificatori trece pragul de 0,667 pentru C1 (0,777), C2 (0,801) și C4 (0,895), nu și pentru C3 (0,639), care nu poate fi interpretată separat. Fără ea, ρ este −0,634 (p = 0,0304). Verdictul rămâne exploratoriu; o codificare făcută de persoane care nu cunosc bilanțurile ar fi controlul decisiv.
+
 **Cum poate fi infirmată.** Printr-un județ cu garnizoană majoră în care toate cele patru condiții erau îndeplinite și numărul morților a depășit totuși media grupului (19,28), prag convențional; printr-unul în care `C1–C4` au lipsit fără să se înregistreze decese; sau printr-o codificare independentă care nu confirmă sensul diferențelor dintre perechi. Turda nu constituie un asemenea caz, deoarece condițiile erau îndeplinite acolo cel mult parțial. Verificarea cere codificarea celor patru condiții în toate cele 18 județe cu garnizoane majore, după jurnalele de luptă ale unităților, de către persoane care nu cunosc bilanțul; Bacăul, Bihorul și Iașul, cu cel mult un mort, ar fi primele cazuri de examinat.
 
 ---
@@ -316,6 +328,19 @@ Explicația concurentă, a unor atacatori reali, implică decese cu autori necun
 Două categorii de cazuri contrazic însă forma simplă a ipotezei. În prima, contactul exista, dar nu a oprit focul: în blocul Romarta din București, două grupuri de militari și-au declarat reciproc apartenența la armată, nu s-au crezut și au tras până spre dimineață (`OFF-2022, p. 148–150`, declarații din 1990). În a doua, legătura exista, iar informația falsă a venit prin ea: la Brașov, piloții au primit ordin să tragă asupra acoperișului Spitalului Județean, unde se aflau gărzi patriotice (p. 231), iar la Buzău, potrivit unei condamnări în primă instanță, un colonel își convinsese subordonații că într-o autosanitară se aflau teroriști; procesul a încetat prin decesul lui (p. 8). Împreună, ele mută condiția decisivă de la existența legăturilor la posibilitatea de a verifica informația. Acolo unde interdicția de a trage a fost impusă prin ordin, ca în cazul trenului de la Mihai Bravu (p. 194–195), focul nu s-a produs.
 
 În privința lipsei legăturilor și a alarmelor false, mecanismul este atestat în cazuri concrete, cele mai multe cunoscute dintr-o singură sursă. Contribuția semnalelor radar este documentată, indirect, într-un singur caz, cel al elicopterelor de la Tuzla; pentru o luptă între unități terestre, ea este afirmată de surse, dar nu dovedită. Frecvența mecanismului în ansamblul deceselor nu este cunoscută.
+
+### Verificarea și deschiderea focului: 102 întâlniri între forțe proprii
+
+Cazurile prezentate mai sus au fost alese pentru că ilustrează mecanismul. Testul sistematic pornește de la toate situațiile din Raportul Senatului (Părțile IV–VII), din secțiunile pe orașe ale rechizitoriului din 2022 și din nota SRI privind Prahova în care două forțe de aceeași parte s-au întâlnit sau urmau să se întâlnească: 102 episoade, dintre care 37 cu foc asupra forței proprii și 65 fără. Doi codificatori au stabilit, pe texte oprite înaintea deznodământului, dacă cei care puteau trage aveau la dispoziție un mijloc de verificare: legătură, parolă, anunț ajuns la dispozitiv sau contact direct (kappa 0,950). În 60 de episoade, textul nu permite o concluzie. Pentru celelalte 42:
+
+| Înaintea contactului | S-a deschis focul | Nu s-a deschis focul |
+|---|---:|---:|
+| Verificarea era posibilă | 4 | 17 |
+| Verificarea nu era posibilă | 17 | 4 |
+
+Diferența este semnificativă (testul exact Fisher, p = 0,0001; 0,0003 după corecție). Ea se menține fără episoadele cu încadrare discutabilă (p = 0,0063), fără textele prea scurte (p = 0,0004), fără cele care păreau să trădeze deznodământul (p = 0,0002) și atunci când comparația se face numai în interiorul fiecărui oraș (p < 0,001; control adăugat după rezultat). Cu un singur episod pentru fiecare oraș rămân 16 cazuri, prea puține pentru o concluzie (p = 0,30). Cele patru situații în care s-a tras deși verificarea era posibilă, la Otopeni, la Mangalia și de două ori la Ploiești, arată că existența unui mijloc nu garantează folosirea lui.
+
+Trei limite restrâng concluzia. Rezumatele au fost redactate de cel care pregătise lista și cunoștea deznodământul. Întâlnirile fără foc sunt probabil consemnate mai rar, iar 24 dintre cele 42 de episoade provin din București și Brașov. Episoadele fără concluzie s-au soldat mai rar cu foc (16 din 60) decât celelalte (21 din 42), deci cele codificate nu sunt un eșantion reprezentativ. Testul susține legătura dintre lipsa verificării și focul între unități proprii. Rolul alarmelor nu a putut fi testat, deoarece în niciun episod sursa nu afirmă că o alarmă a lipsit.
 
 **Cum poate fi infirmată.** Prin jurnale de unitate care ar arăta că dispozitivele angajate în lupte comunicau între ele sau că amplificarea a precedat atât alarmele, cât și lipsa legăturilor. Pentru semnalele radar, prin planșetele punctelor de comandă și dosarele din 1990 ale CAAT, confruntate cu un test al mijloacelor din dotare, și prin ordinele privind frecvența de război.
 
@@ -850,7 +875,7 @@ Unele ipoteze depind de încadrări făcute prin lectură: dacă o condiție loc
 
 **Separarea rolurilor.** Pregătirea textelor, codificarea și comparația cu bilanțul sunt etape distincte. Pentru orașe și pentru întâlnirile dintre unități, codificatorii primesc, în ordine aleatorie, texte fără nume de locuri, persoane și unități și fără mențiuni despre victime sau deznodământ; ipoteza și prima codificare nu le sunt comunicate. Pentru decesele din București sunt ascunse numele și prima codificare. Ascunderea este însă parțială: cititorii de control au recunoscut 15 dintre cele 16 orașe după succesiunea faptelor. Codificarea este deci oarbă față de ipoteză, de codurile anterioare și de bilanțul din text, nu și față de identitatea orașului. Bilanțul fiecărui oraș a fost fixat separat, înaintea codificării, după o regulă unică pentru sursele contradictorii.
 
-**Codificatorii.** Codificatorii sunt instanțe separate ale unui model de limbaj (Claude Opus 5.6), fără acces la redactarea lucrării și la răspunsurile celorlalte instanțe. Ei nu sunt evaluatori independenți în sensul obișnuit: fiind același model, pot repeta aceleași erori, iar texte despre decembrie 1989 pot face parte din datele lor de antrenare. Codificatorii orașelor indică, de aceea, ce orașe au recunoscut, iar calculul este refăcut fără ele. Procedura verifică aplicarea constantă a regulii și reduce influența bilanțului cunoscut; nu înlocuiește codificarea de către persoane.
+**Codificatorii.** Codificatorii sunt instanțe separate ale unui model de limbaj (Claude Opus 5.6), fără acces la redactarea lucrării și la răspunsurile celorlalte instanțe. Ei nu sunt evaluatori independenți în sensul obișnuit: fiind același model, pot repeta aceleași erori, iar texte despre decembrie 1989 pot face parte din datele lor de antrenare. Codificatorii orașelor indică, de aceea, ce orașe au recunoscut, iar calculul este refăcut fără ele. Pentru orașe, calculul principal nu a mai putut fi refăcut astfel, deoarece au rămas numai trei (capitolul 3). Procedura verifică aplicarea constantă a regulii și reduce influența bilanțului cunoscut; nu înlocuiește codificarea de către persoane.
 
 | Test | Ipoteza | Unitățile codificate | Codificatori | Măsura |
 |---|---|---|---|---|

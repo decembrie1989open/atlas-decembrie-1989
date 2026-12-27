@@ -1,0 +1,42 @@
+T1. Condițiile locale și numărul morților
+  Fiabilitate (alfa Krippendorff ordinal; prag 0,667)
+    C1: 0,777; coduri NC: 6 din 48
+    C2: 0,801; coduri NC: 7 din 48
+    C3: 0,639; coduri NC: 10 din 48
+    C4: 0,895; coduri NC: 6 din 48
+    PRINCIPAL: N = 12; rho = -0,702; p = 0,0142
+  Sensibilitate
+    fără Sibiu și Brașov: N = 10; rho = -0,625; p = 0,0608
+    bilanț minim: N = 13; rho = -0,692; p = 0,0126
+    bilanț maxim: N = 13; rho = -0,714; p = 0,0069
+    numai coduri anterioare primului foc: N = 8; rho = -0,463; p = 0,2509
+    fără orașele recunoscute (12): N = 3; rho = —; p = —
+    cu Galați și Prahova: N = 14; rho = -0,695; p = 0,0075
+    eliminarea pe rând a câte unui oraș: rho între -0,826 și -0,655
+    corelație parțială, control pentru populație: N = 12; rho = -0,748
+    C4, separat (dependentă în parte de rezultat): N = 12; rho = -0,760
+
+T2. Posibilitatea verificării și deschiderea focului
+  Episoade: 102; kappa între codificatori: 0,950
+    PRINCIPAL, verificare: da → foc 4, fără foc 17; nu → foc 17, fără foc 4; raportul cotelor (corecție 0,5) = 0,066; p = 0,0001
+    secundar, alarmă anterioară: da → foc 28, fără foc 36; nu → foc 0, fără foc 0; raportul cotelor (corecție 0,5) = 0,781; p = necalculat (prag din protocol)
+    fără episoadele discutabile: da → foc 2, fără foc 10; nu → foc 11, fără foc 4; raportul cotelor (corecție 0,5) = 0,093; p = 0,0063
+    fără textele scurte: da → foc 4, fără foc 14; nu → foc 17, fără foc 4; raportul cotelor (corecție 0,5) = 0,080; p = 0,0004
+    fără textele care par să trădeze deznodământul: da → foc 3, fără foc 17; nu → foc 10, fără foc 2; raportul cotelor (corecție 0,5) = 0,048; p = 0,0002
+    un episod pe oraș: da → foc 3, fără foc 8; nu → foc 3, fără foc 2; raportul cotelor (corecție 0,5) = 0,294; p = 0,2995
+
+T3. Fiabilitatea codificării deceselor
+  N = 72; acord 69; kappa = 0,884; interval 95% (bootstrap): 0,733–1,000; prag 0,60
+    autor_neidentificat: 58 față de 56
+    foc_militar_asupra_civililor: 7 față de 8
+    foc_propriu_documentat: 3 față de 4
+    manevrare_imprudenta_accident: 1 față de 1
+    persoana_in_uniforma_garzi: 3 față de 3
+
+Corecția Holm: {'T1': '0,0142', 'T2': '0,0003'}
+
+CONTROALE ADĂUGATE DUPĂ REZULTAT
+    T1, numai codurile celor care nu au recunoscut orașul: N = 6; rho = -0,213; p = 0,7352
+    T1, numai C1 și C2: N = 12; rho = -0,634; p = 0,0304
+    T2, permutare numai în interiorul orașului: foc deși verificarea era posibilă 4, așteptat 9,161; p = 0,0000
+    T2, episoade fără concluzie: 60, dintre care 16 cu foc

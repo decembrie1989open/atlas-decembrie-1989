@@ -57,3 +57,11 @@ Hotărâtă la 27 decembrie 2026, după rezultatul T3 și din cauza lui: două d
 *Procedura:* hotărârea asupra fiecăreia dintre cele 24 de introduceri se publică. Textele cazurilor, fără introducere și fără primul cod, sunt recitite de codificatori noi. Fiecare diferență față de prima codificare se verifică în ordonanță și se publică împreună cu motivul, fără nume.
 
 *Rezultatul T3b, 27 decembrie 2026.* Codificatorii au semnalat 19 diferențe; 18 au fost acceptate și una respinsă. Motivele se află în `teste_v4/t3b_diferente.csv`, fără pagina ordonanței, deoarece aceasta ar permite identificarea persoanelor. *Precizare:* temeiul juridic al soluției (eroarea de fapt, cazul fortuit) presupune un autor cunoscut parchetului, dar textul nu îl arată; după regula 1, el nu este suficient, iar varianta care îl acceptă este raportată separat. Două introduceri au fost aplicate; pentru a treia, privind două decese din dimineața de 24 decembrie, legătura dintre foc și victime nu este directă.
+
+## Rezultatele T1 și T2, 27 decembrie 2026
+Scriptul a fost rulat o singură dată pe datele complete, apoi au fost adăugate controalele marcate ca atare.
+- **T1:** ρ = −0,702; p = 0,0142 (12 orașe). Acordul: C1 0,777; C2 0,801; C3 0,639, sub prag; C4 0,895. Analiza fără orașele recunoscute nu s-a putut calcula (trei orașe). Protocolul nu preciza dacă o condiție sub prag iese din scor; scorul a fost păstrat, iar varianta fără C3 este raportată separat.
+- **T2:** p = 0,0001 (42 de episoade cu cod comun din 102); kappa 0,950. Alarma anterioară nu este testabilă: niciun episod nu are codul „nu”.
+- **Holm:** T1 0,0142; T2 0,0003.
+- **Controale adăugate după rezultat:** T1 numai cu codurile celor care nu au recunoscut orașul (ρ = −0,213; p = 0,7352; șase orașe); T1 numai cu C1 și C2; T2 cu permutare în interiorul orașului.
+- **Verdictele** Ipotezelor I și III nu au fost ridicate.

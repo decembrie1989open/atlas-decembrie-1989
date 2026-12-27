@@ -16,9 +16,9 @@ nr=lambda x,z:f'{x:.{z}f}'.replace('.',',')
 def citeste(f):
     with open(R/f,encoding='utf8') as h: return list(csv.DictReader(h))
 def git(*a): return subprocess.run(['git','-C',str(R),*a],capture_output=True,text=True)
-def ruleaza(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s)],capture_output=True,text=True)
-REZ=['analyze_macro_hypotheses.py','exemple_metodologie.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
-with ThreadPoolExecutor(5) as ex: IES=dict(ex.map(ruleaza,REZ+AUD))
+def ruleaza(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s),*(['date/teste_v4'] if s=='teste_v4.py' else [])],cwd=R,capture_output=True,text=True)
+REZ=['teste_v4.py','analyze_macro_hypotheses.py','exemple_metodologie.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
+with ThreadPoolExecutor(6) as ex: IES=dict(ex.map(ruleaza,REZ+AUD))
 TESTE=[]
 ISTORIC=re.compile(r'în loc de|publicate în v|[Vv]ersiun')   # rândurile din fișe care citează valoarea veche ca atare
 def test(nume,grup='baza'): return lambda f:TESTE.append((nume,grup,f)) or f
@@ -56,6 +56,9 @@ def _():
        f'{fm} ({nr(100*fm/n,1)}%), focului militarilor':'focul asupra civililor',f'pentru {an} ({nr(100*an/n,1)}%)':'decesele fără autor',
        f'{nr(100*g/m,1)}% ({g} din {m})':'ponderea garnizoanelor',f'coincid în {ac} de cazuri (kappa Cohen {nr((ac/len(K)-pe)/(1-pe),3)}':'acordul T3',
        f"{sum(int(r['morti_post22_dec']) for r in J)} de morți":'totalul din setul de date'}
+    o=IES['teste_v4.py'].stdout; x=re.search(r'PRINCIPAL: N = (\d+); rho = -([\d,]+); p = ([\d,]+)',o); y=re.search(r'verificare: da → foc (\d+), fără foc (\d+); nu → foc (\d+), fără foc (\d+)',o)
+    if x and y: A|={f'cuprinde {x[1]} orașe':'T1, orașele',f'(ρ = −{x[2]}; p = {x[3]})':'T1, corelația',f'| Verificarea era posibilă | {y[1]} | {y[2]} |':'T2, primul rând',f'| Verificarea nu era posibilă | {y[3]} | {y[4]} |':'T2, al doilea rând'}
+    else: A['(rezultatele T1 și T2)']='teste_v4.py nu a dat rezultate'
     return [f'{v}: textul nu conține „{k}”, valoarea calculată din date' for k,v in A.items() if k not in CORP]
 @test('Afirmațiile retrase nu reapar')
 def _():

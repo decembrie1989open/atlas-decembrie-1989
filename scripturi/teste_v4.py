@@ -100,6 +100,25 @@ def t3(d):
         i=[g.randrange(len(R)) for _ in R]; k=kappa([x[j] for j in i],[y[j] for j in i]); k is not None and B.append(k)
     B.sort(); print(f'\nT3. Fiabilitatea codificării deceselor\n  N = {len(R)}; acord {sum(a==b for a,b in zip(x,y))}; kappa = {f3(kappa(x,y))}; interval 95% (bootstrap): {f3(B[int(.025*len(B))])}–{f3(B[int(.975*len(B))])}; prag 0,60')
     for c in sorted(set(x)|set(y)): print(f'    {c}: {x.count(c)} față de {y.count(c)}')
+def dupa(d):
+    """Controale adăugate după aflarea rezultatului; nu fac parte din protocol."""
+    print('\nCONTROALE ADĂUGATE DUPĂ REZULTAT'); C=citeste(d,'t1_coduri.csv'); B={r['oras']:r for r in citeste(d,'t1_bilant.csv')}; P=[o for o in B if B[o]['tip']=='principal' and B[o]['principal']!='NA']
+    def run(n,f):
+        z=[(f(o),float(B[o]['principal'])) for o in P]; z=[x for x in z if x[0] is not None]; r,p=perm(*map(list,zip(*z))); print(f'    T1, {n}: N = {len(z)}; rho = {f3(r)}; p = {f4(p)}')
+    D=[r for r in C if r['recunoscut']=='nu']
+    def neres(o):
+        m=[st.median(v) for k in(1,2,3) if (v:=[int(r[f'c{k}']) for r in D if r['oras']==o and r[f'c{k}']!='NC'])]; return st.fmean(m) if len(m)>=2 else None
+    run('numai codurile celor care nu au recunoscut orașul',neres); run('numai C1 și C2',lambda o:scor(C,o,conds=(1,2)))
+    ac=lambda r:r['verificare_a'] if r['verificare_a']==r['verificare_b'] else 'NC'
+    E=citeste(d,'t2_episoade.csv'); q=[r for r in E if ac(r)!='NC']; I={}; [I.setdefault(r['oras'],[]).append(i) for i,r in enumerate(q)]; g=random.Random(SEED); S=[]; o=sum(ac(r)=='da' and r['foc']=='da' for r in q)
+    for _ in range(N):
+        f=[r['foc'] for r in q]
+        for L in I.values():
+            v=[f[i] for i in L]; g.shuffle(v)
+            for i,x in zip(L,v): f[i]=x
+        S.append(sum(ac(r)=='da' and y=='da' for r,y in zip(q,f)))
+    m=st.fmean(S); print(f'    T2, permutare numai în interiorul orașului: foc deși verificarea era posibilă {o}, așteptat {f3(m)}; p = {f4((sum(abs(x-m)>=abs(o-m)-1e-9 for x in S)+1)/(N+1))}')
+    n=[r for r in E if ac(r)=='NC']; print(f"    T2, episoade fără concluzie: {len(n)}, dintre care {sum(r['foc']=='da' for r in n)} cu foc")
 def proba():
     assert abs(spearman([1,2,3,4,5],[5,6,7,8,7])-0.8207826816681233)<1e-9
     assert abs(fisher(8,2,1,5)-0.03496503496503495)<1e-9 and abs(fisher(3,1,1,3)-0.4857142857142857)<1e-9
@@ -111,4 +130,4 @@ def proba():
 if __name__=='__main__':
     if sys.argv[1:]==['--proba']: proba()
     else:
-        d=sys.argv[1]; p={k:v for k,v in (('T1',t1(d)),('T2',t2(d))) if v is not None}; t3(d); print('\nCorecția Holm:',{k:f4(v) for k,v in holm(p).items()})
+        d=sys.argv[1]; p={k:v for k,v in (('T1',t1(d)),('T2',t2(d))) if v is not None}; t3(d); print('\nCorecția Holm:',dict(sorted((k,f4(v)) for k,v in holm(p).items()))); dupa(d)

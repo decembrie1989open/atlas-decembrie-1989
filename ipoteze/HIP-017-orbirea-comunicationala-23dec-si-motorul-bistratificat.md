@@ -118,3 +118,7 @@ Rechizitoriul din `2022` nu analizează niciunul dintre cele trei incidente de m
 - Căderea telefoanelor la Arad nu mai este prezentată ca efect al deciziei de la București: Raportul Senatului o atribuie unui ordin al comandantului diviziei.
 - Au fost retrase numărul de „34 de pasaje” cu alarme radar, pe care scripturile publice nu îl reproduc, și estimarea că incidentele neexplicate ar fi avut o pondere neînsemnată.
 - Persoanele de rang mediu și victimele sunt indicate prin funcție sau rol.
+
+## Completări în v4.0
+
+Din 102 întâlniri între forțe proprii, 42 au putut fi codificate după posibilitatea verificării. S-a tras în 4 din 21 de cazuri când verificarea era posibilă și în 17 din 21 când nu era (testul exact Fisher, `p = 0,0001`). Rolul alarmelor nu a putut fi testat (capitolul 5).

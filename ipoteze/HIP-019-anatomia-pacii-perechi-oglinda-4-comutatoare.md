@@ -135,3 +135,7 @@ Codificarea a fost făcută de autor, care cunoștea bilanțul. La Brăila, `C3`
 - A fost adăugată comparația numai între garnizoane majore, în care efectul armelor la civili nu este semnificativ.
 - Persoanele de rang mediu sunt indicate prin funcție.
 - Pentru Prahova, trimiterea la o fișă care nu există în repository a fost înlocuită cu liniile din `Vol. 7`.
+
+## Completări în v4.0
+
+Recodificarea condițiilor `C1–C3` pentru cele 16 orașe din Raportul Senatului, fără comunicarea ipotezei și a bilanțului, dă o corelație negativă cu numărul morților (`ρ = −0,702`, `p = 0,0142`, 12 orașe). Mascarea a fost însă insuficientă: numai cu codurile celor care nu au recunoscut orașul, relația nu mai este vizibilă (`ρ = −0,213`, șase orașe). Verdictul rămâne exploratoriu (capitolul 3).

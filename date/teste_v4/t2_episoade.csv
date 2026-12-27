@@ -1,0 +1,103 @@
+id,oras,verificare_a,verificare_b,alarma,foc,discutabil,scurt,indiciu
+E001,Brașov,nu,nu,da,da,nu,nu,nu
+E002,Arad,NC,NC,NC,da,nu,nu,nu
+E003,Buzău,NC,NC,NC,nu,da,nu,nu
+E004,Târgoviște,da,da,da,nu,nu,nu,nu
+E005,Sibiu,NC,NC,NC,nu,nu,nu,nu
+E006,București,da,da,da,nu,da,da,nu
+E007,Hunedoara,NC,NC,NC,nu,nu,nu,nu
+E008,București,da,da,da,nu,nu,nu,nu
+E009,Brașov,NC,NC,NC,nu,nu,nu,nu
+E010,Arad,nu,nu,NC,nu,nu,nu,da
+E011,Arad,NC,NC,NC,da,nu,nu,nu
+E012,Reșița,NC,NC,da,nu,nu,da,nu
+E013,București,NC,NC,da,nu,da,da,nu
+E014,Sibiu,NC,NC,NC,nu,da,nu,nu
+E015,Târgoviște,NC,NC,NC,nu,nu,da,nu
+E016,Arad,NC,NC,NC,nu,nu,da,nu
+E017,Cluj-Napoca,da,da,NC,nu,da,nu,nu
+E018,Sibiu,NC,NC,NC,nu,nu,da,nu
+E019,Otopeni,NC,NC,NC,nu,nu,da,nu
+E020,Prahova: Combinatul Petrochimic Teleajen,NC,NC,da,nu,nu,nu,nu
+E021,Brașov,nu,nu,da,da,nu,nu,nu
+E022,Brașov,nu,nu,da,nu,nu,nu,nu
+E023,Craiova,da,da,da,nu,nu,nu,nu
+E024,București,NC,NC,NC,nu,da,nu,nu
+E025,"Prahova: Ploiești, km 5",NC,NC,da,nu,nu,nu,nu
+E026,Brașov,NC,NC,NC,da,da,nu,nu
+E027,București,NC,NC,da,nu,nu,da,nu
+E028,Târgu Mureș,NC,NC,da,da,da,da,nu
+E029,Sibiu,NC,NC,da,da,nu,nu,nu
+E030,Brașov,NC,NC,da,da,nu,nu,nu
+E031,Brașov,da,da,da,nu,nu,nu,nu
+E032,Târgoviște,NC,NC,NC,nu,nu,nu,nu
+E033,Brăila,nu,nu,da,da,da,nu,nu
+E034,Brăila,NC,NC,da,da,da,nu,nu
+E035,Otopeni,NC,NC,da,nu,da,da,nu
+E036,Târgoviște,NC,NC,da,nu,nu,da,nu
+E037,București,da,da,NC,nu,nu,nu,nu
+E038,Brăila,NC,NC,NC,da,nu,nu,nu
+E039,Huedin,da,da,da,nu,da,nu,nu
+E040,Otopeni,da,da,da,nu,nu,nu,nu
+E041,Otopeni,da,da,da,da,nu,nu,da
+E042,Arad,NC,NC,da,nu,nu,nu,nu
+E043,București,NC,NC,NC,nu,da,nu,nu
+E044,Sibiu,da,da,NC,nu,nu,nu,nu
+E045,Brașov,da,da,NC,nu,da,nu,nu
+E046,Arad,NC,NC,da,da,nu,nu,nu
+E047,București,da,da,da,nu,nu,da,nu
+E048,Arad,NC,NC,da,da,nu,nu,nu
+E049,București,nu,nu,da,da,nu,nu,da
+E050,București,nu,nu,da,da,da,nu,da
+E051,Brăila,NC,NC,NC,da,nu,nu,nu
+E052,Caransebeș,NC,NC,da,nu,da,da,nu
+E053,București,NC,NC,da,nu,da,da,nu
+E054,Brașov,NC,NC,da,da,nu,nu,nu
+E055,Brașov,NC,NC,da,nu,nu,da,nu
+E056,Brașov,nu,nu,da,da,da,nu,nu
+E057,Brăila,nu,nu,NC,da,nu,nu,nu
+E058,Brașov,nu,nu,NC,da,da,nu,da
+E059,Arad,nu,nu,da,da,nu,nu,nu
+E060,București,NC,NC,NC,nu,nu,nu,nu
+E061,Cluj-Napoca,NC,NC,NC,nu,nu,da,nu
+E062,București,NC,NC,da,nu,nu,nu,nu
+E063,București,nu,nu,da,nu,nu,nu,nu
+E064,București,NC,NC,NC,nu,nu,nu,nu
+E065,Brașov,NC,NC,da,da,nu,nu,nu
+E066,Brașov,NC,NC,NC,nu,nu,nu,nu
+E067,Brașov,NC,NC,NC,nu,da,nu,nu
+E068,Arad,da,da,NC,nu,da,da,nu
+E069,București,NC,da,da,nu,da,nu,nu
+E070,Sibiu,nu,da,da,da,da,nu,da
+E071,Constanța,nu,nu,da,da,nu,nu,nu
+E072,Brașov,da,da,da,nu,da,nu,nu
+E073,Arad,NC,da,da,da,nu,nu,nu
+E074,Prahova: Sinaia,NC,NC,NC,nu,nu,nu,nu
+E075,București,da,da,NC,nu,da,nu,nu
+E076,Brașov,NC,NC,da,nu,nu,da,nu
+E077,București,nu,nu,NC,da,nu,nu,da
+E078,Brașov,NC,NC,da,nu,nu,nu,nu
+E079,Arad,NC,NC,da,nu,nu,nu,nu
+E080,București,NC,NC,NC,nu,nu,da,nu
+E081,Arad,NC,NC,da,nu,nu,nu,nu
+E082,Turda,NC,NC,da,nu,nu,nu,nu
+E083,Arad,NC,NC,da,nu,da,nu,nu
+E084,București,nu,nu,da,da,nu,nu,nu
+E085,Prahova: Hipodromul Ploiești (la întors),da,da,da,da,da,nu,nu
+E086,Prahova: penitenciarul Târgșor,da,da,da,nu,nu,nu,nu
+E087,Sibiu,NC,NC,NC,nu,da,da,nu
+E088,București,NC,NC,da,nu,nu,nu,nu
+E089,Brașov,da,da,da,nu,nu,nu,nu
+E090,Brașov,nu,nu,da,da,nu,nu,da
+E091,Constanța (Mangalia),da,da,da,da,nu,nu,nu
+E092,Brașov,NC,NC,da,nu,nu,nu,nu
+E093,Brașov,NC,NC,NC,nu,da,nu,nu
+E094,Prahova: zona Negoiești–Strejnic,nu,nu,da,nu,nu,nu,da
+E095,Târgoviște,NC,NC,da,nu,nu,da,nu
+E096,Brașov,nu,nu,NC,da,da,nu,da
+E097,Brașov,nu,nu,da,da,da,nu,nu
+E098,Brașov,NC,NC,da,da,nu,nu,nu
+E099,București,nu,nu,da,da,nu,nu,nu
+E100,Sibiu,NC,NC,NC,nu,nu,nu,nu
+E101,București,nu,nu,da,da,nu,nu,da
+E102,Prahova: Hipodromul Ploiești (la dus),da,da,da,da,da,nu,nu
