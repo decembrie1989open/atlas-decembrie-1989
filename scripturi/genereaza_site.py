@@ -8,7 +8,7 @@ O zonă marcată:   <!-- lucrare: LOC | CE | opțiuni -->…<!-- /lucrare -->
   LOC   numărul capitolului (8), anexa (A.2, B, C, D), „sinteza”
   CE    titlu · titlu-intreg (cu „Ipoteza I.”) · numar · nota (LOC antet) · caseta [k] · intro · text · infirmare [k] · tabel k · legenda k · randuri k · sectiune: Titlul · procedee · surse · lista
         „sectiune: Titlul / 2” sau „/ Începutul grupei” alege o grupă, adică paragrafele de după un titlu îngroșat de la începutul unui paragraf (0 = cele dinaintea primului)
-  opțiuni  tabele (tabelele rămân în text) · fara-titlu · carduri · grupa-titlu · stats · p=1-2 (paragrafele indicate) · f=1-3 (frazele indicate) · fara-lead (fără titlul îngroșat) · inline (fără <p>)
+  opțiuni  tabele (tabelele rămân în text) · fara-titlu · carduri · rand (casete pe rânduri, cu tabele) · grupa-titlu · stats · p=1-2 (paragrafele indicate) · f=1-3 (frazele indicate) · fara-lead (fără titlul îngroșat) · inline (fără <p>)
 """
 import html,re,sys
 from collections import defaultdict
@@ -193,11 +193,11 @@ def surse(b):
     return '\n'.join(o)
 def zona(B,marcaj):
     p=[x.strip() for x in marcaj.split('|')]; loc,ce=p[0],p[1]; op=dict((x.split('=',1)+[''])[:2] for x in (p[2].split() if len(p)>2 else [])); X=alege(B,loc,ce,op); fel=ce.split()[0]
-    T='tabele' in op or fel in('tabel','procedee','randuri','surse','erata'); F=fel=='legenda'
+    T='tabele' in op or 'rand' in op or fel in('tabel','procedee','randuri','surse','erata'); F=fel=='legenda'
     Y=[b for b in X if (b.fel!='tabel' or T) and (b.fel!='figura' or F)]
     if fel=='procedee': Y=[b for b in Y if b.fel=='h3' or b.grupa!=max(x.grupa for x in X)]
     for b in Y:
-        if not(b.fel=='h3' and ('fara-titlu' in op or 'carduri' in op)) and 'f' not in op: b.folosit+=1
+        if not(b.fel=='h3' and ('fara-titlu' in op or 'carduri' in op or 'rand' in op)) and 'f' not in op: b.folosit+=1
     if 'f' in op or 'fara-lead' in op or 'inline' in op:
         P=[b for b in Y if b.fel=='p']; o=[]
         for b in P: h=lead(b)[1] if 'fara-lead' in op else b.html; o.append(fraze(b,h,op['f']) if 'f' in op else h)
@@ -210,6 +210,21 @@ def zona(B,marcaj):
     if fel=='randuri': return Y[0].html.split('<tbody>\n')[1].split('\n</tbody>')[0]
     if fel=='legenda': return re.sub(r'^<p>|</p>$|<a [^>]*>| &#8599;</a>|</a>','',Y[0].html)
     if fel=='infirmare': return ''.join(re.sub(r'^<p>|</p>$','',b.html) if len(Y)==1 else b.html for b in Y)
+    if 'rand' in op:   # casete citite pe rânduri: cele lungi sau cu tabel ocupă toată lățimea, iar una rămasă singură pe rând, la fel
+        o=[]; G=[]
+        for g in grupe([b for b in Y if b.fel!='h3']):
+            c=[]
+            while len(g)>1 and g[-1].fel=='tabel': c.insert(0,g.pop())
+            G+=[g]+([c] if c else [])   # tabelul de la sfârșit stă separat
+        for g in G:
+            if g[0].fel=='tabel' or not g[0].grupa: o.append([' intro',''.join(b.html for b in g)]); continue
+            t,q=lead(g[0]); x=f'<h3>{t}</h3>'+q+''.join(b.html for b in g[1:])
+            o.append([' lat' if any(b.fel in('tabel','citat','lista') for b in g) or len(re.sub(r'<[^>]+>',' ',x).split())>150 else '',x])
+        k=0
+        while k<len(o):
+            if not o[k][0] and (k+1==len(o) or o[k+1][0]): o[k][0]=' lat' if len(re.sub(r'<[^>]+>',' ',o[k][1]).split())>90 else ' lat scurt'
+            k+=1 if o[k][0] else 2
+        return '\n'.join(f'<div class="m-card{c}">{x}</div>' for c,x in o)
     if 'carduri' in op:
         o=[]
         for g in grupe([b for b in Y if b.fel!='h3']):
