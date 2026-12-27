@@ -37,11 +37,11 @@ Sursele complementare oficiale (volumul I integral al rechizitoriului din 2019, 
 |---|---|---|:---:|
 | Pot fi verificate cifrele și citatele din documentele oficiale fără a cunoaște adevărul faptelor? | Recalcularea totalurilor, căutarea în text | Da: au fost găsite totaluri greșite și un termen atribuit fără temei în textul disponibil | 14, 15 |
 | Se poate afla dacă două documente se confirmă independent? | Comparația automată a textelor | În parte: pasajele comune pot fi găsite și măsurate, dar direcția preluării rămâne adesea incertă | 12 |
-| Poate un model de limbaj să codifice un text fără să recunoască despre ce oraș este vorba? | Experimentul E1 | Nu în măsura cerută: 24,2% dintre răspunsuri numesc orașul, față de pragul de 15% | 5 |
-| Îi modifică răspunsurile o informație despre oraș sau despre numărul morților? | Experimentul E2 | Nu sistematic: diferențe medii de −0,015, respectiv 0,012, pe o scară de la −1 la +1 | 5 |
-| Dă modelul aceleași răspunsuri la o nouă rulare? | Experimentul E3 | În mare măsură: kappa 0,782; acordul cu oamenii nu este măsurat | 5 |
+| Poate un model de limbaj să codifice un text fără să recunoască despre ce oraș este vorba? | Experimentul E1 | Nu în măsura cerută: Claude numește orașul în 24,2% dintre răspunsuri, Gemini în 14,9%; la ambele, limita superioară a intervalului depășește pragul de 15% | 5 |
+| Îi modifică răspunsurile o informație despre oraș sau despre numărul morților? | Experimentul E2 | Nu sistematic: diferențe medii de −0,015, respectiv 0,012, pe o scară de la −1 la +1; la fel la Gemini (0,018 și −0,014) | 5 |
+| Dă modelul aceleași răspunsuri la o nouă rulare? | Experimentul E3 | În mare măsură: kappa 0,782 la Claude și 0,809 la Gemini; între cele două modele, 0,689; acordul cu oamenii nu este măsurat | 5 |
 | Se menține o asociere când codificatorul nu cunoaște ipoteza și bilanțul? | Testele T1 și T2 | La T2, da, cu rezerve. La T1, asocierea apare (ρ = −0,702), dar cititorii de control au recunoscut 15 dintre cele 16 orașe; numai cu codurile celor care nu au recunoscut orașul, ea nu se mai observă (șase orașe) | 5, 9, 10 |
-| Se menține asocierea din T1 dacă modelul primește fragmente scurte în locul textului întreg? | Experimentul E4 | Neconcludent: au rămas opt orașe, sub minimul de zece stabilit înainte | 5, 9 |
+| Se menține asocierea din T1 dacă modelul primește fragmente scurte în locul textului întreg? | Experimentul E4 | Neconcludent: au rămas opt orașe, la Gemini șapte, sub minimul de zece stabilit înainte | 5, 9 |
 
 Pentru cele 40 de județe din provincie au fost folosite teste prin permutare (20.000 de repetări, `seed = 42`), iar valorile `p` ale celor șapte teste principale au fost ajustate prin procedura Holm–Bonferroni. Ipotezele au fost formulate după explorarea acelorași date, astfel încât valorile `p` nu au caracterul confirmator al unui test stabilit anterior analizei. Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj, care au fost folosite și drept codificatori; rolul și limitele lor sunt descrise în capitolul 5 și pe [pagina de metodologie](https://decembrie1989open.github.io/atlas-decembrie-1989/metodologie.html#ai).
 

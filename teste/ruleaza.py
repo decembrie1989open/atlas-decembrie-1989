@@ -262,6 +262,22 @@ def _():
     if EXT: return []   # se poate număra numai fără texte_externe/, cum rulează testele pe GitHub
     n=[int(x) for x in re.search(r'(?m)^total +([\d ]+)$',IES['audit_citate.py'].stdout)[1].split()][4]
     return [] if f'pentru {n} dintre acestea este nevoie de texte neincluse' in CORP else [f'capitolul 3 nu indică {n} de citate care cer texte neincluse']
+@test('Comparația Claude–Gemini din capitolul 5 este cea calculată')
+def _():
+    o=IES['experimente_v4.py'].stdout; e=[]; L=[[c.strip() for c in l.strip('|').split('|')] for l in CORP.splitlines() if re.match(r'\| E[1-4], ',l)]
+    if len(L)!=6: return [f'tabelul are {len(L)} rânduri, nu 6']
+    CIF={7:'Șapte',8:'Opt',9:'Nouă',10:'Zece'}; m2=lambda x:x.replace('-','−')
+    for k,m in ((1,'claude'),(2,'gemini')):
+        s={x:o[o.index(f'{x}. ',o.index(f'E1. Cât de orb este codificatorul? ({m})')):] for x in('E1','E2','E4')}
+        a=re.search(r'corect: ([\d,]+%) .*?95% \[([\d,]+)%; ([\d,]+%)\]',s['E1']); V=[f'{a[1]}; interval de 95%: {a[2]}–{a[3]}']
+        for u in ('TESTUL PRINCIPAL 1','TESTUL PRINCIPAL 2','numar_mic − numar_mare'):
+            a=re.search(re.escape(u)+r'.*?diferența = ([-\d,]+);.*?90% \[([-\d,]+); ([-\d,]+)\]',s['E2']); V.append(m2(f'{a[1]}; interval de 90%: de la {a[2]} la {a[3]}'))
+        a=re.search(m+r', fara și fara_2: .*?acord ([\d,]+%); kappa .*?= ([\d,]+)',o); V.append(f'Acord de {a[1]}; kappa {a[2]}')
+        a=re.search(r'T1b: N = (\d+); rho = ([-\d,]+); p = ([\d,]+)',s['E4']); V.append(m2(f'{CIF[int(a[1])]} orașe; ρ = {a[2]}; p = {a[3]}'))
+        e+=[f'{r[0]}, {m}: „{r[k]}”, calculat „{v}”' for r,v in zip(L,V) if r[k]!=v]
+    x=re.search(r'COMPARAȚIA MODELELOR pe (\d+) .*?\n.*?același răspuns (\d+), dintre care NC la ambele (\d+); cod la ambele (\d+), dintre care identic (\d+) și opus (\d+); NC numai la unul (\d+)\n.*?comune: ([\d,]+%)',o)
+    e+=[f'textul nu conține „{f}”' for f in (f'la {x[2]} dintre cele {x[1]} fragmente',f'coincidențe, {x[3]}, înseamnă',f'un cod la {x[4]} de fragmente, iar la {x[5]} dintre ele',f'În {x[7]} de cazuri, numai unul',f'orașul în {x[8]} dintre răspunsuri') if f not in CORP]+(['există coduri opuse'] if x[6]!='0' else [])
+    return e
 @test('Sursele complementare sunt separate în oficiale și neoficiale, la fel peste tot')
 def _():
     e=[]; O='Documente oficiale'; N='Surse neoficiale'

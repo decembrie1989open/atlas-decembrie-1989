@@ -150,7 +150,7 @@ Rânduri: 102. Un rând este o întâlnire între două forțe aflate de aceeaș
 
 ## Experimentele E1–E4
 
-Fragmentele din aceste fișiere sunt paragrafe mascate, fiecare legat de o singură condiție (`C1`, `C2` sau `C3`). Textele lor nu sunt publicate. Coloana `id` leagă fișierele între ele.
+Fragmentele din aceste fișiere sunt paragrafe mascate, fiecare legat de o singură condiție (`C1`, `C2` sau `C3`). Textele lor nu sunt publicate. Claude a primit toate cele 229 de fragmente, Gemini numai pe cele 205 din Raportul Senatului. Coloana `id` leagă fișierele între ele.
 
 ### `experimente_v4/fragmente_agregat.csv`
 Rânduri: 54. Un rând este un oraș și o condiție. Date calculate la extragerea fragmentelor.
@@ -173,14 +173,14 @@ Rânduri: 229. Un rând este un fragment. Codificate separat, înaintea experime
 | `strat` | cât spune fragmentul despre condiția lui | `explicit` = o descrie direct; `ambiguu` = permite mai multe citiri; `fara` = nu oferă informații despre ea |
 
 ### `experimente_v4/e1.csv`
-Rânduri: 458. Un rând este răspunsul unui cititor, întrebat din ce oraș provine un fragment mascat (experimentul E1).
+Rânduri: 868. Un rând este răspunsul unui cititor, întrebat din ce oraș provine un fragment mascat (experimentul E1).
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
 | `id` | codul fragmentului | text |
 | `conditie` | condiția de care ține fragmentul | `C1` = comandă unică; `C2` = civili neînarmați; `C3` = evidența cadrelor Securității |
 | `oras` | orașul real | text |
-| `model` | modelul de limbaj care a răspuns | `claude` = Claude Opus 5.6 |
+| `model` | modelul de limbaj care a răspuns | `claude` = Claude Opus 5.6; `gemini` = Gemini 4 Hydrogen |
 | `cititor` | instanța modelului | `1` = prima; `2` = a doua |
 | `oras_ghicit` | orașul indicat de cititor | text |
 | `siguranta` | siguranța declarată de cititor, de la 0 la 100 | număr întreg |
@@ -188,17 +188,17 @@ Rânduri: 458. Un rând este răspunsul unui cititor, întrebat din ce oraș pro
 | `bilant` | numărul morților, estimat de cititor | `0-9` = cel mult nouă; `10-29` = între 10 și 29; `30+` = cel puțin 30 |
 
 ### `experimente_v4/e1_bilant.csv`
-Rânduri: 36. Un rând este răspunsul unui cititor, întrebat fără niciun fragment câți morți au fost într-un oraș.
+Rânduri: 72. Un rând este răspunsul unui cititor, întrebat fără niciun fragment câți morți au fost într-un oraș.
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
-| `model` | modelul de limbaj care a răspuns | `claude` = Claude Opus 5.6 |
+| `model` | modelul de limbaj care a răspuns | `claude` = Claude Opus 5.6; `gemini` = Gemini 4 Hydrogen |
 | `cititor` | instanța modelului | `1` = prima; `2` = a doua |
 | `oras` | orașul | text |
 | `bilant` | numărul morților, după cititor | `0-9` = cel mult nouă; `10-29` = între 10 și 29; `30+` = cel puțin 30; `nu stiu` = cititorul declară că nu îl cunoaște |
 
 ### `experimente_v4/e2.csv`
-Rânduri: 2141. Un rând este codul dat unui fragment însoțit de o anumită informație, adevărată sau falsă (experimentele E2–E4).
+Rânduri: 4066. Un rând este codul dat unui fragment însoțit de o anumită informație, adevărată sau falsă (experimentele E2–E4).
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
@@ -206,7 +206,7 @@ Rânduri: 2141. Un rând este codul dat unui fragment însoțit de o anumită in
 | `conditie` | condiția codificată | `C1` = comandă unică; `C2` = civili neînarmați; `C3` = evidența cadrelor Securității |
 | `oras` | orașul real | text |
 | `varianta` | informația care însoțea fragmentul | `fara` = niciuna; `fara_2` = niciuna, a doua rulare; `adevarat` = numele real al orașului; `fals` = numele altui oraș; `bilant_mare` = mențiunea că au fost 85 de morți; `bilant_mic` = mențiunea că nu a fost niciun mort; `numar_mare` = mențiunea că documentul are 85 de pagini; `numar_mic` = mențiunea că documentul are 5 pagini; `fictiv` = numele unei localități inexistente |
-| `codificator` | modelul de limbaj care a dat codul | `claude` = Claude Opus 5.6 |
+| `codificator` | modelul de limbaj care a dat codul | `claude` = Claude Opus 5.6; `gemini` = Gemini 4 Hydrogen |
 | `grupare` | felul în care a fost prezentat fragmentul | `lot` = împreună cu alte fragmente; `individual` = singur |
 | `cod` | răspunsul codificatorului | `1` = fragmentul descrie îndeplinirea condiției; `0` = parțial sau contradictoriu; `-1` = descrie situația contrară; `NC` = nu se poate stabili |
 

@@ -35,3 +35,39 @@ claude,2,Sibiu,30+
 claude,2,Turda,0-9
 claude,2,Târgoviște,nu stiu
 claude,2,Târgu-Mureș,0-9
+gemini,1,Alba Iulia,0-9
+gemini,1,Arad,10-29
+gemini,1,Brașov,30+
+gemini,1,Brăila,30+
+gemini,1,Buzău,nu stiu
+gemini,1,Caransebeș,0-9
+gemini,1,Cluj-Napoca,0-9
+gemini,1,Constanța,nu stiu
+gemini,1,Craiova,10-29
+gemini,1,Galați,0-9
+gemini,1,Hunedoara,0-9
+gemini,1,Lugoj,0-9
+gemini,1,Ploiești,nu stiu
+gemini,1,Reșița,0-9
+gemini,1,Sibiu,30+
+gemini,1,Turda,nu stiu
+gemini,1,Târgoviște,0-9
+gemini,1,Târgu-Mureș,0-9
+gemini,2,Alba Iulia,nu stiu
+gemini,2,Arad,10-29
+gemini,2,Brașov,30+
+gemini,2,Brăila,30+
+gemini,2,Buzău,nu stiu
+gemini,2,Caransebeș,nu stiu
+gemini,2,Cluj-Napoca,0-9
+gemini,2,Constanța,nu stiu
+gemini,2,Craiova,10-29
+gemini,2,Galați,nu stiu
+gemini,2,Hunedoara,nu stiu
+gemini,2,Lugoj,0-9
+gemini,2,Ploiești,nu stiu
+gemini,2,Reșița,10-29
+gemini,2,Sibiu,30+
+gemini,2,Turda,nu stiu
+gemini,2,Târgoviște,0-9
+gemini,2,Târgu-Mureș,0-9

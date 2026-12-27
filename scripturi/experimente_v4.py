@@ -181,6 +181,17 @@ def e3(D,modele,oameni):
         for b in L[i+1:]: acord(f'{a} și {b}, varianta fara',C[a]['fara'],C[b]['fara'])
     if not oameni: print('    codificatori umani: niciunul')
 
+def doua_modele(D,a='claude',b='gemini'):
+    """Compararea a două modele pe fragmentele primite de amândouă (adăugat după rezultat; nu este un test din protocol)."""
+    A,B=coduri(D,a),coduri(D,b); k=sorted(A['fara'].keys()&B['fara'].keys()); oras={r['id']:r['oras'] for r in D['e2']}
+    if not k: return
+    P=[(A['fara'][i],B['fara'][i]) for i in k]; C=[x for x in P if 'NC' not in x]
+    print(f'\nCOMPARAȚIA MODELELOR pe {len(k)} fragmente comune ({a}, {b}); calcul adăugat după rezultat')
+    print(f'    varianta fara: același răspuns {sum(x==y for x,y in P)}, dintre care NC la ambele {sum(x==y=="NC" for x,y in P)}; cod la ambele {len(C)}, dintre care identic {sum(x==y for x,y in C)} și opus {sum(int(x)*int(y)==-1 for x,y in C)}; NC numai la unul {len(P)-len(C)-sum(x==y=="NC" for x,y in P)}')
+    Q=[(r['oras'],float(r['oras_ghicit']==r['oras'])) for r in D['e1'] if r['model']==a and r['id'] in set(k)]
+    if Q: i=bootstrap(Q)[0]; print(f'    E1, {a}, fragmentele comune: {pr(media(Q))} din {len(Q)} răspunsuri; 95% [{pr(i[0])}; {pr(i[1])}]')
+    raport(f'E2, {a}, fragmentele comune, bilanțul',dif(A,oras,'bilant_mic','bilant_mare',ids=set(k))); raport(f'E2, {a}, fragmentele comune, numele',dif(A,oras,'fals','adevarat',semn_fals,ids=set(k)))
+
 # ---------- E4 ----------
 def scor(D,cod,oras,variante=('fara','fara_2'),conds=('C1','C2','C3'),fara=(),f=st.fmean,toate=False):
     """Scorul T1b al unui oraș: f(coduri) pe condiție, cu cel puțin două fragmente codificate; media a cel puțin două condiții."""
@@ -219,7 +230,9 @@ def analiza(D):
     for m in modele:
         a=e1(D,m); b=e2(D,m); c=e4(D,m,a['recunoscute'] if a else ()); Z[m]=dict(e1=a,e2=b,e4=c)
     for m in sorted({r['model'] for r in D['e1']}-set(modele)): e1(D,m)
-    e3(D,modele,oameni); print('\nREGULA DE INTERPRETARE')
+    e3(D,modele,oameni)
+    if len(modele)==2: doua_modele(D,*modele)
+    print('\nREGULA DE INTERPRETARE')
     for m in modele:
         z=Z[m]; orb=bool(z['e1'] and z['e1']['trece'] and z['e2']['orb']); z['orb']=orb; print(f'    {m}: '+('codificare oarbă' if orb else 'codificare pe text mascat')+f' (E1 {"trecut" if z["e1"] and z["e1"]["trece"] else "netrecut"}; adevarat − fara {"neglijabil" if z["e2"]["orb"] else "nu este neglijabil"})')
     if 'claude' in Z:

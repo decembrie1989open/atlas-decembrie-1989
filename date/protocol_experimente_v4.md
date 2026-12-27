@@ -94,3 +94,15 @@ Kappa Cohen și alfa Krippendorff ordinal între `fara` și `fara_2`, între cel
 - **E3:** kappa 0,782 între `fara` și `fara_2`; niciun codificator uman.
 - **E4 (T1b), prag neatins:** opt orașe, nu cel puțin zece; ρ = 0,071; p = 0,8824. T1b nu înlocuiește T1; se raportează alături.
 - **Consecința, după regula de interpretare:** se spune „codificare pe text mascat”, nu „codificare oarbă”.
+
+**27 decembrie 2026, Gemini 4 Hydrogen (repetare, raportată separat).** 335 de loturi, rulate între 18:58 și 20:43, toate acceptate la prima încercare; niciun cod lipsă și un singur model raportat de client (`agy`, versiunea 1.6.4). Au fost codificate cele 205 fragmente din Raport. Testele au fost calculate o singură dată, după încheierea rulării. Repetarea nu intră în corecția Holm.
+
+- **E1, prag netrecut:** 14,9% din 410 răspunsuri (interval de 95%: 7,5–21,7%). Bilanțul orașului ales și cel real: ρ = 0,662 (p = 0,0224); numai cu răspunsurile greșite, ρ = 0,035 (p = 0,9134).
+- **E2-1, bilanțul:** diferență −0,014; interval de 90% [−0,054; 0,027]; p = 1,0000; efect neglijabil.
+- **E2-2, numele:** diferență 0,018; interval de 90% [0,000; 0,046]; p = 1,0000; efect neglijabil.
+- **`adevarat` − `fara`:** 0,014, neglijabil și orientat după grupa de bilanț (−0,018).
+- **Numărul fără legătură cu tema:** 0,000; interval de 90% [−0,033; 0,029]; neglijabil. La Claude era neconcludent.
+- **E3:** kappa 0,809 între `fara` și `fara_2`; între Claude și Gemini, acord de 82,4% și kappa 0,689.
+- **E4 (T1b), prag neatins:** șapte orașe; ρ = −0,357; p = 0,4425.
+- **Consecința:** se spune „codificare pe text mascat” și pentru acest model.
+- **Calcul adăugat după rezultat:** pe cele 205 fragmente comune, Claude recunoaște orașul în 25,9% dintre răspunsuri; diferențele pentru bilanț (0,016) și nume (0,000) rămân neglijabile.
