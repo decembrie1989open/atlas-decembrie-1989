@@ -90,8 +90,8 @@ PRIORITATE = ['guvern', 'mapn', 'dir-operatii', 'mstm', 'dia', 'aviatie', 'caat'
 NOTA_CARD = {('cms', 1): 'anunțat; componență neatestată', ('cms', 2): 'anunțat; componență neatestată', ('cms', 3): 'anunțat; componență neatestată',
              ('guvern', 0): 'prim-ministru: C. Dăscălescu, fără fișă', ('guvern', 1): 'demis', ('guvern', 2): 'neconstituit',
              ('mi', 1): 'fără titular cunoscut', ('mi', 2): 'fără titular cunoscut', ('trupe-chimice', 3): 'fără titular în tabel',
-             ('um-0110', 0): 'conducătorul nu are fișă', ('tvr-cmd', 1): 'șef: gl. (r.) N. Tudor, fără fișă',
-             ('tvr-cmd', 2): 'șef: gl. (r.) N. Tudor, fără fișă', ('tvr-cmd', 3): 'șef: gl. (r.) N. Tudor, fără fișă'}
+             ('um-0110', 0): 'conducătorul nu are fișă', ('tvr-cmd', 1): 'șef: un general în rezervă, fără fișă',
+             ('tvr-cmd', 2): 'șef: un general în rezervă, fără fișă', ('tvr-cmd', 3): 'șef: un general în rezervă, fără fișă'}
 # Starea celor fără funcție, acolo unde biografia dă data: (actor, primul moment)
 STARE = {'milea': {1: 'decedat la 22.12.1989'}, 'ionita': {0: 'decedat înainte de 1989'},
          'ceausescu-n': {1: 'reținut la 22.12.1989', 3: 'executat la 25.12.1989'},
@@ -99,6 +99,7 @@ STARE = {'milea': {1: 'decedat la 22.12.1989'}, 'ionita': {0: 'decedat înainte 
 
 # ---------- citate: persoanele fără fișă de actor ----------
 INLOCUIRI = [
+    (r'^gl\. \(r\) Nicolae \S+?(, impus)', r'[un general în rezervă]\1'),
     (r'(Ion Iliescu, )[^,]+, [^,]+(, Ion Ioni)', r'\1[alte două persoane]\2'),
     (r'(generalul Militaru, )[^,]+, [^,]+(, Silviu Brucan)', r'\1[…]\2'),
     (r'(Virgil Măgureanu, )generalul [^,]+, .+?( care au început)', r'\1[alte două persoane]\2'),
@@ -910,7 +911,7 @@ html = f'''<!DOCTYPE html>
     <div>
       <p>Relațiile provin din corpusul studiului: rechizitoriile din 2019 și din 2022, Raportul Comisiei senatoriale și opiniile separate, Monitorul Oficial, decretele CFSN și stenogramele din 17 și 22 decembrie 1989. Presa și Wikipedia sunt folosite numai pentru biografii și pentru situația judiciară. Fiecare citat a fost căutat în text, la locul indicat.</p>
       <p>Pagina afișează <strong>{cate(len(REL), 'relație', 'relații')}</strong>: {cate(CT['functie'], '', 'funcții și subordonări')}, {cate(CT['atribuire'], '', 'atribuiri')} și {cate(CT['conflict'], '', 'conflicte')}. {at_k} dintre atribuiri au o contraprobă, iar {at_dep} repetă altă afirmație sau se sprijină pe ea. Nu sunt afișate atribuirile care privesc o persoană în viață, ori fără dată cunoscută a decesului, și care au o singură sursă, fără document.</p>
-      <p>Au fost incluse persoane publice numite în corpus, cu funcție de decizie între 17 și 30 decembrie 1989 sau indicate de cel puțin trei persoane ca participante la grupul format înainte de 1989. Lista nu este exhaustivă: prim-ministrul Constantin Dăscălescu și generalul Nicolae Tudor, comandantul militar al Televiziunii, nu au fișă. Martorii apar cu inițiale și calitate, ca în rechizitoriu; în citate, numele persoanelor fără fișă sunt înlocuite cu o descriere între paranteze drepte, iar omisiunile sunt marcate cu […].</p>
+      <p>Au fost incluse persoane publice numite în corpus, cu funcție de decizie între 17 și 30 decembrie 1989 sau indicate de cel puțin trei persoane ca participante la grupul format înainte de 1989. Lista nu este exhaustivă: prim-ministrul Constantin Dăscălescu și generalul în rezervă numit la 22 decembrie comandant militar al Televiziunii nu au fișă. Al doilea este desemnat prin funcție, deoarece nu conducea o instituție centrală. Martorii apar cu inițiale și calitate, ca în rechizitoriu; în citate, numele persoanelor fără fișă sunt înlocuite cu o descriere între paranteze drepte, iar omisiunile sunt marcate cu […].</p>
     </div>
     <div>{tab_met}</div>
   </div>
@@ -928,7 +929,7 @@ html = f'''<!DOCTYPE html>
 
 <nav class="pager-band" aria-label="Navigare între capitole">
   <div class="pager-grid">
-    <a class="pager-link prev" href="bucuresti.html"><span class="pager-dir">&#8592; Secțiunea anterioară</span><span class="pager-title">București</span><span class="pager-sub">Capitolul 6: studiu de caz pentru Ipotezele I și III</span></a>
+    <a class="pager-link prev" href="bucuresti.html"><span class="pager-dir">&#8592; Secțiunea anterioară</span><span class="pager-title">București</span><span class="pager-sub">Capitolul 11: studiu de caz pentru Ipotezele I și III</span></a>
     <a class="pager-link next" href="metodologie.html"><span class="pager-dir">Secțiunea următoare &#8594;</span><span class="pager-title">Metodologie</span><span class="pager-sub">Corpusul, verificarea citatelor și procedeele de calcul</span></a>
   </div>
 </nav>
