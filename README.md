@@ -2,9 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481446.svg)](https://doi.org/10.5281/zenodo.25481446)
 
-**Working Paper v3.9.1 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
+**Working Paper v3.9.2 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
-- **Lucrarea (PDF, 76 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
+- **Lucrarea (PDF, 79 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
 - **Site interactiv:** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)
 - **DOI (toate versiunile):** [10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)
 - **Contact:** `decembrie1989.open@gmail.com`
@@ -13,7 +13,7 @@
 
 Datele permit analiza condițiilor în care violența s-a amplificat, nu și identificarea autorilor tirurilor neelucidate. Rechizitoriul din 2019, sursa bilanțului pe județe, și cel din 29 iulie 2022, versiunea de referință a acuzării, sunt acte pe care nicio instanță nu le-a confirmat pe fond; cauza a fost restituită definitiv la parchet la 20 septembrie 2024. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.
 
-Versiunea 3.8 corectează versiunea anterioară după o verificare integrală și integrează documente identificate ulterior: volumul I integral al rechizitoriului din 2019, sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră și proveniența stenogramei din 20 decembrie. Măsurătorile Ipotezelor VII și VIII sunt extinse la volumul integral, iar Ipoteza II este controlată prin populația urbană. Au fost corectate morții din prima fază în trei județe (Alba, Arad și Sibiu), codificarea condițiilor C1–C4 și orele debutului focului în trei orașe. Verdictele se mențin, cu precizări la Ipotezele V.b, VI și VII. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine documentare suplimentară la Ipoteza VII (Anexa A.12); lucrarea cuprinde astfel zece ipoteze. Versiunea 3.8.1 corectează scara barelor din tabelul județelor de pe site și numărul ipotezelor din subtitlul PDF-ului; datele, testele și verdictele nu se modifică. Versiunea 3.8.2 adaugă în PDF cuprinsul și linkurile către capitole, ipoteze, anexe și surse, fără modificări de conținut. Versiunea 3.9 explică, în capitolul 15, procedeele statistice și scripturile folosite, fără modificări ale datelor, testelor sau verdictelor. Versiunea 3.9.1 adaugă, în capitolul 8, numărul dosarelor închise fără trimitere în judecată, fără modificări ale verdictelor.
+Versiunea 3.8 corectează versiunea anterioară după o verificare integrală și integrează documente identificate ulterior: volumul I integral al rechizitoriului din 2019, sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră și proveniența stenogramei din 20 decembrie. Măsurătorile Ipotezelor VII și VIII sunt extinse la volumul integral, iar Ipoteza II este controlată prin populația urbană. Au fost corectate morții din prima fază în trei județe (Alba, Arad și Sibiu), codificarea condițiilor C1–C4 și orele debutului focului în trei orașe. Verdictele se mențin, cu precizări la Ipotezele V.b, VI și VII. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine documentare suplimentară la Ipoteza VII (Anexa A.12); lucrarea cuprinde astfel zece ipoteze. Versiunea 3.8.1 corectează scara barelor din tabelul județelor de pe site și numărul ipotezelor din subtitlul PDF-ului; datele, testele și verdictele nu se modifică. Versiunea 3.8.2 adaugă în PDF cuprinsul și linkurile către capitole, ipoteze, anexe și surse, fără modificări de conținut. Versiunea 3.9 explică, în capitolul 15, procedeele statistice și scripturile folosite, fără modificări ale datelor, testelor sau verdictelor. Versiunea 3.9.1 adaugă, în capitolul 8, numărul dosarelor închise fără trimitere în judecată, fără modificări ale verdictelor. Versiunea 3.9.2 adaugă, în capitolul 15, câte un exemplu de calcul pentru fiecare procedeu statistic, fără modificări ale datelor, testelor sau verdictelor.
 
 Modificările versiunilor 3.3–3.7 sunt descrise în capitolul 15. Anexa D enumeră cele 147 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8 și două în v3.8.1.
 
@@ -25,7 +25,7 @@ Modificările versiunilor 3.3–3.7 sunt descrise în capitolul 15. Anexa D enum
 | Surse externe, indicate prin link | 10 | 686.526 |
 | **Total analizat** | **43** | **1.400.902** |
 
-77,9% dintre cuvinte provin din afara Fondului SRI 11408. Fișele din `ipoteze/` conțin 194 de ancore către surse, iar lucrarea și site-ul, 491 de texte între ghilimele, dintre care 376 sunt citate din surse; restul sunt titluri, termeni și formulări proprii, enumerate în [`date/citate_exceptii.csv`](date/citate_exceptii.csv). Ancorele și citatele sunt verificate automat. Verificarea stabilește numai că textul citat există în sursă, la locul indicat; interpretarea și contextul omis rămân în afara ei. Raportul Senatului este folosit după o republicare online neoficială (Ziariști Online), necolaționată cu originalul; proveniența fiecărui text este descrisă în [`texte/README.md`](texte/README.md).
+77,9% dintre cuvinte provin din afara Fondului SRI 11408. Fișele din `ipoteze/` conțin 194 de ancore către surse, iar lucrarea și site-ul, 495 de texte între ghilimele, dintre care 380 sunt citate din surse; restul sunt titluri, termeni și formulări proprii, enumerate în [`date/citate_exceptii.csv`](date/citate_exceptii.csv). Ancorele și citatele sunt verificate automat. Verificarea stabilește numai că textul citat există în sursă, la locul indicat; interpretarea și contextul omis rămân în afara ei. Raportul Senatului este folosit după o republicare online neoficială (Ziariști Online), necolaționată cu originalul; proveniența fiecărui text este descrisă în [`texte/README.md`](texte/README.md).
 
 Sursele complementare (volumul I integral al rechizitoriului din 2019, ordonanțele din 2010 și 2015, sinteza Parchetelor Militare din 1992, încheierea Înaltei Curți din 2024, documente militare din 1990–1991, fragmente din *Sinteza Parchetelor Militare* și scanări din dosarul penal) sunt citate prin link. Ele nu fac parte din corpus și nu intră în numărul de cuvinte sau în testele principale. Volumul I integral al rechizitoriului din 2019 servește măsurătorilor Ipotezelor VII și VIII, sinteza din 1992, unei comparații textuale, iar recensământul, controlului suplimentar al Ipotezei II. Lista lor se află în [`date/ATRIBUIRE_SI_SURSE.md`](date/ATRIBUIRE_SI_SURSE.md).
 
@@ -145,6 +145,9 @@ python3 scripturi/analyze_macro_hypotheses.py
 # Textele comune, numărătorile de cuvinte, adunările, muniția și energia
 python3 scripturi/analyze_pillar2_pillar3.py
 
+# Exemplele de calcul din secțiunea de metodologie
+python3 scripturi/exemple_metodologie.py
+
 # Citatele din fișele de ipoteză și din extrase
 python3 scripturi/audit_corpus.py
 
@@ -170,7 +173,7 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `metodologie.html` | Metodologia (capitolul 15) și tabelul interactiv al celor 42 de unități teritoriale |
 | `anexe.html` | Abrevieri, surse, bibliografie și erată (Anexele B–D) |
 | `assets/` | Stilurile și scripturile comune ale site-ului |
-| `working-paper/` | Lucrarea v3.9.1, în Markdown și PDF |
+| `working-paper/` | Lucrarea v3.9.2, în Markdown și PDF |
 | `texte/` | Cele 33 de texte incluse și descrierea regimului lor juridic |
 | `figuri/` | Cele 14 planșe (PNG, 300 DPI) |
 | `ipoteze/` | Cele 18 fișe de lucru, fiecare cu ipoteza de care aparține, verdictul și ancorele către surse |

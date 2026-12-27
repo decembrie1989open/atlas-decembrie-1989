@@ -763,7 +763,7 @@ def make_fig5():
         ], "modele de limbaj și autor"),
         ("3", "Citatele", FOREST, "control automat", [
             "194 de ancore în fișe",
-            "491 de texte între ghilimele: 376 de citate regăsite la locul indicat, 115 declarate separat",
+            "495 de texte între ghilimele: 380 de citate regăsite la locul indicat, 115 declarate separat",
             "se verifică existența citatului, nu interpretarea",
         ], "cod reproductibil"),
         ("4", "Statistica", BURG, "7 teste principale", [

@@ -1354,3 +1354,21 @@ main .spread .refute-note, main section.band.alt .refute-note { background: none
 
 /* Numele lungi de fișiere se pot întrerupe pe ecrane înguste. */
 code { overflow-wrap: anywhere; }
+
+/* Procedeele de calcul: explicația la stânga, exemplul de calcul la dreapta */
+.proc-lead { margin: 0 0 24px; font-family: "Newsreader", Georgia, serif; font-size: 17px; line-height: 1.53; color: var(--ink); }
+.proc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: "idea ex" "res ex"; grid-template-rows: auto 1fr; column-gap: clamp(30px, 3.4vw, 56px); padding: 16px 0 30px; border-top: 2px solid var(--ink); }
+.proc-idea { grid-area: idea; }
+.proc-ex { grid-area: ex; min-width: 0; }
+.proc-res { grid-area: res; }
+.proc h3 { margin: 0 0 8px; font-family: "Newsreader", Georgia, serif; font-size: clamp(19px, 1.55vw, 23px); font-weight: 600; line-height: 1.2; color: var(--ink); }
+.proc h4 { margin: 4px 0 6px; font-size: 13.5px; font-weight: 600; color: var(--burgundy); }
+.proc p { margin: 0 0 12px; font-family: "Newsreader", Georgia, serif; font-size: 17px; line-height: 1.53; color: var(--ink); }
+.proc .table-scroll { margin: 4px 0 14px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: var(--white); }
+table.data-grid.proc-table { min-width: 0; width: 100%; }
+table.data-grid.proc-table thead th { white-space: normal; text-transform: none; vertical-align: bottom; cursor: default; }
+table.data-grid.proc-table tbody td, table.data-grid.proc-table tbody th { padding: 6px 12px; }
+.proc-lead a:not([class]), .proc a:not([class]) { color: var(--oxford); }
+@media (max-width: 1120px) {
+  .proc { grid-template-columns: minmax(0, 1fr); grid-template-areas: "idea" "ex" "res"; }
+}

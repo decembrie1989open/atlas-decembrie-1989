@@ -1,9 +1,9 @@
 # Decembrie 1989 în sursele oficiale: auditul documentelor și geografia violenței după 22 decembrie
 
-**Working Paper v3.9.1 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
+**Working Paper v3.9.2 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv și date:** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`  
-**Corpus analizat:** 43 de surse, 1.400.902 cuvinte (77,9% din afara Fondului SRI): 33 de texte incluse în repository și 10 surse externe, indicate prin link | 194 de ancore în fișele de ipoteză și 376 de citate în lucrare și pe site, verificate automat | 14 planșe  
-**Notă de versiune:** v3.8 corectează versiunea anterioară după o verificare integrală și integrează documente identificate ulterior: volumul I integral al rechizitoriului din 2019, sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră și proveniența stenogramei din 20 decembrie. Măsurătorile Ipotezelor VII și VIII sunt extinse la volumul integral, iar Ipoteza II este controlată prin populația urbană. Au fost corectate morții din prima fază în trei județe (Alba, Arad și Sibiu), codificarea condițiilor C1–C4 și orele debutului focului în trei orașe. Verdictele se mențin, cu precizări la Ipotezele V.b, VI și VII. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine documentare suplimentară la Ipoteza VII (Anexa A.12); lucrarea cuprinde astfel zece ipoteze. Modificările versiunilor 3.3–3.7 sunt descrise în capitolul 15, iar corecturile, în Anexa D. Versiunea 3.8.1 corectează scara barelor din tabelul județelor de pe site și numărul ipotezelor din subtitlul PDF-ului; datele, testele și verdictele nu se modifică. Versiunea 3.8.2 adaugă în PDF cuprinsul și linkurile către capitole, ipoteze, anexe și surse, fără modificări de conținut. Versiunea 3.9 explică, în capitolul 15, procedeele statistice și scripturile folosite, fără modificări ale datelor, testelor sau verdictelor. Versiunea 3.9.1 adaugă, în capitolul 8, numărul dosarelor închise fără trimitere în judecată, fără modificări ale verdictelor.
+**Corpus analizat:** 43 de surse, 1.400.902 cuvinte (77,9% din afara Fondului SRI): 33 de texte incluse în repository și 10 surse externe, indicate prin link | 194 de ancore în fișele de ipoteză și 380 de citate în lucrare și pe site, verificate automat | 14 planșe  
+**Notă de versiune:** v3.8 corectează versiunea anterioară după o verificare integrală și integrează documente identificate ulterior: volumul I integral al rechizitoriului din 2019, sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră și proveniența stenogramei din 20 decembrie. Măsurătorile Ipotezelor VII și VIII sunt extinse la volumul integral, iar Ipoteza II este controlată prin populația urbană. Au fost corectate morții din prima fază în trei județe (Alba, Arad și Sibiu), codificarea condițiilor C1–C4 și orele debutului focului în trei orașe. Verdictele se mențin, cu precizări la Ipotezele V.b, VI și VII. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine documentare suplimentară la Ipoteza VII (Anexa A.12); lucrarea cuprinde astfel zece ipoteze. Modificările versiunilor 3.3–3.7 sunt descrise în capitolul 15, iar corecturile, în Anexa D. Versiunea 3.8.1 corectează scara barelor din tabelul județelor de pe site și numărul ipotezelor din subtitlul PDF-ului; datele, testele și verdictele nu se modifică. Versiunea 3.8.2 adaugă în PDF cuprinsul și linkurile către capitole, ipoteze, anexe și surse, fără modificări de conținut. Versiunea 3.9 explică, în capitolul 15, procedeele statistice și scripturile folosite, fără modificări ale datelor, testelor sau verdictelor. Versiunea 3.9.1 adaugă, în capitolul 8, numărul dosarelor închise fără trimitere în judecată, fără modificări ale verdictelor. Versiunea 3.9.2 adaugă, în capitolul 15, câte un exemplu de calcul pentru fiecare procedeu statistic, fără modificări ale datelor, testelor sau verdictelor.
 
 ---
 
@@ -806,31 +806,157 @@ Cifrele din 2022, 857 de morți și 2.382 de răniți, nu au fost introduse în 
 
 Două scripturi compară citatele cu sursele. Ambele normalizează textul, împart fiecare citat la punctele de omisiune și caută segmentele de cel puțin 12 caractere la locul indicat, cu o toleranță de cinci linii. Scriptul `audit_corpus.py` controlează fișele de ipoteză și extrasele din directorul `extractii/`. Fișele cuprind 194 de ancore, toate verificate automat; 49 dintre ele privesc surse neincluse în repository și pot fi verificate numai după descărcarea acestora.
 
-Scriptul `audit_citate.py` controlează textele puse între ghilimele în lucrare, cu excepția Anexei D, și în paginile site-ului, cu excepția tabelelor de erată. Trimiterile la pagini au o toleranță de o pagină, iar citatele mai scurte de 12 caractere, 40 la număr, sunt căutate numai la locul indicat. Dintre cele 491 de ocurențe (242 în lucrare și 249 pe site), 376 reproduc surse și au fost regăsite la locul indicat; pentru 174 dintre acestea este nevoie de texte neincluse în repository. Celelalte 115 sunt titluri, nume de cauze, termeni discutați și formulări proprii, precum și patru ocurențe pentru care nu există un text de comparație. Toate sunt declarate, cu motivul, în `date/citate_exceptii.csv`. În 36 de cazuri, comparația s-a făcut cu transcrieri de lucru ale unor scanări, iar pasajele au fost confruntate separat cu imaginea. **Verificarea stabilește numai că textul citat există în sursă, la locul indicat.**
+Scriptul `audit_citate.py` controlează textele puse între ghilimele în lucrare, cu excepția Anexei D, și în paginile site-ului, cu excepția tabelelor de erată. Trimiterile la pagini au o toleranță de o pagină, iar citatele mai scurte de 12 caractere, 40 la număr, sunt căutate numai la locul indicat. Dintre cele 495 de ocurențe (244 în lucrare și 251 pe site), 380 reproduc surse și au fost regăsite la locul indicat; pentru 174 dintre acestea este nevoie de texte neincluse în repository. Celelalte 115 sunt titluri, nume de cauze, termeni discutați și formulări proprii, precum și patru ocurențe pentru care nu există un text de comparație. Toate sunt declarate, cu motivul, în `date/citate_exceptii.csv`. În 36 de cazuri, comparația s-a făcut cu transcrieri de lucru ale unor scanări, iar pasajele au fost confruntate separat cu imaginea. **Verificarea stabilește numai că textul citat există în sursă, la locul indicat.**
 
 Interpretarea, contextul omis, exactitatea transcrierii OCR și fidelitatea republicării Raportului Senatului față de original rămân în afara verificării. Nu sunt controlate parafrazele, cifrele preluate din surse fără ghilimele și textul planșelor. Comparația ignoră diacriticele, restituite în citatele din texte care nu le au. Pentru ancorele cu mai multe pasaje este căutat întregul interval dintre ele. O recitire independentă, în context, a tuturor ancorelor nu a fost efectuată. Piesele citate sub forma `Dosar` au fost reverificate numai după notele de lucru.
 
 ### Procedeele de calcul și scripturile
 
-Secțiunea explică procedeele folosite în lucrare pentru cititorii fără pregătire statistică; specificațiile tehnice se află în secțiunea următoare. Exemplele provin din datele lucrării și privesc, dacă nu se precizează altfel, cele 40 de județe din provincie.
+Secțiunea explică procedeele folosite în lucrare pentru cititorii fără pregătire statistică. Fiecare procedeu este aplicat mai întâi pe un exemplu redus, care poate fi refăcut cu creionul pe hârtie, apoi este prezentat rezultatul din lucrare. Exemplele servesc numai explicației și nu constituie probe; cifrele lor sunt calculate de scriptul `exemple_metodologie.py`. Specificațiile tehnice se află în secțiunea următoare.
 
-**Testul prin permutare și valoarea `p`.** În cele 18 județe cu garnizoane majore s-au înregistrat în medie 19,28 morți, iar în celelalte 22, 1,18; diferența este de 18,10. Testul verifică dacă o asemenea diferență ar putea rezulta din întâmplare. Cele 40 de bilanțuri județene rămân neschimbate, dar calitatea de județ cu garnizoană este redistribuită aleatoriu, de 20.000 de ori, și de fiecare dată se recalculează diferența. În jumătate dintre redistribuiri, ea nu depășește 4,16 morți; o diferență cel puțin egală cu cea reală a apărut o singură dată. Valoarea `p` exprimă această raritate: (1 + 1) / 20.001, adică 0,0001. Testul este *bilateral*: sunt numărate diferențele la fel de mari în oricare dintre cele două sensuri. Prin convenție, un rezultat este numit *semnificativ statistic* dacă `p` este mai mic decât 0,05, adică dacă întâmplarea ar produce o diferență cel puțin la fel de mare în mai puțin de 5% dintre cazuri. Valoarea `p` nu reprezintă probabilitatea ca ipoteza să fie falsă, nu măsoară mărimea diferenței și nu indică o cauză. Ea nu compensează nici eventualele erori ale listei de garnizoane sau ale bilanțurilor.
+Primele trei exemple folosesc aceleași cinci județe din sud-estul țării. Potrivit codificării din lucrare, Brăila și Buzăul aveau garnizoane majore, iar Ialomița, Galațiul și Tulcea nu aveau.
 
-**Rangurile (`p_rank`).** Media este influențată puternic de cazurile extreme: Sibiul și Brașovul însumează 154 dintre cei 373 de morți din provincie, adică 41,3%. Testele principale înlocuiesc, de aceea, numărul morților cu locul ocupat de județ în ordinea bilanțurilor. Sibiul ocupă locul 1, iar Brașovul, locul 2, indiferent de distanța dintre 86 și 68 de morți; județele cu același bilanț primesc media locurilor pe care le ocupă împreună. Locul mediu este 12,2 pentru județele cu garnizoane majore și 27,3 pentru celelalte. Notația `p_mean` desemnează testul aplicat mediilor, iar `p_rank`, testul aplicat rangurilor. Când cele două rezultate concordă, asocierea nu se datorează numai câtorva bilanțuri excepționale.
+| Județ | Garnizoană majoră | Cadre de Securitate | Morți după 22 decembrie |
+|---|---|---:|---:|
+| Brăila | da | 95 | 35 |
+| Buzău | da | 86 | 26 |
+| Ialomița | nu | 64 | 6 |
+| Galați | nu | 147 | 2 |
+| Tulcea | nu | 78 | 0 |
 
-**Corelația (`r` și `ρ`).** Coeficientul de corelație arată în ce măsură două mărimi variază împreună. Valoarea 1 indică o creștere comună perfectă, −1, o variație perfectă în sensuri opuse, iar 0, absența unei tendințe comune. Coeficientul `r` (Pearson) folosește valorile, iar `ρ` (Spearman), rangurile. Între morții de dinainte și cei de după 22 decembrie, `r` este 0,141, iar `ρ`, 0,443. O asemenea valoare descrie o tendință, nu o regulă: județul Brașov, fără niciun mort înainte de 22 decembrie, are al doilea bilanț din provincie după această dată. Corelația nu stabilește care dintre mărimi o influențează pe cealaltă și nici dacă ambele depind de un al treilea factor.
+**Testul prin permutare și valoarea `p`.** Testul verifică dacă diferența dintre două grupuri de județe ar putea rezulta din întâmplare. Calitatea de județ cu garnizoană este mutată de la un județ la altul, iar diferența este recalculată de fiecare dată.
 
-**Corecția pentru teste multiple (Holm–Bonferroni).** Pragul de 5% admite ca, în absența oricărei relații, aproximativ un test din douăzeci să pară semnificativ. Riscul crește odată cu numărul testelor: pentru șapte teste independente, probabilitatea ca cel puțin unul să treacă pragul din întâmplare este de circa 30% (1 − 0,95⁷). Corecția Bonferroni înmulțește fiecare valoare `p` cu numărul testelor. Varianta statisticianului Sture Holm (1979), folosită aici, oferă aceeași protecție, dar este mai puțin severă: valorile sunt ordonate crescător, prima se înmulțește cu 7, a doua cu 6 și așa mai departe, până la ultima, care rămâne neschimbată; nicio valoare corectată nu poate fi mai mică decât precedenta. Asocierea cu garnizoanele se menține (0,0001 × 7 = 0,0007). Vecinătatea cu URSS, a cincea în ordine, avea `p` = 0,0285 și ar fi fost considerată semnificativă; după corecție (0,0285 × 3), valoarea este de circa 0,086, peste prag. Tabelul complet se află în capitolul 1. Corecția nu înlătură o altă limită: ipotezele au fost formulate după examinarea acelorași date, iar confirmarea lor ar cere date independente.
+*Exemplu de calcul.* Media este (35 + 26) / 2 = 30,50 morți în cele două județe cu garnizoane majore și (6 + 2 + 0) / 3 = 2,67 în celelalte trei. Diferența este de 27,83. Dacă garnizoana nu ar avea nicio legătură cu numărul morților, această calitate ar fi putut reveni oricărei alte perechi. Din cinci județe se pot forma zece perechi:
 
-**Controlul prin populația urbană.** Orașele mari puteau avea atât garnizoane mai importante, cât și mai multe victime, caz în care asocierea s-ar explica prin mărimea lor. *Corelația parțială* estimează relația dintre garnizoane și numărul morților după îndepărtarea părții pe care fiecare o are în comun cu populația urbană: coeficientul scade de la 0,674 la 0,587. Pentru calculul valorii `p`, județele sunt împărțite după populația urbană în patru grupuri de câte zece, numite *cvartile*, iar calitatea de județ cu garnizoană este redistribuită numai în interiorul fiecărui grup. Județele sunt comparate astfel cu altele de mărime apropiată. Asocierea se menține (`p` = 0,0002), deci nu se explică numai prin populație. Factorii pentru care lipsesc datele, în primul rând efectivele militare, rămân necontrolați.
+| Perechea | Media perechii | Media celorlalte trei | Diferența, fără semn |
+|---|---:|---:|---:|
+| **Brăila și Buzău (reală)** | **30,50** | **2,67** | **27,83** |
+| Galați și Tulcea | 1,00 | 22,33 | 21,33 |
+| Ialomița și Tulcea | 3,00 | 21,00 | 18,00 |
+| Ialomița și Galați | 4,00 | 20,33 | 16,33 |
+| Brăila și Ialomița | 20,50 | 9,33 | 11,17 |
+| Brăila și Galați | 18,50 | 10,67 | 7,83 |
+| Brăila și Tulcea | 17,50 | 11,33 | 6,17 |
+| Buzău și Ialomița | 16,00 | 12,33 | 3,67 |
+| Buzău și Tulcea | 13,00 | 14,33 | 1,33 |
+| Buzău și Galați | 14,00 | 13,67 | 0,33 |
 
-**Variantele de codificare.** Unele încadrări admit mai multe soluții; Galațiul, de exemplu, poate fi inclus sau nu între garnizoanele majore. Calculul este refăcut pentru fiecare variantă, precum și fără județele cu cele mai multe victime. Asocierea cu garnizoanele se menține în toate variantele testate, ca și după corecția pentru teste multiple; în acest sens este numită *robustă*. Rezultatul privind armele distribuite civililor depinde, în schimb, de județele incluse în calcul și de codificarea Sibiului.
+O singură pereche din zece, cea reală, produce o diferență de cel puțin 27,83. Valoarea `p` este această proporție: 1 / 10 = 0,10. Pe un eșantion atât de mic, `p` nu poate coborî sub 0,10, oricât de mare ar fi diferența.
 
-**Rezultatul neconcludent.** *Puterea statistică* este capacitatea unui test de a detecta o relație care există; ea scade odată cu numărul cazurilor. Comparația dintre cele opt județe care au raportat distrugerea unor documente ale Securității și celelalte 32 dă `p_rank` = 0,5672. Rezultatul nu dovedește absența unei relații, ci arată că datele disponibile nu permit nici confirmarea, nici excluderea ei.
+*Rezultatul din lucrare.* Cele 18 garnizoane majore pot fi distribuite între cele 40 de județe în circa 113 miliarde de moduri, prea multe pentru a fi calculate integral. Scriptul extrage la întâmplare 20.000 dintre ele. Diferența reală este 19,28 − 1,18 = 18,10 morți; o singură extragere a produs una cel puțin egală. Prin urmare, `p` = (1 + 1) / (20.000 + 1) = 0,0001; unitatea adăugată reprezintă împărțirea reală, numărată și ea printre cele posibile.
 
-**Nivelul de analiză.** Datele descriu județe, nu persoane. Ponderea de 93,0% a județelor cu garnizoane majore (347 dintre cei 373 de morți) nu arată cine a tras într-un caz anume și nici dacă victima se afla în apropierea unei unități militare. Atribuirea unui rezultat de grup cazurilor individuale se numește *eroare ecologică*.
+Prin convenție, un rezultat este numit *semnificativ statistic* dacă `p` este mai mic decât 0,05, adică dacă întâmplarea ar produce o diferență la fel de mare în mai puțin de un caz din douăzeci. Testul este *bilateral*: diferențele sunt numărate indiferent de semn. Valoarea `p` nu este probabilitatea ca ipoteza să fie falsă, nu măsoară mărimea diferenței și nu indică o cauză.
 
-**Compararea textelor.** Documentele sunt transformate în șiruri de cuvinte, fără majuscule, diacritice și punctuație. Scriptul caută secvențele de șapte cuvinte consecutive care apar în documente ale unor instituții diferite, le unește pe cele apropiate și reține numai pasajele de cel puțin 12 cuvinte. Al doilea prag înlătură formulele administrative scurte: volumele SRI și extrasul rechizitoriului din 2019 au în comun 23 de secvențe de șapte cuvinte, dar niciun pasaj de 12. Între Raportul Senatului și același extras există 1.692 de secvențe și 104 pasaje. Încadrarea pasajelor (citat, document reprodus, proză neatribuită) a fost făcută prin lectură, nu de script. Comparația stabilește că două texte au o parte comună, nu și care dintre ele a fost sursa celuilalt. În calculul privind ordinea orașelor (capitolul 10), notația `3!` desemnează numărul ordinilor posibile ale trei orașe, 3 × 2 × 1 = 6; pentru cele patru grupuri rezultă 6 × 6 × 2 × 6 = 432 de combinații.
+**Rangurile (`p_rank`).** O medie poate fi determinată de un singur bilanț foarte mare. Pentru a evita acest efect, numărul morților este înlocuit cu locul județului în ordinea descrescătoare a bilanțurilor.
+
+*Exemplu de calcul.* În exemplul celor cinci județe, Brăila ocupă locul 1, Buzăul locul 2, Ialomița locul 3, Galațiul locul 4 și Tulcea locul 5. Locul mediu este (1 + 2) / 2 = 1,5 pentru județele cu garnizoane majore și (3 + 4 + 5) / 3 = 4 pentru celelalte.
+
+Dacă la Brăila ar fi murit 350 de persoane, nu 35, media grupului ar fi crescut de la 30,5 la (350 + 26) / 2 = 188. Brăila ar fi rămas însă pe locul 1, iar locul mediu, 1,5. Județele cu același bilanț împart locurile: Aradul și Timișul, cu câte 19 morți, ocupă în ordinea provinciei locurile 6 și 7 și primesc fiecare (6 + 7) / 2 = 6,5.
+
+*Rezultatul din lucrare.* Sibiul și Brașovul însumează 154 dintre cei 373 de morți din provincie, adică 41,3%, astfel încât mediile depind mult de ele. Testul prin permutare este aplicat, de aceea, și locurilor: locul mediu este 12,2 pentru județele cu garnizoane majore și 27,3 pentru celelalte. Notația `p_mean` desemnează testul aplicat mediilor, iar `p_rank`, testul aplicat locurilor. Ambele dau 0,0001, deci asocierea nu se datorează numai celor două bilanțuri excepționale.
+
+**Corelația (`ρ` și `r`).** Coeficientul de corelație arată dacă două mărimi variază împreună. Valoarea 1 înseamnă că ordinea județelor este identică pentru ambele, −1, că este exact inversă, iar 0, că nu există o tendință comună.
+
+*Exemplu de calcul.* Se compară locul fiecărui județ după numărul cadrelor de Securitate cu locul după numărul morților:
+
+| Județ | Cadre (locul) | Morți (locul) | Diferența dintre locuri | Pătratul diferenței |
+|---|---:|---:|---:|---:|
+| Galați | 147 (1) | 2 (4) | 3 | 9 |
+| Brăila | 95 (2) | 35 (1) | 1 | 1 |
+| Buzău | 86 (3) | 26 (2) | 1 | 1 |
+| Tulcea | 78 (4) | 0 (5) | 1 | 1 |
+| Ialomița | 64 (5) | 6 (3) | 2 | 4 |
+
+Suma pătratelor este 9 + 1 + 1 + 1 + 4 = 16. Formula este `ρ` = 1 − (6 × suma pătratelor) / [*n* × (*n*² − 1)], unde *n* este numărul județelor, iar 6, o constantă. Rezultă 1 − (6 × 16) / (5 × 24) = 1 − 96 / 120 = 0,20. Tendința comună este slabă. Coeficientul `r` se calculează direct din valori, nu din locuri, și este mai sensibil la cazurile neobișnuite: aici este −0,12, iar fără Galați, județul cu cele mai multe cadre și numai doi morți, ar fi 0,82.
+
+*Rezultatul din lucrare.* Pentru cele 40 de județe, corelația de rang dintre efectivele Securității și numărul morților este `ρ` = 0,411 (`p` = 0,0089). Între cele 18 județe cu garnizoane majore, ea dispare: `ρ` = −0,068 (`p` = 0,78). Când există locuri egale, scripturile folosesc forma generală a formulei.
+
+Corelația nu stabilește o cauză. Două mărimi pot crește împreună deoarece depind amândouă de o a treia, de exemplu de mărimea orașelor.
+
+**Corecția pentru teste multiple (Holm–Bonferroni).** Un prag de 0,05 admite ca, în absența oricărei relații, un test din douăzeci să pară semnificativ. Când se fac mai multe teste, crește probabilitatea ca măcar unul să treacă pragul din întâmplare, iar pragul trebuie înăsprit.
+
+*Exemplu de calcul.* Un test fără nicio relație reală rămâne deasupra pragului cu probabilitatea 0,95. Pentru șapte teste independente, probabilitatea ca toate să rămână deasupra este 0,95⁷ = 0,698, iar probabilitatea ca măcar unul să coboare sub prag, 1 − 0,698 = 0,302, adică circa 30%.
+
+Procedura ordonează valorile `p` crescător și o înmulțește pe prima cu numărul testelor, pe a doua cu unul mai puțin și așa mai departe. Aplicată celor șapte teste din lucrare:
+
+| Test principal | `p` | Se înmulțește cu | Valoarea corectată | Sub 0,05 |
+|---|---:|---:|---:|---|
+| Garnizoane majore | 0,0001 | 7 | 0,0007 | da |
+| Arme distribuite civililor | 0,0016 | 6 | 0,0096 | da |
+| Morții din cele două faze | 0,0043 | 5 | 0,0217 | da |
+| Cadre de Securitate | 0,0089 | 4 | 0,0356 | da |
+| **Frontiera cu URSS** | **0,0285** | **3** | **0,0856** | **nu** |
+| Arme, numai între garnizoane | 0,0833 | 2 | 0,1666 | nu |
+| Distrugerea arhivelor | 0,5672 | 1 | 0,5672 | nu |
+
+Produsele sunt calculate cu valorile nerotunjite, astfel încât ultima zecimală poate diferi. Dacă un produs ar fi mai mic decât precedentul, ar fi înlocuit cu acesta.
+
+*Rezultatul din lucrare.* Frontiera cu URSS arată efectul corecției. Luată separat, valoarea 0,0285 ar fi fost considerată semnificativă; ca unul dintre cele șapte teste, ea devine 0,0856 și nu mai poate fi deosebită de o coincidență. Asocierea cu garnizoanele se menține.
+
+Varianta simplă, care poartă numele matematicianului Carlo Emilio Bonferroni, înmulțește toate valorile cu numărul testelor. Varianta în trepte, propusă de statisticianul Sture Holm (1979) și folosită aici, oferă aceeași protecție, dar este mai puțin severă. Corecția nu înlătură o altă limită: ipotezele au fost formulate după examinarea acelorași date, iar confirmarea lor ar cere date independente.
+
+**Controlul prin populația urbană.** Orașele mari puteau avea atât garnizoane, cât și mai multe victime. Pentru a separa cele două efecte, sunt comparate între ele numai județe cu populații urbane apropiate.
+
+*Exemplu de calcul.* Cele 40 de județe sunt ordonate după populația urbană și împărțite în patru grupuri de câte zece, numite *cvartile*. În fiecare grup se compară media morților:
+
+| Grupul, după populația urbană | Cu garnizoană majoră | Fără garnizoană majoră |
+|---|---:|---:|
+| 1 (93.077–159.090) | 3 / 1 = 3,00 | 12 / 9 = 1,33 |
+| 2 (163.236–210.947) | 52 / 3 = 17,33 | 0 / 7 = 0,00 |
+| 3 (228.372–314.681) | 145 / 5 = 29,00 | 12 / 5 = 2,40 |
+| 4 (371.305–550.360) | 147 / 9 = 16,33 | 2 / 1 = 2,00 |
+
+În toate cele patru grupuri, media este mai mare în județele cu garnizoane majore. Comparația este fragilă în primul și în ultimul grup, unde una dintre părți are un singur județ. Raportarea la populație conduce la aceeași concluzie: 347 / 6.181.364 × 100.000 = 5,61 morți la 100.000 de locuitori din mediul urban în județele cu garnizoane majore și 26 / 4.123.511 × 100.000 = 0,63 în celelalte.
+
+*Rezultatul din lucrare.* Valoarea `p` = 0,0002 este obținută prin testul de permutare, cu deosebirea că statutul de garnizoană este mutat numai în interiorul fiecărui grup. *Corelația parțială* exprimă același control printr-un singur număr. Corelația de rang este 0,674 între garnizoane și morți, 0,410 între populație și morți și 0,640 între garnizoane și populație. După eliminarea efectului populației rămâne (0,674 − 0,410 × 0,640) / √[(1 − 0,410²) × (1 − 0,640²)] = 0,587.
+
+Asocierea nu se explică, prin urmare, numai prin mărimea orașelor. Efectivele militare, pentru care lipsesc datele, rămân necontrolate.
+
+**Variantele de codificare.** Unele încadrări admit mai multe soluții. Calculul este refăcut cu fiecare dintre ele, pentru a stabili dacă rezultatul depinde de o decizie a autorului sau de câteva cazuri.
+
+*Exemplu de calcul.* Ponderea județelor cu garnizoane majore în totalul morților din provincie, în patru variante:
+
+| Varianta | Calculul | Ponderea |
+|---|---:|---:|
+| Codificarea de bază | 347 / 373 | 93,0% |
+| Galațiul (2 morți), inclus între garnizoanele majore | (347 + 2) / 373 | 93,6% |
+| Fără Sibiu (86 de morți) | (347 − 86) / (373 − 86) | 90,9% |
+| Fără Sibiu și Brașov (154 de morți) | (347 − 154) / (373 − 154) | 88,1% |
+
+Ponderea variază între 88,1% și 93,6%, iar concluzia rămâne aceeași.
+
+*Rezultatul din lucrare.* O asociere care se menține în toate variantele testate și după corecția pentru teste multiple este numită *robustă*. Rezultatul privind armele distribuite civililor depinde, în schimb, de județele incluse în calcul și de codificarea Sibiului.
+
+**Rezultatul neconcludent.** Un test poate rata o relație reală atunci când cazurile sunt prea puține. Capacitatea lui de a o detecta se numește *putere statistică*.
+
+*Exemplu de calcul.* Se verifică dacă o monedă este echilibrată. O monedă corectă dă același rezultat la trei aruncări consecutive în 2 din 8 cazuri, adică `p` = 0,25. Nici măcar o monedă care ar cădea mereu pe aceeași parte nu ar putea fi deosebită, după trei aruncări, de una corectă. La șase aruncări, proporția este de 2 din 64, adică 0,031, sub prag. Testul cu trei aruncări nu arată că moneda este corectă, ci că numărul aruncărilor este insuficient.
+
+*Rezultatul din lucrare.* Cele opt județe care au raportat distrugerea unor documente ale Securității au avut în medie 38 / 8 = 4,75 morți, iar celelalte 32, 335 / 32 = 10,47. O diferență cel puțin la fel de mare apare în circa 48% dintre redistribuirile aleatorii (`p_mean` = 0,4820; `p_rank` = 0,5672). Rezultatul nu dovedește absența unei relații, ci arată că opt județe nu permit nici confirmarea, nici excluderea ei.
+
+**Nivelul de analiză.** Datele descriu județe, nu persoane. O proporție calculată pe județe nu poate fi atribuită fiecărui caz în parte.
+
+*Exemplu de calcul.* Într-un caz fictiv, un județ cu garnizoană majoră are zece morți, trei lângă o unitate militară și șapte într-un alt oraș, fără unitate. În setul de date, toate cele zece decese aparțin unui județ cu garnizoană majoră. Cifra este corectă, dar concluzia că toate cele zece persoane au murit lângă o garnizoană ar fi greșită în șapte cazuri.
+
+*Rezultatul din lucrare.* Ponderea de 93,0% (347 din 373) arată unde s-au concentrat decesele, nu cine a tras într-un caz anume și nici dacă victima se afla în apropierea unei unități militare. Atribuirea unui rezultat de grup cazurilor individuale se numește *eroare ecologică*.
+
+**Compararea textelor.** Scriptul caută formulările comune unor documente provenite de la instituții diferite. Textele sunt transformate în șiruri de cuvinte, fără majuscule, diacritice și punctuație, iar șirurile sunt comparate în secvențe de câte șapte cuvinte.
+
+*Exemplu de calcul.* Rechizitoriul din 2019 menționează „misiunea ordonată de ministrul apărării de a ocupa un dispozitiv de blocare în sprijinul forţelor de ordine” (`OFF-2019 L754–755`), iar Raportul Senatului, „misiunea de a ocupa un dispozitiv de blocare în sprijinul forţelor de ordine” (Partea IV, L189). Partea comună are 12 cuvinte și conține 12 − 7 + 1 = 6 secvențe de câte șapte:
+
+| Cuvintele | Secvența comună |
+|---|---|
+| 1–7 | de a ocupa un dispozitiv de blocare |
+| 2–8 | a ocupa un dispozitiv de blocare in |
+| 3–9 | ocupa un dispozitiv de blocare in sprijinul |
+| 4–10 | un dispozitiv de blocare in sprijinul fortelor |
+| 5–11 | dispozitiv de blocare in sprijinul fortelor de |
+| 6–12 | de blocare in sprijinul fortelor de ordine |
+
+Secvențele se suprapun și sunt unite într-un singur pasaj. Sunt reținute numai pasajele de cel puțin 12 cuvinte, deoarece secvențele izolate pot fi simple formule administrative.
+
+*Rezultatul din lucrare.* Între Raportul Senatului și extrasul rechizitoriului din 2019 există 1.692 de secvențe și 104 pasaje. Între volumele SRI și același extras există 23 de secvențe, dar niciun pasaj de 12 cuvinte. Încadrarea pasajelor (citat, document reprodus, proză neatribuită) a fost făcută prin lectură. Comparația stabilește că două texte au o parte comună, nu și care dintre ele a fost sursa celuilalt.
+
+Calculul privind ordinea orașelor (capitolul 10) pornește de la numărul ordinilor posibile. Turda, Târgu-Mureș și Târgoviște pot fi așezate în 3 × 2 × 1 = 6 moduri, ceea ce se notează `3!`; două orașe pot fi așezate în două moduri. Pentru cele patru grupuri rezultă 6 × 6 × 2 × 6 = 432 de combinații, iar probabilitatea ca una anume să apară din întâmplare este 1 / 432 = 0,0023.
 
 **Scripturile.** Un script Python este un fișier-text cu instrucțiuni pe care calculatorul le execută în ordine. Codul a fost scris cu ajutorul modelelor de limbaj, potrivit declarației din secțiunea privind folosirea inteligenței artificiale. La rulare însă, scripturile nu apelează asemenea modele și nu interpretează documentele: ele numără, compară și calculează după reguli scrise în fișier, care pot fi citite și contestate. Numerele aleatorii ale testelor pornesc de la o valoare fixă (`seed = 42`), astfel încât aceleași date produc aceleași rezultate la fiecare rulare.
 
@@ -838,6 +964,7 @@ Secțiunea explică procedeele folosite în lucrare pentru cititorii fără preg
 |---|---|---|
 | `analyze_macro_hypotheses.py` | Citește setul de date județean și populația urbană; calculează mediile, rangurile, corelațiile, valorile `p`, corecția Holm și variantele de codificare | Ipoteza II și testele din capitolele 1, 3 și 4 |
 | `analyze_pillar2_pillar3.py` | Compară textele, reface adunările din documentele oficiale, numără cuvintele și mențiunile actorilor, ordonează orele debutului și raportează muniția la numărul morților | Ipotezele III–X și Anexa A |
+| `exemple_metodologie.py` | Calculează exemplele din această secțiune | Capitolul 15 |
 | `audit_corpus.py` | Caută în surse pasajele citate în fișele de ipoteză și în extrase | Fișele de ipoteză |
 | `audit_citate.py` | Caută în surse textele puse între ghilimele | Lucrarea și site-ul |
 | `extrage_rechizitoriu_2019.py` | Extrage textul rechizitoriului din 2019 din fișierul PDF difuzat de presă | Ipotezele VII și VIII |
@@ -870,13 +997,13 @@ Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5
 
 Această organizare a muncii nu a prevenit toate erorile. Versiunea 3.1 conținea afirmații fără acoperire în surse, inclusiv una într-o figură, enumerate în Anexa D. Reviziile ulterioare, realizate tot cu asistență AI, nu înlocuiesc evaluarea unui istoric.
 
-### Modificările din versiunile 3.3–3.9.1
+### Modificările din versiunile 3.3–3.9.2
 
 Versiunea 3.3 readuce, după reverificarea în surse, dovezi valide eliminate în v3.2, este reorganizată în jurul a unsprezece ipoteze, introduce în corpus rechizitoriul din 29 iulie 2022 și recodifică după surse condițiile C1–C4 (Anexa A.1).
 
 Versiunile 3.4–3.7 nu modifică datele, testele statistice și verdictele. Ele raportează textele comune la lungimea fiecărui document, limitează studiul de caz București la Ipotezele I și III, separă Ipoteza V în V.a și V.b și adoptă normele bibliografice ale Academiei Române.
 
-Versiunea 3.8 integrează documente identificate după publicarea versiunii anterioare: sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră, proveniența stenogramei din 20 decembrie și volumul I integral al rechizitoriului din 2019, la care sunt extinse măsurătorile Ipotezelor VII și VIII. Ea adaugă la Ipoteza II controlul prin populația urbană, introduce controlul automat al citatelor din lucrare și de pe site și corectează cifrele primei faze în trei județe și orele debutului focului în trei orașe. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine Anexa A.12; lucrarea cuprinde zece ipoteze. Versiunea 3.8.1 corectează scara barelor din tabelul județelor de pe site și numărul ipotezelor din subtitlul PDF-ului; datele, testele și verdictele nu se modifică. Versiunea 3.8.2 adaugă în PDF cuprinsul și linkurile către capitole, ipoteze, anexe și surse, fără modificări de conținut. Versiunea 3.9 explică, în capitolul 15, procedeele statistice și scripturile folosite, fără modificări ale datelor, testelor sau verdictelor. Versiunea 3.9.1 adaugă, în capitolul 8, numărul dosarelor închise fără trimitere în judecată, fără modificări ale verdictelor. Corecturile sunt enumerate în Anexa D.
+Versiunea 3.8 integrează documente identificate după publicarea versiunii anterioare: sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră, proveniența stenogramei din 20 decembrie și volumul I integral al rechizitoriului din 2019, la care sunt extinse măsurătorile Ipotezelor VII și VIII. Ea adaugă la Ipoteza II controlul prin populația urbană, introduce controlul automat al citatelor din lucrare și de pe site și corectează cifrele primei faze în trei județe și orele debutului focului în trei orașe. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine Anexa A.12; lucrarea cuprinde zece ipoteze. Versiunea 3.8.1 corectează scara barelor din tabelul județelor de pe site și numărul ipotezelor din subtitlul PDF-ului; datele, testele și verdictele nu se modifică. Versiunea 3.8.2 adaugă în PDF cuprinsul și linkurile către capitole, ipoteze, anexe și surse, fără modificări de conținut. Versiunea 3.9 explică, în capitolul 15, procedeele statistice și scripturile folosite, fără modificări ale datelor, testelor sau verdictelor. Versiunea 3.9.1 adaugă, în capitolul 8, numărul dosarelor închise fără trimitere în judecată, fără modificări ale verdictelor. Versiunea 3.9.2 adaugă, în capitolul 15, câte un exemplu de calcul pentru fiecare procedeu statistic, fără modificări ale datelor, testelor sau verdictelor. Corecturile sunt enumerate în Anexa D.
 
 ### Statutul lucrării
 
@@ -884,7 +1011,7 @@ Studiul este publicat ca *working paper*, înainte de *peer review*. Observații
 
 ### Reproducere
 
-Scripturile `analyze_macro_hypotheses.py` (testele pe județe, corecția Holm, variantele de codificare și verificările suplimentare), `analyze_pillar2_pillar3.py` (textele comune, bilanțurile, frecvențele lexicale, mențiunile actorilor, orele debutului și consumul de muniție), `audit_corpus.py` (ancorele din fișe) și `audit_citate.py` (citatele din lucrare și de pe site) permit refacerea cifrelor și a verificărilor. Cele care folosesc sursele externe necesită descărcarea prealabilă a acestora în directorul `texte_externe/`.
+Scripturile `analyze_macro_hypotheses.py` (testele pe județe, corecția Holm, variantele de codificare și verificările suplimentare), `analyze_pillar2_pillar3.py` (textele comune, bilanțurile, frecvențele lexicale, mențiunile actorilor, orele debutului și consumul de muniție), `exemple_metodologie.py` (exemplele din prezentul capitol), `audit_corpus.py` (ancorele din fișe) și `audit_citate.py` (citatele din lucrare și de pe site) permit refacerea cifrelor și a verificărilor. Cele care folosesc sursele externe necesită descărcarea prealabilă a acestora în directorul `texte_externe/`.
 
 ---
 
