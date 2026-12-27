@@ -47,7 +47,7 @@
       <a href="anexe.html" class="ox-nav">Anexe</a>
       <a class="nav-cta" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        PDF v4.0 (79 p.)
+        PDF v4.0 (105 p.)
       </a>
     </div>
   </div>
@@ -209,9 +209,9 @@
     </div>
   </div>
   <figure class="fig-frame">
-    <button type="button" class="fig-btn" onclick="openLightboxByIdx(12)" aria-label="Mărește Figura 12"><img src="figuri/fig5_metodologie_pipeline.png" alt="Figura 12 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică și evaluare"/></button>
+    <button type="button" class="fig-btn" onclick="openLightboxByIdx(12)" aria-label="Mărește Figura 12"><img src="figuri/fig5_metodologie_pipeline.png" alt="Figura 12 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică, codificare pe text mascat și evaluare"/></button>
     <figcaption>
-      <span><!-- lucrare: 3 | legenda --><strong>Figura 12</strong> — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică și evaluare.<!-- /lucrare --></span>
+      <span><!-- lucrare: 3 | legenda --><strong>Figura 12</strong> — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică, codificare pe text mascat și evaluare.<!-- /lucrare --></span>
       <span class="fig-btns">
         <button type="button" class="fig-btn" onclick="openLightboxByIdx(12)">Mărește</button>
         <a class="fig-btn" href="figuri/fig5_metodologie_pipeline.png" target="_blank" rel="noopener">PNG 300 DPI</a>
@@ -232,7 +232,7 @@
 <p>Auditul verifică dacă fiecare citat există în sursa indicată. El a fost introdus deoarece versiunile anterioare conțineau formulări între ghilimele care nu se aflau în documente (<a href="anexe.html#anexa-d">Anexa D</a>).</p>
 <p>Un exemplu arată cum lucrează. <a href="ghid.html#ghid">Capitolul 19</a> citează fraza „Sosirea subunităţii a fost interpretată de apărători ca acţiune teroristă şi ca urmare au deschis focul asupra acestora”, cu trimiterea Partea VII, <a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/OFF-1994-comisia-senatoriala-part7-national.txt#L679" target="_blank" rel="noopener">L679 &#8599;</a>. Programul deschide fișierul cu Partea a VII-a a Raportului Senatului, merge la linia 679 și caută fraza acolo și în cele cinci linii de deasupra și de dedesubt. Înaintea comparației, ambele texte sunt <em>normalizate</em>: majusculele devin litere mici, iar diacriticele și semnele de punctuație sunt ignorate, pentru ca o virgulă sau un ț scris diferit să nu ascundă un citat corect. Dacă fraza lipsește, citatul este semnalat și trebuie corectat sau eliminat.</p>
 <p>Două scripturi, adică două programe scurte, compară citatele cu sursele. Ambele normalizează textul, împart fiecare citat la punctele de omisiune și caută segmentele de cel puțin 12 caractere la locul indicat, cu o toleranță de cinci linii. Scriptul <code><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/audit_corpus.py" target="_blank" rel="noopener">audit_corpus.py &#8599;</a></code> controlează fișele de ipoteză, documente separate în care sunt adunate dovezile fiecărei ipoteze, și extrasele din directorul <code>extractii/</code>. Fișele cuprind 194 de <em>ancore</em>, adică trimiteri la un loc precis dintr-o sursă, toate verificate automat; 49 dintre ele privesc surse neincluse în repository și pot fi verificate numai după descărcarea acestora.</p>
-<p>Scriptul <code><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/audit_citate.py" target="_blank" rel="noopener">audit_citate.py &#8599;</a></code> controlează textele puse între ghilimele în lucrare, cu excepția <a href="anexe.html#anexa-d">Anexei D</a>, și în paginile site-ului, cu excepția tabelelor de erată. Trimiterile la pagini au o toleranță de o pagină, iar citatele mai scurte de 12 caractere, 40 la număr, sunt căutate numai la locul indicat. Dintre cele 495 de ocurențe (244 în lucrare și 251 pe site), 380 reproduc surse și au fost regăsite la locul indicat; pentru 174 dintre acestea este nevoie de texte neincluse în repository. Celelalte 115 sunt titluri, nume de cauze, termeni discutați și formulări proprii, precum și patru ocurențe pentru care nu există un text de comparație. Toate sunt declarate, cu motivul, în <code><a href="date/citate_exceptii.csv" download>date/citate_exceptii.csv</a></code>. În 36 de cazuri, comparația s-a făcut cu transcrieri de lucru ale unor scanări, iar pasajele au fost confruntate separat cu imaginea. <strong>Verificarea stabilește numai că textul citat există în sursă, la locul indicat.</strong></p>
+<p>Scriptul <code><a class="src-ref" href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/audit_citate.py" target="_blank" rel="noopener">audit_citate.py &#8599;</a></code> controlează textele puse între ghilimele în lucrare, cu excepția <a href="anexe.html#anexa-d">Anexei D</a>, și în paginile site-ului, cu excepția tabelelor de erată. Trimiterile la pagini au o toleranță de o pagină, iar citatele mai scurte de 12 caractere, 50 la număr, sunt căutate numai la locul indicat. Dintre cele 593 de ocurențe (292 în lucrare și 301 pe site), 466 reproduc surse și au fost regăsite la locul indicat; pentru 256 dintre acestea este nevoie de texte neincluse în repository. Celelalte 127 sunt titluri, nume de cauze, termeni discutați și formulări proprii, precum și patru ocurențe pentru care nu există un text de comparație. Toate sunt declarate, cu motivul, în <code><a href="date/citate_exceptii.csv" download>date/citate_exceptii.csv</a></code>. În 36 de cazuri, comparația s-a făcut cu transcrieri de lucru ale unor scanări, iar pasajele au fost confruntate separat cu imaginea. <strong>Verificarea stabilește numai că textul citat există în sursă, la locul indicat.</strong></p>
 <p>Interpretarea, contextul omis, exactitatea transcrierii OCR și fidelitatea republicării Raportului Senatului față de original rămân în afara verificării. Nu sunt controlate parafrazele, cifrele preluate din surse fără ghilimele și textul planșelor. Unele texte-sursă nu au diacritice, iar citatele preluate din ele au fost completate; comparația nu ține seama de această diferență. Când o ancoră indică mai multe pasaje, citatul este căutat în tot intervalul dintre ele, astfel încât verificarea este mai puțin strictă. O recitire independentă, în context, a tuturor ancorelor nu a fost efectuată. Piesele citate sub forma Dosar au fost reverificate numai după notele de lucru.</p>
 <!-- /lucrare --></div>
 </section>
@@ -601,7 +601,7 @@ Rularea necesită Python 3 și descărcarea repository-ului; comanda pentru prim
       <a href="pilon3.html">Documente</a> &nbsp;·&nbsp;
       <a href="actori.html">Actorii</a> &nbsp;·&nbsp;
       <a href="anexe.html">Anexe</a> &nbsp;·&nbsp;
-      <a href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">PDF v4.0 (79 p.)</a> &nbsp;·&nbsp;
+      <a href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">PDF v4.0 (105 p.)</a> &nbsp;·&nbsp;
       <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank" rel="noopener">Zenodo DOI</a>
     </div>
   </div>

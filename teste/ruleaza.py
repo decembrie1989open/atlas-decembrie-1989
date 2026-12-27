@@ -206,6 +206,14 @@ def _():
     Y={v:N.get(n) or int(n) for n,v in re.findall(r'(\d+|una|două) (?:introduse )?în v([\d.]+\d)',r[r.index('Anexa D enumeră'):].split('\n')[0])}
     e+=[f'README: corecturi {Y}, în Anexa D {X}'] if X!=Y else []
     a,b=tab(T,4),tab(r,3); return e+[f'README, Ipoteza {k}: capitolul {b.get(k)}, în lucrare {a[k]}' for k in a if a[k]!=b.get(k)]
+@test('Planșele de pe prima pagină au numărul, titlul și imaginea din lucrare')
+def _():
+    P={'1 · Orașe':'fig4_','2A · Faze':'fig3_','2B · Harta':'fig1_','3 · Comunicații':'fig2_','4 · București':'fig9_','5 · Pista sovietică':'fig6_','6 · Bilanțuri':'fig7_','7 · Vocabular':'fig8_','8 · Texte comune':'fig10_','9 · Actori':'fig11_','10 · Cronologie':'fig12_','11 · Muniție':'fig13_','12 · Etapele':'fig5_','13 · Energie':'fig14_'}
+    F=re.findall(r'src:"figuri/([^"]+)", cap:"([^"]+)"',(R/'assets/site.js').read_text(encoding='utf8')); h=(R/'index.html').read_text(encoding='utf8'); B=[(int(i),t) for i,t in re.findall(r'setHeroPlate\((\d+), this\)">([^<]+)</button>',h)]
+    e=[] if [t for _,t in B]==list(P) and len(F)==len(P) else [f'butoanele sau planșele nu sunt cele așteptate: {[t for _,t in B]}']
+    e+=[f'butonul „{t}” deschide {F[i][0]}' for i,t in B if i>=len(F) or not F[i][0].startswith(P.get(t,'?')) or not F[i][1].startswith('Figura '+t.split(' ')[0]+' —')]
+    L={b.split('/')[-1]:a for a,b in re.findall(r'!\[(Figura [^\]]+)\]\(([^)]+)\)',T)}
+    return e+[f'{f}: legenda de pe site nu este cea din lucrare' for f,c in F if L.get(f)!=c]
 @test('Capitolele sunt în ordine')
 def _():
     n=[int(x) for x in re.findall(r'^## (\d+)\. ',CORP,re.M)]; return [] if n==sorted(set(n)) else [f'ordinea capitolelor: {n}']
@@ -224,7 +232,10 @@ def _():
 def _():
     o=IES['audit_citate.py'].stdout; R3=lambda n:[int(x) for x in re.search(rf'(?m)^{n} +([\d ]+)$',o)[1].split()]
     l,w,t=R3('lucrare'),R3('pagini HTML'),R3('total'); s=lambda x:f'{x:,}'.replace(',','.')
-    return [f'capitolul 3 nu conține „{f}”' for f in (f'{s(t[0])} de ocurențe ({s(l[0])} în lucrare și {s(w[0])} pe site), {s(t[1]+t[2])} reproduc surse',f'Celelalte {s(t[3])} sunt titluri') if f not in CORP]
+    sc=re.search(r'(\d+) numai după transcrierea.*?; (\d+) sub 12 caractere',o); C=lambda f:(R/f).read_text(encoding='utf8'); n,r,x=s(t[0]),s(t[1]+t[2]),s(t[3])
+    L=[('capitolul 3',CORP,f'{n} de ocurențe ({s(l[0])} în lucrare și {s(w[0])} pe site), {r} reproduc surse'),('capitolul 3',CORP,f'Celelalte {x} sunt titluri'),('capitolul 3',CORP,f'mai scurte de 12 caractere, {sc[2]} la număr'),('capitolul 3',CORP,f'În {sc[1]} de cazuri, comparația'),
+       ('antetul lucrării',T,f'{r} de citate în lucrare și pe site'),('anexe.html',C('anexe.html'),f'{r} de citate în lucrare și pe site'),('README',C('README.md'),f'{n} de texte între ghilimele, dintre care {r} sunt citate'),('Figura 12',C('scripturi/generate_macro_figures.py'),f'"{n} de texte între ghilimele"'),('Figura 12',C('scripturi/generate_macro_figures.py'),f'{r} citate din surse, căutate la locul indicat; {x} declarate separat')]
+    return [f'{a} nu conține „{f}”' for a,b,f in L if f not in b]
 @test('PDF-ul conține textul actual al lucrării','publicare')
 def _():
     f=list((R/'working-paper').glob('*.pdf'))
@@ -237,7 +248,10 @@ def _():
     e+=[f"{r['id']} în {f}: {r['motiv']}" for r in citeste('teste/afirmatii_retrase.csv') for f,s in S.items() if re.search(r['tipar'],s) and f!='metodologie.html']
     e+=[f'verdict absent de pe site: „{v[:90]}”' for v in re.findall(r'> \*\*Verdict:\*\* (.+)',CORP) if re.sub(r'[*`]','',v).strip()[:60] not in tot]
     v=re.search(r'Working Paper v([\d.]+)',(R/'README.md').read_text(encoding='utf8')); z=re.search(r'"version": *"v?([\d.]+)"',(R/'.zenodo.json').read_text(encoding='utf8')); u=re.findall(r'\| În v([\d.]+) \|',ERATA)[-1:]
-    x={'README':v and v[1],'.zenodo.json':z and z[1],'Anexa D':u and u[0]}
+    z=z or re.search(r'"title": *"[^"]*Working Paper v([\d.]+)',(R/'.zenodo.json').read_text(encoding='utf8')); x={'README':v and v[1],'.zenodo.json':z and z[1],'Anexa D':u and u[0],'lucrarea':re.search(r'\*\*Working Paper v([\d.]+)',T)[1]}
+    x|={f'{f} („{k}”)':k for f in S for k in set(re.findall(r'(?:brand-ver">|<title>[^<]*|og:title" content="[^"]*|</strong> — |cite-text"[^>]*>[^<]*)Working Paper v([\d.]*\d)|PDF v([\d.]*\d)',(R/f).read_text(encoding='utf8'))) for k in k if k}
+    P=subprocess.run(['pdfinfo',str(next((R/'working-paper').glob('*.pdf')))],capture_output=True,text=True).stdout; P=re.search(r'Pages: +(\d+)',P)[1]
+    e+=[f'{f}: {n} pagini, PDF-ul are {P}' for f,t in [*((f,(R/f).read_text(encoding='utf8')) for f in S),('README',(R/'README.md').read_text(encoding='utf8'))] for n in set(re.findall(r'PDF v[\d.]+ \((\d+) p|[Ll]ucrarea \(PDF, (\d+) |integrală, PDF \((\d+) p',t)) for n in n if n and n!=P]
     return e+([f'versiuni diferite: {x}'] if len({k.removesuffix('.0') for k in x.values() if k})>1 else [])
 
 if __name__=='__main__':

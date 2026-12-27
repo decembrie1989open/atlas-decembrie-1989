@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generează 9 dintre figurile lucrării (PNG, 300 DPI, 2× supersampling Lanczos).
-Numerotarea urmează cele zece ipoteze din Working Paper v3.8. Legenda
+Numerotarea urmează cele zece ipoteze din lucrare. Legenda
 fiecărei figuri este tipărită sub imagine, de aceea imaginile nu conțin număr,
 titlu sau trimitere la capitol.
 
@@ -748,56 +748,63 @@ def make_fig4():
 # Fig. 12 -> fig5_metodologie_pipeline.png (etapele de lucru)
 # ==============================================================================
 def make_fig5():
-    W, H = 1860, 660
+    W, H = 1860, 836  # 836 px = 78 mm, înălțimea maximă din PDF
     img, d = canvas(W, H)
     stages = [
         ("1", "Corpusul", OXFORD, "43 de surse", [
             "1.400.902 cuvinte, 77,9% în afara Fondului SRI",
-            "33 de texte incluse, 10 surse externe",
+            "33 de texte incluse și 10 surse externe",
             "patru straturi după data redactării, T0–T3",
-        ], "OCR și autor"),
+        ], "Cine lucrează: autorul și programul OCR"),
         ("2", "Ipotezele", VIOLET, "10 ipoteze", [
             "formulate după explorarea acelorași date",
             "fiecare cu verdict și cu probele care ar infirma-o",
             "autorul alege întrebările și decide ce se păstrează",
-        ], "modele de limbaj și autor"),
-        ("3", "Citatele", FOREST, "control automat", [
-            "194 de ancore în fișe",
-            "495 de texte între ghilimele: 380 de citate regăsite la locul indicat, 115 declarate separat",
+        ], "Cine lucrează: autorul și modelele de limbaj"),
+        ("3", "Citatele", FOREST, "593 de texte între ghilimele", [
+            "466 citate din surse, căutate la locul indicat; 127 declarate separat",
+            "194 de ancore în fișele ipotezelor",
             "se verifică existența citatului, nu interpretarea",
-        ], "cod reproductibil"),
+        ], "Cine lucrează: programul"),
         ("4", "Statistica", BURG, "7 teste principale", [
             "40 de județe, 20.000 de permutări (seed = 42)",
-            "corecție Holm–Bonferroni",
+            "corecția Holm–Bonferroni",
             "variante de codificare și controlul populației urbane",
-        ], "cod reproductibil"),
-        ("5", "Evaluarea", OCHRE, "rămâne de făcut", [
+        ], "Cine lucrează: programul"),
+        ("5", "Codificarea pe text mascat", OXFORD, "testele T1–T3, experimentele E1–E4", [
+            "protocol scris înaintea codificării",
+            "cod identic la repetare în 87,3% din cazuri; kappa 0,782",
+            "orașul recunoscut în 24,2% dintre răspunsuri",
+        ], "Cine lucrează: modelul de limbaj, cu instrucțiuni fixate"),
+        ("6", "Evaluarea", OCHRE, "rămâne de făcut", [
             "recitirea independentă a ancorelor, în context",
-            "codificare de către persoane care nu cunosc bilanțul",
+            "codificarea de către persoane care nu cunosc bilanțul",
             "evaluarea de către un istoric",
-        ], "cercetători independenți"),
+        ], "Cine evaluează: cercetători independenți"),
     ]
-    gap = 26
-    cw = (W - 2 * M - 4 * gap) / 5.0
-    y0, y1 = 24, H - 24
+    gap, vgap = 30, 26
+    cw = (W - 2 * M - 2 * gap) / 3.0
+    ch = (H - 2 * M - vgap) / 2.0
     for i, (num, title, col, big, bullets, who) in enumerate(stages):
-        x0 = M + i * (cw + gap)
-        x1 = x0 + cw
+        r, c = divmod(i, 3)
+        x0, y0 = M + c * (cw + gap), M + r * (ch + vgap)
+        x1, y1 = x0 + cw, y0 + ch
         rect(d, x0, y0, x1, y1, fill=WHITE, outline=RULE)
         rect(d, x0, y0, x1, y0 + 7, fill=col)
-        txt(d, x0 + 20, y0 + 58, num, FD(46), col, anchor="lm")
-        txt(d, x0 + 62, y0 + 60, title, FSB(28), INK, anchor="lm")
-        txt(d, x0 + 20, y0 + 124, big, FB(27), col, anchor="lm")
-        line(d, x0 + 20, y0 + 156, x1 - 20, y0 + 156, color=RULE_STRONG)
-        y = y0 + 180
+        txt(d, x0 + 20, y0 + 50, num, FD(44), col, anchor="lm")
+        txt(d, x0 + 62, y0 + 52, title, FSB(30), INK, anchor="lm")
+        txt(d, x0 + 20, y0 + 102, big, FB(26), col, anchor="lm")
+        line(d, x0 + 20, y0 + 128, x1 - 20, y0 + 128, color=RULE_STRONG)
+        y = y0 + 146
         for b in bullets:
             circle(d, x0 + 25, y + 11, 4, fill=col)
-            y = draw_wrapped(d, x0 + 40, y, b, FR(24), cw - 52, INK2, line_h=31) + 20
-        rect(d, x0 + 1, y1 - 84, x1 - 1, y1 - 1, fill=STONE)
-        txt(d, x0 + 20, y1 - 60, "Cine lucrează" if i < 4 else "Cine evaluează", FR(21), MUTED, anchor="lm")
-        txt(d, x0 + 20, y1 - 28, who, FB(22), col, anchor="lm")
-        if i < 4:
-            draw_arrow(d, x1 + 2, y0 + 60, x1 + gap - 1, y0 + 60, color=INK, width=3.4, head_len=14, head_w=9)
+            y = draw_wrapped(d, x0 + 40, y, b, FR(24), cw - 56, INK2, line_h=30) + 12
+        assert y <= y1 - 48, (title, y, y1)
+        rect(d, x0 + 1, y1 - 46, x1 - 1, y1 - 1, fill=STONE)
+        assert d.textlength(who, font=FB(21)) / S <= cw - 40, who
+        txt(d, x0 + 20, y1 - 23, who, FB(21), col, anchor="lm")
+        if c < 2:
+            draw_arrow(d, x1 + 2, y0 + 52, x1 + gap - 1, y0 + 52, color=INK, width=3.4, head_len=14, head_w=9)
     finish_canvas(img, OUT_DIR / "fig5_metodologie_pipeline.png")
 
 
