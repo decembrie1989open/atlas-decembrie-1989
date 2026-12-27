@@ -5,7 +5,7 @@
 - **Statut față de literatură:** testul pe județe este cuantificat aici; noutatea celorlalte observații nu a fost verificată
 - **Ipoteza:** II, ca test de control: asocierea dintre distrugerea arhivelor Securității și numărul morților.
 - **Verdict:** Neconcludent: asocierea nu a fost detectată, dar nici exclusă.
-- **Locul în lucrare:** capitolul 8, împreună cu HIP-018 și HIP-016; notele de contraspionaj, în Anexa A.6.
+- **Locul în lucrare:** capitolul 8 și Anexa A.2, împreună cu HIP-018 și HIP-016; notele de contraspionaj, în Anexa A.6.
 - **Surse principale:** `PRM-1989-sri-fond-11408-vol12-dss-1-21dec`, `PRM-1989-sri-fond-11408-vol13`, `PRM-1989-sri-fond-11408-vol11` (`T1`), `PRM-1989-sri-fond-11408-vol10` (note ale Direcției a III-a, `1–17 decembrie 1989`, `T0`) și `date/dataset_42_judete_1989.csv`.
 
 Notele din `Vol. 12` și `13` sunt răspunsuri redactate în `1991` de structuri ale SRI. Autorii lor aveau interesul să prezinte favorabil activitatea fostei Securități.

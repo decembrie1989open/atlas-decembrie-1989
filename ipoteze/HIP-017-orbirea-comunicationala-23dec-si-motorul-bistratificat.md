@@ -4,7 +4,7 @@ titlu: "Comunicații întrerupte, alarme și incidente locale după 22 decembrie
 statut: activă
 versiune: "v3.8"
 ipoteza: "Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate."
-verdict: "Mecanism plauzibil; originea semnalelor radar nestabilită."
+verdict: "Mecanism plauzibil, descris de documente. În cele 42 de întâlniri dintre forțe proprii pentru care textul permite o concluzie, focul este consemnat în 17 din 21 de cazuri când verificarea nu era posibilă și în 4 din 21 când era. Frecvența reală nu este cunoscută, iar originea semnalelor radar rămâne nestabilită."
 incadrare: "capitolul 10, Figura 3, împreună cu HIP-007; Anexa A.3"
 nivel_evidenta: "mecanism plauzibil; dovezi documentare, fără test statistic"
 tip_corelatie: "cunoscut (foc între unități proprii); noutatea rolului atribuit comunicațiilor nu a fost verificată"
@@ -23,7 +23,7 @@ ipoteze_conexe: [HIP-007, HIP-016, HIP-018, HIP-019, HIP-027]
 
 **Locul în lucrare (v4.0):** Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate; capitolul 10, Figura 3, împreună cu HIP-007; Anexa A.3.
 
-**Verdict:** Mecanism plauzibil; originea semnalelor radar nestabilită.
+**Verdict:** Mecanism plauzibil, descris de documente. În cele 42 de întâlniri dintre forțe proprii pentru care textul permite o concluzie, focul este consemnat în 17 din 21 de cazuri când verificarea nu era posibilă și în 4 din 21 când era. Frecvența reală nu este cunoscută, iar originea semnalelor radar rămâne nestabilită.
 
 ## 1. Enunțul ipotezei
 

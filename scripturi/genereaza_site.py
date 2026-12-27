@@ -54,7 +54,7 @@ def blocuri(md):
             while i<len(L) and L[i].startswith('>'): q.append(L[i].rstrip()); i+=1
             P=[x for x in '\n'.join(y[1:].strip() for y in q).split('\n') if x]
             if P[0].startswith('**SINTEZA'): cap,sect='sinteza',None; [pune('p',x) for x in P]; cap=None
-            else: pune('caseta' if re.match(r'\*\*(IPOTEZA|OBIECTUL)',P[0]) else 'citat',P)   # „citat”: un text dat ca exemplu
+            else: pune('caseta' if re.match(r'\*\*(IPOTEZA|OBIECTUL|PROCEDEUL)',P[0]) else 'citat',P)   # „citat”: un text dat ca exemplu
         elif l[0]=='|':
             t=[l]
             while i<len(L) and L[i].startswith('|'): t.append(L[i].rstrip()); i+=1
@@ -88,7 +88,7 @@ fara_hip=lambda t:re.sub(r'\s*\((?:`HIP-\d+`(?: \+ )?)+\)$','',t)
 def caseta(P):
     o=[]
     for x in P:
-        m=re.match(r'\*\*(IPOTEZA|OBIECTUL|Verdict|Proba)([^*:]*?)[.:]\*\*\s*(.+)',x); e=(m[1].capitalize() if m[1].isupper() else m[1])+(m[2] if m[1]!='OBIECTUL' else m[2].lower())
+        m=re.match(r'\*\*(IPOTEZA|OBIECTUL|PROCEDEUL|Verdict|Proba)([^*:]*?)[.:]\*\*\s*(.+)',x); e=(m[1].capitalize() if m[1].isupper() else m[1])+(m[2] if m[1] not in('OBIECTUL','PROCEDEUL') else m[2].lower())
         o.append(f'<span class="thesis-label">{e}</span>\n<p{" class=%sverdict-text%s"%(chr(34),chr(34)) if m[1] in("Verdict","Proba") else ""}>{linie(m[3])}</p>')
     return '\n'.join(o)
 def randare(B):

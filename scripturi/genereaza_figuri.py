@@ -146,9 +146,9 @@ def g4():
     return '<div class="fx-t">Trei rezultate care păreau corecte</div>\n<div class="fx-gr3"><div class="fx-r cap"><span></span><span>Ce părea</span><span>Ce s-a constatat</span><span>Regula care a rezultat</span></div>'+''.join(f'<div class="fx-r"><span class="fx-h">{a}</span><span data-et="Ce părea">{p}</span><span data-et="Ce s-a constatat">{q}</span><span class="fx-reg" data-et="Regula">{g}</span></div>' for a,p,q,g in L)+'</div>'
 
 # ---------- concluziile ----------
-ENUNT={'I':'Patru condiții locale explică parțial diferențele dintre orașe','II':'Violența s-a concentrat în județele cu garnizoane majore','III':'Lipsa legăturilor și alarmele au amplificat incidentele','IV':'Sursele nu susțin o intervenție sovietică decisă în prealabil','V.a':'Bilanțurile oficiale conțin erori',
- 'V.b':'Anchetele, conduse cel puțin până în 2004 de procurori fără independență ierarhică','VI':'Cuvântul terorist lipsește din textul teleconferinței','VII':'Raportul și rechizitoriile au pasaje comune','VIII':'Rechizitoriile numesc mai ales inculpații','IX':'Focul a început la ore diferite','X':'Documentele descriu un foc în mare măsură necontrolat'}
-CONDITII={'III':('mecanism','Mecanism plauzibil; originea semnalelor radar nestabilită',''),'IV':('susținută','Susținută în limitele corpusului','în limitele corpusului'),'VI':('susținută','condiționată de vol. XII','condiționată de vol. XII')}
+ENUNT={'I':'Patru condiții locale explică parțial diferențele dintre orașe','II':'În date, decesele sunt asociate cu garnizoanele majore','III':'Lipsa legăturilor și alarmele au amplificat incidentele','IV':'Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică','V.a':'Bilanțurile oficiale conțin neconcordanțe',
+ 'V.b':'Anchetele, conduse cel puțin până în 2004 de procurori fără independență ierarhică','VI':'Cuvântul terorist lipsește din stenograma publicată','VII':'Raportul și rechizitoriile au pasaje comune','VIII':'Rechizitoriile numesc mai ales inculpații','IX':'Documentele datează primele focuri la ore diferite','X':'Documentele descriu un foc în mare măsură necontrolat'}
+CONDITII={'III':('mecanism','Mecanism plauzibil, descris de documente; originea semnalelor radar nestabilită',''),'IV':('susținută','Susținută în limitele corpusului','în limitele corpusului'),'VI':('susținută','condiționată de vol. XII','condiționată de vol. XII')}
 def tabelul_ipotezelor():
     T={}
     for l in cap(1).split('\n'):

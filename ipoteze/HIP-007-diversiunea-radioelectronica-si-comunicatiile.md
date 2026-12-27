@@ -4,7 +4,7 @@ titlu: "Fenomenele radar și comunicațiile, 22–26 decembrie 1989: ce explică
 data_formulare: 2026-12-20
 versiune: v3.8
 ipoteza: "Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate."
-verdict: "Mecanism plauzibil; originea semnalelor radar nestabilită."
+verdict: "Mecanism plauzibil, descris de documente. În cele 42 de întâlniri dintre forțe proprii pentru care textul permite o concluzie, focul este consemnat în 17 din 21 de cazuri când verificarea nu era posibilă și în 4 din 21 când era. Frecvența reală nu este cunoscută, iar originea semnalelor radar rămâne nestabilită."
 incadrare: "capitolul 10, Figura 3, împreună cu HIP-017; Anexele A.3 și A.4"
 statut_constatare: "mecanism plauzibil; dovezi documentare, fără test statistic"
 statut_noutate: "disputa este cunoscută; confruntarea surselor nu este clasificată separat în lucrare"

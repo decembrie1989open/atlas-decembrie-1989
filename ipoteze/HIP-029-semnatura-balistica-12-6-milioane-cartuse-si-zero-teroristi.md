@@ -4,7 +4,7 @@
 - **Statut:** indicator descriptiv, fără etalon de comparație
 - **Statut față de literatură:** raport calculat aici; noutatea nu a fost verificată
 - **Ipoteza:** X. Documentele militare cunoscute și actele de anchetă descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat.
-- **Verdict:** Susținută; nu dovedește absența atacatorilor.
+- **Verdict:** Susținută ca descriere a documentelor; nu dovedește absența atacatorilor.
 - **Locul în lucrare:** capitolul 18, Figura 11; Anexa A.11.
 - **Surse principale:** `OFF-2019` și `OFF-2022` (`T3`), `OFF-1994` Părțile IV, V, VI, VII și *Opinii separate* (`T2`), `DOS-2011-cedo-asociatia-21-decembrie` (`T3`)
 

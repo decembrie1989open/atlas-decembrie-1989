@@ -3,8 +3,8 @@ id: HIP-005
 titlu: "„Turiștii sovietici” în decembrie 1989: intrările înregistrate, mențiunile din rapoartele SRI și cifrele fără sursă primară"
 data_formulare: 2026-12-20
 versiune: v3.8
-ipoteza: "Ipoteza IV. Sursele nu susțin o intervenție sovietică decisă în prealabil."
-verdict: "Susținută în limitele corpusului. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza acestuia. O declarație din 2017 afirmă contrariul, iar alte două, din 2018, pun diversiunea pe seama unor militari apropiați de Moscova; rechizitoriul nu reproduce niciun document în sprijin."
+ipoteza: "Ipoteza IV. Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică."
+verdict: "Susținută în limitele corpusului. Privește ce s-a găsit în documente, nu ce s-a hotărât la Moscova. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza acestuia. O declarație din 2017 afirmă contrariul, iar alte două, din 2018, pun diversiunea pe seama unor militari apropiați de Moscova; rechizitoriul nu reproduce niciun document în sprijin."
 incadrare: "capitolul 16, Figura 5, împreună cu HIP-010 și HIP-012"
 statut_constatare: "verificare documentară"
 statut_noutate: "cunoscut; aici verificat în documente"
