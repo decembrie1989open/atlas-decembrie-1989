@@ -190,6 +190,7 @@ Partea IV, L775	1
 Partea IV, L781	1
 Partea IV, L784	1
 Partea IV, L800	1
+Partea IV, L809	1
 Partea IV, L903	1
 Partea IV, L995	1
 Partea IV, L997	1
@@ -222,12 +223,14 @@ Partea VII, L504	1
 Partea VII, L657	1
 Partea VII, L675	1
 Partea VII, L678	1
+Partea VII, L679	1
 Partea VII, L712	1
 Partea VII, L730	1
 Partea VII, L744	1
 Partea VII, L758	1
 Partea VII, L771	1
 Partea VII, L808	1
+Partea VII, L81	1
 Partea VII, L815	1
 Partea VII, L817	1
 Partea VII, L824	1

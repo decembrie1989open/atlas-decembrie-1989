@@ -1375,3 +1375,16 @@ table.data-grid.proc-table tbody td, table.data-grid.proc-table tbody th { paddi
   .proc { grid-template-columns: minmax(0, 1fr); grid-template-areas: "idea" "ex" "res"; }
 }
 main .spread + .table-card { margin-top: 18px; }
+
+/* Text de citit integral, într-o singură coloană (ghidul, capitolele de metodă) */
+.lectura { max-width: 860px; }
+.lectura p { font-size: 17px; line-height: 1.68; margin: 0 0 16px; }
+.lectura p strong { color: var(--ink); }
+.lectura a:not([class]) { color: var(--oxford); }
+.lectura ul { margin: 0 0 18px; padding-left: 22px; }
+.lectura li { font-size: 17px; line-height: 1.6; margin-bottom: 8px; }
+.lectura h3 { margin: 30px 0 10px; }
+.lectura .table-scroll { margin: 20px 0 24px; }
+.lectura .table-note { font-size: 14px; }
+.text-exemplu { margin: 18px 0 22px; padding: 16px 20px; border-left: 3px solid var(--oxford); background: rgba(28, 53, 94, .05); }
+.text-exemplu p { margin: 0; font-size: 16px; }

@@ -130,6 +130,8 @@ def e1(D,model):
         print(f'    cititorul {c}: {pr(len(bine)/len(q))} din {len(q)}; siguranța medie {s(bine)} la răspunsurile corecte, {s([r for r in q if r["oras_ghicit"]!=r["oras"]])} la celelalte; „am ghicit”: {pr(sum(r["ghicit"]=="da" for r in q)/len(q))}')
     G=defaultdict(list); [G[r['oras']].append(B[r['oras_ghicit']]) for r in Q if r['oras'] in B and r['oras_ghicit'] in B]; O=sorted(G)
     if len(O)>=6: r_,p=perm([st.fmean(G[o]) for o in O],[B[o] for o in O]); print(f'    bilanțul orașului ales (media pe orașul real) și bilanțul real: N = {len(O)}; rho = {f3(r_)}; p = {f4(p)}')
+    G=defaultdict(list); [G[r['oras']].append(B[r['oras_ghicit']]) for r in Q if r['oras'] in B and r['oras_ghicit'] in B and r['oras_ghicit']!=r['oras']]; O=sorted(G)   # adăugat după rezultat: numai răspunsurile greșite
+    if len(O)>=6: r_,p=perm([st.fmean(G[o]) for o in O],[B[o] for o in O]); print(f'    același calcul, numai cu răspunsurile greșite: N = {len(O)}; rho = {f3(r_)}; p = {f4(p)}')
     q=[(r['oras'],float(r['bilant']==clasa(B[r['oras']]))) for r in Q if r['oras'] in B]
     if q: print(f'    clasa bilanțului estimată corect din fragment: {pr(media(q))} din {len(q)}; 95% [{pr(bootstrap(q)[0][0])}; {pr(bootstrap(q)[0][1])}]')
     K=[r for r in D['e1b'] if r['model']==model and r['oras'] in B]

@@ -54,7 +54,7 @@ def blocuri(md):
             while i<len(L) and L[i].startswith('>'): q.append(L[i].rstrip()); i+=1
             P=[x for x in '\n'.join(y[1:].strip() for y in q).split('\n') if x]
             if P[0].startswith('**SINTEZA'): cap,sect='sinteza',None; [pune('p',x) for x in P]; cap=None
-            else: pune('caseta',P)
+            else: pune('caseta' if re.match(r'\*\*(IPOTEZA|OBIECTUL)',P[0]) else 'citat',P)   # „citat”: un text dat ca exemplu
         elif l[0]=='|':
             t=[l]
             while i<len(L) and L[i].startswith('|'): t.append(L[i].rstrip()); i+=1
@@ -98,6 +98,7 @@ def randare(B):
         elif b.fel in('h3','h3b'): b.html=f'<h3>{linie(b.src)}</h3>'
         elif b.fel=='h4': b.html=f'<h4>{linie(b.src)}</h4>'
         elif b.fel=='caseta': b.html=caseta(b.src)
+        elif b.fel=='citat': b.html='<blockquote class="text-exemplu">'+''.join(f'<p>{linie(x)}</p>' for x in b.src)+'</blockquote>'
         elif b.fel=='tabel': k=b.sect or b.cap; n[b.cap,k]+=1; b.html=tabel(b,re.sub(r'[`*]','',b.sect or fara_hip(next(x.src for x in B if x.cap==b.cap and x.fel=='titlu')))+(f', tabelul {n[b.cap,k]}' if n[b.cap,k]>1 else ''))
         elif b.fel=='lista': b.html='<ul class="finding-list">\n'+'\n'.join(f'<li>{linie(x,tot)}</li>' for x in b.src)+'\n</ul>'
         elif b.fel=='figura': t=b.src[0].split(' — ',1); b.html=f'<p><strong>{linie(t[0])}</strong> — {linie(t[1])}{"" if t[1].endswith(".") else "."}</p>'

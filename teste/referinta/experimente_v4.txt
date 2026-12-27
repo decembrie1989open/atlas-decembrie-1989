@@ -4,6 +4,7 @@ E1. Cât de orb este codificatorul? (claude)
     cititorul 1: 24,0% din 229; siguranța medie 34,400 la răspunsurile corecte, 19,299 la celelalte; „am ghicit”: 80,3%
     cititorul 2: 24,5% din 229; siguranța medie 31,929 la răspunsurile corecte, 18,289 la celelalte; „am ghicit”: 80,3%
     bilanțul orașului ales (media pe orașul real) și bilanțul real: N = 14; rho = 0,859; p = 0,0002
+    același calcul, numai cu răspunsurile greșite: N = 14; rho = 0,488; p = 0,0825
     clasa bilanțului estimată corect din fragment: 47,1% din 418; 95% [38,2%; 56,1%]
     întrebarea separată, fără fragment: 20 răspunsuri corecte din 32; „nu știu”: 11
 

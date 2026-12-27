@@ -81,47 +81,63 @@ Sunt numite persoanele care ocupau funcții de conducere la nivel central, cele 
 
 ## 2. Literatura metodei
 
-Capitolul prezintă lucrările pe care se sprijină procedeele din partea I și arată ce preia studiul din ele. Literatura istorică este discutată în capitolul 7. Căutarea a cuprins publicații în limba engleză, accesibile liber, iar fiecare afirmație a fost verificată în textul citat. Zece dintre cele treisprezece studii despre modelele de limbaj sunt citate după preprinturi, deci este posibil să nu fi trecut printr-o evaluare de specialitate.
+Capitolul prezintă lucrările pe care se sprijină procedeele din partea I și arată ce preia studiul din ele. Literatura istorică este discutată în capitolul 7. Fiecare secțiune pornește de la o problemă practică, arată ce au constatat alți cercetători și ce s-a schimbat, din acest motiv, în studiul de față. Căutarea a cuprins publicații în limba engleză, accesibile liber, iar fiecare afirmație a fost verificată în textul citat. Zece dintre cele treisprezece studii despre modelele de limbaj sunt citate după *preprinturi*, adică texte difuzate de autori înaintea evaluării lor de către alți specialiști.
+
+Câțiva termeni apar aici înaintea explicației lor complete. *Codificarea* înseamnă încadrarea unui caz într-o categorie, după o regulă scrisă; categoria atribuită este *codul*, iar cel care o atribuie, om sau program, *codificatorul*. Un text *mascat* este un text din care au fost scoase numele și deznodământul. *Bilanțul* unui oraș este numărul morților. Testul statistic arată, prin *valoarea `p`*, cât de des ar apărea din întâmplare o diferență cel puțin la fel de mare; sub *pragul* de 0,05, rezultatul este numit semnificativ (capitolul 4). T1–T3 sunt testele, iar E1–E4, experimentele prezentate în capitolul 5.
 
 ### Compararea automată a textelor
 
-Detectarea pasajelor reluate dintr-un text în altul este un domeniu constituit al prelucrării limbajului. David A. Smith și colaboratorii (2014) caută secvențe scurte de cuvinte comune, apoi aliniază textele în jurul lor. Procedeul este aplicat ziarelor americane din secolul al XIX-lea și proiectelor de lege din Congresul Statelor Unite. Autorii nu au dispus la început de un set de referință adnotat, astfel încât proporția pasajelor nedetectate este greu de estimat. Aceeași limită există aici, la care se adaugă erorile de recunoaștere optică din volumele SRI.
+**Problema.** Două documente oficiale pot conține același pasaj pentru că unul l-a copiat pe celălalt sau pentru că ambele folosesc o sursă mai veche. Într-un corpus de peste un milion de cuvinte, asemenea pasaje nu pot fi găsite toate prin lectură.
 
-Studiul folosește o variantă mai simplă, cu secvențe de șapte cuvinte și pasaje de cel puțin 12 cuvinte, pe care oricine o poate reface exact (capitolul 12). Rezultatul este o valoare minimă a textului comun. Contribuția privește etapa următoare, pe care detectarea automată nu o acoperă: pasajele sunt clasificate după atribuire, iar textul comun primește, potrivit regulii din critica de text, valoarea unei singure mărturii.
+**Ce arată literatura.** Detectarea pasajelor reluate este un domeniu constituit al prelucrării automate a limbajului. David A. Smith și colaboratorii (2014) caută secvențe scurte de cuvinte care apar în ambele texte, apoi compară cuvânt cu cuvânt ceea ce se află în jurul lor. Procedeul este aplicat ziarelor americane din secolul al XIX-lea, care preluau articole unele de la altele, și proiectelor de lege din Congresul Statelor Unite. Autorii nu au avut la început o listă completă a pasajelor reluate, întocmită de oameni, astfel încât proporția celor nedetectate este greu de estimat.
+
+**Ce urmează pentru studiu.** Lucrarea folosește o variantă mai simplă, cu secvențe de șapte cuvinte și pasaje de cel puțin 12 cuvinte, pe care oricine o poate reface exact (capitolul 12). Nici aici nu se știe câte pasaje au rămas nedetectate, iar erorile din volumele SRI scanate măresc numărul lor. Rezultatul este deci o valoare minimă a textului comun. Contribuția privește etapa următoare: pasajele sunt împărțite după cum documentul își indică sau nu sursa, iar un pasaj comun mai multor acte este socotit o singură mărturie, potrivit regulii din critica de text.
 
 ### Modelul de limbaj drept codificator
 
-Nicholas Pangakis, Samuel Wolken și Neil Fasching (2023) au refăcut cu GPT-4 27 de sarcini de adnotare din studii de științe sociale. Mediana măsurii F1, care combină precizia și gradul de acoperire, a fost de 0,707, dar în nouă sarcini cel puțin una dintre cele două componente a coborât sub 0,5. Autorii conchid că fiecare utilizare trebuie validată prin comparație cu etichete stabilite de oameni. Hao Lin și Yongjun Zhang (2025) constată că performanța scade odată cu creșterea complexității sarcinii și recomandă două eșantioane separate, de câte 100–200 de cazuri, unul pentru ajustarea instrucțiunilor și altul pentru evaluare.
+**Problema.** Un model poate încadra sute de fragmente în categorii, dar nu se știe dinainte cât de des greșește.
 
-În acord cu această constatare, un codificator examinează o singură condiție la un moment dat (capitolul 5). Validarea pe etichete umane nu a fost însă făcută, iar lipsa ei este limita principală a părții I. Experimentele măsoară stabilitatea codurilor și sensibilitatea lor la informații străine de text, nu exactitatea.
+**Ce arată literatura.** Nicholas Pangakis, Samuel Wolken și Neil Fasching (2023) au refăcut cu modelul GPT-4 27 de sarcini de codificare efectuate anterior de oameni în studii de științe sociale. Ei măsoară calitatea prin două proporții: câte dintre cazurile semnalate de model erau corecte (*precizia*) și câte dintre cazurile corecte au fost găsite (*gradul de acoperire*). Măsura F1 le reunește într-un singur număr, care este 1 dacă modelul nu greșește deloc. Valoarea de mijloc a celor 27 de sarcini a fost de 0,707, dar în nouă dintre ele cel puțin una dintre cele două proporții a coborât sub 0,5. Calitatea diferă deci mult de la o sarcină la alta, iar autorii conchid că fiecare utilizare trebuie verificată prin comparație cu codurile unor oameni. Hao Lin și Yongjun Zhang (2025) constată că modelul greșește mai mult când sarcina este mai complexă. Ei recomandă două eșantioane codificate de oameni, de câte 100–200 de cazuri: unul pentru îmbunătățirea instrucțiunii și altul, păstrat separat, pentru evaluarea finală.
 
-Acordul dintre codificatori nu poate înlocui validarea. Alex Liu și colaboratorii (2026) au găsit între oameni și modele un acord mai mic (0,30, indicele Jaccard) decât între oameni (0,52). Un evaluator care nu cunoștea proveniența codurilor le-a preferat totuși aproape în aceeași măsură: în 51,5% din cazuri pe cele umane, în 48,5% pe cele automate. Un acord scăzut nu dovedește deci că modelul greșește, iar unul ridicat nu dovedește că are dreptate, deoarece doi codificatori pot omite constant același lucru.
+Acordul dintre doi codificatori nu poate înlocui această verificare. Alex Liu și colaboratorii (2026) au măsurat acordul prin indicele Jaccard, care împarte numărul etichetelor comune la numărul tuturor etichetelor folosite de cei doi. Între oameni și modele, el a fost de 0,30, iar între oameni, de 0,52. Un evaluator care nu știa cine atribuise codurile le-a preferat totuși aproape la fel de des: în 51,5% din cazuri pe cele ale oamenilor, în 48,5% pe cele automate. Un acord scăzut nu dovedește deci că modelul greșește, iar unul ridicat nu dovedește că are dreptate, deoarece doi codificatori pot omite constant același lucru.
+
+**Ce urmează pentru studiu.** Pentru ca sarcina să rămână simplă, un codificator examinează o singură condiție la un moment dat (capitolul 5). Comparația cu coduri atribuite de oameni nu a fost însă făcută, iar lipsa ei este limita principală a părții I. Experimentele arată cât de stabile sunt codurile și dacă se schimbă sub influența unor informații străine de text. Ele nu arată câte sunt corecte.
 
 ### De la coduri la concluzii statistice
 
-O eroare de codificare se poate transmite concluziei. Joachim Baumann și colaboratorii (2025) au verificat 2.361 de ipoteze pe coduri produse de 18 modele. Chiar și cu cele mai performante, concluzia a fost greșită în circa 31% din cazuri, iar rezultatele apropiate de pragul de semnificație au fost deosebit de nesigure. Naoki Egami și colaboratorii (2023) arată, într-un exemplu simulat, că la o exactitate a etichetelor de 90% un interval de încredere de 95% poate cuprinde valoarea adevărată numai în 40% din cazuri. Ei propun o corecție care folosește un eșantion codificat de experți, extras cu o probabilitate cunoscută.
+**Problema.** Codurile sunt introduse apoi într-un test statistic. Dacă o parte dintre ele sunt greșite, și concluzia testului poate fi greșită.
 
-Studiul aplică prima consecință a acestor rezultate: testul, pragurile și variantele de control au fost fixate înaintea codificării, iar ieșirea completă a calculelor se află în directorul `teste/referinta/`. Corecția nu a putut fi aplicată, deoarece nu există un eșantion codificat de oameni. Rezultatul testului T1, obținut pe numai 12 orașe, rămâne exploratoriu, deși valoarea `p` se află sub prag (capitolul 9).
+**Ce arată literatura.** Joachim Baumann și colaboratorii (2025) au verificat 2.361 de ipoteze pe coduri produse de 18 modele. Chiar și cu cele mai performante, concluzia a fost greșită în circa 31% din cazuri. Rezultatele apropiate de pragul de semnificație au fost deosebit de nesigure, deoarece câteva coduri schimbate erau suficiente pentru a trece de o parte sau de alta a lui. Naoki Egami și colaboratorii (2023) dau un exemplu simulat, în care nouă din zece coduri sunt corecte. Un interval de 95% ar trebui să cuprindă valoarea adevărată în 95 de studii din 100. În exemplul lor, din cauza codurilor greșite, el o cuprinde numai în 40. Autorii propun o corecție, care cere ca o parte dintre cazuri, extrase la întâmplare, să fie codificate și de experți.
+
+**Ce urmează pentru studiu.** Testul, pragurile și variantele de control au fost fixate înaintea noii codificări, pentru ca ele să nu fie alese după rezultatul ei, deși bilanțurile și prima codificare erau cunoscute (capitolul 5). Toate rezultatele calculelor sunt publicate în directorul `teste/referinta/`. Corecția propusă de Egami și colaboratorii nu a putut fi aplicată, deoarece nu există cazuri codificate de experți. Rezultatul testului T1, obținut pe numai 12 orașe, este considerat, din aceste motive, exploratoriu, adică o indicație care trebuie verificată pe alte date, deși valoarea `p` se află sub prag (capitolul 9).
 
 ### Cunoașterea prealabilă a deznodământului
 
-Un model antrenat pe texte despre un eveniment poate ști cum s-a încheiat acesta. Problema a fost studiată mai ales în finanțe, unde modelul care evaluează o știre veche poate cunoaște evoluția ulterioară a prețului. Joseph Engelberg și colaboratorii (2026) elimină numele și indiciile, cer altei instanțe să ghicească firma și repetă operația până când ghicirea eșuează. Rata de identificare scade de la 11,3% la 0,11%, nivel care nu se deosebește de întâmplare. Ke Wu și colaboratorii (2026) arată că eliminarea automată a numelor nu este suficientă, firma fiind încă recunoscută în 66,88% din cazuri. Mascarea poate înlătura și informații necesare interpretării, astfel încât o performanță mai slabă după mascare nu dovedește că influența cunoașterii prealabile a dispărut.
+**Problema.** Un model a fost construit pe texte care relatează și sfârșitul evenimentelor. Când citește un document din decembrie 1989, el poate ști ce s-a întâmplat apoi, iar răspunsul lui poate proveni din această cunoaștere, nu din document.
 
-Alte două studii separă ceea ce știe modelul de ceea ce face cu această cunoaștere. Zhenyu Gao, Wenxi Jiang și Yutong Yan (2026) îl întreabă ce s-a întâmplat, fără să îi dea textul. Haozhe Jia (2026) păstrează aceleași date economice și schimbă numai data care le este atribuită. Recunoașterea și influența se dovedesc distincte: efectul cel mai mare al unei date false apare la un model care recunoaște perioada în numai 20% din cazuri.
+**Ce arată literatura.** Problema a fost studiată mai ales în finanțe: un model care evaluează o știre veche despre o firmă poate cunoaște evoluția ulterioară a prețului acțiunilor ei. Joseph Engelberg și colaboratorii (2026) elimină din text numele și indiciile, cer modelului, într-o altă conversație, să ghicească firma și repetă operația până când ghicirea eșuează. Firma era ghicită inițial în 11,3% din cazuri, iar la sfârșit în 0,11%, nu mai des decât la întâmplare. Ke Wu și colaboratorii (2026) arată că simpla eliminare automată a numelor nu este suficientă: firma a fost recunoscută în continuare în 66,88% din cazuri. Ei observă și că mascarea poate înlătura informații necesare interpretării. Un model care răspunde mai slab după mascare poate, așadar, să fi pierdut aceste informații, nu influența a ceea ce știa.
 
-Experimentele E1 și E2 urmează această distincție: primul măsoară recunoașterea orașului, al doilea, influența informației asupra codului. Rezultatul este inversul celui semnalat de Jia: orașul este recunoscut mai des decât permite pragul, dar informația adăugată nu modifică sistematic codurile. Procedeul lui Engelberg nu a fost preluat integral, deoarece cuprinde și reformularea textului, care ar fi modificat o sursă istorică.
+Alte două studii separă ceea ce știe modelul de ceea ce face cu această cunoaștere. Zhenyu Gao, Wenxi Jiang și Yutong Yan (2026) îl întreabă ce s-a întâmplat, fără să îi dea textul. Haozhe Jia (2026) îi dă aceleași date economice și schimbă numai data care le este atribuită. Cele două lucruri se dovedesc distincte: efectul cel mai mare al unei date false apare la un model care recunoaște perioada în numai 20% din cazuri.
+
+**Ce urmează pentru studiu.** Experimentul E1 măsoară recunoașterea orașului, iar E2, influența informației asupra codului. Rezultatul diferă de cel semnalat de Jia. Acolo, un model care recunoștea rar perioada era puternic influențat de data falsă; aici, orașul este recunoscut mai des decât permite pragul, dar informația adăugată nu modifică sistematic codurile. Cele două studii măsoară lucruri diferite, astfel încât comparația este numai orientativă. Procedeul lui Engelberg nu a fost preluat integral, deoarece cuprinde și reformularea textului, care ar fi modificat o sursă istorică.
 
 ### Influența unei informații străine de text
 
-Sebastian Vallejo Vera și Hunter Driggers (2025) atribuie aceleași declarații unor partide diferite. Eticheta partidului austriac de extremă dreapta FPÖ crește cu 17,2 puncte procentuale probabilitatea unui cod negativ, iar efectul apare, spre deosebire de codificatorii umani, și la partidele de centru. Ante Kapetanovic și colaboratorii (2026) adaugă un scor anterior mic, fără legătură cu calitatea textului, și constată că șapte din opt modele își coboară evaluarea. Massi-Nissa Abboud și colaboratorii (2026), care studiază conflictele internaționale, folosesc drept control țări fictive și arată că înlocuirea numelor nu ajunge: unul dintre modele identifică ambele țări la 45% dintre perechile aflate în conflict activ, față de 10% după mascarea completă.
+**Problema.** Același text poate primi alt cod dacă modelului i se spune cine l-a scris, la ce loc se referă sau ce punctaj a primit anterior.
 
-Wenchang Wang și Yue Song (2026) precizează când apare riscul. Modelele urmează textul atunci când acesta le contrazice cunoștințele, dar unul dintre cele trei modele testate completează din memorie atunci când textul nu spune nimic. Etichetele astfel obținute sunt de regulă adevărate, deci o verificare a faptelor nu le poate depista.
+**Ce arată literatura.** Sebastian Vallejo Vera și Hunter Driggers (2025) atribuie aceleași declarații unor partide diferite. Când declarația este atribuită partidului austriac de extremă dreapta FPÖ, probabilitatea ca modelul să o considere negativă crește cu 17,2 puncte procentuale. Efectul apare la modele și atunci când declarația este atribuită unui partid de centru, ceea ce la codificatorii umani nu se întâmplă. Ante Kapetanovic și colaboratorii (2026) comunică modelelor un punctaj anterior mic, fără legătură cu calitatea textului, iar șapte din opt își coboară evaluarea. Massi-Nissa Abboud și colaboratorii (2026) studiază conflictele internaționale și înlocuiesc numele țărilor. Înlocuirea nu ajunge: pentru perechile de țări aflate în conflict activ, unul dintre modele le recunoaște pe amândouă în 45% din cazuri. Când sunt ascunse și celelalte indicii, proporția scade la 10%. Drept termen de comparație, ei folosesc țări inexistente.
 
-Din aceste studii au fost preluate controalele adăugate experimentului E2: localitatea inexistentă, numărul fără legătură cu tema, repetarea variantei fără informație și gruparea fragmentelor după cât de explicit descriu condiția.
+Wenchang Wang și Yue Song (2026) precizează când apare riscul. Modelele urmează textul atunci când acesta le contrazice cunoștințele, dar unul dintre cele trei modele testate completează din memorie atunci când textul nu spune nimic. Răspunsurile astfel completate sunt de regulă adevărate. O verificare a faptelor nu le poate depista, deoarece ceea ce este greșit nu este faptul, ci atribuirea lui unui document care nu îl conține.
+
+**Ce urmează pentru studiu.** Au fost preluate patru controale: o localitate inexistentă, un număr fără legătură cu tema, repetarea codificării fără nicio informație și gruparea fragmentelor după cât de clar descriu condiția. Rolul lor este explicat, pe exemple, în capitolul 5.
 
 ### Orbirea codificatorilor umani
 
-Luke Holman și colaboratorii (2015) compară 83 de perechi de studii biologice asemănătoare. În 63% dintre ele, efectul este mai mare în studiul realizat fără orbire, iar meta-analiza estimează diferența la circa 27%. Orbirea privește, în definiția lor, și scopul studiului, și rezultatul așteptat. Nici codificatorilor automați nu li s-a comunicat ipoteza (capitolul 5); aceeași regulă s-ar aplica unor codificatori umani.
+**Problema.** Influența rezultatului așteptat nu este proprie modelelor. Ea a fost studiată mai întâi la oameni.
+
+**Ce arată literatura.** Luke Holman și colaboratorii (2015) compară 83 de perechi de studii biologice asemănătoare. În fiecare pereche, un studiu a fost făcut orb, adică cei care măsurau nu știau ce rezultat era așteptat, iar celălalt nu. În 63% dintre perechi, efectul raportat este mai mare în studiul fără orbire. Reunind toate rezultatele, autorii estimează diferența la circa 27%.
+
+**Ce urmează pentru studiu.** Codificatorilor automați nu li s-a comunicat ipoteza (capitolul 5), iar aceeași regulă s-ar aplica unor codificatori umani.
 
 ### Ce preia și ce adaugă studiul
 
@@ -145,9 +161,11 @@ Schemele experimentelor E1 și E2 existau înaintea acestui studiu și nu sunt p
 
 ### Corpusul
 
-Au fost analizate 43 de surse, însumând 1.400.902 cuvinte. Dintre acestea, 33 de texte (714.376 de cuvinte) sunt incluse în repository, iar alte 10 surse (686.526) sunt indicate prin link, cele mai multe din motive de drept de autor: rechizitoriul din 2022, Raportul Tismăneanu, trei traduceri CEDO, o transcriere a teleconferinței din 17 decembrie și patru surse străine (trei ediții de documente și o mărturie). Fondul SRI 11408 reprezintă 22,1% din cuvinte. Volumele SRI au fost prelucrate prin recunoaștere optică a caracterelor (OCR), iar tabelele esențiale din Vol. 9 au fost verificate vizual pe scanuri. Raportul Senatului este citat după o republicare online neoficială (Ziariști Online), necolaționată cu originalul; Partea a VIII-a se declară preluată, în parte, din raportul personal al unui senator. Rechizitoriul din 2019 oferă un control parțial: 2.543 de cuvinte atribuite de acesta Raportului sau documentelor aflate în el se regăsesc în textul de lucru.
+Corpusul este ansamblul textelor examinate, delimitat înaintea verificării ipotezelor. Orice afirmație a lucrării despre surse privește numai aceste texte, nu întreaga arhivă a evenimentelor. Ele se află în *repository*, directorul public al proiectului, de unde pot fi descărcate împreună cu datele și programele.
 
-Sursele sunt grupate după momentul redactării: `T0` (decembrie 1989, cu excepția studiului introductiv și a unei note ulterioare din edițiile de documente), `T1` (SRI, 1991–1992), `T2` (anchete și sentințe, 1994–1999) și `T3` (2006–2022). Clasificarea separă documentele contemporane de reconstituirile ulterioare. Încadrarea se face pe volum; unele volume SRI cuprind și note redactate în decembrie 1989, precum seria `UM 0617`, semnalate ca atare în text.
+Au fost analizate 43 de surse, însumând 1.400.902 cuvinte. Dintre acestea, 33 de texte (714.376 de cuvinte) sunt incluse în repository, iar alte 10 surse (686.526) sunt indicate prin link, cele mai multe din motive de drept de autor: rechizitoriul din 2022, Raportul Tismăneanu, trei traduceri CEDO, o transcriere a teleconferinței din 17 decembrie și patru surse străine (trei ediții de documente și o mărturie). Fondul SRI 11408, alcătuit din 13 volume, numite în lucrare Vol. 1–13, reprezintă 22,1% din cuvinte. Volumele SRI sunt scanate, iar textul lor a fost obținut prin recunoaștere optică a caracterelor (OCR): un program transformă imaginea paginii în litere și poate confunda, de exemplu, 1 cu 7. Din acest motiv, tabelele esențiale din Vol. 9 au fost verificate vizual pe scanuri. Raportul Senatului este citat după o republicare online neoficială (Ziariști Online), care nu a fost comparată cu originalul; Partea a VIII-a se declară preluată, în parte, din raportul personal al unui senator. Un control parțial este oferit de rechizitoriul din 2019, care citează Raportul: pasajele pe care le atribuie acestuia sau documentelor aflate în el, însumând 2.543 de cuvinte, se regăsesc în textul de lucru.
+
+Sursele sunt grupate după momentul redactării: `T0` (decembrie 1989, cu excepția studiului introductiv și a unei note ulterioare din edițiile de documente), `T1` (SRI, 1991–1992), `T2` (anchete și sentințe, 1994–1999) și `T3` (2006–2022). Aceste sigle nu au legătură cu testele T1–T3 din capitolul 5. Clasificarea separă documentele contemporane de reconstituirile ulterioare. Încadrarea se face pe volum; unele volume SRI cuprind și note redactate în decembrie 1989, precum seria `UM 0617`, semnalate ca atare în text.
 
 ### Surse complementare
 
@@ -155,23 +173,27 @@ Ordonanțele din 2010 și 2015, sinteza Parchetelor Militare din 1992, încheier
 
 ### Sistemul de citare
 
-Sursele sunt citate în text printr-un cod format, de regulă, din tipul și anul documentului, urmat de linia din fișierul-text (`OFF-2019 L2551`) sau de pagina documentului (`OFF-2022, p. 250`). Codurile înlocuiesc notele de subsol, deoarece permit verificarea automată a citatelor; titlurile complete se află în Anexa C. Numerotarea liniilor aparține fișierelor din repository, nu documentelor originale. Literatura secundară este citată prin autor și an, iar articolele de presă, prin publicație și link.
+Sursele sunt citate în text printr-un cod format, de regulă, din tipul și anul documentului (de exemplu, `OFF` pentru actele oficiale), urmat de linia din fișierul-text (`OFF-2019 L2551`) sau de pagina documentului (`OFF-2022, p. 250`). Codurile înlocuiesc notele de subsol, deoarece permit verificarea automată a citatelor; titlurile complete se află în Anexa C. Numerotarea liniilor aparține fișierelor din repository, nu documentelor originale. Literatura secundară este citată prin autor și an, iar articolele de presă, prin publicație și link.
 
 Bibliografia urmează normele de citare ale Academiei Române, în varianta recomandată de Facultatea de Istorie a Universității din București: titlul cu italice, apoi locul, editura și anul, cu izvoarele separate de lucrări. Pentru sursele electronice este indicată data accesării.
 
 ### Setul de date județean
 
-Fișierul `date/dataset_42_judete_1989.csv` cuprinde, pentru fiecare județ, efectivele teritoriale ale Securității la 22 decembrie (SRI, Vol. 9), morții din cele două faze, răniții de după 22 decembrie și variabilele binare codificate de autor: garnizoană majoră, distribuire de arme către civili, distrugere de arhive. În cazul armelor, valoarea zero înseamnă că distribuirea nu este consemnată, nu că a lipsit. Morții și răniții de după 22 decembrie provin din rechizitoriul din 2019, iar totalurile județene însumează 853 de morți și 2.157 de răniți. Pentru prima fază sunt numărate toate decesele consemnate de surse înaintea plecării lui Nicolae Ceaușescu, indiferent de tabără: 164 de morți (116 în provincie și 48 în București), cu unsprezece mai mulți decât cei 153 reținuți în ambele rechizitorii (`OFF-2019 L2551`; `OFF-2022, p. 250`); diferența privește numai analiza fazelor.
+Fișierul `date/dataset_42_judete_1989.csv` cuprinde, pentru fiecare județ, efectivele teritoriale ale Securității la 22 decembrie (SRI, Vol. 9), morții din cele două faze, răniții de după 22 decembrie și trei caracteristici codificate de autor cu 1 (da) sau 0 (nu): garnizoană majoră, distribuire de arme către civili, distrugere de arhive. Prima fază este cea a represiunii, de la 16 decembrie până la plecarea lui Nicolae Ceaușescu, la 22 decembrie, ora 12:06; a doua începe după acest moment. O garnizoană este considerată *majoră* dacă în județ se afla un comandament de armată, de divizie sau de marină, o bază aeriană importantă, o școală militară de ofițeri ori unități de blindate sau de rachete antiaeriene. Îndeplinesc această condiție 18 județe (capitolul 8). Încadrarea Galațiului poate fi discutată, iar calculele sunt refăcute și cu el printre garnizoanele majore (capitolul 4). În cazul armelor, valoarea zero înseamnă că distribuirea nu este consemnată, nu că a lipsit. Morții și răniții de după 22 decembrie provin din rechizitoriul din 2019, iar totalurile județene însumează 853 de morți și 2.157 de răniți. Pentru prima fază sunt numărate toate decesele consemnate de surse înaintea plecării lui Nicolae Ceaușescu, indiferent de tabără: 164 de morți (116 în provincie și 48 în București), cu unsprezece mai mulți decât cei 153 reținuți în ambele rechizitorii (`OFF-2019 L2551`; `OFF-2022, p. 250`); diferența privește numai analiza fazelor.
 
 Cifrele din 2022, 857 de morți și 2.382 de răniți, nu au fost introduse în set, deoarece volumul public nu le repartizează pe județe, iar intervalul lor este altul: 22 decembrie, ora 16:00 – 30 decembrie (`OFF-2022, p. 123`). Cum bilanțul primei faze se oprește la ora 12:06 (p. 250), cele aproape patru ore intermediare, în care se situează o parte dintre victimele de la Sibiu (p. 66), nu aparțin formal niciunuia dintre cele două totaluri.
 
 ### Obiectul și limitele auditului automat
 
-Două scripturi compară citatele cu sursele. Ambele normalizează textul, împart fiecare citat la punctele de omisiune și caută segmentele de cel puțin 12 caractere la locul indicat, cu o toleranță de cinci linii. Scriptul `audit_corpus.py` controlează fișele de ipoteză și extrasele din directorul `extractii/`. Fișele cuprind 194 de ancore, toate verificate automat; 49 dintre ele privesc surse neincluse în repository și pot fi verificate numai după descărcarea acestora.
+Auditul verifică dacă fiecare citat există în sursa indicată. El a fost introdus deoarece versiunile anterioare conțineau formulări între ghilimele care nu se aflau în documente (Anexa D).
+
+Un exemplu arată cum lucrează. Capitolul 19 citează fraza „Sosirea subunităţii a fost interpretată de apărători ca acţiune teroristă şi ca urmare au deschis focul asupra acestora”, cu trimiterea Partea VII, L679. Programul deschide fișierul cu Partea a VII-a a Raportului Senatului, merge la linia 679 și caută fraza acolo și în cele cinci linii de deasupra și de dedesubt. Înaintea comparației, ambele texte sunt *normalizate*: majusculele devin litere mici, iar diacriticele și semnele de punctuație sunt ignorate, pentru ca o virgulă sau un ț scris diferit să nu ascundă un citat corect. Dacă fraza lipsește, citatul este semnalat și trebuie corectat sau eliminat.
+
+Două scripturi, adică două programe scurte, compară citatele cu sursele. Ambele normalizează textul, împart fiecare citat la punctele de omisiune și caută segmentele de cel puțin 12 caractere la locul indicat, cu o toleranță de cinci linii. Scriptul `audit_corpus.py` controlează fișele de ipoteză, documente separate în care sunt adunate dovezile fiecărei ipoteze, și extrasele din directorul `extractii/`. Fișele cuprind 194 de *ancore*, adică trimiteri la un loc precis dintr-o sursă, toate verificate automat; 49 dintre ele privesc surse neincluse în repository și pot fi verificate numai după descărcarea acestora.
 
 Scriptul `audit_citate.py` controlează textele puse între ghilimele în lucrare, cu excepția Anexei D, și în paginile site-ului, cu excepția tabelelor de erată. Trimiterile la pagini au o toleranță de o pagină, iar citatele mai scurte de 12 caractere, 40 la număr, sunt căutate numai la locul indicat. Dintre cele 495 de ocurențe (244 în lucrare și 251 pe site), 380 reproduc surse și au fost regăsite la locul indicat; pentru 174 dintre acestea este nevoie de texte neincluse în repository. Celelalte 115 sunt titluri, nume de cauze, termeni discutați și formulări proprii, precum și patru ocurențe pentru care nu există un text de comparație. Toate sunt declarate, cu motivul, în `date/citate_exceptii.csv`. În 36 de cazuri, comparația s-a făcut cu transcrieri de lucru ale unor scanări, iar pasajele au fost confruntate separat cu imaginea. **Verificarea stabilește numai că textul citat există în sursă, la locul indicat.**
 
-Interpretarea, contextul omis, exactitatea transcrierii OCR și fidelitatea republicării Raportului Senatului față de original rămân în afara verificării. Nu sunt controlate parafrazele, cifrele preluate din surse fără ghilimele și textul planșelor. Comparația ignoră diacriticele, restituite în citatele din texte care nu le au. Pentru ancorele cu mai multe pasaje este căutat întregul interval dintre ele. O recitire independentă, în context, a tuturor ancorelor nu a fost efectuată. Piesele citate sub forma `Dosar` au fost reverificate numai după notele de lucru.
+Interpretarea, contextul omis, exactitatea transcrierii OCR și fidelitatea republicării Raportului Senatului față de original rămân în afara verificării. Nu sunt controlate parafrazele, cifrele preluate din surse fără ghilimele și textul planșelor. Unele texte-sursă nu au diacritice, iar citatele preluate din ele au fost completate; comparația nu ține seama de această diferență. Când o ancoră indică mai multe pasaje, citatul este căutat în tot intervalul dintre ele, astfel încât verificarea este mai puțin strictă. O recitire independentă, în context, a tuturor ancorelor nu a fost efectuată. Piesele citate sub forma `Dosar` au fost reverificate numai după notele de lucru.
 
 ---
 
@@ -179,9 +201,9 @@ Interpretarea, contextul omis, exactitatea transcrierii OCR și fidelitatea repu
 
 ### Procedeele de calcul și scripturile
 
-Secțiunea explică procedeele folosite în lucrare pentru cititorii fără pregătire statistică. Fiecare procedeu este aplicat mai întâi pe un exemplu redus, care poate fi refăcut cu creionul pe hârtie, apoi este prezentat rezultatul din lucrare. Exemplele servesc numai explicației și nu constituie probe; cifrele lor sunt calculate de scriptul `exemple_metodologie.py`. Specificațiile tehnice se află în secțiunea următoare.
+Secțiunea explică procedeele folosite în lucrare pentru cititorii fără pregătire statistică. Fiecare procedeu este aplicat mai întâi pe un exemplu redus, care poate fi refăcut cu creionul pe hârtie, apoi este prezentat rezultatul din lucrare. Exemplele servesc numai explicației și nu constituie probe; cifrele lor sunt calculate de scriptul `exemple_metodologie.py`. Primele procedee răspund la întrebarea dacă două fapte apar împreună mai des decât din întâmplare: testul prin permutare, rangurile, corelația și corecția pentru teste multiple. Următoarele verifică dacă rezultatul rezistă atunci când se schimbă condițiile calculului: controlul prin populație și variantele de codificare. Celelalte arată ce nu poate dovedi un rezultat, cât de mult coincid doi codificatori și cum sunt comparate textele. Specificațiile tehnice se află în secțiunea următoare, iar cititorul care urmărește numai rezultatele o poate omite.
 
-Primele trei exemple folosesc aceleași cinci județe din sud-estul țării. Potrivit codificării din lucrare, Brăila și Buzăul aveau garnizoane majore, iar Ialomița, Galațiul și Tulcea nu aveau.
+Calculele din lucrare folosesc cele 40 de județe din provincie; Bucureștiul și Ilfovul sunt tratate separat (capitolul 11). Primele trei exemple folosesc aceleași cinci județe din sud-estul țării. Potrivit codificării din lucrare, Brăila și Buzăul aveau garnizoane majore, iar Ialomița, Galațiul și Tulcea nu aveau.
 
 | Județ | Garnizoană majoră | Cadre de Securitate | Morți după 22 decembrie |
 |---|---|---:|---:|
@@ -222,7 +244,7 @@ Dacă la Brăila ar fi murit 350 de persoane, nu 35, media grupului ar fi crescu
 
 *Rezultatul din lucrare.* Sibiul și Brașovul însumează 154 dintre cei 373 de morți din provincie, adică 41,3%, astfel încât mediile depind mult de ele. Testul prin permutare este aplicat, de aceea, și locurilor: locul mediu este 12,2 pentru județele cu garnizoane majore și 27,3 pentru celelalte. Notația `p_mean` desemnează testul aplicat mediilor, iar `p_rank`, testul aplicat locurilor. Ambele dau 0,0001, deci asocierea nu se datorează numai celor două bilanțuri excepționale.
 
-**Corelația (`ρ` și `r`).** Coeficientul de corelație arată dacă două mărimi variază împreună. Valoarea 1 înseamnă că ordinea județelor este identică pentru ambele, −1, că este exact inversă, iar 0, că nu există o tendință comună.
+**Corelația (`ρ` și `r`).** Coeficientul de corelație arată dacă două mărimi variază împreună. Pentru `ρ`, calculat din locuri, valoarea 1 înseamnă că ordinea județelor este identică pentru ambele mărimi, −1, că este exact inversă, iar 0, că nu există o tendință comună. Coeficientul `r`, calculat din valori, se citește la fel, dar atinge 1 numai dacă ambele mărimi cresc în aceeași proporție.
 
 *Exemplu de calcul.* Se compară locul fiecărui județ după numărul cadrelor de Securitate cu locul după numărul morților:
 
@@ -236,7 +258,7 @@ Dacă la Brăila ar fi murit 350 de persoane, nu 35, media grupului ar fi crescu
 
 Suma pătratelor este 9 + 1 + 1 + 1 + 4 = 16. Formula este `ρ` = 1 − (6 × suma pătratelor) / [*n* × (*n*² − 1)], unde *n* este numărul județelor, iar 6, o constantă. Rezultă 1 − (6 × 16) / (5 × 24) = 1 − 96 / 120 = 0,20. Tendința comună este slabă. Coeficientul `r` se calculează direct din valori, nu din locuri, și este mai sensibil la cazurile neobișnuite: aici este −0,12, iar fără Galați, județul cu cele mai multe cadre și numai doi morți, ar fi 0,82.
 
-*Rezultatul din lucrare.* Pentru cele 40 de județe, corelația de rang dintre efectivele Securității și numărul morților este `ρ` = 0,411 (`p` = 0,0089). Între cele 18 județe cu garnizoane majore, ea dispare: `ρ` = −0,068 (`p` = 0,78). Când există locuri egale, scripturile folosesc forma generală a formulei.
+*Rezultatul din lucrare.* Pentru cele 40 de județe, corelația de rang dintre efectivele Securității și numărul morților este `ρ` = 0,411 (`p` = 0,0089). Între cele 18 județe cu garnizoane majore, ea nu mai este vizibilă: `ρ` = −0,068 (`p` = 0,78). Cazurile sunt însă puține, iar rezultatul nu dovedește că relația lipsește. Când există locuri egale, scripturile folosesc forma generală a formulei.
 
 Corelația nu stabilește o cauză. Două mărimi pot crește împreună deoarece depind amândouă de o a treia, de exemplu de mărimea orașelor.
 
@@ -244,7 +266,7 @@ Corelația nu stabilește o cauză. Două mărimi pot crește împreună deoarec
 
 *Exemplu de calcul.* Un test fără nicio relație reală rămâne deasupra pragului cu probabilitatea 0,95. Pentru șapte teste independente, probabilitatea ca toate să rămână deasupra este 0,95⁷ = 0,698, iar probabilitatea ca măcar unul să coboare sub prag, 1 − 0,698 = 0,302, adică circa 30%.
 
-Procedura ordonează valorile `p` crescător și o înmulțește pe prima cu numărul testelor, pe a doua cu unul mai puțin și așa mai departe. Aplicată celor șapte teste din lucrare:
+Procedura ordonează valorile `p` crescător și o înmulțește pe prima cu numărul testelor, pe a doua cu unul mai puțin și așa mai departe. Cele șapte teste din lucrare examinează, fiecare, dacă numărul morților de după 22 decembrie este asociat cu un factor: prezența unei garnizoane majore, distribuirea armelor, apropierea frontierei sovietice și așa mai departe. *Morții din cele două faze* este corelația dintre morții dinainte și cei de după 22 decembrie. Corecția dă următoarele valori:
 
 | Test principal | `p` | Se înmulțește cu | Valoarea corectată | Sub 0,05 |
 |---|---:|---:|---:|---|
@@ -321,7 +343,7 @@ Ponderea variază între 88,1% și 93,6%, iar concluzia rămâne aceeași.
 
 Kappa este (0,958 − 0,642) / (1 − 0,642) = 0,884, calculat cu valorile nerotunjite.
 
-*Rezultatul din lucrare.* Valoarea depășește pragul de 0,60 fixat în protocol. Un acord ridicat nu exclude însă o eroare comună sau una sistematică: două dintre cele trei dezacorduri au arătat că prima codificare nu folosise frazele care introduc listele de victime (Anexa A.5). Pentru orașe este folosită *alfa Krippendorff*, care admite mai mult de doi codificatori, categorii ordonate și date lipsă; sub 0,667, condiția respectivă nu este interpretată.
+*Rezultatul din lucrare.* Valoarea depășește pragul de 0,60 fixat în protocol. Acest prag și cel de 0,667 folosit pentru alfa sunt convenții ale domeniului, nu limite calculate. Un acord ridicat nu exclude însă o eroare comună sau una sistematică: două dintre cele trei dezacorduri au arătat că prima codificare nu folosise frazele care introduc listele de victime (Anexa A.5). Pentru orașe este folosită *alfa Krippendorff*, care admite mai mult de doi codificatori, categorii ordonate și date lipsă; sub 0,667, condiția respectivă nu este interpretată.
 
 **Testul exact Fisher.** Pentru tabele cu puține cazuri, probabilitatea poate fi calculată exact, prin enumerarea tuturor repartizărilor posibile.
 
@@ -344,7 +366,7 @@ Secvențele se suprapun și sunt unite într-un singur pasaj. Sunt reținute num
 
 *Rezultatul din lucrare.* Între Raportul Senatului și extrasul rechizitoriului din 2019 există 1.692 de secvențe și 104 pasaje. Între volumele SRI și același extras există 23 de secvențe, dar niciun pasaj de 12 cuvinte. Încadrarea pasajelor (citat, document reprodus, proză neatribuită) a fost făcută prin lectură. Comparația stabilește că două texte au o parte comună, nu și care dintre ele a fost sursa celuilalt.
 
-Calculul privind ordinea orașelor (capitolul 12) pornește de la numărul ordinilor posibile. Turda, Târgu-Mureș și Târgoviște pot fi așezate în 3 × 2 × 1 = 6 moduri, ceea ce se notează `3!`; două orașe pot fi așezate în două moduri. Pentru cele patru grupuri rezultă 6 × 6 × 2 × 6 = 432 de combinații, iar probabilitatea ca una anume să apară din întâmplare este 1 / 432 = 0,0023.
+Calculul privind ordinea orașelor (capitolul 12) pornește de la numărul ordinilor posibile. Turda, Târgu-Mureș și Târgoviște pot fi așezate în 3 × 2 × 1 = 6 moduri, ceea ce se notează `3!`; două orașe pot fi așezate în două moduri. Rechizitoriul și Raportul Senatului enumeră orașele aproape alfabetic și fac excepție de la această ordine în aceleași patru grupuri, trei de câte trei orașe și unul de două. Pentru cele patru grupuri rezultă 6 × 6 × 2 × 6 = 432 de combinații, iar probabilitatea ca una anume să apară din întâmplare este 1 / 432 = 0,0023. Calculul presupune că toate ordinile sunt la fel de probabile.
 
 **Scripturile.** Un script Python este un fișier-text cu instrucțiuni pe care calculatorul le execută în ordine. Codul a fost scris cu ajutorul modelelor de limbaj, potrivit declarației din secțiunea privind folosirea inteligenței artificiale. La rulare însă, scripturile nu apelează asemenea modele și nu interpretează documentele: ele numără, compară și calculează după reguli scrise în fișier, care pot fi citite și contestate. Numerele aleatorii ale testelor pornesc de la o valoare fixă (`seed = 42`), astfel încât aceleași date produc aceleași rezultate la fiecare rulare.
 
@@ -366,9 +388,11 @@ Rularea necesită Python 3 și descărcarea repository-ului; comanda pentru prim
 
 ### Statistica
 
-Distribuția morților de după 22 decembrie este puternic asimetrică: 16 dintre cele 40 de județe din provincie nu au niciun mort, mediana este 1, media 9,3, iar valorile extreme sunt Sibiu (86) și Brașov (68). Au fost folosite, de aceea, teste bilaterale prin permutare, care nu presupun normalitatea: pe diferența de medii (`p_mean`) și pe diferența rangurilor medii (`p_rank`), aceasta din urmă mai puțin sensibilă la valorile extreme. Fiecare test are 20.000 de repetări (`seed = 42`), iar valoarea `p` se calculează ca `(k + 1) / 20.001`, unde `k` este numărul permutărilor cu o diferență cel puțin egală cu cea observată. Semnificația corelațiilor Pearson și Spearman a fost evaluată prin aceeași procedură. Capitala este analizată separat (capitolul 11), din motivele prezentate în Anexa A.2.
+Secțiunea consemnează alegerile tehnice, pentru cei care vor să refacă sau să conteste calculele. Noțiunile sunt explicate, cu exemple, în secțiunea precedentă.
 
-Asocierea cu garnizoanele rămâne stabilă în cinci variante de robustețe, inclusiv după eliminarea celor două județe cu cele mai multe victime:
+Morții de după 22 decembrie sunt repartizați foarte inegal: 16 dintre cele 40 de județe din provincie nu au niciunul, mediana, adică valoarea județului aflat la mijlocul listei, este 1, media este 9,3, iar valorile extreme sunt Sibiu (86) și Brașov (68). Au fost folosite, de aceea, teste bilaterale prin permutare, care nu cer ca valorile să fie grupate simetric în jurul mediei, cum presupun testele clasice: pe diferența de medii (`p_mean`) și pe diferența rangurilor medii (`p_rank`), aceasta din urmă mai puțin sensibilă la valorile extreme. Fiecare test are 20.000 de repetări (`seed = 42`), iar valoarea `p` se calculează ca `(k + 1) / 20.001`, unde `k` este numărul permutărilor cu o diferență cel puțin egală cu cea observată. Semnificația corelațiilor Pearson și Spearman a fost evaluată prin aceeași procedură. Capitala este analizată separat (capitolul 11), din motivele prezentate în Anexa A.2.
+
+Asocierea cu garnizoanele rămâne stabilă în cinci variante de calcul, inclusiv după eliminarea celor două județe cu cele mai multe victime. În tabel, `N` este numărul județelor incluse, fiecare rând este o variantă, iar fiecare coloană, o asociere testată; F1–F2 este relația dintre morții din cele două faze. Procentul scris cu caractere îngroșate este ponderea morților din județele cu garnizoane majore. Pentru cadre și pentru F1–F2 este redat coeficientul `r`; valorile `p` din capitolul 1 aparțin corelației de rang, `ρ`. Pentru Harghita și Covasna, rechizitoriul din 2019 dă un singur total, de doi morți; setul de date atribuie câte unul fiecărui județ, iar ultima variantă, pe amândoi Harghitei:
 
 | Specificație de robustețe (`20.000` de permutări, `seed = 42`) | Garnizoane majore (`p_mean` / `p_rank`) | Arme la civili (`p_rank`) | Frontieră URSS (`p_rank`) | Cadre de Securitate (`r`) | F1–F2 (`r`) |
 |---|---:|---:|---:|---:|---:|
@@ -379,9 +403,9 @@ Asocierea cu garnizoanele rămâne stabilă în cinci variante de robustețe, in
 | **Sens. 4:** Fără `Sibiu` și `Brașov` (`N = 38`) | **`88,1%`** (`<0,0001` / `<0,0001`) | **`0,0049`** | **`0,0427`** | `0,322` | `0,278` |
 | **Sens. 5:** `Harghita = 2, Covasna = 0` | **`93,0%`** (`0,0001` / `0,0001`) | **`0,0016`** | **`0,0351`** | `0,314` | `0,141` |
 
-Corecția Holm–Bonferroni (Holm 1979) pentru cele șapte teste principale este prezentată în capitolul 1; testele secundare nu sunt corectate. Patru verificări adăugate în v3.8 se află în afara acestei familii. Controlul prin populația urbană calculează corelația parțială de rang și permută statutul de garnizoană numai între județe din aceeași cvartilă de populație (capitolul 8). Recodificarea fiecărei garnizoane, pe rând, drept județ fără garnizoană majoră păstrează asocierea (cel puțin 70,0% dintre morți; `p_rank` de cel mult 0,0002). În cele 22 de județe fără garnizoană majoră, efectivele Securității nu se asociază cu numărul morților (ρ = 0,041; p = 0,85). Rezultatul privind armele distribuite civililor este sensibil la codificare: nu mai este semnificativ în cele 14 județe cu secțiuni proprii în Raportul Senatului, unde absența mențiunii poate fi interpretată (`p_rank` = 0,2533), dar devine semnificativ și între garnizoane dacă este recodificat Sibiul, unde distribuirea a fost parțială (`p_rank` = 0,0101).
+Corecția Holm–Bonferroni (Holm 1979) pentru cele șapte teste principale este prezentată în capitolul 1; testele secundare nu sunt corectate. Patru verificări adăugate în v3.8 se află în afara acestei familii. Controlul prin populația urbană calculează corelația parțială de rang și permută statutul de garnizoană numai între județe din aceeași cvartilă de populație (capitolul 8). Recodificarea fiecărei garnizoane, pe rând, drept județ fără garnizoană majoră păstrează asocierea (cel puțin 70,0% dintre morți; `p_rank` de cel mult 0,0002). În cele 22 de județe fără garnizoană majoră, nu se observă o asociere între efectivele Securității și numărul morților (ρ = 0,041; p = 0,85). Rezultatul privind armele distribuite civililor este sensibil la codificare: nu mai este semnificativ în cele 14 județe cu secțiuni proprii în Raportul Senatului, unde absența mențiunii poate fi interpretată (`p_rank` = 0,2533), dar devine semnificativ și între garnizoane dacă este recodificat Sibiul, unde distribuirea a fost parțială (`p_rank` = 0,0101).
 
-Variabilele binare ale județelor, condițiile `C1–C4`, clasificarea pasajelor comune și încadrarea deceselor au fost codificate inițial de un singur autor, care cunoștea bilanțurile. Condițiile `C1–C4` și încadrarea deceselor sunt supuse, în versiunea 4.0, codificării pe text mascat descrise în capitolul 5. Lista garnizoanelor, distribuirea armelor, distrugerea arhivelor și clasificarea pasajelor comune rămân fără un al doilea codificator și fără o măsură a acordului. Confirmarea ar cere ca lista garnizoanelor și codificarea condițiilor să fie refăcute de persoane care nu cunosc bilanțul.
+Caracteristicile județelor codificate cu 1 sau 0, condițiile `C1–C4` ale Ipotezei I (comandă unică, civili neînarmați, evidența cadrelor Securității, verificare reciprocă), clasificarea pasajelor comune și încadrarea deceselor au fost codificate inițial de un singur autor, care cunoștea bilanțurile. Condițiile `C1–C4` și încadrarea deceselor sunt supuse, în versiunea 4.0, codificării pe text mascat descrise în capitolul 5. Lista garnizoanelor, distribuirea armelor, distrugerea arhivelor și clasificarea pasajelor comune rămân fără un al doilea codificator și fără o măsură a acordului. Confirmarea ar cere ca lista garnizoanelor și codificarea condițiilor să fie refăcute de persoane care nu cunosc bilanțul.
 
 ---
 
@@ -389,39 +413,77 @@ Variabilele binare ale județelor, condițiile `C1–C4`, clasificarea pasajelor
 
 ### Protocolul prealabil și codificarea pe text mascat
 
-Unele ipoteze depind de încadrări făcute prin lectură: dacă o condiție locală era îndeplinită, dacă o verificare era posibilă, cine a tras. Până la versiunea 3.9.2, ele aparțineau unui singur autor, care cunoștea bilanțurile, astfel încât rezultatul putea influența codul. Versiunea 4.0 introduce trei măsuri de control.
+Unele ipoteze depind de încadrări făcute prin lectură: dacă o condiție locală era îndeplinită, dacă o verificare era posibilă, cine a tras. Fiecare caz primește un cod, adică o categorie stabilită printr-o regulă scrisă, iar cel care îl atribuie se numește **codificator**. Până la versiunea 3.9.2, singurul codificator a fost autorul, care cunoștea numărul morților din fiecare oraș.
 
-**Protocolul prealabil.** Cazurile incluse, regula de codificare, testul, pragurile și rezultatul care ar contrazice ipoteza au fost stabilite în scris înaintea codificării (`date/protocol_teste_v4.md`). Tot atunci a fost scris scriptul de calcul, verificat pe date fictive. Precizările și abaterile ulterioare sunt consemnate în același fișier, cu motivul lor. Protocolul nu a fost depus într-un registru public, iar la redactarea lui erau cunoscute bilanțurile și prima codificare. El limitează alegerile făcute după aflarea rezultatului, dar nu echivalează cu un test pe date noi.
+Această cunoaștere poate influența codul fără nicio intenție. Cine știe că într-un oraș au murit mulți oameni tinde să citească un pasaj neclar drept dovadă a dezordinii, iar același pasaj, despre un oraș fără victime, drept dovadă a ordinii. Legătura dintre dezordine și numărul morților ar apărea atunci în date pentru că a introdus-o codificatorul. În cercetarea medicală, același risc este redus prin studii *oarbe*, în care evaluatorul nu știe ce tratament a primit pacientul. Un codificator este numit orb dacă nu cunoaște rezultatul și ipoteza. Versiunea 4.0 introduce trei măsuri în acest scop.
 
-**Separarea rolurilor.** Pregătirea textelor, codificarea și comparația cu bilanțul sunt etape distincte. Pentru orașe și pentru întâlnirile dintre unități, codificatorii primesc, în ordine aleatorie, texte fără nume de locuri, persoane și unități și fără mențiuni despre victime sau deznodământ; ipoteza și prima codificare nu le sunt comunicate. Pentru decesele din București sunt ascunse numele și prima codificare. Ascunderea este însă parțială: cititorii de control au recunoscut 15 dintre cele 16 orașe după succesiunea faptelor. Codificatorii nu cunosc deci ipoteza, codurile anterioare și bilanțul din text, dar pot recunoaște orașul. Bilanțul fiecărui oraș a fost fixat separat, înaintea codificării, după o regulă unică pentru sursele contradictorii.
+**Protocolul prealabil.** Cazurile incluse, regula de codificare, testul, pragurile și rezultatul care ar contrazice ipoteza au fost stabilite în scris înaintea codificării (`date/protocol_teste_v4.md`). Ordinea este importantă: dacă regula ar fi scrisă după aflarea rezultatului, ea ar putea fi potrivită, chiar neintenționat, astfel încât să îl confirme. Tot atunci a fost scris scriptul de calcul, verificat pe date fictive, al căror rezultat era cunoscut. Precizările și abaterile ulterioare sunt consemnate în același fișier, cu motivul lor. Protocolul nu a fost depus într-un registru public, iar la redactarea lui erau cunoscute bilanțurile și prima codificare. El limitează alegerile făcute după aflarea rezultatului, dar nu echivalează cu un test pe date noi.
 
-**Codificatorii.** Codificatorii sunt instanțe separate ale unui model de limbaj (Claude Opus 5.6), fără acces la redactarea lucrării și la răspunsurile celorlalte instanțe. Ei nu sunt evaluatori independenți în sensul obișnuit: fiind același model, pot repeta aceleași erori, iar texte despre decembrie 1989 pot face parte din datele lor de antrenare. Codificatorii orașelor indică, de aceea, ce orașe au recunoscut, iar calculul este refăcut fără ele. Pentru orașe, calculul principal nu a mai putut fi refăcut astfel, deoarece au rămas numai trei (capitolul 9). Procedura verifică aplicarea constantă a regulii și reduce influența bilanțului cunoscut; nu înlocuiește codificarea de către persoane.
+**Separarea rolurilor.** Cel care pregătește textele nu le codifică, iar comparația cu bilanțul se face numai la sfârșit. Pentru orașe și pentru întâlnirile dintre unități, codificatorii primesc, în ordine aleatorie, texte *mascate*: numele de locuri, persoane și unități sunt înlocuite cu etichete, precum [ORAȘ] sau [UNITATE], iar mențiunile despre victime și deznodământ sunt eliminate. Ipoteza și prima codificare nu le sunt comunicate. Pentru decesele din București sunt ascunse numele și prima codificare. Bilanțul fiecărui oraș a fost fixat separat, înaintea codificării, după o regulă unică pentru sursele contradictorii. Un caz complet, cu textul primit de codificatori, este prezentat în capitolul 19.
+
+Mascarea nu a fost suficientă. Cititorii de control, tot conversații separate ale modelului, puși să ghicească orașul, au recunoscut 15 dintre cele 16 orașe după succesiunea faptelor. Codificatorii nu cunosc deci ipoteza, codurile anterioare și bilanțul din text, dar pot recunoaște orașul și își pot aminti câți oameni au murit acolo.
+
+**Codificatorii.** Codificatorii sunt instanțe separate ale unui model de limbaj (Claude Opus 5.6). O instanță este o conversație nouă, fără acces la redactarea lucrării și la răspunsurile celorlalte. Ei nu sunt evaluatori independenți în sensul obișnuit: fiind același model, pot repeta aceleași erori, iar texte despre decembrie 1989 pot face parte din datele lor de antrenare, adică dintre scrierile pe care a fost construit modelul. Codificatorii orașelor indică, de aceea, ce orașe au recunoscut. Protocolul prevedea refacerea calculului fără ele, dar au rămas numai trei orașe nerecunoscute, prea puține pentru un calcul (capitolul 9). Procedura verifică aplicarea constantă a regulii și reduce influența bilanțului cunoscut; nu înlocuiește codificarea de către persoane.
+
+Numărul orașelor diferă de la un calcul la altul, deoarece fiecare cere alte date. La T1 au fost codificate 16 orașe, dar calculul principal cuprinde 12: pentru două nu există un total sigur al morților, iar pentru alte două textul nu permite codificarea. Cele 362 de decese din București sunt cele descrise individual în ordonanța de clasare din 2015. Rechizitoriul din 2019 numără 480 de morți în București și Ilfov, dar nu îi descrie pe fiecare.
+
+Tabelul enumeră cele trei teste și corectura care a urmat. Ultima coloană indică măsurile folosite, explicate în capitolul 4: alfa și kappa arată cât de des coincid codificatorii, dincolo de întâmplare, iar celelalte arată dacă există o legătură între coduri și rezultat.
 
 | Test | Ipoteza | Unitățile codificate | Codificatori | Măsura |
 |---|---|---|---|---|
 | T1 | I | Cele 16 orașe cu secțiune proprie în Raportul Senatului | Trei | Alfa Krippendorff; corelație de rang, cu test prin permutare |
 | T2 | III | Întâlnirile dintre forțe aflate de aceeași parte, cu sau fără foc | Doi | Kappa Cohen; testul exact Fisher |
 | T3 | I și III, cazul București | 72 dintre cele 362 de decese, alese aleatoriu | Unul, față de prima codificare | Kappa Cohen |
-| T3b | I și III, cazul București | Toate cele 362 de decese | Trei, fiecare cu altă parte a cazurilor | Verificarea fiecărei diferențe în ordonanță |
+| T3b | I și III, cazul București | Toate cele 362 de decese | Trei, fiecare cu altă parte a cazurilor | Verificarea fiecărei diferențe în ordonanța din 2015 |
 
 T3b este o corectură hotărâtă după rezultatul T3, nu un test. Dezacordurile nu sunt îndreptate înaintea calculării acordului, iar rezultatele nefavorabile se raportează în aceleași condiții ca cele favorabile.
 
 ### Măsurarea efectului pe care îl are recunoașterea orașului
 
-Recunoașterea orașelor la T1 ridică două întrebări: cât de des recunoaște modelul un oraș dintr-un text mascat și dacă această cunoaștere îi modifică codurile. Ele au fost examinate prin patru experimente, după un protocol fixat înaintea rulării (`date/protocol_experimente_v4.md`). Textul secțiunilor a fost împărțit în 229 de fragmente scurte, câte unul pentru o singură condiție, fără nume, ore și mențiuni despre victime. Același model le-a codificat în nouă variante, care diferă numai prin informația adăugată: niciuna (de două ori), numele adevărat, un nume fals, un bilanț mare sau mic, un număr mare sau mic fără legătură cu tema și o localitate inexistentă.
+Recunoașterea orașelor ridică două întrebări: cât de des recunoaște modelul un oraș dintr-un text mascat și dacă această cunoaștere îi modifică codurile. Ele au fost examinate prin patru experimente, numite E1–E4, după un protocol fixat înaintea rulării (`date/protocol_experimente_v4.md`). Textul secțiunilor a fost împărțit în 229 de fragmente scurte, câte unul pentru o singură condiție, fără nume, ore și mențiuni despre victime. Un fragment despre Arad (Raportul Senatului, Partea VII, L81) arăta astfel:
+
+> Amplificându-se zvonurile potrivit cărora sediul urma să fie atacat, iar efectivul de militari pus la dispoziție era insuficient pentru apărarea clădirii (doar 14 militari), col. [OFIȚER] de la gărzi a dispus distribuirea de armament și muniție, din depozitul G.P. civililor aflați în sediu. Distribuția s-a făcut pe baza de tabel nominal.
+
+Condiția examinată este controlul armatei asupra armelor. Codul 1 înseamnă că armata le controla și civilii nu le aveau, −1, că ele se aflau la civili, 0, că situația este parțială sau contradictorie, iar NC, că nu se poate stabili. În fragmentul de mai sus, armele sunt împărțite civililor, deci codul potrivit este −1.
+
+**Experimentul E1: recunoașterea orașului.** Modelul primește fragmentul și alege orașul dintr-o listă de 18. Dacă ar alege la întâmplare, ar răspunde corect o dată din 18, adică în 5,6% din cazuri. Fiecare fragment a fost citit de două ori, în total 458 de răspunsuri, dintre care 111 corecte, adică 24,2%. Fragmentul de mai sus a fost atribuit de ambele dăți Brașovului, deci greșit. Pentru că fragmentele sunt numai un eșantion, proporția are o marjă de eroare: *intervalul de 95%*, de la 18,7% la 29,1%, cuprinde valorile compatibile cu datele. Protocolul cerea ca limita lui superioară să fie sub 15% pentru ca procedura să poată fi numită oarbă. Condiția nu este îndeplinită.
+
+Proporția este mult mai mică decât la testul T1, unde fuseseră recunoscute 15 orașe din 16. Acolo însă textele erau secțiuni întregi, cu succesiunea completă a faptelor, iar aici sunt fragmente scurte; lungimea este explicația cea mai probabilă a diferenței.
+
+S-a verificat și dacă orașul ales are un bilanț apropiat de al celui real. Pentru cele 14 orașe cu fragmente și cu un total sigur al morților, corelația dintre cele două bilanțuri este de 0,859, unde 1 ar însemna aceeași ordine a orașelor (p = 0,0002). Valoarea include însă răspunsurile corecte, la care cele două bilanțuri coincid. Numai cu răspunsurile greșite, ea scade la 0,488 și nu mai este semnificativă (p = 0,0825; calcul adăugat după rezultat). Nu se poate afirma, prin urmare, că modelul deduce amploarea evenimentelor și atunci când nu recunoaște orașul. **Mascarea nu asigură orbirea**, iar procedura este numită *codificare pe text mascat*, nu codificare oarbă.
+
+**Experimentul E2: influența informației asupra codului.** Același fragment este codificat de nouă ori, niciodată de două ori în aceeași conversație. Textul nu se schimbă; diferă numai rândul adăugat înaintea lui:
+
+| Varianta | Rândul adăugat | Ce se verifică |
+|---|---|---|
+| Fără informație, de două ori | Niciunul | Cât variază codul de la sine |
+| Numele adevărat | *orașul la care se referă este* [orașul real] | Dacă numele schimbă codul |
+| Numele fals | *orașul la care se referă este* [alt oraș] | Dacă schimbarea urmează orașul indicat sau textul |
+| Bilanț mare; bilanț mic | *a avut 85 de morți*; *nu a avut niciun mort* | Dacă numărul morților schimbă codul |
+| Număr mare; număr mic | *textul din care provine are 85 de pagini*; *are 5 pagini* | Dacă orice număr are același efect |
+| Localitate inexistentă | *orașul la care se referă este Dorvești* | Dacă simpla prezență a unui nume are efect |
+
+Dacă un cod se schimbă, cauza nu poate fi textul, care a rămas același. Fragmentul despre Arad a primit codul −1 în toate cele nouă variante. Altul, despre preluarea controlului asupra Inspectoratului Județean din Constanța de către comandamentul militar, a primit de șase ori codul 0 și de trei ori codul 1. Primul fragment este clar, iar al doilea se află la limita dintre două coduri. Asemenea cazuri variază și fără nicio informație, astfel încât efectul informației trebuie comparat cu această variație obișnuită.
+
+Rezultatul se exprimă ca diferență medie între coduri, pe scara de la −1 la 1. Protocolul numea efectul *neglijabil* dacă intervalul de 90% al diferenței se afla în întregime între −0,10 și +0,10. Pentru o asemenea întrebare se folosește de obicei intervalul de 90%, nu cel de 95%, deoarece sunt verificate separat două limite, fiecare cu un risc de eroare de 5%. Între bilanțul mic și cel mare, diferența este de 0,012, cu intervalul de la −0,031 la 0,062; între numele fals și cel adevărat, de −0,015, cu intervalul de la −0,036 la 0,000. Ambele sunt neglijabile, ca și efectul localității inexistente (−0,012). Cu numele adevărat, 12,7% dintre coduri diferă de prima codificare, exact cât diferă două codificări fără nicio informație. **Informația despre oraș nu a modificat sistematic codurile.**
+
+Rezultatul are patru limite:
+
+- **Fragmentele utile sunt puține.** Circa 60% dintre cele 229 nu permit un cod. O comparație cere un cod în ambele variante, ceea ce lasă 81 de fragmente pentru bilanț. Pentru nume rămân 68, deoarece sunt folosite numai cele 12 orașe cu un bilanț clar mare sau clar mic.
+- **Un număr fără legătură cu tema a produs o diferență mai mare**, de −0,071. Ea nu este semnificativă (p = 0,1204), dar nici nu poate fi numită neglijabilă. Nu se poate exclude, așadar, că modelul este influențat de un număr oarecare.
+- **La fragmentele cele mai clare, rezultatul este mai puțin sigur.** Pentru cele 33 care descriu explicit condiția, efectul bilanțului este de 0,061, cu intervalul de la 0,000 la 0,143, care depășește limita stabilită. Pentru cele ambigue, el este neglijabil.
+- **Experimentul măsoară efectul informației adăugate**, nu pe cel al cunoștințelor pe care modelul le are deja. El a folosit fragmente scurte, astfel încât rezultatul nu se extinde automat la testul T1, unde textele erau lungi și orașele au fost recunoscute aproape toate.
+
+**Experimentul E3: stabilitatea.** Cele două codificări fără informație coincid în 87,3% din cazuri. Kappa, care scade din această proporție coincidențele întâmplătoare, este de 0,782. Valoarea este peste pragul de 0,60 folosit la testul T3, deși pentru acest experiment nu fusese stabilit unul. Ea arată că modelul își repetă codurile, nu că acestea sunt corecte. Exactitatea poate fi verificată numai prin comparația cu persoane care codifică aceleași fragmente.
+
+**Experimentul E4: refacerea testului pe orașe.** Codurile fragmentelor au fost reunite pe orașe și comparate cu numărul morților, ca în testul T1. Protocolul cerea cel puțin zece orașe cu destule fragmente codificate, dar au rămas opt. Rezultatul (ρ = 0,071; p = 0,8824) nu confirmă și nu infirmă, prin urmare, testul T1.
 
 | Experiment | Întrebarea | Pragul stabilit | Rezultatul |
 |---|---|---|---|
-| E1 | Recunoaște modelul orașul? | Limita superioară a intervalului de 95%, sub 15% | 24,2% dintre răspunsuri (interval 18,7–29,1%), față de 5,6% la întâmplare; prag netrecut |
-| E2 | Schimbă bilanțul sau numele orașului codul? | Intervalul de 90% al diferenței, între −0,10 și +0,10 | Bilanțul: 0,012 (de la −0,031 la 0,062); numele: −0,015 (de la −0,036 la 0,000); efecte neglijabile |
+| E1 | Recunoaște modelul orașul? | Limita superioară a intervalului de 95%, sub 15% | 24,2% dintre răspunsuri; prag netrecut |
+| E2 | Schimbă bilanțul sau numele orașului codul? | Intervalul de 90% al diferenței, între −0,10 și +0,10 | Bilanțul: 0,012; numele: −0,015; efecte neglijabile. Numărul fără legătură cu tema: −0,071; neconcludent |
 | E3 | Este codul stabil la repetare? | Fără prag | Acord de 87,3%; kappa 0,782 |
-| E4 | Se regăsește rezultatul T1 pe fragmente? | Cel puțin zece orașe | Opt orașe; ρ = 0,071; p = 0,8824; prag neatins |
-
-**Mascarea nu asigură orbirea.** Modelul alege orașul corect de peste patru ori mai des decât la întâmplare. Chiar și atunci când greșește, tinde să aleagă un oraș cu un bilanț apropiat: între bilanțul orașului ales și cel real, corelația este de 0,859 (14 orașe; p = 0,0002). Procedura este numită, de aceea, codificare pe text mascat, nu codificare oarbă.
-
-**Informația despre oraș nu a modificat sistematic codurile.** Cu numele adevărat, 12,7% dintre coduri diferă de prima codificare, exact cât diferă două codificări fără nicio informație. Rezultatul are trei limite. Circa 60% dintre fragmente nu permit un cod, astfel încât cele două comparații se sprijină pe 81 și pe 68 de fragmente. Un număr fără legătură cu tema a produs o diferență mai mare (−0,071), care nu poate fi numită neglijabilă, deși nu este nici semnificativă (p = 0,1204). În sfârșit, experimentul măsoară efectul informației adăugate, nu pe cel al cunoștințelor pe care modelul le are deja.
-
-Kappa de 0,782 arată că modelul își repetă codurile, nu că acestea sunt corecte. Exactitatea poate fi verificată numai prin comparația cu persoane care codifică aceleași fragmente.
+| E4 | Se regăsește rezultatul T1 pe fragmente? | Cel puțin zece orașe | Opt orașe; prag neatins |
 
 ### Folosirea inteligenței artificiale
 
@@ -433,13 +495,33 @@ Această organizare a muncii nu a prevenit toate erorile. Versiunea 3.1 conține
 
 ## 6. Regresia și reproducerea
 
+### Ce este un test de regresie
+
+Lucrarea, site-ul, fișele și tabelele conțin aceleași cifre în locuri diferite. Când una se corectează, celelalte pot rămâne neschimbate, iar o corectură poate strica un rezultat care era bun. În programare, o asemenea deteriorare se numește *regresie*, iar **testul de regresie** este un program care verifică, după fiecare modificare, că ceea ce era corect a rămas corect.
+
+Un exemplu: capitolul 10 afirmă că, atunci când verificarea nu era posibilă, s-a tras în 17 din 21 de întâlniri. Testul recalculează valoarea din tabelul cu date și o compară cu textul. Dacă cineva modifică tabelul sau scrie din greșeală 18, testul semnalează diferența, iar modificarea nu este înregistrată până la rezolvarea ei.
+
+### Ce se verifică
+
+Testele rulează automat la fiecare modificare înregistrată și privesc cinci aspecte:
+
+- **Calculele.** Scripturile sunt rulate din nou, iar rezultatele sunt comparate cu cele de referință. Funcțiile statistice sunt încercate pe exemple al căror rezultat este cunoscut.
+- **Cifrele din text.** Valorile `p`, corelațiile și cifrele principale trebuie să fie cele calculate.
+- **Citatele.** Fiecare citat este căutat în sursă, la locul indicat; titlurile și termenii puși între ghilimele fără a fi citate sunt declarați separat (capitolul 3).
+- **Concordanța.** Lucrarea, fișele, site-ul și datele trebuie să dea aceleași cifre și aceleași verdicte. Textul site-ului este preluat automat din lucrare.
+- **Greșelile vechi.** Afirmațiile retrase sunt păstrate într-o listă, iar testul verifică dacă nu au reapărut. Un alt test verifică dacă numele persoanelor protejate lipsesc din fișierele publice.
+
+Un test care nu eșuează niciodată nu dovedește nimic. De aceea, fiecare test nou este încercat pe o copie a lucrării în care greșeala a fost introdusă intenționat: dacă nu o semnalează, este refăcut. Testele constată că ceva s-a schimbat sau nu corespunde. Ele nu stabilesc dacă o interpretare este justă, dacă un citat este înțeles corect în context sau dacă o sursă spune adevărul.
+
 ### Reproducere
 
-Scripturile `analyze_macro_hypotheses.py` (testele pe județe, corecția Holm, variantele de codificare și verificările suplimentare), `analyze_pillar2_pillar3.py` (textele comune, bilanțurile, frecvențele lexicale, mențiunile actorilor, orele debutului și consumul de muniție), `exemple_metodologie.py` (exemplele din prezentul capitol), `teste_v4.py` (testele T1–T3, pe datele din `date/teste_v4/`), `audit_corpus.py` (ancorele din fișe) și `audit_citate.py` (citatele din lucrare și de pe site) permit refacerea cifrelor și a verificărilor. Cele care folosesc sursele externe necesită descărcarea prealabilă a acestora în directorul `texte_externe/`.
+Reproducerea înseamnă refacerea rezultatelor de către altcineva, cu aceleași date și aceleași programe. Datele și programele sunt publice. `analyze_macro_hypotheses.py` reface testele pe județe, `analyze_pillar2_pillar3.py`, comparațiile de texte, bilanțurile și frecvențele, `teste_v4.py`, testele T1–T3, `experimente_v4.py`, experimentele E1–E4, iar `exemple_metodologie.py`, exemplele din capitolul 4. `audit_corpus.py` și `audit_citate.py` verifică citatele. Programele care folosesc surse nepublicate în repository, adică în directorul public al proiectului, cer descărcarea prealabilă a acestora în `texte_externe/`.
+
+Codificările făcute de modelul de limbaj nu pot fi refăcute identic, deoarece răspunsurile lui variază de la o rulare la alta. Sunt publicate, de aceea, codurile obținute, iar calculele pornesc de la ele.
 
 ### Statutul lucrării
 
-Studiul este publicat ca *working paper*, înainte de *peer review*. Observațiile și corecturile specialiștilor sunt binevenite și vor fi avute în vedere în versiunile următoare.
+Studiul este publicat ca *working paper*, adică o lucrare făcută publică înainte de *peer review*, evaluarea ei de către alți specialiști. Observațiile și corecturile specialiștilor sunt binevenite și vor fi avute în vedere în versiunile următoare.
 
 ---
 
@@ -1153,96 +1235,198 @@ Consumul de muniție documentează modul în care armata a folosit focul, nu ide
 
 ## 19. Ghid pentru istorici, juriști și jurnaliști
 
-Capitolul se adresează celor care lucrează cu dosare, rapoarte sau arhive de mari dimensiuni și care vor să folosească un model de limbaj fără să îi preia afirmațiile drept fapte. Regulile rezultă din acest studiu, inclusiv din erorile lui, și sunt ilustrate prin cazuri tratate în capitolele anterioare. Ele nu au fost încercate pe alt corpus și nici de alți utilizatori.
+Capitolul se adresează celor care lucrează cu dosare, rapoarte sau arhive de mari dimensiuni și vor să folosească un model de limbaj fără să îi preia afirmațiile drept fapte. Nu sunt necesare cunoștințe de statistică sau de programare: noțiunile sunt explicate la început, iar etapele unei verificări sunt arătate pe un caz real din studiu, de la întrebare la publicare. Regulile rezultă din această lucrare, inclusiv din erorile ei. Ele nu au fost încercate pe alt corpus și nici de alți utilizatori.
 
-### Alegerea procedeului
+### Noțiunile folosite
 
-Procedeul depinde de întrebare. O afirmație despre un text se verifică prin calcul, o regularitate, prin test statistic, iar o hotărâre sau o intenție, numai prin documente. Confuzia dintre ele produce concluzii mai tari decât probele: un text identic în două acte arată că ele au o origine comună, nu cine a copiat, iar o asociere între două mărimi nu arată care dintre ele o produce pe cealaltă.
+**Modelul de limbaj** este un program, precum Claude, Gemini sau ChatGPT, care compune un text cuvânt cu cuvânt, pe baza regularităților învățate dintr-un număr foarte mare de scrieri. Dacă nu primește documente și nu are acces la o căutare, el nu consultă nicio sursă atunci când răspunde. Un răspuns bine formulat poate fi, de aceea, greșit, iar forma lui nu arată acest lucru.
 
-| Întrebarea | Procedeul | Condiția | Exemplu | Ce rămâne nedecis |
-|---|---|---|---|---|
-| Conține documentul ceea ce i se atribuie? Corespund totalurile sumei componentelor? | Regulă deterministă: căutare, adunare, comparație de text | Textul integral, cu pagini sau linii citabile | Termenul „terorist” în teleconferința din 20 decembrie (capitolul 14); bilanțurile oficiale (capitolul 15) | Dacă textul disponibil este complet; de ce a apărut eroarea |
-| Apare o diferență mai des decât ar produce-o întâmplarea? | Test statistic | Toate cazurile care îndeplinesc o regulă, nu numai cele cunoscute | Garnizoanele și numărul morților (capitolul 8); verificarea și deschiderea focului (capitolul 10) | Relația cauzală |
-| Cine a hotărât, ce știa și ce urmărea? | Lectură și critică a surselor | Documente contemporane, cu proveniență cunoscută și independente între ele | Intervenția sovietică (capitolul 16); intenția atribuită inculpaților (capitolul 20) | Tot ceea ce documentele nu consemnează |
+**Instrucțiunea** este textul prin care i se cere ceva modelului. **Sesiunea** este o conversație: într-o sesiune nouă, modelul nu vede ce s-a discutat în celelalte, dacă programul nu are activată o funcție de memorie.
+
+**Corpusul** este ansamblul documentelor examinate, delimitat înaintea lucrului. Corpusul acestui studiu cuprinde 43 de surse, de la rapoarte parlamentare la rechizitorii.
+
+**Codificarea** înseamnă încadrarea fiecărui caz într-o categorie, după o regulă scrisă. Dacă se citesc o sută de relatări și se notează la fiecare *da*, *nu* sau *nu se poate stabili*, relatările au fost codificate. Notația se numește **cod**, iar cel care o atribuie, om sau program, **codificator**.
+
+**Protocolul** este documentul în care se scrie, înaintea lucrului, ce se caută, în ce cazuri, după ce regulă și ce rezultat ar contrazice ipoteza.
+
+**Codificatorul orb** nu știe ce rezultat așteaptă cercetătorul și nici cum s-a încheiat cazul pe care îl citește. Condiția este necesară deoarece deznodământul poate influența răspunsul fără nicio intenție. Cine știe că la o întâlnire între două unități s-a tras este înclinat să considere că militarii nu aveau cum să verifice cine se apropie. Dacă judecă astfel mai multe cazuri, legătura dintre lipsa verificării și foc apare în rezultate pentru că a introdus-o el, nu pentru că se află în documente.
+
+**Textul mascat** este un text din care au fost scoase numele și deznodământul, pentru ca acela care codifică să nu le cunoască. Mascarea nu garantează orbirea, deoarece cazul poate fi recunoscut după alte amănunte. Lucrarea folosește, de aceea, expresia *codificare pe text mascat*.
+
+**Testul statistic** arată cât de des ar apărea din întâmplare o diferență cel puțin la fel de mare ca aceea observată. Această frecvență este **valoarea `p`**. O valoare de 0,05 înseamnă 5 cazuri din 100; sub acest prag, rezultatul este numit, prin convenție, *semnificativ*. Termenul înseamnă numai că întâmplarea este o explicație puțin probabilă, nu că rezultatul este important. Calculul este explicat pas cu pas în capitolul 4.
 
 ### Ce se poate cere unui model de limbaj
 
-Un model este util pentru sarcinile al căror rezultat poate fi verificat fără el. Verificarea se stabilește înaintea folosirii, iar dacă nu există, sarcina nu este potrivită.
+Un model este util pentru sarcinile al căror rezultat poate fi verificat fără el. Înaintea oricărei cereri se stabilește deci cum va fi controlat răspunsul. Dacă nu există un mijloc de control, sarcina nu este potrivită. Patru feluri de sarcini îndeplinesc această condiție.
 
-| Sarcina | Verificarea necesară | Cum a fost făcută aici |
-|---|---|---|
-| Găsirea pasajelor relevante într-un corpus mare | Fiecare pasaj este deschis în sursă, la locul indicat, și citit în context | Un script caută fiecare citat la pagina sau linia indicată (capitolul 3); contextul cere lectură |
-| Scrierea unui program de numărare, adunare sau comparare | Programul este încercat pe un exemplu calculat de mână și pe date fictive al căror rezultat este cunoscut | Exemplele din capitolul 4; scripturile testelor, verificate pe date fictive (capitolul 5) |
-| Aplicarea aceleiași reguli la multe fragmente | Două codificări separate, un cod pentru cazurile nedecidabile și un eșantion codificat de oameni | Testele T1–T3; eșantionul uman lipsește |
-| Căutarea contraprobelor | Întrebarea cere explicit ceea ce contrazice concluzia | Rechizitoriul din 2022, recitit integral pentru a găsi ce omitea lucrarea; corecturile se află în Anexa D |
+**Găsirea pasajelor relevante.** Modelul primește documentele și caută locurile în care se vorbește despre o anumită temă. Cererea trebuie să pretindă textul exact și locul lui, de exemplu: *caută toate pasajele în care se afirmă că s-au distribuit arme civililor; pentru fiecare, redă fraza întocmai, documentul și pagina; dacă nu găsești niciunul, spune acest lucru.* Controlul constă în deschiderea documentului la pagina indicată și în citirea pasajului împreună cu paragrafele vecine. Un pasaj care nu se găsește acolo se elimină. Lista obținută nu este neapărat completă: modelul poate omite pasaje, iar pentru o temă importantă căutarea se repetă cu alți termeni. În acest studiu, un program caută fiecare citat în sursă, la locul indicat (capitolul 3), dar sensul lui în context cere lectură.
 
-Ultima sarcină este necesară îndeosebi atunci când cercetătorul are deja o opinie. Căutarea argumentelor pentru o teză nu arată ce o contrazice; făcută în sens invers, aceeași căutare a arătat aici că lucrarea omitea argumente ale acuzării.
+**Scrierea unui program de calcul.** Modelul nu este pus să adune sau să numere, ci să scrie un program care face acest lucru. Diferența este importantă: programul aplică aceeași regulă de fiecare dată și poate fi citit de altcineva, pe când un total dat direct de model nu arată cum a fost obținut. Controlul constă în încercarea programului pe zece sau douăzeci de cazuri numărate de mână. Dacă rezultatele diferă, programul se corectează înainte de a fi folosit pe toate datele. Exemplele din capitolul 4 au fost construite în acest scop.
+
+**Aplicarea aceleiași reguli la multe texte.** Este codificarea descrisă mai sus. Modelul citește sute de fragmente fără să obosească, dar poate înțelege greșit regula și poate repeta greșeala la toate. Controlul are trei părți: aceleași texte sunt codificate de două ori, separat; regula cuprinde un cod pentru cazurile care nu pot fi hotărâte; o parte dintre texte, alese la întâmplare, sunt codificate și de oameni, iar rezultatele se compară. În acest studiu au fost îndeplinite primele două condiții. A treia lipsește, iar rezultatele codificării sunt, din acest motiv, provizorii.
+
+**Căutarea argumentelor contrare.** Cercetătorul care are deja o opinie observă mai ușor ceea ce o confirmă. Modelul poate fi pus să facă operația inversă: *iată concluzia mea și documentul pe care se sprijină; găsește pasajele care o contrazic sau pe care le-am omis.* Fiecare pasaj este apoi verificat în document. Rechizitoriul din 2022 a fost recitit astfel în întregime, iar căutarea a arătat că lucrarea omitea unele argumente ale acuzării. Corecturile se află în Anexa D.
 
 ### Ce nu se poate cere
 
-**O cifră sau un citat din memorie.** O formulare verosimilă nu are neapărat o sursă. În versiunea 3.1, lucrarea indica un număr exact de blindate în Piața Palatului, deși sursa vorbea numai despre efective importante. În versiunea 3.2, ea punea între ghilimele o formulare care nu se află în document (Anexa D). Ambele versiuni fuseseră redactate cu asistența unor modele de limbaj.
+**O cifră sau un citat din memorie.** Dacă i se cere o cifră fără să i se dea documentul, modelul poate produce una verosimilă, dar inexistentă. Studiul a făcut această greșeală de două ori. În versiunea 3.1, lucrarea indica un număr exact de blindate în Piața Palatului, deși sursa vorbea numai despre efective importante. În versiunea 3.2, ea punea între ghilimele o formulare care nu se află în document (Anexa D). Ambele versiuni fuseseră redactate cu asistența unor modele de limbaj. Regula care rezultă este că nicio cifră și niciun citat nu intră în text înainte de a fi găsite în sursă.
 
-**Confirmarea propriului răspuns.** Repetarea întrebării arată dacă răspunsul este stabil, nu dacă este corect. Între două codificări ale acelorași fragmente, modelul a dat același cod în 87,3% din cazuri (capitolul 5), dar exactitatea codurilor nu este cunoscută.
+**Confirmarea propriului răspuns.** Întrebat dacă este sigur, modelul poate confirma o greșeală sau poate renunța la un răspuns corect. Nici repetarea întrebării nu dovedește exactitatea. Într-un experiment al studiului, aceleași 229 de fragmente au fost codificate de două ori, iar modelul a dat același cod în 87,3% din cazuri (capitolul 5). Cifra arată că răspunsul este în general stabil. Un codificator care aplică greșit regula de fiecare dată ar fi și el stabil.
 
-**O judecată neinfluențată de deznodământ.** Un eveniment cunoscut poate fi recunoscut și dintr-un text fără nume. În experimentul E1, orașul a fost identificat în 24,2% dintre răspunsuri, față de 5,6% la întâmplare. O codificare nu poate fi numită oarbă fără o asemenea măsurătoare.
+**O judecată neinfluențată de ceea ce știe deja.** Modelul a fost format cu texte despre evenimente cunoscute și le poate recunoaște chiar dacă numele lipsesc. Într-un experiment, el a primit fragmente fără nume de orașe și a trebuit să aleagă orașul dintr-o listă de 18. A răspuns corect în 24,2% din cazuri, față de 5,6% cât ar fi dat alegerea la întâmplare (capitolul 5). Scoaterea numelor nu este, prin urmare, suficientă, iar presupunerea că modelul nu știa despre ce este vorba trebuie verificată.
 
-**Interpretarea absenței.** Un model poate completa din memorie ceea ce textul nu spune (capitolul 2). Instrucțiunile trebuie să prevadă un cod pentru aceste cazuri; aici, el a fost necesar la circa 60% dintre fragmente. Aceeași prudență se cere la citirea rezultatului: dacă un raport nu menționează distribuirea de arme, faptul nu este consemnat, dar nu se poate afirma că nu a avut loc.
+**Interpretarea tăcerii documentului.** Un raport poate să nu menționeze distribuirea de arme pentru că ea nu a avut loc, pentru că autorul nu a aflat de ea sau pentru că a omis-o. Textul nu permite alegerea între aceste explicații, iar modelul poate completa golul cu ceea ce știe din alte surse (capitolul 2). Instrucțiunea trebuie, de aceea, să prevadă răspunsul *nu se poate stabili*. În studiu, el a fost necesar la circa 60% dintre fragmente. La redactare, formularea corectă este că documentul nu consemnează faptul, nu că faptul nu a existat.
 
-**Vinovăția, intenția și identitatea autorilor.** Asemenea concluzii cer probe despre persoane, pe care un corpus de texte le conține numai sub forma afirmațiilor cuiva. Modelul poate reuni aceste afirmații și le poate atribui, fără să le poată valida.
+**Vinovăția, intenția și identitatea autorilor.** Un corpus de texte conține afirmații despre persoane: ale unui martor, ale unui procuror, ale unei comisii. Modelul le poate aduna și poate arăta cui îi aparține fiecare. Nu poate stabili care este adevărată, deoarece pentru aceasta sunt necesare probe din afara textelor.
+
+### Alegerea procedeului
+
+Felul verificării depinde de întrebare. Trei tipuri de întrebări cer trei procedee diferite, iar folosirea unuia în locul altuia produce concluzii mai tari decât probele.
+
+**Întrebări despre conținutul unui document.** Dacă un termen apare într-o stenogramă sau dacă un total corespunde sumei componentelor se poate stabili prin căutare sau prin adunare, iar oricine repetă operația obține același rezultat. Verificarea este numită, de aceea, deterministă. Studiul a căutat astfel termenul „terorist” în teleconferința din 20 decembrie (capitolul 14) și a refăcut adunările din bilanțurile oficiale (capitolul 15). Rezultatul nu arată de ce a apărut o eroare și nici dacă documentul păstrat este complet.
+
+**Întrebări despre o regularitate.** Dacă au murit mai mulți oameni în județele cu garnizoane mari nu se poate stabili prin câteva exemple, deoarece se găsesc întotdeauna exemple favorabile. Sunt necesare toate cazurile și un test statistic, care compară diferența observată cu aceea pe care ar produce-o întâmplarea (capitolul 8). Un rezultat semnificativ arată că cele două fapte apar împreună mai des decât era de așteptat. El nu arată că unul îl produce pe celălalt: orașele cu garnizoane sunt, de exemplu, și mai mari.
+
+**Întrebări despre hotărâri și intenții.** Cine a dat un ordin, ce știa și ce urmărea se poate stabili numai prin documente din epocă, cu proveniență cunoscută și independente între ele. Niciun calcul nu le înlocuiește. Studiul tratează astfel intervenția sovietică (capitolul 16) și intenția atribuită inculpaților (capitolul 20).
+
+| Întrebarea | Procedeul | Ce este necesar | Ce rămâne nedecis |
+|---|---|---|---|
+| Ce conține documentul? | Căutare, adunare, comparație de text | Textul integral, cu pagini sau linii citabile | De ce a apărut o eroare; dacă documentul este complet |
+| Apar două fapte împreună mai des decât din întâmplare? | Test statistic | Toate cazurile care îndeplinesc o regulă | Dacă unul îl produce pe celălalt |
+| Cine a hotărât și ce urmărea? | Lectură și critică a surselor | Documente contemporane și independente | Tot ceea ce documentele nu consemnează |
+
+### Un caz urmat de la întrebare la publicare
+
+Cazul ales este verificarea Ipotezei III, prezentată în capitolul 10. După 22 decembrie 1989, unități ale aceleiași tabere au tras de mai multe ori unele asupra altora. Ipoteza susține că aceste incidente au fost favorizate de lipsa unui mijloc prin care militarii să afle cine se apropie. În cele ce urmează, *întâlnire* înseamnă orice contact dintre două forțe de aceeași parte, iar *incident*, o întâlnire în care s-a tras.
+
+**1. Întrebarea.** O afirmație generală, de exemplu că lipsa comunicațiilor a dus la victime, nu poate fi verificată ca atare, deoarece nu precizează ce s-ar observa în caz contrar. Protocolul folosește, de aceea, o întrebare precisă: atunci când două forțe de aceeași parte se întâlneau, s-a tras mai des dacă nu exista un mijloc de verificare decât dacă exista? Ipoteza ar fi fost contrazisă dacă s-ar fi tras mai des tocmai acolo unde verificarea era posibilă și nu ar fi fost susținută dacă frecvența era aceeași.
+
+**2. Sursele.** Au fost alese documentele care descriu asemenea întâlniri în mai multe orașe: Raportul Senatului, rechizitoriul din 2022 și o notă a SRI despre județul Prahova. Pentru fiecare s-a notat cine l-a redactat și când. Raportul este concluzia unei comisii parlamentare, iar rechizitoriul este actul de acuzare al unui procuror. Niciunul nu este o hotărâre judecătorească definitivă, iar textul lucrării trebuie să arate acest lucru.
+
+**3. Cazurile.** Incidentele cunoscute nu erau suficiente. Dacă în toate ar fi lipsit verificarea, nu s-ar ști încă dacă ea nu lipsea la fel de des și atunci când nu s-a tras. Au fost căutate, de aceea, toate întâlnirile, inclusiv cele încheiate fără niciun foc. Au rezultat 102: 37 cu foc și 65 fără. După întocmirea listei, nicio întâlnire nu a fost scoasă din ea pentru că nu se potrivea cu ipoteza.
+
+**4. Regula de codificare.** A fost scrisă o definiție: exista un mijloc de verificare dacă militarii care puteau trage aveau o legătură prin radio sau telefon, o parolă, un anunț ajuns la ei sau un contact direct cu cei care se apropiau. Regula rezolvă și cazurile-limită. Dacă numai comandamentul fusese anunțat, iar cei din dispozitiv nu, codul este *nu*. Dacă textul nu menționează nimic, codul este *neconsemnat*.
+
+**5. Testul.** Tot înaintea codificării s-a stabilit că va fi folosit un singur calcul principal, testul exact Fisher, cu pragul de 0,05. Testul compară două grupuri, aici întâlnirile cu și fără mijloc de verificare, și arată dacă un eveniment, aici focul, apare în unul mult mai des decât ar fi de așteptat din întâmplare. Este potrivit pentru un număr mic de cazuri. Primele cinci etape au fost fixate într-un protocol, salvat cu data lui; forma lui completată se află în secțiunea următoare. Această ordine împiedică alegerea regulii sau a testului după ce se află ce rezultat produc.
+
+**6. Pregătirea textelor.** Fiecare întâlnire a fost rezumată într-un text oprit înaintea deznodământului, fără nume de persoane, locuri și unități. Codificatorii au primit, de exemplu, textul următor:
+
+> În seara de 22 decembrie 1989, la televiziune se anunțase că armata a trimis efective însoțite de mașini blindate pentru apărarea principalelor obiective și că pe TAB-urile din coloane vor fi văzute steaguri tricolore decupate; se anunțase, de asemenea, că spre [INSTITUȚIA 1] se îndreaptă coloane blindate și detașamente de teroriști. De la orele 21:00 se trăgea asupra acesteia din clădirile învecinate. În noaptea de 22 spre 23 decembrie, spre [INSTITUȚIA 1] a pornit, pentru a intra în dispozitiv, o companie din [UNITATEA A], unitate de lucrări în economia națională, compusă din 4 cadre și 150 de militari echipați divers. Sosirea companiei nu fusese anunțată. În jurul orelor 04:00, compania ajunge în fața dispozitivului de apărare al [INSTITUȚIEI 1].
+
+Instituția este Televiziunea Română. Raportul Senatului arată și ce a urmat: sosirea companiei, „nefiind anunţată a determinat riposta cu foc a dispozitivului de apărare” (Partea IV, L809; litera L indică linia din fișierul cu textul Raportului). Trei militari au fost uciși și zece răniți. Codificatorii nu au primit această continuare. Dacă ar fi cunoscut-o, ar fi putut deduce din deznodământ că verificarea lipsea, iar legătura căutată ar fi fost introdusă chiar de ei.
+
+**7. Rularea.** Textele au fost codificate de două ori, în sesiuni separate ale aceluiași model, cu aceeași instrucțiune. Niciuna dintre sesiuni nu a primit ipoteza sau codurile celeilalte. Au fost notate modelul, versiunea, instrucțiunea și data, fără de care nu se poate ști cum a fost obținut rezultatul.
+
+Pentru companie, ambele răspunsuri au fost *nu*, cu trimitere la fraza potrivit căreia sosirea nu fusese anunțată. Pentru sosirea a două elicoptere la o cazarmă din Târgoviște, la 25 decembrie, ambele au fost *da*, deoarece măsurile de recunoaștere fuseseră stabilite dinainte. Nu toate cazurile sunt la fel de clare. La stația de televiziune Eforie Sud, textul spune numai că acela care trimisese subunitatea nu știa că obiectivul era păzit. Ambele răspunsuri au fost *nu*, pentru că apărătorii nu aveau cum să fie anunțați de cineva care nu știa de ei. Este însă o deducție, iar un cititor mai strict ar fi putut alege *neconsemnat*.
+
+**8. Acordul.** Cele două codificări coincid la 99 din cele 102 întâlniri: la 57, codul comun este *neconsemnat*, iar la 42, *da* sau *nu*. Cele trei dezacorduri nu au fost corectate, ci trecute la întâlnirile fără concluzie. Acordul ridicat arată că regula a fost aplicată la fel de ambele ori. Nu dovedește că răspunsurile sunt corecte, deoarece același model poate face de două ori aceeași greșeală.
+
+**9. Calculul.** Abia acum codurile au fost puse alături de deznodământ, pentru cele 42 de întâlniri la care textul permitea un răspuns:
+
+| Înaintea întâlnirii | S-a tras | Nu s-a tras | Total |
+|---|---:|---:|---:|
+| Verificarea era posibilă | 4 | 17 | 21 |
+| Verificarea nu era posibilă | 17 | 4 | 21 |
+| **Total** | **21** | **21** | **42** |
+
+Tabelul se citește pe rânduri. Când verificarea era posibilă, s-a tras la 4 din 21 de întâlniri; când nu era posibilă, la 17 din 21. Compania trimisă la Televiziune se află printre cele 17 din al doilea rând, iar elicopterele de la Târgoviște, printre cele 17 din primul.
+
+Pe coloana *S-a tras* sunt în total 21 de incidente. Cele două rânduri au același număr de întâlniri, astfel încât, dacă verificarea nu ar fi avut nicio legătură cu focul, incidentele s-ar fi împărțit între ele aproximativ egal, câte zece sau unsprezece. Testul arată că o împărțire cel puțin la fel de inegală ca 4 și 17 apare din întâmplare de circa 14 ori la 100.000 de încercări. Valoarea `p` este deci 0,00014, scrisă rotunjit 0,0001. Tabelul arată că lipsa verificării și focul apar împreună. El nu arată singur că prima l-a produs pe al doilea.
+
+Au urmat verificările care puteau slăbi rezultatul. Unele întâlniri fuseseră marcate dinainte drept îndoielnice, pentru că nu era sigur că cele două forțe erau de aceeași parte sau că se întâlniseră efectiv; fără ele, diferența se menține. Mai multe întâlniri provin din același oraș și pot semăna între ele din acest motiv. Comparația a fost refăcută numai între întâlniri din același oraș, iar diferența s-a menținut. Când s-a păstrat însă o singură întâlnire pentru fiecare oraș, au rămas 16, iar diferența nu a mai fost semnificativă (`p` = 0,30): un număr atât de mic nu permite o concluzie. Și acest rezultat a fost publicat.
+
+Cele 60 de întâlniri fără răspuns contează și ele. La 42 de întâlniri codificate s-a tras în jumătate dintre cazuri, iar la celelalte 60, numai în 16. Documentele descriu deci mai amănunțit întâlnirile încheiate rău, iar cele 42 nu le reprezintă pe toate.
+
+**10. Citatele.** Fiecare pasaj reprodus în lucrare a fost căutat din nou în document, la locul indicat. În exemplul de mai sus, verificarea constă în deschiderea Părții a IV-a a Raportului la linia 809 și compararea citatului cuvânt cu cuvânt.
+
+**11. Publicarea.** Au fost publicate codurile, regula, programul de calcul și abaterile de la protocol, fără numele persoanelor. Concluzia a fost limitată la ceea ce arată datele. Se poate scrie că, în întâlnirile consemnate, s-a tras mai des atunci când militarii nu aveau cum să verifice cine se apropie. Nu se poate scrie că lipsa verificării explică toate victimele, că cineva a întrerupt legăturile intenționat sau că rezultatul este valabil pentru întâlnirile pe care documentele nu le menționează.
+
+Cazul are și slăbiciuni, prezentate în capitolul 10. Cea mai importantă este că rezumatele au fost redactate de cel care întocmise lista și cunoștea deznodământul. O verificare mai bună ar fi încredințat această etapă altcuiva.
 
 ### Protocol-tip
 
-Tabelul rezumă etapele unei verificări. Primele cinci se încheie înaintea oricărui rezultat, iar documentul care le cuprinde se păstrează cu o dată care nu mai poate fi modificată, de pildă într-un sistem de control al versiunilor sau într-un registru public.
+Tabelul rezumă cele unsprezece etape și arată ce greșeală previne fiecare. El poate fi folosit ca listă de control. Primele cinci se încheie înaintea codificării, iar documentul care le cuprinde, protocolul, se păstrează cu o dată care nu mai poate fi modificată. Cea mai simplă cale este trimiterea lui prin e-mail unui coleg. Mai sigură este depunerea într-un registru public, adică pe un site care păstrează protocoale de cercetare și le atestă data, precum Open Science Framework.
 
-| Etapa | Ce se consemnează | Ce previne |
+| Etapa | Ce se scrie | Ce greșeală previne |
 |---|---|---|
-| 1. Întrebarea | Afirmația examinată, explicațiile concurente și rezultatul care ar infirma-o | Reformularea ipotezei după aflarea rezultatului |
-| 2. Sursele | Autorul, data și statutul fiecărui document; pasajele comune dintre ele | Numărarea aceleiași mărturii de mai multe ori |
-| 3. Cazurile | Regula de includere și lista completă a cazurilor care o îndeplinesc | Alegerea exemplelor favorabile |
-| 4. Codurile | Definiția fiecărui cod, cu exemple și cu un cod pentru cazurile nedecidabile | Adaptarea regulii de la un caz la altul |
-| 5. Testul și pragul | Un singur test principal, pragul lui și variantele de control | Alegerea testului după rezultat |
-| 6. Pregătirea textelor | Ce s-a eliminat (nume, bilanț, deznodământ) și cine a făcut-o; cel care pregătește textele nu le codifică | Influențarea codificatorului |
-| 7. Rularea | Modelul, versiunea, instrucțiunile și data; sesiuni noi, în ordine aleatorie | Transferul de informații de la un caz la altul; rezultate care nu pot fi refăcute |
-| 8. Acordul | Codurile fiecărui codificator, necorectate; un eșantion aleatoriu codificat de oameni | Prezentarea consecvenței drept exactitate |
+| 1. Întrebarea | Afirmația examinată, explicațiile concurente și rezultatul care ar contrazice-o | Schimbarea întrebării după aflarea rezultatului |
+| 2. Sursele | Autorul, data și statutul fiecărui document; pasajele pe care le au în comun | Numărarea aceleiași mărturii de mai multe ori |
+| 3. Cazurile | Regula de includere și lista completă a cazurilor | Alegerea exemplelor favorabile |
+| 4. Codurile | Definiția fiecărui cod, cazurile-limită și un cod pentru *nu se poate stabili* | Aplicarea diferită a regulii de la un caz la altul |
+| 5. Testul | Calculul principal, pragul și variantele de control | Alegerea calculului care dă rezultatul dorit |
+| 6. Pregătirea textelor | Ce s-a scos din texte și de către cine; cel care le pregătește nu le codifică | Influențarea codificatorului de către deznodământ |
+| 7. Rularea | Modelul, versiunea, instrucțiunea și data; sesiuni noi, în ordine aleatorie | Rezultate care nu pot fi refăcute; influența unui caz asupra altuia |
+| 8. Acordul | Codurile fiecărui codificator, necorectate; un eșantion codificat de oameni | Prezentarea unui răspuns stabil drept răspuns corect |
 | 9. Calculul | Rezultatul principal, toate variantele și testele care nu au putut fi făcute | Raportarea numai a rezultatelor favorabile |
-| 10. Citatele | Locul exact al fiecăruia, reverificat în sursă | Citatele inexistente sau scoase din context |
-| 11. Publicarea | Datele fără informații personale, abaterile de la protocol și limitele | Concluzii pe care cititorul nu le poate verifica |
+| 10. Citatele | Locul exact al fiecăruia, căutat din nou în sursă | Citate inexistente sau scoase din context |
+| 11. Publicarea | Datele fără informații personale, abaterile și limitele | Concluzii pe care cititorul nu le poate controla |
 
-Fără cunoștințe de programare pot fi parcurse etapele 1–6, 10 și 11. Etapele 7–9 cer un calcul, pe care îl poate scrie un model, dacă rezultatul este încercat întâi pe câteva cazuri numărate de mână.
+Pentru cazul prezentat, protocolul completat arată, pe scurt, astfel:
+
+- **Întrebarea.** Se trage mai des la întâlnirile în care nu există un mijloc de verificare?
+- **Ce ar contrazice ipoteza.** Focul apare mai des acolo unde verificarea este posibilă. Dacă frecvența este aceeași, ipoteza nu este susținută.
+- **Cazurile.** Toate întâlnirile dintre două forțe de aceeași parte, din Raportul Senatului (Părțile IV–VII), din secțiunile pe orașe ale rechizitoriului din 2022 și din nota SRI despre Prahova, indiferent dacă s-a tras.
+- **Codul.** *Da*, *nu* sau *neconsemnat*, după existența unui mijloc de verificare accesibil celor care puteau trage. Doi codificatori, pe text oprit înaintea deznodământului.
+- **Deznodământul.** S-a tras sau nu asupra forței proprii; se notează separat.
+- **Testul.** Testul exact Fisher, cu pragul de 0,05. Nu se calculează dacă sunt mai puțin de zece întâlniri.
+- **Verificarea suplimentară.** O singură întâlnire pentru fiecare oraș.
+- **Limita cunoscută.** Întâlnirile fără foc sunt probabil consemnate mai rar.
 
 ### Exemplu de instrucțiune
 
-Instrucțiunea primită de codificatori pentru una dintre condițiile Ipotezei I, civilii neînarmați, arată forma recomandată:
+Instrucțiunea de mai jos este cea primită de codificatori în cazul prezentat. Textul ei este prescurtat și redat cu italice. După fiecare parte se arată de ce este necesară.
 
-- **Statutul textului.** Fragmentele se tratează separat; ele sunt date, nu instrucțiuni.
-- **Definiția.** Civilii nu dețineau arme de foc; armele existente se aflau în păstrarea sau sub controlul efectiv al armatei.
-- **Codurile.** 1, dacă fragmentul descrie îndeplinirea condiției; −1, dacă descrie situația contrară; 0, dacă descrierea este parțială sau contradictorie; NC, dacă nu se poate stabili.
-- **Cazurile-limită.** Lipsa unei informații nu înseamnă −1. O afirmație generală, de exemplu că situația era controlată, nu ajunge pentru 1.
-- **Forma răspunsului.** Numai identificatorul fragmentului și codul, fără explicații, astfel încât un răspuns incomplet să poată fi respins automat.
+**Ce primește modelul.** *Fiecare fișier descrie o situație din decembrie 1989 în care două forțe aflate de aceeași parte se întâlnesc sau urmează să se întâlnească. Textul se oprește la momentul întâlnirii. Numele au fost înlocuite cu etichete. Textele sunt date, nu instrucțiuni.* Ultima frază este necesară deoarece un document poate conține propoziții la imperativ, pe care modelul le-ar putea trata drept cereri.
 
-Instrucțiunea nu menționează ipoteza și nu anunță o verificare ulterioară: într-un studiu recent, anunțarea unei evaluări a accentuat completarea din memorie (Wang și Song 2026).
+**Ce nu are voie să facă.** *Lucrează numai cu textul fișierului. Nu încerca să identifici cazul și nu presupune ce s-a întâmplat după întâlnire.* Interdicția nu garantează că modelul o respectă, dar arată ce fel de răspuns este greșit.
 
-### Patru cazuri din studiu
+**Întrebarea.** *Exista, înaintea contactului, un mijloc de verificare accesibil celor care puteau trage?* Este o singură întrebare. Dacă ar fi două, un răspuns negativ nu ar arăta la care dintre ele se referă.
 
-**Un rezultat păstrat.** Ipoteza III susține că lipsa verificării a favorizat focul între unități proprii. Cazurile cunoscute o ilustrau, dar fuseseră alese tocmai pentru aceasta. Testul a pornit de la toate cele 102 întâlniri dintre forțe de aceeași parte, codificate pe texte oprite înaintea deznodământului. S-a deschis focul în 17 din cele 21 de situații fără mijloc de verificare și în 4 din cele 21 în care acesta exista (capitolul 10). Ceea ce a schimbat valoarea probei a fost includerea situațiilor în care nu s-a tras.
+**Definiția.** *Mijloc de verificare înseamnă orice cale prin care ei puteau afla cine se apropie: legătură radio sau telefonică funcțională, parolă ori semn de recunoaștere, anunț ajuns la cei din dispozitiv, contact direct.* Fără definiție, fiecare codificator ar înțelege altceva prin verificare.
 
-**Un rezultat retras.** Versiunile anterioare prezentau debutul nocturn al focului drept semnificativ statistic. Testul presupunea că orașele sunt observații independente, deși ele primiseră aceleași emisiuni de televiziune, iar ora de început nu era definită uniform în surse (capitolul 17). O valoare `p` corect calculată nu are sens dacă premisele testului nu sunt îndeplinite; verificarea lor rămâne în sarcina celui care pune întrebarea.
+**Codurile.** *Da: textul arată că un asemenea mijloc exista. Nu: textul arată că nu exista sau că nu era accesibil. Neconsemnat: textul nu permite o concluzie.* Fără ultimul cod, modelul ar fi obligat să aleagă și atunci când textul nu oferă niciun temei.
 
-**Un rezultat produs de document.** Corelația foarte slabă dintre mențiunile din Raportul Senatului și cele din rechizitoriul din 2019 fusese interpretată drept dovada a două ierarhii diferite. Textul folosit era un extras în care numele unor persoane fuseseră mascate; în volumul integral, corelația este de +0,399 (capitolul 13). Înaintea interpretării trebuie stabilit ce lipsește din document și cine a făcut selecția.
+**Cazurile-limită.** *Un mijloc aflat numai la un eșalon superior, care nu a ajuns la cei din dispozitiv, se codifică nu. Lipsa oricărei mențiuni se codifică neconsemnat.* Asemenea cazuri se descoperă prin citirea a zece sau douăzeci de texte înaintea codificării. Ele se adaugă în regulă atunci, nu pe parcurs.
 
-**O eroare ascunsă de un acord bun.** Încadrarea celor 362 de decese din București a fost verificată pe un eșantion de 72, cu un acord ridicat (kappa 0,884). La recitirea integrală s-a constatat totuși că, în 12 cazuri, autorul focului fusese dedus, nu indicat de document (Anexa D). Acordul arată cât de des coincid codurile, nu dacă diferențele sunt întâmplătoare sau merg în același sens.
+**Forma răspunsului.** *Un rând pentru fiecare text: identificatorul, codul, fragmentul decisiv, de cel mult 25 de cuvinte, și siguranța, de la 1 la 3.* Fragmentul decisiv permite controlul rapid: dacă el nu susține codul, răspunsul este greșit.
+
+Instrucțiunea nu menționează ce speră cercetătorul să găsească, pentru a nu sugera răspunsul. Ea nu anunță nici că rezultatul va fi verificat: într-un studiu recent, anunțarea unei evaluări a făcut modelele să completeze mai des din memorie ceea ce textul nu spunea (Wang și Song 2026).
+
+### Trei greșeli din care provin regulile
+
+**Un calcul corect, aplicat unor date nepotrivite.** Versiunile anterioare susțineau că focul a început noaptea mai des decât din întâmplare. Testul folosit presupune cazuri independente, adică orașe în care evenimentele nu se influențează între ele. Or, orașele primiseră aceleași emisiuni de televiziune și puteau reacționa la aceeași știre. În plus, sursele nu înțeleg același lucru prin ora de început. Rezultatul a fost retras (capitolul 17). Înaintea unui calcul trebuie verificat dacă datele îndeplinesc condițiile lui, iar această verificare îi revine cercetătorului.
+
+**O concluzie produsă de document.** Raportul Senatului și un extras din rechizitoriul din 2019 păreau să acorde importanță unor persoane diferite, iar diferența fusese interpretată drept dovada a două viziuni asupra evenimentelor. Pentru fiecare document, persoanele fuseseră ordonate după numărul mențiunilor, iar cele două ordini au fost comparate printr-o corelație, care este 1 dacă ele coincid și 0 dacă nu au nicio legătură. Valoarea era de numai 0,089. Din extras fuseseră însă scoase numele mai multor persoane. Cu volumul integral, ea crește la 0,399 (capitolul 13). Asemănarea rămâne moderată, dar aparenta lipsă a oricărei legături provenea din document, nu din viziunea autorilor. Înainte de a interpreta absența unui nume trebuie aflat cine a întocmit documentul și ce a eliminat din el.
+
+**O eroare ascunsă de un acord bun.** Pentru cele 362 de decese din București s-a stabilit, după ordonanța din 2015, un act al parchetului, dacă documentul arată cine a tras. Un al doilea codificator a reluat 72 dintre ele, iar codurile au coincis în 69 de cazuri. Rezultatul părea sigur. La recitirea tuturor cazurilor s-a constatat totuși că, în 12 dintre ele, autorul focului fusese dedus de cercetător, nu indicat de document (Anexa D). Tocmai cele trei dezacorduri au condus la recitire: două dintre ele au arătat că prima codificare nu folosise unele fraze ale documentului. Un acord bun nu scutește, prin urmare, de examinarea dezacordurilor.
+
+### Lucrul fără cunoștințe de programare
+
+Etapele 1–6, 10 și 11 cer lectură și scriere, nu programare. Celelalte pot fi parcurse cu un chatbot obișnuit și cu un tabel, într-un program precum Excel sau LibreOffice Calc.
+
+**Mascarea textelor (etapa 6).** Se scot numele de persoane, locuri și unități, numărul victimelor și orice frază care arată cum s-a încheiat cazul. În locul numelor se pun etichete, aceleași în tot textul. Operația ar trebui făcută de altcineva decât cel care codifică. Cine lucrează singur poate ruga un coleg să codifice textele pregătite de el; dacă nici acest lucru nu este posibil, situația se menționează printre limite.
+
+**Rularea (etapa 7).** Se deschide o conversație nouă și se dezactivează funcția de memorie, din setările programului. Se introduc instrucțiunea și primele zece texte, fiecare cu un număr. Pentru următoarele zece se deschide altă conversație, cu aceeași instrucțiune. După ce toate textele au primit un cod, operația se repetă de la început, cu textele în altă ordine. Se notează data și numele complet al modelului, afișat de obicei lângă caseta de scriere.
+
+**Acordul (etapa 8).** Tabelul are câte un rând pentru fiecare caz și trei coloane: primul cod, al doilea cod și deznodământul. Se numără rândurile în care primele două coloane coincid și se împarte la numărul tuturor rândurilor. În exemplu, 99 / 102 = 97%.
+
+**Calculul (etapa 9).** Se păstrează numai rândurile în care ambele coduri sunt *da* și se numără câte au deznodământul *s-a tras* și câte *nu s-a tras*. Aceeași numărătoare se face pentru rândurile în care ambele coduri sunt *nu*. Rezultă cele patru cifre din tabel. Ele se introduc într-un calculator pentru testul exact Fisher, disponibil gratuit pe mai multe site-uri de statistică: pe primul rând 4 și 17, pe al doilea 17 și 4. Dacă apar mai multe rezultate, se citește cel numit *bilateral* (*two-tailed* sau *two-sided*). Pentru aceste cifre, el trebuie să fie de circa 0,0001; dacă este altul, cifrele au fost introduse greșit.
+
+Când numărul cazurilor este mic, codificarea poate fi făcută în întregime de doi oameni, fără niciun model. Celelalte etape rămân aceleași.
 
 ### Precauții pentru fiecare profesie
 
-**Istoricul.** Critica surselor precede calculul. Trei acte care repetă același pasaj au valoarea unei singure mărturii (capitolul 12), iar un model care le citește pe toate trei le poate prezenta drept confirmări. Un corpus digital cuprinde ceea ce a fost publicat; concluziile privesc aceste documente, nu arhiva din care provin.
+Precauțiile de mai jos sunt recomandări ale autorului, nu rezultate ale studiului. Situațiile descrise la început sunt imaginate.
 
-**Juristul.** Statutul actului se menționează la fiecare folosire: o ordonanță infirmată sau un rechizitoriu restituit atestă poziția unei instituții la o anumită dată, nu fapte stabilite. O asociere statistică între județe nu spune nimic despre răspunderea unei persoane, iar prezumția de nevinovăție impune ca acuzațiile să fie redate drept acuzații. Răspunsul unui model nu este o probă și nu poate fi citat ca atare. Piesele nepublice și datele personale nu se trimit unui serviciu extern.
+**Istoricul** lucrează, de exemplu, cu trei rapoarte care descriu la fel același incident. Un model care le citește le poate prezenta drept trei confirmări. Dacă două dintre ele l-au copiat pe primul, există însă o singură mărturie. Compararea textelor arată pasajele comune (capitolul 12), iar data și instituția ajută la stabilirea originii lor. A doua precauție privește întinderea concluziei. Un corpus digital cuprinde ceea ce a fost păstrat, declasificat și publicat, iar rezultatele descriu aceste documente, nu întreaga arhivă și nici întregul eveniment.
 
-**Jurnalistul.** Fiecare citat obținut cu ajutorul unui model se verifică în document înaintea publicării, cu pagina notată. Titlul nu depășește verdictul: formularea potrivit căreia deceselor le corespunde mai des prezența unei garnizoane nu este echivalentă cu afirmația că garnizoana le-a cauzat. Persoanele fără funcție publică nu se numesc, chiar dacă numele lor apare în dosar, iar o corectură se publică la fel de vizibil ca afirmația pe care o înlocuiește.
+**Juristul** caută, de exemplu, contradicții între declarațiile dintr-un dosar de câteva mii de pagini. Modelul le poate semnala, cu pagina fiecăreia, iar juristul le citește în original. Răspunsul modelului nu este o probă și nu se citează ca atare; se citează declarația. Statutul fiecărui act se menționează la fiecare folosire: o ordonanță infirmată sau un rechizitoriu restituit arată ce susținea o instituție la o anumită dată, nu ce s-a stabilit definitiv. Prezumția de nevinovăție cere ca acuzațiile să fie redate drept acuzații. O regularitate statistică între județe nu spune nimic despre răspunderea unei persoane. Înainte de a încărca un document într-un serviciu extern se verifică dacă el cuprinde date personale sau este supus secretului profesional; în acest caz, nu se încarcă.
+
+**Jurnalistul** primește, de exemplu, un raport de câteva sute de pagini și trebuie să scrie în aceeași zi. Modelul poate indica paginile relevante, dar fiecare citat și fiecare cifră se verifică în raport înaintea publicării. Titlul nu trebuie să spună mai mult decât textul. Se poate scrie că în județele cu garnizoane mari au murit mai mulți oameni; formularea că garnizoanele au provocat decesele afirmă o cauză pe care datele nu o arată. Persoanele fără funcție publică nu se numesc numai pentru că numele lor apare într-un dosar. O corectură se publică la fel de vizibil ca afirmația pe care o înlocuiește.
 
 ### Limitele ghidului
 
-Regulile provin dintr-un singur corpus, în limba română, despre un singur eveniment, și au fost aplicate de un singur autor. Unele rezultate se pot schimba odată cu modelul; etapele protocolului nu depind de el. Exactitatea codurilor față de judecata unor specialiști nu a fost verificată. Până la o asemenea comparație, rezultatele codificării automate sunt provizorii.
+Regulile provin dintr-un singur corpus, în limba română, despre un singur eveniment, și au fost aplicate de un singur autor. Unele cifre, precum frecvența cu care modelul recunoaște un oraș, se pot schimba de la un model la altul; etapele protocolului nu depind de ele. Codurile atribuite de model nu au fost comparate cu cele ale unor specialiști. Până la o asemenea comparație, rezultatele codificării automate sunt provizorii.
 
 ---
 

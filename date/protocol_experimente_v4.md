@@ -87,6 +87,7 @@ Kappa Cohen și alfa Krippendorff ordinal între `fara` și `fara_2`, între cel
 **27 decembrie 2026, Claude Opus 5.6.** 360 de loturi, toate acceptate la prima încercare; niciun cod lipsă. Datele: `date/experimente_v4/`; ieșirea completă: `teste/referinta/experimente_v4.txt`.
 
 - **E1, prag netrecut:** 24,2% dintre răspunsuri identifică orașul (interval de 95%: 18,7–29,1%).
+- **E1, calcul adăugat după rezultat:** corelația dintre bilanțul orașului ales și cel real (ρ = 0,859; p = 0,0002) include răspunsurile corecte. Numai cu răspunsurile greșite, ρ = 0,488 și p = 0,0825, deci nu se poate afirma că modelul alege orașe cu bilanț apropiat și atunci când greșește.
 - **E2-1, bilanțul:** diferență 0,012; interval de 90% [−0,031; 0,062]; p = 1,0000; efect neglijabil.
 - **E2-2, numele:** diferență −0,015; interval de 90% [−0,036; 0,000]; p = 1,0000; efect neglijabil.
 - **`adevarat` − `fara`:** 0,000, neglijabil și orientat după grupa de bilanț (−0,031).
