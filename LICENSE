@@ -5,23 +5,30 @@ Acest depozit conține patru categorii de materiale, cu regimuri juridice diferi
 1. CONȚINUT ORIGINAL AL STUDIULUI — Creative Commons Attribution 4.0 International (CC BY 4.0)
    https://creativecommons.org/licenses/by/4.0/
 
-   Se aplică: `working-paper/`, `figuri/` (cele 14 planșe), `ipoteze/`, `extractii/`,
-   `date/*.csv`, `date/ATRIBUIRE_SI_SURSE.md`, `README.md`, paginile site-ului
-   (`index.html`, `metodologie.html`, `ghid.html`, `pilon1.html`, `pilon2.html`,
-   `pilon3.html`, `bucuresti.html`, `actori.html`, `anexe.html`) și foile de
-   stil/imaginile din `assets/`. Fotografiile din `img-actori/` nu intră aici (vezi pct. 4).
+   Se aplică: `working-paper/`, `figuri/` (cele 14 planșe și cele 12 figuri explicative),
+   `ipoteze/`, `extractii/`, `date/` (tabelele, protocoalele, dicționarul datelor și
+   instrucțiunile de codificare), paginile site-ului (`*.html`), foile de stil
+   (`assets/*.css`), `texte/README.md`, `README.md`, `CONTRIBUTING.md`, `CLAUDE.md`,
+   `LICENSE`, `CITATION.cff` și `.zenodo.json`.
+
+   Nu intră aici textele-sursă (pct. 3) și fotografiile (pct. 4), chiar dacă sunt
+   afișate în paginile site-ului.
 
    Atribuire sugerată:
    „Decembrie 1989 · Open Data — Working Paper v4.2, DOI 10.5281/zenodo.25481446 (CC BY 4.0)”.
 
-   Citatele scurte din documente-sursă incluse în aceste materiale rămân supuse regimului
+   Citatele și extrasele din documente-sursă incluse în aceste materiale rămân supuse regimului
    documentului-sursă (vezi pct. 3); licența CC BY 4.0 acoperă doar contribuția originală
    (selecție, analiză, cod, date derivate, text și grafică).
 
    Geometria hărții (`date/rou_adm1.geojson`): geoBoundaries — Romania ADM1
    (William & Mary geoLab), licență CC BY 4.0, redistribuită nemodificată.
 
-2. COD SURSĂ (`scripturi/`, `assets/site.js`) — MIT License
+2. COD SURSĂ — MIT License
+
+   Se aplică: `scripturi/`, `teste/` (inclusiv rezultatele de referință), `assets/site.js`,
+   `.githooks/`, `.github/`, `.gitattributes`, `.gitignore`, `.nojekyll` și codul JavaScript
+   scris direct în paginile site-ului.
 
    Copyright (c) 2026 Decembrie 1989 · Open Data
 
@@ -43,7 +50,9 @@ Acest depozit conține patru categorii de materiale, cu regimuri juridice diferi
    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
    SOFTWARE.
 
-3. TEXTE-SURSĂ (`texte/*.txt`) — NU sunt acoperite de licențele de la pct. 1–2
+3. TEXTE-SURSĂ — NU sunt acoperite de licențele de la pct. 1–2
+
+   Se aplică: `texte/*.txt`.
 
    Cele 33 de fișiere `.txt` din `texte/` sunt incluse exclusiv pentru verificarea
    reproductibilă a citatelor. Regimul lor diferă după categorie (detalii complete,
@@ -78,7 +87,9 @@ Acest depozit conține patru categorii de materiale, cu regimuri juridice diferi
    includerea lui nu este permisă, scrieți la decembrie1989.open@gmail.com;
    fișierul va fi înlocuit cu un link.
 
-4. FOTOGRAFII (`img-actori/`) — NU sunt acoperite de licențele de la pct. 1–2
+4. FOTOGRAFII — NU sunt acoperite de licențele de la pct. 1–2
+
+   Se aplică: `img-actori/`.
 
    Creditul fiecărei imagini (autor, sursă, regim juridic, temeiul identificării) se
    află în `actori.html`, în fișa persoanei și în lista „Creditele fotografiilor”.

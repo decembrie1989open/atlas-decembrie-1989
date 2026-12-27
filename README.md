@@ -205,12 +205,15 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `scripturi/` | Scripturile de analiză și audit și cele care generează planșele, figurile explicative și textul site-ului |
 | `teste/` | Testele de regresie, rezultatele de referință și lista afirmațiilor retrase |
 | `extractii/` | Extrase verbatim din surse |
+| `LICENSE` | Licențele, pe categorii de materiale |
+| `CITATION.cff` | Citarea recomandată, în formatul citit de GitHub |
+| `CONTRIBUTING.md` | Cum se semnalează o eroare și cum se propune o modificare |
 
 Numele fișierelor `pilon1.html`–`pilon3.html` au fost păstrate din versiunile anterioare, pentru ca linkurile existente să rămână valabile.
 
 ## Licență
 
-- **Text, date și planșe:** CC BY 4.0.
-- **Cod:** MIT.
+- **Text, date, planșe și figuri explicative:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ro).
+- **Cod și teste:** MIT.
 - **Textele-sursă din `texte/`** nu sunt acoperite de aceste licențe, regimul fiecăruia fiind descris în [`texte/README.md`](texte/README.md) și în [`LICENSE`](LICENSE).
 - **Fotografiile din `img-actori/`** au regimul juridic indicat în creditul fiecăreia, în `actori.html`. O parte aparțin titularilor lor și nu intră sub CC BY 4.0. Cele cu drepturi rezervate se află pe site și în repository, dar lipsesc din arhivele versiunilor (Zenodo, GitHub Releases), care nu mai pot fi modificate.

@@ -1,0 +1,39 @@
+# Citarea recomandată. GitHub o afișează la „Cite this repository”.
+# Zenodo nu folosește acest fișier: metadatele arhivei vin din .zenodo.json.
+cff-version: 1.2.0
+message: "Dacă folosiți lucrarea, datele sau figurile, vă rugăm să citați lucrarea de mai jos."
+title: "Ce se poate verifica prin calcul? Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989"
+type: dataset
+version: v4.2
+date-released: 2026-12-27
+doi: 10.5281/zenodo.25481446
+license: CC-BY-4.0   # textul, datele și figurile; codul este sub MIT, iar textele-sursă și fotografiile au alt regim (vezi LICENSE)
+url: "https://decembrie1989open.github.io/atlas-decembrie-1989/"
+repository-code: "https://github.com/decembrie1989open/atlas-decembrie-1989"
+authors:
+  - name: "Decembrie 1989 · Open Data"
+    email: decembrie1989.open@gmail.com
+keywords:
+  - Decembrie 1989
+  - Romanian Revolution 1989
+  - Computational History
+  - Digital Humanities
+  - Text Reuse Detection
+  - LLM annotation
+  - Open Data
+preferred-citation:
+  type: report
+  title: "Ce se poate verifica prin calcul? Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989"
+  authors:
+    - name: "Decembrie 1989 · Open Data"
+  institution:
+    name: "Decembrie 1989 · Open Data"
+  publisher:
+    name: Zenodo
+  number: "Working Paper v4.2"
+  year: 2026
+  month: 12
+  doi: 10.5281/zenodo.25481446
+  url: "https://doi.org/10.5281/zenodo.25481446"
+  languages:
+    - ro

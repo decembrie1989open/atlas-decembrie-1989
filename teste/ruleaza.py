@@ -6,7 +6,7 @@
   --fara-externe   omite ceea ce cere textele nepublicate în repository (texte_externe/)
   --fara-lista-nume   numai pe GitHub: lista numelor protejate nu este publică
 Testele constată schimbarea, nu adevărul: o cifră greșită, dar neschimbată, trece."""
-import csv,difflib,re,subprocess,sys
+import csv,difflib,json,re,subprocess,sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -220,6 +220,26 @@ def _():
     e+=[f'totalul corecturilor: README {D}, anexe.html {sorted(S)}, în Anexa D {tot}'] if D!=[str(tot)] or S!={str(tot)} else []
     e+=[f'anexe.html: tabelul {t} nu intră în numărătoare' for t in re.findall(r'<tbody id="(errata\d*-tbody)"',h) if f'#{t} tr' not in h]
     a,b=tab(T,4),tab(r,3); return e+[f'README, Ipoteza {k}: capitolul {b.get(k)}, în lucrare {a[k]}' for k in a if a[k]!=b.get(k)]
+@test('Fiecare fișier are o singură licență, iar citarea și regulile de contribuție corespund lucrării')
+def _():
+    from fnmatch import fnmatchcase
+    l=(R/'LICENSE').read_text(encoding='utf8'); K={m[1]:re.findall(r'`([^`]+)`',m[2]) for m in re.finditer(r'(?ms)^(\d)\. [^\n]+\n.*?^   Se aplică: (.*?)\n\n',l)}
+    if sorted(K)!=['1','2','3','4']: return [f'LICENSE: categorii găsite {sorted(K)}']
+    # în cârligele git și în arhive nu există .git: directorul conține exact fișierele versiunii
+    F=[f for f in git('-c','core.quotePath=false','ls-files').stdout.split('\n') if f] if (R/'.git').exists() else [f for f in (p.relative_to(R).as_posix() for p in R.rglob('*') if p.is_file()) if not f.startswith('texte_externe') and '__pycache__' not in f]
+    are=lambda f,p:f.startswith(p) if p.endswith('/') else fnmatchcase(f,p) and f.count('/')==p.count('/'); e=[]
+    for f in F:
+        c=[k for k,P in K.items() if any(are(f,p) for p in P)]
+        if len(c)!=1: e.append(f'LICENSE: {f} '+(f'apare în categoriile {c}' if c else 'nu intră în nicio categorie'))
+    e+=[f'LICENSE: „{p}” nu corespunde niciunui fișier' for P in K.values() for p in P if not any(are(f,p) for f in F)]
+    c=(R/'CITATION.cff').read_text(encoding='utf8'); z=json.loads((R/'.zenodo.json').read_text(encoding='utf8')); titlu=re.sub(r' \(Working Paper v[\d.]+\)$','',z['title']); v=re.search(r'\*\*Working Paper v([\d.]+)',T)[1]; doi=re.search(r'Concept DOI: `([^`]+)`',T)[1]
+    camp=lambda k:[x.strip().strip('"') for x in re.findall(rf'(?m)^ *{k}: ([^#\n]+)',c)]
+    for k,x in (('title',titlu),('doi',doi)): e+=[f'CITATION.cff: {k} este {camp(k)}'] if set(camp(k))!={x} else []
+    e+=[f'CITATION.cff: versiunea {camp("version")}, {camp("number")}; în lucrare v{v}'] if camp('version')!=['v'+v] or camp('number')!=[f'Working Paper v{v}'] else []
+    e+=[f'CITATION.cff: data {camp("date-released")}, în .zenodo.json {z["publication_date"]}'] if camp('date-released')!=[z['publication_date']] or [camp('year')[0],camp('month')[0].zfill(2)]!=z['publication_date'].split('-')[:2] else []
+    e+=[f'LICENSE: versiunile {x}, în lucrare v{v}' for x in [set(re.findall(r'Working Paper v([\d.]*\d)',l))] if x!={v}]
+    g=(R/'CONTRIBUTING.md').read_text(encoding='utf8'); e+=[f'CONTRIBUTING.md: {f} nu există' for f in set(re.findall(r'\b((?:working-paper|scripturi|teste)/[\w./-]+\.\w+)',g))|set(re.findall(r'\]\((?!http)([^)]+)\)',g)) if not (R/f).exists()]
+    return e+[f'CONTRIBUTING.md: opțiunea {o} nu există' for o in re.findall(r'(?m)^ +python3 -B teste/ruleaza\.py(.*)$',g)[0].split() if o not in (__doc__ or '').split()]
 @test('Caruselul cuprinde toate planșele, cu numărul, legenda, imaginea și ipoteza lor')
 def _():
     F=re.findall(r'src:"(figuri/[^"]+)", cap:"([^"]+)"',(R/'assets/site.js').read_text(encoding='utf8')); h=(R/'index.html').read_text(encoding='utf8'); L={b.split('../')[-1]:a for a,b in re.findall(r'!\[(Figura \d[^\]]+)\]\(([^)]+)\)',T)}
