@@ -45,7 +45,7 @@ def imagine(b):
 def siruri(b):
     """Șirurile PDF, decodate: hexazecimale sau literale, cu secvențe de evitare, în UTF-16 sau pe un octet."""
     E={b'n':b'\n',b'r':b'\r',b't':b'\t',b'b':b'\b',b'f':b'\f'}
-    r=[bytes.fromhex((h+b'0'*(len(h)%2)).decode()) for h in (re.sub(rb'\s',b'',x) for x in re.findall(rb'(?<!<)<([0-9A-Fa-f\s]+)>(?!>)',b))]
+    r=[bytes.fromhex((h+b'0'*(len(h)%2)).decode()) for h in (re.sub(rb'\s',b'',x) for x in re.findall(rb'<([0-9A-Fa-f\s]+)>',b))]
     r+=[re.sub(rb'\\([0-7]{1,3}|\r?\n|.)',lambda m:bytes([int(m[1],8)&255]) if m[1][:1].isdigit() else E.get(m[1],b'' if m[1].strip()==b'' else m[1]),x,flags=re.S) for x in re.findall(rb'\(((?:\\.|[^\\()]|\((?:\\.|[^\\()])*\))*)\)',b,re.S)]
     return ' \n '.join(x[2:].decode('utf-16-be','replace') if x[:2]==b'\xfe\xff' else toate_codarile(x) for x in r)
 def obiecte_pdf(b):
