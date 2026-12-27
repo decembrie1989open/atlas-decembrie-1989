@@ -6,7 +6,7 @@ const FIGURES = [
   {src:"figuri/fig2_graf_motor_bistratificat_hip017.png", cap:"Figura 3 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)"},
   {src:"figuri/fig9_anatomia_bucurestiului_480_hip020.png", cap:"Figura 4 — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020)"},
   {src:"figuri/fig6_audit_pista_sovietica_v2.png", cap:"Figura 5 — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005)"},
-  {src:"figuri/fig7_audit_matematic_si_cedo_v2.png", cap:"Figura 6 — Bilanțurile oficiale, erorile de adunare și soluțiile de neurmărire penală (HIP-011 + HIP-013)"},
+  {src:"figuri/fig7_audit_matematic_si_cedo_v2.png", cap:"Figura 6 — Bilanțurile oficiale, erorile de adunare și soluțiile din cinci anchete examinate de CEDO (HIP-011 + HIP-013)"},
   {src:"figuri/fig8_audit_nlp_terorist_20dec_v2.png", cap:"Figura 7 — Vocabularul teleconferinței și al cuvântării televizate din 20 decembrie și atestările anterioare ale termenului „terorist” (HIP-003)"},
   {src:"figuri/fig10_arbore_copiere_hip027.png", cap:"Figura 8 — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027)"},
   {src:"figuri/fig11_selectie_biologica_hip022.png", cap:"Figura 9 — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitorii și în Raportul Tismăneanu (HIP-022)"},

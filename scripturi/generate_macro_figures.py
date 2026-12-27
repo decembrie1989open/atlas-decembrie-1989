@@ -763,7 +763,7 @@ def make_fig5():
         ], "modele de limbaj și autor"),
         ("3", "Citatele", FOREST, "control automat", [
             "194 de ancore în fișe",
-            "489 de texte între ghilimele: 376 de citate regăsite la locul indicat, 113 declarate separat",
+            "491 de texte între ghilimele: 376 de citate regăsite la locul indicat, 115 declarate separat",
             "se verifică existența citatului, nu interpretarea",
         ], "cod reproductibil"),
         ("4", "Statistica", BURG, "7 teste principale", [
@@ -944,7 +944,7 @@ def make_fig7():
         y += 63
 
     # 3. Soluțiile de neurmărire, pe axa timpului
-    txt(d, M, hy + 18, "3. Soluțiile de neurmărire penală și infirmarea lor", FSB(26), INK)
+    txt(d, M, hy + 18, "3. Cinci anchete examinate de CEDO: soluțiile de închidere și infirmarea lor", FSB(26), INK)
     tx0, tx1 = M + 250, W - M - 330
     ay = hy + 94
 
