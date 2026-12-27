@@ -19,8 +19,10 @@ def citeste(f):
     with open(R/f,encoding='utf8') as h: return list(csv.DictReader(h))
 def git(*a): return subprocess.run(['git','-C',str(R),*a],capture_output=True,text=True)
 def ruleaza(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s),*(['date/teste_v4'] if s=='teste_v4.py' else [])],cwd=R,capture_output=True,text=True)
-REZ=['teste_v4.py','analyze_macro_hypotheses.py','exemple_metodologie.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
-with ThreadPoolExecutor(6) as ex: IES=dict(ex.map(ruleaza,REZ+AUD))
+REZ=['teste_v4.py','experimente_v4.py','analyze_macro_hypotheses.py','exemple_metodologie.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
+CONTROL=[p.name for p in sorted((R/'scripturi').glob('*.py')) if "'--proba'" in p.read_text(encoding='utf8')]
+def proba(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s),'--proba'],cwd=R,capture_output=True,text=True)
+with ThreadPoolExecutor(8) as ex: a=ex.map(ruleaza,REZ+AUD); b=ex.map(proba,CONTROL); IES=dict(a); PROBE=dict(b)   # scripturile lente rulează împreună
 TESTE=[]
 ISTORIC=re.compile(r'în loc de|publicate în v|[Vv]ersiun')   # rândurile din fișe care citează valoarea veche ca atare
 def test(nume,grup='baza'): return lambda f:TESTE.append((nume,grup,f)) or f
@@ -98,15 +100,15 @@ def _():
     return e+[f'fișierul {f} nu există' for f in sorted(set(re.findall(r'`((?:date|scripturi|teste)/[\w./-]+\.\w+)`',CORP))) if not (R/f).exists()]
 @test('Procedeele folosite sunt descrise în metodologie')
 def _():
-    K=capitole(); M=''.join(K[i] for i in range(3,7)); P=(R/'date/protocol_teste_v4.md').read_text(encoding='utf8')
-    e=[f'testul {t} din protocol lipsește din capitolele 3–6' for t in re.findall(r'^## (T\d\w?)\. ',P,re.M) if f'| {t} |' not in M]
+    K=capitole(); M=''.join(K[i] for i in range(3,7)); P=''.join((R/f'date/protocol_{x}_v4.md').read_text(encoding='utf8') for x in('teste','experimente'))
+    e=[f'testul {t} din protocol lipsește din capitolele 3–6' for t in re.findall(r'^## ([TE]\d\w?)\. ',P,re.M) if f'| {t} |' not in M]
     e+=[f'scriptul {p.name} lipsește din capitolele 3–6' for p in sorted((R/'scripturi').glob('*.py')) if p.name not in M]
     return e+(['codificatorii sunt modele de limbaj; nu se numesc „independenți”'] if re.search(r'codificator\w* independen',CORP) else [])
 @test('Protocolul și bilanțul preced codurile')
 def _():
     def primul(f): return git('log','--diff-filter=A','--format=%H','--',f).stdout.split()[-1:]
     e=[]
-    for a,b in(('date/protocol_teste_v4.md','date/teste_v4/t3_coduri.csv'),('scripturi/teste_v4.py','date/teste_v4/t3_coduri.csv'),('date/teste_v4/t1_bilant.csv','date/teste_v4/t1_coduri.csv'),('date/protocol_teste_v4.md','date/teste_v4/t2_episoade.csv')):
+    for a,b in(('date/protocol_teste_v4.md','date/teste_v4/t3_coduri.csv'),('scripturi/teste_v4.py','date/teste_v4/t3_coduri.csv'),('date/teste_v4/t1_bilant.csv','date/teste_v4/t1_coduri.csv'),('date/protocol_teste_v4.md','date/teste_v4/t2_episoade.csv'),*((x,f'date/experimente_v4/{y}.csv') for x in('date/protocol_experimente_v4.md','scripturi/experimente_v4.py') for y in('e1','e2'))):
         x,y=primul(a),primul(b)
         if y and (not x or x==y or git('merge-base','--is-ancestor',x[0],y[0]).returncode): e.append(f'{b} nu are înaintea lui {a}')
     return e
@@ -125,7 +127,7 @@ def _():
     return e+[f'„{m[0]}”: cele două valori nu apar împreună în nicio ieșire' for m in re.finditer(r'(?:ρ|rho|\br) = ([−-]?0,\d+)[;,] p = (0,\d+)',T) if not any(este(m[1],l) and este(m[2],l) for l in O)]
 @test('Funcțiile statistice dau valorile de control')
 def _():
-    return [f'{p.name} --proba: {(x.stderr or x.stdout).strip()[-200:]}' for p in sorted((R/'scripturi').glob('*.py')) if "'--proba'" in p.read_text(encoding='utf8') and (x:=subprocess.run([sys.executable,'-B',str(p),'--proba'],cwd=R,capture_output=True,text=True)).returncode]
+    return [f'{k} --proba: {(x.stderr or x.stdout).strip()[-200:]}' for k,x in PROBE.items() if x.returncode]
 @test('Datele au forma și valorile permise')
 def _():
     e=[]; D=lambda f:citeste('date/'+f)

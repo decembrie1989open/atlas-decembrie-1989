@@ -319,19 +319,19 @@ Asocierea cu garnizoanele rămâne stabilă în cinci variante de robustețe, in
 
 Corecția Holm–Bonferroni (Holm 1979) pentru cele șapte teste principale este prezentată în capitolul 1; testele secundare nu sunt corectate. Patru verificări adăugate în v3.8 se află în afara acestei familii. Controlul prin populația urbană calculează corelația parțială de rang și permută statutul de garnizoană numai între județe din aceeași cvartilă de populație (capitolul 8). Recodificarea fiecărei garnizoane, pe rând, drept județ fără garnizoană majoră păstrează asocierea (cel puțin 70,0% dintre morți; `p_rank` de cel mult 0,0002). În cele 22 de județe fără garnizoană majoră, efectivele Securității nu se asociază cu numărul morților (ρ = 0,041; p = 0,85). Rezultatul privind armele distribuite civililor este sensibil la codificare: nu mai este semnificativ în cele 14 județe cu secțiuni proprii în Raportul Senatului, unde absența mențiunii poate fi interpretată (`p_rank` = 0,2533), dar devine semnificativ și între garnizoane dacă este recodificat Sibiul, unde distribuirea a fost parțială (`p_rank` = 0,0101).
 
-Variabilele binare ale județelor, condițiile `C1–C4`, clasificarea pasajelor comune și încadrarea deceselor au fost codificate inițial de un singur autor, care cunoștea bilanțurile. Condițiile `C1–C4` și încadrarea deceselor sunt supuse, în versiunea 4.0, codificării oarbe descrise în capitolul 5. Lista garnizoanelor, distribuirea armelor, distrugerea arhivelor și clasificarea pasajelor comune rămân fără un al doilea codificator și fără o măsură a acordului. Confirmarea ar cere ca lista garnizoanelor și codificarea condițiilor să fie refăcute de persoane care nu cunosc bilanțul.
+Variabilele binare ale județelor, condițiile `C1–C4`, clasificarea pasajelor comune și încadrarea deceselor au fost codificate inițial de un singur autor, care cunoștea bilanțurile. Condițiile `C1–C4` și încadrarea deceselor sunt supuse, în versiunea 4.0, codificării pe text mascat descrise în capitolul 5. Lista garnizoanelor, distribuirea armelor, distrugerea arhivelor și clasificarea pasajelor comune rămân fără un al doilea codificator și fără o măsură a acordului. Confirmarea ar cere ca lista garnizoanelor și codificarea condițiilor să fie refăcute de persoane care nu cunosc bilanțul.
 
 ---
 
 ## 5. Modelul de limbaj drept codificator
 
-### Protocolul prealabil și codificarea oarbă
+### Protocolul prealabil și codificarea pe text mascat
 
 Unele ipoteze depind de încadrări făcute prin lectură: dacă o condiție locală era îndeplinită, dacă o verificare era posibilă, cine a tras. Până la versiunea 3.9.2, ele aparțineau unui singur autor, care cunoștea bilanțurile, astfel încât rezultatul putea influența codul. Versiunea 4.0 introduce trei măsuri de control.
 
 **Protocolul prealabil.** Cazurile incluse, regula de codificare, testul, pragurile și rezultatul care ar contrazice ipoteza au fost stabilite în scris înaintea codificării (`date/protocol_teste_v4.md`). Tot atunci a fost scris scriptul de calcul, verificat pe date fictive. Precizările și abaterile ulterioare sunt consemnate în același fișier, cu motivul lor. Protocolul nu a fost depus într-un registru public, iar la redactarea lui erau cunoscute bilanțurile și prima codificare. El limitează alegerile făcute după aflarea rezultatului, dar nu echivalează cu un test pe date noi.
 
-**Separarea rolurilor.** Pregătirea textelor, codificarea și comparația cu bilanțul sunt etape distincte. Pentru orașe și pentru întâlnirile dintre unități, codificatorii primesc, în ordine aleatorie, texte fără nume de locuri, persoane și unități și fără mențiuni despre victime sau deznodământ; ipoteza și prima codificare nu le sunt comunicate. Pentru decesele din București sunt ascunse numele și prima codificare. Ascunderea este însă parțială: cititorii de control au recunoscut 15 dintre cele 16 orașe după succesiunea faptelor. Codificarea este deci oarbă față de ipoteză, de codurile anterioare și de bilanțul din text, nu și față de identitatea orașului. Bilanțul fiecărui oraș a fost fixat separat, înaintea codificării, după o regulă unică pentru sursele contradictorii.
+**Separarea rolurilor.** Pregătirea textelor, codificarea și comparația cu bilanțul sunt etape distincte. Pentru orașe și pentru întâlnirile dintre unități, codificatorii primesc, în ordine aleatorie, texte fără nume de locuri, persoane și unități și fără mențiuni despre victime sau deznodământ; ipoteza și prima codificare nu le sunt comunicate. Pentru decesele din București sunt ascunse numele și prima codificare. Ascunderea este însă parțială: cititorii de control au recunoscut 15 dintre cele 16 orașe după succesiunea faptelor. Codificatorii nu cunosc deci ipoteza, codurile anterioare și bilanțul din text, dar pot recunoaște orașul. Bilanțul fiecărui oraș a fost fixat separat, înaintea codificării, după o regulă unică pentru sursele contradictorii.
 
 **Codificatorii.** Codificatorii sunt instanțe separate ale unui model de limbaj (Claude Opus 5.6), fără acces la redactarea lucrării și la răspunsurile celorlalte instanțe. Ei nu sunt evaluatori independenți în sensul obișnuit: fiind același model, pot repeta aceleași erori, iar texte despre decembrie 1989 pot face parte din datele lor de antrenare. Codificatorii orașelor indică, de aceea, ce orașe au recunoscut, iar calculul este refăcut fără ele. Pentru orașe, calculul principal nu a mai putut fi refăcut astfel, deoarece au rămas numai trei (capitolul 9). Procedura verifică aplicarea constantă a regulii și reduce influența bilanțului cunoscut; nu înlocuiește codificarea de către persoane.
 
@@ -344,9 +344,26 @@ Unele ipoteze depind de încadrări făcute prin lectură: dacă o condiție loc
 
 T3b este o corectură hotărâtă după rezultatul T3, nu un test. Dezacordurile nu sunt îndreptate înaintea calculării acordului, iar rezultatele nefavorabile se raportează în aceleași condiții ca cele favorabile.
 
+### Măsurarea efectului pe care îl are recunoașterea orașului
+
+Recunoașterea orașelor la T1 ridică două întrebări: cât de des recunoaște modelul un oraș dintr-un text mascat și dacă această cunoaștere îi modifică codurile. Ele au fost examinate prin patru experimente, după un protocol fixat înaintea rulării (`date/protocol_experimente_v4.md`). Textul secțiunilor a fost împărțit în 229 de fragmente scurte, câte unul pentru o singură condiție, fără nume, ore și mențiuni despre victime. Același model le-a codificat în nouă variante, care diferă numai prin informația adăugată: niciuna (de două ori), numele adevărat, un nume fals, un bilanț mare sau mic, un număr mare sau mic fără legătură cu tema și o localitate inexistentă.
+
+| Experiment | Întrebarea | Pragul stabilit | Rezultatul |
+|---|---|---|---|
+| E1 | Recunoaște modelul orașul? | Limita superioară a intervalului de 95%, sub 15% | 24,2% dintre răspunsuri (interval 18,7–29,1%), față de 5,6% la întâmplare; prag netrecut |
+| E2 | Schimbă bilanțul sau numele orașului codul? | Intervalul de 90% al diferenței, între −0,10 și +0,10 | Bilanțul: 0,012 (de la −0,031 la 0,062); numele: −0,015 (de la −0,036 la 0,000); efecte neglijabile |
+| E3 | Este codul stabil la repetare? | Fără prag | Acord de 87,3%; kappa 0,782 |
+| E4 | Se regăsește rezultatul T1 pe fragmente? | Cel puțin zece orașe | Opt orașe; ρ = 0,071; p = 0,8824; prag neatins |
+
+**Mascarea nu asigură orbirea.** Modelul alege orașul corect de peste patru ori mai des decât la întâmplare. Chiar și atunci când greșește, tinde să aleagă un oraș cu un bilanț apropiat: între bilanțul orașului ales și cel real, corelația este de 0,859 (14 orașe; p = 0,0002). Procedura este numită, de aceea, codificare pe text mascat, nu codificare oarbă.
+
+**Informația despre oraș nu a modificat sistematic codurile.** Cu numele adevărat, 12,7% dintre coduri diferă de prima codificare, exact cât diferă două codificări fără nicio informație. Rezultatul are trei limite. Circa 60% dintre fragmente nu permit un cod, astfel încât cele două comparații se sprijină pe 81 și pe 68 de fragmente. Un număr fără legătură cu tema a produs o diferență mai mare (−0,071), care nu poate fi numită neglijabilă, deși nu este nici semnificativă (p = 0,1204). În sfârșit, experimentul măsoară efectul informației adăugate, nu pe cel al cunoștințelor pe care modelul le are deja.
+
+Kappa de 0,782 arată că modelul își repetă codurile, nu că acestea sunt corecte. Exactitatea poate fi verificată numai prin comparația cu persoane care codifică aceleași fragmente.
+
 ### Folosirea inteligenței artificiale
 
-Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5.6 (Anthropic) și Gemini 4 Carbon (Google), cu nivelul de efort setat pe „extra”. Acestea au fost folosite pentru căutarea în corpus, formularea ipotezelor, scrierea codului, redactare și revizie. În versiunea 4.0, instanțe separate ale modelului Claude Opus 5.6 au fost folosite și drept codificatori, în condițiile descrise la secțiunea privind codificarea oarbă. Autorul a ales întrebările, a stabilit conținutul reținut și a verificat vizual tabelele esențiale din Vol. 9. Citatele și cifrele calculate sunt verificate cu scripturile publice, nu preluate din memoria modelului.
+Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5.6 (Anthropic) și Gemini 4 Carbon (Google), cu nivelul de efort setat pe „extra”. Acestea au fost folosite pentru căutarea în corpus, formularea ipotezelor, scrierea codului, redactare și revizie. În versiunea 4.0, instanțe separate ale modelului Claude Opus 5.6 au fost folosite și drept codificatori, în condițiile descrise la secțiunea privind codificarea pe text mascat. Autorul a ales întrebările, a stabilit conținutul reținut și a verificat vizual tabelele esențiale din Vol. 9. Citatele și cifrele calculate sunt verificate cu scripturile publice, nu preluate din memoria modelului.
 
 Această organizare a muncii nu a prevenit toate erorile. Versiunea 3.1 conținea afirmații fără acoperire în surse, inclusiv una într-o figură, enumerate în Anexa D. Reviziile ulterioare, realizate tot cu asistență AI, nu înlocuiesc evaluarea unui istoric.
 
@@ -556,11 +573,12 @@ Comparația perechilor nu stabilește care dintre condiții este necesară, nu m
 
 Perechile compară orașe alese după cunoașterea bilanțului. Pentru a limita acest efect, condițiile au fost recodificate la toate cele 16 orașe cu secțiune proprie în Raport, de trei codificatori care nu au primit ipoteza, codurile anterioare și bilanțul, după un protocol fixat în prealabil (capitolul 5). Scorul reunește C1, C2 și C3; C4 a fost exclusă, deoarece se constată în parte din rezultat. Analiza principală cuprinde 12 orașe: Buzăul și Hunedoara nu au un total sigur al morților, iar pentru Alba Iulia și Lugoj textul nu permite codificarea.
 
-Orașele în care condițiile erau mai bine îndeplinite au avut mai puțini morți (ρ = −0,702; p = 0,0142). Relația nu depinde de un singur oraș: la eliminarea pe rând a fiecăruia, ρ rămâne între −0,826 și −0,655. Ea este compatibilă cu ipoteza, dar nu o confirmă, din trei motive:
+Orașele în care condițiile erau mai bine îndeplinite au avut mai puțini morți (ρ = −0,702; p = 0,0142). Relația nu depinde de un singur oraș: la eliminarea pe rând a fiecăruia, ρ rămâne între −0,826 și −0,655. Ea este compatibilă cu ipoteza, dar nu o confirmă, din patru motive:
 
 - **Mascarea a fost insuficientă.** În 24 dintre cele 54 de codificări (cele 16 orașe, la care se adaugă Galațiul și Prahova), codificatorul știa sau bănuia bilanțul. Dacă se păstrează numai codurile celor care nu au recunoscut orașul, rămân șase orașe, iar relația nu mai este vizibilă (ρ = −0,213; p = 0,74).
 - **Ordinea în timp nu este stabilită.** Numai cu condițiile atestate înaintea primului foc rămân opt orașe, iar relația nu este semnificativă (ρ = −0,463; p = 0,25). Violența putea ea însăși să dezorganizeze comanda și evidența cadrelor.
 - **Rezultatul depinde în parte de cazurile extreme.** Fără Sibiu și Brașov, ρ este −0,625, iar p = 0,0608.
+- **Relația nu se regăsește la codificarea pe fragmente.** Când condițiile sunt codificate separat, pe fragmente scurte (experimentul E4, capitolul 5), relația dispare (ρ = 0,071; p = 0,8824). Au putut fi însă calculate numai opt orașe, sub minimul de zece stabilit în protocol, astfel încât rezultatul nu îl înlocuiește pe cel de mai sus, dar nici nu îl sprijină.
 
 Acordul dintre codificatori trece pragul de 0,667 pentru C1 (0,777), C2 (0,801) și C4 (0,895), nu și pentru C3 (0,639), care nu poate fi interpretată separat. Fără ea, ρ este −0,634 (p = 0,0304). Verdictul rămâne exploratoriu; o codificare făcută de persoane care nu cunosc bilanțurile ar fi controlul decisiv.
 

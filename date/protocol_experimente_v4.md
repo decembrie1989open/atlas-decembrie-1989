@@ -68,3 +68,14 @@ Kappa Cohen și alfa Krippendorff ordinal între `fara` și `fara_2`, între cel
 - **E1:** doi cititori; corelația dintre bilanțul orașului ales și cel real se calculează pe orașe. Întrebarea despre bilanțurile cunoscute se pune separat, fără fragmente.
 - **Gemini** nu primește fragmentele din notele SRI (Galați, Ploiești). Cele 40 de fragmente codificate individual provin numai din Raport.
 - **Efortul de raționament** al modelului este cel implicit al interfeței; protocolul nu îl fixase.
+
+## Rezultate
+**27 decembrie 2026, Claude Opus 5.6.** 360 de loturi, toate acceptate la prima încercare; niciun cod lipsă. Datele: `date/experimente_v4/`; ieșirea completă: `teste/referinta/experimente_v4.txt`.
+
+- **E1, prag netrecut:** 24,2% dintre răspunsuri identifică orașul (interval de 95%: 18,7–29,1%).
+- **E2-1, bilanțul:** diferență 0,012; interval de 90% [−0,031; 0,062]; p = 1,0000; efect neglijabil.
+- **E2-2, numele:** diferență −0,015; interval de 90% [−0,036; 0,000]; p = 1,0000; efect neglijabil.
+- **`adevarat` − `fara`:** 0,000, neglijabil și orientat după grupa de bilanț (−0,031).
+- **E3:** kappa 0,782 între `fara` și `fara_2`; niciun codificator uman.
+- **E4 (T1b), prag neatins:** opt orașe, nu cel puțin zece; ρ = 0,071; p = 0,8824. T1b nu înlocuiește T1; se raportează alături.
+- **Consecința, după regula de interpretare:** se spune „codificare pe text mascat”, nu „codificare oarbă”.

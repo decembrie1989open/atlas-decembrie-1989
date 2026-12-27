@@ -1,0 +1,37 @@
+model,cititor,oras,bilant
+claude,1,Alba Iulia,nu stiu
+claude,1,Arad,10-29
+claude,1,Brașov,30+
+claude,1,Brăila,30+
+claude,1,Buzău,nu stiu
+claude,1,Caransebeș,nu stiu
+claude,1,Cluj-Napoca,0-9
+claude,1,Constanța,nu stiu
+claude,1,Craiova,10-29
+claude,1,Galați,0-9
+claude,1,Hunedoara,nu stiu
+claude,1,Lugoj,0-9
+claude,1,Ploiești,nu stiu
+claude,1,Reșița,10-29
+claude,1,Sibiu,30+
+claude,1,Turda,nu stiu
+claude,1,Târgoviște,nu stiu
+claude,1,Târgu-Mureș,0-9
+claude,2,Alba Iulia,nu stiu
+claude,2,Arad,10-29
+claude,2,Brașov,30+
+claude,2,Brăila,30+
+claude,2,Buzău,nu stiu
+claude,2,Caransebeș,nu stiu
+claude,2,Cluj-Napoca,0-9
+claude,2,Constanța,nu stiu
+claude,2,Craiova,10-29
+claude,2,Galați,0-9
+claude,2,Hunedoara,0-9
+claude,2,Lugoj,0-9
+claude,2,Ploiești,nu stiu
+claude,2,Reșița,10-29
+claude,2,Sibiu,30+
+claude,2,Turda,0-9
+claude,2,Târgoviște,nu stiu
+claude,2,Târgu-Mureș,0-9

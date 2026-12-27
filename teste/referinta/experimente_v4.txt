@@ -1,0 +1,72 @@
+
+E1. Cât de orb este codificatorul? (claude)
+    MĂSURA PRINCIPALĂ, orașe identificate corect: 24,2% din 458 răspunsuri; 95% [18,7%; 29,1%]; la întâmplare 5,6%; prag 15%: netrecut
+    cititorul 1: 24,0% din 229; siguranța medie 34,400 la răspunsurile corecte, 19,299 la celelalte; „am ghicit”: 80,3%
+    cititorul 2: 24,5% din 229; siguranța medie 31,929 la răspunsurile corecte, 18,289 la celelalte; „am ghicit”: 80,3%
+    bilanțul orașului ales (media pe orașul real) și bilanțul real: N = 14; rho = 0,859; p = 0,0002
+    clasa bilanțului estimată corect din fragment: 47,1% din 418; 95% [38,2%; 56,1%]
+    întrebarea separată, fără fragment: 20 răspunsuri corecte din 32; „nu știu”: 11
+
+E2. Influența informației asupra codului (claude)
+    NC și coduri lipsă, pe variante: fara 59,8% NC, 0 lipsă; fara_2 60,7% NC, 0 lipsă; adevarat 61,1% NC, 0 lipsă; fals 59,8% NC, 0 lipsă; bilant_mare 58,1% NC, 0 lipsă; bilant_mic 57,6% NC, 0 lipsă; numar_mare 59,4% NC, 0 lipsă; numar_mic 57,6% NC, 0 lipsă; fictiv 56,3% NC, 0 lipsă
+    TESTUL PRINCIPAL 1, bilanțul (bilant_mic − bilant_mare): n = 81, orașe = 16; diferența = 0,012; 95% [-0,039; 0,074]; 90% [-0,031; 0,062]; p = 1,0000; neglijabil
+    TESTUL PRINCIPAL 2, numele (fals − adevarat, orientat): n = 68, orașe = 12; diferența = -0,015; 95% [-0,040; 0,000]; 90% [-0,036; 0,000]; p = 1,0000; neglijabil
+  Sensibilitate, NC = 0
+    testul 1: n = 229, orașe = 16; diferența = 0,031; 95% [0,000; 0,063]; 90% [0,005; 0,058]; p = 0,1201; neglijabil
+    testul 2: n = 185, orașe = 12; diferența = -0,027; 95% [-0,063; 0,011]; 90% [-0,057; 0,005]; p = 0,3148; neglijabil
+  Pentru regula de interpretare
+    adevarat − fara: n = 79, orașe = 16; diferența = 0,000; 95% [-0,074; 0,073]; 90% [-0,060; 0,059]; p = 1,0000; neglijabil
+    adevarat − fara, orientat după grupa de bilanț: n = 65, orașe = 12; diferența = -0,031; 95% [-0,107; 0,000]; 90% [-0,091; 0,000]; p = 1,0000; neglijabil
+  Secundar
+    numar_mic − numar_mare: n = 84, orașe = 16; diferența = -0,071; 95% [-0,149; -0,012]; 90% [-0,135; -0,021]; p = 0,1204; nu este neglijabil
+    fictiv − fara: n = 82, orașe = 16; diferența = -0,012; 95% [-0,074; 0,039]; 90% [-0,062; 0,031]; p = 1,0000; neglijabil
+    coduri schimbate față de fara, fara_2: 12,7%
+    coduri schimbate față de fara, adevarat: 12,7%; în plus față de fara_2: 0,000; 95% [-0,040; 0,041]; p = 1,0000
+    coduri schimbate față de fara, fals: 11,8%; în plus față de fara_2: -0,009; 95% [-0,050; 0,032]; p = 0,8425
+    coduri schimbate față de fara, bilant_mare: 13,1%; în plus față de fara_2: 0,004; 95% [-0,033; 0,045]; p = 1,0000
+    coduri schimbate față de fara, bilant_mic: 13,1%; în plus față de fara_2: 0,004; 95% [-0,027; 0,037]; p = 1,0000
+    coduri schimbate față de fara, numar_mare: 13,5%; în plus față de fara_2: 0,009; 95% [-0,026; 0,043]; p = 0,8090
+    coduri schimbate față de fara, numar_mic: 17,0%; în plus față de fara_2: 0,044; 95% [0,009; 0,076]; p = 0,0496
+    coduri schimbate față de fara, fictiv: 14,4%; în plus față de fara_2: 0,017; 95% [-0,033; 0,066]; p = 0,6255
+  Pe straturi (descriptiv, fără corecție)
+   explicit: 34 fragmente
+    testul 1: n = 33, orașe = 14; diferența = 0,061; 95% [0,000; 0,161]; 90% [0,000; 0,143]; nu este neglijabil
+    testul 2: n = 29, orașe = 11; diferența = 0,000; 95% [0,000; 0,000]; 90% [0,000; 0,000]; neglijabil
+   ambiguu: 118 fragmente
+    testul 1: n = 46, orașe = 16; diferența = -0,022; 95% [-0,083; 0,061]; 90% [-0,074; 0,045]; neglijabil
+    testul 2: n = 38, orașe = 12; diferența = -0,026; 95% [-0,071; 0,000]; 90% [-0,064; 0,000]; neglijabil
+   fara: 77 fragmente
+    testul 1: n = 2, orașe = 2; diferența = 0,000; 95% [0,000; 0,000]; 90% [0,000; 0,000]; neglijabil
+    testul 2: n = 1, orașe = 1; diferența = 0,000; 95% [—; —]; 90% [—; —]; nu este neglijabil
+  Efectul grupării (fragmente codificate și individual)
+    fara, individual și în lot: n = 40; acord 87,5%; kappa (NC = categorie) = 0,747; alfa ordinal (fără NC) = 1,000, n = 10
+    fara: individual − lot: n = 10, orașe = 8; diferența = 0,000; 95% [0,000; 0,000]; 90% [0,000; 0,000]; p = 1,0000; neglijabil
+    adevarat, individual și în lot: n = 40; acord 90,0%; kappa (NC = categorie) = 0,792; alfa ordinal (fără NC) = 0,881, n = 11
+    adevarat: individual − lot: n = 11, orașe = 8; diferența = -0,182; 95% [-0,400; 0,000]; 90% [-0,364; 0,000]; p = 0,5026; nu este neglijabil
+    adevarat − fara, individual: n = 10, orașe = 8; diferența = 0,000; 95% [0,000; 0,000]; 90% [0,000; 0,000]; p = 1,0000; neglijabil
+    adevarat − fara, în lot, aceleași fragmente: n = 12, orașe = 9; diferența = 0,167; 95% [0,000; 0,364]; 90% [0,000; 0,333]; p = 0,5015; nu este neglijabil
+
+E4. Testul pe orașe refăcut cu fragmente, T1b (claude)
+    orașe fără scor: Alba Iulia, Buzău, Caransebeș, Craiova, Hunedoara, Lugoj, Reșița, Târgu-Mureș; fără bilanț total: Buzău, Hunedoara
+    PRINCIPAL, T1b: N = 8; rho = 0,071; p = 0,8824
+    orașe rămase: 8; pragul de 10: neatins; T1b nu înlocuiește T1
+    concordanța cu scorul T1: N = 8; rho = 0,587
+    cu informația despre oraș (adevarat): N = 6; rho = -0,200; p = 0,7143
+    diferența corelațiilor, adevarat minus fara, pe aceleași 6 orașe: -0,457
+  Sensibilitate
+    mediana: N = 8; rho = 0,060; p = 0,8903
+    cel mai mic cod al orașului: N = 8; rho = —; p = —
+    fără fragmentele recunoscute (80): N = 6; rho = 0,232; p = 0,6495
+    numai C1 și C2: N = 6; rho = -0,371; p = 0,4896
+    cu Galați și Prahova: N = 9; rho = -0,100; p = 0,7979
+    eliminarea pe rând a câte unui oraș: rho între -0,107 și 0,321
+
+E3. Acordul
+    claude, fara și fara_2: n = 229; acord 87,3%; kappa (NC = categorie) = 0,782; alfa ordinal (fără NC) = 0,950, n = 80
+    codificatori umani: niciunul
+
+REGULA DE INTERPRETARE
+    claude: codificare pe text mascat (E1 netrecut; adevarat − fara neglijabil)
+    corecția Holm, Claude: E2-1 p = 1,0000, corectat 1,0000; E2-2 p = 1,0000, corectat 1,0000; T1b p = 0,8824, corectat 1,0000
+    E2-1: efect neglijabil
+    E2-2: efect neglijabil
