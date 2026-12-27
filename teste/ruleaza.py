@@ -187,6 +187,11 @@ def _():
 @test('Textul site-ului este cel din lucrare')
 def _():
     P,D,S=suprafete.suprafete(); n,e=suprafete.text_vechi(P,S,suprafete.admise()[0],D); return ([f'{len(e)} din {n} fraze ale site-ului diferă de lucrare:'] if e else [])+e
+@test('Cifrele controlului de citate din capitolul 3 sunt cele calculate','publicare')
+def _():
+    o=IES['audit_citate.py'].stdout; R3=lambda n:[int(x) for x in re.search(rf'(?m)^{n} +([\d ]+)$',o)[1].split()]
+    l,w,t=R3('lucrare'),R3('pagini HTML'),R3('total'); s=lambda x:f'{x:,}'.replace(',','.')
+    return [f'capitolul 3 nu conține „{f}”' for f in (f'{s(t[0])} de ocurențe ({s(l[0])} în lucrare și {s(w[0])} pe site), {s(t[1]+t[2])} reproduc surse',f'Celelalte {s(t[3])} sunt titluri') if f not in CORP]
 @test('PDF-ul conține textul actual al lucrării','publicare')
 def _():
     f=list((R/'working-paper').glob('*.pdf'))

@@ -170,7 +170,8 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `bucuresti.html` | Studiul de caz București și Ilfov (capitolul 11) |
 | `pilon2.html` | Partea a II-a, Ipotezele IV–VI: intervenția sovietică, bilanțuri și anchete, termenul „terorist” (capitolele 14–16) |
 | `pilon3.html` | Partea a III-a, Ipotezele VII–X: filiația textelor, mențiunile nominale, cronologia primelor focuri și muniția (capitolele 12, 13, 17 și 18) |
-| `metodologie.html` | Metodologia (capitolele 3–6) și tabelul interactiv al celor 42 de unități teritoriale |
+| `metodologie.html` | Metodologia (capitolele 2–6) și tabelul interactiv al celor 42 de unități teritoriale |
+| `ghid.html` | Ghidul pentru istorici, juriști și jurnaliști (capitolul 19) |
 | `anexe.html` | Abrevieri, surse, bibliografie și erată (Anexele B–D) |
 | `assets/` | Stilurile și scripturile comune ale site-ului |
 | `working-paper/` | Lucrarea v3.9.2, în Markdown și PDF |

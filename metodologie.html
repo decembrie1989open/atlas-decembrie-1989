@@ -4,10 +4,10 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Metodologie și date pe județe · Working Paper v3.9.2</title>
-<meta name="description" content="Capitolele 3–6: corpusul de 43 de surse și sursele complementare, setul de date județean, limitele auditului automat, testele prin permutare și corecția Holm–Bonferroni, folosirea inteligenței artificiale și tabelul interactiv al celor 42 de unități teritoriale."/>
+<meta name="description" content="Capitolele 2–6: literatura metodei, corpusul de 43 de surse și sursele complementare, setul de date județean, limitele auditului automat, testele prin permutare și corecția Holm–Bonferroni, folosirea inteligenței artificiale și tabelul interactiv al celor 42 de unități teritoriale."/>
 <meta name="author" content="Decembrie 1989 · Open Data"/>
 <meta property="og:title" content="Metodologie și date pe județe · Working Paper v3.9.2"/>
-<meta property="og:description" content="Capitolele 3–6: corpusul de 43 de surse și sursele complementare, setul de date județean, limitele auditului automat, testele prin permutare și corecția Holm–Bonferroni, folosirea inteligenței artificiale și tabelul interactiv al celor 42 de unități teritoriale."/>
+<meta property="og:description" content="Capitolele 2–6: literatura metodei, corpusul de 43 de surse și sursele complementare, setul de date județean, limitele auditului automat, testele prin permutare și corecția Holm–Bonferroni, folosirea inteligenței artificiale și tabelul interactiv al celor 42 de unități teritoriale."/>
 <meta property="og:image" content="https://decembrie1989open.github.io/atlas-decembrie-1989/figuri/fig5_metodologie_pipeline.png"/>
 <meta property="og:type" content="article"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -42,6 +42,7 @@
       <a href="pilon2.html" class="p2-nav">Partea a II-a · Explicații</a>
       <a href="pilon3.html" class="p3-nav">Partea a III-a · Documente</a>
       <a href="metodologie.html" class="active ox-nav" aria-current="page">Metodologie</a>
+      <a href="ghid.html" class="ox-nav">Ghid</a>
       <a href="anexe.html" class="ox-nav">Abrevieri, surse, erată</a>
       <a class="nav-cta" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -54,12 +55,13 @@
 <main id="main">
 <header class="page-hero ox">
   <div class="page-hero-inner">
-    <div class="breadcrumb"><a href="index.html">Atlas Decembrie 1989</a><span>/</span><span>Capitolele 3–6</span></div>
+    <div class="breadcrumb"><a href="index.html">Atlas Decembrie 1989</a><span>/</span><span>Capitolele 2–6</span></div>
     <h1 class="serif">Metodologie</h1>
     <p class="page-lead">
       Pagina prezintă corpusul de <strong>43 de surse</strong> (1.400.902 cuvinte) și sursele complementare, setul de date județean, limitele verificării automate a citatelor, testele statistice și modul în care a fost folosită inteligența artificială, urmate de tabelul interactiv al celor 42 de unități teritoriale.
     </p>
     <div class="jump-pills">
+      <a class="jump-pill" href="#literatura-metodei">Literatura</a>
       <a class="jump-pill" href="#corpus">Corpusul</a>
       <a class="jump-pill" href="#audit">Verificarea citatelor</a>
       <a class="jump-pill" href="#procedee">Procedeele de calcul</a>
@@ -73,6 +75,68 @@
 </header>
 
 <span id="intrebarea" data-moved="index.html#intrebarea"></span>
+<section id="literatura-metodei" class="band">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Capitolul 2</div>
+      <h2 class="serif"><!-- lucrare: 2 | titlu -->Literatura metodei<!-- /lucrare --></h2>
+    </div>
+  </div>
+  <p class="band-lead"><!-- lucrare: 2 | intro | inline -->
+Capitolul prezintă lucrările pe care se sprijină procedeele din partea I și arată ce preia studiul din ele. Literatura istorică este discutată în capitolul 7. Căutarea a cuprins publicații în limba engleză, accesibile liber, iar fiecare afirmație a fost verificată în textul citat. Zece dintre cele treisprezece studii despre modelele de limbaj sunt citate după preprinturi, deci este posibil să nu fi trecut printr-o evaluare de specialitate.
+<!-- /lucrare --></p>
+  <div class="cards-2" style="margin-bottom:22px;">
+    <div class="m-card"><!-- lucrare: 2 | sectiune: Compararea automată a textelor -->
+<h3>Compararea automată a textelor</h3>
+<p>Detectarea pasajelor reluate dintr-un text în altul este un domeniu constituit al prelucrării limbajului. David A. Smith și colaboratorii (2014) caută secvențe scurte de cuvinte comune, apoi aliniază textele în jurul lor. Procedeul este aplicat ziarelor americane din secolul al XIX-lea și proiectelor de lege din Congresul Statelor Unite. Autorii nu au dispus la început de un set de referință adnotat, astfel încât proporția pasajelor nedetectate este greu de estimat. Aceeași limită există aici, la care se adaugă erorile de recunoaștere optică din volumele SRI.</p>
+<p>Studiul folosește o variantă mai simplă, cu secvențe de șapte cuvinte și pasaje de cel puțin 12 cuvinte, pe care oricine o poate reface exact (<a href="pilon3.html#ipoteza-7">capitolul 12</a>). Rezultatul este o valoare minimă a textului comun. Contribuția privește etapa următoare, pe care detectarea automată nu o acoperă: pasajele sunt clasificate după atribuire, iar textul comun primește, potrivit regulii din critica de text, valoarea unei singure mărturii.</p>
+<!-- /lucrare --></div>
+    <div class="m-card"><!-- lucrare: 2 | sectiune: Modelul de limbaj drept codificator -->
+<h3>Modelul de limbaj drept codificator</h3>
+<p>Nicholas Pangakis, Samuel Wolken și Neil Fasching (2023) au refăcut cu GPT-4 27 de sarcini de adnotare din studii de științe sociale. Mediana măsurii F1, care combină precizia și gradul de acoperire, a fost de 0,707, dar în nouă sarcini cel puțin una dintre cele două componente a coborât sub 0,5. Autorii conchid că fiecare utilizare trebuie validată prin comparație cu etichete stabilite de oameni. Hao Lin și Yongjun Zhang (2025) constată că performanța scade odată cu creșterea complexității sarcinii și recomandă două eșantioane separate, de câte 100–200 de cazuri, unul pentru ajustarea instrucțiunilor și altul pentru evaluare.</p>
+<p>În acord cu această constatare, un codificator examinează o singură condiție la un moment dat (<a href="#codificare">capitolul 5</a>). Validarea pe etichete umane nu a fost însă făcută, iar lipsa ei este limita principală a părții I. Experimentele măsoară stabilitatea codurilor și sensibilitatea lor la informații străine de text, nu exactitatea.</p>
+<p>Acordul dintre codificatori nu poate înlocui validarea. Alex Liu și colaboratorii (2026) au găsit între oameni și modele un acord mai mic (0,30, indicele Jaccard) decât între oameni (0,52). Un evaluator care nu cunoștea proveniența codurilor le-a preferat totuși aproape în aceeași măsură: în 51,5% din cazuri pe cele umane, în 48,5% pe cele automate. Un acord scăzut nu dovedește deci că modelul greșește, iar unul ridicat nu dovedește că are dreptate, deoarece doi codificatori pot omite constant același lucru.</p>
+<!-- /lucrare --></div>
+    <div class="m-card"><!-- lucrare: 2 | sectiune: De la coduri la concluzii statistice -->
+<h3>De la coduri la concluzii statistice</h3>
+<p>O eroare de codificare se poate transmite concluziei. Joachim Baumann și colaboratorii (2025) au verificat 2.361 de ipoteze pe coduri produse de 18 modele. Chiar și cu cele mai performante, concluzia a fost greșită în circa 31% din cazuri, iar rezultatele apropiate de pragul de semnificație au fost deosebit de nesigure. Naoki Egami și colaboratorii (2023) arată, într-un exemplu simulat, că la o exactitate a etichetelor de 90% un interval de încredere de 95% poate cuprinde valoarea adevărată numai în 40% din cazuri. Ei propun o corecție care folosește un eșantion codificat de experți, extras cu o probabilitate cunoscută.</p>
+<p>Studiul aplică prima consecință a acestor rezultate: testul, pragurile și variantele de control au fost fixate înaintea codificării, iar ieșirea completă a calculelor se află în directorul <code>teste/referinta/</code>. Corecția nu a putut fi aplicată, deoarece nu există un eșantion codificat de oameni. Rezultatul testului T1, obținut pe numai 12 orașe, rămâne exploratoriu, deși valoarea <code>p</code> se află sub prag (<a href="pilon1.html#ipoteza-1">capitolul 9</a>).</p>
+<!-- /lucrare --></div>
+    <div class="m-card"><!-- lucrare: 2 | sectiune: Cunoașterea prealabilă a deznodământului -->
+<h3>Cunoașterea prealabilă a deznodământului</h3>
+<p>Un model antrenat pe texte despre un eveniment poate ști cum s-a încheiat acesta. Problema a fost studiată mai ales în finanțe, unde modelul care evaluează o știre veche poate cunoaște evoluția ulterioară a prețului. Joseph Engelberg și colaboratorii (2026) elimină numele și indiciile, cer altei instanțe să ghicească firma și repetă operația până când ghicirea eșuează. Rata de identificare scade de la 11,3% la 0,11%, nivel care nu se deosebește de întâmplare. Ke Wu și colaboratorii (2026) arată că eliminarea automată a numelor nu este suficientă, firma fiind încă recunoscută în 66,88% din cazuri. Mascarea poate înlătura și informații necesare interpretării, astfel încât o performanță mai slabă după mascare nu dovedește că influența cunoașterii prealabile a dispărut.</p>
+<p>Alte două studii separă ceea ce știe modelul de ceea ce face cu această cunoaștere. Zhenyu Gao, Wenxi Jiang și Yutong Yan (2026) îl întreabă ce s-a întâmplat, fără să îi dea textul. Haozhe Jia (2026) păstrează aceleași date economice și schimbă numai data care le este atribuită. Recunoașterea și influența se dovedesc distincte: efectul cel mai mare al unei date false apare la un model care recunoaște perioada în numai 20% din cazuri.</p>
+<p>Experimentele E1 și E2 urmează această distincție: primul măsoară recunoașterea orașului, al doilea, influența informației asupra codului. Rezultatul este inversul celui semnalat de Jia: orașul este recunoscut mai des decât permite pragul, dar informația adăugată nu modifică sistematic codurile. Procedeul lui Engelberg nu a fost preluat integral, deoarece cuprinde și reformularea textului, care ar fi modificat o sursă istorică.</p>
+<!-- /lucrare --></div>
+    <div class="m-card"><!-- lucrare: 2 | sectiune: Influența unei informații străine de text -->
+<h3>Influența unei informații străine de text</h3>
+<p>Sebastian Vallejo Vera și Hunter Driggers (2025) atribuie aceleași declarații unor partide diferite. Eticheta partidului austriac de extremă dreapta FPÖ crește cu 17,2 puncte procentuale probabilitatea unui cod negativ, iar efectul apare, spre deosebire de codificatorii umani, și la partidele de centru. Ante Kapetanovic și colaboratorii (2026) adaugă un scor anterior mic, fără legătură cu calitatea textului, și constată că șapte din opt modele își coboară evaluarea. Massi-Nissa Abboud și colaboratorii (2026), care studiază conflictele internaționale, folosesc drept control țări fictive și arată că înlocuirea numelor nu ajunge: unul dintre modele identifică ambele țări la 45% dintre perechile aflate în conflict activ, față de 10% după mascarea completă.</p>
+<p>Wenchang Wang și Yue Song (2026) precizează când apare riscul. Modelele urmează textul atunci când acesta le contrazice cunoștințele, dar unul dintre cele trei modele testate completează din memorie atunci când textul nu spune nimic. Etichetele astfel obținute sunt de regulă adevărate, deci o verificare a faptelor nu le poate depista.</p>
+<p>Din aceste studii au fost preluate controalele adăugate experimentului E2: localitatea inexistentă, numărul fără legătură cu tema, repetarea variantei fără informație și gruparea fragmentelor după cât de explicit descriu condiția.</p>
+<!-- /lucrare --></div>
+    <div class="m-card"><!-- lucrare: 2 | sectiune: Orbirea codificatorilor umani -->
+<h3>Orbirea codificatorilor umani</h3>
+<p>Luke Holman și colaboratorii (2015) compară 83 de perechi de studii biologice asemănătoare. În 63% dintre ele, efectul este mai mare în studiul realizat fără orbire, iar meta-analiza estimează diferența la circa 27%. Orbirea privește, în definiția lor, și scopul studiului, și rezultatul așteptat. Nici codificatorilor automați nu li s-a comunicat ipoteza (<a href="#codificare">capitolul 5</a>); aceeași regulă s-ar aplica unor codificatori umani.</p>
+<!-- /lucrare --></div>
+  </div>
+  <div class="m-card" style="margin-bottom:14px;"><!-- lucrare: 2 | sectiune: Ce preia și ce adaugă studiul | p=1 -->
+<h3>Ce preia și ce adaugă studiul</h3>
+<p>Schemele experimentelor E1 și E2 existau înaintea acestui studiu și nu sunt prezentate drept noi. Tabelul separă ceea ce este preluat de ceea ce este adăugat.</p>
+<!-- /lucrare --></div>
+  <!-- lucrare: 2 | tabel 1 -->
+<div class="table-card"><div class="table-scroll full" tabindex="0" role="region" aria-label="Ce preia și ce adaugă studiul"><table class="data-grid">
+<thead><tr><th scope="col" style="cursor:default;">Procedeul</th><th scope="col" style="cursor:default;">Lucrări anterioare</th><th scope="col" style="cursor:default;">Ce adaugă studiul</th><th scope="col" style="cursor:default;">Limita</th></tr></thead>
+<tbody>
+<tr><th scope="row">Compararea textelor (<a href="pilon3.html#ipoteza-7">capitolul 12</a>)</th><td>Smith et al. 2014</td><td>Clasificarea pasajelor după atribuire; textul comun, socotit o singură mărturie</td><td>Parafrazele nu sunt detectate</td></tr>
+<tr><th scope="row">Recunoașterea textului mascat (E1)</th><td>Engelberg et al. 2026; Wu et al. 2026; Abboud et al. 2026</td><td>Un prag fixat înainte, de care depinde numele procedurii; corelația dintre bilanțul orașului ales și cel real</td><td>Recunoașterea este măsurată, nu înlăturată</td></tr>
+<tr><th scope="row">Varierea informației date modelului (E2)</th><td>Jia 2026; Vallejo Vera și Driggers 2025; Kapetanovic et al. 2026</td><td>Un bilanț dat fără numele orașului, pentru ca efectul lui să fie separat de cel al numelui</td><td>Cunoștințele pe care modelul le are deja nu sunt modificate</td></tr>
+<tr><th scope="row">Acordul (E3)</th><td>Pangakis et al. 2023; Liu et al. 2026</td><td>Nimic; măsuri uzuale</td><td>Fără codificatori umani</td></tr>
+<tr><th scope="row">Legătura cu un test statistic (E4)</th><td>Baumann et al. 2025; Egami et al. 2023</td><td>Un test deja raportat, refăcut pe fragmente</td><td>Opt orașe, sub minimul de zece</td></tr>
+</tbody></table></div></div>
+<!-- /lucrare -->
+  <div class="m-card" style="margin-top:18px;"><!-- lucrare: 2 | sectiune: Ce preia și ce adaugă studiul | fara-titlu p=2 --><p>În căutarea făcută nu au fost găsite un studiu în care bilanțul să fie separat de identitatea locului și nici un studiu de acest fel pe izvoare istorice în limba română. Căutarea nu a fost exhaustivă, astfel încât absența nu dovedește noutatea.</p><!-- /lucrare --></div>
+</section>
+
 <section id="corpus" class="band alt">
   <div class="band-header">
     <div>
@@ -508,6 +572,7 @@ Rularea necesită Python 3 și descărcarea repository-ului; comanda pentru prim
       <a href="pilon2.html">Partea a II-a · Explicații</a> &nbsp;·&nbsp;
       <a href="pilon3.html">Partea a III-a · Documente</a> &nbsp;·&nbsp;
       <a href="metodologie.html">Metodologie</a> &nbsp;·&nbsp;
+      <a href="ghid.html">Ghid</a> &nbsp;·&nbsp;
       <a href="anexe.html">Abrevieri, surse, erată</a> &nbsp;·&nbsp;
       <a href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">PDF v3.9.2 (79 p.)</a> &nbsp;·&nbsp;
       <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank" rel="noopener">Zenodo DOI</a>

@@ -16,9 +16,9 @@ from collections import Counter
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent)); sys.dont_write_bytecode=True
 import legaturi
-R=legaturi.R; PAGINI=('index.html','metodologie.html','pilon1.html','bucuresti.html','pilon2.html','pilon3.html','anexe.html')
+R=legaturi.R; PAGINI=('index.html','metodologie.html','ghid.html','pilon1.html','bucuresti.html','pilon2.html','pilon3.html','anexe.html')
 # Adresa fiecărui capitol și a fiecărei anexe. Adresele publicate nu se schimbă, chiar dacă numărul capitolului se schimbă.
-TINTE={'1':'index.html#ipoteze','3':'metodologie.html#corpus','4':'metodologie.html#procedee','5':'metodologie.html#codificare','6':'metodologie.html#reproducere','7':'index.html#literatura','8':'pilon1.html#ipoteza-2',
+TINTE={'1':'index.html#ipoteze','2':'metodologie.html#literatura-metodei','19':'ghid.html#ghid','3':'metodologie.html#corpus','4':'metodologie.html#procedee','5':'metodologie.html#codificare','6':'metodologie.html#reproducere','7':'index.html#literatura','8':'pilon1.html#ipoteza-2',
  '9':'pilon1.html#ipoteza-1','10':'pilon1.html#ipoteza-3','11':'bucuresti.html#focare','12':'pilon3.html#ipoteza-7','13':'pilon3.html#ipoteza-8','14':'pilon2.html#ipoteza-6','15':'pilon2.html#ipoteza-5','16':'pilon2.html#ipoteza-4',
  '17':'pilon3.html#ipoteza-9','18':'pilon3.html#ipoteza-10','20':'index.html#concluzii','B':'anexe.html#anexa-b','C':'anexe.html#anexa-c','D':'anexe.html#anexa-d'}
 IPOTEZE={'I':'9','II':'8','III':'10','IV':'16','V':'15','VI':'14','VII':'12','VIII':'13','IX':'17','X':'18'}
@@ -82,7 +82,7 @@ def tabel(b,titlu):
         return '<tr>'+''.join((f'<th scope="row">{linie(x)}</th>' if k==0 and b.cap in RAND_TH else f'<td{" class=%snum%s"%(chr(34),chr(34)) if num[k] else ""}>{linie(x)}</td>') for k,x in enumerate(c))+'</tr>'
     return (f'<div class="table-card"><div class="table-scroll full" tabindex="0" role="region" aria-label="{html.escape(titlu)}"><table class="data-grid">\n<thead><tr>'
       +''.join(f'<th scope="col"{" class=%snum%s"%(chr(34),chr(34)) if n else ""} style="cursor:default;">{linie(x)}</th>' for x,n in zip(a,num))+'</tr></thead>\n<tbody>\n'+'\n'.join(map(rand,b.src[2:]))+'\n</tbody></table></div></div>')
-RAND_TH={'1','4','7','20','B'}
+RAND_TH={'1','2','4','7','19','20','B'}
 fara_hip=lambda t:re.sub(r'\s*\((?:`HIP-\d+`(?: \+ )?)+\)$','',t)
 def caseta(P):
     o=[]
