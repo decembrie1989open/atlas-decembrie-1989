@@ -57,6 +57,10 @@ Motivele pentru care aceste surse nu sunt redistribuite sunt expuse în `texte/R
 
 Documentele de mai jos sunt citate prin link în lucrare și în fișe. Nu fac parte din cele 43 de surse și nu intră în numărul de cuvinte sau în testele principale. Volumul I integral al rechizitoriului din 2019 servește măsurătorilor Ipotezelor VII și VIII, sinteza din 1992, unei comparații textuale, iar recensământul, controlului suplimentar al Ipotezei II. Accesul la o parte dintre ele este indirect: ordonanța din 2010 este cunoscută printr-o transcriere, iar documentele militare și piesele din dosar, prin scanări publicate pe bloguri care susțin existența teroriștilor și ale căror selecții pot reflecta această poziție. Adresele au fost accesate la 26 decembrie 2026.
 
+### Documente oficiale
+
+Emise de instituții ale statului; copia folosită poate fi publicată pe un blog sau în presă.
+
 | Formă de citare | Document | Acces |
 |---|---|---|
 | `OFF-2019-I, p. N` | Secția Parchetelor Militare, rechizitoriul din 5 aprilie 2019, dosar nr. 11/P/2014, volumul I integral, 501 p., difuzat ulterior de presă; pagina este cea a fișierului PDF; nu este redistribuit, deoarece conține date personale | [PDF, *Luju*](https://luju.ro/static/files/2021/martie/26/rechizitoriu_Revolutia_1989.pdf) |
@@ -70,10 +74,17 @@ Documentele de mai jos sunt citate prin link în lucrare și în fișe. Nu fac p
 | `Dosar, CC, vol. 62` | Regimentul 70 Geniu Aviație, jurnalul acțiunilor de luptă, `1991` | [scanări](https://rolandothomassonphd.blog/2021/12/18/dosarul-revolutiei-the-past-is-coming-8-m-ap-n-c-av-m-aprilie-1991-jurnalul-actiunilor-de-lupta-in-urma-acestor-acituni-victimele-gruparilor-teroriste-s-au-ridicat-la-27-morti-astfel-p/) |
 | `Dosar, vol. 105, p. 97` | Școala militară din Brașov, raport nedatat | [scanări](https://rolandothomassonphd.blog/2023/02/05/dosarul-revolutiei-the-past-is-coming-116-baloane-si-diversiunea-radioelectronica-tirgoviste-braila-si-brasov/) |
 | `Dosar, Documente, vol. X, p. 458` | Sinteză privind dezinformarea și bruiajul, `22 decembrie 1989 – 21 ianuarie 1990` | [extras](https://rolandothomassonphd.blog/2023/02/13/dosarul-revolutiei-the-past-is-coming-120-sinteza-privind-actiunile-de-dezinformare-si-bruiaj-radioelectronic-executate-in-perioada-22-12-1989-21-01-1990-asupra-unitatilor-de-aparare-antiaeriana/) |
-| Thomasson 2020 | Comentariu la rechizitoriul din 2019, despre pasajele preluate din *Sinteză* | [blog](https://rolandothomassonphd.blog/2020/10/01/how-the-securitate-won-the-war-for-the-history-of-december-1989-a-detailed-sourced-analysis-of-the-spm-rechizitoriu-in-the-dosarul-revolutiei-of-5-april-2019-i/) |
 | `ORD-2015, p. N` | Secția Parchetelor Militare, ordonanța de clasare din 14 octombrie 2015, dosar nr. 11/P/2014, infirmată la 5 aprilie 2016 | [PDF, Ministerul Public](https://mpublic.ro/old/presa/2015/ordonanta_clasare_14_10_2015.pdf) |
 | `SINT-1992, p. N` | Parchetele Militare, „Sinteza principalelor constatări efectuate din analiza actelor și lucrărilor de urmărire penală, astfel cum au rezultat din dosarele Revoluției”, 51 p., dată olografă citită ca 9 decembrie 1992, anul fiind corectat pe document; exemplar fără antet și fără cotă de arhivă | [facsimil, *Luju*](https://www.luju.ro/static/files/2019/decembrie/22/Raport_Parchet_Militar_-_crime_Revolutie_-_1992_Luju.pdf) |
-| `Bălan 2011, p. N` | Romeo Bălan, *Victimele Revoluției. Timișoara – 1989*; autorul a instrumentat, ca procuror militar, cauze privind evenimentele | [PDF, editura Memorialul Revoluției](https://www.editura-memorialulrevolutiei1989.ro/wp-content/uploads/2016/05/Victimele-Revolutiei.pdf) |
 | `MI-1991` | Ministerul de Interne, extras din situația nr. 80755 din 1 aprilie 1991, anexa nr. 4, traficul de frontieră din 22–30 decembrie 1989 | [facsimil](https://evz.ro/wp-content/uploads/2021/12/3-1-scaled.jpg), [articol, *Evenimentul zilei*](https://evz.ro/prezenta-strainilor-pe-teritoriul-romaniei-in-timpul-evenimentelor-din-decembrie-1989-documente.html) |
 | `STEN-1989` | Stenograma teleconferinței din 20 decembrie 1989, refăcută la 4 ianuarie 1990; ANIC, fond CC al PCR, Secția Cancelarie, dosar 338/1989, f. 9–35 (pentru ansamblul stenogramelor publicate) | [*Revista 22*](https://revista22.ro/dosar/20-de-ani-de-la-revolu355ie-ceau351escu-decembrie-1989) |
 | `INS-1992` | Recensământul populației și locuințelor din 7 ianuarie 1992, vol. I, tabelul 1, populația municipiilor și orașelor pe județe | [Institutul Național de Statistică](https://www.recensamantromania.ro/wp-content/uploads/2021/11/vol1_t1.xls) |
+
+### Surse neoficiale
+
+Lucrări de autor și comentarii. Articolele de presă sunt enumerate în bibliografia lucrării, la punctul I.4.
+
+| Formă de citare | Document | Acces |
+|---|---|---|
+| `Bălan 2011, p. N` | Romeo Bălan, *Victimele Revoluției. Timișoara – 1989*, lucrare de autor; acesta a instrumentat, ca procuror militar, cauze privind evenimentele | [PDF, editura Memorialul Revoluției](https://www.editura-memorialulrevolutiei1989.ro/wp-content/uploads/2016/05/Victimele-Revolutiei.pdf) |
+| Thomasson 2020 | Comentariu la rechizitoriul din 2019, despre pasajele preluate din *Sinteză* | [blog](https://rolandothomassonphd.blog/2020/10/01/how-the-securitate-won-the-war-for-the-history-of-december-1989-a-detailed-sourced-analysis-of-the-spm-rechizitoriu-in-the-dosarul-revolutiei-of-5-april-2019-i/) |

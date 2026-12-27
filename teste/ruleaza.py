@@ -262,6 +262,28 @@ def _():
     if EXT: return []   # se poate număra numai fără texte_externe/, cum rulează testele pe GitHub
     n=[int(x) for x in re.search(r'(?m)^total +([\d ]+)$',IES['audit_citate.py'].stdout)[1].split()][4]
     return [] if f'pentru {n} dintre acestea este nevoie de texte neincluse' in CORP else [f'capitolul 3 nu indică {n} de citate care cer texte neincluse']
+@test('Sursele complementare sunt separate în oficiale și neoficiale, la fel peste tot')
+def _():
+    e=[]; O='Documente oficiale'; N='Surse neoficiale'
+    def liste(t,unde):
+        """Codurile din fiecare tabel, după titlul care îl precedă."""
+        o={O:[],N:[]}; k=None
+        for l in t.splitlines():
+            m=re.match(r'(?:### |\*\*)('+O+'|'+N+r')\b',l); k=m[1] if m else k
+            if l.startswith('| ') and not l.startswith('| Formă'): o[k].append(re.sub(r'[`*]','',l.split('|')[1]).strip()) if k else e.append(f'{unde}: rând fără categorie: {l[:60]}')
+        return o
+    c=T[T.rindex('### Surse complementare'):]; L=liste(c[:c.index('### Bibliografie')],'Anexa C')
+    a=(R/'date/ATRIBUIRE_SI_SURSE.md').read_text(encoding='utf8'); a=re.split(r'\n## ',a[a.index('## Surse complementare')+3:])[0]; A=liste(a,'ATRIBUIRE')
+    e+=[f'{k}: Anexa C și ATRIBUIRE diferă: {sorted(set(L[k])^set(A[k]))}' for k in L if sorted(L[k])!=sorted(A[k])]+[f'{k}: listă goală' for k in L if not L[k]]
+    s=(R/'anexe.html').read_text(encoding='utf8'); s=re.findall(r'(?s)<table.*?</table>',s[s.index('id="surse-complementare"'):])[:2]
+    S=[[re.sub(r'<[^>]+>','',x).strip() for x in re.findall(r'<tr><td>(.*?)</td>',x)] for x in s]
+    if S!=[L[O],L[N]]: e.append('anexe.html: cele două tabele nu sunt cele din Anexa C')
+    # capitolul 3 spune că nicio probă principală și niciun verdict nu se sprijină pe o sursă neoficială
+    cap1=T[T.index('\n## 1. '):T.index('\n## 2. ')]; casete='\n'.join(l for l in T.splitlines() if l.startswith('>'))
+    for x in L[N]:
+        n=re.sub(r', p\. N$','',x)
+        e+=[f'{n}: citată în {u}, deși este sursă neoficială' for u,z in (('capitolul 1',cap1),('caseta unui verdict',casete)) if n in z or n.split()[0] in z]
+    return e
 @test('PDF-ul conține textul actual al lucrării','publicare')
 def _():
     f=list((R/'working-paper').glob('*.pdf'))

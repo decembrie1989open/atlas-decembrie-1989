@@ -59,7 +59,7 @@ Primele patru fișiere sunt transcrieri sau prelucrări OCR ale studiului, nu su
 
 ## Surse complementare, în afara corpusului
 
-Volumul I integral al rechizitoriului din 2019, ordonanțele din 2010 și 2015, sinteza Parchetelor Militare din 1992, fragmentele din *Sinteza Parchetelor Militare (1990–1994)*, încheierea Înaltei Curți din 14 iunie 2024, stenograma refăcută a teleconferinței din 20 decembrie, tabelul de frontieră din 1991, lucrarea lui Romeo Bălan, recensământul din 1992, documentele militare din 1990–1991 și scanările din dosarul penal sunt citate numai prin link. Nu sunt redistribuite și nu intră în cele 43 de surse, în numărul de cuvinte sau în testele principale. Adresele lor se află în [`date/ATRIBUIRE_SI_SURSE.md`](../date/ATRIBUIRE_SI_SURSE.md).
+Volumul I integral al rechizitoriului din 2019, ordonanțele din 2010 și 2015, sinteza Parchetelor Militare din 1992, fragmentele din *Sinteza Parchetelor Militare (1990–1994)*, încheierea Înaltei Curți din 14 iunie 2024, stenograma refăcută a teleconferinței din 20 decembrie, tabelul de frontieră din 1991, recensământul din 1992, documentele militare din 1990–1991 și scanările din dosarul penal sunt documente oficiale; cartea lui Romeo Bălan este o lucrare de autor, neoficială. Toate sunt citate numai prin link. Nu sunt redistribuite și nu intră în cele 43 de surse, în numărul de cuvinte sau în testele principale. Adresele lor se află în [`date/ATRIBUIRE_SI_SURSE.md`](../date/ATRIBUIRE_SI_SURSE.md).
 
 ## Verificare
 
