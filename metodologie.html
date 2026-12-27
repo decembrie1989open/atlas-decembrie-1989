@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Metodologie și date pe județe · Working Paper v3.8.2</title>
+<title>Metodologie și date pe județe · Working Paper v3.9</title>
 <meta name="description" content="Capitolul 15: corpusul de 43 de surse și sursele complementare, setul de date județean, limitele auditului automat, testele prin permutare și corecția Holm–Bonferroni, folosirea inteligenței artificiale și tabelul interactiv al celor 42 de unități teritoriale."/>
 <meta name="author" content="Decembrie 1989 · Open Data"/>
-<meta property="og:title" content="Metodologie și date pe județe · Working Paper v3.8.2"/>
+<meta property="og:title" content="Metodologie și date pe județe · Working Paper v3.9"/>
 <meta property="og:description" content="Capitolul 15: corpusul de 43 de surse și sursele complementare, setul de date județean, limitele auditului automat, testele prin permutare și corecția Holm–Bonferroni, folosirea inteligenței artificiale și tabelul interactiv al celor 42 de unități teritoriale."/>
 <meta property="og:image" content="https://decembrie1989open.github.io/atlas-decembrie-1989/figuri/fig5_metodologie_pipeline.png"/>
 <meta property="og:type" content="article"/>
@@ -33,7 +33,7 @@
   <div class="nav-wrap">
     <a class="brand" href="index.html">
       <span class="brand-title">Atlas Decembrie 1989</span>
-      <span class="brand-ver">Working Paper v3.8.2</span>
+      <span class="brand-ver">Working Paper v3.9</span>
     </a>
     <div class="nav-links">
       <a href="index.html">Acasă</a>
@@ -45,7 +45,7 @@
       <a href="anexe.html" class="ox-nav">Abrevieri, surse, erată</a>
       <a class="nav-cta" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        PDF v3.8.2 (75 p.)
+        PDF v3.9 (76 p.)
       </a>
     </div>
   </div>
@@ -62,6 +62,7 @@
     <div class="jump-pills">
       <a class="jump-pill" href="#corpus">Corpusul</a>
       <a class="jump-pill" href="#audit">Verificarea citatelor</a>
+      <a class="jump-pill" href="#procedee">Procedeele de calcul</a>
       <a class="jump-pill" href="#statistica">Statistica</a>
       <a class="jump-pill" href="#ai">Inteligența artificială</a>
       <a class="jump-pill" href="#reproducere">Reproducere</a>
@@ -149,7 +150,47 @@
   </div>
 </section>
 
-<section id="statistica" class="band alt">
+<section id="procedee" class="band alt">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Capitolul 15 · Metodologie</div>
+      <h2 class="serif">Procedeele de calcul și scripturile</h2>
+    </div>
+    <a class="band-link" href="https://github.com/decembrie1989open/atlas-decembrie-1989/tree/main/scripturi" target="_blank" rel="noopener">Scripturile &#8599;</a>
+  </div>
+  <p class="table-note" style="margin:0 0 16px;">Secțiunea explică procedeele folosite în lucrare pentru cititorii fără pregătire statistică; specificațiile tehnice se află în secțiunea următoare. Exemplele provin din datele lucrării și privesc, dacă nu se precizează altfel, cele 40 de județe din provincie.</p>
+  <div class="cards-2" style="margin-bottom:18px;">
+    <div class="m-card"><h3>Testul prin permutare și valoarea <code>p</code></h3><p>În cele 18 județe cu garnizoane majore s-au înregistrat în medie 19,28 morți, iar în celelalte 22, 1,18; diferența este de 18,10. Testul verifică dacă o asemenea diferență ar putea rezulta din întâmplare. Cele 40 de bilanțuri județene rămân neschimbate, dar calitatea de județ cu garnizoană este redistribuită aleatoriu, de 20.000 de ori, și de fiecare dată se recalculează diferența. În jumătate dintre redistribuiri, ea nu depășește 4,16 morți; o diferență cel puțin egală cu cea reală a apărut o singură dată. Valoarea <code>p</code> exprimă această raritate: (1 + 1) / 20.001, adică 0,0001. Testul este <em>bilateral</em>: sunt numărate diferențele la fel de mari în oricare dintre cele două sensuri. Prin convenție, un rezultat este numit <em>semnificativ statistic</em> dacă <code>p</code> este mai mic decât 0,05, adică dacă întâmplarea ar produce o diferență cel puțin la fel de mare în mai puțin de 5% dintre cazuri. Valoarea <code>p</code> nu reprezintă probabilitatea ca ipoteza să fie falsă, nu măsoară mărimea diferenței și nu indică o cauză. Ea nu compensează nici eventualele erori ale listei de garnizoane sau ale bilanțurilor.</p></div>
+    <div class="m-card"><h3>Rangurile (<code>p_rank</code>)</h3><p>Media este influențată puternic de cazurile extreme: Sibiul și Brașovul însumează 154 dintre cei 373 de morți din provincie, adică 41,3%. Testele principale înlocuiesc, de aceea, numărul morților cu locul ocupat de județ în ordinea bilanțurilor. Sibiul ocupă locul 1, iar Brașovul, locul 2, indiferent de distanța dintre 86 și 68 de morți; județele cu același bilanț primesc media locurilor pe care le ocupă împreună. Locul mediu este 12,2 pentru județele cu garnizoane majore și 27,3 pentru celelalte. Notația <code>p_mean</code> desemnează testul aplicat mediilor, iar <code>p_rank</code>, testul aplicat rangurilor. Când cele două rezultate concordă, asocierea nu se datorează numai câtorva bilanțuri excepționale.</p></div>
+    <div class="m-card"><h3>Corelația (<code>r</code> și <code>ρ</code>)</h3><p>Coeficientul de corelație arată în ce măsură două mărimi variază împreună. Valoarea 1 indică o creștere comună perfectă, −1, o variație perfectă în sensuri opuse, iar 0, absența unei tendințe comune. Coeficientul <code>r</code> (Pearson) folosește valorile, iar <code>ρ</code> (Spearman), rangurile. Între morții de dinainte și cei de după 22 decembrie, <code>r</code> este 0,141, iar <code>ρ</code>, 0,443. O asemenea valoare descrie o tendință, nu o regulă: județul Brașov, fără niciun mort înainte de 22 decembrie, are al doilea bilanț din provincie după această dată. Corelația nu stabilește care dintre mărimi o influențează pe cealaltă și nici dacă ambele depind de un al treilea factor.</p></div>
+    <div class="m-card"><h3>Corecția pentru teste multiple (Holm–Bonferroni)</h3><p>Pragul de 5% admite ca, în absența oricărei relații, aproximativ un test din douăzeci să pară semnificativ. Riscul crește odată cu numărul testelor: pentru șapte teste independente, probabilitatea ca cel puțin unul să treacă pragul din întâmplare este de circa 30% (1 − 0,95⁷). Corecția Bonferroni înmulțește fiecare valoare <code>p</code> cu numărul testelor. Varianta statisticianului Sture Holm (1979), folosită aici, oferă aceeași protecție, dar este mai puțin severă: valorile sunt ordonate crescător, prima se înmulțește cu 7, a doua cu 6 și așa mai departe, până la ultima, care rămâne neschimbată; nicio valoare corectată nu poate fi mai mică decât precedenta. Asocierea cu garnizoanele se menține (0,0001 × 7 = 0,0007). Vecinătatea cu URSS, a cincea în ordine, avea <code>p</code> = 0,0285 și ar fi fost considerată semnificativă; după corecție (0,0285 × 3), valoarea este de circa 0,086, peste prag. Tabelul complet se află în <a href="#statistica">secțiunea următoare</a>. Corecția nu înlătură o altă limită: ipotezele au fost formulate după examinarea acelorași date, iar confirmarea lor ar cere date independente.</p></div>
+    <div class="m-card"><h3>Controlul prin populația urbană</h3><p>Orașele mari puteau avea atât garnizoane mai importante, cât și mai multe victime, caz în care asocierea s-ar explica prin mărimea lor. <em>Corelația parțială</em> estimează relația dintre garnizoane și numărul morților după îndepărtarea părții pe care fiecare o are în comun cu populația urbană: coeficientul scade de la 0,674 la 0,587. Pentru calculul valorii <code>p</code>, județele sunt împărțite după populația urbană în patru grupuri de câte zece, numite <em>cvartile</em>, iar calitatea de județ cu garnizoană este redistribuită numai în interiorul fiecărui grup. Județele sunt comparate astfel cu altele de mărime apropiată. Asocierea se menține (<code>p</code> = 0,0002), deci nu se explică numai prin populație. Factorii pentru care lipsesc datele, în primul rând efectivele militare, rămân necontrolați.</p></div>
+    <div class="m-card"><h3>Variantele de codificare</h3><p>Unele încadrări admit mai multe soluții; Galațiul, de exemplu, poate fi inclus sau nu între garnizoanele majore. Calculul este refăcut pentru fiecare variantă, precum și fără județele cu cele mai multe victime. Asocierea cu garnizoanele se menține în toate variantele testate, ca și după corecția pentru teste multiple; în acest sens este numită <em>robustă</em>. Rezultatul privind armele distribuite civililor depinde, în schimb, de județele incluse în calcul și de codificarea Sibiului.</p></div>
+    <div class="m-card"><h3>Rezultatul neconcludent</h3><p><em>Puterea statistică</em> este capacitatea unui test de a detecta o relație care există; ea scade odată cu numărul cazurilor. Comparația dintre cele opt județe care au raportat distrugerea unor documente ale Securității și celelalte 32 dă <code>p_rank</code> = 0,5672. Rezultatul nu dovedește absența unei relații, ci arată că datele disponibile nu permit nici confirmarea, nici excluderea ei.</p></div>
+    <div class="m-card"><h3>Nivelul de analiză</h3><p>Datele descriu județe, nu persoane. Ponderea de 93,0% a județelor cu garnizoane majore (347 dintre cei 373 de morți) nu arată cine a tras într-un caz anume și nici dacă victima se afla în apropierea unei unități militare. Atribuirea unui rezultat de grup cazurilor individuale se numește <em>eroare ecologică</em>.</p></div>
+    <div class="m-card"><h3>Compararea textelor</h3><p>Documentele sunt transformate în șiruri de cuvinte, fără majuscule, diacritice și punctuație. Scriptul caută secvențele de șapte cuvinte consecutive care apar în documente ale unor instituții diferite, le unește pe cele apropiate și reține numai pasajele de cel puțin 12 cuvinte. Al doilea prag înlătură formulele administrative scurte: volumele SRI și extrasul rechizitoriului din 2019 au în comun 23 de secvențe de șapte cuvinte, dar niciun pasaj de 12. Între Raportul Senatului și același extras există 1.692 de secvențe și 104 pasaje. Încadrarea pasajelor (citat, document reprodus, proză neatribuită) a fost făcută prin lectură, nu de script. Comparația stabilește că două texte au o parte comună, nu și care dintre ele a fost sursa celuilalt. În calculul privind ordinea orașelor (<a href="pilon3.html#ipoteza-7">capitolul 10</a>), notația <code>3!</code> desemnează numărul ordinilor posibile ale trei orașe, 3 × 2 × 1 = 6; pentru cele patru grupuri rezultă 6 × 6 × 2 × 6 = 432 de combinații.</p></div>
+  </div>
+  <h3 class="serif" style="margin:30px 0 12px; font-size:21px;">Scripturile</h3>
+  <p class="table-note" style="margin:0 0 12px;">Un script Python este un fișier-text cu instrucțiuni pe care calculatorul le execută în ordine. Codul a fost scris cu ajutorul modelelor de limbaj, potrivit declarației din <a href="#ai">secțiunea privind folosirea inteligenței artificiale</a>. La rulare însă, scripturile nu apelează asemenea modele și nu interpretează documentele: ele numără, compară și calculează după reguli scrise în fișier, care pot fi citite și contestate. Numerele aleatorii ale testelor pornesc de la o valoare fixă (<code>seed = 42</code>), astfel încât aceleași date produc aceleași rezultate la fiecare rulare.</p>
+  <div class="table-card">
+    <div class="table-scroll full" tabindex="0" role="region" aria-label="Scripturile și operațiile lor">
+      <table class="data-grid stats">
+        <thead><tr><th scope="col" style="cursor:default;">Script</th><th scope="col" style="cursor:default;">Operații</th><th scope="col" style="cursor:default;">Rezultatele se referă la</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/analyze_macro_hypotheses.py" target="_blank" rel="noopener"><code>analyze_macro_hypotheses.py</code></a></th><td>Citește setul de date județean și populația urbană; calculează mediile, rangurile, corelațiile, valorile <code>p</code>, corecția Holm și variantele de codificare</td><td>Ipoteza II și testele din capitolele 1, 3 și 4</td></tr>
+          <tr><th scope="row"><a href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/analyze_pillar2_pillar3.py" target="_blank" rel="noopener"><code>analyze_pillar2_pillar3.py</code></a></th><td>Compară textele, reface adunările din documentele oficiale, numără cuvintele și mențiunile actorilor, ordonează orele debutului și raportează muniția la numărul morților</td><td>Ipotezele III–X și Anexa A</td></tr>
+          <tr><th scope="row"><a href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/audit_corpus.py" target="_blank" rel="noopener"><code>audit_corpus.py</code></a></th><td>Caută în surse pasajele citate în fișele de ipoteză și în extrase</td><td>Fișele de ipoteză</td></tr>
+          <tr><th scope="row"><a href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/audit_citate.py" target="_blank" rel="noopener"><code>audit_citate.py</code></a></th><td>Caută în surse textele puse între ghilimele</td><td>Lucrarea și site-ul</td></tr>
+          <tr><th scope="row"><a href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/extrage_rechizitoriu_2019.py" target="_blank" rel="noopener"><code>extrage_rechizitoriu_2019.py</code></a></th><td>Extrage textul rechizitoriului din 2019 din fișierul PDF difuzat de presă</td><td>Ipotezele VII și VIII</td></tr>
+          <tr><th scope="row"><a href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/generate_macro_figures.py" target="_blank" rel="noopener"><code>generate_macro_figures.py</code></a>, <a href="https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/scripturi/generate_pillar3_figures.py" target="_blank" rel="noopener"><code>generate_pillar3_figures.py</code></a></th><td>Desenează planșele</td><td>Figurile</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="table-note">Rularea necesită Python 3 și descărcarea repository-ului; comanda pentru primul script este <code>python3 scripturi/analyze_macro_hypotheses.py</code>, iar rezultatele sunt afișate ca text. Numai scripturile pentru planșe cer o bibliotecă suplimentară (Pillow). O parte dintre cifre pot fi verificate și fără programare: fișierul <a href="date/dataset_42_judete_1989.csv" download><code>date/dataset_42_judete_1989.csv</code></a> se deschide într-un program de calcul tabelar, iar suma morților din județele cu valoarea 1 în coloana <code>nod_militar_major</code>, fără București și Ilfov, este 347 dintr-un total de 373, adică 93,0%.</p>
+</section>
+
+<section id="statistica" class="band">
   <div class="band-header">
     <div>
       <div class="kicker">Capitolele 1 și 15</div>
@@ -201,7 +242,7 @@
   </div>
 </section>
 
-<section id="ai" class="band">
+<section id="ai" class="band alt">
   <div class="band-header">
     <div>
       <div class="kicker">Capitolul 15 · Metodologie</div>
@@ -212,12 +253,12 @@
   <div class="cards-2">
     <div class="m-card"><p>Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5.6 (Anthropic) și Gemini 4 Carbon (Google), cu nivelul de efort setat pe „extra”. Acestea au fost folosite pentru căutarea în corpus, formularea ipotezelor, scrierea codului, redactare și revizie. Autorul a ales întrebările, a stabilit conținutul reținut și a verificat vizual tabelele esențiale din Vol. 9. Citatele și cifrele calculate sunt verificate cu scripturile publice, nu preluate din memoria modelului.</p></div>
     <div class="m-card"><p>Această organizare a muncii nu a prevenit toate erorile. Versiunea 3.1 conținea afirmații fără acoperire în surse, inclusiv una într-o figură, enumerate în <a href="anexe.html#anexa-d">Anexa D</a>. Reviziile ulterioare, realizate tot cu asistență AI, nu înlocuiesc evaluarea unui istoric.</p></div>
-    <div class="m-card"><h3>Modificările din versiunile 3.3–3.8.2</h3><p>Versiunea 3.3 readuce, după reverificarea în surse, dovezi valide eliminate în v3.2, este reorganizată în jurul a unsprezece ipoteze, introduce în corpus rechizitoriul din 29 iulie 2022 și recodifică după surse condițiile C1–C4 (<a href="pilon1.html#anexa-a1">Anexa A.1</a>).</p><p>Versiunile 3.4–3.7 nu modifică datele, testele statistice și verdictele. Ele raportează textele comune la lungimea fiecărui document, limitează studiul de caz București la Ipotezele I și III, separă Ipoteza V în V.a și V.b și adoptă normele bibliografice ale Academiei Române.</p><p>Versiunea 3.8 integrează documente identificate după publicarea versiunii anterioare: sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră, proveniența stenogramei din 20 decembrie și volumul I integral al rechizitoriului din 2019, la care sunt extinse măsurătorile Ipotezelor VII și VIII. Ea adaugă la Ipoteza II controlul prin populația urbană, introduce controlul automat al citatelor din lucrare și de pe site și corectează cifrele primei faze în trei județe și orele debutului focului în trei orașe. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine Anexa A.12; lucrarea cuprinde zece ipoteze. Versiunea 3.8.1 corectează scara barelor din tabelul județelor de pe site și numărul ipotezelor din subtitlul PDF-ului; datele, testele și verdictele nu se modifică. Versiunea 3.8.2 adaugă în PDF cuprinsul și linkurile către capitole, ipoteze, anexe și surse, fără modificări de conținut. Corecturile sunt enumerate în <a href="anexe.html#anexa-d">Anexa D</a>.</p></div>
+    <div class="m-card"><h3>Modificările din versiunile 3.3–3.9</h3><p>Versiunea 3.3 readuce, după reverificarea în surse, dovezi valide eliminate în v3.2, este reorganizată în jurul a unsprezece ipoteze, introduce în corpus rechizitoriul din 29 iulie 2022 și recodifică după surse condițiile C1–C4 (<a href="pilon1.html#anexa-a1">Anexa A.1</a>).</p><p>Versiunile 3.4–3.7 nu modifică datele, testele statistice și verdictele. Ele raportează textele comune la lungimea fiecărui document, limitează studiul de caz București la Ipotezele I și III, separă Ipoteza V în V.a și V.b și adoptă normele bibliografice ale Academiei Române.</p><p>Versiunea 3.8 integrează documente identificate după publicarea versiunii anterioare: sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră, proveniența stenogramei din 20 decembrie și volumul I integral al rechizitoriului din 2019, la care sunt extinse măsurătorile Ipotezelor VII și VIII. Ea adaugă la Ipoteza II controlul prin populația urbană, introduce controlul automat al citatelor din lucrare și de pe site și corectează cifrele primei faze în trei județe și orele debutului focului în trei orașe. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine Anexa A.12; lucrarea cuprinde zece ipoteze. Versiunea 3.8.1 corectează scara barelor din tabelul județelor de pe site și numărul ipotezelor din subtitlul PDF-ului; datele, testele și verdictele nu se modifică. Versiunea 3.8.2 adaugă în PDF cuprinsul și linkurile către capitole, ipoteze, anexe și surse, fără modificări de conținut. Versiunea 3.9 explică, în capitolul 15, procedeele statistice și scripturile folosite, fără modificări ale datelor, testelor sau verdictelor. Corecturile sunt enumerate în <a href="anexe.html#anexa-d">Anexa D</a>.</p></div>
     <div class="m-card"><h3>Statutul lucrării</h3><p>Studiul este publicat ca <em>working paper</em>, înainte de <em>peer review</em>. Observațiile și corecturile specialiștilor sunt binevenite și vor fi avute în vedere în versiunile următoare.</p></div>
   </div>
 </section>
 
-<section id="reproducere" class="band alt">
+<section id="reproducere" class="band">
   <div class="band-header">
     <div>
       <div class="kicker">Capitolul 15 · Metodologie</div>
@@ -228,7 +269,7 @@
     <div class="m-card"><p>Scripturile <code>analyze_macro_hypotheses.py</code> (testele pe județe, corecția Holm, variantele de codificare și verificările suplimentare), <code>analyze_pillar2_pillar3.py</code> (textele comune, bilanțurile, frecvențele lexicale, mențiunile actorilor, orele debutului și consumul de muniție), <code>audit_corpus.py</code> (ancorele din fișe) și <code>audit_citate.py</code> (citatele din lucrare și de pe site) permit refacerea cifrelor și a verificărilor. Cele care folosesc sursele externe necesită descărcarea prealabilă a acestora în directorul <code>texte_externe/</code>.</p><p>Clasificarea fragmentelor comune Raportului Senatului și rechizitoriului din 2022 se află în <a href="date/clasificare_pasaje_senat_rechizitoriu_2022.csv" download><code>clasificare_<wbr/>pasaje_<wbr/>senat_<wbr/>rechizitoriu_<wbr/>2022.csv</code></a>, iar cea a celor 91 de fragmente comune cu extrasul din 2019, în <a href="date/clasificare_pasaje_senat_rechizitoriu.csv" download><code>clasificare_<wbr/>pasaje_<wbr/>senat_<wbr/>rechizitoriu.csv</code></a>.</p></div>
 </section>
 
-<section id="explorer" class="band">
+<section id="explorer" class="band alt">
   <div class="band-header">
     <div>
       <div class="kicker">Date pe județe</div>
@@ -300,7 +341,7 @@
 <footer>
   <div class="footer-row">
     <div>
-      <strong>Decembrie 1989 · Open Data</strong> — Working Paper v3.8.2 (decembrie 2026) ·
+      <strong>Decembrie 1989 · Open Data</strong> — Working Paper v3.9 (decembrie 2026) ·
       trei părți, zece ipoteze și anexe · 43 de surse · 14 planșe · text și figuri CC BY 4.0, cod MIT; textele-sursă au regim propriu
     </div>
     <div>
@@ -311,7 +352,7 @@
       <a href="pilon3.html">Partea a III-a · Documente</a> &nbsp;·&nbsp;
       <a href="metodologie.html">Metodologie</a> &nbsp;·&nbsp;
       <a href="anexe.html">Abrevieri, surse, erată</a> &nbsp;·&nbsp;
-      <a href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">PDF v3.8.2 (75 p.)</a> &nbsp;·&nbsp;
+      <a href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">PDF v3.9 (76 p.)</a> &nbsp;·&nbsp;
       <a href="https://doi.org/10.5281/zenodo.25481446" target="_blank" rel="noopener">Zenodo DOI</a>
     </div>
   </div>

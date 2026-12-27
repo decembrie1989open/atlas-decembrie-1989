@@ -2,9 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481446.svg)](https://doi.org/10.5281/zenodo.25481446)
 
-**Working Paper v3.8.2 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
+**Working Paper v3.9 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
-- **Lucrarea (PDF, 75 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
+- **Lucrarea (PDF, 76 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
 - **Site interactiv:** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)
 - **DOI (toate versiunile):** [10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)
 - **Contact:** `decembrie1989.open@gmail.com`
@@ -13,7 +13,7 @@
 
 Datele permit analiza condițiilor în care violența s-a amplificat, nu și identificarea autorilor tirurilor neelucidate. Rechizitoriul din 2019, sursa bilanțului pe județe, și cel din 29 iulie 2022, versiunea de referință a acuzării, sunt acte pe care nicio instanță nu le-a confirmat pe fond; cauza a fost restituită definitiv la parchet la 20 septembrie 2024. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.
 
-Versiunea 3.8 corectează versiunea anterioară după o verificare integrală și integrează documente identificate ulterior: volumul I integral al rechizitoriului din 2019, sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră și proveniența stenogramei din 20 decembrie. Măsurătorile Ipotezelor VII și VIII sunt extinse la volumul integral, iar Ipoteza II este controlată prin populația urbană. Au fost corectate morții din prima fază în trei județe (Alba, Arad și Sibiu), codificarea condițiilor C1–C4 și orele debutului focului în trei orașe. Verdictele se mențin, cu precizări la Ipotezele V.b, VI și VII. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine documentare suplimentară la Ipoteza VII (Anexa A.12); lucrarea cuprinde astfel zece ipoteze. Versiunea 3.8.1 corectează scara barelor din tabelul județelor de pe site și numărul ipotezelor din subtitlul PDF-ului; datele, testele și verdictele nu se modifică. Versiunea 3.8.2 adaugă în PDF cuprinsul și linkurile către capitole, ipoteze, anexe și surse, fără modificări de conținut.
+Versiunea 3.8 corectează versiunea anterioară după o verificare integrală și integrează documente identificate ulterior: volumul I integral al rechizitoriului din 2019, sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră și proveniența stenogramei din 20 decembrie. Măsurătorile Ipotezelor VII și VIII sunt extinse la volumul integral, iar Ipoteza II este controlată prin populația urbană. Au fost corectate morții din prima fază în trei județe (Alba, Arad și Sibiu), codificarea condițiilor C1–C4 și orele debutului focului în trei orașe. Verdictele se mențin, cu precizări la Ipotezele V.b, VI și VII. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine documentare suplimentară la Ipoteza VII (Anexa A.12); lucrarea cuprinde astfel zece ipoteze. Versiunea 3.8.1 corectează scara barelor din tabelul județelor de pe site și numărul ipotezelor din subtitlul PDF-ului; datele, testele și verdictele nu se modifică. Versiunea 3.8.2 adaugă în PDF cuprinsul și linkurile către capitole, ipoteze, anexe și surse, fără modificări de conținut. Versiunea 3.9 explică, în capitolul 15, procedeele statistice și scripturile folosite, fără modificări ale datelor, testelor sau verdictelor.
 
 Modificările versiunilor 3.3–3.7 sunt descrise în capitolul 15. Anexa D enumeră cele 147 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8 și două în v3.8.1.
 
@@ -170,7 +170,7 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `metodologie.html` | Metodologia (capitolul 15) și tabelul interactiv al celor 42 de unități teritoriale |
 | `anexe.html` | Abrevieri, surse, bibliografie și erată (Anexele B–D) |
 | `assets/` | Stilurile și scripturile comune ale site-ului |
-| `working-paper/` | Lucrarea v3.8.2, în Markdown și PDF |
+| `working-paper/` | Lucrarea v3.9, în Markdown și PDF |
 | `texte/` | Cele 33 de texte incluse și descrierea regimului lor juridic |
 | `figuri/` | Cele 14 planșe (PNG, 300 DPI) |
 | `ipoteze/` | Cele 18 fișe de lucru, fiecare cu ipoteza de care aparține, verdictul și ancorele către surse |
