@@ -20,7 +20,7 @@ ipoteze_conexe: [HIP-005, HIP-010, HIP-017, HIP-018, HIP-019, HIP-024]
 
 # HIP-016 — Garnizoanele majore, cadrele de Securitate și frontiera cu URSS (test pe 40 de județe)
 
-**Locul în lucrare (v3.8):** Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane majore; în interiorul acestui grup nu s-a constatat o corelație cu efectivele Securității județene; capitolul 8, Figura 2B, împreună cu HIP-018; Anexa A.2.
+**Locul în lucrare (v4.0):** Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane majore; în interiorul acestui grup nu s-a constatat o corelație cu efectivele Securității județene; capitolul 8, Figura 2B, împreună cu HIP-018; Anexa A.2.
 
 **Verdict:** Asociere robustă în variantele de codificare testate, pe baza unei liste de garnizoane stabilite de autor; relația cauzală nu este demonstrată.
 
