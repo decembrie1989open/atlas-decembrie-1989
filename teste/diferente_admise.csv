@@ -1,0 +1,91 @@
+suprafata,valoare,calcul,sursa,motiv
+fișa HIP-011,"85,3",100*942/1104,,"ponderea deceselor de după 22 decembrie, Raportul Tismăneanu"
+fișa HIP-011,"84,9",100*857/1010,,"aceeași pondere, rechizitoriul din 2022"
+fișa HIP-011,717,86+68+35+26+22+409+71,,cele șapte unități teritoriale cu cel puțin 20 de morți
+fișa HIP-011,"84,1",100*717/853,,ponderea lor
+fișa HIP-011,25,,,"data comunicatului, nu o cifră"
+fișa HIP-011,604,3352-503-1275-970,,totalul rândului din tabelul Senatului
+fișa HIP-011,970,3352-604-503-1275,,același tabel
+fișa HIP-013,"12,7",100*39480/310559,,"ponderea cartușelor, Brașov"
+fișa HIP-029,"12,7",100*39480/310559,,"ponderea cartușelor, Brașov"
+fișa HIP-013,604,3352-503-1275-970,,tabelul din Opiniile separate
+fișa HIP-013,2.912,,,"SINT-1994, citată în Partea VIII; statistica dosarelor din 1992"
+fișa HIP-016,5.438,,,"totalul efectivelor pe județe, SRI, volumul 9"
+fișa HIP-016,100,,,antet: morți la 100 de cadre
+fișa HIP-016,"12,14",100*347/2859,,morți la 100 de cadre
+fișa HIP-016,"1,29",100*26/2009,,morți la 100 de cadre
+fișa HIP-016,"20,36",100*134/658,,morți la 100 de cadre
+fișa HIP-016,811,120+145+79+162+80+147+78,,cadrele din județele de la frontiera cu URSS
+fișa HIP-016,1.394,97+73+194+236+72+85+165+120+146+63+143,,cadrele din Transilvania
+fișa HIP-016,"17,27",190/11,,"media pe județ, Transilvania"
+fișa HIP-016,813,133+147+59+85+165+64+97+63,,cadrele din județele cu arhive distruse
+fișa HIP-016,"4,67",100*38/813,,morți la 100 de cadre
+fișa HIP-019,614,134+409+71,,"morții din localitățile cu arme distribuite, împreună cu București și Ilfov"
+fișa HIP-019,"72,0",100*614/853,,ponderea lor
+fișa HIP-019,26,40-14,,județele fără secțiune dedicată
+fișa HIP-019,"0,2533",,,valoare p tipărită în fișă și în capitolul 9
+fișa HIP-020,"89,2",100*(231-25)/231,,scăderea numărului de răniți la Televiziune
+fișa HIP-020,1.181,1079+102,,răniții din București și Ilfov
+bucuresti.html,"89,2",100*(231-25)/231,,scăderea numărului de răniți la Televiziune
+bucuresti.html,1.181,1079+102,,răniții din București și Ilfov
+bucuresti.html,"86,5",100*231/267,,ponderea răniților la Televiziune
+bucuresti.html,"9,4",100*25/267,,ponderea răniților la Televiziune
+fișa HIP-022,"2,69",(467/1409)/(158/1283),,raportul ponderilor
+fișa HIP-022,1.326,,,"numărătoare veche, citată ca retrasă"
+fișa HIP-023,135.000,135*1000,vol9:5080-5093,scris „135 mii tone” în notă
+fișa HIP-023,651,,,"întreprinderi cu întreruperi, volumul 9"
+fișa HIP-023,802,,vol9:2523-2556,restanțele de produse alimentare
+fișa HIP-023,489,,vol9:2523-2556,restanțele de produse alimentare
+fișa HIP-023,250,,vol9:2523-2556,restanțele de produse alimentare
+fișa HIP-023,107,,vol9:2523-2556,restanțele de produse alimentare
+fișa HIP-023,1.077,,vol9:2945-2971,restanțele de produse alimentare
+fișa HIP-023,693,,vol9:2945-2971,restanțele de produse alimentare
+fișa HIP-023,314,,vol9:2945-2971,restanțele de produse alimentare
+fișa HIP-023,144,,vol9:2945-2971,restanțele de produse alimentare
+fișa HIP-023,1.333,,vol9:3091-3145,restanțele de produse alimentare
+fișa HIP-023,875,,vol9:3091-3145,restanțele de produse alimentare
+fișa HIP-023,380,,vol9:3091-3145,restanțele de produse alimentare
+fișa HIP-023,165,,vol9:3091-3145,restanțele de produse alimentare
+fișa HIP-023,1.534,,vol9:3428-3461,restanțele de produse alimentare
+fișa HIP-023,1.052,,vol9:3428-3461,restanțele de produse alimentare
+fișa HIP-023,454,,vol9:3428-3461,restanțele de produse alimentare
+fișa HIP-023,170,,vol9:3428-3461,restanțele de produse alimentare
+fișa HIP-023,1.784,,vol9:3811-3835,restanțele de produse alimentare
+fișa HIP-023,1.211,,vol9:3811-3835,restanțele de produse alimentare
+fișa HIP-023,509,,vol9:3811-3835,restanțele de produse alimentare
+fișa HIP-023,188,,vol9:3811-3835,restanțele de produse alimentare
+fișa HIP-023,2.543,,vol9:4621-4666,restanțele de produse alimentare
+fișa HIP-023,1.739,,vol9:4621-4666,restanțele de produse alimentare
+fișa HIP-023,716,,vol9:4621-4666,restanțele de produse alimentare
+fișa HIP-023,115,,vol9:4621-4666,restanțele de produse alimentare
+fișa HIP-023,2.845,,vol9:4927-4954,restanțele de produse alimentare
+fișa HIP-023,1.944,,vol9:4927-4954,restanțele de produse alimentare
+fișa HIP-023,777,,vol9:4927-4954,restanțele de produse alimentare
+fișa HIP-023,143,,vol9:4927-4954,restanțele de produse alimentare
+fișa HIP-023,3.103,,vol9:5321-5349,restanțele de produse alimentare
+fișa HIP-023,2.105,,vol9:5321-5349,restanțele de produse alimentare
+fișa HIP-023,824,,vol9:5321-5349,restanțele de produse alimentare
+fișa HIP-023,186,,vol9:5321-5349,restanțele de produse alimentare
+fișa HIP-023,3.823,,vol9:5546-5569,restanțele de produse alimentare
+fișa HIP-023,2.454,,vol9:5546-5569,restanțele de produse alimentare
+fișa HIP-023,252,,vol9:5546-5569,restanțele de produse alimentare
+fișa HIP-023,4.621,,vol11:1634-1678,restanțele de produse alimentare
+fișa HIP-023,2.945,,vol11:1634-1678,restanțele de produse alimentare
+fișa HIP-023,1.051,,vol11:1634-1678,restanțele de produse alimentare
+fișa HIP-023,146,,vol11:1634-1678,restanțele de produse alimentare
+fișa HIP-023,4.871,,vol9:698-726,restanțele de produse alimentare
+fișa HIP-023,3.104,,vol9:698-726,restanțele de produse alimentare
+fișa HIP-023,1.105,,vol9:698-726,restanțele de produse alimentare
+fișa HIP-023,188,,vol9:698-726,restanțele de produse alimentare
+fișa HIP-024,"3,63",116/32,,media pe județ
+fișa HIP-028,"57,75",,,"interval retras, citat în istoricul fișei"
+fișa HIP-027,4.773,,,"cuvinte comune; calculate la extragere, nerefăcute la fiecare rulare"
+fișa HIP-027,2.451,,,"cuvinte comune; calculate la extragere, nerefăcute la fiecare rulare"
+fișa HIP-027,1.959,,,"cuvinte comune; calculate la extragere, nerefăcute la fiecare rulare"
+fișa HIP-027,93.005,,,"cuvinte comune; calculate la extragere, nerefăcute la fiecare rulare"
+fișa HIP-027,2.131,,,"cuvinte comune; calculate la extragere, nerefăcute la fiecare rulare"
+fișa HIP-029,464.216,478141-13925,,"cartușe de 7,62 mm, Otopeni"
+fișa HIP-029,13.925,478141-464216,,"cartușe de 14,5 mm, Otopeni"
+fișa HIP-029,"14,5",,,calibrul
+fișa HIP-029,37.273,,,"cifra din Partea VII, discutată în fișă"
+fișa HIP-029,1.166,,,"total retras, citat ca atare"

@@ -2,7 +2,7 @@
 """Caută numele persoanelor protejate în tot ce ar deveni public. Lista rămâne locală; mesajele nu redau numele.
   python3 -B teste/nume_protejate.py --commituri <argumente git rev-list>   verifică fiecare commit trimis, inclusiv textele șterse între timp
   python3 -B teste/nume_protejate.py --referinta <nume> <obiect>            numele ramurii sau al etichetei și mesajul etichetei"""
-import csv,hashlib,html,re,subprocess,sys,unicodedata
+import csv,hashlib,html,re,zlib,subprocess,sys,unicodedata
 from pathlib import Path
 R=Path(__file__).resolve().parent.parent
 BINAR={'.png':b'\x89PNG','.jpg':b'\xff\xd8\xff','.jpeg':b'\xff\xd8\xff','.webp':b'RIFF','.ico':b'\0\0\1\0','.woff':b'wOFF','.woff2':b'wOF2'}
@@ -19,11 +19,21 @@ class Cautare:
     def __call__(s,text):
         # și textul brut (atribute, comentarii), și cel fără marcaje (nume despărțite de etichete)
         return sorted({i for t in {text,re.sub(r'<[^>]*>',' ',text)} for w in [cuvinte(t)] for k,a in enumerate(w) for c,i in s.d.get(a,()) if tuple(w[k:k+len(c)])==c})
+def toate_codarile(b): return ' \n '.join([b.decode('utf8','replace'),b.decode('latin-1'),b.decode('iso8859-2','replace'),*(b[k:].decode(c,'replace') for c in('utf-16-le','utf-16-be') for k in(0,1))])
 def text(nume,octeti):
-    brut=octeti.decode('utf8','replace')+' \n '+octeti.decode('latin-1')   # metadatele imaginilor și ale PDF-urilor
+    brut=toate_codarile(octeti)   # metadatele imaginilor și ale PDF-urilor
+    if octeti[:4]==b'\x89PNG':
+        i=8
+        while i+8<=len(octeti):
+            n=int.from_bytes(octeti[i:i+4],'big'); t=octeti[i+4:i+8]; d=octeti[i+8:i+8+n]; i+=12+n
+            if t in(b'zTXt',b'iTXt',b'eXIf',b'tEXt'):
+                brut+=' \n '+toate_codarile(d)
+                for k in [m.start() for m in re.finditer(rb'\x78[\x01\x5e\x9c\xda]',d)]:
+                    try: brut+=' \n '+toate_codarile(zlib.decompressobj().decompress(d[k:],1<<20))
+                    except zlib.error: pass
     x=Path(nume).suffix.lower()
     if octeti[:5]==b'%PDF-' or x=='.pdf':
-        for p in(['pdftotext','-','-'],['pdfinfo','-']):
+        for p in(['pdftotext','-','-'],['pdfinfo','-'],['pdfinfo','-meta','-']):
             r=subprocess.run(p,input=octeti,capture_output=True)
             if r.returncode: raise ValueError('PDF care nu poate fi citit')
             brut+=' \n '+r.stdout.decode('utf8','replace')
@@ -49,7 +59,7 @@ def git(*a): return subprocess.run(['git',*a],capture_output=True,check=True).st
 def commituri(c,arg):
     e=[]; A=admise(); vazut=set()
     for h in git('rev-list',*arg).decode().split():
-        u=f'commitul {h[:8]}: '; e+=[f'{u}un nume din lista protejată în mesaj sau la autor (rândul {i})' for i in c(git('cat-file','commit',h).decode('utf8','replace'))]
+        u=f'commitul {h[:8]}: '; e+=[f'{u}un nume din lista protejată în mesaj sau la autor (rândul {i})' for i in c(toate_codarile(git('cat-file','commit',h))+' \n '+git('show','-s','--encoding=UTF-8','--format=%an%n%ae%n%cn%n%ce%n%B',h).decode('utf8','replace'))]
         # fiecare fișier adăugat sau modificat, întreg, așa cum era în acel commit
         P=git('diff-tree','-r','-m','--root','-z','--no-commit-id','--no-renames','--diff-filter=d',h).decode('utf8','surrogateescape').split('\0')
         for meta,q in zip(P[::2],P[1::2]):
@@ -60,7 +70,7 @@ def commituri(c,arg):
 def referinta(c,ref,obj):
     e=[f'numele referinței conține un nume din lista protejată (rândul {i})' for i in c(ref)]
     while git('cat-file','-t',obj).strip()==b'tag':
-        o=git('cat-file','tag',obj).decode('utf8','replace'); e+=[f'eticheta {obj[:8]}: un nume din lista protejată (rândul {i})' for i in c(o)]; obj=o.split('\n',1)[0].split()[1]
+        o=git('cat-file','tag',obj); e+=[f'eticheta {obj[:8]}: un nume din lista protejată (rândul {i})' for i in c(toate_codarile(o))]; obj=o.split(b'\n',1)[0].split()[1].decode()
     return e
 if __name__=='__main__':
     n=lista()

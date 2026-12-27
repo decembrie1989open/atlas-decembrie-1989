@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Testele de regresie ale studiului: verifică dacă o modificare a stricat ceva ce era stabilit.
   python3 -B teste/ruleaza.py                 înaintea fiecărui commit
-  python3 -B teste/ruleaza.py --publicare     și înaintea publicării (adaugă site-ul și versiunile)
+  python3 -B teste/ruleaza.py --publicare     și înaintea publicării (adaugă textul site-ului, PDF-ul și versiunile)
   python3 -B teste/ruleaza.py --actualizeaza  acceptă noile rezultate și trimiteri ca referință; numai după verificare
   --fara-externe   omite ceea ce cere textele nepublicate în repository (texte_externe/)
   --fara-lista-nume   numai pe GitHub: lista numelor protejate nu este publică
@@ -10,7 +10,7 @@ import csv,difflib,re,subprocess,sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parent)); import nume_protejate
+sys.path.insert(0,str(Path(__file__).resolve().parent)); import nume_protejate,suprafete
 R=Path(__file__).resolve().parent.parent; REF=R/'teste/referinta'; ARG=set(sys.argv[1:])
 LP='working-paper/atlas-decembrie-1989-working-paper-v3.md'; T=(R/LP).read_text(encoding='utf8')
 CORP,ERATA=T.split('\n## Anexa D',1); EXT=(R/'texte_externe').exists()
@@ -162,6 +162,11 @@ def _():
         e+=[f'{f}: „{v} de surse”, nu {x[1]}' for v in set(re.findall(r'(?:Lista celor|[Cc]orpus\w*[^.\n]{0,25}?|analizate) (\d+) de surse',s)) if v!=x[1]]
         e+=[f'{f}: {v} cuvinte în corpus, nu {x[2]}' for v in {v.replace(',','.') for v in re.findall(r'\b1[.,]4\d\d[.,]\d{3}\b',s)} if v!=x[2]]   # orice număr de ordinul totalului
     return e
+@test('Lucrarea, fișele, site-ul, README, metadatele și datele spun același lucru')
+def _():
+    N,e=suprafete.toate([r.stdout for r in IES.values()])
+    mic={'cifre':3000,'afirmații paralele':700,'valori pe județe':35,'județe pe hartă':42,'trimiteri ipoteză–capitol':20}   # sub aceste valori, comparația nu mai citește ceea ce trebuie
+    return e+[f'numai {N[k]} {k} comparate; se așteptau cel puțin {v}' for k,v in mic.items() if N[k]<v]
 @test('Capitolele sunt în ordine')
 def _():
     n=[int(x) for x in re.findall(r'^## (\d+)\. ',CORP,re.M)]; return [] if n==sorted(set(n)) else [f'ordinea capitolelor: {n}']
@@ -173,6 +178,14 @@ def _():
 @test('Numerotarea capitolelor nu are goluri','publicare')
 def _():
     n=[int(x) for x in re.findall(r'^## (\d+)\. ',CORP,re.M)]; return [] if n==list(range(1,len(n)+1)) else [f'lipsesc capitolele {sorted(set(range(1,max(n)+1))-set(n))}']
+@test('Textul site-ului este cel din lucrare','publicare')
+def _():
+    P,_,S=suprafete.suprafete(); n,e=suprafete.text_vechi(P,S); return ([f'{len(e)} din {n} fraze ale site-ului diferă de lucrare:'] if e else [])+e
+@test('PDF-ul conține textul actual al lucrării','publicare')
+def _():
+    f=list((R/'working-paper').glob('*.pdf'))
+    if len(f)!=1: return [f'{len(f)} fișiere PDF în working-paper/, nu unul']
+    n,e=suprafete.pdf(suprafete.suprafete()[0],f[0].read_bytes()); return ([f'{len(e)} din {n} fraze lipsesc din PDF:'] if e else [])+e
 @test('Site-ul și versiunile corespund lucrării','publicare')
 def _():
     # tabelele de erată de pe site citează legitim formele vechi

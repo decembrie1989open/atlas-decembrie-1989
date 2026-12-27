@@ -53,5 +53,6 @@ Regulile stabile ale studiului, pentru oricine lucrează la el, om sau model de 
 - Un test nou se verifică pe o copie stricată intenționat: dacă nu eșuează acolo, nu este un test.
 - Un test nereușit se rezolvă prin corectarea cauzei. Testul se modifică numai dacă regula lui este greșită, cu explicația în mesajul commitului.
 - `--actualizeaza` acceptă rezultate și trimiteri noi ca referință. Se folosește numai după ce fiecare diferență a fost citită și este voită.
+- **Suprafețele.** `teste/suprafete.py` compară lucrarea, fișele, site-ul, README, `.zenodo.json` și datele, la fiecare commit; textul site-ului și PDF-ul, la publicare. O diferență voită se declară în `teste/diferente_admise.csv`, cu motivul și, unde se poate, cu un calcul sau cu rândurile din sursă. O afirmație reformulată, fără cifre, cere lectură.
 - Fiecare eroare descoperită primește un test care ar fi prins-o. Pentru afirmațiile retrase, tiparul trebuie să se găsească în versiunea veche și să lipsească din cea nouă.
 - Testele constată schimbarea, nu adevărul. Interpretarea, contextul citatelor și judecățile de codificare cer lectură.
