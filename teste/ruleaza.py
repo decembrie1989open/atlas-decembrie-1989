@@ -230,8 +230,12 @@ def _():
         liber='Wikimedia Commons' in c and 'rel="noopener license"' in c
         if not liber and not ('Identificare: ' in c and 'nu intră sub licența CC BY 4.0' in c and 'href="http' in c): e.append(f'{i}: credit fără regim juridic, sursă sau temeiul identificării')
     for x in F:
-        if x in fise and 'Drepturile aparțin titularului' in fise[x]: e.append(f'{x}: fotografie publicată fără acordul titularului')
+        # din 27.12.2026 (hotărârea autorului) se publică și imaginile cu drepturi rezervate, dar creditul trebuie să spună cum se retrag
+        if x in fise and 'Drepturile aparțin titularului' in fise[x] and 'se retrage la cererea lui' not in fise[x]: e.append(f'{x}: imagine cu drepturi rezervate, fără mențiunea retragerii la cerere')
         if b'Exif' in (R/f'img-actori/{x}.jpg').read_bytes()[:4000]: e.append(f'{x}.jpg: a păstrat metadatele fișierului original')
+    rez=sum('Drepturile aparțin titularului' in f for f in fise.values()); m=re.search(r'iar (\d+) au drepturi rezervate și se retrag la cererea titularului',h)
+    if rez!=(int(m[1]) if m else 0): e.append(f'actori.html: {rez} imagini cu drepturi rezervate, în text {m[1] if m else "niciuna"}')
+    if rez and 'drepturi rezervate' not in (R/'LICENSE').read_text(encoding='utf8'): e.append('LICENSE: nu pomenește imaginile cu drepturi rezervate')
     e+=[f'{f}: nu spune că fotografiile au alt regim juridic' for f in ('LICENSE','README.md','.zenodo.json','index.html') if 'img-actori/' not in (R/f).read_text(encoding='utf8')]
     return e
 @test('Capitolele sunt în ordine')

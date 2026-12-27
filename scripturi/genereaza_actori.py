@@ -10,9 +10,9 @@ Reguli aplicate aici:
 - în citate, numele persoanelor fără fișă de actor se înlocuiesc cu o descriere între paranteze drepte;
 - fotografiile libere (portrete.tsv) au licență Creative Commons, sunt opere ale guvernului SUA sau sunt
   declarate în domeniul public pe Wikimedia Commons (fotografii românești publicate în 1990, cu autor necunoscut);
-- din portrete-rezervate.tsv se publică numai imaginile a căror sursă permite reproducerea cu menționarea ei („sursa”);
-  creditul arată sursa, regimul drepturilor și temeiul identificării, iar imaginea nu intră sub CC BY 4.0. Celelalte
-  („rezervate”) așteaptă acordul titularului; se pot vedea local cu --cu-rezervate, dar testele resping publicarea lor;
+- imaginile din portrete-rezervate.tsv nu intră sub CC BY 4.0; creditul arată sursa, regimul drepturilor și temeiul
+  identificării. „sursa”: reproducerea este permisă cu menționarea sursei. „rezervate”: acordul titularului se cere
+  ulterior (hotărârea autorului, 27.12.2026), iar imaginea se retrage la cererea lui. „refuzate”: imaginea nu se publică;
 - nimeni nu este identificat după chip, ci numai după legendă, titlu sau prezentare verbală;
 - meniul și subsolul se preiau din bucuresti.html, ca pagina să rămână la fel cu restul site-ului.
 """
@@ -171,8 +171,8 @@ def catre(i, text=None):
 
 # ---------- fotografii ----------
 FOTO = {}
-FARA_ACORD = set()   # există o imagine, dar titularul nu a permis încă reproducerea ei
-DREPTURI = {'rezervate': 'Drepturile aparțin titularului; imaginea nu intră sub licența CC BY 4.0.',
+FARA_ACORD = set()   # există o imagine, dar titularul a refuzat reproducerea ei
+DREPTURI = {'rezervate': 'Drepturile aparțin titularului; imaginea nu intră sub licența CC BY 4.0 și se retrage la cererea lui.',
             'sursa': 'Sursa permite reproducerea cu menționarea ei; imaginea nu intră sub licența CC BY 4.0.'}
 def fotografii():
     from PIL import Image
@@ -195,7 +195,7 @@ def fotografii():
     for p in rezervate:
         if p['actor'] not in dupa_nume: raise SystemExit(f'portrete-rezervate.tsv: actor necunoscut, {p["actor"]}')
         i = dupa_nume[p['actor']]   # o imagine aleasă aici o înlocuiește pe cea liberă
-        if p['drepturi'] == 'rezervate' and '--cu-rezervate' not in sys.argv:
+        if p['drepturi'] == 'refuzate':
             if i not in FOTO: FARA_ACORD.add(i)
             continue
         img = Image.open(DATE / p['fisier_local']).convert('RGB')
@@ -260,9 +260,9 @@ ale = lambda i: [r for r in REL if i in (r['actor_id'], r['tinta_id'])]
 def fisa(i):
     a = ACT[i]; f = sorted((r for r in REL if r['actor_id'] == i and r['tip'] == 'functie'), key=lambda r: (moment(r['de_la'], False), r['id'])); at = [r for r in REL if r['actor_id'] == i and r['tip'] == 'atribuire']
     cf = [r for r in REL if i in (r['actor_id'], r['tinta_id']) and r['tip'] == 'conflict']
-    foto = (f'<figure class="foto"><img src="{FOTO[i]["src"]}" width="240" height="300" loading="lazy" alt="Fotografie: {e(a["nume"])}{", " + FOTO[i]["an"] if FOTO[i]["an"] else ""}"/>'
+    foto = (f'<figure class="foto"><img src="{FOTO[i]["src"]}" width="240" height="300" loading="lazy" alt="{"Portret pictat" if "pictat" in FOTO[i]["autor"] else "Fotografie"}: {e(a["nume"])}{", " + FOTO[i]["an"] if FOTO[i]["an"] else ""}"/>'
             f'<figcaption>{credit(i)}</figcaption></figure>') if i in FOTO else \
-           f'<div class="foto fara"><span class="av av-m t-{a["tabara_22dec"]}" aria-hidden="true">{initiale(i)}</span><span>{"Fotografia găsită are drepturi rezervate; va fi adăugată dacă titularul permite." if i in FARA_ACORD else "Nu a fost găsită nicio imagine publică însoțită de numele acestei persoane."}</span></div>'
+           f'<div class="foto fara"><span class="av av-m t-{a["tabara_22dec"]}" aria-hidden="true">{initiale(i)}</span><span>{"Titularul drepturilor nu a permis reproducerea fotografiei găsite." if i in FARA_ACORD else "Nu a fost găsită nicio imagine publică însoțită de numele acestei persoane."}</span></div>'
     web = ''.join(f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s["titlu"])}</a>, consultat la {zi(s["consultat"])}</li>' if s['tip'] == 'web'
                   else f'<li>{sursa(s["ref"])}</li>' for s in a['surse'])
     stud = a.get('studii_urss') or 'neconsemnate în sursele consultate'
@@ -842,7 +842,7 @@ struct = ''.join(structura(i) for i in INS if INS[i]['tip'] == 'institutie')
 tinte = ''.join(structura(i) for i in INS if INS[i]['tip'] == 'tinta_atribuire')
 def insiruire(L): return ', '.join(L[:-1]) + ' și ' + L[-1] if len(L) > 1 else ''.join(L)
 _r = [ACT[i]['nume'] for i in ACT if i in FARA_ACORD]; _n = [ACT[i]['nume'] for i in ACT if i not in FOTO and i not in FARA_ACORD]
-fara_foto = (f'Pentru {e(insiruire(_r))} se afișează inițialele, deoarece fotografiile găsite au drepturi rezervate și nu pot fi publicate fără acordul titularilor. ' if _r else '') + \
+fara_foto = (f'Pentru {e(insiruire(_r))} se afișează inițialele, deoarece titularii drepturilor nu au permis reproducerea fotografiilor găsite. ' if _r else '') + \
             (f'Pentru {e(insiruire(_n))} nu a fost găsită nicio imagine publică însoțită de nume.' if _n else '')
 credite = ''.join(f'<li><strong>{e(ACT[i]["nume"])}.</strong> {credit(i)}</li>' for i in ACT if i in FOTO)
 legenda = ''.join(f'<li><span class="pct t-{k}"></span>{e(n)}</li>' for k, n, _ in TABERE)
@@ -952,7 +952,7 @@ html = f'''<!DOCTYPE html>
     <li>Cele patru momente nu redau schimbările dintre ele, iar unele date diferă de la o sursă la alta; diferențele sunt consemnate în fișe.</li>
     <li>Subordonarea formală nu arată cine a hotărât de fapt și nici dacă un ordin a fost executat.</li>
   </ul>
-  <details class="actor cred"><summary><span class="ac-n"><strong>Creditele fotografiilor</strong></span><span class="ac-r">{cate(len(FOTO), 'fotografie', 'fotografii')}</span></summary><div class="fisa"><p class="mic">Toate fotografiile au fost decupate și redimensionate; fețele nu au fost modificate. {cate(sum('drepturi' not in p for p in FOTO.values()), 'imagine are', 'imagini au')} licență liberă sau se află în domeniul public. Celelalte {sum('drepturi' in p for p in FOTO.values())} provin din surse care permit reproducerea cu menționarea lor și nu intră sub licența CC BY 4.0. Nimeni nu a fost identificat după chip, ci numai după legendă, titlu sau prezentare verbală{'; unde identificarea este doar probabilă, creditul o spune' if any('probabilă' in p.get('ident', '') for p in FOTO.values()) else ''}. {fara_foto}</p><ul class="mic">{credite}</ul></div></details>
+  <details class="actor cred"><summary><span class="ac-n"><strong>Creditele fotografiilor</strong></span><span class="ac-r">{cate(len(FOTO), 'fotografie', 'fotografii')}</span></summary><div class="fisa"><p class="mic">Toate fotografiile au fost decupate și redimensionate; fețele nu au fost modificate. {cate(sum('drepturi' not in p for p in FOTO.values()), 'imagine are', 'imagini au')} licență liberă sau se află în domeniul public. Celelalte {sum('drepturi' in p for p in FOTO.values())} nu intră sub licența CC BY 4.0: {cate(sum(p.get('drepturi')==DREPTURI['sursa'] for p in FOTO.values()), 'provine', 'provin')} din surse care permit reproducerea cu menționarea lor, iar {sum(p.get('drepturi')==DREPTURI['rezervate'] for p in FOTO.values())} au drepturi rezervate și se retrag la cererea titularului, la adresa decembrie1989.open@gmail.com. Nimeni nu a fost identificat după chip, ci numai după legendă, titlu sau prezentare verbală{'; unde identificarea este doar probabilă, creditul o spune' if any('probabilă' in p.get('ident', '') for p in FOTO.values()) else ''}. {fara_foto}</p><ul class="mic">{credite}</ul></div></details>
 </section>
 </main>
 
