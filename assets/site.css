@@ -1400,3 +1400,10 @@ main .spread + .table-card { margin-top: 18px; }
   .m-card.lat { columns: 1; padding: 18px 18px; }
   .cards-rand .m-card { padding: 18px 18px; }
 }
+
+/* pagina de start: rezumatul metodei, înaintea rezultatelor istorice */
+.tldr-metoda { margin: 0 0 24px; padding: 0 0 22px; border-bottom: 1px solid var(--rule-strong); }
+.tldr-metoda h3 { font-family: "Newsreader", Georgia, serif; font-size: 22px; font-weight: 600; margin: 2px 0 8px; color: var(--ink); }
+.tldr-metoda p { font-family: "Newsreader", Georgia, serif; font-size: 17px; line-height: 1.5; color: var(--ink); margin: 0 0 8px; }
+.tldr-metoda .tldr-jump { margin-right: 18px; }
+@media (min-width: 960px) { .tldr-metoda p { columns: 2; column-gap: 36px; } }
