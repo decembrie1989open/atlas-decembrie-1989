@@ -69,6 +69,12 @@ Kappa Cohen și alfa Krippendorff ordinal între `fara` și `fara_2`, între cel
 - **Gemini** nu primește fragmentele din notele SRI (Galați, Ploiești). Cele 40 de fragmente codificate individual provin numai din Raport.
 - **Efortul de raționament** al modelului este cel implicit al interfeței; protocolul nu îl fixase.
 
+**27 decembrie 2026, după rezultatele cu Claude și înaintea rulării cu Gemini.** Testele, pragurile și fragmentele nu se schimbă.
+
+- **Modelul și clientul:** Gemini 4 Carbon, nivelul mediu de raționament (`gemini-4-carbon-medium`), prin clientul Antigravity (`agy`). Clientul Gemini CLI, prevăzut inițial, nu mai este autentificat și nu oferă acest model.
+- **Instrucțiunile** codificatorului se află în mesaj, înaintea fragmentelor, fiindcă acest client nu permite înlocuirea instrucțiunilor proprii. La Claude, ele au înlocuit instrucțiunile de sistem. O diferență între modele poate proveni și de aici.
+- **Contextul:** întrebat ce informații a primit, modelul nu a indicat nimic despre studiu. Fiecare lot pornește într-un director gol. Un răspuns pentru care modelul a folosit instrumente se respinge.
+
 ## Rezultate
 **27 decembrie 2026, Claude Opus 5.6.** 360 de loturi, toate acceptate la prima încercare; niciun cod lipsă. Datele: `date/experimente_v4/`; ieșirea completă: `teste/referinta/experimente_v4.txt`.
 

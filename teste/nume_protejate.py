@@ -33,33 +33,42 @@ def imagine(b):
     elif b[:3]==b'\xff\xd8\xff':
         i=2
         while True:
-            if i+4>len(b) or b[i]!=0xFF: raise ValueError('JPEG incomplet')
+            if i+2>len(b) or b[i]!=0xFF: raise ValueError('JPEG incomplet')
             m,n=b[i+1],int.from_bytes(b[i+2:i+4],'big')
-            if m==0xDA: break
-            if m==0xFE or 0xE1<=m<=0xEF and not(m==0xEE and b[i+4:i+9]==b'Adobe'): raise ValueError(f'imagine cu metadate: segmentul {m:#x}')
+            if m==0xD9: break
+            if m==0xFE or 0xE0<=m<=0xEF and (m,n,b[i+4:i+9]) not in((0xE0,16,b'JFIF\0'),(0xEE,14,b'Adobe')): raise ValueError(f'imagine cu metadate: segmentul {m:#x}')
             i+=2+n
-        f=b.find(b'\xff\xd9',i)
-        if f<0 or b[f+2:].strip(b'\0'): raise ValueError('date după sfârșitul imaginii')
+            if m==0xDA:   # datele comprimate, până la următorul marcaj; după fiecare parcurgere urmează alte segmente
+                while i+1<len(b) and not(b[i]==0xFF and b[i+1] not in(0,*range(0xD0,0xD8))): i+=1
+        if b[i+2:].strip(b'\0\r\n'): raise ValueError('date după sfârșitul imaginii')
     else: raise ValueError('format de imagine neverificabil')
+def siruri(b):
+    """Șirurile PDF, decodate: hexazecimale sau literale, cu secvențe de evitare, în UTF-16 sau pe un octet."""
+    E={b'n':b'\n',b'r':b'\r',b't':b'\t',b'b':b'\b',b'f':b'\f'}
+    r=[bytes.fromhex((h+b'0'*(len(h)%2)).decode()) for h in (re.sub(rb'\s',b'',x) for x in re.findall(rb'(?<!<)<([0-9A-Fa-f\s]+)>(?!>)',b))]
+    r+=[re.sub(rb'\\([0-7]{1,3}|\r?\n|.)',lambda m:bytes([int(m[1],8)&255]) if m[1][:1].isdigit() else E.get(m[1],b'' if m[1].strip()==b'' else m[1]),x,flags=re.S) for x in re.findall(rb'\(((?:\\.|[^\\()]|\((?:\\.|[^\\()])*\))*)\)',b,re.S)]
+    return ' \n '.join(x[2:].decode('utf-16-be','replace') if x[:2]==b'\xfe\xff' else toate_codarile(x) for x in r)
 def obiecte_pdf(b):
-    """Părțile din PDF pe care pdftotext și pdfinfo nu le redau: textul din afara fluxurilor, obiectele comprimate și metadatele."""
-    if re.search(rb'/EmbeddedFile|/Filespec|/Encrypt\b',b): raise ValueError('PDF cu fișiere atașate sau criptat')
-    r=[]; u=0
+    """Tot ce conține PDF-ul în afara pixelilor: obiectele, fluxurile decomprimate, imaginile JPEG. Ce nu poate fi citit se respinge."""
+    r=[]; o=[]; u=0
     for m in re.finditer(rb'stream\r?\n(.*?)endstream',b,re.S):
-        cap=b[max(u,b.rfind(b' obj',0,m.start())):m.start()]; r.append(b[u:m.start()]); u=m.end()
-        if b'/Filter' not in cap: r.append(m[1])
-        elif b'/ObjStm' in cap or b'/Metadata' in cap:
-            o=zlib.decompressobj()
-            try: d=o.decompress(m[1])
-            except zlib.error: d=None
-            if d is None or not o.eof: raise ValueError('PDF cu un obiect care nu poate fi citit')
-            if re.search(rb'/EmbeddedFile|/Filespec',d): raise ValueError('PDF cu fișiere atașate')
-            r.append(d)
-    return b'\n'.join(r+[b[u:]])
+        cap=b[max(u,b.rfind(b' obj',0,m.start())):m.start()]; o.append(b[u:m.start()]); u=m.end(); f=re.findall(rb'/(\w+Decode)\b',cap)
+        if not f and b'/Filter' not in cap: r.append(m[1]); continue
+        if f==[b'DCTDecode']: imagine(m[1].rstrip(b'\r\n')); continue
+        if f!=[b'FlateDecode']: raise ValueError('PDF cu un flux care nu poate fi citit')
+        z=zlib.decompressobj()
+        try: d=z.decompress(m[1])
+        except zlib.error: d=None
+        if d is None or not z.eof: raise ValueError('PDF cu un obiect care nu poate fi citit')
+        if re.search(rb'/Subtype\s*/Image\b',cap): continue   # pixeli
+        (o if b'/ObjStm' in cap else r).append(d)
+    o=b'\n'.join(o+[b[u:]])
+    if re.search(rb'/EmbeddedFile|/Filespec|/Encrypt\b',o): raise ValueError('PDF cu fișiere atașate sau criptat')
+    return toate_codarile(o)+' \n '+siruri(o)+' \n '+' \n '.join(x.decode(c,'replace') for x in r for c in('utf8','latin-1'))
 def text(nume,octeti):
     x=Path(nume).suffix.lower()
     if octeti[:5]==b'%PDF-' or x=='.pdf':
-        brut=toate_codarile(obiecte_pdf(octeti))
+        brut=obiecte_pdf(octeti)
         for p in(['pdftotext','-','-'],['pdfinfo','-'],['pdfinfo','-meta','-']):
             r=subprocess.run(p,input=octeti,capture_output=True)
             if r.returncode: raise ValueError('PDF care nu poate fi citit')
