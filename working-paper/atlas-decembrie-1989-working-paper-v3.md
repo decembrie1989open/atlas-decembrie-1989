@@ -391,7 +391,7 @@ Cazul București este compatibil cu Ipotezele I și III și precizează două di
 
 > **IPOTEZA IV.** Sursele nu susțin o intervenție sovietică decisă în prealabil.
 >
-> **Verdict:** Susținută în limitele corpusului. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza acestuia. O declarație din 2017 afirmă contrariul, fără document în sprijin.
+> **Verdict:** Susținută în limitele corpusului. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza acestuia. O declarație din 2017 afirmă contrariul, iar alte două, din 2018, pun diversiunea pe seama unor militari apropiați de Moscova; rechizitoriul nu reproduce niciun document în sprijin.
 >
 > **Proba principală:** Documentele diplomatice publicate arată, la 20 decembrie, o conducere sovietică informată din presa occidentală și, la 24 decembrie, un refuz al intervenției militare. O cronologie atribuită fondului MApN, reluată aproape identic de ofițerul care a făcut legătura, atestă un demers exploratoriu pornit de la București, nu executarea unui plan al Moscovei.
 
