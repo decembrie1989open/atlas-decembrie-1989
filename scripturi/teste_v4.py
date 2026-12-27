@@ -3,7 +3,7 @@
 Folosire: python3 -B scripturi/teste_v4.py DIR   (DIR conține fișierele CSV de mai jos)
   t1_coduri.csv : codificator,oras,c1,c2,c3,c4,ant1,ant2,ant3,ant4,recunoscut   (coduri 0/1/2/NC; ant = da/nu/neclar)
   t1_bilant.csv : oras,tip,minim,maxim,principal,populatie                      (tip = principal/secundar)
-  t2_episoade.csv : id,oras,verificare_a,verificare_b,alarma,foc,discutabil,scurt   (da/nu/NC)
+  t2_episoade.csv : id,oras,verificare_a,verificare_b,alarma,foc,discutabil,scurt,indiciu   (da/nu/NC)
   t3_coduri.csv : caz,cod_1,cod_2
   python3 -B scripturi/teste_v4.py --proba   verifică funcțiile pe valori cunoscute"""
 import csv,sys,random,math,statistics as st
@@ -92,7 +92,7 @@ def t2(d):
         print(f'    {nume}: da → foc {p1}, fără foc {q1}; nu → foc {p2}, fără foc {q2}; raportul cotelor (corecție 0,5) = {f3(OR)}; p = {f4(p) if ok else "necalculat (prag din protocol)"}'); return p
     ac=lambda r:r['verificare_a'] if r['verificare_a']==r['verificare_b'] else 'NC'
     p=run('PRINCIPAL, verificare',E,ac); run('secundar, alarmă anterioară',E,lambda r:r['alarma'])
-    run('fără episoadele discutabile',[r for r in E if r.get('discutabil')!='da'],ac); run('fără textele scurte',[r for r in E if r.get('scurt')!='da'],ac)
+    run('fără episoadele discutabile',[r for r in E if r.get('discutabil')!='da'],ac); run('fără textele scurte',[r for r in E if r.get('scurt')!='da'],ac); run('fără textele care par să trădeze deznodământul',[r for r in E if r.get('indiciu')!='da'],ac)
     v={}; [v.setdefault(r['oras'],r) for r in sorted(E,key=lambda r:r['id']) if ac(r)!='NC']; run('un episod pe oraș',list(v.values()),ac); return p
 def t3(d):
     R=citeste(d,'t3_coduri.csv'); x=[r['cod_1'] for r in R]; y=[r['cod_2'] for r in R]; g=random.Random(SEED); B=[]
