@@ -178,7 +178,7 @@ def acord():
 
 if __name__ == "__main__":
     d = citeste()
-    print("EXEMPLELE DE CALCUL DIN CAPITOLUL 15")
+    print("EXEMPLELE DE CALCUL DIN CAPITOLUL 4")
     for f in (permutare, ranguri, corelatie, teste_multiple, populatie, variante, neconcludent):
         f(d)
     texte()

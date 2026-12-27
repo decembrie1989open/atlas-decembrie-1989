@@ -461,7 +461,7 @@ def tipareste_categorii(rows, col22=None):
 
 def run_extras_2019(sr_spans):
     print("\n" + "=" * 78)
-    print("CAPITOLUL 10: RECHIZITORIUL DIN 2019, EXTRASUL ANONIMIZAT (CONTROL)")
+    print("CAPITOLUL 12: RECHIZITORIUL DIN 2019, EXTRASUL ANONIMIZAT (CONTROL)")
     print("=" * 78)
 
     # 9. HIP-027: fragmente distincte din extras și clasificarea lor manuală
@@ -626,7 +626,7 @@ def trimiteri_la_parchet(eticheta, spans, loc, rows=None):
 
 def run_2019_integral(docs38):
     print("\n" + "=" * 78)
-    print("CAPITOLUL 10: RECHIZITORIUL DIN 5 APRILIE 2019, VOLUMUL I INTEGRAL (OFF-2019-I)")
+    print("CAPITOLUL 12: RECHIZITORIUL DIN 5 APRILIE 2019, VOLUMUL I INTEGRAL (OFF-2019-I)")
     print("=" * 78)
     nume = "clasificare_pasaje_senat_rechizitoriu_2019_integral.csv"
     linii = citeste_paginat(OFF2019I)
@@ -738,7 +738,7 @@ def ponderi_text_comun(docs38, sr_spans19, lin19):
 
 def run_2022(sr_spans19, docs38, linii_integral):
     print("\n" + "=" * 78)
-    print("CAPITOLUL 10: RECHIZITORIUL DIN 29 IULIE 2022 (OFF-2022)")
+    print("CAPITOLUL 12: RECHIZITORIUL DIN 29 IULIE 2022 (OFF-2022)")
     print("=" * 78)
     nume = "clasificare_pasaje_senat_rechizitoriu_2022.csv"
     linii_2022 = citeste_paginat(OFF2022)
@@ -959,7 +959,7 @@ def numara_actori(text):
 def run_mentiuni(linii_integral):
     """14. Aceleași șabloane pentru Raportul Senatului, 2019 (extras și integral) și 2022."""
     print("\n" + "=" * 78)
-    print("CAPITOLUL 11: MENȚIUNILE CELOR 26 DE ACTORI (HIP-022)")
+    print("CAPITOLUL 13: MENȚIUNILE CELOR 26 DE ACTORI (HIP-022)")
     print("=" * 78)
     rows = citeste_csv("mentiuni_actori_rapoarte.csv")
     if [r["actor"] for r in rows] != list(SABLOANE_ACTORI):

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Testele T1-T3 din date/protocol_teste_v4.md. Numai biblioteca standard; seed = 42.
 Folosire: python3 -B scripturi/teste_v4.py DIR   (DIR conține fișierele CSV de mai jos)
-  t1_coduri.csv : codificator,oras,c1,c2,c3,c4,ant1,ant2,ant3,ant4,recunoscut   (coduri 0/1/2/NC; ant = da/nu/neclar)
+  t1_coduri.csv : codificator,oras,c1,c2,c3,c4,ant1,ant2,ant3,ant4,recunoscut,stia_bilantul   (coduri 0/1/2/NC; ant = da/nu/neclar)
   t1_bilant.csv : oras,tip,minim,maxim,principal,populatie                      (tip = principal/secundar)
   t2_episoade.csv : id,oras,verificare_a,verificare_b,alarma,foc,discutabil,scurt,indiciu   (da/nu/NC)
   t3_coduri.csv : caz,cod_1,cod_2
   python3 -B scripturi/teste_v4.py --proba   verifică funcțiile pe valori cunoscute"""
-import csv,sys,random,math,statistics as st
+import csv,re,sys,random,math,statistics as st
 from itertools import combinations
 N,SEED=20000,42
 def rang(x):
@@ -83,6 +83,7 @@ def t1(d):
     c4=[(st.median(v),float(B[o]['principal'])) for o in P if B[o]['principal'] not in('','NA') and len(v:=[int(r['c4']) for r in C if r['oras']==o and r['c4'] in('0','1','2')])>=2]
     if len(c4)>=6: print(f'    C4, separat (dependentă în parte de rezultat): N = {len(c4)}; rho = {f3(spearman(*map(list,zip(*c4))))}')
     return p
+def localitate(r): return re.sub(r' \((la dus|la întors)\)$','',r['oras'])   # două episoade din același loc
 def t2(d):
     E=citeste(d,'t2_episoade.csv'); a=[r['verificare_a'] for r in E]; b=[r['verificare_b'] for r in E]
     print(f'\nT2. Posibilitatea verificării și deschiderea focului\n  Episoade: {len(E)}; kappa între codificatori: {f3(kappa(a,b))}')
@@ -93,7 +94,7 @@ def t2(d):
     ac=lambda r:r['verificare_a'] if r['verificare_a']==r['verificare_b'] else 'NC'
     p=run('PRINCIPAL, verificare',E,ac); run('secundar, alarmă anterioară',E,lambda r:r['alarma'])
     run('fără episoadele discutabile',[r for r in E if r.get('discutabil')!='da'],ac); run('fără textele scurte',[r for r in E if r.get('scurt')!='da'],ac); run('fără textele care par să trădeze deznodământul',[r for r in E if r.get('indiciu')!='da'],ac)
-    v={}; [v.setdefault(r['oras'],r) for r in sorted(E,key=lambda r:r['id']) if ac(r)!='NC']; run('un episod pe oraș',list(v.values()),ac); return p
+    v={}; [v.setdefault(localitate(r),r) for r in sorted(E,key=lambda r:r['id']) if ac(r)!='NC']; run('un episod pe oraș',list(v.values()),ac); return p
 def t3(d):
     R=citeste(d,'t3_coduri.csv'); x=[r['cod_1'] for r in R]; y=[r['cod_2'] for r in R]; g=random.Random(SEED); B=[]
     for _ in range(N):
@@ -105,12 +106,13 @@ def dupa(d):
     print('\nCONTROALE ADĂUGATE DUPĂ REZULTAT'); C=citeste(d,'t1_coduri.csv'); B={r['oras']:r for r in citeste(d,'t1_bilant.csv')}; P=[o for o in B if B[o]['tip']=='principal' and B[o]['principal']!='NA']
     def run(n,f):
         z=[(f(o),float(B[o]['principal'])) for o in P]; z=[x for x in z if x[0] is not None]; r,p=perm(*map(list,zip(*z))); print(f'    T1, {n}: N = {len(z)}; rho = {f3(r)}; p = {f4(p)}')
+    print(f"    T1, orașe din Raport recunoscute: {sum(r['recunoscut']=='da' for r in C if B[r['oras']]['tip']=='principal')} din {sum(B[r['oras']]['tip']=='principal' for r in C)} codificări; bilanț știut sau bănuit: {sum(r['stia_bilantul']=='da' for r in C)} din {len(C)}")
     D=[r for r in C if r['recunoscut']=='nu']
     def neres(o):
         m=[st.median(v) for k in(1,2,3) if (v:=[int(r[f'c{k}']) for r in D if r['oras']==o and r[f'c{k}']!='NC'])]; return st.fmean(m) if len(m)>=2 else None
     run('numai codurile celor care nu au recunoscut orașul',neres); run('numai C1 și C2',lambda o:scor(C,o,conds=(1,2)))
     ac=lambda r:r['verificare_a'] if r['verificare_a']==r['verificare_b'] else 'NC'
-    E=citeste(d,'t2_episoade.csv'); q=[r for r in E if ac(r)!='NC']; I={}; [I.setdefault(r['oras'],[]).append(i) for i,r in enumerate(q)]; g=random.Random(SEED); S=[]; o=sum(ac(r)=='da' and r['foc']=='da' for r in q)
+    E=citeste(d,'t2_episoade.csv'); q=[r for r in E if ac(r)!='NC']; I={}; [I.setdefault(localitate(r),[]).append(i) for i,r in enumerate(q)]; g=random.Random(SEED); S=[]; o=sum(ac(r)=='da' and r['foc']=='da' for r in q)
     for _ in range(N):
         f=[r['foc'] for r in q]
         for L in I.values():

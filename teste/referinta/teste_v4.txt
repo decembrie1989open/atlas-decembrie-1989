@@ -23,7 +23,7 @@ T2. Posibilitatea verificării și deschiderea focului
     fără episoadele discutabile: da → foc 2, fără foc 10; nu → foc 11, fără foc 4; raportul cotelor (corecție 0,5) = 0,093; p = 0,0063
     fără textele scurte: da → foc 4, fără foc 14; nu → foc 17, fără foc 4; raportul cotelor (corecție 0,5) = 0,080; p = 0,0004
     fără textele care par să trădeze deznodământul: da → foc 3, fără foc 17; nu → foc 10, fără foc 2; raportul cotelor (corecție 0,5) = 0,048; p = 0,0002
-    un episod pe oraș: da → foc 3, fără foc 8; nu → foc 3, fără foc 2; raportul cotelor (corecție 0,5) = 0,294; p = 0,2995
+    un episod pe oraș: da → foc 2, fără foc 8; nu → foc 3, fără foc 2; raportul cotelor (corecție 0,5) = 0,210; p = 0,2507
 
 T3. Fiabilitatea codificării deceselor
   N = 72; acord 69; kappa = 0,884; interval 95% (bootstrap): 0,733–1,000; prag 0,60
@@ -36,7 +36,8 @@ T3. Fiabilitatea codificării deceselor
 Corecția Holm: {'T1': '0,0142', 'T2': '0,0003'}
 
 CONTROALE ADĂUGATE DUPĂ REZULTAT
+    T1, orașe din Raport recunoscute: 32 din 48 codificări; bilanț știut sau bănuit: 24 din 54
     T1, numai codurile celor care nu au recunoscut orașul: N = 6; rho = -0,213; p = 0,7352
     T1, numai C1 și C2: N = 12; rho = -0,634; p = 0,0304
-    T2, permutare numai în interiorul orașului: foc deși verificarea era posibilă 4, așteptat 9,161; p = 0,0000
+    T2, permutare numai în interiorul orașului: foc deși verificarea era posibilă 4, așteptat 9,160; p = 0,0001
     T2, episoade fără concluzie: 60, dintre care 16 cu foc

@@ -63,7 +63,7 @@ ANALIZE TRANSVERSALE: TEXTE COMUNE, ACTORI, CRONOLOGIE, MUNIȚIE, ARHIVE (WORKIN
     sovietic/URSS  :  3
 
 ==============================================================================
-CAPITOLUL 10: RECHIZITORIUL DIN 2019, EXTRASUL ANONIMIZAT (CONTROL)
+CAPITOLUL 12: RECHIZITORIUL DIN 2019, EXTRASUL ANONIMIZAT (CONTROL)
 ==============================================================================
 
 [HIP-027 · extras 2019] Pasaje comune cu Raportul Senatului, fără dublă numărare:
@@ -77,7 +77,7 @@ CAPITOLUL 10: RECHIZITORIUL DIN 2019, EXTRASUL ANONIMIZAT (CONTROL)
     total            :  91 fragmente, 2131 cuvinte
 
 ==============================================================================
-CAPITOLUL 10: RECHIZITORIUL DIN 5 APRILIE 2019, VOLUMUL I INTEGRAL (OFF-2019-I)
+CAPITOLUL 12: RECHIZITORIUL DIN 5 APRILIE 2019, VOLUMUL I INTEGRAL (OFF-2019-I)
 ==============================================================================
 
 [HIP-027 · Senat–2019 integral]
@@ -154,7 +154,7 @@ CAPITOLUL 10: RECHIZITORIUL DIN 5 APRILIE 2019, VOLUMUL I INTEGRAL (OFF-2019-I)
   Verificare: pozitii_text_comun_2019_integral.csv = text (1338 rânduri).
 
 ==============================================================================
-CAPITOLUL 10: RECHIZITORIUL DIN 29 IULIE 2022 (OFF-2022)
+CAPITOLUL 12: RECHIZITORIUL DIN 29 IULIE 2022 (OFF-2022)
 ==============================================================================
 
 [HIP-027 · extras 2019–2022] Pasaje comune (≥12 cuvinte, fără dublă numărare):
@@ -252,7 +252,7 @@ CAPITOLUL 10: RECHIZITORIUL DIN 29 IULIE 2022 (OFF-2022)
   Verificare: pozitii_text_comun_sinteza1992.csv = text (65 rânduri: CAAT-1991, OFF-2019-I, OFF-2022, ORD-2015, SENAT-1994 opinii-separate, SENAT-1994 part8-extern)
 
 ==============================================================================
-CAPITOLUL 11: MENȚIUNILE CELOR 26 DE ACTORI (HIP-022)
+CAPITOLUL 13: MENȚIUNILE CELOR 26 DE ACTORI (HIP-022)
 ==============================================================================
 
   Verificare: senat_1994 = numărătoarea din text

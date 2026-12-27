@@ -1,17 +1,18 @@
-LICENȚE — Decembrie 1989 · Open Data (Working Paper v3.8)
+LICENȚE — Decembrie 1989 · Open Data (Working Paper v4.0)
 
-Acest depozit conține trei categorii de materiale, cu regimuri juridice diferite.
+Acest depozit conține patru categorii de materiale, cu regimuri juridice diferite.
 
 1. CONȚINUT ORIGINAL AL STUDIULUI — Creative Commons Attribution 4.0 International (CC BY 4.0)
    https://creativecommons.org/licenses/by/4.0/
 
    Se aplică: `working-paper/`, `figuri/` (cele 14 planșe), `ipoteze/`, `extractii/`,
    `date/*.csv`, `date/ATRIBUIRE_SI_SURSE.md`, `README.md`, paginile site-ului
-   (`index.html`, `pilon1.html`, `pilon2.html`, `pilon3.html`, `bucuresti.html`,
-   `metodologie.html`, `anexe.html`) și foile de stil/imaginile din `assets/`.
+   (`index.html`, `metodologie.html`, `ghid.html`, `pilon1.html`, `pilon2.html`,
+   `pilon3.html`, `bucuresti.html`, `actori.html`, `anexe.html`) și foile de
+   stil/imaginile din `assets/`. Fotografiile din `img-actori/` nu intră aici (vezi pct. 4).
 
    Atribuire sugerată:
-   „Decembrie 1989 · Open Data — Working Paper v3.8, DOI 10.5281/zenodo.25481446 (CC BY 4.0)”.
+   „Decembrie 1989 · Open Data — Working Paper v4.0, DOI 10.5281/zenodo.25481446 (CC BY 4.0)”.
 
    Citatele scurte din documente-sursă incluse în aceste materiale rămân supuse regimului
    documentului-sursă (vezi pct. 3); licența CC BY 4.0 acoperă doar contribuția originală
@@ -76,3 +77,19 @@ Acest depozit conține trei categorii de materiale, cu regimuri juridice diferit
    Dacă sunteți titularul unor drepturi asupra vreunui fișier și considerați că
    includerea lui nu este permisă, scrieți la decembrie1989.open@gmail.com;
    fișierul va fi înlocuit cu un link.
+
+4. FOTOGRAFII (`img-actori/`) — NU sunt acoperite de licențele de la pct. 1–2
+
+   Creditul fiecărei imagini (autor, sursă, regim juridic, temeiul identificării) se
+   află în `actori.html`, în fișa persoanei și în lista „Creditele fotografiilor”.
+
+   a) Imaginile de pe Wikimedia Commons păstrează licența indicată în credit
+      (Creative Commons sau domeniu public).
+   b) Celelalte imagini aparțin titularilor lor și provin din surse care permit
+      reproducerea cu menționarea lor. Sunt reproduse la dimensiune mică, numai pentru
+      identificarea unor persoane publice, și nu pot fi reutilizate în temeiul
+      licenței acestui depozit.
+
+   Dacă sunteți titularul drepturilor asupra unei imagini și considerați că
+   folosirea ei nu este permisă, scrieți la decembrie1989.open@gmail.com;
+   imaginea va fi eliminată.

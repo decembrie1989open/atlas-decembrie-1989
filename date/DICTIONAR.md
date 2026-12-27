@@ -118,6 +118,7 @@ Rânduri: 54. Un rând cuprinde răspunsurile unui codificator pentru un oraș: 
 | `ant3` | același lucru, pentru C3 | aceleași ca la `ant1` |
 | `ant4` | același lucru, pentru C4 | aceleași ca la `ant1` |
 | `recunoscut` | întrebat după codificare, codificatorul a numit corect orașul, cu o siguranță de cel puțin 50% | `da` = da; `nu` = nu |
+| `stia_bilantul` | întrebat după codificare, codificatorul a declarat că știa sau bănuia numărul morților; uneori se referea la morții de dinainte de 22 decembrie, de exemplu la Cluj-Napoca | `da` = da; `nu` = nu |
 
 ### `teste_v4/t1_bilant.csv`
 Rânduri: 18. Un rând este un oraș din testul T1. Bilanțuri preluate din surse, după regula din protocol, înaintea codificării.

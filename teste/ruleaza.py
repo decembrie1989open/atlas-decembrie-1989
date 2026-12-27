@@ -186,7 +186,7 @@ def _():
     return e
 @test('Lucrarea, fișele, site-ul, README, metadatele și datele spun același lucru')
 def _():
-    N,e=suprafete.toate([r.stdout for r in IES.values()])
+    N,e=suprafete.toate([r.stdout for r in IES.values()]+([] if EXT else [(REF/'analyze_pillar2_pillar3.txt').read_text(encoding='utf8')]))   # fără texte_externe/, acest script nu poate fi rulat; se citește referința
     mic={'cifre':3000,'afirmații paralele':700,'valori pe județe':35,'județe pe hartă':42,'trimiteri ipoteză–capitol':20}   # sub aceste valori, comparația nu mai citește ceea ce trebuie
     return e+[f'numai {N[k]} {k} comparate; se așteptau cel puțin {v}' for k,v in mic.items() if N[k]<v]
 @test('README și .zenodo.json redau titlul, sinteza și capitolele din lucrare')
@@ -214,6 +214,26 @@ def _():
     e+=[f'butonul „{t}” deschide {F[i][0]}' for i,t in B if i>=len(F) or not F[i][0].startswith(P.get(t,'?')) or not F[i][1].startswith('Figura '+t.split(' ')[0]+' —')]
     L={b.split('/')[-1]:a for a,b in re.findall(r'!\[(Figura [^\]]+)\]\(([^)]+)\)',T)}
     return e+[f'{f}: legenda de pe site nu este cea din lucrare' for f,c in F if L.get(f)!=c]
+@test('Fiecare fotografie are autor, sursă, regim juridic și temeiul identificării')
+def _():
+    h=(R/'actori.html').read_text(encoding='utf8'); F={p.stem for p in (R/'img-actori').glob('*.jpg')}; e=[]
+    fise={m[1]:m[2] for m in re.finditer(r'<details class="actor" id="actor-([a-z-]+)"(.*?)(?=<details class="actor|</section>)',h,re.S)}
+    if len(fise)!=30: e.append(f'actori.html: {len(fise)} fișe, nu 30')
+    folosite=set(re.findall(r'img-actori/([a-z-]+)\.jpg',h))
+    e+=[f'img-actori/{x}.jpg: '+('nefolosită în actori.html' if x in F else 'lipsește') for x in sorted(F^folosite)]
+    for i,f in fise.items():
+        m=re.search(r'<figcaption>(.*?)</figcaption>',f,re.S); c=m[1] if m else ''
+        if (i in F)!=bool(c): e.append(f'{i}: fotografie fără credit sau credit fără fotografie'); continue
+        if not c: continue
+        if f'img-actori/{i}.jpg' not in f: e.append(f'{i}: fișa arată altă fotografie')
+        if h.count(c)<2: e.append(f'{i}: creditul lipsește din lista „Creditele fotografiilor”')
+        liber='Wikimedia Commons' in c and 'rel="noopener license"' in c
+        if not liber and not ('Identificare: ' in c and 'nu intră sub licența CC BY 4.0' in c and 'href="http' in c): e.append(f'{i}: credit fără regim juridic, sursă sau temeiul identificării')
+    for x in F:
+        if x in fise and 'Drepturile aparțin titularului' in fise[x]: e.append(f'{x}: fotografie publicată fără acordul titularului')
+        if b'Exif' in (R/f'img-actori/{x}.jpg').read_bytes()[:4000]: e.append(f'{x}.jpg: a păstrat metadatele fișierului original')
+    e+=[f'{f}: nu spune că fotografiile au alt regim juridic' for f in ('LICENSE','README.md','.zenodo.json','index.html') if 'img-actori/' not in (R/f).read_text(encoding='utf8')]
+    return e
 @test('Capitolele sunt în ordine')
 def _():
     n=[int(x) for x in re.findall(r'^## (\d+)\. ',CORP,re.M)]; return [] if n==sorted(set(n)) else [f'ordinea capitolelor: {n}']
@@ -232,10 +252,16 @@ def _():
 def _():
     o=IES['audit_citate.py'].stdout; R3=lambda n:[int(x) for x in re.search(rf'(?m)^{n} +([\d ]+)$',o)[1].split()]
     l,w,t=R3('lucrare'),R3('pagini HTML'),R3('total'); s=lambda x:f'{x:,}'.replace(',','.')
-    sc=re.search(r'(\d+) numai după transcrierea.*?; (\d+) sub 12 caractere',o); C=lambda f:(R/f).read_text(encoding='utf8'); n,r,x=s(t[0]),s(t[1]+t[2]),s(t[3])
-    L=[('capitolul 3',CORP,f'{n} de ocurențe ({s(l[0])} în lucrare și {s(w[0])} pe site), {r} reproduc surse'),('capitolul 3',CORP,f'Celelalte {x} sunt titluri'),('capitolul 3',CORP,f'mai scurte de 12 caractere, {sc[2]} la număr'),('capitolul 3',CORP,f'În {sc[1]} de cazuri, comparația'),
-       ('antetul lucrării',T,f'{r} de citate în lucrare și pe site'),('anexe.html',C('anexe.html'),f'{r} de citate în lucrare și pe site'),('README',C('README.md'),f'{n} de texte între ghilimele, dintre care {r} sunt citate'),('Figura 12',C('scripturi/generate_macro_figures.py'),f'"{n} de texte între ghilimele"'),('Figura 12',C('scripturi/generate_macro_figures.py'),f'{r} citate din surse, căutate la locul indicat; {x} declarate separat')]
+    sc=re.search(r'(\d+) numai după transcrierea.*?; (\d+) sub 12 caractere',o); C=lambda f:(R/f).read_text(encoding='utf8'); n,r,x=s(t[0]),s(t[1]+t[2]),s(t[3]); de=lambda k:'de ' if k%100==0 or k%100>19 else ''   # „601 citate”, dar „474 de citate”
+    L=[('capitolul 3',CORP,f'{n} {de(t[0])}ocurențe ({s(l[0])} în lucrare și {s(w[0])} pe site), {r} reproduc surse'),('capitolul 3',CORP,f'Celelalte {x} sunt titluri'),('capitolul 3',CORP,f'mai scurte de 12 caractere, {sc[2]} la număr'),('capitolul 3',CORP,f'În {sc[1]} de cazuri, comparația'),
+       ('antetul lucrării',T,f'{r} {de(t[1]+t[2])}citate în lucrare și pe site'),('anexe.html',C('anexe.html'),f'{r} {de(t[1]+t[2])}citate în lucrare și pe site'),('README',C('README.md'),f'{n} {de(t[0])}texte între ghilimele, dintre care {r} sunt citate'),('Figura 12',C('scripturi/generate_macro_figures.py'),f'"{n} {de(t[0])}texte între ghilimele"'),('Figura 12',C('scripturi/generate_macro_figures.py'),f'{r} {de(t[1]+t[2])}citate din surse, căutate la locul indicat; {x} declarate separat')]
+    if not EXT: L=[x for x in L if x[2].startswith(('Celelalte','"'))]   # celelalte cifre se pot calcula numai cu texte_externe/
     return [f'{a} nu conține „{f}”' for a,b,f in L if f not in b]
+@test('Numărul citatelor care cer texte nepublicate este cel calculat')
+def _():
+    if EXT: return []   # se poate număra numai fără texte_externe/, cum rulează testele pe GitHub
+    n=[int(x) for x in re.search(r'(?m)^total +([\d ]+)$',IES['audit_citate.py'].stdout)[1].split()][4]
+    return [] if f'pentru {n} dintre acestea este nevoie de texte neincluse' in CORP else [f'capitolul 3 nu indică {n} de citate care cer texte neincluse']
 @test('PDF-ul conține textul actual al lucrării','publicare')
 def _():
     f=list((R/'working-paper').glob('*.pdf'))

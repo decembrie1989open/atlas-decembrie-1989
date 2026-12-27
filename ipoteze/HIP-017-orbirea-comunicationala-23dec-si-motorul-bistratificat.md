@@ -112,7 +112,7 @@ Rechizitoriul din `2022` nu analizează niciunul dintre cele trei incidente de m
 ---
 
 ## 5. Corecții față de v3.1
-- **În v3.3:** rolul semnalelor radar în luptele de la sol nu mai face parte din enunț: este afirmat de surse, dar nu este dovedit în niciun caz concret.
+- **În v3.3:** rolul semnalelor radar în luptele de la sol nu mai face parte din enunț: este documentat, indirect, într-un singur caz (v4.0): elicoptere trimise de la Tuzla să verifice ținte neconfirmate au fost lovite de apărarea aeroportului Kogălniceanu (`OFF-2022, p. 119–120`; Partea VII, L676); pentru luptele dintre unități terestre, este numai afirmat de surse.
 - **În v3.8:** întreruperea rețelelor Securității și ale Ministerului de Interne este plasată cel mai devreme în după-amiaza de `22 decembrie`; formularea din v3.3, potrivit căreia întreruperea nu poate explica luptele din noaptea de `22/23 decembrie`, este înlocuită.
 - **În v3.3:** întreruperea din `23 decembrie` nu mai este prezentată fără limita ei cronologică: ea nu explică luptele din noaptea de `22/23 decembrie`.
 - Căderea telefoanelor la Arad nu mai este prezentată ca efect al deciziei de la București: Raportul Senatului o atribuie unui ordin al comandantului diviziei.

@@ -1,4 +1,4 @@
-EXEMPLELE DE CALCUL DIN CAPITOLUL 15
+EXEMPLELE DE CALCUL DIN CAPITOLUL 4
 
 [1] TESTUL PRIN PERMUTARE
   Braila + Buzau          30,50   2,67  diferența  27,83  <- împărțirea reală
