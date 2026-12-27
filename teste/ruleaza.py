@@ -246,6 +246,8 @@ def _():
         if b'Exif' in (R/f'img-actori/{x}.jpg').read_bytes()[:4000]: e.append(f'{x}.jpg: a păstrat metadatele fișierului original')
     rez=sum('Drepturile aparțin titularului' in f for f in fise.values()); m=re.search(r'iar (\d+) au drepturi rezervate și se retrag la cererea titularului',h)
     if rez!=(int(m[1]) if m else 0): e.append(f'actori.html: {rez} imagini cu drepturi rezervate, în text {m[1] if m else "niciuna"}')
+    X={x for x in F if 'Drepturile aparțin titularului' in fise.get(x,'')}; G=set(re.findall(r'^img-actori/([a-z-]+)\.jpg export-ignore$',(R/'.gitattributes').read_text(encoding='utf8'),re.M))
+    e+=[f'{x}: '+('imagine cu drepturi rezervate, care ar intra în arhiva versiunii' if x in X else 'exclusă din arhivă, deși nu are drepturi rezervate') for x in sorted(X^G)]   # hotărârea autorului, 27.12.2026
     if rez and 'drepturi rezervate' not in (R/'LICENSE').read_text(encoding='utf8'): e.append('LICENSE: nu pomenește imaginile cu drepturi rezervate')
     e+=[f'{f}: nu spune că fotografiile au alt regim juridic' for f in ('LICENSE','README.md','.zenodo.json','index.html') if 'img-actori/' not in (R/f).read_text(encoding='utf8')]
     return e

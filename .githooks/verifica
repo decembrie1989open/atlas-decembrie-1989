@@ -5,7 +5,8 @@ arbore=$1; shift
 git cat-file -e "$arbore:teste/ruleaza.py" 2>/dev/null || { echo "Fără suită de regresie în $arbore; nu se verifică."; exit 0; }
 rad=$(git rev-parse --show-toplevel); GIT_DIR=$(git rev-parse --absolute-git-dir); export GIT_DIR
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT INT TERM
-mkdir -p "$tmp/atlas" && git archive "$arbore" | tar -x -C "$tmp/atlas" || exit 1
+# nu „git archive”: acesta omite fișierele marcate export-ignore, care fac totuși parte din commit
+mkdir -p "$tmp/atlas" && GIT_INDEX_FILE="$tmp/index" git read-tree "$arbore" && GIT_INDEX_FILE="$tmp/index" git checkout-index -a --prefix="$tmp/atlas/" || exit 1
 ext=""; for d in "$rad/texte_externe" "$rad/../atlas-decembrie-1989/texte_externe"; do [ -d "$d" ] && ext=$d && break; done
 if [ -n "$ext" ]; then ln -s "$ext" "$tmp/atlas/texte_externe"; else set -- "$@" --fara-externe; fi
 [ -f "$rad/../handoff-v3.3/nume-protejate.txt" ] && mkdir -p "$tmp/handoff-v3.3" && ln -s "$rad/../handoff-v3.3/nume-protejate.txt" "$tmp/handoff-v3.3/"

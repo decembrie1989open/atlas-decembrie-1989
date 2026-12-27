@@ -12,7 +12,8 @@ Reguli aplicate aici:
   declarate în domeniul public pe Wikimedia Commons (fotografii românești publicate în 1990, cu autor necunoscut);
 - imaginile din portrete-rezervate.tsv nu intră sub CC BY 4.0; creditul arată sursa, regimul drepturilor și temeiul
   identificării. „sursa”: reproducerea este permisă cu menționarea sursei. „rezervate”: acordul titularului se cere
-  ulterior (hotărârea autorului, 27.12.2026), iar imaginea se retrage la cererea lui. „refuzate”: imaginea nu se publică;
+  ulterior (hotărârea autorului, 27.12.2026), iar imaginea se retrage la cererea lui și lipsește din arhiva versiunii
+  (.gitattributes, scris aici). „refuzate” și „neconfirmate” (identificare nesigură): imaginea nu se publică;
 - nimeni nu este identificat după chip, ci numai după legendă, titlu sau prezentare verbală;
 - meniul și subsolul se preiau din bucuresti.html, ca pagina să rămână la fel cu restul site-ului.
 """
@@ -172,6 +173,7 @@ def catre(i, text=None):
 # ---------- fotografii ----------
 FOTO = {}
 FARA_ACORD = set()   # există o imagine, dar titularul a refuzat reproducerea ei
+NECONFIRMATE = set() # există o imagine, dar sursa nu arată sigur că este a persoanei
 DREPTURI = {'rezervate': 'Drepturile aparțin titularului; imaginea nu intră sub licența CC BY 4.0 și se retrage la cererea lui.',
             'sursa': 'Sursa permite reproducerea cu menționarea ei; imaginea nu intră sub licența CC BY 4.0.'}
 def fotografii():
@@ -195,6 +197,9 @@ def fotografii():
     for p in rezervate:
         if p['actor'] not in dupa_nume: raise SystemExit(f'portrete-rezervate.tsv: actor necunoscut, {p["actor"]}')
         i = dupa_nume[p['actor']]   # o imagine aleasă aici o înlocuiește pe cea liberă
+        if p['drepturi'] == 'neconfirmate':
+            if i not in FOTO: NECONFIRMATE.add(i)
+            continue
         if p['drepturi'] == 'refuzate':
             if i not in FOTO: FARA_ACORD.add(i)
             continue
@@ -208,6 +213,9 @@ def fotografii():
                    'pag': p['url_pagina'], 'titlu': p['titlu'], 'sursa': p['sursa'], 'ident': p['identificare'], 'drepturi': DREPTURI[p['drepturi']]}
     for f in dest.glob('*.jpg'):
         if f.stem not in FOTO: f.unlink()
+    # arhiva unei versiuni (Zenodo) nu mai poate fi modificată, deci nu cuprinde imaginile care se pot retrage la cerere
+    (RAD / '.gitattributes').write_text('# Imagini cu drepturi rezervate: rămân pe site, dar nu intră în arhivele versiunilor. Scris de scripturi/genereaza_actori.py\n' +
+        ''.join(f'img-actori/{i}.jpg export-ignore\n' for i in sorted(FOTO) if FOTO[i].get('drepturi') == DREPTURI['rezervate']), encoding='utf8')
 fotografii()
 
 def credit(i):
@@ -262,7 +270,7 @@ def fisa(i):
     cf = [r for r in REL if i in (r['actor_id'], r['tinta_id']) and r['tip'] == 'conflict']
     foto = (f'<figure class="foto"><img src="{FOTO[i]["src"]}" width="240" height="300" loading="lazy" alt="{"Portret pictat" if "pictat" in FOTO[i]["autor"] else "Fotografie"}: {e(a["nume"])}{", " + FOTO[i]["an"] if FOTO[i]["an"] else ""}"/>'
             f'<figcaption>{credit(i)}</figcaption></figure>') if i in FOTO else \
-           f'<div class="foto fara"><span class="av av-m t-{a["tabara_22dec"]}" aria-hidden="true">{initiale(i)}</span><span>{"Titularul drepturilor nu a permis reproducerea fotografiei găsite." if i in FARA_ACORD else "Nu a fost găsită nicio imagine publică însoțită de numele acestei persoane."}</span></div>'
+           f'<div class="foto fara"><span class="av av-m t-{a["tabara_22dec"]}" aria-hidden="true">{initiale(i)}</span><span>{"Titularul drepturilor nu a permis reproducerea fotografiei găsite." if i in FARA_ACORD else "Sursa fotografiei găsite nu arată cu certitudine cine este în imagine; ea va fi adăugată numai după confirmare." if i in NECONFIRMATE else "Nu a fost găsită nicio imagine publică însoțită de numele acestei persoane."}</span></div>'
     web = ''.join(f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s["titlu"])}</a>, consultat la {zi(s["consultat"])}</li>' if s['tip'] == 'web'
                   else f'<li>{sursa(s["ref"])}</li>' for s in a['surse'])
     stud = a.get('studii_urss') or 'neconsemnate în sursele consultate'
@@ -841,8 +849,9 @@ lista = ''.join(f'<section class="tabara" aria-labelledby="tab-{k}"><h3 id="tab-
 struct = ''.join(structura(i) for i in INS if INS[i]['tip'] == 'institutie')
 tinte = ''.join(structura(i) for i in INS if INS[i]['tip'] == 'tinta_atribuire')
 def insiruire(L): return ', '.join(L[:-1]) + ' și ' + L[-1] if len(L) > 1 else ''.join(L)
-_r = [ACT[i]['nume'] for i in ACT if i in FARA_ACORD]; _n = [ACT[i]['nume'] for i in ACT if i not in FOTO and i not in FARA_ACORD]
+_r = [ACT[i]['nume'] for i in ACT if i in FARA_ACORD]; _n = [ACT[i]['nume'] for i in ACT if i not in FOTO and i not in FARA_ACORD and i not in NECONFIRMATE]; _c = [ACT[i]['nume'] for i in ACT if i in NECONFIRMATE]
 fara_foto = (f'Pentru {e(insiruire(_r))} se afișează inițialele, deoarece titularii drepturilor nu au permis reproducerea fotografiilor găsite. ' if _r else '') + \
+            (f'Pentru {e(insiruire(_c))} se afișează inițialele, deoarece sursa fotografiei găsite nu arată cu certitudine cine este în imagine. ' if _c else '') + \
             (f'Pentru {e(insiruire(_n))} nu a fost găsită nicio imagine publică însoțită de nume.' if _n else '')
 credite = ''.join(f'<li><strong>{e(ACT[i]["nume"])}.</strong> {credit(i)}</li>' for i in ACT if i in FOTO)
 legenda = ''.join(f'<li><span class="pct t-{k}"></span>{e(n)}</li>' for k, n, _ in TABERE)

@@ -213,4 +213,4 @@ Numele fișierelor `pilon1.html`–`pilon3.html` au fost păstrate din versiunil
 - **Text, date și planșe:** CC BY 4.0.
 - **Cod:** MIT.
 - **Textele-sursă din `texte/`** nu sunt acoperite de aceste licențe, regimul fiecăruia fiind descris în [`texte/README.md`](texte/README.md) și în [`LICENSE`](LICENSE).
-- **Fotografiile din `img-actori/`** au regimul juridic indicat în creditul fiecăreia, în `actori.html`. O parte aparțin titularilor lor și nu intră sub CC BY 4.0.
+- **Fotografiile din `img-actori/`** au regimul juridic indicat în creditul fiecăreia, în `actori.html`. O parte aparțin titularilor lor și nu intră sub CC BY 4.0. Cele cu drepturi rezervate se află pe site și în repository, dar lipsesc din arhivele versiunilor (Zenodo, GitHub Releases), care nu mai pot fi modificate.
