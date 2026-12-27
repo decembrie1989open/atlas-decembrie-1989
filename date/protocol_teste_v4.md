@@ -38,3 +38,4 @@ Ipoteza IV și legăturile cu GRU nu au o măsură independentă în corpus și 
 
 ## Abateri de la protocol
 Niciuna la data fixării.
+- **T3, 27 decembrie 2026.** (1) Textele au fost anonimizate și însoțite uniform de contextul secțiunii, folosit și la prima codificare; protocolul nu preciza acest lucru. (2) Codificatorul a citit cazurile D59–D72 înaintea cazurilor D29–D58, dar a atribuit codurile în ordine. (3) Cele trei dezacorduri nu au fost corectate după compararea rezultatelor.
