@@ -1,0 +1,14 @@
+#!/bin/sh
+# Rulează teste/ruleaza.py pe versiunea exactă din git (nu pe fișierele necomise din director).
+# Folosire: .githooks/verifica <arbore-sau-commit> [opțiuni ale suitei]
+arbore=$1; shift
+git cat-file -e "$arbore:teste/ruleaza.py" 2>/dev/null || { echo "Fără suită de regresie în $arbore; nu se verifică."; exit 0; }
+rad=$(git rev-parse --show-toplevel); GIT_DIR=$(git rev-parse --absolute-git-dir); export GIT_DIR
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT INT TERM
+mkdir -p "$tmp/atlas" && git archive "$arbore" | tar -x -C "$tmp/atlas" || exit 1
+ext=""; for d in "$rad/texte_externe" "$rad/../atlas-decembrie-1989/texte_externe"; do [ -d "$d" ] && ext=$d && break; done
+if [ -n "$ext" ]; then ln -s "$ext" "$tmp/atlas/texte_externe"; else set -- "$@" --fara-externe; fi
+[ -f "$rad/../handoff-v3.3/nume-protejate.txt" ] && mkdir -p "$tmp/handoff-v3.3" && ln -s "$rad/../handoff-v3.3/nume-protejate.txt" "$tmp/handoff-v3.3/"
+iesire=$(python3 -B "$tmp/atlas/teste/ruleaza.py" "$@" 2>&1); cod=$?
+[ $cod -eq 0 ] && echo "Teste de regresie: toate au trecut." || printf '%s\n' "$iesire" | grep -v '^\[OK'
+exit $cod

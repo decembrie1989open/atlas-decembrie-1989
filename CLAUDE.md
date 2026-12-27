@@ -49,6 +49,8 @@ Regulile stabile ale studiului, pentru oricine lucrează la el, om sau model de 
 
 ## 8. Testele de regresie
 - `python3 -B teste/ruleaza.py` înaintea fiecărui commit; `--publicare` înaintea publicării. Nu se face commit cu teste nereușite.
+- Testele rulează automat: la fiecare commit și la fiecare push, prin `.githooks/` (se activează o dată, cu `git config core.hooksPath .githooks`), și pe GitHub, prin `.github/workflows/teste.yml`. Nu se ocolesc cu `--no-verify`.
+- Un test nou se verifică pe o copie stricată intenționat: dacă nu eșuează acolo, nu este un test.
 - Un test nereușit se rezolvă prin corectarea cauzei. Testul se modifică numai dacă regula lui este greșită, cu explicația în mesajul commitului.
 - `--actualizeaza` acceptă rezultate și trimiteri noi ca referință. Se folosește numai după ce fiecare diferență a fost citită și este voită.
 - Fiecare eroare descoperită primește un test care ar fi prins-o. Pentru afirmațiile retrase, tiparul trebuie să se găsească în versiunea veche și să lipsească din cea nouă.

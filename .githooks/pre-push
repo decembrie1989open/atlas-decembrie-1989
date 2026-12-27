@@ -1,0 +1,9 @@
+#!/bin/sh
+# Niciun push cu teste nereușite; către main se adaugă testele de publicare.
+zero=0000000000000000000000000000000000000000
+while read -r _ sha ref _; do
+  [ "$sha" = "$zero" ] && continue
+  sha=$(git rev-parse "$sha^{commit}")
+  case $ref in refs/heads/main|refs/tags/*) o=--publicare;; *) o=;; esac
+  "$(dirname "$0")/verifica" "$sha" $o </dev/null || { echo "Push oprit: $ref"; exit 1; }
+done

@@ -5,7 +5,7 @@
   python3 -B teste/ruleaza.py --actualizeaza  acceptă noile rezultate și trimiteri ca referință; numai după verificare
   --fara-externe   omite ceea ce cere textele nepublicate în repository (texte_externe/)
 Testele constată schimbarea, nu adevărul: o cifră greșită, dar neschimbată, trece."""
-import csv,difflib,re,subprocess,sys
+import csv,difflib,re,subprocess,sys,unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -114,6 +114,70 @@ def _():
     if '--actualizeaza' in ARG: p.write_text('\n'.join(f'{k}\t{v}' for k,v in sorted(N.items()))+'\n',encoding='utf8')
     V=dict(l.split('\t') for l in p.read_text(encoding='utf8').split('\n') if l) if p.exists() else {}
     x=[k for k in V if k not in N]; return ([f'{len(x)} trimiteri au dispărut: '+'; '.join(x[:12])] if x else []) if V else ['lipsește referința; rulați o dată cu --actualizeaza']
+@test('Fiecare valoare p și fiecare corelație din text este calculată de un script')
+def _():
+    # valoarea din text trebuie să fie rotunjirea uneia calculate; perechile (corelație, p) se caută pe același rând al ieșirii
+    N=r'(?<![\d.,])[−-]?\d*[.,]\d+(?![\d.,]*\d)'; f=lambda x:float(x.replace('−','-').replace(',','.')); O=[[f(x) for x in re.findall(N,l)] for p in REF.glob('*.txt') for l in p.read_text(encoding='utf8').split('\n')]; O=[l for l in O if l]; tot={x for l in O for x in l}
+    def este(x,L): z=len(x.split(',')[1]); return any(abs(abs(f(x))-abs(y))<=.5*10**-z+1e-9 for y in L)
+    T=re.sub(r'[`*]','',CORP); e=[f'„{m[0]}” nu este calculat de niciun script' for m in re.finditer(r'\bp(?:_\w+)? ?= ?(0,\d+)|(?:ρ|rho|\br|kappa|alfa) ?(?:= ?)?([−-]?0,\d{2,})',T) if not este(m[1] or m[2],tot)]
+    return e+[f'„{m[0]}”: cele două valori nu apar împreună în nicio ieșire' for m in re.finditer(r'(?:ρ|rho|\br) = ([−-]?0,\d+)[;,] p = (0,\d+)',T) if not any(este(m[1],l) and este(m[2],l) for l in O)]
+@test('Funcțiile statistice dau valorile de control')
+def _():
+    return [f'{p.name} --proba: {(x.stderr or x.stdout).strip()[-200:]}' for p in sorted((R/'scripturi').glob('*.py')) if "'--proba'" in p.read_text(encoding='utf8') and (x:=subprocess.run([sys.executable,'-B',str(p),'--proba'],cwd=R,capture_output=True,text=True)).returncode]
+@test('Datele au forma și valorile permise')
+def _():
+    e=[]; D=lambda f:citeste('date/'+f)
+    def camp(f,ok,*c): e.extend(f'{f}, rândul {i}: {k} = „{r[k]}”' for i,r in enumerate(D(f),2) for k in c if not ok(r[k]))
+    def unic(f,*c): e.extend(f'{f}: rând repetat {k}' for k,n in Counter(tuple(r[x] for x in c) for r in D(f)).items() if n>1)
+    intreg=lambda x:x.isdigit(); din=lambda *v:lambda x:x in v
+    J='dataset_42_judete_1989.csv'; unic(J,'judet'); unic(J,'iso_code'); camp(J,intreg,'morti_pre22_dec','morti_post22_dec'); camp(J,din('0','1'),'nod_militar_major')
+    if len(D(J))!=42: e.append(f'{J}: {len(D(J))} rânduri, nu 42')
+    unic('teste_v4/t1_coduri.csv','codificator','oras'); camp('teste_v4/t1_coduri.csv',din('0','1','2','NC'),'c1','c2','c3','c4'); camp('teste_v4/t1_coduri.csv',din('da','nu'),'recunoscut')
+    unic('teste_v4/t1_bilant.csv','oras'); e+=[f"t1_bilant.csv, {r['oras']}: minim > principal > maxim nu este respectat" for r in D('teste_v4/t1_bilant.csv') if r['principal'].isdigit() and r['minim'].isdigit() and r['maxim'].isdigit() and not int(r['minim'])<=int(r['principal'])<=int(r['maxim'])]
+    e+=[f"t1_coduri.csv: {o} nu are bilanț" for o in sorted({r['oras'] for r in D('teste_v4/t1_coduri.csv')}-{r['oras'] for r in D('teste_v4/t1_bilant.csv')})]
+    unic('teste_v4/t2_episoade.csv','id'); camp('teste_v4/t2_episoade.csv',din('da','nu','NC'),'verificare_a','verificare_b','alarma'); camp('teste_v4/t2_episoade.csv',din('da','nu'),'foc','discutabil','scurt','indiciu')
+    unic('teste_v4/t3_coduri.csv','caz'); camp('decese_ordonanta_2015_agregat.csv',intreg,'decese'); unic('decese_timisoara_post22.csv','id')
+    return e
+@test('Figurile, linkurile interne și ancorele există')
+def _():
+    d=(R/LP).parent; e=[f'figura {x} lipsește' for x in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',CORP) if not (d/x).exists()]; I=set(re.findall(r'!\[Figura (\d+[A-Z]?)',CORP))
+    e+=[f'Figura {x} este citată, dar nu există' for x in sorted(set(re.findall(r'\bFigura (\d+[A-Z]?)',CORP))-I)]
+    H={p.name:p.read_text(encoding='utf8') for p in R.glob('*.html')}; A={f:set(re.findall(r'\bid="([^"]+)"',s)) for f,s in H.items()}
+    for f,s in H.items():
+        for h in re.findall(r'(?:href|src)="([^"]+)"',s):
+            if re.match(r'\w+:|//',h) or '${' in h: continue
+            g,_,x=h.partition('#'); g=(g or f).split('?')[0]
+            if not (R/g).exists(): e.append(f'{f}: {h} nu există')
+            elif x and g in A and x not in A[g]: e.append(f'{f}: ancora #{x} nu există în {g}')
+    return e
+@test('Cifrele corpusului sunt aceleași peste tot')
+def _():
+    F={LP:CORP,**{f:(R/f).read_text(encoding='utf8') for f in('README.md','.zenodo.json','index.html','metodologie.html')}}; e=[]
+    x=re.search(r'Total corpus: (\d+) surse, ([\d.]+) cuvinte',IES['audit_corpus.py'].stdout)
+    if not x: return ['audit_corpus.py nu a dat totalul corpusului']
+    for f,s in F.items():
+        s=re.sub(r'<[^>]+>|[*`]','',s)
+        e+=[f'{f}: „{v} de surse”, nu {x[1]}' for v in set(re.findall(r'(?:Lista celor|[Cc]orpus\w*[^.\n]{0,25}?|analizate) (\d+) de surse',s)) if v!=x[1]]
+        e+=[f'{f}: {v} cuvinte în corpus, nu {x[2]}' for v in {v.replace(',','.') for v in re.findall(r'\b1[.,]4\d\d[.,]\d{3}\b',s)} if v!=x[2]]   # orice număr de ordinul totalului
+    return e
+@test('Capitolele sunt în ordine')
+def _():
+    n=[int(x) for x in re.findall(r'^## (\d+)\. ',CORP,re.M)]; return [] if n==sorted(set(n)) else [f'ordinea capitolelor: {n}']
+@test('Niciun nume al persoanelor protejate nu apare în fișierele publice')
+def _():
+    # lista rămâne locală; fără ea testul nu se poate face
+    p=next((q for q in (R.parent/'handoff-v3.3/nume-protejate.txt',) if q.exists()),None)
+    if not p: return [] if '--fara-externe' in ARG else ['lipsește lista locală handoff-v3.3/nume-protejate.txt']
+    n=lambda x:' '.join(re.sub(r'[^a-z]+',' ',unicodedata.normalize('NFKD',x.lower()).encode('ascii','ignore').decode()).split()); L={n(l) for l in p.read_text(encoding='utf8').split('\n') if l.strip()}
+    e=[]
+    for f in R.rglob('*'):
+        q=str(f.relative_to(R))
+        if f.suffix not in('.md','.html','.csv','.json','.py','.txt','.cff') or q.startswith(('texte/','texte_externe','.git')): continue
+        s=f' {n(f.read_text(encoding="utf8"))} '; e+=[f'{q}: un nume din lista protejată (rândul {i})' for i,x in enumerate(sorted(L),1) if f' {x} ' in s]
+    return e
+@test('Numerotarea capitolelor nu are goluri','publicare')
+def _():
+    n=[int(x) for x in re.findall(r'^## (\d+)\. ',CORP,re.M)]; return [] if n==list(range(1,len(n)+1)) else [f'lipsesc capitolele {sorted(set(range(1,max(n)+1))-set(n))}']
 @test('Site-ul și versiunile corespund lucrării','publicare')
 def _():
     # tabelele de erată de pe site citează legitim formele vechi

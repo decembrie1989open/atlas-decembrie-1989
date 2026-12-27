@@ -1,0 +1,3 @@
+#!/bin/sh
+# Niciun commit cu teste nereușite. Se verifică exact ce intră în commit.
+exec "$(dirname "$0")/verifica" "$(git write-tree)"

@@ -1,0 +1,19 @@
+name: Teste de regresie
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  regresie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # testele compară textul cu versiunile publicate și citesc ordinea commiturilor
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Textele cu drepturi rezervate și lista numelor protejate nu sunt publice; testele lor rulează numai local.
+      - run: python3 -B teste/ruleaza.py --fara-externe ${{ github.ref == 'refs/heads/main' && '--publicare' || '' }}
