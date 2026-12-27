@@ -22,7 +22,11 @@ def ruleaza(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s
 REZ=['teste_v4.py','experimente_v4.py','analyze_macro_hypotheses.py','exemple_metodologie.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
 CONTROL=[p.name for p in sorted((R/'scripturi').glob('*.py')) if "'--proba'" in p.read_text(encoding='utf8')]
 def proba(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s),'--proba'],cwd=R,capture_output=True,text=True)
-with ThreadPoolExecutor(8) as ex: a=ex.map(ruleaza,REZ+AUD); b=ex.map(proba,CONTROL); IES=dict(a); PROBE=dict(b)   # scripturile lente rulează împreună
+LENTE=['analyze_pillar2_pillar3.py','experimente_v4.py','analyze_macro_hypotheses.py']; ordine=lambda L:sorted(L,key=lambda s:LENTE.index(s) if s in LENTE else 9)
+ex=ThreadPoolExecutor(6); a=[ex.submit(ruleaza,s) for s in ordine(REZ+AUD) if s in LENTE[:1]]; b=[ex.submit(proba,s) for s in ordine(CONTROL)]; a+=[ex.submit(ruleaza,s) for s in ordine(REZ+AUD) if s not in LENTE[:1]]   # cele lungi pornesc primele
+def nume():
+    n=nume_protejate.lista(); return nume_protejate.director(nume_protejate.Cautare(n)) if n else None
+c=ex.submit(nume); IES=dict(x.result() for x in a); PROBE=dict(x.result() for x in b); NUME=c.result(); ex.shutdown()
 TESTE=[]
 ISTORIC=re.compile(r'în loc de|publicate în v|[Vv]ersiun')   # rândurile din fișe care citează valoarea veche ca atare
 def test(nume,grup='baza'): return lambda f:TESTE.append((nume,grup,f)) or f
@@ -176,13 +180,13 @@ def _():
 def _():
     n=nume_protejate.lista()
     if n is None: return None if '--fara-lista-nume' in ARG else ['lipsește lista locală handoff-v3.3/nume-protejate.txt; pe GitHub se folosește --fara-lista-nume']
-    return nume_protejate.director(nume_protejate.Cautare(n))
+    return NUME
 @test('Numerotarea capitolelor nu are goluri','publicare')
 def _():
     n=[int(x) for x in re.findall(r'^## (\d+)\. ',CORP,re.M)]; return [] if n==list(range(1,len(n)+1)) else [f'lipsesc capitolele {sorted(set(range(1,max(n)+1))-set(n))}']
-@test('Textul site-ului este cel din lucrare','publicare')
+@test('Textul site-ului este cel din lucrare')
 def _():
-    P,_,S=suprafete.suprafete(); n,e=suprafete.text_vechi(P,S); return ([f'{len(e)} din {n} fraze ale site-ului diferă de lucrare:'] if e else [])+e
+    P,D,S=suprafete.suprafete(); n,e=suprafete.text_vechi(P,S,suprafete.admise()[0],D); return ([f'{len(e)} din {n} fraze ale site-ului diferă de lucrare:'] if e else [])+e
 @test('PDF-ul conține textul actual al lucrării','publicare')
 def _():
     f=list((R/'working-paper').glob('*.pdf'))

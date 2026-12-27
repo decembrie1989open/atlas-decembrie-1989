@@ -2,7 +2,7 @@
 const FIGURES = [
   {src:"figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png", cap:"Figura 1 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)"},
   {src:"figuri/fig3_doua_revolutii_decuplate_hip018.png", cap:"Figura 2A — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018)"},
-  {src:"figuri/fig1_harta_romania_hip016.png", cap:"Figura 2B — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016)"},
+  {src:"figuri/fig1_harta_romania_hip016.png", cap:"Figura 2B — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016); geometria județelor: Runfola et al. 2020"},
   {src:"figuri/fig2_graf_motor_bistratificat_hip017.png", cap:"Figura 3 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)"},
   {src:"figuri/fig9_anatomia_bucurestiului_480_hip020.png", cap:"Figura 4 — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020)"},
   {src:"figuri/fig6_audit_pista_sovietica_v2.png", cap:"Figura 5 — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005)"},

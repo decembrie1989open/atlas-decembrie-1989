@@ -8,7 +8,7 @@ citeste=lambda f:(R/f).read_text(encoding='utf8')
 nr=lambda s:{m[0] for m in NR.finditer(s)}
 def curat(s,web=False,erata=False):
     if web:
-        s=re.sub(r'(?s)<(script|style)\b.*?</\1>',' ',s)
+        s=re.sub(r'(?s)<(script|style|title)\b.*?</\1>',' ',s); s=re.sub(r'(?s)<!--.*?-->|</?(?:em|strong|code|wbr|sup|sub)\b[^>]*>','',s)   # elementele din interiorul cuvintelor nu le despart
         if not erata: s=re.split(r'<h[1-4][^>]*>[^<]*Erat[ăa]',s)[0]
         s=html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'</?(?:p|li|h\d|tr|div|figcaption|section|summary|dt|dd|table)\b[^>]*>','\n',re.sub(r'(?s)<t([dh])\b[^>]*>(.*?)</t\1>',lambda m:' | '+re.sub(r'<(?:/?(?:p|div|li|ul|ol)|br)\b[^>]*>',' ',re.sub(r'\s+',' ',m[2])),s))))
     else: s=re.sub(r'\[([^\]]*)\]\([^)]*\)',r'\1',s)
@@ -119,16 +119,16 @@ def ipoteze_capitole(S):
                 if v: n+=1; e+=[f'{k}: Ipoteza {c[0]} este trimisă la capitolul {v[0]}; în lucrare, {I[c[0].split(".")[0]]}'] if v[0]!=I[c[0].split('.')[0]] else []
             for r,x in re.findall(r'\bIpotez(?:a|ei) ([IVX]+)\b[^.;|]{0,40}?\([Cc]apitolul (\d+)',l): n+=1; e+=[f'{k}: Ipoteza {r}, capitolul {x}; în lucrare, {I[r]}'] if I[r]!=x and k!='index.html' else []
     return n,e
-def text_vechi(P,S):
-    """Numai la publicare: frazele site-ului care urmează lucrarea trebuie să fie identice cu ale ei."""
-    N=lambda f:' '.join(re.sub(r'[^\w]+',' ',CAP.sub('',f.replace('↗','')).lower()).split()); T=N(P.replace('\n',' ')); n=0; e=[]
+def text_vechi(P,S,A,D=''):
+    """Frazele site-ului care urmează lucrarea trebuie să fie identice cu ale ei; zonele marcate sunt verificate și de genereaza_site.py."""
+    F0=re.compile(r'^Anexa (?=[A-D]\.\d)|\s*\(Fig\. [^)]+\)'); N=lambda f:' '.join(re.sub(r'[\W_]+',' ',CAP.sub('',f.replace('↗','')).lower()).split()); T=N((P+' '+D).replace('\n',' ')); n=0; e=[]
     F=list(fraze(P)); I=defaultdict(set); [I[w].add(i) for i,(_,c,_) in enumerate(F) for w in c]
     for k,s in S.items():
         if not k.endswith('.html') or k in NEVERIFICATE: continue
         for f,c,_ in fraze(s):
             if '|' in f: continue
             n+=1
-            if N(f) in T: continue
+            if N(F0.sub('',f)) in T or any(len(v)>20 and f.startswith(v) for v in A[k]): continue
             q=defaultdict(int); [q.__setitem__(i,q[i]+1) for w in c if len(I.get(w,()))<400 for i in I[w]]
             j=max((len(c&F[i][1])/len(c|F[i][1]) for i,z in q.items() if z>=len(c)*.4),default=0)
             if j>=.35: e.append(f'{k}: „{f[:150]}”')

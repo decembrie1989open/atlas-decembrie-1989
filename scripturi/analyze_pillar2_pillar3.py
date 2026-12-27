@@ -32,6 +32,7 @@ Punctele 10, 11 și 13 cer texte care nu sunt redistribuite, fiindcă numesc per
 Când un text lipsește, relațiile lui nu se recalculează, iar totalurile sunt citite din CSV-urile din date/ (vezi texte/README.md).
 """
 
+import functools
 import csv
 import hashlib
 import math
@@ -55,6 +56,7 @@ COMPLEMENTARE = TEXTE_EXT / "complementare"
 CATEGORII = ("citat_senat", "document_tert", "sinteza_parchet", "proza_neatribuita")
 
 
+@functools.lru_cache(maxsize=None)  # aceleași cuvinte revin de milioane de ori
 def norm_ascii(s: str) -> str:
     s = s.replace("ş", "ș").replace("Ş", "Ș").replace("ţ", "ț").replace("Ţ", "Ț")
     s = unicodedata.normalize("NFKD", s)

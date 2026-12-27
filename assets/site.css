@@ -667,6 +667,8 @@ button.fig-btn:focus-visible {
 }
 .thesis-quote.p2 .thesis-label { color: var(--forest); }
 .thesis-quote.p3 .thesis-label { color: var(--petrol); }
+.thesis-quote p { margin: 0; }
+.thesis-quote .thesis-label:not(:first-child) { margin-top: 12px; }
 .finding-list {
   list-style: none;
   margin: 0 0 18px;
@@ -1372,3 +1374,4 @@ table.data-grid.proc-table tbody td, table.data-grid.proc-table tbody th { paddi
 @media (max-width: 1120px) {
   .proc { grid-template-columns: minmax(0, 1fr); grid-template-areas: "idea" "ex" "res"; }
 }
+main .spread + .table-card { margin-top: 18px; }
