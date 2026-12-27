@@ -27,19 +27,21 @@ Studiul deplasează analiza de la identitatea autorilor la condițiile locale ș
 
 ### Ipotezele și relațiile dintre ele
 
-| Nr. | Ipoteza | Verdict | Capitol |
-|---|---|---|:---:|
-| **I** | Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități | Exploratorie; cazul Turda rămâne parțial neexplicat | 3, 6 |
-| **II** | Violența de după 22 decembrie s-a concentrat în județele cu garnizoane majore; în interiorul acestui grup nu s-a constatat o corelație cu efectivele Securității județene | Asociere robustă în variantele de codificare testate, pe baza unei liste de garnizoane stabilite de autor; relația cauzală nu este demonstrată | 4 |
-| **III** | Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate | Mecanism plauzibil; originea semnalelor radar nestabilită | 5, 6 |
-| **IV** | Sursele nu susțin o intervenție sovietică decisă în prealabil | Susținută în limitele corpusului | 7 |
-| **V.a** | Bilanțurile oficiale conțin erori | Susținută; verificabilă prin recalcularea totalurilor și prin compararea documentelor | 8 |
-| **V.b** | Anchetele au fost conduse, cel puțin până în 2004, de procurori militari fără independență ierarhică față de instituția cercetată | Susținută ca deficiență instituțională constatată de CEDO; efectul asupra soluțiilor nu este dovedit | 8 |
-| **VI** | Termenul „terorist” este atribuit teleconferinței din 20 decembrie fără temei în textul disponibil | Susținută pe textul disponibil, o stenogramă refăcută; condiționată de vol. XII | 9 |
-| **VII** | Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent | Susținută; izvor comun dovedit pentru unele pasaje, direcția incertă pentru rest | 10 |
-| **VIII** | Rechizitoriile concentrează mențiunile nominale asupra inculpaților | Susținută | 11 |
-| **IX** | În orașele pentru care debutul tirurilor este datat, acesta s-a produs la ore diferite și, cu o singură excepție, după apusul soarelui | Descriptivă; testul inferențial retras | 12 |
-| **X** | Documentele militare cunoscute și actele de anchetă descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat | Susținută; nu dovedește absența atacatorilor | 13 |
+| Nr. | Ipoteza | Tipul probei | Verdict | Capitol |
+|---|---|---|---|:---:|
+| **I** | Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități | Documentară: comparație de cazuri | Exploratorie; cazul Turda rămâne parțial neexplicat | 3, 6 |
+| **II** | Violența de după 22 decembrie s-a concentrat în județele cu garnizoane majore; în interiorul acestui grup nu s-a constatat o corelație cu efectivele Securității județene | Statistică: teste prin permutări | Asociere robustă în variantele de codificare testate, pe baza unei liste de garnizoane stabilite de autor; relația cauzală nu este demonstrată | 4 |
+| **III** | Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate | Documentară: cazuri atestate | Mecanism plauzibil; originea semnalelor radar nestabilită | 5, 6 |
+| **IV** | Sursele nu susțin o intervenție sovietică decisă în prealabil | Documentară | Susținută în limitele corpusului | 7 |
+| **V.a** | Bilanțurile oficiale conțin erori | Deterministă: recalculare | Susținută; verificabilă prin recalcularea totalurilor și prin compararea documentelor | 8 |
+| **V.b** | Anchetele au fost conduse, cel puțin până în 2004, de procurori militari fără independență ierarhică față de instituția cercetată | Documentară: constatare judiciară | Susținută ca deficiență instituțională constatată de CEDO; efectul asupra soluțiilor nu este dovedit | 8 |
+| **VI** | Termenul „terorist” este atribuit teleconferinței din 20 decembrie fără temei în textul disponibil | Deterministă: căutare în text; stenogramă refăcută | Susținută pe textul disponibil, o stenogramă refăcută; condiționată de vol. XII | 9 |
+| **VII** | Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent | Deterministă: comparație de text; clasificarea pasajelor, de autor | Susținută; izvor comun dovedit pentru unele pasaje, direcția incertă pentru rest | 10 |
+| **VIII** | Rechizitoriile concentrează mențiunile nominale asupra inculpaților | Deterministă: numărare | Susținută | 11 |
+| **IX** | În orașele pentru care debutul tirurilor este datat, acesta s-a produs la ore diferite și, cu o singură excepție, după apusul soarelui | Descriptivă: datare | Descriptivă; testul inferențial retras | 12 |
+| **X** | Documentele militare cunoscute și actele de anchetă descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat | Documentară; raportul cartușe–morți, orientativ | Susținută; nu dovedește absența atacatorilor | 13 |
+
+*Tipul probei* arată cum a fost examinată ipoteza, nu cât de sigură este. Proba *statistică* este un test inferențial, cu date și script publicate. Proba *deterministă* aplică unei surse sau unui set de date o regulă explicită, astfel încât oricine poate reface rezultatul; codificarea prealabilă poate cuprinde totuși judecăți ale autorului. Proba *documentară* rezultă din lectura și confruntarea surselor. *Descriptivă* este ordonarea datelor fără test.
 
 Ipotezele nu au aceeași funcție. Primele trei formează modelul propus, pe două niveluri: declanșarea incidentelor, uneori neelucidată, și amplificarea lor. Ipoteza II stabilește distribuția teritorială a violenței, Ipoteza I analizează diferențele dintre orașele comparate, iar Ipoteza III descrie mecanismul prin care un incident a putut evolua într-o confruntare armată. Ipoteza IV examinează explicația concurentă a unei intervenții externe; celelalte explicații concurente sunt confruntate cu modelul în capitolul 2.
 

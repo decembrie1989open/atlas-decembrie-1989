@@ -1,0 +1,40 @@
+# Protocolul testelor din v4.0
+
+Fixat la 27 decembrie 2026, înaintea oricărei codificări și a oricărui calcul. Data este cea a commitului local; protocolul nu a fost depus într-un registru public. Orice abatere se consemnează la sfârșit, cu motivul ei.
+
+## Ce se știa la data protocolului
+Autorul și sistemul de inteligență artificială care a redactat protocolul cunosc bilanțurile orașelor și codificarea anterioară a condițiilor C1–C4 (Anexa A.1). Codificatorii nu le primesc. Teste bilaterale; 20.000 de permutări, `seed = 42`; prag 0,05 după corecția Holm pentru T1 și T2.
+
+## T1. Ipoteza I: condițiile locale și numărul morților
+- **Populația:** toate cele 16 orașe cu secțiune proprie în Părțile V, VI și VII ale Raportului Senatului: Alba Iulia, Arad, Brăila, Brașov, Buzău, Caransebeș, Cluj-Napoca, Constanța, Craiova, Hunedoara, Lugoj, Reșița, Sibiu, Târgoviște, Târgu-Mureș, Turda. Niciun oraș nu se elimină după codificare. Selecția aparține Raportului și favorizează orașele cu incidente; rezultatul nu se extinde la celelalte.
+- **Sursa condițiilor:** numai secțiunea respectivă din Raport, aceeași pentru toate orașele. Galați și Prahova, cunoscute din note ale SRI, intră numai într-o analiză secundară.
+- **Pachetele:** textul integral al secțiunii, fără numele orașului, ale persoanelor, unităților și locurilor. Propozițiile care indică morți, răniți sau amploarea pierderilor se elimină fără marcaj. Fiecare oraș primește un cod aleatoriu.
+- **Codificarea:** trei codificatori separați, fiecare cu altă ordine a pachetelor. Pentru C1 (comandă unică), C2 (civili neînarmați), C3 (evidența cadrelor Securității) și C4 (verificare reciprocă): 2 = îndeplinită; 1 = parțial; 0 = neîndeplinită; NC = neconsemnat. Regula este cea din Anexa A.1. Fiecare cod se justifică printr-un pasaj și indică dacă starea este anterioară primului foc.
+- **Scorul principal:** media C1, C2 și C3, din medianele celor trei codificatori, dacă sunt cunoscute cel puțin două. C4 nu intră în scor, deoarece se constată în parte din rezultat; se raportează separat.
+- **Rezultatul:** morții prin împușcare din oraș după 22 decembrie 1989, ora 12:06, stabiliți separat, cu variantă minimă și maximă.
+- **Statistica:** corelația Spearman, cu test prin permutări. Ipoteza prevede o corelație negativă. Un rezultat nesemnificativ nu o susține; o corelație pozitivă semnificativă o infirmă.
+- **Fiabilitatea:** alfa Krippendorff ordinal pentru fiecare condiție. Sub 0,667, condiția nu se interpretează.
+- **Sensibilitate:** fără Sibiu și Brașov; bilanț minim și maxim; eliminarea pe rând a câte unui oraș; controlul prin populație; numai codurile anterioare primului foc.
+- **Controlul orbirii:** după codificare, fiecare codificator încearcă să recunoască orașul și indică dacă îi cunoaște bilanțul. Analiza se reface fără orașele recunoscute.
+
+## T2. Ipoteza III: posibilitatea verificării și deschiderea focului
+- **Populația:** toate episoadele din Părțile IV–VII ale Raportului, din secțiunile pe orașe ale rechizitoriului din 2022 și din nota SRI privind Prahova (Vol. 7) în care două forțe identificate, aflate de aceeași parte, au intrat în contact sau urmau să intre, indiferent dacă s-a tras.
+- **Predictorul:** înaintea contactului exista un mijloc de verificare accesibil celor care puteau trage (legătură, parolă, anunț ajuns la dispozitiv, contact direct): da sau nu, indiferent dacă a fost folosit cu succes. Se codifică de doi codificatori, pe un text tăiat înaintea deznodământului.
+- **Rezultatul:** s-a deschis focul asupra forței proprii: da sau nu. Se codifică separat.
+- **Statistica:** testul exact Fisher și raportul cotelor. Nu se calculează `p` dacă sunt mai puțin de 10 episoade sau dacă un total marginal este mai mic de 3.
+- **Secundar:** existența unei alarme anterioare. **Sensibilitate:** un singur episod pentru fiecare oraș.
+- **Limită:** întâlnirile fără foc sunt probabil consemnate mai rar decât cele cu victime.
+
+## T3. București (capitolele 6 și 13): fiabilitatea codificării deceselor
+- **Eșantion:** 72 dintre cele 362 de decese din `ORD-2015`, extrase aleatoriu (`seed = 42`).
+- **Codificator:** al doilea codificator, fără acces la prima codificare, cu aceleași categorii.
+- **Statistica:** kappa Cohen, cu interval prin bootstrap, și ponderile celor două categorii principale după ambele codificări. Sub 0,60, ponderile de 6,9% și 9,9% se prezintă numai ca estimări ale unui singur codificator.
+
+## Limita comună
+Codificatorii sunt modele lingvistice, nu persoane independente: erorile lor pot fi corelate, iar textele se pot regăsi în datele lor de antrenare. Procedura controlează cunoașterea bilanțului, nu înlocuiește un evaluator uman. Testele măsoară asocieri, nu cauze și nu intenții.
+
+## Teste neefectuate
+Ipoteza IV și legăturile cu GRU nu au o măsură independentă în corpus și rămân documentare. Pentru Ipoteza V.b, compararea perioadelor de anchetă militară și civilă privește un singur dosar și nu permite un test.
+
+## Abateri de la protocol
+Niciuna la data fixării.
