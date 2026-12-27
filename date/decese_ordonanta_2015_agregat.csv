@@ -1,13 +1,10 @@
 zona,imprejurare,autor_sau_unitate_indicate,decese
 București,altele,da,1
 București,altele,nu,2
-București,autor_neidentificat,nu,284
-București,foc_militar_asupra_civililor,da,32
-București,foc_militar_asupra_civililor,nu,4
-București,foc_propriu_documentat,da,19
-București,foc_propriu_documentat,nu,6
+București,autor_neidentificat,nu,293
+București,foc_militar_asupra_civililor,da,35
+București,foc_propriu_documentat,da,18
 București,manevrare_imprudenta_accident,da,5
-București,manevrare_imprudenta_accident,nu,1
 București,persoana_in_uniforma_garzi,da,8
 Ilfov,foc_militar_asupra_civililor,da,8
 Ilfov,foc_propriu_documentat,da,4

@@ -1,0 +1,20 @@
+nr,prima_codificare,dupa_recitire,motiv
+1,foc_propriu_documentat,autor_neidentificat,"formulă impersonală („s-a deschis focul”), fără autor"
+2,foc_propriu_documentat,autor_neidentificat,"formulă impersonală („s-a deschis focul”), fără autor"
+3,foc_propriu_documentat,autor_neidentificat,este indicată numai direcția focului
+4,foc_propriu_documentat,autor_neidentificat,textul nu spune cine a tras; încadrarea fusese dedusă din temeiul juridic al soluției (eroarea de fapt)
+5,foc_propriu_documentat,autor_neidentificat,textul nu spune cine a tras; încadrarea fusese dedusă din temeiul juridic al soluției (eroarea de fapt)
+6,foc_propriu_documentat,autor_neidentificat,textul nu spune cine a tras; încadrarea fusese dedusă din temeiul juridic al soluției (eroarea de fapt)
+7,foc_propriu_documentat,autor_neidentificat,textul nu spune cine a tras; încadrarea fusese dedusă din temeiul juridic al soluției (eroarea de fapt)
+8,foc_propriu_documentat,foc_militar_asupra_civililor,victima este civilă; prima codificare îi atribuise calitatea militară a trăgătorului
+9,foc_propriu_documentat,foc_militar_asupra_civililor,victima este civilă; prima codificare îi atribuise calitatea militară a trăgătorului
+10,foc_militar_asupra_civililor,autor_neidentificat,este indicată numai direcția focului
+11,foc_militar_asupra_civililor,autor_neidentificat,textul nu spune cine a tras; încadrarea fusese dedusă din temeiul juridic al soluției (eroarea de fapt)
+12,foc_militar_asupra_civililor,autor_neidentificat,textul nu spune cine a tras; încadrarea fusese dedusă din temeiul juridic al soluției (eroarea de fapt)
+13,foc_militar_asupra_civililor,autor_neidentificat,textul nu spune cine a tras; încadrarea fusese dedusă din temeiul juridic al soluției (eroarea de fapt)
+14,foc_militar_asupra_civililor,foc_propriu_documentat,victima conducea autosanitara unei unități militare
+15,manevrare_imprudenta_accident,autor_neidentificat,textul nu spune cine a tras; încadrarea fusese dedusă din temeiul juridic al soluției (cazul fortuit)
+16,autor_neidentificat,foc_propriu_documentat,fraza introductivă atribuie focul forțelor militare din zonă; victima este militar
+17,autor_neidentificat,foc_militar_asupra_civililor,fraza introductivă atribuie victimele focului tras de pe un tanc asupra unui baraj
+18,autor_neidentificat,foc_militar_asupra_civililor,fraza introductivă atribuie victimele focului tras de pe un tanc asupra unui baraj
+19,foc_militar_asupra_civililor,foc_militar_asupra_civililor,"recitirea propusese foc între unități proprii; calitatea victimei este neclară, iar încadrarea inițială a fost păstrată"

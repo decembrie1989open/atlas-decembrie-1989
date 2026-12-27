@@ -50,3 +50,5 @@ Hotărâtă la 27 decembrie 2026, după rezultatul T3 și din cauza lui: două d
 4. **În caz de îndoială**, autorul rămâne neidentificat.
 
 *Procedura:* hotărârea asupra fiecăreia dintre cele 24 de introduceri se publică. Textele cazurilor, fără introducere și fără primul cod, sunt recitite de codificatori noi. Fiecare diferență față de prima codificare se verifică în ordonanță și se publică împreună cu motivul, fără nume.
+
+*Rezultatul T3b, 27 decembrie 2026.* Codificatorii au semnalat 19 diferențe; 18 au fost acceptate și una respinsă. Motivele se află în `teste_v4/t3b_diferente.csv`, fără pagina ordonanței, deoarece aceasta ar permite identificarea persoanelor. *Precizare:* temeiul juridic al soluției (eroarea de fapt, cazul fortuit) presupune un autor cunoscut parchetului, dar textul nu îl arată; după regula 1, el nu este suficient, iar varianta care îl acceptă este raportată separat. Două introduceri au fost aplicate; pentru a treia, privind două decese din dimineața de 24 decembrie, legătura dintre foc și victime nu este directă.
