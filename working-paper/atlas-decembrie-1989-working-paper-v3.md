@@ -875,7 +875,7 @@ Ordonanța de clasare din 14 octombrie 2015, infirmată în anul următor ([`ORD
 
 ### Concluzia cazului
 
-Cazul București este compatibil cu Ipotezele I și III și precizează două dintre condiții: comanda unică trebuie să fie efectivă la fața locului, iar recunoașterea reciprocă trebuie realizată înaintea contactului și comunicată tuturor apărătorilor. Cazul nu permite generalizarea ipotezelor la majoritatea deceselor: incidentele au fost reținute tocmai pentru că ambele părți sunt cunoscute și arată cum a funcționat mecanismul, nu cât de frecvent a fost. Nici *Opiniile separate* nu exclud „indivizi înarmaţi” care au acționat cu intenție, dar constată că „nu există dovezi că a existat o organizaţie absolut ocultă care la comandă unică a declanşat în întreaga ţară o acţiune coerentă” (L952).
+Cazul București este compatibil cu Ipotezele I și III și precizează două dintre condiții: comanda unică trebuie să fie efectivă la fața locului, iar recunoașterea reciprocă trebuie realizată înaintea contactului și comunicată tuturor apărătorilor. La nivel central, documentele nu indică o comandă unică între 22 și 24 decembrie (Anexa A.14). Cazul nu permite generalizarea ipotezelor la majoritatea deceselor: incidentele au fost reținute tocmai pentru că ambele părți sunt cunoscute și arată cum a funcționat mecanismul, nu cât de frecvent a fost. Nici *Opiniile separate* nu exclud „indivizi înarmaţi” care au acționat cu intenție, dar constată că „nu există dovezi că a existat o organizaţie absolut ocultă care la comandă unică a declanşat în întreaga ţară o acţiune coerentă” (L952).
 
 **Ce nu decide calculul.** Pentru cele mai multe decese, documentele publice nu arată cine a tras, iar niciun calcul nu poate completa această lipsă. Ponderea incidentelor dintre unități proprii este, de aceea, un minim. Registrele medico-legale, expertizele balistice și volumele nepublicate ale rechizitoriului ar permite reconstituirea fiecărui caz.
 
@@ -1843,6 +1843,24 @@ Constatarea se întemeiază pe o singură notă, redactată de o instituție car
 | 14 octombrie 2015 | Parchetul militar clasează cauza, inclusiv pentru infracțiuni contra umanității | Soluție infirmată la 5 aprilie 2016 de prim-adjunctul procurorului general (`OFF-2022, p. 328–330`) |
 | 13 iunie 2016 | Înalta Curte confirmă redeschiderea față de trei foști demnitari comuniști | La 1 noiembrie, urmărirea se extinde la infracțiunile contra umanității (`OFF-2022, p. 331–333`) |
 | 5 aprilie 2019 | Parchetul militar întocmește primul rechizitoriu | Cauză restituită la 21 mai 2021, definitiv la 10 noiembrie; al doilea rechizitoriu urmează la 29 iulie 2022 (`OFF-2022, p. 335, 339`; capitolul 7) |
+
+### A.14 (Ipoteza I) Comanda la nivel central: titularii și divergențele surselor
+
+Condiția C1 cere o comandă unică și efectivă. La nivel central, ea poate fi verificată indirect: dacă a existat, documentele ar trebui să indice, pentru fiecare funcție, aceeași persoană și același moment al schimbării. Tabelul arată titularii la patru momente. Mențiunea *neprecizat* înseamnă că sursele folosite nu indică titularul.
+
+| Funcția | 21 decembrie, ora 12 | 22 decembrie, ora 22 | 24 decembrie, ora 12 | 28 decembrie | Sursa |
+|---|---|---|---|---|---|
+| Ministrul apărării | Vasile Milea | Victor Atanasie Stănculescu | Nicolae Militaru, de fapt | Nicolae Militaru | `OFF-2022, p. 256, 271`; `ORD-2015, p. 380` |
+| Șeful Marelui Stat Major | Ștefan Gușă | Ștefan Gușă | Ștefan Gușă, numai formal | Vasile Ionel | Partea IV, L605 |
+| Prim-ministrul | Constantin Dăscălescu | funcție vacantă | funcție vacantă | Petre Roman | `ORD-2015, p. 380` |
+| Ministrul de interne | Tudor Postelnicu | neprecizat | neprecizat | Mihai Chițac, fără data numirii | `ORD-2015, p. 380` |
+| Șeful Departamentului Securității Statului | Iulian Vlad | Iulian Vlad | Iulian Vlad, ca titular | Iulian Vlad, ca titular | Succesiunea: `OFF-2022, p. 23, 103` |
+
+**Data numirii ministrului apărării.** Raportul Senatului o plasează în dimineața zilei de 23 decembrie și, în alt pasaj, la prânz, cu forma legală a doua zi (Partea IV, L605, L899). Virgil Măgureanu indică seara de 23 decembrie (`OFF-2019-I, p. 240`), iar Ion Iliescu, seara de 24 (`ORD-2015, p. 382`). Rechizitoriul din 2022 îl consideră pe Nicolae Militaru ministru de fapt din 23 decembrie, fără numire oficială (p. 271). Între prima și ultima variantă trece circa o zi și jumătate, interval în care documentele consultate nu concordă asupra celui care conducea ministerul.
+
+**Aprecierile Parchetului.** Două acte ale aceleiași instituții descriu diferit comanda. Ordonanța din 2015 afirmă că ea nu era „concentrată în mâinile unei singure persoane, ci disipată între generalii Guşă Ştefan, Atanasie Victor Stănculescu şi Nicolae Militaru” (`ORD-2015, p. 381`). Rechizitoriul din 2022 numește ministerul „unica instituţie neafectată de vidul de putere” (`OFF-2022, p. 76`), dar reproduce și declarația unui martor din fosta Securitate, potrivit căreia ordinele transmise prin generalul Nicolae Eftimescu contraveneau celor date de generalul Gușă (p. 98).
+
+**Ce rezultă pentru ipoteză.** Sursele nu atestă o comandă unică la nivel central între 22 și 24 decembrie. Constatarea este compatibilă cu Ipoteza I, dar nu o probează: ea nu arată ce ordine au ajuns în fiecare oraș și nici dacă divergența lor a produs victime. Ordonanța din 2015 a fost infirmată, iar declarațiile au fost date după mulți ani. Relațiile dintre persoane și instituții, inclusiv afilierile atribuite de martori, sunt prezentate pe pagina actorilor de pe site, cu sursa și contraproba fiecăreia; ele nu sunt folosite ca probe în lucrare.
 
 ---
 
