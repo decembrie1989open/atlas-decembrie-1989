@@ -15,5 +15,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils   # pdftotext, pentru testul PDF-ului
       # Textele cu drepturi rezervate și lista numelor protejate nu sunt publice; testele lor rulează numai local.
       - run: python3 -B teste/ruleaza.py --fara-externe --fara-lista-nume ${{ github.ref == 'refs/heads/main' && '--publicare' || '' }}
