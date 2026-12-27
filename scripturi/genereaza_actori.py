@@ -21,7 +21,7 @@ from pathlib import Path
 RAD = Path(__file__).resolve().parent.parent
 ARG = [x for x in sys.argv[1:] if not x.startswith('--')]
 DATE = Path(ARG[0]) if ARG else RAD.parent / 'handoff-v3.3' / 'actori'
-CIORNA = True
+CIORNA = False
 e = lambda s: escape(str(s), quote=True)
 
 # ---------- date ----------
@@ -805,7 +805,7 @@ document.documentElement.classList.add('js');
 model = (RAD / 'bucuresti.html').read_text(encoding='utf8')
 nav = re.search(r'<nav class="topbar".*?</nav>', model, re.S)[0]
 nav = nav.replace(' class="active" aria-current="page"', '')
-nav = nav.replace('<a href="bucuresti.html">București</a>', '<a href="bucuresti.html">București</a>\n      <a href="actori.html" class="active" aria-current="page">Actorii</a>')
+nav = nav.replace('<a href="actori.html">', '<a href="actori.html" class="active" aria-current="page">')
 assert 'actori.html' in nav
 footer = re.search(r'<footer>.*?</footer>', model, re.S)[0]
 fonturi = re.search(r'<link rel="preconnect".*?<link rel="stylesheet" href="assets/site.css"/>', model, re.S)[0]

@@ -1281,6 +1281,9 @@ main .hero-below .hip-tldr { max-width: none; margin: 18px 0 0; }
 main .hero-below > .hip-tldr:first-child { margin-top: 0; }
 main .hero-below .pillar-preview { margin: 0; padding: 0; border: 0; }
 @media (min-width: 1121px) { main .hero-below .pillar-preview { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pillar-preview-7 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 700px) { .pillar-preview-7 { grid-template-columns: 1fr; } }
+.pp-col.pox { border-left-color: var(--ink); }
 main .finding-prose .src-ref, main .finding-prose .src-ext, main .m-card .src-ref, main .m-card .src-ext, main .h-card .src-ref, main .h-card .src-ext, main .thesis-quote .src-ref, main .thesis-quote .src-ext, main .annex-body p .src-ref, main .annex-body p .src-ext { display: inline; white-space: nowrap; }
 main .spread .thesis-quote .verdict-text { font-family: "Newsreader", Georgia, serif; font-size: 1em; line-height: 1.48; color: var(--ink); }
 main section.band .m-card { border-left: 0 !important; }

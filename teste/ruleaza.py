@@ -189,6 +189,23 @@ def _():
     N,e=suprafete.toate([r.stdout for r in IES.values()])
     mic={'cifre':3000,'afirmații paralele':700,'valori pe județe':35,'județe pe hartă':42,'trimiteri ipoteză–capitol':20}   # sub aceste valori, comparația nu mai citește ceea ce trebuie
     return e+[f'numai {N[k]} {k} comparate; se așteptau cel puțin {v}' for k,v in mic.items() if N[k]<v]
+@test('README și .zenodo.json redau titlul, sinteza și capitolele din lucrare')
+def _():
+    import html,json
+    c=lambda x:re.sub(r'\s+',' ',re.sub(r'[*`_]|<[^>]+>|^> ?','',html.unescape(x),flags=re.M)).strip(); r=(R/'README.md').read_text(encoding='utf8'); z=json.loads((R/'.zenodo.json').read_text(encoding='utf8')); t=T.split('\n',1)[0][2:]
+    P=[c(p).replace('SINTEZA STUDIULUI: ','') for p in re.search(r'> \*\*SINTEZA STUDIULUI:\*\*.*?(?=\n\n)',T,re.S)[0].split('\n>\n')]; cr,cz=c(r),c(z['description'])
+    e=[f'{n}: titlul nu este cel al lucrării' for n,x in (('README',r.split('\n',1)[0]),('.zenodo.json',z['title'])) if t not in x]
+    e+=[f'.zenodo.json: lipsește „{p[:70]}”' for p in P if p not in cz]+[f'README: lipsește „{p[:70]}”' for p in (P[0],P[1],P[-1]) if p not in cr]
+    def tab(x,k):
+        d={}
+        for l in x.split('\n'):
+            q=[y.strip() for y in l.split('|')[1:-1]]; m=re.fullmatch(r'\*\*([IVX]+(?:\.[ab])?)\*\*',q[0]) if len(q)>k else None
+            if m: d.setdefault(m[1],q[k])
+        return d
+    N={'una':1,'două':2}; X={m[1]:sum(l.startswith('|') for l in m[2].split('\n'))-2*len(re.findall(r'^\|[-:| ]+\|$',m[2],re.M)) for m in re.finditer(r'^### Corecturi introduse în v([\d.]+)\n(.*?)(?=^### |\Z)',ERATA,re.M|re.S)}
+    Y={v:N.get(n) or int(n) for n,v in re.findall(r'(\d+|una|două) (?:introduse )?în v([\d.]+\d)',r[r.index('Anexa D enumeră'):].split('\n')[0])}
+    e+=[f'README: corecturi {Y}, în Anexa D {X}'] if X!=Y else []
+    a,b=tab(T,4),tab(r,3); return e+[f'README, Ipoteza {k}: capitolul {b.get(k)}, în lucrare {a[k]}' for k in a if a[k]!=b.get(k)]
 @test('Capitolele sunt în ordine')
 def _():
     n=[int(x) for x in re.findall(r'^## (\d+)\. ',CORP,re.M)]; return [] if n==sorted(set(n)) else [f'ordinea capitolelor: {n}']

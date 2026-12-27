@@ -1,21 +1,23 @@
-# Decembrie 1989 în sursele oficiale: auditul documentelor și geografia violenței după 22 decembrie
+# Ce se poate verifica prin calcul? Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481446.svg)](https://doi.org/10.5281/zenodo.25481446)
 
-**Working Paper v3.9.2 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
+**Working Paper v4.0 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
 - **Lucrarea (PDF, 79 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
 - **Site interactiv:** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)
 - **DOI (toate versiunile):** [10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)
 - **Contact:** `decembrie1989.open@gmail.com`
 
-Între 22 și 27 decembrie 1989, după plecarea lui Nicolae Ceaușescu, și-au pierdut viața 853 de persoane, de peste cinci ori mai multe decât în perioada anterioară, începută la 16 decembrie. Studiul analizează condițiile în care orașe comparabile au înregistrat, în acest interval, bilanțuri foarte diferite și măsura în care documentele oficiale ce descriu aceste condiții se confirmă independent. Rezultatele sunt prezentate sub forma a zece ipoteze, însoțite de verdicte; a cincea are două părți, evaluate separat.
+Studiul arată ce se poate stabili prin calcul despre un eveniment cunoscut mai ales din documente oficiale și unde calculul nu mai ajunge. Procedeele sunt statistica, comparația automată a textelor și modelele de limbaj folosite drept codificatori. Aplicația este violența din decembrie 1989, analizată prin 43 de surse, cu 1.400.902 cuvinte, și prin zece ipoteze, fiecare cu un verdict; a cincea are două părți, evaluate separat.
 
-Datele permit analiza condițiilor în care violența s-a amplificat, nu și identificarea autorilor tirurilor neelucidate. Rechizitoriul din 2019, sursa bilanțului pe județe, și cel din 29 iulie 2022, versiunea de referință a acuzării, sunt acte pe care nicio instanță nu le-a confirmat pe fond; cauza a fost restituită definitiv la parchet la 20 septembrie 2024. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.
+**1. Metoda (capitolele 2–6 și 19).** Întrebările despre conținutul documentelor au primit răspunsuri pe care oricine le poate reface: totaluri, citate, pasaje comune. Testele statistice au arătat regularități, nu cauze. Modelul de limbaj a încadrat fragmentele aproape la fel la două rulări (kappa 0,782), iar informațiile adevărate sau false despre oraș și despre numărul morților nu i-au modificat sistematic răspunsurile. El a recunoscut însă orașul în 24,2% dintre răspunsuri, deși numele fuseseră eliminate, astfel încât codificarea nu poate fi numită oarbă. Acordul cu codificatori umani nu a fost măsurat.
 
-Versiunea 3.8 corectează versiunea anterioară după o verificare integrală și integrează documente identificate ulterior: volumul I integral al rechizitoriului din 2019, sinteza din 1992 a Parchetelor Militare, ordonanța de clasare din 2015, analiza deceselor de la Timișoara, un tabel oficial al traficului de frontieră și proveniența stenogramei din 20 decembrie. Măsurătorile Ipotezelor VII și VIII sunt extinse la volumul integral, iar Ipoteza II este controlată prin populația urbană. Au fost corectate morții din prima fază în trei județe (Alba, Arad și Sibiu), codificarea condițiilor C1–C4 și orele debutului focului în trei orașe. Verdictele se mențin, cu precizări la Ipotezele V.b, VI și VII. Fosta Ipoteză XI, privind datele energetice, nu contribuia la explicația violenței și devine documentare suplimentară la Ipoteza VII (Anexa A.12); lucrarea cuprinde astfel zece ipoteze. Versiunea 3.8.1 corectează scara barelor din tabelul județelor de pe site și numărul ipotezelor din subtitlul PDF-ului; datele, testele și verdictele nu se modifică. Versiunea 3.8.2 adaugă în PDF cuprinsul și linkurile către capitole, ipoteze, anexe și surse, fără modificări de conținut. Versiunea 3.9 explică, în capitolul de metodologie, procedeele statistice și scripturile folosite, fără modificări ale datelor, testelor sau verdictelor. Versiunea 3.9.1 adaugă, în capitolul despre anchete, numărul dosarelor închise fără trimitere în judecată, fără modificări ale verdictelor. Versiunea 3.9.2 adaugă, în capitolul de metodologie, câte un exemplu de calcul pentru fiecare procedeu statistic, fără modificări ale datelor, testelor sau verdictelor.
+**5. Întinderea concluziilor.** Datele permit analiza condițiilor în care violența s-a amplificat, nu și identificarea autorilor tirurilor neelucidate. Rechizitoriul din 2022 atribuie violența inducerii în eroare a populației de către noua conducere; probele prezentate atestă panica și focul între unități proprii, dar nu permit alegerea între trei explicații: panica neprovocată, provocarea din partea unui număr redus de trăgători și alarmarea deliberată de către persoane care îi cunoșteau falsitatea.
 
-Modificările versiunilor 3.3–3.7 sunt descrise, împreună cu corecturile, în Anexa D. Anexa D enumeră cele 147 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8 și două în v3.8.1.
+Rechizitoriul din 2019, sursa bilanțului pe județe, și cel din 29 iulie 2022, versiunea de referință a acuzării, sunt acte pe care nicio instanță nu le-a confirmat pe fond; cauza a fost restituită definitiv la parchet la 20 septembrie 2024. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.
+
+v4.0 schimbă ordinea și accentul lucrării. Metoda, prezentată înainte într-un singur capitol, formează acum partea I, iar analiza evenimentelor din decembrie 1989 este partea a II-a, aplicația ei. Sunt noi: literatura metodei (capitolul 2), testele T1–T3 și experimentele E1–E4 (capitolul 5), testele de regresie (capitolul 6), ghidul pentru istorici, juriști și jurnaliști (capitolul 19), pagina actorilor de pe site și dicționarul datelor. Rechizitoriul din 2022 a fost confruntat pagină cu pagină cu lucrarea; în urma confruntării, argumentul acuzării privind intenția este redat integral, iar formularea Ipotezelor I și III este restrânsă. Decesele din București cuprinse în ordonanța din 2015 au fost recitite, ceea ce modifică două ponderi. Încadrarea verdictelor nu se schimbă. Corecturile, istoricul versiunilor și corespondența capitolelor se află în Anexa D. Anexa D enumeră cele 171 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8, două în v3.8.1 și 24 în v4.0.
 
 ## Corpusul
 
@@ -29,13 +31,31 @@ Modificările versiunilor 3.3–3.7 sunt descrise, împreună cu corecturile, î
 
 Sursele complementare (volumul I integral al rechizitoriului din 2019, ordonanțele din 2010 și 2015, sinteza Parchetelor Militare din 1992, încheierea Înaltei Curți din 2024, documente militare din 1990–1991, fragmente din *Sinteza Parchetelor Militare* și scanări din dosarul penal) sunt citate prin link. Ele nu fac parte din corpus și nu intră în numărul de cuvinte sau în testele principale. Volumul I integral al rechizitoriului din 2019 servește măsurătorilor Ipotezelor VII și VIII, sinteza din 1992, unei comparații textuale, iar recensământul, controlului suplimentar al Ipotezei II. Lista lor se află în [`date/ATRIBUIRE_SI_SURSE.md`](date/ATRIBUIRE_SI_SURSE.md).
 
+## Metoda
+
+| Întrebarea | Procedeul | Rezultatul | Capitol |
+|---|---|---|:---:|
+| Pot fi verificate cifrele și citatele din documentele oficiale fără a cunoaște adevărul faptelor? | Recalcularea totalurilor, căutarea în text | Da: au fost găsite totaluri greșite și un termen atribuit fără temei în textul disponibil | 14, 15 |
+| Se poate afla dacă două documente se confirmă independent? | Comparația automată a textelor | În parte: pasajele comune pot fi găsite și măsurate, dar direcția preluării rămâne adesea incertă | 12 |
+| Poate un model de limbaj să codifice un text fără să recunoască despre ce oraș este vorba? | Experimentul E1 | Nu în măsura cerută: 24,2% dintre răspunsuri numesc orașul, față de pragul de 15% | 5 |
+| Îi modifică răspunsurile o informație despre oraș sau despre numărul morților? | Experimentul E2 | Nu sistematic: diferențe medii de −0,015, respectiv 0,012, pe o scară de la −1 la +1 | 5 |
+| Dă modelul aceleași răspunsuri la o nouă rulare? | Experimentul E3 | În mare măsură: kappa 0,782; acordul cu oamenii nu este măsurat | 5 |
+| Se menține o asociere când codificatorul nu cunoaște ipoteza și bilanțul? | Testele T1 și T2 | Da în ambele, cu rezerve: 15 dintre cele 16 orașe din T1 au fost recunoscute de cititorii de control | 5, 9, 10 |
+| Se menține asocierea din T1 dacă modelul primește fragmente scurte în locul textului întreg? | Experimentul E4 | Neconcludent: au rămas opt orașe, sub minimul de zece stabilit înainte | 5, 9 |
+
+Pentru cele 40 de județe din provincie au fost folosite teste prin permutare (20.000 de repetări, `seed = 42`), iar valorile `p` ale celor șapte teste principale au fost ajustate prin procedura Holm–Bonferroni. Ipotezele au fost formulate după explorarea acelorași date, astfel încât valorile `p` nu au caracterul confirmator al unui test stabilit anterior analizei. Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj, care au fost folosite și drept codificatori; rolul și limitele lor sunt descrise în capitolul 5 și pe [pagina de metodologie](https://decembrie1989open.github.io/atlas-decembrie-1989/metodologie.html#ai).
+
+![Figura 12 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică și evaluare](figuri/fig5_metodologie_pipeline.png)
+
+[Ghidul](ghid.html) din capitolul 19 arată, pe un caz urmat pas cu pas, cum pot fi folosite procedeele de istorici, juriști și jurnaliști.
+
 ## Cele zece ipoteze
 
 | Nr. | Ipoteza | Verdict | Capitol | Fișe |
 |---|---|---|:---:|---|
-| **I** | Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități | Exploratorie; cazul Turda rămâne parțial neexplicat | 3, 6 | [HIP-019](ipoteze/HIP-019-anatomia-pacii-perechi-oglinda-4-comutatoare.md) |
+| **I** | Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități | Exploratorie; cazul Turda rămâne parțial neexplicat | 9, 11 | [HIP-019](ipoteze/HIP-019-anatomia-pacii-perechi-oglinda-4-comutatoare.md) |
 | **II** | Violența de după 22 decembrie s-a concentrat în județele cu garnizoane majore; în interiorul acestui grup nu s-a constatat o corelație cu efectivele Securității județene | Asociere robustă în variantele de codificare testate, pe baza unei liste de garnizoane stabilite de autor; relația cauzală nu este demonstrată | 8 | [HIP-018](ipoteze/HIP-018-cele-doua-revolutii-decuplate-16-21-vs-22-27dec.md), [HIP-016](ipoteze/HIP-016-paradoxul-moldovei-frontiera-urss-si-nodurile-militare.md), [HIP-024](ipoteze/HIP-024-revolta-invizibila-ardere-arhive-contraspionaj-vol10-12-13.md) |
-| **III** | Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate | Mecanism plauzibil; originea semnalelor radar nestabilită | 5, 6 | [HIP-017](ipoteze/HIP-017-orbirea-comunicationala-23dec-si-motorul-bistratificat.md), [HIP-007](ipoteze/HIP-007-diversiunea-radioelectronica-si-comunicatiile.md) |
+| **III** | Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate | Mecanism plauzibil; originea semnalelor radar nestabilită | 10, 11 | [HIP-017](ipoteze/HIP-017-orbirea-comunicationala-23dec-si-motorul-bistratificat.md), [HIP-007](ipoteze/HIP-007-diversiunea-radioelectronica-si-comunicatiile.md) |
 | **IV** | Sursele nu susțin o intervenție sovietică decisă în prealabil | Susținută în limitele corpusului | 16 | [HIP-012](ipoteze/HIP-012-mitul-malta-panama-doctrina-brejnev.md), [HIP-010](ipoteze/HIP-010-interventia-sovietica-si-contradictia-t0.md), [HIP-005](ipoteze/HIP-005-anatomia-cifrelor-turisti-sovietici.md) |
 | **V.a** | Bilanțurile oficiale conțin erori | Susținută; verificabilă prin recalcularea totalurilor și prin compararea documentelor | 15 | [HIP-011](ipoteze/HIP-011-audit-statistic-si-saltul-victimelor.md) |
 | **V.b** | Anchetele au fost conduse, cel puțin până în 2004, de procurori militari fără independență ierarhică față de instituția cercetată | Susținută ca deficiență instituțională constatată de CEDO; efectul asupra soluțiilor nu este dovedit | 15 | [HIP-013](ipoteze/HIP-013-audit-cedo-blocaj-judiciar-si-brasov.md) |
@@ -47,7 +67,7 @@ Sursele complementare (volumul I integral al rechizitoriului din 2019, ordonanț
 
 Cele 480 de decese din București și Ilfov formează un studiu de caz pentru Ipotezele I și III (capitolul 11, [HIP-020](ipoteze/HIP-020-anatomia-bucurestiului-480-morti.md)). Primele trei ipoteze alcătuiesc modelul propus, pe două niveluri: declanșarea incidentelor, uneori neelucidată, și amplificarea lor. Ipoteza VII condiționează valoarea probatorie a surselor pentru toate celelalte ipoteze. Scara verdictelor este definită în capitolul 1.
 
-## Partea I. Violența după 22 decembrie
+## Aplicația. Violența după 22 decembrie
 
 ### Ipoteza I. Condițiile locale și bilanțurile orașelor vecine ([HIP-019](ipoteze/HIP-019-anatomia-pacii-perechi-oglinda-4-comutatoare.md))
 
@@ -75,7 +95,7 @@ Cele 480 de decese din București și Ilfov reprezintă 56,3% din totalul morți
 
 ![Figura 4 — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020)](figuri/fig9_anatomia_bucurestiului_480_hip020.png)
 
-## Partea a II-a. Explicații și evidențe oficiale
+## Aplicația. Explicații și evidențe oficiale
 
 ### Ipoteza IV. Intervenția sovietică ([HIP-012](ipoteze/HIP-012-mitul-malta-panama-doctrina-brejnev.md), [HIP-010](ipoteze/HIP-010-interventia-sovietica-si-contradictia-t0.md), [HIP-005](ipoteze/HIP-005-anatomia-cifrelor-turisti-sovietici.md))
 
@@ -95,7 +115,7 @@ Ambele rechizitorii afirmă că Nicolae Ceaușescu i-a numit „teroriști” pe
 
 ![Figura 7 — Vocabularul teleconferinței și al cuvântării televizate din 20 decembrie și atestările anterioare ale termenului „terorist” (HIP-003)](figuri/fig8_audit_nlp_terorist_20dec_v2.png)
 
-## Partea a III-a. Documentele și limitele lor
+## Aplicația. Documentele și limitele lor
 
 ### Ipoteza VII. Filiația textuală a documentelor oficiale ([HIP-027](ipoteze/HIP-027-arborele-copierii-ascunse-text-reuse.md))
 
@@ -121,18 +141,12 @@ Rechizitoriul din 2022 atribuie forțelor MApN circa 12,6 milioane de cartușe t
 
 ![Figura 11 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)](figuri/fig13_semnatura_balistica_hip029.png)
 
-## Metodologie
-
-Pentru cele 40 de județe din provincie au fost folosite teste prin permutare (20.000 de repetări, `seed = 42`), iar valorile `p` ale celor șapte teste principale au fost ajustate prin procedura Holm–Bonferroni. Ipotezele au fost formulate după explorarea acelorași date, astfel încât valorile `p` nu au caracterul confirmator al unui test stabilit anterior analizei. Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj, al căror rol este descris în capitolul 5 și pe [pagina de metodologie](https://decembrie1989open.github.io/atlas-decembrie-1989/metodologie.html#ai).
-
-![Figura 12 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică și evaluare](figuri/fig5_metodologie_pipeline.png)
-
 ## Anexe
 
-- **Anexa A — Documentare suplimentară**, în ordinea ipotezelor (A.1–A.12): temeiul codificării C1–C4 și verificarea alarmelor în Prahova, evoluția victimelor între cele două faze, rețelele de comunicații și fenomenele radar, localizarea deceselor din București, relatările despre ajutorul militar sovietic și traficul de frontieră, inventarul neconcordanțelor numerice, atestările termenului „terorist”, relațiile textuale, debutul focului în 14 orașe, expertizele criminalistice și producția de energie.
+- **Anexa A — Documentare suplimentară**, în ordinea ipotezelor (A.1–A.14): temeiul codificării C1–C4 și verificarea alarmelor în Prahova, evoluția victimelor între cele două faze, rețelele de comunicații și fenomenele radar, localizarea deceselor din București, relatările despre ajutorul militar sovietic și traficul de frontieră, inventarul neconcordanțelor numerice, atestările termenului „terorist”, relațiile textuale, debutul focului în 14 orașe, expertizele criminalistice, producția de energie, parcursul dosarului principal și titularii funcțiilor centrale.
 - **Anexa B — Abrevieri și notații**
 - **Anexa C — Lista celor 43 de surse**, sursele complementare și bibliografia
-- **Anexa D — Erată**: corecturile introduse în v3.2, v3.3, v3.4, v3.6, v3.7, v3.8 și v3.8.1
+- **Anexa D — Erată**: corecturile introduse în v3.2, v3.3, v3.4, v3.6, v3.7, v3.8, v3.8.1 și v4.0
 
 Abrevierile, sursele și erata sunt disponibile și pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html).
 
@@ -148,11 +162,18 @@ python3 scripturi/analyze_pillar2_pillar3.py
 # Exemplele de calcul din secțiunea de metodologie
 python3 scripturi/exemple_metodologie.py
 
+# Testele T1–T3 și experimentele E1–E4
+python3 scripturi/teste_v4.py date/teste_v4
+python3 scripturi/experimente_v4.py
+
 # Citatele din fișele de ipoteză și din extrase
 python3 scripturi/audit_corpus.py
 
 # Citatele din lucrare și de pe site
 python3 scripturi/audit_citate.py
+
+# Toate testele de regresie (--fara-externe, dacă sursele externe nu au fost descărcate)
+python3 teste/ruleaza.py --fara-externe --fara-lista-nume
 
 # Planșele (necesită Pillow)
 python3 scripturi/generate_macro_figures.py
@@ -165,21 +186,23 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 
 | Director / fișier | Conținut |
 |---|---|
-| `index.html` | Acasă: sinteza, cele zece ipoteze, întrebarea și sursele, literatura, concluziile (capitolele 1, 7 și 20) |
-| `pilon1.html` | Partea I, Ipotezele I–III: orașe vecine, garnizoane, comunicații (capitolele 8–10) |
+| `index.html` | Acasă: sinteza, întrebările metodei, cele zece ipoteze, întrebarea și sursele, literatura, concluziile (capitolele 1, 7 și 20) |
+| `pilon1.html` | Ipotezele I–III: orașe vecine, garnizoane, comunicații (capitolele 8–10) |
 | `bucuresti.html` | Studiul de caz București și Ilfov (capitolul 11) |
-| `pilon2.html` | Partea a II-a, Ipotezele IV–VI: intervenția sovietică, bilanțuri și anchete, termenul „terorist” (capitolele 14–16) |
-| `pilon3.html` | Partea a III-a, Ipotezele VII–X: filiația textelor, mențiunile nominale, cronologia primelor focuri și muniția (capitolele 12, 13, 17 și 18) |
-| `metodologie.html` | Metodologia (capitolele 2–6) și tabelul interactiv al celor 42 de unități teritoriale |
+| `pilon2.html` | Ipotezele IV–VI: intervenția sovietică, bilanțuri și anchete, termenul „terorist” (capitolele 14–16) |
+| `pilon3.html` | Ipotezele VII–X: filiația textelor, mențiunile nominale, cronologia primelor focuri și muniția (capitolele 12, 13, 17 și 18) |
+| `actori.html` | Actorii: funcțiile, afilierile atribuite și conflictele, la patru momente, cu sursa și contraproba fiecăreia; fotografiile se află în `img-actori/` |
+| `metodologie.html` | Metoda (capitolele 2–6) și tabelul interactiv al celor 42 de unități teritoriale |
 | `ghid.html` | Ghidul pentru istorici, juriști și jurnaliști (capitolul 19) |
 | `anexe.html` | Abrevieri, surse, bibliografie și erată (Anexele B–D) |
 | `assets/` | Stilurile și scripturile comune ale site-ului |
-| `working-paper/` | Lucrarea v3.9.2, în Markdown și PDF |
+| `working-paper/` | Lucrarea v4.0, în Markdown și PDF |
 | `texte/` | Cele 33 de texte incluse și descrierea regimului lor juridic |
 | `figuri/` | Cele 14 planșe (PNG, 300 DPI) |
 | `ipoteze/` | Cele 18 fișe de lucru, fiecare cu ipoteza de care aparține, verdictul și ancorele către surse |
 | `date/` | Datele pe județe și pe obiectivele din București, populația urbană din 1992, decesele de la Timișoara după 22 decembrie, totalurile din ordonanța din 2015, clasificarea pasajelor comune Raportului Senatului și rechizitoriilor, mențiunile actorilor, lista textelor între ghilimele care nu sunt citate din surse, codurile și răspunsurile din testele T1–T3 și din experimentele E1–E4, cu protocoalele lor, geometria hărții, atribuirea surselor. `DICTIONAR.md` explică fiecare coloană și fiecare cod |
-| `scripturi/` | Scripturile de analiză, audit și generare a planșelor |
+| `scripturi/` | Scripturile de analiză și audit și cele care generează planșele și textul site-ului |
+| `teste/` | Testele de regresie, rezultatele de referință și lista afirmațiilor retrase |
 | `extractii/` | Extrase verbatim din surse |
 
 Numele fișierelor `pilon1.html`–`pilon3.html` au fost păstrate din versiunile anterioare, pentru ca linkurile existente să rămână valabile.
