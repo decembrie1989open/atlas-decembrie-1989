@@ -1,8 +1,75 @@
 id,tipar,versiune,motiv
-R001,"3\.047 ≠ 2\.988",v3.2,"Totalul 2.988 este exact; 890 este numărul persoanelor reținute"
-R002,"14\.771",v3.2,"Raportul cartușe la un deces este 14.702 (857 de morți)"
-R003,"10\.417",v3.2,"Otopeni: 9.961, din 478.141 de cartușe înregistrate"
+R001,3\.047 ≠ 2\.988,v3.2,Totalul 2.988 este exact; 890 este numărul persoanelor reținute
+R002,14\.771,v3.2,Raportul cartușe la un deces este 14.702 (857 de morți)
+R003,10\.417,v3.2,"Otopeni: 9.961, din 478.141 de cartușe înregistrate"
 R004,"25 \(6,9%\) pot fi atribuite",v3.9.2,"București: 18 decese (5,0%) după recitirea din v4.0"
 R005,"36 \(9,9%\)",v3.9.2,"București: 35 de decese (9,7%) după recitirea din v4.0"
 R006,"284 \(78,5%\)",v3.9.2,"București: 293 de decese (80,9%) după recitirea din v4.0"
-R007,"nu mai conține erori de adunare\.",v3.9.2,"Rechizitoriul din 2022 are două cifre diferite pentru persoanele reținute"
+R007,nu mai conține erori de adunare\.,v3.9.2,Rechizitoriul din 2022 are două cifre diferite pentru persoanele reținute
+R008,`75` blindate,v3.1,"Sursa spune «efective importante de blindate grele», fără număr"
+R009,56\+25\+10,v3.1,"La TVR sursa numără victime, nu morți; adunarea nu este o eroare"
+R010,"Pearson r = 0,126",v3.1,"Pearson r = 0,141 între fazele violenței"
+R011,"p_2s = 0,0237",v3.1,"Testul debutului nocturn este retras; descriptiv, 12 din 13 orașe datate"
+R012,0 ?→ ?40\.000,v3.1,Intrările de turiști sovietici au crescut de la 30.879 la 67.530
+R013,308\.352,v3.1,Brașov: 310.559 de cartușe
+R014,"`4,24×`|\*\*`4,24×`\*\*",v3.1,"Ponderea actorilor-cheie: 4,25×"
+R015,1\.203\.350,v3.1,Corpus de 1.200.138 de cuvinte
+R016,"`\+0,075`",v3.7,"ρ Senat–Parchet: +0,399 pe volumul integral (v3.8)"
+R017,"`647` \(`48,8%`\)",v3.1,Comandanți absenți din Raportul Tismăneanu: 787 și 169
+R018,\| 18 \| 2\.863 \|,v3.1,"Efective DSS pe grupuri de județe: 2.859, 2.009 și 813"
+R019,"la ora `10:00`, Securitatea a inventariat",v3.1,Galați: armamentul a fost strâns dimineața și predat armatei după-amiază
+R020,`75%` din personalul IJMI,v3.2,Procentul de 75% nu era sursat pentru IJMI Brăila
+R021,/ Unitatea „R”\),v3.1,Întreruperea legăturilor a fost executată de Ministerul Transporturilor și Telecomunicațiilor
+R022,însemnele unor elicoptere au fost revopsite,v3.2,Numai rechizitoriul menționează revopsirea însemnelor
+R023,aprinderea indicatorului „bruiaj activ”; ținte,v3.2,Cele 5 ieșiri sunt cele cu ținte descoperite la bord; aprinderile indicatorului nu sunt numărate
+R024,au ucis `7` oameni dintr-o subunitate proprie,v3.2,Brăila 26/27 decembrie: cinci militari și doi civili
+R025,Perechea B \(`60 km`\),v3.2,Brașov și Prahova sunt județe limitrofe; distanța de 60 km nu avea sursă
+R026,drept „populația civilă din București după 22 dec\.”,v3.2,Formularea nu există în sursă
+R027,dosarul a dispărut o vreme,v3.2,Hotărârea nu menționează o dispariție a dosarului de la Târgu Secuiesc
+R028,`53` în rechizitoriu și `58` în raportul CAAT,v3.2,58 este cifra Raportului Senatului; sinteza CAAT indică 59
+R029,"`28,75` de ore.{0,30}până la Caransebeș, `57,75`|Între Sibiu și Brăila trec `28,75` de ore; până la Caransebeș, `57,75`",v3.2,"Între Sibiu și Caransebeș: peste două zile, fără oră a debutului"
+R030,Totalul de 2\.451 de cuvinte,v3.7,"2.131 de cuvinte distincte, fără dublă numărare (v3.4); ulterior 5.836 pe volumul integral"
+R031,Documentele oficiale au în comun pasaje întinse,v3.3,Pasajele comune sunt raportate la lungimea documentului
+R032,Teleconferința \(circa `17:30`,v3.3,"Teleconferința din 20 decembrie: după-amiază, în jurul orei 18:00"
+R033,38 de pasaje provin din Părțile V și VII,v3.3,37 de fragmente distincte
+R034,163 de morți \(115 în provincie,v3.7,"Faza 1: 164 de morți, dintre care 116 în provincie (Alba 2, Sibiu 6, Arad 0)"
+R035,"ρ = 0,231|coboară la 0,231",v3.7,"Între garnizoanele majore, ρ = 0,194 (p = 0,44)"
+R036,217 dintre cei 373 de morți,v3.7,"Cele 34 de județe fără morți în Faza 1: 225 din 373 (60,3%)"
+R037,"373 de morți ai provinciei \(58,2%\)",v3.7,"Cele 34 de județe fără morți în Faza 1: 225 din 373 (60,3%)"
+R038,11\.032 de militari la 31 de obiective,v3.7,Capitala: 11.032 de militari la 30 de obiective și alte locuri din garnizoană
+R039,"La Sibiu focul începe la 22 decembrie, ora 12:15|`22 dec\. 12:15`",v3.7,Sibiu: debutul focului circa ora 12:00; 12:10–12:15 este ora confruntării ulterioare
+R040,"Hunedoara[^\n]{0,80}`22 dec\. 18:00`",v3.7,Hunedoara: debutul focului 22 dec. 20:40
+R041,`22 dec\. ~18:15`,v3.7,Timișoara: debutul focului după ora 19:00
+R042,`23 dec\. 05:30 / 17:00,v3.7,"Craiova: cel târziu 05:30, fără dată"
+R043,"intervalul dintre debutul de la Sibiu și cel de la Brăila este de 28,75 de ore",v3.7,Intervalul Sibiu–Brăila: circa 29 de ore
+R044,"reia 66,5% din cuvintele extrasului",v3.7,"Textul din 2022 reia 62,8% din volumul integral al rechizitoriului din 2019"
+R045,"SRI[^\n]{0,200}\(L71–100\)",v3.7,"Notele SRI sunt reluate în Partea VIII, L72–104"
+R046,`64\.000` / `>60\.000` de morți,v3.7,"Târgoviște: stenograma și comunicatul spun «victime», nu morți"
+R047,"imitat[^\n]{0,200}Partea VIII, L117–118\)",v3.7,"Expresia «real sau imitat» se află la Partea VIII, L142"
+R048,"\*\*`\+0,488`\*\*|ρ = \+0,488 pentru toți",v3.7,"ρ Senat–2022: +0,435, după numărătoare unică și excluderea omonimelor"
+R049,"`587` \(`45,9%`\)|45,9% în cel din 2022",v3.7,"Ponderea inculpaților în rechizitoriul din 2022: 45,3%"
+R050,PRM-1989(?!-),v3.7,Trimiterea corectă este PRM-1989-wikisource
+R051,ARH-1989(?!-),v3.7,Trimiterea corectă este ARH-1989-cwihp
+R052,Anchetele au fost afectate de lipsa de independență,v3.7,"V.b: anchetele au fost conduse, cel puțin până în 2004, de procurori militari fără independență ierarhică față de instituția cercetată"
+R053,despărțite de mai puțin de două ore,v3.7,"Teleconferința și cuvântarea: aceeași zi, la interval scurt"
+R054,"la Otopeni verificarea a fost încercată, dar a eșuat",v3.7,"Otopeni: coloana a fost recunoscută la intersecția cu DN 1, dar recunoașterea nu a ajuns la apărători"
+R055,cei șapte morți USLA de la minister lipsesc din ordonanță,v3.7,"Morții USLA nu figurează între victimele numărate, dar incidentul este descris (ORD-2010, ep. 53)"
+R056,Patru neconcordanțe verificabile,v3.7,Cinci neconcordanțe verificabile în interiorul bilanțurilor oficiale
+R057,Dintre cei 455 de specialiști străini,v3.3,"455 de cetățeni străini, dintre care numai o parte pentru asistență tehnică"
+R058,rădăcina „teror-” lipsește complet,v3.3,"Rădăcina «teror-» lipsește din textul disponibil, care nu este complet"
+R059,în care niciun nume nu mai este mascat,v3.3,Numai cei 26 de actori analizați nu mai sunt mascați
+R060,Cele șase atestări anterioare,v3.7,Nouă atestări ale termenului «terorist» anterioare cuvântării din 20 decembrie
+R061,cadavre lăsate zile în stradă cu creta,v3.1,"Inscripția «TERORIȘTI» era pe autoblindate; trupurile au fost lăsate la vedere (OFF-2019 L3102, L3111)"
+R062,\| `40` \| \*\*`34`\*\* \| \*\*`2`\*\*,v3.1,Raportul Tismăneanu: 84 / 19 / 1 potriviri de text
+R063,"`50,5%` \(`190/376`\)",v3.1,"Actori-cheie în rechizitoriul din 2019: 50,7%, apoi 33,1% pe volumul integral"
+R064,\*\*NU\*\* \(75% lipsă\),v3.2,"Brăila C3: 75% privește întregul Inspectorat, nu cadrele Securității"
+R065,președintele local al FSN a deschis magazia Securității,v3.2,"Turda: mai mulți civili au rupt sigiliile, din dispoziția președintelui local al Frontului (P. VII L844)"
+R066,"județul din provincie cu cei mai mulți morți,",v3.3,"Sibiu: numai după 22 decembrie; pe ansamblul fazelor Timișul are 94, Sibiul 90"
+R067,singurul text identificat care prezintă victimele caz cu caz,v3.7,Și ordonanța din 2015 prezintă individual 709 decese
+R068,"r = 0,126, p = 0,12",v3.7,"Corelația liniară între faze: r = 0,141 (v3.8)"
+R069,"ρ = 0,467, p = 0,0016",v3.7,"Corelația de rang între faze: ρ = 0,443 (p = 0,0043; 0,0217 după corecție)"
+R070,Trei dintre ele sunt atestate material,v3.7,"Faptele neexplicate sunt consemnate de Raportul Senatului, fără trimitere la o expertiză"
+R071,păstrează 1\.159 dintre ele,v3.7,Pe volumul integral: 1.185 de cuvinte de proză neatribuită păstrate în 2022
+R072,"`764` \| `18,9%`",v3.7,"Textul din 2022 reia 62,8% din volumul integral, care ocupă 50,3% din noul text"
+R073,`14\.617`,v3.2,"Cartușe la un deces: 14.702, pentru 857 de morți; totalul de 1.166 nu avea sursă"
+R074,este complet decuplată de lupte,v3.1,Distrugerea arhivelor: neconcludent; numai cinci dintre cele opt județe menționează arderea
