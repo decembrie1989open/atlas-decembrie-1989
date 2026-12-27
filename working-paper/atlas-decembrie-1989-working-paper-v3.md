@@ -1,9 +1,9 @@
 # Ce se poate verifica prin calcul? Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989
 
-**Working Paper v4.1 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
+**Working Paper v4.2 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv și date:** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`  
 **Corpus analizat:** 43 de surse, 1.400.902 cuvinte (77,9% din afara Fondului SRI): 33 de texte incluse în repository și 10 surse externe, indicate prin link | 194 de ancore în fișele de ipoteză și 474 de citate în lucrare și pe site, verificate automat | 14 planșe și 12 figuri explicative  
-**Notă de versiune:** v4.1 completează v4.0, fără modificarea verdictelor. Experimentele E1–E4 au fost repetate cu un al doilea model de limbaj, Gemini 4 Hydrogen, iar cele două concluzii principale se mențin (capitolul 5). Sursele complementare sunt împărțite în oficiale și neoficiale (capitolul 3 și Anexa C). Motivația studiului menționează declasificarea volumelor SRI, la 22 decembrie 2022, iar capitolul 7 arată cine le-a mai folosit. Pe site, paginile au o structură nouă, iar pagina actorilor cuprinde 26 de fotografii din 30. Ordinea lucrării rămâne cea din v4.0: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corecturile, istoricul versiunilor și corespondența capitolelor se află în Anexa D.
+**Notă de versiune:** v4.2 completează v4.1, fără modificarea datelor, a testelor și a verdictelor. Douăsprezece figuri explicative arată, pe exemple din studiu, cum se aplică procedeele și până unde ajung concluziile: M1–M5 în capitolele 4 și 5, G1–G4 în capitolul 19 și C1–C3 în capitolul 20. Pe site, cele 14 planșe sunt grupate pe prima pagină, fiecare cu ipoteza sau tema la care se referă. Ordinea lucrării rămâne cea din v4.0: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corecturile, istoricul versiunilor și corespondența capitolelor se află în Anexa D.
 
 ---
 
@@ -2173,7 +2173,7 @@ Lista cuprinde izvoarele și lucrările citate sau incluse în corpus. Codul din
 | 15 | 3–6 |
 | – | 2 și 19 (noi) |
 
-### Modificările din versiunile 3.3–4.1
+### Modificările din versiunile 3.3–4.2
 
 Versiunea 3.3 readuce, după reverificarea în surse, dovezi valide eliminate în v3.2, este reorganizată în jurul a unsprezece ipoteze, introduce în corpus rechizitoriul din 29 iulie 2022 și recodifică după surse condițiile C1–C4 (Anexa A.1).
 
@@ -2183,7 +2183,9 @@ Versiunea 3.8 integrează documente identificate după publicarea versiunii ante
 
 Versiunea 4.1 nu modifică setul de date județean, testele principale și verdictele. Ea repetă experimentele E1–E4 cu un al doilea model de limbaj, Gemini 4 Hydrogen, prevăzut în protocol; în versiunea 4.0, repetarea nu era încheiată. Sursele complementare sunt împărțite în oficiale și neoficiale, motivația studiului menționează declasificarea volumelor SRI, iar capitolul 7 arată cine le-a mai folosit. Pe site, toate paginile au un cuprins propriu, literatura și concluziile se află pe o pagină separată, iar pagina actorilor cuprinde 26 de fotografii din 30.
 
-Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile corectate în v3.3, prezente în versiunile publicate anterior (v3.2, v3.1 sau ambele), al treilea, corecturile din v3.4, ale unor erori prezente în v3.3 și, în parte, în versiunile anterioare, al patrulea, corecturile din v3.6, privind descrierea a două surse, al cincilea, o corectură din v3.7, al șaselea, cele 69 de corecturi din v3.8, rezultate din verificarea integrală a lucrării și din documentele identificate ulterior, al șaptelea, două corecturi din v3.8.1, privind un grafic de pe site și subtitlul PDF-ului, al optulea, cele 25 de corecturi din v4.0, iar al nouălea, trei corecturi din v4.1. Sunt înregistrate numai afirmațiile publicate anterior și corectate, nu și completările. Până la v3.7, setul de date județean nu s-a modificat, iar dintre testele pe județe s-a corectat numai valoarea privind recodificarea Sibiului; v3.8 corectează morții din Faza 1 în trei județe și testul care depinde de ei.
+Versiunea 4.2 nu modifică datele, testele și verdictele. Ea adaugă douăsprezece figuri explicative în capitolele 4, 5, 19 și 20 și pe paginile corespunzătoare ale site-ului; cifrele lor sunt calculate sau citite din date, din rezultatele scripturilor și din lucrare, iar un test verifică dacă ele corespund textului. Planșele de pe prima pagină a site-ului sunt grupate într-un carusel. Numărul textelor între ghilimele controlate automat crește cu două, la 605, deoarece caruselul repetă de două ori un termen citat.
+
+Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile corectate în v3.3, prezente în versiunile publicate anterior (v3.2, v3.1 sau ambele), al treilea, corecturile din v3.4, ale unor erori prezente în v3.3 și, în parte, în versiunile anterioare, al patrulea, corecturile din v3.6, privind descrierea a două surse, al cincilea, o corectură din v3.7, al șaselea, cele 69 de corecturi din v3.8, rezultate din verificarea integrală a lucrării și din documentele identificate ulterior, al șaptelea, două corecturi din v3.8.1, privind un grafic de pe site și subtitlul PDF-ului, al optulea, cele 25 de corecturi din v4.0, al nouălea, trei corecturi din v4.1, iar al zecelea, două corecturi din v4.2, privind aspectul site-ului. În rest, sunt înregistrate numai afirmațiile publicate anterior și corectate, nu și completările. Până la v3.7, setul de date județean nu s-a modificat, iar dintre testele pe județe s-a corectat numai valoarea privind recodificarea Sibiului; v3.8 corectează morții din Faza 1 în trei județe și testul care depinde de ei.
 
 ### Corecturi introduse în v3.2
 
@@ -2404,3 +2406,10 @@ Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile
 | Sursele complementare, într-o singură listă, fără mențiunea că două nu provin de la instituții ale statului (capitolul 3 și Anexa C, v3.8–v4.0) | Două liste, după emitent: 16 surse oficiale și două neoficiale (`Bălan 2011`, `Thomasson 2020`) |
 | Corpusul, descris fără mențiunea că două dintre texte nu sunt acte oficiale (toate versiunile până la v4.0) | Sunt indicate mărturia lui Bernard Marshall și studiul lui Thomas Blanton |
 | Istoricul versiunilor 3.8.1–3.9.2, tipărit de două ori (Anexa D, v4.0) | Apare o singură dată |
+
+### Corecturi introduse în v4.2
+
+| În versiunile anterioare | În v4.2 |
+|---|---|
+| Prima pagină a site-ului: pe telefon, cuprinsul rămânea pe trei coloane și depășea lățimea ecranului (v4.1) | Cuprinsul are o singură coloană |
+| Lista surselor de pe site: eticheta stratului T1 nu avea culoare, spre deosebire de T0, T2 și T3 (Anexa C, v4.0–v4.1) | Toate cele patru straturi au culoare proprie |
