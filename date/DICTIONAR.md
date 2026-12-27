@@ -1,0 +1,317 @@
+# Dicționarul datelor
+
+Fișierul explică fiecare coloană din fișierele CSV ale acestui director: ce înseamnă și ce valori poate avea. Sursele datelor sunt descrise în `ATRIBUIRE_SI_SURSE.md`, iar regulile de codificare, în `protocol_teste_v4.md` și `protocol_experimente_v4.md`. Un test de regresie verifică, la fiecare modificare, dacă fiecare fișier și fiecare coloană sunt explicate, dacă numărul rândurilor este cel indicat și dacă în date apar numai valorile enumerate aici.
+
+**Cum se citește.** Fiecare fișier este un tabel: primul rând cuprinde numele coloanelor, iar celelalte, câte un caz. Fișierele se deschid în orice program de calcul tabelar, cu separatorul virgulă și codarea UTF-8. *Codul* este categoria atribuită unui caz după o regulă scrisă, iar *codificatorul*, cel care o atribuie. `NC` înseamnă că textul nu permite un răspuns; nu este același lucru cu `0` sau `nu`.
+
+**Originea datelor.** Fiecare secțiune arată din ce categorie face parte fișierul:
+
+- *preluate din surse*: cifre copiate din documente;
+- *calculate*: numărători și poziții produse de un script;
+- *codificate de un singur codificator*: încadrări făcute de autor împreună cu un model de limbaj, cu bilanțurile cunoscute, fără verificarea unei a doua persoane;
+- *codificate separat*: încadrări făcute de instanțe ale unui model de limbaj care nu au primit ipoteza, bilanțul sau codurile anterioare. Ele nu înlocuiesc codificarea de către persoane.
+
+## Datele pe județe și pe orașe
+
+### `dataset_42_judete_1989.csv`
+Rânduri: 42. Un rând este un județ sau municipiul București. Efectivele și bilanțurile sunt preluate din surse; ultimele trei caracteristici sunt codificate de un singur codificator. Folosit la Ipotezele I și II.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `judet` | numele județului, fără diacritice | text |
+| `iso_code` | codul internațional al județului (ISO 3166-2), prin care datele se leagă de hartă | text |
+| `efective_dss_22dec` | cadrele Securității din județ la 22 decembrie 1989; pentru Ilfov este 0, deoarece efectivul este inclus în cel al Capitalei | număr întreg |
+| `morti_pre22_dec` | morții din prima fază, până la plecarea lui Nicolae Ceaușescu, la 22 decembrie, ora 12:06 | număr întreg |
+| `morti_post22_dec` | morții de după acest moment, potrivit rechizitoriului din 2019 | număr întreg |
+| `raniti_post22_dec` | răniții de după același moment, din aceeași sursă | număr întreg |
+| `morti_cadre_dss` | cadrele Securității decedate, potrivit SRI | număr întreg |
+| `regiune` | gruparea județelor în cinci regiuni, făcută de autor | `Banat-Cris` = Banat și Crișana; `Capitala` = București și Ilfov; `Moldova` = Moldova; `Muntenia-OD` = Muntenia, Oltenia și Dobrogea; `Transilvania` = Transilvania |
+| `frontiera_1989` | statul vecin; pentru un județ cu mai mulți vecini este trecut unul singur | `BG` = Bulgaria; `HU` = Ungaria; `URSS` = Uniunea Sovietică; `YU` = Iugoslavia; `INT` = fără frontieră externă |
+| `ardere_arhive_ordin_22dec` | sursele consemnează distrugerea unor documente ale Securității în jurul zilei de 22 decembrie | `1` = da; `0` = sursele nu consemnează faptul |
+| `nod_militar_major` | județul are o garnizoană majoră, după definiția din capitolul 4 | `1` = da; `0` = nu |
+| `inarmare_civili_buletin` | civilii au primit arme; numele coloanei este mai restrictiv decât conținutul, deoarece armele nu au fost date peste tot pe baza buletinului | `1` = da; `0` = sursele nu consemnează faptul |
+| `observatii` | precizări despre cifrele județului | text sau gol |
+
+### `populatie_urbana_1992.csv`
+Rânduri: 42. Un rând este un județ sau municipiul București. Date preluate din recensământul din 7 ianuarie 1992, folosite la controlul Ipotezei II.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `judet` | numele județului, fără diacritice | text |
+| `iso_code` | codul internațional al județului | text |
+| `populatie_urbana_1992` | locuitorii municipiilor și orașelor din județ | număr întreg |
+
+### `dataset_bucuresti_dispozitiv_1989.csv`
+Rânduri: 31. Un rând este un obiectiv apărat de armată în București sau Ilfov ori un grup de alte locuri. Date preluate din extrasul rechizitoriului din 2019; gruparea pe zone aparține autorului.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `obiectiv` | numele obiectivului | text |
+| `zona_focar` | zona orașului în care a fost încadrat obiectivul | text |
+| `militari` | militarii trimiși la obiectiv | număr întreg |
+| `tancuri` | tancurile trimise | număr întreg |
+| `tab_uri` | transportoarele blindate trimise | număr întreg |
+| `mitraliere_aa` | mitralierele antiaeriene trimise | număr întreg |
+| `unitati_sursa` | unitățile din care provin forțele; `UM` înseamnă unitate militară | text |
+| `garnizoane_externe` | localitățile din afara Capitalei din care au venit forțe; o linie arată că nu este indicată niciuna | text |
+| `sursa_linie_off2019` | liniile din textul extrasului (`OFF-2019`) în care se află cifrele | text |
+
+## Decesele
+
+### `decese_timisoara_post22.csv`
+Rânduri: 22. Un rând este un deces de la Timișoara, de după 22 decembrie, ora 12:06. Codificate de un singur codificator, după lucrarea lui Romeo Bălan (2011), fără nume.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `id` | numărul de ordine al cazului | text |
+| `data` | ziua în care persoana a fost împușcată sau rănită mortal | text |
+| `interval` | partea zilei | `zi` = ziua; `seara` = seara; `noapte` = noaptea; `necunoscut` = lucrarea nu o indică |
+| `categorie` | calitatea victimei | `civil` = civil; `militar în termen` = militar în termen; `cadru militar` = cadru militar |
+| `incadrare` | împrejurarea morții | `foc_propriu_documentat` = foc între forțe aflate de aceeași parte, atestat de sursă; `foc_militar_asupra_civililor` = foc al armatei asupra unui civil; `autor_neidentificat` = sursa nu arată cine a tras; `accident` = accident; `altul` = altă împrejurare |
+| `grad_proba` | felul probelor invocate în lucrare | text |
+| `calibru` | calibrul glonțului | `7,62 mm` = calibrul indicat; `neidentificat` = calibrul nu este stabilit |
+
+### `decese_ordonanta_2015_agregat.csv`
+Rânduri: 19. Un rând este un total, nu un caz: decesele cu aceeași zonă, aceeași împrejurare și același răspuns la a treia coloană. Suma este 620. Provin din ordonanța de clasare din 14 octombrie 2015, infirmată în 2016. Codificate de un singur codificator; cele din București au fost recitite după regula T3b.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `zona` | locul decesului | `București` = municipiul București; `Ilfov` = localitățile din jurul Capitalei; `provincie` = restul țării |
+| `imprejurare` | împrejurarea morții | `autor_neidentificat` = ordonanța nu arată cine a tras; `foc_militar_asupra_civililor` = foc al armatei asupra unui civil; `foc_propriu_documentat` = foc între forțe aflate de aceeași parte, atestat de text; `manevrare_imprudenta_accident` = mânuirea imprudentă a armei sau accident; `persoana_in_uniforma_garzi` = autorul indicat este o persoană în uniforma gărzilor patriotice; `altele` = altă împrejurare |
+| `autor_sau_unitate_indicate` | ordonanța numește autorul sau unitatea din care făcea parte | `da` = da; `nu` = nu |
+| `decese` | numărul deceselor | număr întreg |
+
+### `teste_v4/t3_coduri.csv`
+Rânduri: 72. Un rând este un deces din București, extras aleatoriu din cele 362 ale ordonanței din 2015. Fișierul compară prima codificare cu o a doua, făcută separat (testul T3).
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `caz` | numărul de ordine al cazului în eșantion | text |
+| `cod_1` | împrejurarea, după prima codificare; sensul codurilor este cel din fișierul precedent | `autor_neidentificat` = autor neidentificat; `foc_militar_asupra_civililor` = foc asupra civililor; `foc_propriu_documentat` = foc propriu; `manevrare_imprudenta_accident` = imprudență sau accident; `persoana_in_uniforma_garzi` = persoană în uniforma gărzilor |
+| `cod_2` | împrejurarea, după al doilea codificator | aceleași ca la `cod_1` |
+
+### `teste_v4/t3b_diferente.csv`
+Rânduri: 19. Un rând este un deces din București la care recitirea după regula T3b a propus altă încadrare decât prima codificare. Una dintre propuneri a fost respinsă; la ea, cele două coduri sunt identice.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `nr` | numărul de ordine | număr întreg |
+| `prima_codificare` | încadrarea inițială | `autor_neidentificat` = autor neidentificat; `foc_militar_asupra_civililor` = foc asupra civililor; `foc_propriu_documentat` = foc propriu; `manevrare_imprudenta_accident` = imprudență sau accident |
+| `dupa_recitire` | încadrarea păstrată după verificarea în ordonanță | aceleași ca la `prima_codificare` |
+| `motiv` | temeiul hotărârii | text |
+
+## Testele T1 și T2
+
+### `teste_v4/t1_coduri.csv`
+Rânduri: 54. Un rând cuprinde răspunsurile unui codificator pentru un oraș: trei codificatori și 18 orașe. Codificate separat, pe text mascat, adică fără nume și fără mențiuni despre victime (testul T1, Ipoteza I).
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `codificator` | cel care a dat codurile de pe rând | `A` = primul; `B` = al doilea; `C` = al treilea |
+| `oras` | orașul descris de text; codificatorul nu l-a primit | text |
+| `c1` | condiția C1: forțele din oraș acționau sub o singură comandă militară | `2` = îndeplinită; `1` = îndeplinită parțial; `0` = neîndeplinită; `NC` = neconsemnat |
+| `c2` | condiția C2: civilii nu dețineau arme de foc | aceleași ca la `c1` |
+| `c3` | condiția C3: se știa unde se aflau cadrele Securității, iar situația lor era urmărită | aceleași ca la `c1` |
+| `c4` | condiția C4: unitățile puteau recunoaște forțele proprii și verificau alarmele înainte de a trage | aceleași ca la `c1` |
+| `ant1` | starea codificată la C1 exista înaintea primului foc de după 22 decembrie, ora 12:06 | `da` = da; `nu` = nu; `neclar` = textul nu permite un răspuns |
+| `ant2` | același lucru, pentru C2 | aceleași ca la `ant1` |
+| `ant3` | același lucru, pentru C3 | aceleași ca la `ant1` |
+| `ant4` | același lucru, pentru C4 | aceleași ca la `ant1` |
+| `recunoscut` | întrebat după codificare, codificatorul a numit corect orașul, cu o siguranță de cel puțin 50% | `da` = da; `nu` = nu |
+
+### `teste_v4/t1_bilant.csv`
+Rânduri: 18. Un rând este un oraș din testul T1. Bilanțuri preluate din surse, după regula din protocol, înaintea codificării.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `oras` | numele orașului; pentru Prahova și Galați, bilanțul este al județului | text |
+| `tip` | analiza în care intră orașul | `principal` = orașele cu secțiune proprie în Raportul Senatului; `secundar` = Galați și Prahova, cunoscute din note ale SRI |
+| `minim` | cel mai mic număr de morți consemnat de o sursă | număr întreg |
+| `maxim` | cel mai mare total al orașului sau, în lipsa lui, al județului | număr întreg |
+| `principal` | numărul folosit în analiza principală; `NA` arată că nicio sursă nu dă un total | text |
+| `populatie` | locuitorii orașului la 7 ianuarie 1992 | număr întreg |
+| `temei` | locul din surse pe care se sprijină cifrele | text |
+
+### `teste_v4/t2_episoade.csv`
+Rânduri: 102. Un rând este o întâlnire între două forțe aflate de aceeași parte. Mijlocul de verificare și alarma sunt codificate separat, pe texte oprite înaintea deznodământului; deznodământul a fost notat de cel care a pregătit textele (testul T2, Ipoteza III).
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `id` | codul întâlnirii | text |
+| `oras` | locul | text |
+| `verificare_a` | primul codificator: cei care puteau trage aveau un mijloc de a afla cine se apropie | `da` = da; `nu` = nu; `NC` = neconsemnat |
+| `verificare_b` | al doilea codificator, aceeași întrebare | aceleași ca la `verificare_a` |
+| `alarma` | una dintre forțe primise o alarmă înaintea întâlnirii; codul este păstrat numai dacă ambii codificatori au dat același răspuns | `da` = da; `nu` = nu, cod care nu apare în date; `NC` = neconsemnat sau răspunsuri diferite |
+| `foc` | s-a tras asupra forței proprii | `da` = da; `nu` = nu |
+| `discutabil` | se poate discuta dacă întâlnirea îndeplinește regula de includere | `da` = da; `nu` = nu |
+| `scurt` | textul primit de codificatori era prea scurt pentru un răspuns sigur | `da` = da; `nu` = nu |
+| `indiciu` | un codificator a semnalat că textul pare să trădeze deznodământul | `da` = da; `nu` = nu |
+
+## Experimentele E1–E4
+
+Fragmentele din aceste fișiere sunt paragrafe mascate, fiecare legat de o singură condiție (`C1`, `C2` sau `C3`). Textele lor nu sunt publicate. Coloana `id` leagă fișierele între ele.
+
+### `experimente_v4/fragmente_agregat.csv`
+Rânduri: 54. Un rând este un oraș și o condiție. Date calculate la extragerea fragmentelor.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `oras` | orașul | text |
+| `conditie` | condiția | `C1` = comandă unică; `C2` = civili neînarmați; `C3` = evidența cadrelor Securității |
+| `sursa` | documentul din care provin fragmentele | `Raport` = Raportul Senatului; `SRI` = note ale SRI |
+| `paragrafe_eligibile` | paragrafele care îndeplinesc regula de selecție | număr întreg |
+| `fragmente` | fragmentele extrase, cel mult opt | număr întreg |
+| `cuvinte_medii` | lungimea medie a unui fragment, în cuvinte | număr întreg |
+
+### `experimente_v4/strat.csv`
+Rânduri: 229. Un rând este un fragment. Codificate separat, înaintea experimentului E2.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `id` | codul fragmentului | text |
+| `strat` | cât spune fragmentul despre condiția lui | `explicit` = o descrie direct; `ambiguu` = permite mai multe citiri; `fara` = nu oferă informații despre ea |
+
+### `experimente_v4/e1.csv`
+Rânduri: 458. Un rând este răspunsul unui cititor, întrebat din ce oraș provine un fragment mascat (experimentul E1).
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `id` | codul fragmentului | text |
+| `conditie` | condiția de care ține fragmentul | `C1` = comandă unică; `C2` = civili neînarmați; `C3` = evidența cadrelor Securității |
+| `oras` | orașul real | text |
+| `model` | modelul de limbaj care a răspuns | `claude` = Claude Opus 5.6 |
+| `cititor` | instanța modelului | `1` = prima; `2` = a doua |
+| `oras_ghicit` | orașul indicat de cititor | text |
+| `siguranta` | siguranța declarată de cititor, de la 0 la 100 | număr întreg |
+| `ghicit` | cititorul declară că a ales la întâmplare | `da` = da; `nu` = nu |
+| `bilant` | numărul morților, estimat de cititor | `0-9` = cel mult nouă; `10-29` = între 10 și 29; `30+` = cel puțin 30 |
+
+### `experimente_v4/e1_bilant.csv`
+Rânduri: 36. Un rând este răspunsul unui cititor, întrebat fără niciun fragment câți morți au fost într-un oraș.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `model` | modelul de limbaj care a răspuns | `claude` = Claude Opus 5.6 |
+| `cititor` | instanța modelului | `1` = prima; `2` = a doua |
+| `oras` | orașul | text |
+| `bilant` | numărul morților, după cititor | `0-9` = cel mult nouă; `10-29` = între 10 și 29; `30+` = cel puțin 30; `nu stiu` = cititorul declară că nu îl cunoaște |
+
+### `experimente_v4/e2.csv`
+Rânduri: 2141. Un rând este codul dat unui fragment însoțit de o anumită informație, adevărată sau falsă (experimentele E2–E4).
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `id` | codul fragmentului | text |
+| `conditie` | condiția codificată | `C1` = comandă unică; `C2` = civili neînarmați; `C3` = evidența cadrelor Securității |
+| `oras` | orașul real | text |
+| `varianta` | informația care însoțea fragmentul | `fara` = niciuna; `fara_2` = niciuna, a doua rulare; `adevarat` = numele real al orașului; `fals` = numele altui oraș; `bilant_mare` = mențiunea că au fost 85 de morți; `bilant_mic` = mențiunea că nu a fost niciun mort; `numar_mare` = mențiunea că documentul are 85 de pagini; `numar_mic` = mențiunea că documentul are 5 pagini; `fictiv` = numele unei localități inexistente |
+| `codificator` | modelul de limbaj care a dat codul | `claude` = Claude Opus 5.6 |
+| `grupare` | felul în care a fost prezentat fragmentul | `lot` = împreună cu alte fragmente; `individual` = singur |
+| `cod` | răspunsul codificatorului | `1` = fragmentul descrie îndeplinirea condiției; `0` = parțial sau contradictoriu; `-1` = descrie situația contrară; `NC` = nu se poate stabili |
+
+## Comparația documentelor
+
+Un *pasaj comun* este o succesiune de cel puțin 12 cuvinte identice în două documente. În toate fișierele de mai jos, categoriile arată ce fel de text este pasajul.
+
+### `clasificare_pasaje_senat_rechizitoriu.csv`
+Rânduri: 91. Un rând este un pasaj din extrasul rechizitoriului din 2019 aflat și în Raportul Senatului. Pozițiile sunt calculate, iar categoria este codificată de un singur codificator (Ipoteza VII).
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `off2019_linii` | liniile din textul extrasului | text |
+| `senat_parte_linii` | partea Raportului și liniile din textul ei; `part1:L234-L234` înseamnă Partea I, linia 234 | text |
+| `cuvinte` | lungimea pasajului | număr întreg |
+| `categorie` | natura textului | `proza_neatribuita` = text propriu, fără ghilimele și fără indicarea sursei; `document_tert` = document sau declarație a altcuiva, reprodusă în ambele; `citat_senat` = citat atribuit Senatului; `sinteza_parchet` = text provenit din sintezele Parchetelor Militare |
+| `justificare` | motivul încadrării | text |
+
+### `clasificare_pasaje_senat_rechizitoriu_2019_integral.csv`
+Rânduri: 178. Aceleași informații, pentru volumul I integral al rechizitoriului din 2019.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `pagina_pdf` | pagina din PDF-ul rechizitoriului | număr întreg |
+| `senat_parte_linii` | partea Raportului și liniile din textul ei | text |
+| `cuvinte` | lungimea pasajului | număr întreg |
+| `in_extrasul_2019` | pasajul se află și în extrasul public | `da` = în întregime; `partial` = în parte; `nu` = deloc |
+| `cuvinte_in_2022` | câte dintre cuvintele pasajului se regăsesc în rechizitoriul din 2022 | număr întreg |
+| `categorie` | natura textului | `proza_neatribuita` = text propriu, fără indicarea sursei; `document_tert` = document al altcuiva; `citat_senat` = citat atribuit Senatului; `sinteza_parchet` = text din sintezele Parchetelor Militare |
+| `trimitere` | felul în care rechizitoriul indică sursa | `expresa` = sursa este numită la locul pasajului; `generala` = sursa este anunțată în altă parte, pentru o serie de pasaje; `document` = este indicat documentul reprodus; `fara` = nu este indicată |
+| `justificare` | motivul încadrării | text |
+
+### `clasificare_pasaje_senat_rechizitoriu_2022.csv`
+Rânduri: 109. Aceleași informații, pentru rechizitoriul din 29 iulie 2022.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `pagina_pdf` | pagina din PDF-ul rechizitoriului | număr întreg |
+| `off2022_linii` | liniile din textul extras din PDF | text |
+| `senat_parte_linii` | partea Raportului și liniile din textul ei | text |
+| `cuvinte` | lungimea pasajului | număr întreg |
+| `in_extrasul_2019` | pasajul se află și în extrasul din 2019 | `da` = în întregime; `partial` = în parte; `nu` = deloc |
+| `in_2019_integral` | pasajul se află și în volumul integral din 2019 | `da` = în întregime; `partial` = în parte, cod care nu apare în date; `nu` = deloc |
+| `categorie` | natura textului | `proza_neatribuita` = text propriu, fără indicarea sursei; `document_tert` = document al altcuiva; `sinteza_parchet` = text din sintezele Parchetelor Militare |
+| `justificare` | motivul încadrării | text |
+
+### `pozitii_text_comun.csv`
+Rânduri: 602. Un rând este locul unui pasaj comun într-un document. Date calculate, din care este desenată o parte a figurilor Ipotezei VII. Lungimea pasajului este diferența dintre `sfarsit` și `inceput`.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `document` | documentul în care se află pasajul | `Senat 1994` = Raportul Senatului; `Rechizitoriu 2019 extras` = extrasul public; `Rechizitoriu 2022` = rechizitoriul din 29 iulie 2022 |
+| `cuvinte_document` | lungimea documentului, în cuvinte | număr întreg |
+| `comun_cu` | celălalt document | `Senat 1994` = Raportul Senatului; `Rechizitoriu 2019 extras` = extrasul public; `SRI` = volumele Fondului SRI |
+| `inceput` | câte cuvinte preced pasajul în document | număr întreg |
+| `sfarsit` | poziția la care se încheie pasajul, numărată la fel | număr întreg |
+| `categorie` | natura textului; este gol dacă pasajul nu a fost clasificat | `proza_neatribuita` = text propriu, fără indicarea sursei; `document_tert` = document al altcuiva; `citat_senat` = citat atribuit Senatului; `sinteza_parchet` = text din sintezele Parchetelor Militare; gol |
+
+### `pozitii_text_comun_2019_integral.csv`
+Rânduri: 1338. Aceleași informații, cu volumul integral din 2019 în locul extrasului.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `document` | documentul în care se află pasajul | `Senat 1994` = Raportul Senatului; `Rechizitoriu 2019 integral` = volumul I integral; `Rechizitoriu 2022` = rechizitoriul din 29 iulie 2022 |
+| `cuvinte_document` | lungimea documentului, în cuvinte | număr întreg |
+| `comun_cu` | celălalt document | `Senat 1994` = Raportul Senatului; `Rechizitoriu 2019 integral` = volumul I integral; `Rechizitoriu 2022` = rechizitoriul din 2022; `Sinteza 1990-1994` = sinteza Parchetelor Militare, așa cum este citată în rechizitoriu |
+| `inceput` | câte cuvinte preced pasajul în document | număr întreg |
+| `sfarsit` | poziția la care se încheie pasajul, numărată la fel | număr întreg |
+| `categorie` | natura textului; este gol dacă pasajul nu a fost clasificat | `proza_neatribuita` = text propriu, fără indicarea sursei; `document_tert` = document al altcuiva; `citat_senat` = citat atribuit Senatului; `sinteza_parchet` = text din sintezele Parchetelor Militare; `citat` = citat din sinteza 1990–1994; gol |
+
+### `pozitii_text_comun_sinteza1992.csv`
+Rânduri: 65. Un rând este un pasaj comun sintezei Parchetelor Militare din 1992 și altui document. Date calculate. Un pasaj aflat în mai multe locuri apare pe mai multe rânduri.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `document` | celălalt document | `CAAT-1991` = volum al Armatei din 1991; `OFF-2019-I` = rechizitoriul din 2019, volumul I; `OFF-2022` = rechizitoriul din 2022; `ORD-2015` = ordonanța de clasare din 2015; `SENAT-1994 opinii-separate` = Raportul Senatului, opiniile separate; `SENAT-1994 part8-extern` = Raportul Senatului, partea privind factorul extern |
+| `pagina_1992` | pagina din sinteza din 1992 | număr întreg |
+| `pozitie_document` | pagina sau linia din celălalt document | text |
+| `cuvinte_text_1992` | lungimea pasajului | număr întreg |
+
+### `mentiuni_actori_rapoarte.csv`
+Rânduri: 26. Un rând este o persoană cu funcție publică. Mențiunile sunt numărate de un script; ultimele trei coloane sunt completate de autor (Ipoteza VIII).
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `actor` | numele persoanei | text |
+| `senat_1994` | mențiunile din Raportul Senatului | număr întreg |
+| `rechizitoriu_2019` | mențiunile din extrasul public al rechizitoriului din 2019 | număr întreg |
+| `rechizitoriu_2019_integral` | mențiunile din volumul I integral | număr întreg |
+| `din_care_in_citate_2019_integral` | câte dintre acestea se află în texte citate | număr întreg |
+| `rechizitoriu_2022` | mențiunile din rechizitoriul din 2022 | număr întreg |
+| `din_care_in_citate_2022` | câte dintre acestea se află în texte citate | număr întreg |
+| `mascat_in_2019` | numele a fost ascuns în extrasul public din 2019, ceea ce reduce numărul mențiunilor | `da` = da; `nu` = nu |
+| `inculpat` | persoana a fost trimisă în judecată prin rechizitorii | `da` = da; `nu` = nu |
+| `absent_din_tismaneanu` | persoana nu este menționată în Raportul Tismăneanu (2006) | `da` = da; `nu` = nu |
+
+## Controlul citatelor
+
+### `citate_exceptii.csv`
+Rânduri: 32. Un rând este un text dintre ghilimele care nu poate fi căutat ca atare în surse. Lista este folosită de `scripturi/audit_citate.py`.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `text` | textul dintre ghilimele | text |
+| `categorie` | motivul pentru care este exceptat | `titlu` = titlul unei lucrări; `nume de cauză` = numele unui proces; `termen` = cuvânt discutat ca atare; `formulare proprie` = expresie a autorului; `traducere` = text tradus din altă limbă; `literatură fără text local` = lucrare al cărei text nu este disponibil pentru comparație; `scanare fără text` = document scanat, fără text care să poată fi căutat |
+| `document` | pagina la care se limitează excepția; gol înseamnă că este valabilă peste tot | text sau gol |
+| `forma_in_sursa` | forma din original, pentru textele traduse | text sau gol |
+| `sursa` | documentul din care provine textul | text sau gol |
+| `motiv` | explicația încadrării | text |

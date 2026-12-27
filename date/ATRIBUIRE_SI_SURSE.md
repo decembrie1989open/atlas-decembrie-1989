@@ -1,6 +1,6 @@
 # Atribuire și surse ale datelor agregate (v3.8)
 
-Fișierele CSV din acest director conțin date construite de autorul studiului (CC BY 4.0) pe baza surselor de mai jos:
+Fișierele CSV din acest director conțin date construite de autorul studiului (CC BY 4.0) pe baza surselor de mai jos. Coloanele și codurile sunt explicate în `DICTIONAR.md`:
 
 - `dataset_42_judete_1989.csv` (Ipotezele I și II): efectivele teritoriale ale DSS (total de cadre: ofițeri, maiștri militari și subofițeri), morții din cele două faze, răniții de după 22 decembrie și variabilele binare codificate de autor (garnizoană majoră, distribuire de arme către civili, distrugere de arhive), pentru cele 42 de unități teritoriale. Valoarea `0` la distribuirea de arme și la distrugerea de arhive arată că sursele nu consemnează faptul. Numele coloanei `inarmare_civili_buletin` este restrictiv: la Arad, armele au fost date pe tabel nominal (`OFF-1994`, Partea VII, L81), iar la Brașov, de către o unitate militară (L310);
 - `dataset_bucuresti_dispozitiv_1989.csv` (studiul de caz București, `HIP-020`): 30 de obiective militare și alte locuri din garnizoană, în București și Ilfov, după rechizitoriu (`OFF-2019 L2766–2840`); gruparea pe zone aparține autorului;

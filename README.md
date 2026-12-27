@@ -178,7 +178,7 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `texte/` | Cele 33 de texte incluse și descrierea regimului lor juridic |
 | `figuri/` | Cele 14 planșe (PNG, 300 DPI) |
 | `ipoteze/` | Cele 18 fișe de lucru, fiecare cu ipoteza de care aparține, verdictul și ancorele către surse |
-| `date/` | Datele pe județe și pe obiectivele din București, populația urbană din 1992, decesele de la Timișoara după 22 decembrie, totalurile din ordonanța din 2015, clasificarea pasajelor comune Raportului Senatului și rechizitoriilor, mențiunile actorilor, lista textelor între ghilimele care nu sunt citate din surse, geometria hărții, atribuirea surselor |
+| `date/` | Datele pe județe și pe obiectivele din București, populația urbană din 1992, decesele de la Timișoara după 22 decembrie, totalurile din ordonanța din 2015, clasificarea pasajelor comune Raportului Senatului și rechizitoriilor, mențiunile actorilor, lista textelor între ghilimele care nu sunt citate din surse, codurile și răspunsurile din testele T1–T3 și din experimentele E1–E4, cu protocoalele lor, geometria hărții, atribuirea surselor. `DICTIONAR.md` explică fiecare coloană și fiecare cod |
 | `scripturi/` | Scripturile de analiză, audit și generare a planșelor |
 | `extractii/` | Extrase verbatim din surse |
 

@@ -517,7 +517,7 @@ Un test care nu eșuează niciodată nu dovedește nimic. De aceea, fiecare test
 
 Reproducerea înseamnă refacerea rezultatelor de către altcineva, cu aceleași date și aceleași programe. Datele și programele sunt publice. `analyze_macro_hypotheses.py` reface testele pe județe, `analyze_pillar2_pillar3.py`, comparațiile de texte, bilanțurile și frecvențele, `teste_v4.py`, testele T1–T3, `experimente_v4.py`, experimentele E1–E4, iar `exemple_metodologie.py`, exemplele din capitolul 4. `audit_corpus.py` și `audit_citate.py` verifică citatele. Programele care folosesc surse nepublicate în repository, adică în directorul public al proiectului, cer descărcarea prealabilă a acestora în `texte_externe/`.
 
-Codificările făcute de modelul de limbaj nu pot fi refăcute identic, deoarece răspunsurile lui variază de la o rulare la alta. Sunt publicate, de aceea, codurile obținute, iar calculele pornesc de la ele.
+Codificările făcute de modelul de limbaj nu pot fi refăcute identic, deoarece răspunsurile lui variază de la o rulare la alta. Sunt publicate, de aceea, codurile obținute, iar calculele pornesc de la ele. Fișierul `date/DICTIONAR.md` explică fiecare coloană și fiecare cod din tabelele cu date și arată care dintre ele sunt preluate din surse, calculate sau codificate. Un test verifică dacă explicațiile corespund tabelelor.
 
 ### Statutul lucrării
 

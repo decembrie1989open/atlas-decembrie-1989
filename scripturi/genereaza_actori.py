@@ -8,7 +8,8 @@ Reguli aplicate aici:
 - intră în pagină numai relațiile cu afisare=da; celelalte nu lasă nicio urmă, nici măcar un număr lipsă
   (identificatorii relațiilor nu se scriu în pagină);
 - în citate, numele persoanelor fără fișă de actor se înlocuiesc cu o descriere între paranteze drepte;
-- o fotografie se folosește numai dacă are statut liber și o licență Creative Commons ori este operă a guvernului SUA;
+- o fotografie se folosește numai dacă are o licență Creative Commons, este operă a guvernului SUA sau este declarată
+  în domeniul public pe Wikimedia Commons (fotografii românești publicate în 1990, cu autor necunoscut);
 - meniul și subsolul se preiau din bucuresti.html, ca pagina să rămână la fel cu restul site-ului.
 """
 import csv, json, re, sys
@@ -171,13 +172,14 @@ def fotografii():
     dupa_nume = {a['nume']: a['id'] for a in J['actori']}
     with open(DATE / 'portrete.tsv', encoding='utf8') as f: randuri = list(csv.DictReader(f, delimiter='\t'))
     for p in randuri:
-        if p['statut'] != 'liber' or not p['licenta'].startswith(('CC ', 'Domeniu public (guvernul SUA)')) or p['actor'] not in dupa_nume: continue
+        if p['statut'] != 'liber' or not p['licenta'].startswith(('CC ', 'Domeniu public (guvernul SUA)', 'Domeniu public (declarat')) or p['actor'] not in dupa_nume: continue
         i = dupa_nume[p['actor']]; img = Image.open(DATE / p['fisier_local']).convert('RGB').resize((240, 300), Image.LANCZOS)
         img.info.clear()   # fără comentariile și metadatele fișierului original
         img.save(dest / f'{i}.jpg', quality=84, optimize=True)
         aut = p['autor']
-        if re.match(r'(necunoscut|MAPN)', aut): aut = 'autor necunoscut, colecția MAPN'
-        d = p['data_foto']; an = re.match(r'\d{4}', d)
+        if 'VRTS' in p['licenta']: aut = 'autor necunoscut, colecția MAPN'
+        elif re.match(r'(necunoscut|anonim)', aut): aut = 'autor necunoscut'
+        d = p['data_foto'].split(' (')[0]; an = re.match(r'\d{4}', d)
         FOTO[i] = {'src': f'img-actori/{i}.jpg', 'autor': aut, 'an': an[0] if an else '',
                    'data': 'data necunoscută' if not an else 'fotografie din ' + zi(d) + (' (după evenimente)' if int(an[0]) > 1990 else ''),
                    'lic': re.sub(r' \(.*\)', '', p['licenta']), 'lic_url': p['url_licenta'], 'pag': p['url_pagina'], 'titlu': p['titlu_fisier']}
@@ -414,6 +416,7 @@ html:not(.js) .comenzi, html:not(.js) .legenda, html:not(.js) .graf { display: n
 #graf .ce { fill: var(--t); stroke: var(--t); stroke-width: 2; }
 #graf .inel { fill: none; stroke: var(--t); stroke-width: 2; }
 #graf .fant .ce { fill: var(--white); stroke-width: 1.3; stroke-dasharray: 3 2.4; }
+#graf .fant .inel { stroke-width: 1.3; stroke-dasharray: 3 2.4; }
 #graf .fant .in { fill: var(--t); }
 #graf .fant .nm { font-weight: 500; fill: var(--ink-2); }
 #graf .hit { fill: transparent; }
@@ -700,10 +703,10 @@ document.documentElement.classList.add('js');
   const buton = (n, cheie, eticheta, tab) => {
     n.setAttribute('role', 'button'); n.setAttribute('tabindex', tab ? 0 : -1); n.setAttribute('aria-label', eticheta); n.dataset.cheie = cheie; return n;
   };
-  function chip(z, w, principal) {
+  function chip(z, w) {
     const a = D.act[z.a], max = w - 46, f = document.createDocumentFragment();
     f.append(el('rect', { class: 'hit', x: 3, y: 1, width: Math.max(10, w - 6), height: 37, rx: 3 }), el('circle', { class: 'ce', cx: 21, cy: 19, r: 14.5 }));
-    if (principal && a.f) f.append(el('image', { href: a.f, x: 6.5, y: 4.5, width: 29, height: 36.25, preserveAspectRatio: 'xMidYMin slice', 'clip-path': 'url(#cerc)' }), el('circle', { class: 'inel', cx: 21, cy: 19, r: 14.5 }));
+    if (a.f) f.append(el('image', { href: a.f, x: 6.5, y: 4.5, width: 29, height: 36.25, preserveAspectRatio: 'xMidYMin slice', 'clip-path': 'url(#cerc)' }), el('circle', { class: 'inel', cx: 21, cy: 19, r: 14.5 }));
     else f.append(el('text', { class: 'in', x: 21, y: 22.8 }, a.i));
     f.append(el('text', { class: 'nm', x: 42, y: 17 }, incape(a.n, F.nm, max)), el('text', { class: 'rl', x: 42, y: 30.5 }, incape([z.r, ...(D.scurt[z.r] || [])], F.rl, max)), el('title', {}, `${a.n[0]}: ${z.r}`));
     return f;
@@ -729,12 +732,12 @@ document.documentElement.classList.add('js');
         (c.nl || []).forEach((t, i) => b.append(el('text', { class: 'no', x: 9, y: 18.5 + c.tl.length * 14.5 + i * 13.5 }, t)));
         if (c.tip === 'tinta') b.append(el('text', { class: 'rl', x: 9, y: 18 + c.tl.length * 14.5 }, incape([c.nr === 1 ? 'despre un actor' : `despre ${c.nr} actori`, `${c.nr} actori`], F.rl, c.w - 18)));
         n.append(b);
-        c.chips.forEach(z => { if (z.p) return; const q = buton(el('g', { class: 'fant t-' + D.act[z.a].c, transform: `translate(${(z.x - c.x).toFixed(1)} ${z.dy})` }), 'actor-' + z.a, `${D.act[z.a].n[0]}, ${z.r}, a doua funcție; deschide fișa`, false); q.append(chip(z, c.lc, false)); n.append(q); });
+        c.chips.forEach(z => { if (z.p) return; const q = buton(el('g', { class: 'fant t-' + D.act[z.a].c, transform: `translate(${(z.x - c.x).toFixed(1)} ${z.dy})` }), 'actor-' + z.a, `${D.act[z.a].n[0]}, ${z.r}, a doua funcție; deschide fișa`, false); q.append(chip(z, c.lc)); n.append(q); });
       });
     });
     for (const a in L.loc) {
       const { c, z } = L.loc[a], n = element('a:' + a, gA, z.x, z.y, 'actor-s t-' + D.act[a].c);
-      buton(n, 'actor-' + a, `${D.act[a].n[0]}, ${z.r}; deschide fișa`, true); n.replaceChildren(chip(z, c.lc, true));
+      buton(n, 'actor-' + a, `${D.act[a].n[0]}, ${z.r}; deschide fișa`, true); n.replaceChildren(chip(z, c.lc));
     }
     viu.forEach((n, k) => { if (!n._viu) { n.remove(); viu.delete(k); } });
     /* muchiile */

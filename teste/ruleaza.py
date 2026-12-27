@@ -146,6 +146,22 @@ def _():
     unic('teste_v4/t2_episoade.csv','id'); camp('teste_v4/t2_episoade.csv',din('da','nu','NC'),'verificare_a','verificare_b','alarma'); camp('teste_v4/t2_episoade.csv',din('da','nu'),'foc','discutabil','scurt','indiciu')
     unic('teste_v4/t3_coduri.csv','caz'); camp('decese_ordonanta_2015_agregat.csv',intreg,'decese'); unic('decese_timisoara_post22.csv','id')
     return e
+@test('Dicționarul explică fiecare fișier, coloană și cod din date')
+def _():
+    e=[]; S={m[1]:m[2] for m in re.finditer(r'^### `([^`]+)`\n(.*?)(?=^##|\Z)',(R/'date/DICTIONAR.md').read_text(encoding='utf8'),re.M|re.S)}; F={str(p.relative_to(R/'date')) for p in (R/'date').rglob('*.csv')}
+    e+=[f'{f}: lipsește din dicționar' for f in sorted(F-set(S))]+[f'{f}: este în dicționar, dar nu în date' for f in sorted(set(S)-F)]
+    for f in sorted(F&set(S)):
+        with open(R/'date'/f,encoding='utf8') as h: L=list(csv.reader(h))
+        C=re.findall(r'^\| `([^`]+)` \| (.+?) \| (.+) \|$',S[f],re.M); n=re.search(r'^Rânduri: (\d+)\.',S[f],re.M); V={}
+        if not n or int(n[1])!=len(L)-1: e.append(f'{f}: {len(L)-1} rânduri, dicționarul indică {n and n[1]}')
+        if [c for c,_,_ in C]!=L[0]: e.append(f'{f}: coloanele {L[0]}, în dicționar {[c for c,_,_ in C]}'); continue
+        for k,(c,_,v) in enumerate(C):
+            x={r[k] for r in L[1:]}; m=re.match(r'aceleași ca la `(\w+)`',v); V[c]=V.get(m[1],set()) if m else set(re.findall(r'`([^`]+)` = ',v)); gol='gol' in re.split(r'; | sau ',v)
+            if '' in x-({''} if gol else set()): e.append(f'{f}, {c}: are celule goale, neexplicate')
+            if V[c]: e+=[f'{f}, {c}: codul „{y}” nu este explicat' for y in sorted(x-V[c]-{''})]
+            elif v.startswith('număr întreg'): e+=[f'{f}, {c}: „{y}” nu este număr întreg' for y in sorted(x-{''}) if not re.fullmatch(r'-?\d+',y)]
+            elif not v.startswith('text'): e.append(f'{f}, {c}: felul valorilor nu este indicat')
+    return e
 @test('Figurile, linkurile interne și ancorele există')
 def _():
     d=(R/LP).parent; e=[f'figura {x} lipsește' for x in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',CORP) if not (d/x).exists()]; I=set(re.findall(r'!\[Figura (\d+[A-Z]?)',CORP))
