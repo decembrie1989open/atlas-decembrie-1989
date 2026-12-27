@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if "--radacina" in sys.argv:
     ROOT = Path(sys.argv[sys.argv.index("--radacina") + 1]).resolve()
 LUCRARE = "working-paper/atlas-decembrie-1989-working-paper-v3.md"
-PAGINI = ("index.html", "pilon1.html", "pilon2.html", "pilon3.html", "bucuresti.html", "metodologie.html", "ghid.html", "anexe.html")
+PAGINI = ("index.html", "concluzii.html", "pilon1.html", "pilon2.html", "pilon3.html", "bucuresti.html", "metodologie.html", "ghid.html", "anexe.html")
 MINIM, TOL_LINII, TOL_PAGINI = 12, 5, 1
 
 SENAT = {r: f"OFF-1994-comisia-senatoriala-{p}" for r, p in {

@@ -16,11 +16,11 @@ from collections import Counter
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent)); sys.dont_write_bytecode=True
 import legaturi
-R=legaturi.R; PAGINI=('index.html','metodologie.html','ghid.html','pilon1.html','bucuresti.html','pilon2.html','pilon3.html','anexe.html')
+R=legaturi.R; PAGINI=('index.html','concluzii.html','metodologie.html','ghid.html','pilon1.html','bucuresti.html','pilon2.html','pilon3.html','anexe.html')
 # Adresa fiecărui capitol și a fiecărei anexe. Adresele publicate nu se schimbă, chiar dacă numărul capitolului se schimbă.
-TINTE={'1':'index.html#ipoteze','2':'metodologie.html#literatura-metodei','19':'ghid.html#ghid','3':'metodologie.html#corpus','4':'metodologie.html#procedee','5':'metodologie.html#codificare','6':'metodologie.html#reproducere','7':'index.html#literatura','8':'pilon1.html#ipoteza-2',
+TINTE={'1':'index.html#ipoteze','2':'metodologie.html#literatura-metodei','19':'ghid.html#ghid','3':'metodologie.html#corpus','4':'metodologie.html#procedee','5':'metodologie.html#codificare','6':'metodologie.html#reproducere','7':'concluzii.html#literatura','8':'pilon1.html#ipoteza-2',
  '9':'pilon1.html#ipoteza-1','10':'pilon1.html#ipoteza-3','11':'bucuresti.html#focare','12':'pilon3.html#ipoteza-7','13':'pilon3.html#ipoteza-8','14':'pilon2.html#ipoteza-6','15':'pilon2.html#ipoteza-5','16':'pilon2.html#ipoteza-4',
- '17':'pilon3.html#ipoteza-9','18':'pilon3.html#ipoteza-10','20':'index.html#concluzii','B':'anexe.html#anexa-b','C':'anexe.html#anexa-c','D':'anexe.html#anexa-d'}
+ '17':'pilon3.html#ipoteza-9','18':'pilon3.html#ipoteza-10','20':'concluzii.html#concluzii','B':'anexe.html#anexa-b','C':'anexe.html#anexa-c','D':'anexe.html#anexa-d'}
 IPOTEZE={'I':'9','II':'8','III':'10','IV':'16','V':'15','VI':'14','VII':'12','VIII':'13','IX':'17','X':'18'}
 
 # ---------- textul ----------
@@ -172,7 +172,7 @@ def procedee(S):
             h=tab(b) if b.fel=='tabel' else b.html; m=re.match(r'<p><em>(Exemplu de calcul|Rezultatul din lucrare)\.</em> (.*)',h,re.S)
             if m: k=m[1]; h='<p>'+m[2]
             P[k].append(h)
-        o.append(f'<div class="proc"><div class="proc-idea"><h3>{t}</h3>{"".join(P[""])}</div>'+''.join(f'<div class="proc-{c}"><h4>{n}</h4>{"".join(P[n])}</div>' for n,c in (('Exemplu de calcul','ex'),('Rezultatul din lucrare','res')) if P[n])+'</div>')
+        o.append(f'<div class="proc"><div class="proc-idea"><h3>{t}</h3>{"".join(P[""])}</div>'+f'<details class="mai-mult"><summary>{" și ".join(n if i==0 else n[0].lower()+n[1:] for i,n in enumerate(n for n in ("Exemplu de calcul","Rezultatul din lucrare") if P[n]))}</summary>'+''.join(f'<div class="proc-{c}"><h4>{n}</h4>{"".join(P[n])}</div>' for n,c in (('Exemplu de calcul','ex'),('Rezultatul din lucrare','res')) if P[n])+'</details></div>')
     return '\n'.join(o)
 ORIGINALE={'PRM-1989-monitorul-oficial-nr1-22dec':'https://ro.wikisource.org/wiki/Monitorul_Oficial_al_Rom%C3%A2niei_nr._1/1989','PRM-1989-monitorul-oficial-nr2-25dec':'https://ro.wikisource.org/wiki/Monitorul_Oficial_al_Rom%C3%A2niei_nr._2/1989',
  'PRM-1989-cc-cfsn-22dec':'https://ro.wikisource.org/wiki/Stenograma_convorbirilor_avute_%C3%AEn_sediul_CC_al_PCR,_%C3%AEnainte_de_constituirea_CFSN','PRM-1989-proces-targoviste-25dec':'https://ro.wikisource.org/wiki/Stenograma_procesului_Ceau%C8%99escu',

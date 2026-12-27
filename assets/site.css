@@ -1410,3 +1410,103 @@ main .spread + .table-card { margin-top: 18px; }
 .tldr-metoda p { font-family: "Newsreader", Georgia, serif; font-size: 17px; line-height: 1.5; color: var(--ink); margin: 0 0 8px; }
 .tldr-metoda .tldr-jump { margin-right: 18px; }
 @media (min-width: 960px) { .tldr-metoda p { columns: 2; column-gap: 36px; } }
+
+/* ==================== STRUCTURA PAGINILOR ====================
+   Același schelet peste tot: cuprinsul paginii în stânga, textul în dreapta. Fiecare bloc are titlul în stânga și
+   textul în dreapta, citit de sus în jos; niciun text nu trece dintr-o coloană în alta. */
+.pagina { padding: 0 var(--gutter); }
+.pagina-text { min-width: 0; }
+.pagina-text > section, .pagina-text > div { padding-left: 0 !important; padding-right: 0 !important; }
+section[id], .pagina-text h3[id] { scroll-margin-top: 72px; }
+.local { display: none; }
+@media (min-width: 1121px) {
+  .pagina { display: grid; grid-template-columns: 232px minmax(0, 1fr); column-gap: clamp(30px, 3vw, 52px); }
+  .local { display: block; position: sticky; top: 62px; align-self: start; max-height: calc(100vh - 74px); overflow-y: auto; padding: clamp(34px, 3.4vw, 50px) 0 24px; font-size: 13.5px; line-height: 1.4; }
+  .cu-local .jump-pills { display: none; }
+}
+.local-t { margin: 0 0 10px; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.local ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule-strong); }
+.local li { margin: 0; }
+.local a { display: block; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 3px solid transparent; color: var(--ink-2); text-decoration: none; }
+.local a:hover { color: var(--burgundy); }
+.local a[aria-current] { border-left-color: var(--burgundy); color: var(--ink); font-weight: 600; }
+.local ol ol { display: none; border-left: 0; margin: 0 0 6px 14px; }
+.local li.deschis > ol { display: block; }
+.local ol ol a { padding: 4px 0 4px 12px; margin-left: 0; border-left: 0; font-size: 12.8px; color: var(--muted); }
+.local ol ol a[aria-current] { color: var(--burgundy); }
+
+/* Titlul în stânga, textul în dreapta */
+main .cards-2, main .hotspots-grid { columns: auto; }
+main .cards-2 > *, main .hotspots-grid > *, main .cards-rand > * { margin-bottom: 0 !important; }
+main .cards-2, main .hotspots-grid, main .cards-rand { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+main .pagina .m-card, main .pagina .h-card { display: block; padding: 18px 0 22px; border-top: 1px solid var(--rule-strong); margin: 0 !important; }
+main .pagina .m-card, main .pagina .m-card.lat, main .pagina .band > .m-card:has(p + p), main .pagina .h-card { columns: auto; }
+main .pagina .m-card p, main .pagina .h-card p, main .pagina .m-card .finding-list li, main .finding-prose .finding-list li { font-family: "Newsreader", Georgia, serif; font-size: 17.5px; line-height: 1.58; color: var(--ink); margin: 0 0 13px; max-width: 80ch; }
+main .pagina .cards-rand .m-card.intro { padding: 0 0 20px; border-top: 0; }
+main .pagina .cards-rand .m-card.intro > p { max-width: 80ch; }
+main .pagina .m-card h3, main .pagina .h-card h3, main .finding-prose h3, .proc h3 { font-size: 20px; line-height: 1.22; margin: 0 0 10px; hyphens: manual; }
+main .finding-prose { columns: auto; column-rule: 0; font-size: 17.5px; line-height: 1.58; }
+main .finding-prose p { margin: 0 0 13px; max-width: 80ch; hyphens: manual; }
+main .annex-body:has(> p + p) { columns: auto; }
+main .annex-body p { max-width: 86ch; }
+main .band > .thesis-quote { columns: auto; }
+.tldr-metoda p { columns: auto; }
+@media (min-width: 1121px) {
+  main .pagina .m-card:has(> h3):not(.split-2 *), main .pagina .h-card:has(> h3), main .finding-prose:has(> h3), .proc { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); grid-template-areas: none; grid-template-rows: none; column-gap: clamp(26px, 2.6vw, 42px); align-content: start; }
+  main .pagina .m-card:has(> h3) > *, main .pagina .h-card:has(> h3) > *, main .finding-prose:has(> h3) > * { grid-column: 2; }
+  main .pagina .m-card:has(> h3) > h3, main .pagina .h-card:has(> h3) > h3, main .finding-prose:has(> h3) > h3 { grid-column: 1; }
+  main .pagina .m-card > h3, main .pagina .h-card > h3 { grid-row: 1 / span 12; }
+  main .finding-prose > h3 { margin: 0; padding: 18px 0 0; border-top: 1px solid var(--rule-strong); }
+  main .finding-prose > h3 + * { padding-top: 16px; border-top: 1px solid var(--rule-strong); max-width: none; padding-right: max(0px, calc(100% - 80ch)); }
+  main .pagina .m-card > .table-card:has(th:nth-child(4)), main .finding-prose > .table-card { grid-column: 1 / -1; }
+  .proc { padding: 18px 0 20px; border-top: 1px solid var(--rule-strong); }
+  /* introducerile fără titlu se aliniază cu textul celorlalte blocuri */
+  main .pagina .m-card:not(:has(> h3)):not(.split-2 *) > p, .proc-lead { margin-left: calc(250px + clamp(26px, 2.6vw, 42px)); }
+  .proc-idea { display: contents; }
+  .proc-idea > h3 { grid-column: 1; }
+  .proc-idea > :not(h3), .proc > .mai-mult, .proc > .proc-ex { grid-column: 2; }
+}
+.proc-idea > p, .proc-lead { max-width: 80ch; font-size: 17.5px; line-height: 1.58; }
+
+/* Introducerea ipotezei stă sub figură și enunț, cu aceeași aliniere */
+@media (min-width: 1121px) {
+  main .spread, main .spread.reverse { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+  main .spread .spread-fig, main .spread.reverse .spread-fig { grid-column: 1; }
+  main .spread .thesis-quote, main .spread.reverse .thesis-quote { grid-column: 2; }
+  main .spread .finding-intro { grid-column: 1 / -1; grid-row: auto; border-top: 0; padding: 0 0 0 calc(250px + clamp(26px, 2.6vw, 42px)); }
+}
+
+/* Detalii deschise la cerere */
+.mai-mult { margin: 14px 0 0; border: 1px solid var(--rule-strong); background: var(--white); }
+.mai-mult > summary { padding: 11px 16px; font-size: 14px; font-weight: 600; color: var(--oxford); cursor: pointer; }
+.mai-mult > summary:hover { color: var(--burgundy); }
+.mai-mult[open] > summary { border-bottom: 1px solid var(--rule); }
+.mai-mult > :not(summary) { margin: 0; padding: 16px 18px !important; }
+.mai-mult .proc-res { border-top: 1px solid var(--rule); }
+.proc > .mai-mult { margin-top: 4px; }
+
+/* Prima pagină */
+main .tldr-metoda, main .tldr-grid { display: block; margin: 0; padding: 0; border: 0; }
+main .tldr-metoda, main .tldr-step { padding: 18px 0 20px; border: 0; border-top: 1px solid var(--rule-strong); }
+main .tldr-metoda { border-top: 0; }
+main .tldr-step p, main .tldr-metoda p { font-size: 17.5px; line-height: 1.58; max-width: 80ch; margin: 0 0 10px; }
+main .tldr-step h3, main .tldr-metoda h3 { font-size: 20px; line-height: 1.22; margin: 3px 0 8px; }
+main .tldr-foot { padding-top: 16px; }
+@media (min-width: 1121px) {
+  main .tldr-metoda, main .tldr-step { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; column-gap: clamp(26px, 2.6vw, 42px); }
+  main .tldr-metoda > *, main .tldr-step > * { grid-column: 1; }
+  main .tldr-metoda > p, main .tldr-step > p { grid-column: 2; grid-row: 1 / span 6; }
+}
+main .toc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.toc-desc { margin: 0 0 12px; font-size: 13.6px; line-height: 1.5; color: var(--ink-2); }
+main .note-rand { background: none; border: 0; padding: 0; }
+main .note-rand .note-grid { display: block; }
+main .note-rand .note-col { padding: 18px 0 20px; border: 0; border-top: 1px solid var(--rule-strong); }
+main .note-rand .note-col h3 { font-family: "Newsreader", Georgia, serif; font-size: 20px; line-height: 1.22; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); margin: 0 0 8px; }
+main .note-rand .note-col p { font-family: "Newsreader", Georgia, serif; font-size: 17.5px; line-height: 1.58; color: var(--ink); max-width: 80ch; margin: 0 0 10px; }
+@media (min-width: 1121px) {
+  main .note-rand .note-col { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); column-gap: clamp(26px, 2.6vw, 42px); }
+  main .note-rand .note-col > * { grid-column: 2; }
+  main .note-rand .note-col { align-items: start; }
+  main .note-rand .note-col > h3 { grid-column: 1; grid-row: 1 / span 6; }
+}

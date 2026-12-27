@@ -140,3 +140,39 @@ function followMovedSection() {
 }
 followMovedSection();
 window.addEventListener("hashchange", followMovedSection);
+
+/* Cuprinsul paginii: se construiește din titlurile secțiunilor și urmărește poziția cititorului */
+(function () {
+  const nav = document.querySelector("nav.local");
+  if (!nav) return;
+  const sect = [...document.querySelectorAll(".pagina-text > section[id]")].filter(s => s.querySelector("h2"));
+  if (sect.length < 2 && !document.querySelector(".pagina-text h3")) { return; }
+  const text = h => h.textContent.trim().replace(/\s+/g, " ");
+  const lista = document.createElement("ol"), puncte = [];
+  const leg = (id, t) => { const a = document.createElement("a"); a.href = "#" + id; a.textContent = t; return a; };
+  sect.forEach(s => {
+    const li = document.createElement("li"), sub = document.createElement("ol");
+    li.append(leg(s.id, text(s.querySelector("h2"))));
+    puncte.push({el: s, li, a: li.firstChild});
+    [...s.querySelectorAll("h3")].filter(h => !h.closest("details, .viz-card, .toc-group")).forEach((h, k) => {
+      if (!h.id) h.id = s.id + "-" + (k + 1);
+      const l = document.createElement("li"); l.append(leg(h.id, text(h))); sub.append(l);
+      puncte.push({el: h, li, a: l.firstChild});
+    });
+    if (sub.children.length) li.append(sub);
+    lista.append(li);
+  });
+  const t = document.createElement("p"); t.className = "local-t"; t.textContent = "În această pagină";
+  nav.append(t, lista);
+  document.body.classList.add("cu-local");
+  let asteapta = false;
+  const urmareste = () => {
+    asteapta = false;
+    let i = 0;
+    puncte.forEach((p, k) => { if (p.el.getBoundingClientRect().top <= 120) i = k; });
+    puncte.forEach((p, k) => { if (k === i) p.a.setAttribute("aria-current", "true"); else p.a.removeAttribute("aria-current"); p.li.classList.toggle("deschis", p.li === puncte[i].li); });
+    const s = puncte[i].li.firstChild; if (s !== puncte[i].a) s.setAttribute("aria-current", "true");
+  };
+  window.addEventListener("scroll", () => { if (!asteapta) { asteapta = true; requestAnimationFrame(urmareste); } }, {passive: true});
+  urmareste();
+})();

@@ -174,6 +174,17 @@ def _():
             if not (R/g).exists(): e.append(f'{f}: {h} nu există')
             elif x and g in A and x not in A[g]: e.append(f'{f}: ancora #{x} nu există în {g}')
     return e
+@test('Adresele publicate în v4.0 duc în continuare la o secțiune')
+def _():
+    # PDF-urile și citările vechi trimit la aceste adrese; o secțiune mutată lasă în urmă <span id data-moved>
+    H={p.name:p.read_text(encoding='utf8') for p in R.glob('*.html')}; e=[]
+    for a in (REF/'adrese_publicate.txt').read_text(encoding='utf8').split():
+        f,x=a.split('#'); m=re.search(rf'<[^>]*\bid="{re.escape(x)}"[^>]*>',H.get(f,'')); t=m and re.search(r'data-moved="([^"]+)"',m[0])
+        if not m: e.append(f'{a}: adresa nu mai există'); continue
+        if t:
+            g,_,y=t[1].partition('#'); z=re.search(rf'<[^>]*\bid="{re.escape(y)}"[^>]*>',H.get(g or f,''))
+            if not z or 'data-moved' in z[0]: e.append(f'{a}: trimite la {t[1]}, care nu există sau este mutată')
+    return e
 @test('Cifrele corpusului sunt aceleași peste tot')
 def _():
     F={LP:CORP,**{f:(R/f).read_text(encoding='utf8') for f in('README.md','.zenodo.json','index.html','metodologie.html')}}; e=[]

@@ -186,7 +186,8 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 
 | Director / fișier | Conținut |
 |---|---|
-| `index.html` | Acasă: sinteza, întrebările metodei, cele zece ipoteze, întrebarea și sursele, literatura, concluziile (capitolele 1, 7 și 20) |
+| `index.html` | Acasă: sinteza, cele zece ipoteze, întrebările metodei, paginile site-ului, citarea (capitolul 1) |
+| `concluzii.html` | Întrebarea și sursele, literatura și explicațiile concurente, concluziile și limitele (capitolele 1, 7 și 20) |
 | `pilon1.html` | Ipotezele I–III: orașe vecine, garnizoane, comunicații (capitolele 8–10) |
 | `bucuresti.html` | Studiul de caz București și Ilfov (capitolul 11) |
 | `pilon2.html` | Ipotezele IV–VI: intervenția sovietică, bilanțuri și anchete, termenul „terorist” (capitolele 14–16) |
