@@ -5,7 +5,7 @@ statut: activă
 versiune: "v3.8"
 ipoteza: "Ipoteza I. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități."
 verdict: "Exploratorie; cazul Turda rămâne parțial neexplicat."
-incadrare: "capitolul 3, Figura 1; Anexa A.1"
+incadrare: "capitolul 9, Figura 1; Anexa A.1"
 nivel_evidenta: "exploratoriu"
 tip_corelatie: "cunoscut (foc între unități proprii, arme la civili); cuantificat aici pe județe"
 data_formulare: "2026-12-21"
@@ -23,7 +23,7 @@ ipoteze_conexe: [HIP-016, HIP-017, HIP-018, HIP-020, HIP-029]
 
 # HIP-019 — Orașe vecine, bilanțuri diferite: patru condiții locale (`22–27 decembrie 1989`)
 
-**Locul în lucrare (v3.8):** Ipoteza I. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități; capitolul 3, Figura 1; Anexa A.1.
+**Locul în lucrare (v3.8):** Ipoteza I. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități; capitolul 9, Figura 1; Anexa A.1.
 
 **Verdict:** Exploratorie; cazul Turda rămâne parțial neexplicat.
 
@@ -138,4 +138,4 @@ Codificarea a fost făcută de autor, care cunoștea bilanțul. La Brăila, `C3`
 
 ## Completări în v4.0
 
-Recodificarea condițiilor `C1–C3` pentru cele 16 orașe din Raportul Senatului, fără comunicarea ipotezei și a bilanțului, dă o corelație negativă cu numărul morților (`ρ = −0,702`, `p = 0,0142`, 12 orașe). Mascarea a fost însă insuficientă: numai cu codurile celor care nu au recunoscut orașul, relația nu mai este vizibilă (`ρ = −0,213`, șase orașe). Verdictul rămâne exploratoriu (capitolul 3).
+Recodificarea condițiilor `C1–C3` pentru cele 16 orașe din Raportul Senatului, fără comunicarea ipotezei și a bilanțului, dă o corelație negativă cu numărul morților (`ρ = −0,702`, `p = 0,0142`, 12 orașe). Mascarea a fost însă insuficientă: numai cu codurile celor care nu au recunoscut orașul, relația nu mai este vizibilă (`ρ = −0,213`, șase orașe). Verdictul rămâne exploratoriu (capitolul 9).

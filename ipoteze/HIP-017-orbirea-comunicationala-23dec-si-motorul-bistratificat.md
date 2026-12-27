@@ -5,7 +5,7 @@ statut: activă
 versiune: "v3.8"
 ipoteza: "Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate."
 verdict: "Mecanism plauzibil; originea semnalelor radar nestabilită."
-incadrare: "capitolul 5, Figura 3, împreună cu HIP-007; Anexa A.3"
+incadrare: "capitolul 10, Figura 3, împreună cu HIP-007; Anexa A.3"
 nivel_evidenta: "mecanism plauzibil; dovezi documentare, fără test statistic"
 tip_corelatie: "cunoscut (foc între unități proprii); noutatea rolului atribuit comunicațiilor nu a fost verificată"
 data_formulare: "2026-12-21"
@@ -21,7 +21,7 @@ ipoteze_conexe: [HIP-007, HIP-016, HIP-018, HIP-019, HIP-027]
 
 # HIP-017 — Comunicații întrerupte, alarme și incidente locale după `22 decembrie 1989`
 
-**Locul în lucrare (v3.8):** Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate; capitolul 5, Figura 3, împreună cu HIP-007; Anexa A.3.
+**Locul în lucrare (v3.8):** Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate; capitolul 10, Figura 3, împreună cu HIP-007; Anexa A.3.
 
 **Verdict:** Mecanism plauzibil; originea semnalelor radar nestabilită.
 
@@ -29,7 +29,7 @@ ipoteze_conexe: [HIP-007, HIP-016, HIP-018, HIP-019, HIP-027]
 
 Lipsa legăturilor dintre unități, alarmele neverificate și mișcările de trupe neanunțate au amplificat incidente locale, dintre care unele rămân neexplicate.
 
-1. **Întreruperea comunicațiilor.** Sursele descriu întreruperi succesive. Rețelele Securității și ale Ministerului de Interne au fost vizate din `22 decembrie`: la Mangalia, la ora `18:00` (`OFF-2022`, p. 304), iar două declarații din 1993–1994, date de părți interesate, indică aceeași zi pentru legăturile cu teritoriul și pentru planul de întrerupere (`OFF-2019-I`, p. 281–282). Legăturile guvernamentale dintre București și mai multe județe au fost întrerupte, potrivit Raportului Senatului, din `23 decembrie`. Măsurile au îngreunat verificarea alarmelor. Ele puteau fi contemporane cu luptele din noaptea de `22/23 decembrie` de la București și Brașov, dar nicio sursă nu le leagă de un incident de atunci, iar confruntarea de la Sibiu le este anterioară; pentru București și Brașov, sursele descriu altă deficiență, legături care nu fuseseră organizate (capitolul 5).
+1. **Întreruperea comunicațiilor.** Sursele descriu întreruperi succesive. Rețelele Securității și ale Ministerului de Interne au fost vizate din `22 decembrie`: la Mangalia, la ora `18:00` (`OFF-2022`, p. 304), iar două declarații din 1993–1994, date de părți interesate, indică aceeași zi pentru legăturile cu teritoriul și pentru planul de întrerupere (`OFF-2019-I`, p. 281–282). Legăturile guvernamentale dintre București și mai multe județe au fost întrerupte, potrivit Raportului Senatului, din `23 decembrie`. Măsurile au îngreunat verificarea alarmelor. Ele puteau fi contemporane cu luptele din noaptea de `22/23 decembrie` de la București și Brașov, dar nicio sursă nu le leagă de un incident de atunci, iar confruntarea de la Sibiu le este anterioară; pentru București și Brașov, sursele descriu altă deficiență, legături care nu fuseseră organizate (capitolul 10).
 2. **Amplificarea.** Trei factori apar împreună în surse: alarmele difuzate la TVR, țintele false de pe radare și trimiterea de trupe fără anunțarea unităților aflate la fața locului.
 3. **Incidentele neexplicate.** Câteva atacuri cu victime sunt atribuite de Raportul Senatului unor persoane neidentificate (Turda, Reșița, Arad). Pentru Turda, parchetele militare atribuie victimele schimburilor de focuri dintre militari (`OFF-2019-I`, p. 208). Ipoteza le păstrează ca atare. Ele nu dovedesc existența unei organizații, dar nici nu pot fi reduse automat la foc între unități proprii.
 
@@ -121,4 +121,4 @@ Rechizitoriul din `2022` nu analizează niciunul dintre cele trei incidente de m
 
 ## Completări în v4.0
 
-Din 102 întâlniri între forțe proprii, 42 au putut fi codificate după posibilitatea verificării. S-a tras în 4 din 21 de cazuri când verificarea era posibilă și în 17 din 21 când nu era (testul exact Fisher, `p = 0,0001`). Rolul alarmelor nu a putut fi testat (capitolul 5).
+Din 102 întâlniri între forțe proprii, 42 au putut fi codificate după posibilitatea verificării. S-a tras în 4 din 21 de cazuri când verificarea era posibilă și în 17 din 21 când nu era (testul exact Fisher, `p = 0,0001`). Rolul alarmelor nu a putut fi testat (capitolul 10).

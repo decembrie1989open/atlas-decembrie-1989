@@ -96,9 +96,9 @@ def _():
     return e+[f'fișierul {f} nu există' for f in sorted(set(re.findall(r'`((?:date|scripturi|teste)/[\w./-]+\.\w+)`',CORP))) if not (R/f).exists()]
 @test('Procedeele folosite sunt descrise în metodologie')
 def _():
-    M=capitole()[15]; P=(R/'date/protocol_teste_v4.md').read_text(encoding='utf8')
-    e=[f'testul {t} din protocol lipsește din capitolul 15' for t in re.findall(r'^## (T\d\w?)\. ',P,re.M) if f'| {t} |' not in M]
-    e+=[f'scriptul {p.name} lipsește din capitolul 15' for p in sorted((R/'scripturi').glob('*.py')) if p.name not in M]
+    K=capitole(); M=''.join(K[i] for i in range(3,7)); P=(R/'date/protocol_teste_v4.md').read_text(encoding='utf8')
+    e=[f'testul {t} din protocol lipsește din capitolele 3–6' for t in re.findall(r'^## (T\d\w?)\. ',P,re.M) if f'| {t} |' not in M]
+    e+=[f'scriptul {p.name} lipsește din capitolele 3–6' for p in sorted((R/'scripturi').glob('*.py')) if p.name not in M]
     return e+(['codificatorii sunt modele de limbaj; nu se numesc „independenți”'] if re.search(r'codificator\w* independen',CORP) else [])
 @test('Protocolul și bilanțul preced codurile')
 def _():

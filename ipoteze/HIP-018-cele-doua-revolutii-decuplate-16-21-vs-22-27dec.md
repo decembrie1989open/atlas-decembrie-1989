@@ -5,7 +5,7 @@ statut: activă
 versiune: "v3.8"
 ipoteza: "Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane majore; în interiorul acestui grup nu s-a constatat o corelație cu efectivele Securității județene."
 verdict: "Asociere robustă în variantele de codificare testate, pe baza unei liste de garnizoane stabilite de autor; relația cauzală nu este demonstrată."
-incadrare: "capitolul 4, Figura 2A, împreună cu HIP-016; Anexa A.2"
+incadrare: "capitolul 8, Figura 2A, împreună cu HIP-016; Anexa A.2"
 nivel_evidenta: "asociere de rang robustă; interpretare exploratorie"
 tip_corelatie: "cunoscut (cei mai mulți morți sunt după 22 decembrie); cuantificat aici pe județe"
 data_formulare: "2026-12-21"
@@ -20,7 +20,7 @@ ipoteze_conexe: [HIP-011, HIP-016, HIP-017, HIP-019]
 
 # HIP-018 — Cele două faze ale violenței: `16–21` și `22–27 decembrie 1989`
 
-**Locul în lucrare (v3.8):** Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane majore; în interiorul acestui grup nu s-a constatat o corelație cu efectivele Securității județene; capitolul 4, Figura 2A, împreună cu HIP-016; Anexa A.2.
+**Locul în lucrare (v3.8):** Ipoteza II. Violența de după 22 decembrie s-a concentrat în județele cu garnizoane majore; în interiorul acestui grup nu s-a constatat o corelație cu efectivele Securității județene; capitolul 8, Figura 2A, împreună cu HIP-016; Anexa A.2.
 
 **Verdict:** Asociere robustă în variantele de codificare testate, pe baza unei liste de garnizoane stabilite de autor; relația cauzală nu este demonstrată.
 

@@ -5,7 +5,7 @@ data_formulare: 2026-12-20
 versiune: v3.8
 ipoteza: "Ipoteza V.b. Anchetele au fost conduse, cel puțin până în 2004, de procurori militari fără independență ierarhică față de instituția cercetată."
 verdict: "Susținută ca deficiență instituțională constatată de Curte; efectul asupra soluțiilor nu este dovedit și explică numai o parte a blocajului judiciar."
-incadrare: "capitolul 8, Figura 6, împreună cu HIP-011"
+incadrare: "capitolul 15, Figura 6, împreună cu HIP-011"
 statut_constatare: "verificare documentară directă"
 statut_noutate: "cunoscut, inclusiv din hotărârile CEDO"
 surse_implicate:

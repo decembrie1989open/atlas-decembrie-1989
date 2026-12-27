@@ -1,6 +1,6 @@
 # Atlas Decembrie 1989: metodele de lucru
 
-Regulile stabile ale studiului, pentru oricine lucrează la el, om sau model de limbaj. Descrierea pentru cititori se află în capitolul 15 al lucrării. O regulă se schimbă numai cu acordul autorului, prin modificarea acestui fișier.
+Regulile stabile ale studiului, pentru oricine lucrează la el, om sau model de limbaj. Descrierea pentru cititori se află în capitolele 3–6 ale lucrării. O regulă se schimbă numai cu acordul autorului, prin modificarea acestui fișier.
 
 ## 1. Autoritatea și publicarea
 - Nimic nu se publică și nu se trimite fără aprobarea expresă a autorului: nici push, nici tichet, nici mesaj, nici versiune nouă. Aprobarea textului nu este aprobarea publicării.
@@ -43,7 +43,7 @@ Regulile stabile ale studiului, pentru oricine lucrează la el, om sau model de 
 |---|---|
 | O cifră sau o codificare | datele, textul, Anexa A, fișa `HIP`, figurile, site-ul, Anexa D |
 | Un verdict | capitolul 1, capitolul ipotezei, fișa `HIP`, README, site-ul |
-| Un procedeu nou | capitolul 15 și `metodologie.html`, exemplul de calcul, secțiunea privind inteligența artificială |
+| Un procedeu nou | capitolele 3–6 și `metodologie.html`, exemplul de calcul, secțiunea privind inteligența artificială |
 | O afirmație greșită | Anexa D și un rând în `teste/afirmatii_retrase.csv` |
 | Versiunea | README, `.zenodo.json`, notele de versiune, Anexa D, PDF-ul |
 

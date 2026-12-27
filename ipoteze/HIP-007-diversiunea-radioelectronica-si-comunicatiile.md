@@ -5,7 +5,7 @@ data_formulare: 2026-12-20
 versiune: v3.8
 ipoteza: "Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate."
 verdict: "Mecanism plauzibil; originea semnalelor radar nestabilită."
-incadrare: "capitolul 5, Figura 3, împreună cu HIP-017; Anexele A.3 și A.4"
+incadrare: "capitolul 10, Figura 3, împreună cu HIP-017; Anexele A.3 și A.4"
 statut_constatare: "mecanism plauzibil; dovezi documentare, fără test statistic"
 statut_noutate: "disputa este cunoscută; confruntarea surselor nu este clasificată separat în lucrare"
 surse_implicate:

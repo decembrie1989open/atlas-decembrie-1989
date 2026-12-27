@@ -1,5 +1,5 @@
 """
-Exemplele de calcul din secțiunea „Procedeele de calcul și scripturile” (capitolul 15).
+Exemplele de calcul din secțiunea „Procedeele de calcul și scripturile” (capitolul 4).
 Decembrie 1989 · Open Data (Licență MIT).
 
 Fiecare procedeu statistic este aplicat pe un exemplu redus, care poate fi refăcut cu creionul pe hârtie.

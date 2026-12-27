@@ -5,7 +5,7 @@
 - **Statut față de literatură:** testul pe județe este cuantificat aici; noutatea celorlalte observații nu a fost verificată
 - **Ipoteza:** II, ca test de control: asocierea dintre distrugerea arhivelor Securității și numărul morților.
 - **Verdict:** Neconcludent: asocierea nu a fost detectată, dar nici exclusă.
-- **Locul în lucrare:** capitolul 4, împreună cu HIP-018 și HIP-016; notele de contraspionaj, în Anexa A.6.
+- **Locul în lucrare:** capitolul 8, împreună cu HIP-018 și HIP-016; notele de contraspionaj, în Anexa A.6.
 - **Surse principale:** `PRM-1989-sri-fond-11408-vol12-dss-1-21dec`, `PRM-1989-sri-fond-11408-vol13`, `PRM-1989-sri-fond-11408-vol11` (`T1`), `PRM-1989-sri-fond-11408-vol10` (note ale Direcției a III-a, `1–17 decembrie 1989`, `T0`) și `date/dataset_42_judete_1989.csv`.
 
 Notele din `Vol. 12` și `13` sunt răspunsuri redactate în `1991` de structuri ale SRI. Autorii lor aveau interesul să prezinte favorabil activitatea fostei Securități.
@@ -71,7 +71,7 @@ Alte cetățenii apar în același volum de `14` ori (german), de câte `6` ori 
 
 - **Codificarea.** Valoarea `0` arată numai că sursele nu consemnează o distrugere. Gruparea celor opt județe amestecă situații diferite: ardere, distrugere la ordin și distrugere fără detalii. Există și cazuri rămase în afara grupului, precum Sibiul, unde arhiva a ars odată cu clădirea (`Vol. 13, L1106–1109`), și Sighetu Marmației, unde documentele au fost arse la pătrunderea unor grupuri în sediu (`Vol. 3, L6165–6170`).
 - **Perioada.** `Vol. 10` se oprește la `17 decembrie`. El nu poate spune nimic despre zilele de după `22 decembrie`.
-- **Tăcerea surselor.** Lipsa unei mențiuni nu dovedește lipsa unei activități. Pista sovietică este discutată în capitolul 7, în Anexa A.6 și în [HIP-005](HIP-005-anatomia-cifrelor-turisti-sovietici.md), [HIP-010](HIP-010-interventia-sovietica-si-contradictia-t0.md) și [HIP-012](HIP-012-mitul-malta-panama-doctrina-brejnev.md).
+- **Tăcerea surselor.** Lipsa unei mențiuni nu dovedește lipsa unei activități. Pista sovietică este discutată în capitolul 16, în Anexa A.6 și în [HIP-005](HIP-005-anatomia-cifrelor-turisti-sovietici.md), [HIP-010](HIP-010-interventia-sovietica-si-contradictia-t0.md) și [HIP-012](HIP-012-mitul-malta-panama-doctrina-brejnev.md).
 
 ---
 

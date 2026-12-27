@@ -5,7 +5,7 @@ data_formulare: 2026-12-20
 versiune: v3.8
 ipoteza: "Ipoteza V.a. Bilanțurile oficiale conțin erori."
 verdict: "Susținută; verificabilă prin recalcularea totalurilor și prin compararea documentelor."
-incadrare: "capitolul 8, Figura 6, împreună cu HIP-013; Anexa A.7"
+incadrare: "capitolul 15, Figura 6, împreună cu HIP-013; Anexa A.7"
 statut_constatare: "verificare aritmetică directă"
 statut_noutate: "inventarul erorilor: posibil nou (de verificat); proporția morților după 22 decembrie: cunoscută"
 surse_implicate:
