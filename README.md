@@ -2,9 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481446.svg)](https://doi.org/10.5281/zenodo.25481446)
 
-**Working Paper v4.0 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
+**Working Paper v4.1 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
-- **Lucrarea (PDF, 106 pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
+- **Lucrarea (PDF, 107 pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
 - **Site interactiv:** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)
 - **DOI (toate versiunile):** [10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)
 - **Contact:** `decembrie1989.open@gmail.com`
@@ -17,7 +17,7 @@ Studiul arată ce se poate stabili prin calcul despre un eveniment cunoscut mai 
 
 Rechizitoriul din 2019, sursa bilanțului pe județe, și cel din 29 iulie 2022, versiunea de referință a acuzării, sunt acte pe care nicio instanță nu le-a confirmat pe fond; cauza a fost restituită definitiv la parchet la 20 septembrie 2024. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.
 
-v4.0 schimbă ordinea și accentul lucrării. Metoda, prezentată înainte într-un singur capitol, formează acum partea I, iar analiza evenimentelor din decembrie 1989 este partea a II-a, aplicația ei. Sunt noi: literatura metodei (capitolul 2), testele T1–T3 și experimentele E1–E4 (capitolul 5), testele de regresie (capitolul 6), ghidul pentru istorici, juriști și jurnaliști (capitolul 19), pagina actorilor de pe site și dicționarul datelor. Rechizitoriul din 2022 a fost confruntat pagină cu pagină cu lucrarea; în urma confruntării, argumentul acuzării privind intenția este redat integral, iar formularea Ipotezelor I și III este restrânsă. Decesele din București cuprinse în ordonanța din 2015 au fost recitite, ceea ce modifică trei ponderi. Încadrarea verdictelor nu se schimbă. Corecturile, istoricul versiunilor și corespondența capitolelor se află în Anexa D. Anexa D enumeră cele 172 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8, două în v3.8.1 și 25 în v4.0.
+v4.1 completează v4.0, fără modificarea verdictelor. Experimentele E1–E4 au fost repetate cu un al doilea model de limbaj, Gemini 4 Hydrogen, iar cele două concluzii principale se mențin (capitolul 5). Sursele complementare sunt împărțite în oficiale și neoficiale (capitolul 3 și Anexa C). Motivația studiului menționează declasificarea volumelor SRI, la 22 decembrie 2022, iar capitolul 7 arată cine le-a mai folosit. Pe site, paginile au o structură nouă, iar pagina actorilor cuprinde 26 de fotografii din 30. Ordinea lucrării rămâne cea din v4.0: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corecturile, istoricul versiunilor și corespondența capitolelor se află în Anexa D. Anexa D enumeră cele 175 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8, două în v3.8.1, 25 în v4.0 și 3 în v4.1.
 
 ## Corpusul
 
@@ -146,7 +146,7 @@ Rechizitoriul din 2022 atribuie forțelor MApN circa 12,6 milioane de cartușe t
 - **Anexa A — Documentare suplimentară**, în ordinea ipotezelor (A.1–A.14): temeiul codificării C1–C4 și verificarea alarmelor în Prahova, evoluția victimelor între cele două faze, rețelele de comunicații și fenomenele radar, localizarea deceselor din București, relatările despre ajutorul militar sovietic și traficul de frontieră, inventarul neconcordanțelor numerice, atestările termenului „terorist”, relațiile textuale, debutul focului în 14 orașe, expertizele criminalistice, producția de energie, parcursul dosarului principal și titularii funcțiilor centrale.
 - **Anexa B — Abrevieri și notații**
 - **Anexa C — Lista celor 43 de surse**, sursele complementare și bibliografia
-- **Anexa D — Erată**: corecturile introduse în v3.2, v3.3, v3.4, v3.6, v3.7, v3.8, v3.8.1 și v4.0
+- **Anexa D — Erată**: corecturile introduse în v3.2, v3.3, v3.4, v3.6, v3.7, v3.8, v3.8.1, v4.0 și v4.1
 
 Abrevierile, sursele și erata sunt disponibile și pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html).
 
@@ -197,7 +197,7 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `ghid.html` | Ghidul pentru istorici, juriști și jurnaliști (capitolul 19) |
 | `anexe.html` | Abrevieri, surse, bibliografie și erată (Anexele B–D) |
 | `assets/` | Stilurile și scripturile comune ale site-ului |
-| `working-paper/` | Lucrarea v4.0, în Markdown și PDF |
+| `working-paper/` | Lucrarea v4.1, în Markdown și PDF |
 | `texte/` | Cele 33 de texte incluse și descrierea regimului lor juridic |
 | `figuri/` | Cele 14 planșe (PNG, 300 DPI) |
 | `ipoteze/` | Cele 18 fișe de lucru, fiecare cu ipoteza de care aparține, verdictul și ancorele către surse |

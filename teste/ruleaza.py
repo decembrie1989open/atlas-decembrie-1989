@@ -216,6 +216,9 @@ def _():
     N={'una':1,'două':2}; X={m[1]:sum(l.startswith('|') for l in m[2].split('\n'))-2*len(re.findall(r'^\|[-:| ]+\|$',m[2],re.M)) for m in re.finditer(r'^### Corecturi introduse în v([\d.]+)\n(.*?)(?=^### |\Z)',ERATA,re.M|re.S)}
     Y={v:N.get(n) or int(n) for n,v in re.findall(r'(\d+|una|două) (?:introduse )?în v([\d.]+\d)',r[r.index('Anexa D enumeră'):].split('\n')[0])}
     e+=[f'README: corecturi {Y}, în Anexa D {X}'] if X!=Y else []
+    tot=sum(X.values()); h=(R/'anexe.html').read_text(encoding='utf8'); S=set(re.findall(r'data-count="errata">(\d+)<',h)); D=re.findall(r'enumeră cele (\d+) de corecturi',r)
+    e+=[f'totalul corecturilor: README {D}, anexe.html {sorted(S)}, în Anexa D {tot}'] if D!=[str(tot)] or S!={str(tot)} else []
+    e+=[f'anexe.html: tabelul {t} nu intră în numărătoare' for t in re.findall(r'<tbody id="(errata\d*-tbody)"',h) if f'#{t} tr' not in h]
     a,b=tab(T,4),tab(r,3); return e+[f'README, Ipoteza {k}: capitolul {b.get(k)}, în lucrare {a[k]}' for k in a if a[k]!=b.get(k)]
 @test('Planșele de pe prima pagină au numărul, titlul și imaginea din lucrare')
 def _():
