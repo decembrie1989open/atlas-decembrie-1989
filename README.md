@@ -2,14 +2,14 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481446.svg)](https://doi.org/10.5281/zenodo.25481446)
 
-**Working Paper v4.2 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
+**Working Paper v4.3 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
-- **Lucrarea (PDF, 115 pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
+- **Lucrarea (PDF, 116 pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
 - **Site interactiv:** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)
 - **DOI (toate versiunile):** [10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)
 - **Contact:** `decembrie1989.open@gmail.com`
 
-Studiul arată ce se poate stabili prin calcul despre un eveniment cunoscut mai ales din documente oficiale și unde calculul nu mai ajunge. Procedeele sunt statistica, comparația automată a textelor și modelele de limbaj folosite drept codificatori. Aplicația este violența din decembrie 1989, analizată prin 43 de surse, cu 1.400.902 cuvinte, și prin zece ipoteze, fiecare cu un verdict; a cincea are două părți, evaluate separat.
+Studiul arată ce se poate stabili prin calcul despre un eveniment cunoscut mai ales din documente oficiale și unde calculul nu mai ajunge. Procedeele sunt statistica, comparația automată a textelor și modelele de limbaj folosite drept codificatori. Aplicația este violența din decembrie 1989, analizată prin 43 de surse, cu 1.400.902 cuvinte, și prin zece ipoteze, fiecare cu un verdict.
 
 **1. Metoda (capitolele 2–6 și 19).** Întrebările despre conținutul documentelor au primit răspunsuri pe care oricine le poate reface: totaluri, citate, pasaje comune. Testele statistice au arătat regularități, nu cauze. Modelul de limbaj a încadrat fragmentele aproape la fel la două rulări (kappa 0,782), iar informațiile adevărate sau false despre oraș și despre numărul morților nu i-au modificat sistematic răspunsurile. El a recunoscut însă orașul în 24,2% dintre răspunsuri, deși numele fuseseră eliminate, astfel încât codificarea nu poate fi numită oarbă. Acordul cu codificatori umani nu a fost măsurat.
 
@@ -17,7 +17,7 @@ Studiul arată ce se poate stabili prin calcul despre un eveniment cunoscut mai 
 
 Rechizitoriul din 2019, sursa bilanțului pe județe, și cel din 29 iulie 2022, versiunea de referință a acuzării, sunt acte pe care nicio instanță nu le-a confirmat pe fond; cauza a fost restituită definitiv la parchet la 20 septembrie 2024. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.
 
-v4.2 completează v4.1, fără modificarea datelor, a testelor și a verdictelor. Douăsprezece figuri explicative arată, pe exemple din studiu, cum se aplică procedeele și până unde ajung concluziile: M1–M5 în capitolele 4 și 5, G1–G4 în capitolul 19 și C1–C3 în capitolul 20. Pe site, cele 14 planșe sunt grupate pe prima pagină, fiecare cu ipoteza sau tema la care se referă. Ordinea lucrării rămâne cea din v4.0: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corecturile, istoricul versiunilor și corespondența capitolelor se află în Anexa D. Anexa D enumeră cele 177 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8, două în v3.8.1, 25 în v4.0, 3 în v4.1 și două în v4.2.
+v4.3 completează v4.2, fără modificarea datelor, a testelor și a tăriei verdictelor. Verdictele sunt reformulate astfel încât să privească documentele și datele, nu evenimentele, iar capitolul 8 este rescris în jurul procedeului pe care îl demonstrează. Constatările CEDO despre anchete, prezentate până acum ca Ipoteza V.b, devin context. Sunt publicate fragmentele mascate folosite în experimentele E1–E4. Ordinea lucrării rămâne cea din v4.0: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corecturile, istoricul versiunilor și corespondența capitolelor se află în Anexa D. Anexa D enumeră cele 179 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8, două în v3.8.1, 25 în v4.0, 3 în v4.1, două în v4.2 și două în v4.3.
 
 ## Corpusul
 
@@ -145,7 +145,7 @@ Rechizitoriul din 2022 atribuie forțelor MApN circa 12,6 milioane de cartușe t
 - **Anexa A — Documentare suplimentară**, în ordinea ipotezelor (A.1–A.14): temeiul codificării C1–C4 și verificarea alarmelor în Prahova, evoluția victimelor între cele două faze, rețelele de comunicații și fenomenele radar, localizarea deceselor din București, relatările despre ajutorul militar sovietic și traficul de frontieră, inventarul neconcordanțelor numerice, atestările termenului „terorist”, relațiile textuale, debutul focului în 14 orașe, expertizele criminalistice, producția de energie, parcursul dosarului principal și titularii funcțiilor centrale.
 - **Anexa B — Abrevieri și notații**
 - **Anexa C — Lista celor 43 de surse**, sursele complementare și bibliografia
-- **Anexa D — Erată**: corecturile introduse în v3.2, v3.3, v3.4, v3.6, v3.7, v3.8, v3.8.1, v4.0, v4.1 și v4.2
+- **Anexa D — Erată**: corecturile introduse în v3.2, v3.3, v3.4, v3.6, v3.7, v3.8, v3.8.1, v4.0, v4.1, v4.2 și v4.3
 
 Abrevierile, sursele și erata sunt disponibile și pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html).
 
@@ -197,7 +197,7 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `ghid.html` | Ghidul pentru istorici, juriști și jurnaliști (capitolul 19) |
 | `anexe.html` | Abrevieri, surse, bibliografie și erată (Anexele B–D) |
 | `assets/` | Stilurile și scripturile comune ale site-ului |
-| `working-paper/` | Lucrarea v4.2, în Markdown și PDF |
+| `working-paper/` | Lucrarea v4.3, în Markdown și PDF |
 | `texte/` | Cele 33 de texte incluse și descrierea regimului lor juridic |
 | `figuri/` | Cele 14 planșe (PNG, 300 DPI) și, în `figuri/scheme/`, imaginile celor 12 figuri explicative (M1–M5, G1–G4, C1–C3), care pe site și în PDF sunt text |
 | `ipoteze/` | Cele 18 fișe de lucru, fiecare cu ipoteza de care aparține, verdictul și ancorele către surse |

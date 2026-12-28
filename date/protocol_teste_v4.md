@@ -58,6 +58,8 @@ Hotărâtă la 27 decembrie 2026, după rezultatul T3 și din cauza lui: două d
 
 *Procedura:* hotărârea asupra fiecăreia dintre cele 24 de introduceri se publică. Textele cazurilor, fără introducere și fără primul cod, sunt recitite de codificatori noi. Fiecare diferență față de prima codificare se verifică în ordonanță și se publică împreună cu motivul, fără nume.
 
+*Precizare, 28 decembrie 2026.* În textele date codificatorilor la T3 și T3b a fost ascuns numai numele victimei. O verificare ulterioară, cu lista persoanelor protejate a proiectului, a găsit nume întregi ale altor persoane în 26 dintre cele 362 de texte; lista poate fi incompletă. Textele nu au fost publicate. Codurile nu au fost reluate.
+
 *Rezultatul T3b, 27 decembrie 2026.* Codificatorii au semnalat 19 diferențe; 18 au fost acceptate și una respinsă. Motivele se află în `teste_v4/t3b_diferente.csv`, fără pagina ordonanței, deoarece aceasta ar permite identificarea persoanelor. *Precizare:* temeiul juridic al soluției (eroarea de fapt, cazul fortuit) presupune un autor cunoscut parchetului, dar textul nu îl arată; după regula 1, el nu este suficient, iar varianta care îl acceptă este raportată separat. Două introduceri au fost aplicate; pentru a treia, privind două decese din dimineața de 24 decembrie, legătura dintre foc și victime nu este directă.
 
 ## Rezultatele T1 și T2, 27 decembrie 2026
