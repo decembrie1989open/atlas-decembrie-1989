@@ -652,6 +652,16 @@ def _():
     s=lambda t:re.sub(r'[^a-z0-9]','',re.sub(r'<[^>]+>','',t).lower()); P=EN.with_suffix('.pdf'); b=s(re.sub(r'\n\s*\d+\s*\n?\f','\n',subprocess.run(['pdftotext','-layout',str(P),'-'],capture_output=True,text=True).stdout)); h=(R/'en/index.html').read_text(encoding='utf8').split('<main>')[1]
     F=[x for p in re.findall(r'<(?:p|li|h[23])\b[^>]*>(.*?)</(?:p|li|h[23])>',h) for x in re.split(r'(?<=[.!?”]) (?=[A-Z])',re.sub(r'<[^>]+>','',p)) if len(x)>30]
     import html; r=[x for x in F if s(html.unescape(x)) not in b]; return ([f'{len(r)} din {len(F)} fraze lipsesc din PDF-ul englez:'] if r else [])+r
+def linkuri_en(p,h,n):
+    """Subsolul fiecărei pagini, iar pe Acasă și antetul, duc direct la PDF-ul englez, cu numărul lui de pagini."""
+    x=re.findall(r'<a [^>]*href="working-paper/atlas-december-1989-short-en\.pdf"[^>]*>English PDF \((\d+) p\.\)</a>',h); k=2 if p=='index.html' else 1
+    return ([f'{p}: {len(x)} linkuri directe la PDF-ul englez, nu {k}'] if len(x)!=k else [])+[f'{p}: {i} pagini, PDF-ul englez are {n}' for i in x if i!=n]
+@test('Fiecare pagină duce direct la PDF-ul englez, cu numărul lui de pagini','publicare')
+def _():
+    n=re.search(r'Pages: +(\d+)',subprocess.run(['pdfinfo',str(R/'working-paper/atlas-december-1989-short-en.pdf')],capture_output=True,text=True).stdout)[1]
+    H={p.name:p.read_text(encoding='utf8') for p in R.glob('*.html')}; g=H['ghid.html']
+    e=[] if linkuri_en('ghid.html',g.replace('English PDF (','PDF ('),n) and linkuri_en('ghid.html',g.replace('English PDF (','English PDF (9'),n) else ['controlul nu semnalează un link lipsă sau un număr greșit']
+    return e+[x for p,h in H.items() for x in linkuri_en(p,h,n)]
 @test('Site-ul și versiunile corespund lucrării','publicare')
 def _():
     # tabelele de erată de pe site citează legitim formele vechi
