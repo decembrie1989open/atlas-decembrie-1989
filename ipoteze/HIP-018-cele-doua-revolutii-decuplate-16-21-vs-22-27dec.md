@@ -5,7 +5,7 @@ statut: activă
 versiune: "v3.8"
 ipoteza: "Ipoteza I. În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene."
 verdict: "Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu arată cauza."
-incadrare: "capitolul 8, împreună cu HIP-016; Anexa A.2, Figura 2A"
+incadrare: "capitolul 8, împreună cu HIP-016; Anexa A.2, Figura 25"
 nivel_evidenta: "asociere de rang robustă; interpretare exploratorie"
 tip_corelatie: "cunoscut (cei mai mulți morți sunt după 22 decembrie); cuantificat aici pe județe"
 data_formulare: "2026-12-21"
@@ -20,7 +20,7 @@ ipoteze_conexe: [HIP-011, HIP-016, HIP-017, HIP-019]
 
 # HIP-018 — Cele două faze ale violenței: `16–21` și `22–27 decembrie 1989`
 
-**Locul în lucrare (v4.3):** Ipoteza I. În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene; capitolul 8, împreună cu HIP-016; Anexa A.2, Figura 2A.
+**Locul în lucrare (v4.3):** Ipoteza I. În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene; capitolul 8, împreună cu HIP-016; Anexa A.2, Figura 25.
 
 **Verdict:** Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu arată cauza.
 
@@ -49,7 +49,7 @@ Faza 1 (`16–21 decembrie`) cuprinde represiunea de dinaintea plecării lui Nic
 - **Cluj-Napoca, strângerea armelor după `22 decembrie`:** `[OFF-1994-comisia-senatoriala-part5-cluj | T2 | L278–L279]`
   > *"Pentru verificarea acestor informaţii, comandantul armatei a trimis patrule şi subunităţi de intervenţie dotate cu T.A.B.-uri. Nu s-au înregistrat victime. Având în vedere pericolul prezentat de existenţa unor arme la persoane civile [...] s-a organizat şi s-a acţionat pentru strângerea, înregistrarea şi depozitarea în condiţii de siguranţă, a tuturor categoriilor de arme ajunse în mâna populaţiei."*
 
-![Figura 2A — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018)](../figuri/fig3_doua_revolutii_decuplate_hip018.png)
+![Figura 25 — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018)](../figuri/fig3_doua_revolutii_decuplate_hip018.png)
 
 ### B. Tabelul celor două faze
 

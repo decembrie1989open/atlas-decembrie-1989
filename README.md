@@ -4,7 +4,7 @@
 
 **Working Paper v4.3 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
-- **Lucrarea (PDF, 126 pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
+- **Lucrarea (PDF, 127 pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
 - **Site interactiv:** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)
 - **DOI (toate versiunile):** [10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)
 - **Contact:** `decembrie1989.open@gmail.com`
@@ -45,7 +45,7 @@ Sursele complementare oficiale (volumul I integral al rechizitoriului din 2019, 
 
 Pentru cele 40 de județe din provincie au fost folosite teste prin permutare (20.000 de repetări, `seed = 42`), iar valorile `p` ale celor șapte teste principale au fost ajustate prin procedura Holm–Bonferroni. Ipotezele au fost formulate după explorarea acelorași date, astfel încât valorile `p` nu au caracterul confirmator al unui test stabilit anterior analizei. Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj, care au fost folosite și drept codificatori; rolul și limitele lor sunt descrise în capitolul 5 și pe [pagina de metodologie](https://decembrie1989open.github.io/atlas-decembrie-1989/metodologie.html#ai).
 
-![Figura 12 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică, codificare pe text mascat și evaluare](figuri/fig5_metodologie_pipeline.png)
+![Figura 1 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică, codificare pe text mascat și evaluare](figuri/fig5_metodologie_pipeline.png)
 
 [Ghidul](ghid.html) din capitolul 19 arată, pe un caz urmat pas cu pas, cum pot fi folosite procedeele de istorici, juriști și jurnaliști.
 
@@ -72,9 +72,9 @@ Cele 480 de decese din București și Ilfov formează un studiu de caz pentru Ip
 
 În cele 18 județe cu garnizoane majore s-au înregistrat 93,0% dintre decesele din provincie de după 22 decembrie, asociere care rămâne semnificativă după corecția Holm–Bonferroni (`p = 0,0007`). Prezența unei garnizoane nu este însă o condiție suficientă: în patru dintre aceste județe a fost înregistrat cel mult un deces. Între cele două faze, decuplarea privește amploarea violenței (`r = 0,141`), pe când ordinea județelor rămâne moderat corelată (`ρ = 0,443`); între cele 18 județe cu garnizoane majore, corelația de rang coboară la `0,194` și nu mai este semnificativă (`p = 0,44`). În interiorul aceluiași grup nu se mai observă corelația cu numărul cadrelor de Securitate (`ρ = −0,068`), deși, cu 18 cazuri, un efect moderat nu poate fi exclus. Efectivele județene ale Securității cuprind numai cadrele teritoriale, fără Trupele de Securitate, USLA și Direcția a V-a, astfel încât teza implicării instituției nu poate fi testată prin ele. Controlul prin populația urbană reduce corelația dintre garnizoane și decese de la `0,674` la `0,587`, fără să o elimine. Asocierea dintre distrugerea arhivelor Securității, raportată de opt județe, și numărul morților nu a putut fi stabilită (`p_rank = 0,5672`); variabila reunește distrugeri de documente de natură și amploare diferite.
 
-![Figura 2A — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018)](figuri/fig3_doua_revolutii_decuplate_hip018.png)
+![Figura 7 — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016); geometria județelor: Runfola et al. 2020](figuri/fig1_harta_romania_hip016.png)
 
-![Figura 2B — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016); geometria județelor: Runfola et al. 2020](figuri/fig1_harta_romania_hip016.png)
+![Figura 25 — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018)](figuri/fig3_doua_revolutii_decuplate_hip018.png)
 
 ### Ipoteza II. Codificarea pe text mascat și controalele ei: condițiile locale din orașele vecine ([HIP-019](ipoteze/HIP-019-anatomia-pacii-perechi-oglinda-4-comutatoare.md))
 
@@ -82,7 +82,7 @@ Trei codificatori, modele de limbaj care nu au primit ipoteza și bilanțurile, 
 
 Brăila și Galați, Brașov și Prahova, Turda și Cluj-Napoca au cunoscut evoluții foarte diferite după 22 decembrie. Niciunul dintre cele trei cazuri cu bilanț redus nu are toate cele patru condiții documentate. Nicio condiție nu diferă clar în toate cele trei perechi: verificarea reciprocă și evidența cadrelor Securității diferă numai în primele două, iar pentru Turda lipsa verificării este afirmată numai de parchetele militare, a căror apreciere nu este independentă de rezultat. Comanda unică este consemnată numai la Cluj-Napoca, iar la Galați și în Prahova este îndeplinită parțial. Pentru înarmarea civililor, diferențele sunt mai puțin documentate: la Galați, sursa nu spune dacă existau arme la civili, iar în Prahova și la Cluj-Napoca sunt semnalați civili înarmați. Distribuirea armelor, singura dintre cele patru condiții pentru care există date despre toate județele, se asociază cu un număr mai mare de morți la nivelul provinciei (`p_rank = 0,0016`), dar nu și în interiorul grupului de județe cu garnizoane majore (`p_rank = 0,0833`). Rechizitoriul din 2022 atribuie focul din seara de 23 decembrie de la Brăila unei trageri involuntare, iar pe cel de la Brașov unui civil înarmat. Temeiul fiecărei codificări este indicat în Anexa A.1. Orașele au fost alese după cunoașterea bilanțului, iar la Turda armata și parchetele militare dau explicații opuse deceselor.
 
-![Figura 1 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)](figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png)
+![Figura 8 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)](figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png)
 
 ### Ipoteza III. Toate întâlnirile, nu numai incidentele: verificarea și deschiderea focului ([HIP-017](ipoteze/HIP-017-orbirea-comunicationala-23dec-si-motorul-bistratificat.md), [HIP-007](ipoteze/HIP-007-diversiunea-radioelectronica-si-comunicatiile.md))
 
@@ -90,13 +90,13 @@ Testul pornește de la toate cele 102 întâlniri dintre forțe proprii găsite 
 
 Întreruperea legăturilor telefonice, începută la 22 decembrie pentru rețelele Securității și ale Ministerului de Interne și extinsă la 23 decembrie la legăturile guvernamentale cu județele, a putut îngreuna verificarea alarmelor, dar nicio sursă nu o leagă de un incident din noaptea de 22 spre 23 decembrie; pentru București și Brașov, sursele descriu legături care nu fuseseră organizate. În paralel, Raportul Senatului consemnează fenomene radar care nu par explicabile în întregime prin sistemul `Almaz-2 / Vozduh`, invocat în rechizitorii, între care bruiajul radiolocatoarelor de la bordul avioanelor, care are numai explicații parțiale. Rechizitoriul din 2022 atribuie simulările unor forțe ale MApN, fără o expertiză tehnică. Contribuția semnalelor radar la luptele de la sol este documentată, indirect, într-un singur caz: elicoptere trimise de la Tuzla să verifice ținte neconfirmate au fost lovite de apărarea aeroportului Kogălniceanu. Pentru luptele dintre unități terestre, ea nu este dovedită. În județul Arad, forțe ale aceleiași părți s-au întâlnit de trei ori în situații în care se puteau confunda reciproc cu adversarul; în două cazuri focul a fost evitat, iar în al treilea a fost ucis un căpitan de miliție. Modelul propus separă incidentele inițiale, uneori cu autori necunoscuți, de amplificarea lor prin lipsa legăturilor dintre unități.
 
-![Figura 3 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)](figuri/fig2_graf_motor_bistratificat_hip017.png)
+![Figura 9 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)](figuri/fig2_graf_motor_bistratificat_hip017.png)
 
 ### București. Ce se poate spune când autorul nu este cunoscut: studiu de caz pentru Ipotezele II și III ([HIP-020](ipoteze/HIP-020-anatomia-bucurestiului-480-morti.md))
 
 Cele 480 de decese din București și Ilfov reprezintă 56,3% din totalul morților de după 22 decembrie. Incidentele cel mai bine documentate au o structură comună: o coloană chemată în ajutor ajunge în fața unor apărători care nu au fost anunțați și care așteaptă un atac. Cele șase incidente dintre unități proprii cu bilanț separat însumează cel puțin 74 de morți (15,4%). La Otopeni, coloana fusese recunoscută la intersecția cu DN 1, dar recunoașterea nu a ajuns la apărători, și au murit 48 de persoane; la Boteni, în seara aceleiași zile, comandantul bazei a primit el însuși o coloană asemănătoare, fără victime. Cele două cazuri nu sunt independente. Ordonanța din 2010 permite localizarea a circa 85% dintre cele 409 decese din Capitală; în cele mai multe cazuri, împrejurările și autorul rămân necunoscute. În ordonanța din 2015, focul propriu poate explica orice pondere între 5,0% și 86,5% dintre decesele din București: datele nu pot decide.
 
-![Figura 4 — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020)](figuri/fig9_anatomia_bucurestiului_480_hip020.png)
+![Figura 10 — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020)](figuri/fig9_anatomia_bucurestiului_480_hip020.png)
 
 ## Aplicația. Documentele oficiale, verificate prin calcul
 
@@ -104,25 +104,25 @@ Cele 480 de decese din București și Ilfov reprezintă 56,3% din totalul morți
 
 Raportul Senatului (1994) și rechizitoriul din 2019 au în comun 178 de fragmente, cu 5.836 de cuvinte (3,6% din volumul integral; 10,3% din capitolele despre context și despre evenimentele de până în seara zilei de 22 decembrie și 1,3% din rest), și prezintă orașele din provincie cu aceleași patru abateri de la ordinea alfabetică. Dintre aceste cuvinte, 1.309 sunt proză neatribuită, adică nici citate, nici documente reproduse ([clasificarea fiecărui fragment](date/clasificare_pasaje_senat_rechizitoriu_2019_integral.csv)). Al doilea document reia pasaje din primul sau ambele derivă dintr-un text comun; în pasajele comune, concordanța lor are valoarea unei singure mărturii. Rechizitoriul din 2022 nu mai citează Raportul, exclus din probe în 2020, dar păstrează 1.185 dintre cele 1.309 cuvinte. *Sinteza Parchetelor Militare (1990–1994)*, din care rechizitoriul din 2019 reproduce extrase de 9.605 cuvinte, este un izvor comun dovedit pentru unele pasaje; pentru rest, direcția preluării rămâne incertă.
 
-![Figura 8 — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027)](figuri/fig10_arbore_copiere_hip027.png)
+![Figura 11 — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027)](figuri/fig10_arbore_copiere_hip027.png)
 
 ### Ipoteza V. Numărarea numelor și efectul mascării: persoanele din rechizitorii ([HIP-022](ipoteze/HIP-022-asimetria-memoriei-judiciare-si-sri-vol8.md))
 
 Ponderea celor trei inculpați în mențiunile actorilor-cheie crește de la 12,3% în Raportul Senatului la 33,1% în rechizitoriul din 2019 și la 45,3% în cel din 2022. Explicația principală este procedurală: numai persoanele în viață pot fi trimise în judecată. Corelația dintre ierarhiile actorilor din Raportul Senatului și din rechizitorii este moderată (`ρ = +0,399` în 2019 și `+0,435` în 2022); valoarea foarte slabă publicată inițial era un efect al extrasului anonimizat. Raportul Tismăneanu, consacrat dictaturii, menționează doar marginal comanda militară din decembrie 1989.
 
-![Figura 9 — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitorii și în Raportul Tismăneanu (HIP-022)](figuri/fig11_selectie_biologica_hip022.png)
+![Figura 12 — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitorii și în Raportul Tismăneanu (HIP-022)](figuri/fig11_selectie_biologica_hip022.png)
 
 ### Ipoteza VI. Căutarea unui termen și limitele absenței: „terorist” în teleconferința din 20 decembrie ([HIP-003](ipoteze/HIP-003-teroristi-si-inversiunea-20dec.md))
 
 Ambele rechizitorii afirmă că Nicolae Ceaușescu i-a numit „teroriști” pe manifestanți în teleconferința din 20 decembrie. Textul publicat al teleconferinței nu conține cuvântul, iar alte documente îl atestă mai devreme în vocabularul armatei și al Securității, cel mai vechi fiind un plan de aplicație din 30 august 1989. Verificarea se întemeiază pe o singură stenogramă, refăcută la 4 ianuarie 1990 și publicată pe Wikisource și în *Revista 22*, și rămâne condiționată de colaționarea cu volumul XII al dosarului sau cu înregistrarea.
 
-![Figura 7 — Vocabularul teleconferinței și al cuvântării televizate din 20 decembrie și atestările anterioare ale termenului „terorist” (HIP-003)](figuri/fig8_audit_nlp_terorist_20dec_v2.png)
+![Figura 13 — Vocabularul teleconferinței și al cuvântării televizate din 20 decembrie și atestările anterioare ale termenului „terorist” (HIP-003)](figuri/fig8_audit_nlp_terorist_20dec_v2.png)
 
 ### Ipoteza VII. Recalcularea totalurilor: bilanțurile oficiale ale victimelor ([HIP-011](ipoteze/HIP-011-audit-statistic-si-saltul-victimelor.md), [HIP-013](ipoteze/HIP-013-audit-cedo-blocaj-judiciar-si-brasov.md))
 
 Mai multe bilanțuri oficiale conțin totaluri care nu corespund sumei componentelor sau cifre atribuite eronat altei categorii ori altei arii teritoriale: rechizitoriul din 2019 înscrie numărul celor reținuți (890) în locul numărului răniților (831), deși totalul de 2.988 este exact, iar Raportul Senatului plasează totalul național de 1.104 morți în capitolul despre București. Același rechizitoriu indică, pentru morții de după 22 decembrie, atât 853, cât și 862. Un program a recalculat cele 28 de totaluri scrise lângă toate componentele lor: 8 sunt greșite, dintre care trei nu fuseseră observate la lectură. Șase hotărâri CEDO descriu contextul în care au fost produse aceste cifre: anchete închise în anii 1990 fără o evidență completă a victimelor, și reluate ulterior, conduse, cel puțin până în 2004, de procurori militari fără independență ierarhică față de instituția cercetată. Efectul acestei deficiențe asupra soluțiilor nu este dovedit. Rechizitoriul din 2022 reține 1.010 morți, dintre care 857 după 22 decembrie, fără să explice diferența față de cei 1.006 din 2019.
 
-![Figura 6 — Bilanțurile oficiale, erorile de adunare și soluțiile din cinci anchete examinate de CEDO (HIP-011 + HIP-013)](figuri/fig7_audit_matematic_si_cedo_v2.png)
+![Figura 14 — Bilanțurile oficiale, erorile de adunare și soluțiile din cinci anchete examinate de CEDO (HIP-011 + HIP-013)](figuri/fig7_audit_matematic_si_cedo_v2.png)
 
 ## Aplicația. Explicațiile concurente și limitele calculului
 
@@ -130,19 +130,19 @@ Mai multe bilanțuri oficiale conțin totaluri care nu corespund sumei component
 
 Documentele consultate nu conțin o decizie prealabilă de intervenție sovietică. Ele documentează creșterea intrărilor de cetățeni sovietici, de la 30.879 în decembrie 1988 la 67.530 în decembrie 1989, și un demers exploratoriu pe linie militară, pornit de la București, a cărui inițiativă politică este contestată. Verdictul privește starea probelor: activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza corpusului. În stenograma de la Malta, România apare o singură dată, dar tăcerea arată puțin: ceilalți aliați ai Uniunii Sovietice apar la fel de rar.
 
-![Figura 5 — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005)](figuri/fig6_audit_pista_sovietica_v2.png)
+![Figura 15 — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005)](figuri/fig6_audit_pista_sovietica_v2.png)
 
 ### Ipoteza IX. Un test retras: cronologia primelor focuri ([HIP-028](ipoteze/HIP-028-asincronia-declansarii-focului-si-comutatorul-intunericului.md))
 
 În 12 dintre cele 13 orașe cu debut datat, primul foc este consemnat după apus. Intervalul dintre debutul de la Sibiu și cel de la Brăila este de circa 29 de ore, iar până la cel de la Caransebeș au trecut peste două zile. Decalajele contrazic o declanșare la aceeași oră în toate orașele, dar nu exclud o coordonare pe etape. Testul inferențial publicat anterior a fost retras; refăcut cu 16 combinații de alegeri la fel de îndreptățite, el este semnificativ în 10 dintre ele.
 
-![Figura 10 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)](figuri/fig12_asincronie_intuneric_hip028.png)
+![Figura 16 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)](figuri/fig12_asincronie_intuneric_hip028.png)
 
 ### Ipoteza X. Un raport și limitele lui: consumul de muniție și focul necontrolat ([HIP-029](ipoteze/HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md))
 
 Rechizitoriul din 2022 atribuie forțelor MApN circa 12,6 milioane de cartușe trase între 22 și 30 decembrie, adică 14.702 raportat la fiecare dintre cele 857 de decese din același interval. La Otopeni, din registrul unui singur regiment rezultă 9.961 de cartușe la un deces. Cifra atestă un volum de foc foarte mare; lipsa de control rezultă din documentele care descriu modul de conducere a focului, între care registrul aceluiași regiment și ordinul Marelui Stat Major din 23 decembrie, redat de Raportul Senatului, privind „limitarea consumului exagerat de muniţie”. O forță adversă numeroasă este puțin plauzibilă, deoarece documentele nu confirmă morți, prizonieri și armament capturat în proporții corespunzătoare; consumul singur nu permite distincția dintre focul dezorganizat și riposta la o provocare limitată. În privința simulatoarelor de foc, a căror existență rechizitoriile o consideră nedovedită, Raportul Senatului reproduce două declarații contrare. Cele șase expertize cunoscute din 1990–1991 nu leagă niciun proiectil „atipic” de o victimă. *Opiniile separate* consemnează însă uciderea a doi necunoscuți într-un apartament din Piața Iancului, identificat ca loc din care se trăgea; relatarea rămâne neverificată.
 
-![Figura 11 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)](figuri/fig13_semnatura_balistica_hip029.png)
+![Figura 17 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)](figuri/fig13_semnatura_balistica_hip029.png)
 
 ## Anexe
 

@@ -5,7 +5,7 @@
 - **Statut față de literatură:** posibil nou, de verificat (seria zilnică a notelor `UM 0617`); criza economică a anilor 1980 este cunoscută
 - **Statut în lucrare:** documentare suplimentară la Ipoteza IV (până la v3.7, Ipoteza XI). O parte a conducerii primea date false privind producția de energie.
 - **Verdict:** Atestată de o singură sursă; neconfirmată independent.
-- **Locul în lucrare:** Anexa A.12, Figura 13. Privește contextul revoluției, nu violența de după 22 decembrie.
+- **Locul în lucrare:** Anexa A.12, Figura 26. Privește contextul revoluției, nu violența de după 22 decembrie.
 - **Surse principale:** `PRM-1989-sri-fond-11408-vol9-efective-dss` și `PRM-1989-sri-fond-11408-vol11` (note zilnice ale Direcției a II-a, `UM 0617`, `T0`); pentru context, `OFF-2006` (Raportul Tismăneanu, `T3`, sursă externă).
 
 ---
@@ -26,7 +26,7 @@ Notele zilnice ale `UM 0617` arată că o parte a conducerii primea date false d
 
 ## 2. Surse și date
 
-![Figura 13 — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023)](../figuri/fig14_orbire_cibernetica_hip023.png)
+![Figura 26 — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023)](../figuri/fig14_orbire_cibernetica_hip023.png)
 
 ### A. Producția de energie
 

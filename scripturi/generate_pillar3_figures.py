@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Generează 5 planșe ale lucrării (fundal #FAF9F6, 2160 x 975 px, supraeșantionare Lanczos):
-  - Figura 8  -> fig10_arbore_copiere_hip027.png       (HIP-027, Ipoteza IV)
-  - Figura 9  -> fig11_selectie_biologica_hip022.png   (HIP-022, Ipoteza V)
-  - Figura 10 -> fig12_asincronie_intuneric_hip028.png (HIP-028, Ipoteza IX)
-  - Figura 11 -> fig13_semnatura_balistica_hip029.png  (HIP-029, Ipoteza X)
-  - Figura 13 -> fig14_orbire_cibernetica_hip023.png   (HIP-023, Anexa A.12)
+  - Figura 11 -> fig10_arbore_copiere_hip027.png       (HIP-027, Ipoteza IV)
+  - Figura 12 -> fig11_selectie_biologica_hip022.png   (HIP-022, Ipoteza V)
+  - Figura 16 -> fig12_asincronie_intuneric_hip028.png (HIP-028, Ipoteza IX)
+  - Figura 17 -> fig13_semnatura_balistica_hip029.png  (HIP-029, Ipoteza X)
+  - Figura 26 -> fig14_orbire_cibernetica_hip023.png   (HIP-023, Anexa A.12)
 
 Numărul și legenda figurii sunt tipărite de lucrare sub imagine și nu apar în imagine.
 Toate valorile sunt cele din working-paper/atlas-decembrie-1989-working-paper-v3.md.
@@ -125,7 +125,7 @@ def save_plate(im, name):
 
 
 # ==============================================================================
-# Figura 8 (HIP-027, Ipoteza IV): textele comune dintre documentele oficiale
+# Figura 11 (HIP-027, Ipoteza IV): textele comune dintre documentele oficiale
 # ==============================================================================
 # Limitele capitolelor I–VII în volumul integral din 2019, în unități lexicale (CAP_2019I din analyze_pillar2_pillar3.py)
 CAP_I, CAP_VIII = 921, 42730
@@ -255,7 +255,7 @@ def make_fig8_hip027():
 
 
 # ==============================================================================
-# Figura 9 (HIP-022, Ipoteza V): mențiunile nominale ale actorilor
+# Figura 12 (HIP-022, Ipoteza V): mențiunile nominale ale actorilor
 # ==============================================================================
 def make_fig9_hip022():
     im, d = canvas()
@@ -342,7 +342,7 @@ def make_fig9_hip022():
 
 
 # ==============================================================================
-# Figura 10 (HIP-028, Ipoteza IX): ora primului foc terestru
+# Figura 16 (HIP-028, Ipoteza IX): ora primului foc terestru
 # ==============================================================================
 def make_fig10_hip028():
     im, d = canvas()
@@ -453,7 +453,7 @@ def make_fig10_hip028():
 
 
 # ==============================================================================
-# Figura 11 (HIP-029, Ipoteza X): muniția raportată la numărul morților
+# Figura 17 (HIP-029, Ipoteza X): muniția raportată la numărul morților
 # Imaginea este tipărită mai îngust decât celelalte, deci textul este mai mare.
 # ==============================================================================
 def make_fig11_hip029():
@@ -519,7 +519,7 @@ def make_fig11_hip029():
 
 
 # ==============================================================================
-# Figura 13 (HIP-023, Anexa A.12): producția de energie raportată și cea reală
+# Figura 26 (HIP-023, Anexa A.12): producția de energie raportată și cea reală
 # ==============================================================================
 def make_fig12_hip023():
     im, d = canvas()

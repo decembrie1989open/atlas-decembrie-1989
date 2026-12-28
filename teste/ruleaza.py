@@ -189,8 +189,8 @@ def _():
     return e
 @test('Figurile, linkurile interne și ancorele există')
 def _():
-    d=(R/LP).parent; e=[f'figura {x} lipsește' for x in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',CORP) if not (d/x).exists()]; I=set(re.findall(r'!\[Figura ([MGC]?\d+[A-Z]?)',CORP))
-    e+=[f'Figura {x} este citată, dar nu există' for x in sorted(set(re.findall(r'\bFigura ([MGC]?\d+[A-Z]?)\b',CORP))-I)]
+    d=(R/LP).parent; e=[f'figura {x} lipsește' for x in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',CORP) if not (d/x).exists()]; I=set(re.findall(r'!\[Figura (\d+) ',CORP))
+    e+=[f'Figura {x} este citată, dar nu există' for x in sorted(set(re.findall(r'\bFigura ([A-Z]?\d+[A-Z]?)\b',CORP))-I)]
     H={p.name:p.read_text(encoding='utf8') for p in R.glob('*.html')}; A={f:set(re.findall(r'\bid="([^"]+)"',s)) for f,s in H.items()}
     for f,s in H.items():
         for h in re.findall(r'(?:href|src)="([^"]+)"',s):
@@ -267,7 +267,7 @@ def _():
     return e+[f'CONTRIBUTING.md: opțiunea {o} nu există' for o in re.findall(r'(?m)^ +python3 -B teste/ruleaza\.py(.*)$',g)[0].split() if o not in (__doc__ or '').split()]
 @test('Caruselul cuprinde toate planșele, cu numărul, legenda, imaginea și ipoteza lor')
 def _():
-    F=re.findall(r'src:"(figuri/[^"]+)", cap:"([^"]+)"',(R/'assets/site.js').read_text(encoding='utf8')); h=(R/'index.html').read_text(encoding='utf8'); L={b.split('../')[-1]:a for a,b in re.findall(r'!\[(Figura \d[^\]]+)\]\(([^)]+)\)',T)}
+    F=re.findall(r'src:"(figuri/[^"]+)", cap:"([^"]+)"',(R/'assets/site.js').read_text(encoding='utf8')); h=(R/'index.html').read_text(encoding='utf8'); L={b.split('../')[-1]:a for a,b in re.findall(r'!\[(Figura \d[^\]]+)\]\(([^)]+)\)',T) if '/scheme/' not in b}
     e=[f'{f}: legenda de pe site nu este cea din lucrare' for f,c in F if L.get(f)!=c]+[f'{f} lipsește din lista planșelor' for f in L if f not in dict(F)]
     TI=tinte_ipoteze()
     P=re.findall(r'(?s)<figure class="car-pag".*?</figure>',h); M=re.findall(r'class="car-mini" aria-label="Figura (\w+), ([^"]+)"><img src="figuri/mini/([^"]+)"[^>]*/><span><b>(\w+)</b> ([^<]+)</span>',h)
@@ -301,15 +301,15 @@ def _():
     sys.path.insert(0,str(R/'scripturi')); import genereaza_figuri as G
     try: X={k:G.figura(k) for k in G.FIGURI}
     except ValueError as x: return [f'o figură nu se mai poate compune: {x}']
-    e=[t for _,t in G.probleme()]; A={m[1]:m[2] for m in re.finditer(r'!\[Figura ([MGC]\d) — ([^\]]+)\]\(\.\./figuri/scheme/([mgc]\d)\.png\)',T) if m[1].lower()==m[3]}
-    if list(A)!=list(X): e.append(f'figurile din lucrare sunt {list(A)}')
+    e=[t for _,t in G.probleme()]; A={m[2].upper():m[1] for m in re.finditer(r'!\[Figura (\d+) — [^\]]+\]\(\.\./figuri/scheme/([mgc]\d)\.png\)',T)}
+    if list(A)!=list(X): return e+[f'figurile din lucrare sunt {list(A)}']
     P={'M':'metodologie.html','G':'ghid.html','C':'concluzii.html'}; norma=lambda t:re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',t)).replace('\xa0',' ')
     for k,x in X.items():   # orice cifră din figură se află în capitolul ei; sunt exceptate gradațiile axelor și fragmentele de document, citite direct din fișier
-        cap=re.search(rf'(?ms)^## (\d+)\.(?:(?!^## ).)*?!\[Figura {k} —',T)[1]; C=re.search(rf'(?ms)^## {cap}\. .*?(?=^## )',T)[0]; C=re.sub(r'!\[.*?\]\(.*?\)','',C); t=re.sub(r'OFF-2019, L[\d–]+|Partea [IVX]+, L\d+','',norma(G.fara_gradatii(x)))
+        cap=re.search(rf'(?ms)^## (\d+)\.(?:(?!^## ).)*?!\[Figura {A[k]} —',T)[1]; C=re.search(rf'(?ms)^## {cap}\. .*?(?=^## )',T)[0]; C=re.sub(r'!\[.*?\]\(.*?\)','',C); t=re.sub(r'OFF-2019, L[\d–]+|Partea [IVX]+, L\d+','',norma(G.fara_gradatii(x)))
         lipsa=[n for n in dict.fromkeys(re.findall(r'(?<![\w,.])\d+(?:[.,]\d+)*',t)) if not re.search(rf'(?<![\d,.]){re.escape(n)}(?![\d]|[,.]\d)',C.replace('–',' ').replace('`',''))]
         e+=[f'Figura {k}: {n} nu se află în capitolul {cap}' for n in lipsa]
         h=(R/P[k[0]]).read_text(encoding='utf8'); m=re.findall(rf'(?s)<figure class="fx-fig" id="fig-{k.lower()}">(.*?)</figure>',h)
-        if len(m)!=1 or re.sub(r'\W','',norma(x)) not in re.sub(r'\W','',norma(m[0]).replace('↗','').replace('&#8599;','')): e.append(f'{P[k[0]]}: Figura {k} lipsește sau diferă de cea calculată')
+        if len(m)!=1 or f'<strong>Figura {A[k]}</strong>' not in m[0] or re.sub(r'\W','',norma(x)) not in re.sub(r'\W','',norma(m[0]).replace('↗','').replace('&#8599;','')): e.append(f'{P[k[0]]}: Figura {k} lipsește sau diferă de cea calculată')
         if 'assets/figuri.css' not in h: e.append(f'{P[k[0]]}: lipsesc stilurile figurilor')
         if '<p' in x: e.append(f'Figura {k} conține <p> și ar prelua stilul paginii')
     return e
@@ -392,6 +392,10 @@ def _():
     for f in ('pilon1.html','pilon2.html','pilon3.html'):
         for i,k,r in re.findall(r'(?s)<section id="(hip-\d+)" class="band[^>]*>.*?Capitolul (\d+) .*?<span class="roman">([IVX]+)\.',F[f]): n+=1; e+=[f'{f}: secțiunea {i} este Ipoteza {r}, capitolul {k}'] if TI.get(r)!=f'{f}#{i}' or cap[r]!=k else []
         for i,r in re.findall(r'class="jump-pill" href="#(hip-\d+)"><span class="jp-num">([IVX]+)<',F[f]): n+=1; e+=[f'{f}: butonul {r} duce la {i}'] if TI.get(r)!=f'{f}#{i}' else []
+    # cuprinsul primei pagini, butoanele și secțiunile fiecărei pagini urmează ordinea lucrării
+    O=[('index.html, cuprins',[int(x) for x in re.findall(r'class="tl-code">(?:<!--.*?-->)?(\d+)',l)]) for l in re.findall(r'(?s)<ul class="toc-list">.*?</ul>',F['index.html'])]
+    O+=[(f'{f}, {d}',[R_.index(x) for x in re.findall(x_,F[f])]) for f in ('pilon1.html','pilon2.html','pilon3.html') for d,x_ in (('butoane',r'class="jp-num">([IVX]+)<'),('secțiuni',r'<span class="roman">([IVX]+)\.'))]
+    e+=[f'{f}: ordinea este {x}' for f,x in O if not x or x!=sorted(x)]
     # Anexa A: lista de la început corespunde titlurilor
     A={}; [A.setdefault(r,[]).append(s) for s,x in re.findall(r'(?m)^### (A\.\d+) \(Ipotez(?:a|ele) ([IVX, și]+)\)',CORP) for r in re.findall(r'[IVX]+',x)]; Q={r:re.findall(r'A\.\d+',x) for r,x in re.findall(r'Ipoteza ([IVX]+) – ([A\d., și]+?)(?=[;]|\. A\.17)',CORP)}
     if A!=Q: e.append(f'Anexa A: lista este {Q}, titlurile dau {A}')
@@ -400,6 +404,36 @@ def _():
         k=R_.index(o)+1; f=f'pilon{1 if k<4 else 2 if k<7 else 3}.html'; m=re.search(rf'id="ipoteza-{k}" data-moved="([^"]+)"',F[f]); x=m and (m[1] if '.html' in m[1] else f+m[1])
         if x!=TI.get(r): e.append(f'{f}#ipoteza-{k} duce la {x}; ar trebui {TI.get(r)}')
     return e+([] if n>=60 else [f'numai {n} trimiteri verificate'])
+@test('Figurile formează o singură serie, în ordinea apariției, cu același număr peste tot')
+def _():
+    e=[]; L=[]; c=''
+    for l in T.split('\n'):   # numărul, legenda, fișierul și capitolul sau anexa
+        if m:=re.match(r'## (?:(\d+)\.|Anexa)|### (A\.\d+)',l): c=m[1] or m[2] or ''
+        if m:=re.match(r'!\[(?:Figura (\w+) — )?([^\]]+)\]\((?:\.\./)?([^)]+)\)',l): L.append((m[1],m[2],m[3],c))
+    F={f.split('/')[-1]:n for n,_,f,_ in L}; LOC={n:x for n,_,_,x in L}; LEG={n:x for n,x,_,_ in L}; ord_=[str(i) for i in range(1,len(L)+1)]
+    if [x[0] for x in L]!=ord_: e.append(f'ordinea din lucrare: {[x[0] for x in L]}')
+    b=re.findall(r'(?m)^\| (\d+) \| ([MGC]?\d+[AB]?) \| [^|]+ \| (?:Anexa )?(A?\.?\d+) \|$',ERATA.split('### Corespondența figurilor')[1].split('\n### ')[0]) if '### Corespondența figurilor' in ERATA else []
+    if [x[0] for x in b]!=ord_ or len({x[1] for x in b})!=len(b): e.append(f'Anexa D: corespondența figurilor este {b}')
+    e+=[f'Anexa D: Figura {n} este în {LOC.get(n)}, nu în {x}' for n,_,x in b if LOC.get(n)!=x]
+    # numărul vechi rămâne numai în erată; în rest, lângă un fișier, o legendă, un capitol sau o anexă, el este cel din lucrare
+    S={'lucrarea':CORP,**{str(p.relative_to(R)):p.read_text(encoding='utf8') for g in ('*.html','README.md','ipoteze/*.md','scripturi/*.py','assets/site.js','date/ATRIBUIRE_SI_SURSE.md') for p in R.glob(g)}}; n=0
+    for f,t in S.items():
+        if f=='anexe.html': t=t[:t.index('id="anexa-d"')]+t[t.index('id="resurse"'):]
+        e+=[f'{f}: numerotare veche, „{x}”' for x in re.findall(r'\bFig(?:ura|urile|\.) (?:[MGC]\d|\d+[AB])\b',t)]
+        for x in re.findall(r'\bFig(?:ura|\.) (\d+)\b',t): n+=1; e+=[] if x in LOC else [f'{f}: Figura {x} nu există']
+        P=[(x,y) for x,y in re.findall(r'\bFig(?:ura|\.) (\d+)\s*->\s*(\w+\.png)',t)]+[(x,y) for x,y in re.findall(r'!\[Figura (\d+) — [^\]]+\]\([^)]*?(\w+\.png)\)',t)]+[(x,y) for x,y in re.findall(r'aria-label="(?:Mărește )?Figura (\d+)[^"]*">\s*<img src="[^"]*?(\w+\.png)"',t)]+[(x,y) for y,x in re.findall(r'src:\s*"[^"]*?(\w+\.png)",(?:\s*alt: "[^"]*",)?\s*cap:\s*"(?:<strong>)?Figura (\d+)',t)]
+        for x,y in P: n+=1; e+=[f'{f}: {y} este numită Figura {x}; în lucrare, {F.get(y)}'] if F.get(y)!=x else []
+        for x,y in re.findall(r'Figura (\d+)(?:</strong>)? — ([^<"\]\n]{12,}?)(?=\.?[<"\]\n])',t): n+=1; e+=[f'{f}: legenda Figurii {x} este „{y[:60]}”'] if x in LEG and not LEG[x].replace('`','').startswith(y.rstrip('.').replace('&nbsp;',' ')) else []
+        for y,x in re.findall(r'(?:capitolul|Anexa) (A?\.?\d+), Figura (\d+)',t): n+=1; e+=[f'{f}: Figura {x} este în {LOC.get(x)}, nu în {y}'] if LOC.get(x)!=y else []
+    # „(Fig. N)” din cuprinsul primei pagini și din butoane
+    TI={u:c for c,u in re.findall(r"'(\d+)':'([\w.]+#[\w-]+)'",(R/'scripturi/genereaza_site.py').read_text(encoding='utf8'))}
+    for f in ('index.html','pilon1.html','pilon2.html','pilon3.html'):
+        for u,x in re.findall(r'href="([\w.]*#[\w-]+)"><span class="(?:tl-code|jp-num)">.*?\(Fig\. ([^)]+)\)',S[f]):
+            c=TI.get(u if u[0]!='#' else f+u); N=re.findall(r'\d+',x); n+=1; e+=[f'{f}: {u}, capitolul {c}: Fig. {x}'] if LOC.get(N[0])!=c or any(k not in LOC for k in N) else []
+    # planșele se răsfoiesc în ordinea numerelor
+    for f,x in (('assets/site.js',re.findall(r'cap:"Figura (\d+)',S['assets/site.js'])),('index.html, planșe',re.findall(r'class="car-leg">.*?<strong>Figura (\d+)',S['index.html'])),('index.html, miniaturi',re.findall(r'class="car-mini" aria-label="Figura (\d+)',S['index.html'])),('README.md',re.findall(r'(?m)^!\[Figura (\d+)',S['README.md'])[:2])):
+        if x!=sorted(x,key=int): e.append(f'{f}: ordinea planșelor este {x}')
+    return e+([] if n>=150 else [f'numai {n} trimiteri verificate'])
 @test('Textul introductiv al unei pagini prezintă ipotezele ei')
 def _():
     e=[]; R_='I II III IV V VI VII VIII IX X'.split()

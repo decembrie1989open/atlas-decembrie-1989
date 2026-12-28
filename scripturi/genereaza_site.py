@@ -102,7 +102,7 @@ def randare(B):
         elif b.fel=='citat': b.html='<blockquote class="text-exemplu">'+''.join(f'<p>{linie(x)}</p>' for x in b.src)+'</blockquote>'
         elif b.fel=='tabel': k=b.sect or b.cap; n[b.cap,k]+=1; b.html=tabel(b,re.sub(r'[`*]','',b.sect or fara_hip(next(x.src for x in B if x.cap==b.cap and x.fel=='titlu')))+(f', tabelul {n[b.cap,k]}' if n[b.cap,k]>1 else ''))
         elif b.fel=='lista': b.html='<ul class="finding-list">\n'+'\n'.join(f'<li>{linie(x,tot)}</li>' for x in b.src)+'\n</ul>'
-        elif schema(b): k=schema(b); b.html=f'<figure class="fx-fig" id="fig-{k.lower()}">{figuri.figura(k)}<figcaption><strong>Figura {k}</strong> — {linie(b.src[0].split(" — ",1)[1])}.</figcaption></figure>'
+        elif schema(b): k=schema(b); t=b.src[0].split(" — ",1); b.html=f'<figure class="fx-fig" id="fig-{k.lower()}">{figuri.figura(k)}<figcaption><strong>{t[0]}</strong> — {linie(t[1])}.</figcaption></figure>'
         elif b.fel=='figura': t=b.src[0].split(' — ',1); b.html=f'<p><strong>{linie(t[0])}</strong> — {linie(t[1])}{"" if t[1].endswith(".") else "."}</p>'
         elif re.fullmatch(r'\*[^*].*[^*]\*',b.src) and b.src.count('*')%2==0 and not re.match(r'\*[^*]+\* ?[^*]',b.src): b.html=f'<p class="table-note">{re.sub(chr(92)+"b_([^_<>]+)_"+chr(92)+"b","<em>"+chr(92)+"1</em>",linie(b.src[1:-1]))}</p>'
         else: b.html=f'<p>{linie(b.src,tot)}</p>'
@@ -250,7 +250,7 @@ def pagina(B,nume,s):
         h=h.replace(f'href="{nume}#','href="#'); return m[1]+(h if '\n' not in h and len(h)<400 else '\n'+h+'\n')+m[4]
     return legende(B,MARCAJ.sub(f,s))
 def legende(B,s):
-    """Legendele repetate în scripturile paginilor (lista figurilor mărite, comutatorul 2A–2B)."""
+    """Legendele repetate în scripturile paginilor (lista figurilor mărite, comutatorul celor două planșe din pilon1.html)."""
     for b in B:
         if b.fel=='figura':
             t=b.src[0]; n,c=t.split(' — ',1); s,x=re.subn(rf'(src:"{re.escape(b.src[1])}", cap:")[^"]*',lambda m:m[1]+t,s); s,y=re.subn(rf'(<strong>{n}</strong> — )[^"<]*(?=")',lambda m:m[1]+c+'.',s); b.folosit+=y

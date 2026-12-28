@@ -184,7 +184,7 @@ Schemele experimentelor E1 și E2 existau înaintea acestui studiu și nu sunt p
 
 ## 3. Corpusul și auditul surselor
 
-![Figura 12 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică, codificare pe text mascat și evaluare](../figuri/fig5_metodologie_pipeline.png)
+![Figura 1 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică, codificare pe text mascat și evaluare](../figuri/fig5_metodologie_pipeline.png)
 
 ### Corpusul
 
@@ -295,7 +295,7 @@ O singură pereche din zece, cea reală, produce o diferență de cel puțin 27,
 
 *Rezultatul din lucrare.* Cele 18 garnizoane majore pot fi distribuite între cele 40 de județe în circa 113 miliarde de moduri, prea multe pentru a fi calculate integral. Scriptul extrage la întâmplare 20.000 dintre ele. Diferența reală este 19,28 − 1,18 = 18,10 morți; o singură extragere a produs una cel puțin egală. Prin urmare, `p` = (1 + 1) / (20.000 + 1) = 0,0001; unitatea adăugată reprezintă împărțirea reală, numărată și ea printre cele posibile.
 
-![Figura M1 — Testul prin permutare, pe datele din lucrare: fiecare bară arată câte dintre cele 20.000 de împărțiri la întâmplare ale garnizoanelor au dat diferența respectivă; linia continuă este diferența reală, iar cea întreruptă, aceeași diferență cu semn opus](../figuri/scheme/m1.png)
+![Figura 2 — Testul prin permutare, pe datele din lucrare: fiecare bară arată câte dintre cele 20.000 de împărțiri la întâmplare ale garnizoanelor au dat diferența respectivă; linia continuă este diferența reală, iar cea întreruptă, aceeași diferență cu semn opus](../figuri/scheme/m1.png)
 
 Prin convenție, un rezultat este numit *semnificativ statistic* dacă `p` este mai mic decât 0,05, adică dacă întâmplarea ar produce o diferență la fel de mare în mai puțin de un caz din douăzeci. Testul este *bilateral*: diferențele sunt numărate indiferent de semn. Valoarea `p` nu este probabilitatea ca ipoteza să fie falsă, nu măsoară mărimea diferenței și nu indică o cauză.
 
@@ -414,7 +414,7 @@ Kappa este (0,958 − 0,642) / (1 − 0,642) = 0,884, calculat cu valorile nerot
 
 **Compararea textelor.** Scriptul caută formulările comune unor documente provenite de la instituții diferite. Textele sunt transformate în șiruri de cuvinte, fără majuscule, diacritice și punctuație, iar șirurile sunt comparate în secvențe de câte șapte cuvinte.
 
-![Figura M2 — Compararea textelor: un pasaj comun Raportului Senatului și rechizitoriului din 2019; programul găsește asemănarea, dar nu arată cine a preluat de la cine sau dacă există un izvor comun](../figuri/scheme/m2.png)
+![Figura 3 — Compararea textelor: un pasaj comun Raportului Senatului și rechizitoriului din 2019; programul găsește asemănarea, dar nu arată cine a preluat de la cine sau dacă există un izvor comun](../figuri/scheme/m2.png)
 
 *Exemplu de calcul.* Rechizitoriul din 2019 menționează „misiunea ordonată de ministrul apărării de a ocupa un dispozitiv de blocare în sprijinul forţelor de ordine” (`OFF-2019 L754–755`), iar Raportul Senatului, „misiunea de a ocupa un dispozitiv de blocare în sprijinul forţelor de ordine” (Partea IV, L189). Partea comună are 12 cuvinte și conține 12 − 7 + 1 = 6 secvențe de câte șapte:
 
@@ -457,8 +457,8 @@ Calculul privind ordinea orașelor (Anexa A.9) pornește de la numărul ordinilo
 | `audit_corpus.py` | Caută în surse pasajele citate în fișele de ipoteză și în extrase | Fișele de ipoteză |
 | `audit_citate.py` | Caută în surse textele puse între ghilimele | Lucrarea și site-ul |
 | `extrage_rechizitoriu_2019.py` | Extrage textul rechizitoriului din 2019 din fișierul PDF difuzat de presă | Ipotezele IV și V |
-| `generate_macro_figures.py`, `generate_pillar3_figures.py` | Desenează planșele | Figurile 1–13 |
-| `genereaza_figuri.py` | Compune figurile explicative din date și din rezultatele celorlalte scripturi | Figurile M1–M5, G1–G4 și C1–C3 |
+| `generate_macro_figures.py`, `generate_pillar3_figures.py` | Desenează planșele | Figurile 1, 7–17, 25 și 26 |
+| `genereaza_figuri.py` | Compune figurile explicative din date și din rezultatele celorlalte scripturi | Figurile 2–6 și 18–24 |
 
 Rularea necesită Python 3 și descărcarea repository-ului; comanda pentru primul script este `python3 scripturi/analyze_macro_hypotheses.py`, iar rezultatele sunt afișate ca text. Numai scripturile pentru planșe cer o bibliotecă suplimentară (Pillow). O parte dintre cifre pot fi verificate și fără programare: fișierul `date/dataset_42_judete_1989.csv` se deschide într-un program de calcul tabelar, iar suma morților din județele cu valoarea 1 în coloana `nod_militar_major`, fără București și Ilfov, este 347 dintr-un total de 373, adică 93,0%.
 
@@ -499,7 +499,7 @@ Această cunoaștere poate influența codul fără nicio intenție. Cine știe c
 
 Mascarea nu a fost suficientă. Cititorii de control, tot conversații separate ale modelului, puși să ghicească orașul, au recunoscut 15 dintre cele 16 orașe după succesiunea faptelor. Codificatorii nu cunosc deci ipoteza, codurile anterioare și bilanțul din text, dar pot recunoaște orașul și își pot aminti câți oameni au murit acolo.
 
-![Figura M3 — Separarea rolurilor în codificarea pe text mascat: ce vede și ce nu vede fiecare participant](../figuri/scheme/m3.png)
+![Figura 4 — Separarea rolurilor în codificarea pe text mascat: ce vede și ce nu vede fiecare participant](../figuri/scheme/m3.png)
 
 **Codificatorii.** Codificatorii sunt instanțe separate ale unui model de limbaj (Claude Opus 5.6). O instanță este o conversație nouă, fără acces la textul lucrării și la răspunsurile celorlalte. Instanțele au primit însă automat regulile generale de lucru ale autorului și indexul notelor de proiect, în care nu apar ipotezele testate, codurile sau bilanțurile. Ei nu sunt evaluatori independenți în sensul obișnuit: fiind același model, pot repeta aceleași erori, iar texte despre decembrie 1989 pot face parte din datele lor de antrenare, adică dintre scrierile pe care a fost construit modelul. Codificatorii orașelor indică, de aceea, ce orașe au recunoscut. Protocolul prevedea refacerea calculului fără ele, dar au rămas numai trei orașe pe care nu le recunoscuse niciun codificator și care au un bilanț sigur, prea puține pentru un calcul. Au fost păstrate, de aceea, codurile celor care nu recunoscuseră orașul, ceea ce lasă șase orașe (capitolul 9). Procedura verifică aplicarea constantă a regulii și reduce influența bilanțului cunoscut; nu înlocuiește codificarea de către persoane.
 
@@ -530,7 +530,7 @@ Proporția este mult mai mică decât la testul T1, unde codificatorii recunoscu
 
 S-a verificat și dacă orașul ales are un bilanț apropiat de al celui real. Pentru cele 14 orașe cu fragmente și cu un total sigur al morților, corelația dintre cele două bilanțuri este de 0,859, unde 1 ar însemna aceeași ordine a orașelor (p = 0,0002). Valoarea include însă răspunsurile corecte, la care cele două bilanțuri coincid. Numai cu răspunsurile greșite, ea scade la 0,488 și nu mai este semnificativă (p = 0,0825; calcul adăugat după rezultat). Nu se poate afirma, prin urmare, că modelul deduce amploarea evenimentelor și atunci când nu recunoaște orașul. Întrebat separat, fără niciun fragment, modelul a indicat corect clasa bilanțului în 20 din 32 de răspunsuri, iar în 11 a spus că nu o știe; el cunoaște deci o parte dintre bilanțuri înainte de a citi textul. **Mascarea nu asigură orbirea**, iar procedura este numită *codificare pe text mascat*, nu codificare oarbă.
 
-![Figura M4 — Experimentul E1, cu cele două modele: proporția răspunsurilor în care orașul a fost identificat corect; repetarea cu Gemini este descrisă la sfârșitul secțiunii](../figuri/scheme/m4.png)
+![Figura 5 — Experimentul E1, cu cele două modele: proporția răspunsurilor în care orașul a fost identificat corect; repetarea cu Gemini este descrisă la sfârșitul secțiunii](../figuri/scheme/m4.png)
 
 **Experimentul E2: influența informației asupra codului.** Același fragment este codificat de nouă ori, niciodată de două ori în aceeași conversație. Textul nu se schimbă; diferă numai rândul adăugat înaintea lui:
 
@@ -547,7 +547,7 @@ Dacă un cod se schimbă, cauza nu poate fi textul, care a rămas același. Frag
 
 Rezultatul se exprimă ca diferență medie între coduri, pe scara de la −1 la 1. Protocolul numea efectul *neglijabil* dacă intervalul de 90% al diferenței se afla în întregime între −0,10 și +0,10. Pentru o asemenea întrebare se folosește de obicei intervalul de 90%, nu cel de 95%, deoarece sunt verificate separat două limite, fiecare cu un risc de eroare de 5%. Între bilanțul mic și cel mare, diferența este de 0,012, cu intervalul de la −0,031 la 0,062; între numele fals și cel adevărat, de −0,015, cu intervalul de la −0,036 la 0,000. Ambele sunt neglijabile, ca și efectul localității inexistente (−0,012). Cu numele adevărat, 12,7% dintre coduri diferă de prima codificare, exact cât diferă două codificări fără nicio informație. **Informația despre oraș nu a modificat sistematic codurile.**
 
-![Figura M5 — Experimentul E2, cu cele două modele: diferența medie dintre codurile aceluiași fragment, în funcție de informația adăugată](../figuri/scheme/m5.png)
+![Figura 6 — Experimentul E2, cu cele două modele: diferența medie dintre codurile aceluiași fragment, în funcție de informația adăugată](../figuri/scheme/m5.png)
 
 Rezultatul are patru limite:
 
@@ -710,7 +710,7 @@ Pentru fiecare dintre cele 40 de județe din provincie sunt notate numărul mor�
 
 Testul verifică dacă o asemenea diferență ar putea apărea din întâmplare. Programul amestecă de 20.000 de ori valorile între județe și numără de câte ori obține o diferență cel puțin la fel de mare. Rezultatul este p = 0,0001, respectiv 0,0007 după corecția pentru cele șapte teste. Dacă garnizoanele și decesele nu ar avea nicio legătură, o diferență atât de mare ar apărea deci foarte rar. Aceasta este singura concluzie pe care testul o permite. Asocierea are și excepții: în patru dintre cele 18 județe s-a înregistrat cel mult un deces (capitolul 9).
 
-![Figura 2B — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016); geometria județelor: Runfola et al. 2020](../figuri/fig1_harta_romania_hip016.png)
+![Figura 7 — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016); geometria județelor: Runfola et al. 2020](../figuri/fig1_harta_romania_hip016.png)
 
 ### Patru feluri în care rezultatul poate înșela
 
@@ -754,7 +754,7 @@ Condițiile au fost codificate de două ori. *Comparația pe perechi* aparține 
 
 ### Comparația pe perechi
 
-![Figura 1 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)](../figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png)
+![Figura 8 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)](../figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png)
 
 | Oraș / județ | Cadre de Securitate | `C1` | `C2` | `C3` | `C4` | **Morți după 22 dec.** |
 |---|---:|:---:|:---:|:---:|:---:|---:|
@@ -812,7 +812,7 @@ Metoda nu stabilește dacă lipsa condițiilor a produs violența sau dacă viol
 
 Lipsa legăturilor și alarmele neverificate formează un singur mecanism: fără legături, o alarmă falsă nu putea fi dezmințită înaintea contactului. Modelul distinge două niveluri. Primul cuprinde incidentele inițiale: focuri ai căror autori nu au fost identificați, dar și evenimente minore, precum neoprirea unui autoturism la somație. Al doilea cuprinde amplificarea, adică procesele prin care un incident limitat antrenează unități care nu își cunosc reciproc prezența, nu pot comunica și au fost avertizate asupra unui atac. Testul privește al doilea nivel.
 
-![Figura 3 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)](../figuri/fig2_graf_motor_bistratificat_hip017.png)
+![Figura 9 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)](../figuri/fig2_graf_motor_bistratificat_hip017.png)
 
 Dacă mecanismul a funcționat, alarma trebuie să preceadă focul, legătura să lipsească în momentul contactului, iar același ordin sau aceeași alarmă să rămână fără consecințe acolo unde verificarea era posibilă. Ipoteza ar fi contrazisă de lupte extinse între unități care comunicau normal sau de o cronologie în care amplificarea precede atât alarmele, cât și lipsa legăturilor.
 
@@ -871,7 +871,7 @@ Testul arată că focul este consemnat mai des acolo unde verificarea lipsea, nu
 
 Potrivit Ipotezei II, incidentele grave ar trebui să se producă acolo unde lipsesc comanda comună și verificarea; potrivit Ipotezei III, ele ar trebui să urmeze o succesiune formată din alarmă, sosire neanunțată și foc, în absența legăturii dintre părți. Ipotezele ar fi contrazise de decese concentrate în afara obiectivelor apărate, de o pondere mare a proiectilelor atipice sau de incidente între unități care comunicau.
 
-![Figura 4 — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020)](../figuri/fig9_anatomia_bucurestiului_480_hip020.png)
+![Figura 10 — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020)](../figuri/fig9_anatomia_bucurestiului_480_hip020.png)
 
 ### Datele
 
@@ -939,7 +939,7 @@ Programul caută șiruri identice de șapte cuvinte (capitolul 4). Le unește î
 
 ### Rezultatul
 
-![Figura 8 — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027)](../figuri/fig10_arbore_copiere_hip027.png)
+![Figura 11 — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027)](../figuri/fig10_arbore_copiere_hip027.png)
 
 | Pereche instituțională | Cuvinte comune (`≥ 12` cuv.) | Pasaje | Pondere în textul mai nou | Natura relației |
 |---|---:|---:|---:|---|
@@ -1011,7 +1011,7 @@ Au fost numărate mențiunile a 26 de persoane, alese de autor, cu aceleași reg
 
 ### Rezultatul
 
-![Figura 9 — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitorii și în Raportul Tismăneanu (HIP-022)](../figuri/fig11_selectie_biologica_hip022.png)
+![Figura 12 — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitorii și în Raportul Tismăneanu (HIP-022)](../figuri/fig11_selectie_biologica_hip022.png)
 
 | Indicator (`N = 26` de actori) | Senat `1994` | Extras `2019` | Parchet `2019` | Parchet `2022` |
 |---|---:|---:|---:|---:|
@@ -1065,7 +1065,7 @@ Textul teleconferinței este cunoscut din două publicări foarte apropiate ale 
 
 ### Rezultatul
 
-![Figura 7 — Vocabularul teleconferinței și al cuvântării televizate din 20 decembrie și atestările anterioare ale termenului „terorist” (HIP-003)](../figuri/fig8_audit_nlp_terorist_20dec_v2.png)
+![Figura 13 — Vocabularul teleconferinței și al cuvântării televizate din 20 decembrie și atestările anterioare ale termenului „terorist” (HIP-003)](../figuri/fig8_audit_nlp_terorist_20dec_v2.png)
 
 | Termen | Teleconferința (după-amiaza, `L90–L106`) | Cuvântarea (`19:00`, `L107–L148`) |
 |---|---:|---:|
@@ -1126,7 +1126,7 @@ Lectura a găsit cinci neconcordanțe care privesc bilanțurile, prezentate în 
 | **Rechizitoriu (`2019`, `L2553–2555`)** | `2.988` de răniți | `890 + 2.157 = 3.047`; `890` este numărul celor reținuți, răniții fiind `831` (`L827–828`) | Cifră atribuită eronat |
 | **Rechizitoriu (`2019`, `L3267`, `L4639`)** | `862` de morți după 22 decembrie | același act indică `853` (`L2552`), valoare confirmată de suma pe județe | Două totaluri pentru aceeași categorie |
 
-![Figura 6 — Bilanțurile oficiale, erorile de adunare și soluțiile din cinci anchete examinate de CEDO (HIP-011 + HIP-013)](../figuri/fig7_audit_matematic_si_cedo_v2.png)
+![Figura 14 — Bilanțurile oficiale, erorile de adunare și soluțiile din cinci anchete examinate de CEDO (HIP-011 + HIP-013)](../figuri/fig7_audit_matematic_si_cedo_v2.png)
 
 O listă de erori nu arată însă cât de frecvente sunt ele. Programul oferă termenul de comparație: câte totaluri puteau fi verificate în acest fel și câte dintre ele sunt corecte.
 
@@ -1184,7 +1184,7 @@ O adunare greșită arată că bilanțul nu este sigur, nu care este cifra adev�
 
 Sub denumirea de *pistă sovietică* sunt reunite patru afirmații distincte: o înțelegere sovieto-americană la Malta, o intervenție militară cerută sau pregătită, prezența în țară a unor agenți sub acoperire turistică și legăturile unor membri ai noii conduceri cu serviciile sovietice de informații. Fiecare cere alt tip de probă, iar confirmarea uneia nu le-ar dovedi pe celelalte.
 
-![Figura 5 — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005)](../figuri/fig6_audit_pista_sovietica_v2.png)
+![Figura 15 — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005)](../figuri/fig6_audit_pista_sovietica_v2.png)
 
 ### Datele
 
@@ -1242,7 +1242,7 @@ O declanșare coordonată la nivel național ar presupune debuturi apropiate în
 
 În 12 dintre cele 13 orașe cu debut datat, primul foc este consemnat după apus; excepția este Sibiul. Între debutul de la Sibiu, la 22 decembrie, în jurul orei 12:00 (Partea VI, L49, L96), și cel de la Brăila, la 23 decembrie, ora 17:00 (Partea VII, L166), trec circa 29 de ore. Focul de la Sibiu poate fi atribuit și represiunii; fără el, decalajul dintre București și Brăila depășește 22 de ore. Sursele contrazic deci o declanșare la aceeași oră în toate orașele, nu și o coordonare pe etape sau limitată la câteva localități.
 
-![Figura 10 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)](../figuri/fig12_asincronie_intuneric_hip028.png)
+![Figura 16 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)](../figuri/fig12_asincronie_intuneric_hip028.png)
 
 ### De ce testul a fost retras
 
@@ -1285,7 +1285,7 @@ Ordinea debuturilor nu arată cine a tras și nu exclude o acțiune coordonată 
 
 Dacă focul a fost în mare măsură necontrolat, documentele ar trebui să consemneze un consum disproporționat față de ținte și deficiențe de conducere a focului. Ipoteza ar fi contrazisă dacă majoritatea tragerilor documentate ar fi fost conduse asupra unor ținte confirmate. Existența unui adversar este o chestiune distinctă: o confruntare urbană cu o forță numeroasă ar trebui să fie atestată prin morți, prizonieri și armament capturat.
 
-![Figura 11 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)](../figuri/fig13_semnatura_balistica_hip029.png)
+![Figura 17 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)](../figuri/fig13_semnatura_balistica_hip029.png)
 
 ### Datele
 
@@ -1377,7 +1377,7 @@ Un model este util pentru sarcinile al căror rezultat poate fi verificat fără
 
 Felul verificării depinde de întrebare. Trei tipuri de întrebări cer trei procedee diferite, iar folosirea unuia în locul altuia produce concluzii mai tari decât probele.
 
-![Figura G1 — Alegerea procedeului: trei întrebări, trei feluri de verificare](../figuri/scheme/g1.png)
+![Figura 18 — Alegerea procedeului: trei întrebări, trei feluri de verificare](../figuri/scheme/g1.png)
 
 **Întrebări despre conținutul unui document.** Dacă un termen apare într-o stenogramă sau dacă un total corespunde sumei componentelor se poate stabili prin căutare sau prin adunare, iar oricine repetă operația obține același rezultat. Verificarea este numită, de aceea, deterministă. Studiul a căutat astfel termenul „terorist” în teleconferința din 20 decembrie (capitolul 14) și a refăcut adunările din bilanțurile oficiale (capitolul 15). Rezultatul nu arată de ce a apărut o eroare și nici dacă documentul păstrat este complet.
 
@@ -1395,7 +1395,7 @@ Felul verificării depinde de întrebare. Trei tipuri de întrebări cer trei pr
 
 Cazul ales este verificarea Ipotezei III, prezentată în capitolul 10. După 22 decembrie 1989, unități ale aceleiași tabere au tras de mai multe ori unele asupra altora. Ipoteza susține că aceste incidente au fost favorizate de lipsa unui mijloc prin care militarii să afle cine se apropie. În cele ce urmează, *întâlnire* înseamnă orice contact dintre două forțe de aceeași parte, iar *incident*, o întâlnire în care s-a tras.
 
-![Figura G2 — Cele unsprezece etape ale cazului urmat și rezultatul fiecăreia](../figuri/scheme/g2.png)
+![Figura 19 — Cele unsprezece etape ale cazului urmat și rezultatul fiecăreia](../figuri/scheme/g2.png)
 
 **1. Întrebarea.** O afirmație generală, de exemplu că lipsa comunicațiilor a dus la victime, nu poate fi verificată ca atare, deoarece nu precizează ce s-ar observa în caz contrar. Protocolul folosește, de aceea, o întrebare precisă: atunci când două forțe de aceeași parte se întâlneau, s-a tras mai des dacă nu exista un mijloc de verificare decât dacă exista? Ipoteza ar fi fost contrazisă dacă s-ar fi tras mai des tocmai acolo unde verificarea era posibilă și nu ar fi fost susținută dacă frecvența era aceeași. Aceste două rezultate trebuie scrise dinainte; în protocolul acestui test, ele au lipsit și au fost adăugate ulterior.
 
@@ -1413,7 +1413,7 @@ Cazul ales este verificarea Ipotezei III, prezentată în capitolul 10. După 22
 
 Instituția este Televiziunea Română. Raportul Senatului arată și ce a urmat: sosirea companiei, „nefiind anunţată a determinat riposta cu foc a dispozitivului de apărare” (Partea IV, L809; litera L indică linia din fișierul cu textul Raportului). Trei militari au fost uciși și zece răniți. Codificatorii nu au primit această continuare. Dacă ar fi cunoscut-o, ar fi putut deduce din deznodământ că verificarea lipsea, iar legătura căutată ar fi fost introdusă chiar de ei.
 
-![Figura G3 — Mascarea unui text: aceeași întâmplare în Raportul Senatului și în textul primit de codificatori](../figuri/scheme/g3.png)
+![Figura 20 — Mascarea unui text: aceeași întâmplare în Raportul Senatului și în textul primit de codificatori](../figuri/scheme/g3.png)
 
 **7. Rularea.** Textele au fost codificate de două ori, în sesiuni separate ale aceluiași model, cu aceeași instrucțiune. Niciuna dintre sesiuni nu a primit ipoteza sau codurile celeilalte. Au fost notate modelul, versiunea, instrucțiunea (`date/teste_v4/instructiuni/`) și data, fără de care nu se poate ști cum a fost obținut rezultatul.
 
@@ -1494,7 +1494,7 @@ Instrucțiunea nu menționează ce speră cercetătorul să găsească, pentru a
 
 ### Trei greșeli din care provin regulile
 
-![Figura G4 — Trei greșeli ale studiului: ce părea corect, ce s-a constatat și regula care a rezultat](../figuri/scheme/g4.png)
+![Figura 21 — Trei greșeli ale studiului: ce părea corect, ce s-a constatat și regula care a rezultat](../figuri/scheme/g4.png)
 
 **Un calcul corect, aplicat unor date nepotrivite.** Versiunile anterioare susțineau că focul a început noaptea mai des decât din întâmplare. Testul folosit presupune cazuri independente, adică orașe în care evenimentele nu se influențează între ele. Or, orașele primiseră aceleași emisiuni de televiziune și puteau reacționa la aceeași știre. În plus, sursele nu înțeleg același lucru prin ora de început. Rezultatul a fost retras (capitolul 17). Înaintea unui calcul trebuie verificat dacă datele îndeplinesc condițiile lui, iar această verificare îi revine cercetătorului.
 
@@ -1546,13 +1546,13 @@ Regulile provin dintr-un singur corpus, în limba română, despre un singur eve
 
 **Ce nu s-a putut verifica.** Cine a tras primul, cine a dat un ordin și ce știa la acel moment nu se pot deduce din regularități. Pentru aceste întrebări, calculul poate cel mult să arate ce document lipsește. Secțiunile următoare aplică distincția la cele zece ipoteze.
 
-![Figura C1 — Ce se poate stabili prin calcul, ce se poate arăta numai ca asociere și ce document lipsește pentru rest](../figuri/scheme/c1.png)
+![Figura 22 — Ce se poate stabili prin calcul, ce se poate arăta numai ca asociere și ce document lipsește pentru rest](../figuri/scheme/c1.png)
 
 ### Rezultatele auditului și limitele capitolelor 8–11
 
 Cele zece ipoteze nu au același grad de certitudine. Cele care privesc textele (IV, V și VII) pot fi verificate direct, prin lectură, recalculare și comparație, și sunt cel mai solid întemeiate; Ipoteza VI rămâne condiționată de un document neconsultat. Cele care explică violența depind de fapte cunoscute numai prin aceste texte, iar rezultatele capitolelor 12, 13, 17 și 18 limitează concluziile capitolelor 8–11.
 
-![Figura C2 — Cele zece ipoteze, după tipul probei principale și după verdict](../figuri/scheme/c2.png)
+![Figura 23 — Cele zece ipoteze, după tipul probei principale și după verdict](../figuri/scheme/c2.png)
 
 Pentru Ipoteza I, limitarea este redusă. Bilanțul pe județe provine dintr-un singur document, fără o bază nominală publică, iar pentru Sibiu cifrele din 2022 nu concordă cu cele din 2019. Asocierea cu garnizoanele se menține însă și fără acest județ (90,9% dintre morți), iar erorile constatate nu ar putea-o produce decât dacă ar fi distribuite sistematic după prezența garnizoanelor.
 
@@ -1574,7 +1574,7 @@ Modelul explicativ are trei limite principale. Asocierea este stabilită la nive
 
 Ipotezele VIII, IX și X reduc numărul explicațiilor plauzibile, fără să permită alegerea uneia singure. Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică, iar cronologia contrazice o declanșare la aceeași oră în toate orașele. O forță adversă numeroasă este puțin plauzibilă, deoarece documentele nu confirmă morți, prizonieri și armament capturat în proporții corespunzătoare și nu există suspecți cu participare dovedită. Rămân compatibile cu datele trei explicații: panica neprovocată, provocarea din partea unui număr redus de trăgători, indiferent de apartenența lor, amplificată de ripostă, și alarmarea deliberată de către persoane care îi cunoșteau falsitatea. Toate trei implică victime în garnizoane, foc între unități proprii și un consum foarte mare de muniție; ele pot coexista, în combinații diferite de la un oraș la altul.
 
-![Figura C3 — Explicațiile slăbite de date și cele trei care rămân compatibile cu ele](../figuri/scheme/c3.png)
+![Figura 24 — Explicațiile slăbite de date și cele trei care rămân compatibile cu ele](../figuri/scheme/c3.png)
 
 Rechizitoriul din 2022 consolidează descrierea mecanismului comun, dar nu justifică alegerea uneia dintre aceste explicații. Acuzarea întemeiază intenția pe două categorii de argumente. Prima este indirectă: amploarea consecințelor, beneficiile politice și excluderea altor autori. A doua privește ceea ce știau inculpații și este singura care ar putea decide între panică și diversiune: Ion Iliescu, că Securitatea se alăturase Revoluției și că în Piața Palatului nu existau victime (`OFF-2022, p. 83–84`); Gelu Voican Voiculescu, că atacatorii descriși nu existau (p. 105); generalul Iosif Rus, că misiunile aeriene nu aveau temei, fapt raportat de subordonați „după fiecare misiune” (p. 122).
 
@@ -1695,7 +1695,7 @@ Asocierea se menține în toate cele cinci variante de robustețe, inclusiv dup�
 
 **Continuitatea cu represiunea din 16–21 decembrie.** O explicație concurentă ar fi că violența de după 22 decembrie continuă represiunea anterioară. Această explicație se testează prin compararea Fazei 1 (16–21 decembrie), în care violența era exercitată de un stat a cărui conducere se afla încă în funcție, cu Faza 2 (22–27 decembrie). *Decuplarea fazelor* desemnează măsura în care distribuțiile teritoriale ale celor două faze diferă și are două componente: amploarea, adică numărul morților dintr-un județ, și ordinea, adică poziția județului față de celelalte.
 
-![Figura 2A — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018)](../figuri/fig3_doua_revolutii_decuplate_hip018.png)
+![Figura 25 — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018)](../figuri/fig3_doua_revolutii_decuplate_hip018.png)
 
 Decuplarea este netă în privința amplorii și numai parțială în privința ordinii. Corelația liniară, sensibilă la amploare, este slabă (r = 0,141, p = 0,11), pe când cea de rang este moderată și semnificativă (**ρ = 0,443, p = 0,0043**). Numărul morților scade în Timiș de la 75 la 19, iar la Cluj-Napoca de la 26 la zero; Brașovul, Brăila și Buzăul, fără decese în Faza 1, înregistrează 68, 35 și, respectiv, 26 de morți în Faza 2. Între cele 18 județe cu garnizoane majore, corelația de rang coboară la 0,194 și nu mai este semnificativă (p = 0,44): continuitatea observată pe ansamblu provine în mare măsură din prezența acelorași garnizoane, deoarece cinci dintre cele șase județe cu morți în Faza 1 (Caraș-Severin, Cluj, Mureș, Sibiu și Timiș) aparțin acestui grup. Excepția este județul Alba, unde au fost ucise, la Cugir, două cadre de miliție (Partea VII, L10–14): Faza 1 nu cuprinde numai victime ale represiunii.
 
@@ -2072,7 +2072,7 @@ Obiectele examinate în 1991 au fost predate la peste un an după fapte. O confu
 
 Cazul nu contribuie la explicația violenței de după 22 decembrie și nu face obiectul unei ipoteze. El ilustrează regula formulată în capitolul 12 printr-o situație diferită: acolo, acordul dintre documentele oficiale provine din preluarea aceluiași text; aici, raportul scris și cifrele de pe terminalele Guvernului concordă deoarece, potrivit unei note a Securității, au fost corelate deliberat. În ambele situații, concordanța a două surse oficiale nu constituie o confirmare.
 
-![Figura 13 — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023)](../figuri/fig14_orbire_cibernetica_hip023.png)
+![Figura 26 — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023)](../figuri/fig14_orbire_cibernetica_hip023.png)
 
 Nota Securității economice (`UM 0617`) descrie modul în care valorile raportate erau apropiate de plan. Termocentralele pe cărbune produceau sub programul stabilit prin decret, iar conducerea ministerului a dispus, „fără nici o aprobare”, folosirea hidrocentralelor peste prevederi. În ultima săptămână „s-a recurs chiar la modificarea artificială a cifrelor afişate continuu pe ecranele terminalelor video instalate în unele cabinete ale membrilor din conducerea Guvernului, astfel încît acestea să concorde cu cele prezentate în scris” (Vol. 9, L2735–2757). Terminalele, care puteau servi la verificarea raportului scris, îl confirmau astfel fără să mai fie independente.
 
@@ -2469,6 +2469,39 @@ Lista cuprinde izvoarele și lucrările citate sau incluse în corpus. Codul din
 | IX | IX | Cronologia primelor focuri | `HIP-028` | 17 |
 | X | X | Consumul de muniție | `HIP-029` | 18 |
 
+### Corespondența figurilor
+
+În versiunile 4.0–4.2, planșele își păstraseră numerele de dinaintea rearanjării capitolelor, iar figurile explicative, adăugate în v4.2, formau trei serii separate (M, G și C). În versiunea 4.3, toate figurile formează o singură serie, în ordinea apariției. În versiunile 3.3–3.7, numerele 12 și 13 erau inversate. Numele fișierelor din directorul `figuri/` nu se schimbă, iar în tabelele de erată numerele figurilor sunt cele vechi.
+
+| Figura din v4.3 | Figura din v3.8–v4.2 | Obiectul | Capitolul |
+|---|---|---|---|
+| 1 | 12 | Etapele de lucru | 3 |
+| 2 | M1 | Testul prin permutare | 4 |
+| 3 | M2 | Compararea textelor | 4 |
+| 4 | M3 | Separarea rolurilor în codificarea pe text mascat | 5 |
+| 5 | M4 | Experimentul E1: recunoașterea orașelor | 5 |
+| 6 | M5 | Experimentul E2: influența informației adăugate | 5 |
+| 7 | 2B | Morții de după 22 decembrie pe județe și efectivele Securității | 8 |
+| 8 | 1 | Trei perechi de orașe și condițiile C1–C4 | 9 |
+| 9 | 3 | Modelul propus: comunicații, alarme și incidente | 10 |
+| 10 | 4 | București și Ilfov | 11 |
+| 11 | 8 | Textele comune ale documentelor oficiale | 12 |
+| 12 | 9 | Mențiunile actorilor-cheie | 13 |
+| 13 | 7 | Vocabularul teleconferinței și al cuvântării din 20 decembrie | 14 |
+| 14 | 6 | Bilanțurile oficiale și anchetele examinate de CEDO | 15 |
+| 15 | 5 | Pista sovietică: patru verificări | 16 |
+| 16 | 10 | Ora primului foc terestru | 17 |
+| 17 | 11 | Muniția raportată la numărul morților | 18 |
+| 18 | G1 | Alegerea procedeului | 19 |
+| 19 | G2 | Cele unsprezece etape ale cazului urmat | 19 |
+| 20 | G3 | Mascarea unui text | 19 |
+| 21 | G4 | Trei greșeli ale studiului | 19 |
+| 22 | C1 | Ce se poate stabili prin calcul | 20 |
+| 23 | C2 | Cele zece ipoteze, după probă și verdict | 20 |
+| 24 | C3 | Explicațiile slăbite și cele compatibile cu datele | 20 |
+| 25 | 2A | Morții din Faza 1 și din Faza 2 | Anexa A.2 |
+| 26 | 13 | Producția de energie raportată și cea reală | Anexa A.12 |
+
 ### Modificările din versiunile 3.3–4.3
 
 Versiunea 3.3 readuce, după reverificarea în surse, dovezi valide eliminate în v3.2, este reorganizată în jurul a unsprezece ipoteze, introduce în corpus rechizitoriul din 29 iulie 2022 și recodifică după surse condițiile C1–C4 (Anexa A.1).
@@ -2481,7 +2514,7 @@ Versiunea 4.1 nu modifică setul de date județean, testele principale și verdi
 
 Versiunea 4.2 nu modifică datele, testele și verdictele. Ea adaugă douăsprezece figuri explicative în capitolele 4, 5, 19 și 20 și pe paginile corespunzătoare ale site-ului; cifrele lor sunt calculate sau citite din date, din rezultatele scripturilor și din lucrare, iar un test verifică dacă ele corespund textului. Planșele de pe prima pagină a site-ului sunt grupate într-un carusel. Numărul textelor între ghilimele controlate automat crește cu două, la 605, deoarece caruselul repetă de două ori un termen citat.
 
-Versiunea 4.3 nu modifică datele, testele și tăria verdictelor. Ea reformulează verdictele astfel încât să privească documentele și datele, nu evenimentele, rescrie capitolele 7–18 în jurul procedeului pe care îl demonstrează, mută în Anexa A detaliile testelor și ale documentelor, trece fosta Ipoteză V.b printre elementele de context, deoarece este o constatare a CEDO, nu un rezultat al calculului, și publică fragmentele mascate folosite în experimentele E1–E4. Ipotezele sunt renumerotate în ordinea capitolelor. Enunțurile Ipotezelor II și III, testate după un protocol scris înainte, rămân neschimbate. Pentru capitolele 12–14, comparația textelor, numărarea mențiunilor și căutarea termenului au fost repetate cu alte praguri, alte liste și alte forme, după o regulă scrisă înaintea calculului (`date/protocol_controale_text.md`); verdictele se mențin. Pentru capitolele 9, 10, 11, 15 și 17, controalele arată la câte schimbări rezistă rezultatele (`date/protocol_controale_statistice.md`). La Ipoteza III, ajung 16 întâlniri nemenționate de surse pentru ca asocierea să nu mai fie semnificativă, limită scrisă acum în capitol. La Ipoteza VII au fost găsite trei neconcordanțe noi (Anexa A.7). Pentru capitolele 16 și 18, controalele măsoară cât valorează o absență (`date/protocol_controale_documentare.md`): singura mențiune a României în stenograma de la Malta arată puțin, deoarece și ceilalți aliați ai Uniunii Sovietice apar rar. Ultimul tabel redă formele vechi și cele noi; ele nu sunt numărate printre corecturi.
+Versiunea 4.3 nu modifică datele, testele și tăria verdictelor. Ea reformulează verdictele astfel încât să privească documentele și datele, nu evenimentele, rescrie capitolele 7–18 în jurul procedeului pe care îl demonstrează, mută în Anexa A detaliile testelor și ale documentelor, trece fosta Ipoteză V.b printre elementele de context, deoarece este o constatare a CEDO, nu un rezultat al calculului, și publică fragmentele mascate folosite în experimentele E1–E4. Ipotezele sunt renumerotate în ordinea capitolelor, iar figurile, în ordinea apariției. Enunțurile Ipotezelor II și III, testate după un protocol scris înainte, rămân neschimbate. Pentru capitolele 12–14, comparația textelor, numărarea mențiunilor și căutarea termenului au fost repetate cu alte praguri, alte liste și alte forme, după o regulă scrisă înaintea calculului (`date/protocol_controale_text.md`); verdictele se mențin. Pentru capitolele 9, 10, 11, 15 și 17, controalele arată la câte schimbări rezistă rezultatele (`date/protocol_controale_statistice.md`). La Ipoteza III, ajung 16 întâlniri nemenționate de surse pentru ca asocierea să nu mai fie semnificativă, limită scrisă acum în capitol. La Ipoteza VII au fost găsite trei neconcordanțe noi (Anexa A.7). Pentru capitolele 16 și 18, controalele măsoară cât valorează o absență (`date/protocol_controale_documentare.md`): singura mențiune a României în stenograma de la Malta arată puțin, deoarece și ceilalți aliați ai Uniunii Sovietice apar rar. Ultimul tabel redă formele vechi și cele noi; ele nu sunt numărate printre corecturi.
 
 Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile corectate în v3.3, prezente în versiunile publicate anterior (v3.2, v3.1 sau ambele), al treilea, corecturile din v3.4, ale unor erori prezente în v3.3 și, în parte, în versiunile anterioare, al patrulea, corecturile din v3.6, privind descrierea a două surse, al cincilea, o corectură din v3.7, al șaselea, cele 69 de corecturi din v3.8, rezultate din verificarea integrală a lucrării și din documentele identificate ulterior, al șaptelea, două corecturi din v3.8.1, privind un grafic de pe site și subtitlul PDF-ului, al optulea, cele 25 de corecturi din v4.0, al nouălea, trei corecturi din v4.1, al zecelea, două corecturi din v4.2, privind aspectul site-ului, iar al unsprezecelea, două corecturi din v4.3, privind descrierea procedeului de codificare. În rest, sunt înregistrate numai afirmațiile publicate anterior și corectate, nu și completările. Până la v3.7, setul de date județean nu s-a modificat, iar dintre testele pe județe s-a corectat numai valoarea privind recodificarea Sibiului; v3.8 corectează morții din Faza 1 în trei județe și testul care depinde de ei.
 
@@ -2748,3 +2781,4 @@ Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile
 | Capitolul 3: dintre tabelele cu date este descris numai cel pe județe; celelalte apar numai în dicționar | Secțiune nouă, cu toate cele 29 de tabele, originea și folosirea lor |
 | Capitolul 1: studiul urmărea o explicație a diferențelor dintre bilanțurile unor orașe comparabile | Studiul verifică dacă datele și documentele permit această comparație și ce se poate deduce din ea |
 | Numerele ipotezelor nu urmau ordinea capitolelor: capitolul 8 prezenta Ipoteza II, iar capitolul 9, Ipoteza I | Ipotezele sunt numerotate în ordinea capitolelor; corespondența se află la începutul anexei |
+| Numerele figurilor nu urmau ordinea apariției: Figura 12 era prima, urmată de M1–M5 și de 2B | Figurile formează o singură serie, de la 1 la 26, în ordinea apariției; corespondența se află la începutul anexei |

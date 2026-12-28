@@ -5,7 +5,7 @@ statut: activă
 versiune: "v3.8"
 ipoteza: "Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate."
 verdict: "Mecanism plauzibil, descris de documente. În cele 42 de întâlniri dintre forțe proprii pentru care textul permite o concluzie, focul este consemnat în 17 din 21 de cazuri când verificarea nu era posibilă și în 4 din 21 când era. Frecvența reală nu este cunoscută, iar originea semnalelor radar rămâne nestabilită."
-incadrare: "capitolul 10, Figura 3, împreună cu HIP-007; Anexele A.3 și A.16"
+incadrare: "capitolul 10, Figura 9, împreună cu HIP-007; Anexele A.3 și A.16"
 nivel_evidenta: "mecanism plauzibil; dovezi documentare, fără test statistic"
 tip_corelatie: "cunoscut (foc între unități proprii); noutatea rolului atribuit comunicațiilor nu a fost verificată"
 data_formulare: "2026-12-21"
@@ -21,7 +21,7 @@ ipoteze_conexe: [HIP-007, HIP-016, HIP-018, HIP-019, HIP-027]
 
 # HIP-017 — Comunicații întrerupte, alarme și incidente locale după `22 decembrie 1989`
 
-**Locul în lucrare (v4.3):** Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate; capitolul 10, Figura 3, împreună cu HIP-007; Anexele A.3 și A.16.
+**Locul în lucrare (v4.3):** Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate; capitolul 10, Figura 9, împreună cu HIP-007; Anexele A.3 și A.16.
 
 **Verdict:** Mecanism plauzibil, descris de documente. În cele 42 de întâlniri dintre forțe proprii pentru care textul permite o concluzie, focul este consemnat în 17 din 21 de cazuri când verificarea nu era posibilă și în 4 din 21 când era. Frecvența reală nu este cunoscută, iar originea semnalelor radar rămâne nestabilită.
 
@@ -41,7 +41,7 @@ Modelul este o interpretare. Ordinea cauzală nu a fost testată, iar o parte di
 
 ## 2. Surse și date
 
-![Figura 3 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)](../figuri/fig2_graf_motor_bistratificat_hip017.png)
+![Figura 9 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)](../figuri/fig2_graf_motor_bistratificat_hip017.png)
 
 ### A. Întreruperea comunicațiilor
 - **Raportul Senatului despre decizie și despre Arad:** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L133–L134]`

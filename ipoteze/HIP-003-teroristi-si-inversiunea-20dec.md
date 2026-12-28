@@ -5,7 +5,7 @@ data_formulare: 2026-12-20
 versiune: v3.8
 ipoteza: "Ipoteza VI. Termenul „terorist”, atribuit de rechizitorii teleconferinței din 20 decembrie, nu apare în stenograma publicată."
 verdict: "Susținută pe textul disponibil, o stenogramă refăcută la 4 ianuarie 1990, și condiționată de colaționarea cu vol. XII – Documente, p. 2–17, invocat de acuzare."
-incadrare: "capitolul 14, Figura 7; Anexa A.8"
+incadrare: "capitolul 14, Figura 13; Anexa A.8"
 statut_constatare: "verificare directă în text, sub rezerva colaționării cu stenograma originală"
 statut_noutate: "posibil nou (de verificat)"
 surse_implicate:

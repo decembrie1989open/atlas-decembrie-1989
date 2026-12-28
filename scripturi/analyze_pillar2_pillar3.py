@@ -688,7 +688,7 @@ def run_2019_integral(docs38):
             print(f"    Sinteza, {n:26s}: {sum(i in in_22 for i in range(s, e))} din {e - s} cuvinte reluate"
                   + (f" (p. {', '.join(f'{k}: {v}' for k, v in sorted(pe_pagina.items()))})" if pe_pagina else ""))
 
-    # 10d. Clasificarea manuală și pozițiile pentru Figura 8
+    # 10d. Clasificarea manuală și pozițiile pentru Figura 11
     lsen = {sid: token_lines(sid) for sid in {x[2] for x in sr}}
     calc = []
     for s, e, et in fr:
@@ -722,7 +722,7 @@ def run_2019_integral(docs38):
 # --- 11. Textul din 2022 -------------------------------------------------------------------------------------------------------
 
 def ponderi_text_comun(docs38, sr_spans19, lin19):
-    """Cât din fiecare text-țintă ocupă pasajele comune: cuvinte distincte / lungimea textului (Figura 8)."""
+    """Cât din fiecare text-țintă ocupă pasajele comune: cuvinte distincte / lungimea textului (Figura 11)."""
     print("  Ponderea textului comun în textul-țintă (cuvinte distincte, fără dublă numărare):")
     ac = acoperite(sr_spans19)
     print(f"    Senat -> extrasul din 2019: {len(ac)} din {len(lin19)} ({100 * len(ac) / len(lin19):.2f}%)")

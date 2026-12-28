@@ -6,7 +6,7 @@ Fișierele CSV din acest director conțin date construite de autorul studiului (
 - `dataset_bucuresti_dispozitiv_1989.csv` (studiul de caz București, `HIP-020`): 30 de obiective militare și alte locuri din garnizoană, în București și Ilfov, după rechizitoriu (`OFF-2019 L2766–2840`); gruparea pe zone aparține autorului;
 - `clasificare_pasaje_senat_rechizitoriu.csv`: cele 91 de fragmente din rechizitoriu comune cu Raportul Senatului, clasificate după natura textului (Ipoteza IV, `HIP-027`; vezi punctul 7);
 - `clasificare_pasaje_senat_rechizitoriu_2022.csv`: cele 109 fragmente din rechizitoriul din 2022 comune cu Raportul Senatului, cu aceeași clasificare;
-- `pozitii_text_comun.csv`: poziția fiecărui pasaj comun în Raportul Senatului și în cele două rechizitorii, din care este desenată Figura 8;
+- `pozitii_text_comun.csv`: poziția fiecărui pasaj comun în Raportul Senatului și în cele două rechizitorii, din care este desenată Figura 11;
 - `clasificare_pasaje_senat_rechizitoriu_2019_integral.csv`: cele 178 de fragmente din volumul I integral al rechizitoriului din 2019 (`OFF-2019-I`) comune cu Raportul Senatului, cu pagina PDF-ului, aceeași clasificare și numărul de cuvinte păstrate în 2022;
 - `pozitii_text_comun_2019_integral.csv`: poziția pasajelor comune în volumul integral;
 - `mentiuni_actori_rapoarte.csv`: mențiunile celor 26 de actori în Raportul Senatului și în cele două rechizitorii (Ipoteza V, `HIP-022`);

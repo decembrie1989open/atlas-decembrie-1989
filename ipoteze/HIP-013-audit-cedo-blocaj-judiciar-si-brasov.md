@@ -4,7 +4,7 @@ titlu: "Anchetele despre Decembrie 1989 în șase hotărâri CEDO (2009–2016)"
 data_formulare: 2026-12-20
 versiune: v3.8
 rol: "Context al Ipotezei VII. Constatările aparțin CEDO, nu sunt un rezultat al studiului și nu primesc un verdict."
-incadrare: "capitolul 15, Figura 6, împreună cu HIP-011; Anexa A.13"
+incadrare: "capitolul 15, Figura 14, împreună cu HIP-011; Anexa A.13"
 statut_constatare: "verificare documentară directă"
 statut_noutate: "cunoscut, inclusiv din hotărârile CEDO"
 surse_implicate:

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Figurile explicative M1–M5 (metoda), G1–G4 (ghidul) și C1–C3 (concluziile), dintr-o singură definiție.
+"""Figurile explicative ale metodei (m1–m5), ghidului (g1–g4) și concluziilor (c1–c3), dintr-o singură definiție.
+
+Codurile m1–c3 numesc fișierele și adresele de pe site și nu se schimbă; numărul tipărit este cel din legenda lucrării.
 
   python3 -B scripturi/genereaza_figuri.py            scrie imaginile din figuri/scheme/ (pentru textul Markdown) și miniaturile din figuri/mini/
   python3 -B scripturi/genereaza_figuri.py --proba    nu scrie nimic; eșuează dacă o imagine nu mai corespunde figurii sau datelor

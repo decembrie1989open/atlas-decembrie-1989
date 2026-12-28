@@ -5,7 +5,7 @@ statut: activă
 versiune: "v3.8"
 ipoteza: "Ipoteza I. În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene."
 verdict: "Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu arată cauza."
-incadrare: "capitolul 8, Figura 2B, împreună cu HIP-018; Anexa A.2"
+incadrare: "capitolul 8, Figura 7, împreună cu HIP-018; Anexa A.2"
 nivel_evidenta: "asociere statistică robustă pentru garnizoanele majore; exploratoriu sau nesemnificativ pentru celelalte variabile"
 tip_corelatie: "cuantificat aici"
 data_formulare: "2026-12-21"
@@ -20,7 +20,7 @@ ipoteze_conexe: [HIP-005, HIP-010, HIP-017, HIP-018, HIP-019, HIP-024]
 
 # HIP-016 — Garnizoanele majore, cadrele de Securitate și frontiera cu URSS (test pe 40 de județe)
 
-**Locul în lucrare (v4.3):** Ipoteza I. În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene; capitolul 8, Figura 2B, împreună cu HIP-018; Anexa A.2.
+**Locul în lucrare (v4.3):** Ipoteza I. În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene; capitolul 8, Figura 7, împreună cu HIP-018; Anexa A.2.
 
 **Verdict:** Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu arată cauza.
 
@@ -46,7 +46,7 @@ ipoteze_conexe: [HIP-005, HIP-010, HIP-017, HIP-018, HIP-019, HIP-024]
   > *"După data de 22 decembrie 1989, au decedat 853 de persoane. [...] Din total, 2157 au fost rănite după data de 22 decembrie 1989. Situaţia pe judeţele ţării, ulterior datei de 22 decembrie 1989, se prezintă astfel: jud. Alba – 11 decedaţi, 22 răniţi; jud. Arad – 19 decedaţi, 35 răniţi [...] jud. Brăila – 35 decedaţi, 81 răniţi; jud. Braşov – 68 decedaţi, 147 răniţi; Bucureşti – 409 decedaţi, 1079 răniţi; jud. Buzău – 26 decedaţi, 57 răniţi [...] jud. Galaţi – 2 decedaţi, 2 răniţi [...] jud. Iaşi – 1 decedat, 1 rănit; Ilfov – 71 decedaţi, 102 răniţi [...] jud. Prahova - 1 rănit; jud. Sibiu – 86 decedaţi, 241 răniţi; jud. Timiş – 19 decedaţi, 79 răniţi"*
 - **Efectivele DSS:** `5.438` de cadre în cele `41` de structuri teritoriale (`Vol. 9`, p. 4) și `16` cadre decedate, niciunul în Moldova (`Vol. 9`, p. 5). Tabelele au fost verificate vizual pe imaginile scanate. Prelucrarea se află în [analyze_macro_hypotheses.py](../scripturi/analyze_macro_hypotheses.py).
 
-![Figura 2B — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016)](../figuri/fig1_harta_romania_hip016.png)
+![Figura 7 — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016)](../figuri/fig1_harta_romania_hip016.png)
 
 ### B. Comparația pe grupuri de județe (`N = 40`)
 

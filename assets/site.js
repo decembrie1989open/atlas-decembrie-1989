@@ -1,19 +1,19 @@
 /* Funcții comune și lightbox pentru cele 14 planșe — Atlas Decembrie 1989 (Working Paper v3.8) */
 const FIGURES = [
-  {src:"figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png", cap:"Figura 1 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)"},
-  {src:"figuri/fig3_doua_revolutii_decuplate_hip018.png", cap:"Figura 2A — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018)"},
-  {src:"figuri/fig1_harta_romania_hip016.png", cap:"Figura 2B — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016); geometria județelor: Runfola et al. 2020"},
-  {src:"figuri/fig2_graf_motor_bistratificat_hip017.png", cap:"Figura 3 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)"},
-  {src:"figuri/fig9_anatomia_bucurestiului_480_hip020.png", cap:"Figura 4 — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020)"},
-  {src:"figuri/fig6_audit_pista_sovietica_v2.png", cap:"Figura 5 — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005)"},
-  {src:"figuri/fig7_audit_matematic_si_cedo_v2.png", cap:"Figura 6 — Bilanțurile oficiale, erorile de adunare și soluțiile din cinci anchete examinate de CEDO (HIP-011 + HIP-013)"},
-  {src:"figuri/fig8_audit_nlp_terorist_20dec_v2.png", cap:"Figura 7 — Vocabularul teleconferinței și al cuvântării televizate din 20 decembrie și atestările anterioare ale termenului „terorist” (HIP-003)"},
-  {src:"figuri/fig10_arbore_copiere_hip027.png", cap:"Figura 8 — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027)"},
-  {src:"figuri/fig11_selectie_biologica_hip022.png", cap:"Figura 9 — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitorii și în Raportul Tismăneanu (HIP-022)"},
-  {src:"figuri/fig12_asincronie_intuneric_hip028.png", cap:"Figura 10 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)"},
-  {src:"figuri/fig13_semnatura_balistica_hip029.png", cap:"Figura 11 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)"},
-  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 12 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică, codificare pe text mascat și evaluare"},
-  {src:"figuri/fig14_orbire_cibernetica_hip023.png", cap:"Figura 13 — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023)"}
+  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 1 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică, codificare pe text mascat și evaluare"},
+  {src:"figuri/fig1_harta_romania_hip016.png", cap:"Figura 7 — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016); geometria județelor: Runfola et al. 2020"},
+  {src:"figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png", cap:"Figura 8 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)"},
+  {src:"figuri/fig2_graf_motor_bistratificat_hip017.png", cap:"Figura 9 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)"},
+  {src:"figuri/fig9_anatomia_bucurestiului_480_hip020.png", cap:"Figura 10 — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020)"},
+  {src:"figuri/fig10_arbore_copiere_hip027.png", cap:"Figura 11 — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027)"},
+  {src:"figuri/fig11_selectie_biologica_hip022.png", cap:"Figura 12 — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitorii și în Raportul Tismăneanu (HIP-022)"},
+  {src:"figuri/fig8_audit_nlp_terorist_20dec_v2.png", cap:"Figura 13 — Vocabularul teleconferinței și al cuvântării televizate din 20 decembrie și atestările anterioare ale termenului „terorist” (HIP-003)"},
+  {src:"figuri/fig7_audit_matematic_si_cedo_v2.png", cap:"Figura 14 — Bilanțurile oficiale, erorile de adunare și soluțiile din cinci anchete examinate de CEDO (HIP-011 + HIP-013)"},
+  {src:"figuri/fig6_audit_pista_sovietica_v2.png", cap:"Figura 15 — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005)"},
+  {src:"figuri/fig12_asincronie_intuneric_hip028.png", cap:"Figura 16 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)"},
+  {src:"figuri/fig13_semnatura_balistica_hip029.png", cap:"Figura 17 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)"},
+  {src:"figuri/fig3_doua_revolutii_decuplate_hip018.png", cap:"Figura 25 — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018)"},
+  {src:"figuri/fig14_orbire_cibernetica_hip023.png", cap:"Figura 26 — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023)"}
 ];
 
 let lbIdx = 0;
