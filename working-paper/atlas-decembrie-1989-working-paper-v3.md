@@ -160,15 +160,15 @@ Wenchang Wang și Yue Song (2026) precizează când apare riscul. Modelele urmea
 
 **Ce urmează pentru studiu.** Au fost preluate patru controale: o localitate inexistentă, un număr fără legătură cu tema, repetarea codificării fără nicio informație și gruparea fragmentelor după cât de clar descriu condiția. Rolul lor este explicat, pe exemple, în capitolul 5.
 
-### Orbirea codificatorilor umani
+### Influența rezultatului așteptat asupra oamenilor
 
 **Problema.** Influența rezultatului așteptat nu este proprie modelelor. Ea a fost studiată mai întâi la oameni.
 
-**Ce arată literatura.** Luke Holman și colaboratorii (2015) compară 83 de perechi de studii biologice asemănătoare. În fiecare pereche, un studiu a fost făcut orb, adică cei care măsurau nu știau ce rezultat era așteptat, iar celălalt nu. În 63% dintre perechi, efectul raportat este mai mare în studiul fără orbire. Reunind toate rezultatele, autorii estimează diferența la circa 27%.
+**Ce arată literatura.** Luke Holman și colaboratorii (2015) compară 83 de perechi de studii biologice asemănătoare. În fiecare pereche, unul dintre studii este *orb*, cum se spune în limbajul cercetării: cei care făceau măsurătorile nu știau ce rezultat era așteptat. În celălalt studiu, această măsură nu fusese luată. În 63% dintre perechi, efectul raportat este mai mare în al doilea studiu, în care rezultatul așteptat putea fi cunoscut. Reunind toate rezultatele, autorii estimează diferența la circa 27%.
 
 **Ce urmează pentru studiu.** Codificatorilor automați nu li s-a comunicat ipoteza (capitolul 5), iar aceeași regulă s-ar aplica unor codificatori umani.
 
-![Figura 2 — Rezultatele câtorva studii despre codificarea cu modele de limbaj, recunoașterea textelor fără nume și orbirea la oameni](../figuri/scheme/m7.png)
+![Figura 2 — Rezultatele câtorva studii despre codificarea cu modele de limbaj, recunoașterea textelor fără nume și influența rezultatului așteptat asupra oamenilor](../figuri/scheme/m7.png)
 
 ### Ce preia și ce adaugă studiul
 
@@ -546,7 +546,7 @@ Condiția examinată este controlul armatei asupra armelor. Codul 1 înseamnă c
 
 Proporția este mult mai mică decât la testul T1, unde codificatorii recunoscuseră orașul în 32 dintre cele 48 de codificări ale orașelor din Raport, adică în 67%. Acolo însă textele erau secțiuni întregi, cu succesiunea completă a faptelor, iar aici sunt fragmente scurte; lungimea este explicația cea mai probabilă a diferenței.
 
-S-a verificat și dacă orașul ales are un bilanț apropiat de al celui real. Pentru cele 14 orașe cu fragmente și cu un total sigur al morților, corelația dintre cele două bilanțuri este de 0,859, unde 1 ar însemna aceeași ordine a orașelor (p = 0,0002). Valoarea include însă răspunsurile corecte, la care cele două bilanțuri coincid. Numai cu răspunsurile greșite, ea scade la 0,488 și nu mai este semnificativă (p = 0,0825; calcul adăugat după rezultat). Nu se poate afirma, prin urmare, că modelul deduce amploarea evenimentelor și atunci când nu recunoaște orașul. Întrebat separat, fără niciun fragment, modelul a indicat corect clasa bilanțului în 20 din 32 de răspunsuri, iar în 11 a spus că nu o știe; el cunoaște deci o parte dintre bilanțuri înainte de a citi textul. **Mascarea nu asigură orbirea**, iar procedura este numită *codificare pe text mascat*, nu codificare oarbă.
+S-a verificat și dacă orașul ales are un bilanț apropiat de al celui real. Pentru cele 14 orașe cu fragmente și cu un total sigur al morților, corelația dintre cele două bilanțuri este de 0,859, unde 1 ar însemna aceeași ordine a orașelor (p = 0,0002). Valoarea include însă răspunsurile corecte, la care cele două bilanțuri coincid. Numai cu răspunsurile greșite, ea scade la 0,488 și nu mai este semnificativă (p = 0,0825; calcul adăugat după rezultat). Nu se poate afirma, prin urmare, că modelul deduce amploarea evenimentelor și atunci când nu recunoaște orașul. Întrebat separat, fără niciun fragment, modelul a indicat corect clasa bilanțului în 20 din 32 de răspunsuri, iar în 11 a spus că nu o știe; el cunoaște deci o parte dintre bilanțuri înainte de a citi textul. **Mascarea nu garantează că orașul rămâne necunoscut**, iar procedura este numită *codificare pe text mascat*, nu codificare oarbă.
 
 ![Figura 14 — Experimentul E1, cu cele două modele: proporția răspunsurilor în care orașul a fost identificat corect; repetarea cu Gemini este descrisă la sfârșitul secțiunii](../figuri/scheme/m4.png)
 
@@ -1369,7 +1369,7 @@ Capitolul se adresează celor care lucrează cu dosare, rapoarte sau arhive de m
 
 **Codificatorul orb** nu știe ce rezultat așteaptă cercetătorul și nici cum s-a încheiat cazul pe care îl citește. Condiția este necesară deoarece deznodământul poate influența răspunsul fără nicio intenție. Cine știe că la o întâlnire între două unități s-a tras este înclinat să considere că militarii nu aveau cum să verifice cine se apropie. Dacă judecă astfel mai multe cazuri, legătura dintre lipsa verificării și foc apare în rezultate pentru că a introdus-o el, nu pentru că se află în documente.
 
-**Textul mascat** este un text din care au fost scoase numele și deznodământul, pentru ca acela care codifică să nu le cunoască. Mascarea nu garantează orbirea, deoarece cazul poate fi recunoscut după alte amănunte. Lucrarea folosește, de aceea, expresia *codificare pe text mascat*.
+**Textul mascat** este un text din care au fost scoase numele și deznodământul, pentru ca acela care codifică să nu le cunoască. Mascarea nu garantează acest lucru, deoarece cazul poate fi recunoscut după alte amănunte. Lucrarea folosește, de aceea, expresia *codificare pe text mascat*.
 
 **Testul statistic** arată cât de des ar apărea din întâmplare o diferență cel puțin la fel de mare ca aceea observată. Această frecvență este **valoarea `p`**. O valoare de 0,05 înseamnă 5 cazuri din 100; sub acest prag, rezultatul este numit, prin convenție, *semnificativ*. Termenul înseamnă numai că un asemenea rezultat ar fi rar dacă ar acționa numai întâmplarea, nu că rezultatul este important. Calculul este explicat pas cu pas în capitolul 4.
 
