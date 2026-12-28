@@ -15,7 +15,7 @@ from collections import defaultdict
 from collections import Counter
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent)); sys.dont_write_bytecode=True
-import genereaza_figuri as figuri, legaturi
+import genereaza_figuri as figuri, legaturi, navigare
 R=legaturi.R; PAGINI=('index.html','concluzii.html','metodologie.html','ghid.html','pilon1.html','bucuresti.html','pilon2.html','pilon3.html','anexe.html')
 # Adresa fiecărui capitol și a fiecărei anexe. Adresele publicate nu se schimbă, chiar dacă numărul capitolului se schimbă.
 TINTE={'1':'index.html#ipoteze','2':'metodologie.html#literatura-metodei','19':'ghid.html#ghid','3':'metodologie.html#corpus','4':'metodologie.html#procedee','5':'metodologie.html#codificare','6':'metodologie.html#reproducere','7':'concluzii.html#literatura','8':'pilon1.html#hip-018',
@@ -262,7 +262,7 @@ def genereaza():
     """Întoarce paginile noi și problemele: trimiteri fără adresă, adrese inexistente, blocuri absente de pe site."""
     B=blocuri(legaturi.LP.read_text(encoding='utf8'))+blocuri(legaturi.ERATA.read_text(encoding='utf8'),'ER'); V={p:(R/p).read_text(encoding='utf8') for p in (*PAGINI,'assets/site.js')}
     for p,s in V.items(): TINTE.update({f'{x[0].upper()}.{x[1:]}':f'{p}#{d}-{x}' for d,x in re.findall(r'<details[^>]* id="(metoda|dosar)-([ae]\d+)"',s)})
-    e=randare(B); N={p:pagina(B,p,s) for p,s in V.items()}; ID={p:set(re.findall(r'\bid="([^"]+)"',s)) for p,s in N.items()}
+    e=randare(B); N={p:pagina(B,p,navigare.aplica(p,s) if p.endswith('.html') else s) for p,s in V.items()}; ID={p:set(re.findall(r'\bid="([^"]+)"',s)) for p,s in N.items()}
     for p,s in N.items():
         for h in set(re.findall(r'href="((?:[\w-]+\.html)?#[^"]+)"',s)):
             q,_,a=h.partition('#')

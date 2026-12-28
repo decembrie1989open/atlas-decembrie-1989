@@ -471,7 +471,7 @@ Calculul privind ordinea orașelor (Anexa A.4) pornește de la numărul ordinilo
 | `extrage_fragmente.py` | Extrage fragmentele experimentelor din textele mascate și compară textele mascate cu sursele | Capitolul 5 |
 | `experimente_v4.py` | Calculează recunoașterea orașelor de către modelul-codificator, influența informației primite asupra codului și testul pe orașe refăcut cu fragmente (`date/protocol_experimente_v4.md`) | Capitolul 5 |
 | `genereaza_actori.py` | Construiește pagina actorilor din tabelul relațiilor, fiecare cu sursa și tipul ei de probă; nu calculează un rezultat și nu este folosit ca probă pentru o ipoteză | Pagina actorilor |
-| `genereaza_site.py`, `legaturi.py` | Scriu textul lucrării în paginile site-ului și transformă trimiterile în linkuri; la fiecare modificare verifică dacă paginile sunt identice cu lucrarea și dacă niciun paragraf nu lipsește | Site-ul |
+| `genereaza_site.py`, `legaturi.py`, `navigare.py` | Scriu textul lucrării în paginile site-ului și transformă trimiterile în linkuri și leagă paginile în ordinea meniului; la fiecare modificare verifică dacă paginile sunt identice cu lucrarea și dacă niciun paragraf nu lipsește | Site-ul |
 | `audit_corpus.py` | Caută în surse pasajele citate în fișele de ipoteză și în extrase | Fișele de ipoteză |
 | `audit_citate.py` | Caută în surse textele puse între ghilimele | Lucrarea și site-ul |
 | `extrage_rechizitoriu_2019.py` | Extrage textul rechizitoriului din 2019 din fișierul PDF difuzat de presă | Ipotezele IV și V |

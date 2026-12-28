@@ -406,6 +406,21 @@ def _():
         k=R_.index(o)+1; f=f'pilon{1 if k<4 else 2 if k<7 else 3}.html'; m=re.search(rf'id="ipoteza-{k}" data-moved="([^"]+)"',F[f]); x=m and (m[1] if '.html' in m[1] else f+m[1])
         if x!=TI.get(r): e.append(f'{f}#ipoteza-{k} duce la {x}; ar trebui {TI.get(r)}')
     return e+([] if n>=60 else [f'numai {n} trimiteri verificate'])
+@test('Linkurile de la sfârșitul paginilor urmează ordinea meniului')
+def _():
+    c=lambda s:re.sub(r'\s+',' ',re.sub(r'<[^>]+>|&nbsp;',' ',s)).strip(); P={p.name:p.read_text(encoding='utf8') for p in R.glob('*.html')}; e=[]
+    MEN={f:list(dict.fromkeys(re.findall(r'href="(\w+\.html)"',re.search(r'(?s)<nav\b[^>]*>.*?</nav>',t)[0]))) for f,t in P.items()}; O=MEN['index.html']
+    e+=[f'{f}: meniul are altă ordine' for f,m in MEN.items() if m!=O]; e+=[f'meniul nu cuprinde {sorted(set(P)-set(O))}'] if set(P)!=set(O) else []
+    H1={f:c(re.search(r'(?s)<h1[^>]*>(.*?)</h1>',t)[1]) for f,t in P.items()}; CAPT={f:re.search(r'(?:Capitol(?:ul|ele)|Anexele) (\d+(?:–\d+)?(?:(?:, | și )\d+)*|[A-E]–[A-E])',c(t[t.index('</nav>'):][:9000])) for f,t in P.items()}
+    for i,f in enumerate(O):
+        N=re.findall(r'(?s)<nav class="pager-band".*?</nav>',P[f]); L=re.findall(r'(?s)<a class="pager-link (prev|next)" href="([^"]+)">.*?class="pager-title">(.*?)</span>\s*<span class="pager-sub">(.*?)</span>',N[0]) if len(N)==1 else []
+        v=([('prev',O[i-1])] if i else [])+[('next',O[(i+1)%len(O)])]
+        if [(a,b) for a,b,_,_ in L]!=v: e.append(f'{f}: linkurile duc la {[(a,b) for a,b,_,_ in L]}, iar meniul cere {v}')
+        for _,b,t,s in L:
+            if b!='index.html' and not H1.get(b,'').startswith(c(t)): e.append(f'{f}: {b} este numită „{t}”, iar titlul ei este „{H1.get(b)}”')
+            m=re.search(r'(?:Capitol(?:ul|ele)|Anexele) (\d+(?:–\d+)?(?:(?:, | și )\d+)*|[A-E]–[A-E])',s)
+            if m and (not CAPT.get(b) or m[1]!=CAPT[b][1]): e.append(f'{f}: {b} cuprinde {CAPT.get(b) and CAPT[b][0]}, nu {m[0]}')
+    return e
 @test('Fiecare rând pliabil de pe site are un semn vizibil')
 def _():
     css=(R/'assets/site.css').read_text(encoding='utf8'); e=[]; n=0
