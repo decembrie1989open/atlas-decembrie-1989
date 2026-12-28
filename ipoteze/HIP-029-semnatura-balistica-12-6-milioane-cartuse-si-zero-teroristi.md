@@ -5,7 +5,7 @@
 - **Statut față de literatură:** raport calculat aici; noutatea nu a fost verificată
 - **Ipoteza:** X. Documentele militare cunoscute și actele de anchetă descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat.
 - **Verdict:** Susținută ca descriere a documentelor; nu dovedește absența atacatorilor.
-- **Locul în lucrare:** capitolul 18, Figura 17; Anexele A.9 și E.13.
+- **Locul în lucrare:** capitolul 18, Figura 28; Anexele A.9 și E.13.
 - **Surse principale:** `OFF-2019` și `OFF-2022` (`T3`), `OFF-1994` Părțile IV, V, VI, VII și *Opinii separate* (`T2`), `DOS-2011-cedo-asociatia-21-decembrie` (`T3`)
 
 Rechizitoriile sunt acte de acuzare. Nu există o hotărâre pe fond.
@@ -30,7 +30,7 @@ Consumul de muniție, lipsa condamnărilor și lipsa, potrivit rechizitoriului, 
 
 ## 2. Tabelul indicatorului
 
-![Figura 17 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)](../figuri/fig13_semnatura_balistica_hip029.png)
+![Figura 28 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)](../figuri/fig13_semnatura_balistica_hip029.png)
 
 | Loc | Muniție trasă | Morți | Cartușe la un deces | Sursă |
 |:---|:---:|:---:|:---:|:---|

@@ -290,7 +290,7 @@ def _():
     st=lambda s:set(re.findall(r'\.(-?[A-Za-z_][\w-]*)',s)); C=st(''.join((R/f).read_text(encoding='utf8') for f in ('assets/site.css','assets/figuri.css'))); e=[]
     for p in sorted(R.glob('*.html')):
         s=p.read_text(encoding='utf8'); F={c for a in re.findall(r'class="([^"${}]*)"',s) for c in a.split()}-C-st(' '.join(re.findall(r'(?s)<style.*?</style>',s)))-FARA_STIL
-        e+=[f'{p.name}: clasa „{c}” nu are stil' for c in sorted(F) if not re.fullmatch(r'fx-[mgc]\d',c)]
+        e+=[f'{p.name}: clasa „{c}” nu are stil' for c in sorted(F) if not re.fullmatch(r'fx-[mgc]\d+',c)]
     return e
 @test('Niciun element nu iese din ecran, de la 360 la 1440 px','publicare')
 def _():
@@ -303,7 +303,7 @@ def _():
     sys.path.insert(0,str(R/'scripturi')); import genereaza_figuri as G
     try: X={k:G.figura(k) for k in G.FIGURI}
     except ValueError as x: return [f'o figură nu se mai poate compune: {x}']
-    e=[t for _,t in G.probleme()]; A={m[2].upper():m[1] for m in re.finditer(r'!\[Figura (\d+) — [^\]]+\]\(\.\./figuri/scheme/([mgc]\d)\.png\)',T)}
+    e=[t for _,t in G.probleme()]; A={m[2].upper():m[1] for m in re.finditer(r'!\[Figura (\d+) — [^\]]+\]\(\.\./figuri/scheme/([mgc]\d+)\.png\)',T)}
     if list(A)!=list(X): return e+[f'figurile din lucrare sunt {list(A)}']
     P={'M':'metodologie.html','G':'ghid.html','C':'concluzii.html'}; norma=lambda t:re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',t)).replace('\xa0',' ')
     for k,x in X.items():   # orice cifră din figură se află în capitolul ei; sunt exceptate gradațiile axelor și fragmentele de document, citite direct din fișier
@@ -313,7 +313,7 @@ def _():
         h=(R/P[k[0]]).read_text(encoding='utf8'); m=re.findall(rf'(?s)<figure class="fx-fig" id="fig-{k.lower()}">(.*?)</figure>',h)
         if len(m)!=1 or f'<strong>Figura {A[k]}</strong>' not in m[0] or re.sub(r'\W','',norma(x)) not in re.sub(r'\W','',norma(m[0]).replace('↗','').replace('&#8599;','')): e.append(f'{P[k[0]]}: Figura {k} lipsește sau diferă de cea calculată')
         if 'assets/figuri.css' not in h: e.append(f'{P[k[0]]}: lipsesc stilurile figurilor')
-        if '<p' in x: e.append(f'Figura {k} conține <p> și ar prelua stilul paginii')
+        if re.search(r'<p[\s>]',x): e.append(f'Figura {k} conține <p> și ar prelua stilul paginii')
     return e
 @test('Fiecare fotografie are autor, sursă, regim juridic și temeiul identificării')
 def _():
@@ -406,6 +406,23 @@ def _():
         k=R_.index(o)+1; f=f'pilon{1 if k<4 else 2 if k<7 else 3}.html'; m=re.search(rf'id="ipoteza-{k}" data-moved="([^"]+)"',F[f]); x=m and (m[1] if '.html' in m[1] else f+m[1])
         if x!=TI.get(r): e.append(f'{f}#ipoteza-{k} duce la {x}; ar trebui {TI.get(r)}')
     return e+([] if n>=60 else [f'numai {n} trimiteri verificate'])
+@test('Fiecare rând pliabil de pe site are un semn vizibil')
+def _():
+    css=(R/'assets/site.css').read_text(encoding='utf8'); e=[]; n=0
+    fara=lambda s:re.sub(r'(?s)/\*.*?\*/|@media print \{(?:[^{}]*\{[^{}]*\})*\s*\}','',s)
+    reguli=lambda s:[(a.strip(),b) for a,b in re.findall(r'([^{}]+)\{([^{}]*)\}',fara(s)) if 'summary' in a and '::' not in a]
+    B=dict(reguli(css)); inchis,deschis=(re.search(r'background-image: url\("data:image/svg[^"]+"\)',B.get(s,'')) for s in ('main details > summary','main details[open] > summary'))
+    if not inchis or not deschis or inchis[0]==deschis[0]: e.append('assets/site.css: lipsește semnul general sau este același la rândul închis și la cel deschis')
+    def verifica(f,s):
+        for a,b in reguli(s):   # o regulă proprie nu are voie să șteargă semnul; relațiile dintre actori au săgeata lor
+            if re.search(r'(?:^|[;\s])background\s*:|background-image\s*:\s*none',b) and not (a.endswith('details.rel > summary') and re.search(r'\.rel summary::before \{ content: ""',(R/'actori.html').read_text(encoding='utf8'))): e.append(f'{f}: „{a}” șterge semnul')
+    verifica('assets/site.css',css)
+    for p in sorted(R.glob('*.html')):
+        t=p.read_text(encoding='utf8'); D=len(re.findall(r'<details\b',t)); n+=D; verifica(p.name,'\n'.join(re.findall(r'(?s)<style[^>]*>(.*?)</style>',t)))
+        m=re.search(r'(?s)<main\b.*</main>',t); d=len(re.findall(r'<details\b',m[0] if m else '')); s=len(re.findall(r'<details\b[^>]*>\s*<summary\b',t))
+        if D and (d!=D or 'assets/site.css' not in t): e.append(f'{p.name}: {D-d} rânduri pliabile sunt în afara conținutului sau pagina nu încarcă stilul comun')
+        if s!=D: e.append(f'{p.name}: {D-s} rânduri pliabile nu au titlu')
+    return e+([] if n>=50 else [f'numai {n} rânduri pliabile'])
 @test('Figurile formează o singură serie, în ordinea apariției, cu același număr peste tot')
 def _():
     e=[]; L=[]; c=''
@@ -415,7 +432,8 @@ def _():
     F={f.split('/')[-1]:n for n,_,f,_ in L}; LOC={n:x for n,_,_,x in L}; LEG={n:x for n,x,_,_ in L}; ord_=[str(i) for i in range(1,len(L)+1)]
     if [x[0] for x in L]!=ord_: e.append(f'ordinea din lucrare: {[x[0] for x in L]}')
     b=re.findall(r'(?m)^\| (\d+) \| ([MGC]?\d+[AB]?) \| [^|]+ \| (?:Anexa )?((?:[AE]\.)?\d+) \|$',ERATA.split('### Corespondența figurilor')[1].split('\n### ')[0]) if '### Corespondența figurilor' in ERATA else []
-    if [x[0] for x in b]!=ord_ or len({x[1] for x in b})!=len(b): e.append(f'Anexa D: corespondența figurilor este {b}')
+    noi=[str(i) for x in re.findall(r'(?m)Figurile ([\d, –și]+) sunt noi\.',ERATA) for a,z in re.findall(r'(\d+)(?:–(\d+))?',x) for i in range(int(a),int(z or a)+1)]   # figurile fără număr vechi sunt enumerate într-o frază
+    if sorted([x[0] for x in b]+noi,key=int)!=ord_ or [x[0] for x in b]!=sorted((x[0] for x in b),key=int) or len({x[1] for x in b})!=len(b): e.append(f'Anexa D: corespondența figurilor este {b}, iar cele noi sunt {noi}')
     e+=[f'Anexa D: Figura {n} este în {LOC.get(n)}, nu în {x}' for n,_,x in b if LOC.get(n)!=x]
     # numărul vechi rămâne numai în erată; în rest, lângă un fișier, o legendă, un capitol sau o anexă, el este cel din lucrare
     S={'lucrarea':CORP,**{str(p.relative_to(R)):p.read_text(encoding='utf8') for g in ('*.html','README.md','ipoteze/*.md','scripturi/*.py','assets/site.js','date/ATRIBUIRE_SI_SURSE.md') for p in R.glob(g)}}; n=0

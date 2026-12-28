@@ -143,7 +143,7 @@ def alege(B,loc,ce,op):
     if m[1].startswith('enunt'): return [[b for b in C if b.fel=='tabel'][1]]
     fel,k=m[1],int(m[2] or 1); D={'caseta':'caseta','infirmare':'infirmare','tabel':'tabel','randuri':'tabel','legenda':'figura','titlu':'titlu','titlu-intreg':'titlu','numar':'titlu','nota':'nota'}
     if fel in D: X=[b for b in C if b.fel==D[fel] and not schema(b)]; X=X if fel=='infirmare' and not m[2] else X[k-1:k]
-    elif fel=='intro': X=[b for b in C if b.sect is None and b.fel in('p','lista')]
+    elif fel=='intro': X=[b for b in C if b.sect is None and (b.fel in('p','lista') or schema(b))]
     elif fel=='surse': X=[b for b in C if b.fel=='tabel'][:1]
     elif fel=='procedee': X=[b for b in C if b.sect==C_PROC]
     else: X=[b for b in C if (b.sect is not None or loc[0] in 'ABCDEs') and b.fel not in('titlu','caseta','infirmare')]

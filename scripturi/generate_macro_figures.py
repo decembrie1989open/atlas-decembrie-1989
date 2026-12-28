@@ -5,19 +5,19 @@ Numerele sunt cele din lucrare, în ordinea apariției; numele fișierelor nu se
 schimbă odată cu ele. Legenda fiecărei figuri este tipărită sub imagine, de
 aceea imaginile nu conțin număr, titlu sau trimitere la capitol.
 
-  Fig. 1   -> fig5_metodologie_pipeline.png                   (Metodologie)
-  Fig. 7   -> fig1_harta_romania_hip016.png                   (Ipoteza I · HIP-016)
-  Fig. 8   -> fig4_anatomia_pacii_perechi_oglinda_hip019.png  (Ipoteza II · HIP-019)
-  Fig. 9   -> fig2_graf_motor_bistratificat_hip017.png        (Ipoteza III · HIP-017 + HIP-007)
-  Fig. 10  -> fig9_anatomia_bucurestiului_480_hip020.png      (București · HIP-020)
-  Fig. 13  -> fig8_audit_nlp_terorist_20dec_v2.png            (Ipoteza VI · HIP-003)
-  Fig. 14  -> fig7_audit_matematic_si_cedo_v2.png             (Ipoteza VII · HIP-011 + HIP-013)
-  Fig. 15  -> fig6_audit_pista_sovietica_v2.png               (Ipoteza VIII · HIP-012 + HIP-010 + HIP-005)
-  Fig. 25  -> fig3_doua_revolutii_decuplate_hip018.png        (Ipoteza I · HIP-018)
-  (Fig. 11, 12, 16, 17 și 26 -> scripturi/generate_pillar3_figures.py)
+  Fig. 3   -> fig5_metodologie_pipeline.png                   (Metodologie)
+  Fig. 18  -> fig1_harta_romania_hip016.png                   (Ipoteza I · HIP-016)
+  Fig. 19  -> fig4_anatomia_pacii_perechi_oglinda_hip019.png  (Ipoteza II · HIP-019)
+  Fig. 20  -> fig2_graf_motor_bistratificat_hip017.png        (Ipoteza III · HIP-017 + HIP-007)
+  Fig. 21  -> fig9_anatomia_bucurestiului_480_hip020.png      (București · HIP-020)
+  Fig. 24  -> fig8_audit_nlp_terorist_20dec_v2.png            (Ipoteza VI · HIP-003)
+  Fig. 25  -> fig7_audit_matematic_si_cedo_v2.png             (Ipoteza VII · HIP-011 + HIP-013)
+  Fig. 26  -> fig6_audit_pista_sovietica_v2.png               (Ipoteza VIII · HIP-012 + HIP-010 + HIP-005)
+  Fig. 40  -> fig3_doua_revolutii_decuplate_hip018.png        (Ipoteza I · HIP-018)
+  (Fig. 22, 23, 27, 28 și 41 -> scripturi/generate_pillar3_figures.py)
 
 Lizibilitate: în PDF imaginea are cel mult 78 mm înălțime și 173 mm lățime.
-La 1860 px lățime, textul are cel puțin 20 px (23 px în Fig. 7 și 25, mai înalte).
+La 1860 px lățime, textul are cel puțin 20 px (23 px în Fig. 18 și 40, mai înalte).
 
 Surse geometrice: geoBoundaries ROU ADM1 (CC BY 4.0) — date/rou_adm1.geojson
 Rulare:
@@ -304,7 +304,7 @@ def death_color_archival(n, is_cap=False):
 
 
 # ==============================================================================
-# Fig. 7 -> fig1_harta_romania_hip016.png (harta județelor + testul efectivelor)
+# Fig. 18 -> fig1_harta_romania_hip016.png (harta județelor + testul efectivelor)
 # ==============================================================================
 def make_fig1():
     W, H = 1860, 1020
@@ -453,7 +453,7 @@ def make_fig1():
 
 
 # ==============================================================================
-# Fig. 9 -> fig2_graf_motor_bistratificat_hip017.png (modelul pe două niveluri)
+# Fig. 20 -> fig2_graf_motor_bistratificat_hip017.png (modelul pe două niveluri)
 # ==============================================================================
 def make_fig2():
     W, H = 1860, 840
@@ -536,7 +536,7 @@ def make_fig2():
 
 
 # ==============================================================================
-# Fig. 25 -> fig3_doua_revolutii_decuplate_hip018.png (cele două faze)
+# Fig. 40 -> fig3_doua_revolutii_decuplate_hip018.png (cele două faze)
 # ==============================================================================
 def make_fig3():
     W, H = 1860, 1020
@@ -676,7 +676,7 @@ def make_fig3():
 
 
 # ==============================================================================
-# Fig. 8 -> fig4_anatomia_pacii_perechi_oglinda_hip019.png (perechile de orașe)
+# Fig. 19 -> fig4_anatomia_pacii_perechi_oglinda_hip019.png (perechile de orașe)
 # ==============================================================================
 def make_fig4():
     W, H = 1860, 838
@@ -745,7 +745,7 @@ def make_fig4():
 
 
 # ==============================================================================
-# Fig. 1 -> fig5_metodologie_pipeline.png (etapele de lucru)
+# Fig. 3 -> fig5_metodologie_pipeline.png (etapele de lucru)
 # ==============================================================================
 def make_fig5():
     W, H = 1860, 836  # 836 px = 78 mm, înălțimea maximă din PDF
@@ -809,7 +809,7 @@ def make_fig5():
 
 
 # ==============================================================================
-# Fig. 15 -> fig6_audit_pista_sovietica_v2.png (patru verificări în documente)
+# Fig. 26 -> fig6_audit_pista_sovietica_v2.png (patru verificări în documente)
 # ==============================================================================
 def make_fig6():
     W, H = 1860, 840
@@ -902,7 +902,7 @@ def make_fig6():
 
 
 # ==============================================================================
-# Fig. 14 -> fig7_audit_matematic_si_cedo_v2.png (bilanțuri, erori, soluții)
+# Fig. 25 -> fig7_audit_matematic_si_cedo_v2.png (bilanțuri, erori, soluții)
 # ==============================================================================
 def make_fig7():
     W, H = 1860, 840
@@ -1001,7 +1001,7 @@ def make_fig7():
 
 
 # ==============================================================================
-# Fig. 13 -> fig8_audit_nlp_terorist_20dec_v2.png (termenul „terorist”)
+# Fig. 24 -> fig8_audit_nlp_terorist_20dec_v2.png (termenul „terorist”)
 # ==============================================================================
 def make_fig8():
     W, H = 1860, 840
@@ -1074,7 +1074,7 @@ def make_fig8():
 
 
 # ==============================================================================
-# Fig. 10 -> fig9_anatomia_bucurestiului_480_hip020.png (București și Ilfov)
+# Fig. 21 -> fig9_anatomia_bucurestiului_480_hip020.png (București și Ilfov)
 # ==============================================================================
 def make_fig9():
     W, H = 1860, 840

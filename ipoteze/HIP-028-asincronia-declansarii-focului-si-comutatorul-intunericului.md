@@ -5,7 +5,7 @@
 - **Statut față de literatură:** noutatea nu a fost verificată față de cronologiile existente
 - **Ipoteza:** IX. Documentele datează primele focuri din 13 orașe la ore diferite și, cu o singură excepție, după apusul soarelui.
 - **Verdict:** Descriptivă. Testul inferențial publicat anterior a fost retras.
-- **Locul în lucrare:** capitolul 17, Figura 16; Anexele A.8 și E.12.
+- **Locul în lucrare:** capitolul 17, Figura 27; Anexele A.8 și E.12.
 - **Surse principale:** `OFF-1994` Părțile III, IV, V, VI, VII (`T2`), `OFF-2019`, `OFF-2022` și `DOS-2011-cedo-asociatia-21-decembrie` (`T3`); complementar, `ORD-2010`, `OFF-2019-I` și `Bălan 2011`
 
 ---
@@ -26,7 +26,7 @@ Fișa adună orele la care documentele oficiale plasează debutul focului, adic�
 
 ## 2. Tabelul debuturilor
 
-![Figura 16 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)](../figuri/fig12_asincronie_intuneric_hip028.png)
+![Figura 27 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)](../figuri/fig12_asincronie_intuneric_hip028.png)
 
 | Oraș | Primul foc terestru | Distanță București (km) | După apus | După alarmele TVR | Context consemnat |
 |:---|:---|:---:|:---:|:---:|:---|
@@ -75,7 +75,7 @@ Fișa adună orele la care documentele oficiale plasează debutul focului, adic�
 ## 4. Verificări și limite
 
 - **Explicații concurente.** Debutul nocturn este compatibil cu panica și vizibilitatea redusă, dar și cu atacatori care ar fi ales întunericul. Cronologia nu poate alege între ele.
-- **Calitatea orelor.** Multe ore sunt rotunjite sau reconstituite ulterior. Ora apusului, `16:45`, este convențională; valoarea calculată variază între circa `16:29` (Brăila) și `16:54` (Timișoara), fără să schimbe vreo încadrare. Distanțele sunt în linie dreaptă. La Arad, Brașov, Brăila și Reșița sursele dau versiuni diferite. Tabelul și Figura 16 păstrează orele din Raportul Senatului, din rechizitoriul din `2019` și din decizia citată de CEDO, iar pentru Timișoara, limita indicată în `Bălan 2011`; versiunile din `2010` și `2022` sunt menționate alături. Citatele din `2022` pentru Brașov și Brăila se află în [HIP-019](HIP-019-anatomia-pacii-perechi-oglinda-4-comutatoare.md).
+- **Calitatea orelor.** Multe ore sunt rotunjite sau reconstituite ulterior. Ora apusului, `16:45`, este convențională; valoarea calculată variază între circa `16:29` (Brăila) și `16:54` (Timișoara), fără să schimbe vreo încadrare. Distanțele sunt în linie dreaptă. La Arad, Brașov, Brăila și Reșița sursele dau versiuni diferite. Tabelul și Figura 27 păstrează orele din Raportul Senatului, din rechizitoriul din `2019` și din decizia citată de CEDO, iar pentru Timișoara, limita indicată în `Bălan 2011`; versiunile din `2010` și `2022` sunt menționate alături. Citatele din `2022` pentru Brașov și Brăila se află în [HIP-019](HIP-019-anatomia-pacii-perechi-oglinda-4-comutatoare.md).
 - **Comunicațiile.** Pentru rețelele Securității și ale Ministerului de Interne, întreruperea legăturilor telefonice a început la `22 decembrie` (Mangalia, ora `18:00`, `OFF-2022`, p. 304; declarația generalului Iulian Vlad, `OFF-2019-I`, p. 281–282) și a continuat la `23 decembrie` în unele județe. Nicio sursă nu o leagă de vreunul dintre debuturi (vezi [HIP-017](HIP-017-orbirea-comunicationala-23dec-si-motorul-bistratificat.md)).
 - **Reproducere.** Dispersia și numărătoarea se refac cu [analyze_pillar2_pillar3.py](../scripturi/analyze_pillar2_pillar3.py).
 

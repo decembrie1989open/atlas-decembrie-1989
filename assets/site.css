@@ -1507,3 +1507,19 @@ main .cards-rand > .m-card.intro > .fx-fig { margin-top: 0; }
 details.annex.metoda > summary::before, details.annex.dosar > summary::before { display: inline-block; margin-right: 8px; padding: 1px 7px; border: 1px solid currentColor; font-family: "Inter", sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: .03em; vertical-align: 2px; }
 details.annex.metoda > summary::before { content: "Metodă"; color: var(--oxford); }
 details.annex.dosar > summary::before { content: "Dosar"; color: var(--ink-2); }
+
+/* Rândurile pliabile, pe toate paginile: semnul rotund arată că rândul se deschide, iar cuvântul din dreapta, ce face apăsarea.
+   Regula este generală, ca nicio secțiune nouă să nu rămână fără semn. Pe summary nu se folosește prescurtarea „background”, care ar șterge semnul. */
+main details > summary { position: relative; list-style: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%231C3557'/%3E%3Cpath d='M9.5 7l5 5-5 5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 14px center; background-size: 22px 22px; }
+main details[open] > summary { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%231C3557'/%3E%3Cpath d='M7 9.5l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+main details > summary::-webkit-details-marker { display: none; }
+main details.annex, main details.mai-mult { border: 1px solid var(--rule-strong); border-left: 3px solid var(--oxford); }
+main details.annex > summary, main details.mai-mult > summary { padding: 13px 104px 13px 48px; background-color: #EEF2F7; }
+main details.annex > summary:hover, main details.mai-mult > summary:hover { background-color: #E1E8F1; }
+main details.annex > summary::after, main details.mai-mult > summary::after { content: "Deschide"; content: "Deschide" / ""; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-family: "Inter", sans-serif; font-size: 12.5px; font-weight: 600; color: var(--oxford); text-decoration: underline; text-underline-offset: 3px; }
+main details.annex[open] > summary::after, main details.mai-mult[open] > summary::after { content: "Închide"; content: "Închide" / ""; }
+main details.actor > summary { padding-right: 44px; background-position: right 10px center; }
+main details.bio > summary { padding-left: 32px; background-position: 2px center; background-size: 20px 20px; }
+main details.rel > summary { background-image: none; }   /* relațiile dintre actori au propria săgeată, în culoarea felului de relație */
+@media (max-width: 560px) { main details.annex > summary, main details.mai-mult > summary { padding-right: 16px; } main details.annex > summary::after, main details.mai-mult > summary::after { content: none !important; } }
+@media print { main details > summary { background-image: none; } main details > summary::after { content: none !important; } }

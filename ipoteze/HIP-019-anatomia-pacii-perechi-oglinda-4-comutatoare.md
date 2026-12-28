@@ -5,7 +5,7 @@ statut: activă
 versiune: "v3.8"
 ipoteza: "Ipoteza II. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități."
 verdict: "Exploratorie. Potrivit documentelor, orașele în care trei dintre cele patru condiții (C1–C3) erau mai bine îndeplinite au avut mai puțini morți; codificatorii au recunoscut însă o parte dintre orașe, iar fără codurile lor relația nu se mai observă. Cazul Turda rămâne parțial neexplicat."
-incadrare: "capitolul 9, Figura 8; Anexele A.2 și E.2"
+incadrare: "capitolul 9, Figura 19; Anexele A.2 și E.2"
 nivel_evidenta: "exploratoriu"
 tip_corelatie: "cunoscut (foc între unități proprii, arme la civili); cuantificat aici pe județe"
 data_formulare: "2026-12-21"
@@ -23,7 +23,7 @@ ipoteze_conexe: [HIP-016, HIP-017, HIP-018, HIP-020, HIP-029]
 
 # HIP-019 — Orașe vecine, bilanțuri diferite: patru condiții locale (`22–27 decembrie 1989`)
 
-**Locul în lucrare (v4.3):** Ipoteza II. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități; capitolul 9, Figura 8; Anexele A.2 și E.2.
+**Locul în lucrare (v4.3):** Ipoteza II. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități; capitolul 9, Figura 19; Anexele A.2 și E.2.
 
 **Verdict:** Exploratorie. Potrivit documentelor, orașele în care trei dintre cele patru condiții (C1–C3) erau mai bine îndeplinite au avut mai puțini morți; codificatorii au recunoscut însă o parte dintre orașe, iar fără codurile lor relația nu se mai observă. Cazul Turda rămâne parțial neexplicat.
 
@@ -44,7 +44,7 @@ Comparăm două perechi de orașe apropiate și o pereche de județe limitrofe: 
 
 ## 2. Surse și date
 
-![Figura 8 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)](../figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png)
+![Figura 19 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)](../figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png)
 
 ### A. Brăila (`35` de morți) și Galați (`2`), la `20 km`
 - **Brăila — personal absent, trei comandamente, arme date pe buletin:** `[OFF-1994-comisia-senatoriala-part7-national | T2 | L160–L191]`

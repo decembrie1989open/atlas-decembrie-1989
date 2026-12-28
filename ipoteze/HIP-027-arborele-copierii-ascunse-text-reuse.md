@@ -3,7 +3,7 @@
 - **Versiune:** v3.8
 - **Ipoteza:** IV. Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent.
 - **Verdict:** Susținută pentru pasajele comune. Izvorul comun este dovedit numai pentru pasajele din *Sinteza Parchetelor Militare (1990–1994)*, folosită de ambele instituții. Pentru proza locală, preluarea din Raport este explicația mai economică, dar nedovedită.
-- **Locul în lucrare:** capitolul 12, Figura 11; Anexa A.4.
+- **Locul în lucrare:** capitolul 12, Figura 22; Anexa A.4.
 - **Statutul constatării:** verificare directă în text, reproductibilă
 - **Statut față de literatură:** posibil nou (de verificat)
 - **Surse:** `38` de texte (`1.185.296` de unități lexicale): cele `33` incluse în repository și `5` surse externe descărcate local. Volumul I integral al rechizitoriului din `2019` (`OFF-2019-I`) și rechizitoriul din `2022` sunt comparate separat, cu aceleași praguri. Cele `4` arhive externe în limba engleză nu intră în comparație.

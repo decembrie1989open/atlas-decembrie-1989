@@ -5,7 +5,7 @@
 - **Statut față de literatură:** cunoscut (foc între unități proprii); cuantificat aici
 - **Studiul de caz:** București, studiu de caz pentru Ipotezele II și III
 - **Verdict:** Incidentele în care ambele părți sunt identificate, cu cel puțin 15,4% dintre decese, ilustrează mecanismul Ipotezelor II și III, nu și ponderea lui. Pentru celelalte decese, împrejurările, autorul și proiectilul rămân, de regulă, necunoscute.
-- **Locul în lucrare:** capitolul 11, Figura 10; Anexele A.3 și E.7.
+- **Locul în lucrare:** capitolul 11, Figura 21; Anexele A.3 și E.7.
 - **Surse principale:** `OFF-2019` și `OFF-2022` (rechizitoriile din dosarul nr. `11/P/2014`), `OFF-1994` Partea IV (Raportul Senatului, București), `PRM-1989-monitorul-oficial-nr2-25dec` (`T0`), `DOS-2011-cedo-asociatia-21-decembrie` (`T3`), `PRM-1989-sri-fond-11408-vol5-tvr` și `vol9-efective-dss` (`T1`, surse instituționale posibil părtinitoare).
 
 Rechizitoriile sunt acte de acuzare. Nu există o hotărâre pe fond, iar persoanele acuzate beneficiază de prezumția de nevinovăție.
@@ -28,7 +28,7 @@ Cele `480` de decese (`409` în București și `71` în Ilfov, `56,3%` din total
 
 ## 2. Surse și date
 
-![Figura 10 — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020)](../figuri/fig9_anatomia_bucurestiului_480_hip020.png)
+![Figura 21 — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020)](../figuri/fig9_anatomia_bucurestiului_480_hip020.png)
 
 ### A. Bilanțul și dispozitivul militar
 

@@ -33,7 +33,7 @@ def fraze(s):
         for f in re.split(r'(?<=[.!?;])\s+(?=[A-ZĂÂÎȘȚ„(])',p):
             c=frozenset(x for x in re.findall(r'[^\W\d_]{3,}',f.lower()) if x not in STOP)
             if len(c)>=6: yield f.strip(),c,p
-CAP=re.compile(r'[Cc]apitol\w* (\d+)'); fara_trimiteri=lambda f:TRIMITERE.sub(' ',CAP.sub(' ',f))
+CAP=re.compile(r'[Cc]apitol\w* (\d+)'); FIG=re.compile(r'\bFig(?:ura|urile|\.) \d+(?:(?:, | și |–)\d+)*'); fara_trimiteri=lambda f:TRIMITERE.sub(' ',FIG.sub(' ',CAP.sub(' ',f)))   # numărul figurii are testul lui
 def paralele(P,s,prag=.6):
     """Frazele cu același conținut ca o frază din lucrare, dar cu o cifră pe care aceasta (sau paragraful ei) nu o are."""
     F=list(fraze(P)); I=defaultdict(set); [I[w].add(i) for i,(_,c,_) in enumerate(F) for w in c]; n=0; e=[]

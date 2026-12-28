@@ -509,7 +509,7 @@ html:not(.js) .comenzi, html:not(.js) .legenda, html:not(.js) .graf { display: n
 .rel summary::-webkit-details-marker { display: none; }
 .rel summary::before { content: ""; position: absolute; left: 2px; top: 14px; width: 6px; height: 6px; border: solid var(--k); border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); }
 .rel[open] summary::before { transform: rotate(45deg); top: 12px; }
-.rel summary:hover { background: var(--stone); }
+.rel summary:hover { background-color: var(--stone); }
 .fn { --k: #6E7482; } .at { --k: var(--at); } .cf { --k: var(--cf); }
 .rel b { font-weight: 600; } .rel-d { display: block; font-size: 12.2px; color: var(--muted); }
 .ets { display: flex; flex-wrap: wrap; gap: 3px 10px; } .et { font-size: 11.8px; color: var(--muted); } .et-k { color: var(--burgundy); font-weight: 600; }
@@ -524,7 +524,7 @@ html:not(.js) .comenzi, html:not(.js) .legenda, html:not(.js) .graf { display: n
 .actor > summary { display: grid; grid-template-columns: 38px minmax(190px, 1.1fr) minmax(0, 2fr) auto; gap: 14px; align-items: center; padding: 9px 4px; cursor: pointer; list-style: none; font-size: 13.8px; line-height: 1.4; }
 .actor > summary::-webkit-details-marker { display: none; }
 .actor.str > summary, .actor.cred > summary { grid-template-columns: minmax(0, 1fr) auto; min-height: 44px; }
-.actor > summary:hover { background: var(--stone); } summary:focus-visible { outline: 2px solid var(--oxford); outline-offset: 1px; }
+.actor > summary:hover { background-color: var(--stone); } summary:focus-visible { outline: 2px solid var(--oxford); outline-offset: 1px; }
 .ac-n strong { font-size: 14.8px; font-weight: 600; } .ac-n span, .ac-r { font-size: 12.6px; color: var(--muted); } .ac-f { color: var(--ink-2); } .ac-r { white-space: nowrap; }
 .actor > .fisa { padding: 10px 4px 26px; }
 .mini { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.45; } .mini th, .mini td { padding: 7px 12px 7px 0; border-top: 1px solid var(--rule); text-align: left; vertical-align: top; } .mini thead th { font-size: 11.8px; color: var(--muted); border-top: 0; }
