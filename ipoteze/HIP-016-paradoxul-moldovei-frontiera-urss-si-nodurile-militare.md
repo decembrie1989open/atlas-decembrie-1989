@@ -2,7 +2,7 @@
 id: HIP-016
 titlu: "Garnizoanele majore, cadrele de Securitate și frontiera cu URSS: test pe 40 de județe al distribuției morților de după 22 decembrie 1989"
 statut: activă
-versiune: "v3.8"
+versiune: "v4.4"
 ipoteza: "Ipoteza I. În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene."
 verdict: "Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu arată cauza."
 incadrare: "capitolul 8, Figura 18, împreună cu HIP-018; Anexa A.1"
@@ -20,7 +20,7 @@ ipoteze_conexe: [HIP-005, HIP-010, HIP-017, HIP-018, HIP-019, HIP-024]
 
 # HIP-016 — Garnizoanele majore, cadrele de Securitate și frontiera cu URSS (test pe 40 de județe)
 
-**Locul în lucrare (v4.3):** Ipoteza I. În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene; capitolul 8, Figura 18, împreună cu HIP-018; Anexa A.1.
+**Locul în lucrare (v4.4):** Ipoteza I. În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene; capitolul 8, Figura 18, împreună cu HIP-018; Anexa A.1.
 
 **Verdict:** Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu arată cauza.
 
@@ -70,7 +70,7 @@ Opt județe au raportat distrugerea unor documente în jurul zilei de `22 decemb
 1. **Sursele.** Bilanțul victimelor provine din rechizitoriul din `2019` (`T3`), iar efectivele DSS din documente ale SRI (`T1`). Rechizitoriul este un act de acuzare, nu o hotărâre judecătorească.
 2. **Variabile care lipsesc.** Efectivele militare nu sunt incluse în model; populația urbană este controlată printr-un test suplimentar (v3.8). Lista garnizoanelor majore este stabilită de autor.
 3. **Garnizoane cu puține victime.** Patru dintre cele `18` județe cu garnizoane majore au avut cel mult un mort (Prahova `0`, Bacău `0`, Bihor `1`, Iași `1`). Prezența unei garnizoane nu este deci suficientă pentru un bilanț ridicat. Condițiile locale sunt discutate în [HIP-019](HIP-019-anatomia-pacii-perechi-oglinda-4-comutatoare.md).
-4. **Stabilitatea rezultatului.** Asocierea cu garnizoanele majore se menține în toate cele cinci variante de robustețe (`p_rank ≤ 0,0001`) și la recodificarea, pe rând, a fiecărei garnizoane (pondere între `70,0%` și `93,0%`; `p_rank ≤ 0,0002`). Capitala este analizată separat, în [HIP-020](HIP-020-anatomia-bucurestiului-480-morti.md), pentru că o singură valoare extremă ar domina corelațiile.
+4. **Stabilitatea rezultatului.** Asocierea cu garnizoanele majore se menține în toate cele cinci variante de robustețe (`p_rank ≤ 0,0001`) și la recodificarea, pe rând, a fiecărei garnizoane (pondere între `70,0%` și `93,0%`; `p_rank ≤ 0,0002`). Ea se menține și pe a doua statistică a deceselor, publicată de Marin (2010): pentru decesele din 23–31 decembrie, `305` din `342` (`89,2%`; `p_mean = 0,0001`), iar în cele cinci variante stabilite înaintea calculului, între `85,6%` și `89,7%` (`date/protocol_repetare_ipoteza1.md`). Cele două statistici numără, în mare parte, aceleași victime, deci repetarea nu este o confirmare independentă. Capitala este analizată separat, în [HIP-020](HIP-020-anatomia-bucurestiului-480-morti.md), pentru că o singură valoare extremă ar domina corelațiile.
 5. **Frontiera de est.** Datele nu susțin o acțiune la frontiera cu URSS, dar efectul nu poate fi separat de lipsa garnizoanelor majore. Vezi [HIP-005](HIP-005-anatomia-cifrelor-turisti-sovietici.md) și [HIP-010](HIP-010-interventia-sovietica-si-contradictia-t0.md).
 6. **Statut față de literatură.** Faptul că cei mai mulți morți sunt după `22 decembrie` este cunoscut. Concentrarea lor în județele cu garnizoane majore este cuantificată aici.
 

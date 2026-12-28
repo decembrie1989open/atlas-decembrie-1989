@@ -1,0 +1,13 @@
+REPETAREA TESTULUI IPOTEZEI I PE STATISTICA PUBLICATĂ DE MARIN (2010)
+Totalurile tipărite: corespund sumelor
+23–31 decembrie (principală): 305 din 342 de decese în cele 18 județe cu garnizoane (89,2%); medii 16,94 și 1,68; p_mean = 0,0001, p_rank = 0,0001
+   efectivele Securității: ρ = -0,053 (p = 0,8335) între județele cu garnizoane; ρ = -0,177 (p = 0,4280) între celelalte
+22–31 decembrie: 367 din 410 de decese în cele 18 județe cu garnizoane (89,5%); medii 20,39 și 1,95; p_mean = 0,0001, p_rank = 0,0001
+   efectivele Securității: ρ = -0,020 (p = 0,9379) între județele cu garnizoane; ρ = -0,172 (p = 0,4402) între celelalte
+23–25 decembrie: 270 din 301 de decese în cele 18 județe cu garnizoane (89,7%); medii 15,00 și 1,41; p_mean = 0,0001, p_rank = 0,0001
+   efectivele Securității: ρ = -0,038 (p = 0,8787) între județele cu garnizoane; ρ = -0,126 (p = 0,5735) între celelalte
+23–31 decembrie, fără Sibiu și Brașov: 220 din 257 de decese în cele 16 județe cu garnizoane (85,6%); medii 13,75 și 1,68; p_mean = 0,0001, p_rank = <0,0001
+   efectivele Securității: ρ = -0,142 (p = 0,6002) între județele cu garnizoane; ρ = -0,177 (p = 0,4280) între celelalte
+toate, în afară de 17–21 decembrie: 418 din 471 de decese în cele 18 județe cu garnizoane (88,7%); medii 23,22 și 2,41; p_mean = 0,0001, p_rank = 0,0001
+   efectivele Securității: ρ = 0,077 (p = 0,7555) între județele cu garnizoane; ρ = -0,228 (p = 0,3082) între celelalte
+Concluzia, după regula din protocol: asocierea se menține

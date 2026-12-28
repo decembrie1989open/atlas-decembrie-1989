@@ -1,6 +1,6 @@
 # What Can Be Established by Computation? Statistics, Text Comparison and Language Models Applied to Official Documents on Romania's December 1989
 
-**Short English version, based on Working Paper v4.3 (December 2026) | December 1989 · Open Data (independent project in text and data analysis) | Concept DOI: `10.5281/zenodo.25481446`**
+**Short English version, based on Working Paper v4.4 (December 2026) | December 1989 · Open Data (independent project in text and data analysis) | Concept DOI: `10.5281/zenodo.25481446`**
 
 **Interactive site and data (in Romanian):** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`
 
@@ -10,7 +10,7 @@
 >
 > The language model applied a written rule consistently (kappa 0.782 between two runs), and true or false information about the city and the death toll did not systematically change its codes. It nevertheless recognised the city in 24.2% of its answers although the names had been removed. The procedure is therefore called *coding of masked texts*, not blind coding. Agreement with human coders has not been measured; this is the main limit of the study.
 
-This is not a translation. It is a self-contained account of the method and of three applications. The Romanian version, of 127 pages, remains the reference text: it contains all ten hypotheses, the rules, the tables and the documentary file. Chapter numbers in this text refer to it.
+This is not a translation. It is a self-contained account of the method and of three applications. The Romanian version, of 128 pages, remains the reference text: it contains all ten hypotheses, the rules, the tables and the documentary file. Chapter numbers in this text refer to it.
 
 ---
 
@@ -209,6 +209,8 @@ Each application follows the same order: the data, the result, the ways in which
 3. *The size of cities.* Siani-Davies (1995, p. 87) already observed that violence tended to be centred on large administrative centres, which usually had garrisons, and related it to the size of the settlement. After controlling for urban population, the rank correlation falls from 0.674 to 0.587 and remains significant (*p* = 0.0002).
 4. *The author's choices.* The list of garrisons was drawn up after exploring the same data. When each garrison is removed in turn, the share of deaths stays between 70.0% and 93.0%. This shows that the result does not depend on one county, not that the list is right.
 
+**Repetition on a second set of death counts.** All these figures come from one table, that of the 2019 indictment. The test was therefore repeated on the statistics published by the Institute of the Romanian Revolution (Marin 2010), with the same counties, garrisons and tests. The rules were written before the computation, but after a first reading of the table, so this is a check of robustness, not a test on unknown data. For deaths dated 23–31 December, the garrison counties account for 305 of 342, that is, 89.2% (*p* = 0.0001). In the five variants fixed beforehand the share lies between 85.6% and 89.7%, and the association remains. Among the garrison counties there is again no correlation with Securitate staff (ρ = −0.053; *p* = 0.8335). The two tables count largely the same victims, and the list of garrisons is the same: the repetition does not confirm the deaths independently, nor does it show that the list is right.
+
 **What is not decided.** The same distribution is compatible with the garrison as a source of fire and as its target. Only documents that record the hour, the direction and the ammunition can decide between them. The result concerns counties, not persons: it does not show that anyone died near a garrison or because of it. An independent list, made by a specialist in military history, would be the most useful check.
 
 ### 6.2. All encounters, not only the incidents: verification and opening fire (Hypothesis III)
@@ -360,6 +362,7 @@ The full list of the 43 sources, with links, is in Appendix C of the Romanian ve
 - Kapetanovic, Ante et al., *Anchoring Bias in LLM-as-a-Judge Systems: Prior Scores Compromise Evaluation Independence*, paper at CIKM 2026, [arXiv:2608.25869](https://arxiv.org/abs/2608.25869), accessed 27 December 2026.
 - Lin, Hao, Yongjun Zhang, *Navigating the Risks of Using Large Language Models for Text Annotation in Social Science Research*, preprint, [arXiv:2503.22040](https://arxiv.org/abs/2503.22040), 2025, accessed 27 December 2026.
 - Liu, Alex et al., *Agreement Is Not Quality: Blind Expert Verification of Human and LLM Qualitative Coding When Human Consensus Is Not Ground Truth*, preprint, [arXiv:2607.28890](https://arxiv.org/abs/2607.28890), 2026, accessed 27 December 2026.
+- Marin, Valentin, *Martirii Revoluției în date statistice* [The martyrs of the Revolution in statistical data], Bucharest, Institute of the Romanian Revolution of December 1989, 2010, [excerpt](https://institutulrevolutiei.ro/wp-content/uploads/2024/07/Valentin-Marin-MArtirii-in-date-statistice-pt-site-1.pdf).
 - Matsuura, Misaki, Sayantan Kumar, Ojas Kadam, Jeremy C. Weiss, *Hindsight Bias in Clinical Temporal Reasoning: How Future Data Exposure Affects Large Language Model Judgment*, preprint, [arXiv:2609.13454](https://arxiv.org/abs/2609.13454), 2026, accessed 28 December 2026.
 - Pangakis, Nicholas, Samuel Wolken, Neil Fasching, *Automated Annotation with Generative AI Requires Validation*, preprint, [arXiv:2306.00176](https://arxiv.org/abs/2306.00176), 2023, accessed 27 December 2026.
 - Reiter, Thomas et al., *Reliable but Design-Sensitive: Instrument Uncertainty in LLM Annotation*, preprint, [arXiv:2609.35824](https://arxiv.org/abs/2609.35824), 2026, accessed 28 December 2026.

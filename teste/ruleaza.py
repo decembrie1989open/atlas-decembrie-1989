@@ -20,7 +20,7 @@ def citeste(f):
     with open(R/f,encoding='utf8') as h: return list(csv.DictReader(h))
 def git(*a): return subprocess.run(['git','-C',str(R),*a],capture_output=True,text=True)
 def ruleaza(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s),*(['date/teste_v4'] if s=='teste_v4.py' else [])],cwd=R,capture_output=True,text=True)
-REZ=['teste_v4.py','extrage_fragmente.py','experimente_v4.py','analyze_macro_hypotheses.py','exemple_metodologie.py','controale_text.py','controale_statistice.py','controale_documentare.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
+REZ=['teste_v4.py','extrage_fragmente.py','experimente_v4.py','analyze_macro_hypotheses.py','exemple_metodologie.py','controale_text.py','controale_statistice.py','controale_documentare.py','repetare_ipoteza1.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
 CONTROL=[p.name for p in sorted((R/'scripturi').glob('*.py')) if "'--proba'" in p.read_text(encoding='utf8')]
 def proba(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s),'--proba'],cwd=R,capture_output=True,text=True)
 LENTE=['analyze_pillar2_pillar3.py','experimente_v4.py','analyze_macro_hypotheses.py']; ordine=lambda L:sorted(L,key=lambda s:LENTE.index(s) if s in LENTE else 9)
@@ -113,7 +113,7 @@ def _():
 def _():
     def primul(f): return git('log','--diff-filter=A','--format=%H','--',f).stdout.split()[-1:]
     e=[]
-    for a,b in(('date/protocol_teste_v4.md','date/teste_v4/t3_coduri.csv'),('scripturi/teste_v4.py','date/teste_v4/t3_coduri.csv'),('date/teste_v4/t1_bilant.csv','date/teste_v4/t1_coduri.csv'),('date/protocol_teste_v4.md','date/teste_v4/t2_episoade.csv'),*((x,f'date/experimente_v4/{y}.csv') for x in('date/protocol_experimente_v4.md','scripturi/experimente_v4.py') for y in('e1','e2'))):
+    for a,b in(('date/protocol_repetare_ipoteza1.md','date/decese_marin_2010.csv'),('date/protocol_teste_v4.md','date/teste_v4/t3_coduri.csv'),('scripturi/teste_v4.py','date/teste_v4/t3_coduri.csv'),('date/teste_v4/t1_bilant.csv','date/teste_v4/t1_coduri.csv'),('date/protocol_teste_v4.md','date/teste_v4/t2_episoade.csv'),*((x,f'date/experimente_v4/{y}.csv') for x in('date/protocol_experimente_v4.md','scripturi/experimente_v4.py') for y in('e1','e2'))):
         x,y=primul(a),primul(b)
         if y and (not x or x==y or git('merge-base','--is-ancestor',x[0],y[0]).returncode): e.append(f'{b} nu are înaintea lui {a}')
     return e
@@ -604,6 +604,10 @@ def _():
         n=re.sub(r', p\. N$','',x)
         e+=[f'{n}: citată în {u}, deși este sursă neoficială' for u,z in (('capitolul 1',cap1),('caseta unui verdict',casete)) if n in z or n.split()[0] in z]
     return e
+@test('Pagina unei lucrări citate nu duce la altă sursă')
+def _():
+    # „Marin 2010, p. 12” și „Marin (2010, p. 12)”: numărul paginii este al lucrării numite; numai Bălan 2011 face parte din corpus
+    return [f'{p.name}: „{a} {b}, {c}” duce la {u}' for p in R.glob('*.html') for a,b,u,c in re.findall(r'([A-ZĂÂÎȘȚ][\w-]*[a-zăâîșț]) \(?((?:19|20)\d\d), <a class="src-ref" href="([^"]+)"[^>]*>(p\. [^<]*)',p.read_text(encoding='utf8')) if (a,b)!=('Bălan','2011') and not u.startswith('anexe.html#')]
 EN=R/'working-paper/atlas-december-1989-short-en.md'
 VERDICTE_EN={'Asociere robustă':'Robust association','Exploratorie':'Exploratory','Mecanism plauzibil':'Plausible mechanism','Susținută':'Supported','Descriptivă':'Descriptive'}
 CONDITII_EN={'listă de garnizoane stabilite de autor':'list drawn up by the author','nu arată cauza':'does not show the cause','recunoscute de codificatori':'recognised by the coders','Turda rămâne':'Turda case remains','semnalelor radar':'radar signals','direcția incertă':'direction uncertain','stenogramă refăcută':'reconstructed transcript','vol. XII':'vol. XII','cel puțin cinci':'at least five','în limitele corpusului':'within the limits of the corpus','testul inferențial retras':'inferential test was withdrawn','nu dovedește absența atacatorilor':'does not prove the absence of attackers'}

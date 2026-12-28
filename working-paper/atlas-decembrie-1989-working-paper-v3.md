@@ -1,9 +1,9 @@
 # Ce se poate verifica prin calcul? Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989
 
-**Working Paper v4.3 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
+**Working Paper v4.4 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv și date:** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`  
 **Corpus analizat:** 43 de surse, 1.400.902 cuvinte (77,9% din afara Fondului SRI): 33 de texte incluse în repository și 10 surse externe, indicate prin link | 194 de ancore în fișele de ipoteză și 488 de citate în lucrare și pe site, verificate automat | 14 planșe și 27 de figuri explicative  
-**Notă de versiune:** v4.3 completează v4.2, fără modificarea datelor, a testelor și a tăriei verdictelor. Verdictele sunt reformulate astfel încât să privească documentele și datele, nu evenimentele, iar capitolele 7–18 sunt rescrise în jurul procedeului pe care îl demonstrează. Pentru capitolele 9–18 sunt adăugate controale care arată cât depind rezultatele de alegerile autorului și de tăcerile surselor. Constatările CEDO despre anchete, prezentate până acum ca Ipoteza V.b, devin context. Sunt publicate fragmentele mascate folosite în experimentele E1–E4. Ordinea lucrării rămâne cea din v4.0: partea I prezintă metoda, iar partea a II-a, aplicația ei. Ipotezele sunt renumerotate în ordinea capitolelor. Anexele sunt reorganizate: A cuprinde regulile și testele, iar E, materialul istoric. În capitolele despre metodă și în ghid sunt adăugate cincisprezece figuri explicative. Corespondența numerelor vechi cu cele noi se află în Anexa D, iar corecturile din v3.2–v4.2, în erata de pe site.
+**Notă de versiune:** v4.4 completează v4.3, fără modificarea verdictelor. Este adăugată o versiune scurtă în engleză. Testul Ipotezei I este repetat pe o a doua statistică a deceselor, după un protocol scris înaintea calculului, cu același rezultat. Studiul este pus în relație cu lucrări care nu fuseseră consultate, iar șase afirmații sunt corectate (Anexa D). Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D, iar corecturile din v3.2–v4.2, în erata de pe site.
 
 ---
 
@@ -753,9 +753,25 @@ Testul verifică dacă o asemenea diferență ar putea apărea din întâmplare.
 
 **4. Alegerile autorului.** Lista garnizoanelor a fost stabilită după explorarea acelorași date, ceea ce poate favoriza rezultatul. La eliminarea, pe rând, a fiecărei garnizoane, ponderea morților rămâne între 70,0% și 93,0%. Proba arată că rezultatul nu depinde de un singur județ, nu și că lista este corectă. Celelalte limite ale modelului sunt prezentate în Anexa A.1.
 
+### Repetarea pe o a doua statistică
+
+Toate cifrele de mai sus provin dintr-un singur tabel al deceselor, cel din rechizitoriul din 2019. Testul a fost de aceea repetat pe statistica publicată de Institutul Revoluției Române (Marin 2010), care numără decesele pe județe și pe zile. Județele, garnizoanele și testele sunt aceleași. Regulile au fost scrise înaintea calculului, dar după o primă lectură a tabelului (`date/protocol_repetare_ipoteza1.md`); repetarea este deci un control al robusteții, nu un test pe date necunoscute.
+
+| Decesele numărate | În județele cu garnizoane | În toată provincia | Pondere | p, medii | p, ranguri |
+|---|---:|---:|---:|---:|---:|
+| **23–31 decembrie (varianta principală)** | 305 | 342 | **89,2%** | 0,0001 | 0,0001 |
+| 22–31 decembrie | 367 | 410 | 89,5% | 0,0001 | 0,0001 |
+| 23–25 decembrie | 270 | 301 | 89,7% | 0,0001 | 0,0001 |
+| 23–31 decembrie, fără Sibiu și Brașov | 220 | 257 | 85,6% | 0,0001 | <0,0001 |
+| Toate, în afară de cele din 17–21 decembrie | 418 | 471 | 88,7% | 0,0001 | 0,0001 |
+
+*Ziua de 22 decembrie nu intră în varianta principală, deoarece tabelul nu separă orele de dinainte și de după fuga lui Nicolae Ceaușescu.*
+
+Asocierea se menține în toate cele cinci variante. Nici aici nu apare, între județele cu garnizoane, o corelație cu efectivele Securității (ρ = −0,053; p = 0,8335). Rezultatul nu depinde, așadar, de tabelul folosit. Cele două statistici numără însă, în mare parte, aceleași victime, iar lista garnizoanelor este aceeași: repetarea nu confirmă independent decesele și nu arată că lista este corectă.
+
 ### Un test care nu poate răspunde
 
-Aceleași date permit și întrebarea dacă distrugerea arhivelor Securității este asociată cu numărul victimelor. Cele opt județe care au raportat distrugeri au în medie 4,75 morți, față de 10,47 în celelalte (p = 0,5672). Rezultatul nu înseamnă că legătura nu există: cu opt județe, testul ar putea rata și o legătură reală. El se raportează ca *neconcludent*.
+Datele din 2019 permit și întrebarea dacă distrugerea arhivelor Securității este asociată cu numărul victimelor. Cele opt județe care au raportat distrugeri au în medie 4,75 morți, față de 10,47 în celelalte (p = 0,5672). Rezultatul nu înseamnă că legătura nu există: cu opt județe, testul ar putea rata și o legătură reală. El se raportează ca *neconcludent*.
 
 ### Ce nu decide calculul
 
@@ -1664,6 +1680,8 @@ Anexa cuprinde regulile de codificare, testele complete și tabelele din care re
 
 Asocierea se menține în toate cele cinci variante de robustețe, inclusiv după eliminarea Sibiului și a Brașovului, caz în care județelor cu garnizoane majore le revin 88,1% dintre decese (capitolul 4). Pentru efectivele Securității, rezultatul este diferit. Pe ansamblul provinciei există o corelație moderată (r = 0,313; ρ = 0,411, p = 0,0089), care nu se mai observă însă nici între cele 18 județe cu garnizoane majore (r = −0,005; ρ = −0,068), nici între celelalte 22 (ρ = 0,041; p = 0,85). Grupurile sunt prea mici pentru a exclude un efect moderat. Rezultatul sugerează un efect de compoziție: județele cu garnizoane majore aveau în medie 159 de cadre, iar celelalte 91. Variabila nu include Trupele de Securitate, USLA și Direcția a V-a; testul nu permite concluzii asupra rolului acestora.
 
+**A doua statistică a deceselor.** Tabelul publicat de Marin (2010, p. 12–14) este întocmit după un dicționar coordonat de Gheorghe Sbârnă și consemnează județul în care a survenit decesul, care poate fi cel al spitalului. Rândurile județelor Cluj și Olt lipsesc din el, deși totalul general le cuprinde; valorile lor au fost luate din tabelele separate pentru civili și pentru militari ale aceleiași lucrări, iar cu ele toate sumele sunt egale cu totalurile tipărite. În varianta principală, media este de 16,94 decese în județele cu garnizoane majore și de 1,68 în celelalte. Corelația cu efectivele Securității nu este semnificativă în nicio variantă: între județele cu garnizoane, ρ ia valori de la −0,142 la 0,077, iar între celelalte, de la −0,228 la −0,126. Valorile p nu intră în familia celor șapte teste corectate, deoarece repetarea verifică un rezultat existent. Regula de interpretare, stabilită înaintea calculului, cerea ca asocierea să se mențină în toate cele cinci variante.
+
 **Populația urbană.** Populația urbană constituie cea mai directă explicație alternativă, deoarece orașele mari puteau avea atât garnizoane mai importante, cât și mai multe victime. Un test suplimentar, separat de familia testelor corectate, folosește populația urbană a județelor la [recensământul din 7 ianuarie 1992](https://www.recensamantromania.ro/wp-content/uploads/2021/11/vol1_t1.xls). La 100.000 de locuitori din mediul urban revin 5,61 morți în județele cu garnizoane majore și 0,63 în celelalte. După controlul populației, corelația de rang dintre statutul de garnizoană și numărul morților scade de la 0,674 la 0,587 și rămâne semnificativă (p = 0,0002, prin permutări în interiorul cvartilelor de populație), inclusiv după eliminarea județelor Sibiu, Brașov și Timiș (0,576; p = 0,0009). Comparația este mai puțin concludentă la extreme: din cvartila județelor cu cea mai mică populație urbană face parte un singur județ cu garnizoană majoră, iar din cea superioară, nouă dintre cele zece.
 
 **Limitele modelului.** Modelul are trei limite de construcție. Efectivele militare, corelate probabil cu statutul de garnizoană, nu sunt incluse, deoarece nu a fost identificată o sursă publică privind numărul militarilor din fiecare garnizoană în 1989. Lista garnizoanelor este stabilită de autor, după explorarea acelorași date, iar criteriul lasă loc aprecierii: Ialomița, unde se afla regimentul de elicoptere de la Alexeni (`OFF-2022, p. 95`), nu a fost inclusă. Rezultatul nu depinde însă de un singur județ: la eliminarea, pe rând, a fiecărei garnizoane din listă, ponderea morților rămâne între 70,0% și 93,0% (`p_rank ≤ 0,0002`). În sfârșit, testele presupun că județele sunt interschimbabile; deplasarea unităților dintr-un județ în altul și dependența dintre județele vecine nu au fost modelate, iar valorile `p` sunt orientative.
@@ -2237,7 +2255,7 @@ Lista cuprinde izvoarele și lucrările citate sau incluse în corpus. Codul din
 | A.13 | E.10 | Parcursul dosarului principal |
 | A.14 | E.3 | Comanda la nivel central |
 
-### Modificările din versiunile 3.3–4.3
+### Modificările din versiunile 3.3–4.4
 
 Cele 177 de corecturi introduse în versiunile 3.2–4.2 și istoricul complet al acestor versiuni se află pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html#anexa-d) și în fișierul [`erata-v3.2-v4.2.md`](https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/working-paper/erata-v3.2-v4.2.md). Pe scurt:
 
@@ -2250,6 +2268,8 @@ Cele 177 de corecturi introduse în versiunile 3.2–4.2 și istoricul complet a
 
 Versiunea 4.3 nu modifică datele, testele și tăria verdictelor. Ea reformulează verdictele astfel încât să privească documentele și datele, nu evenimentele, rescrie capitolele 7–18 în jurul procedeului pe care îl demonstrează, separă detaliile testelor (Anexa A) de materialul istoric (Anexa E), trece fosta Ipoteză V.b printre elementele de context, deoarece este o constatare a CEDO, nu un rezultat al calculului, și publică fragmentele mascate folosite în experimentele E1–E4. Ipotezele sunt renumerotate în ordinea capitolelor, iar figurile, în ordinea apariției. Enunțurile Ipotezelor II și III, testate după un protocol scris înainte, rămân neschimbate. Pentru capitolele 12–14, comparația textelor, numărarea mențiunilor și căutarea termenului au fost repetate cu alte praguri, alte liste și alte forme, după o regulă scrisă înaintea calculului (`date/protocol_controale_text.md`); verdictele se mențin. Pentru capitolele 9, 10, 11, 15 și 17, controalele arată la câte schimbări rezistă rezultatele (`date/protocol_controale_statistice.md`). La Ipoteza III, ajung 16 întâlniri nemenționate de surse pentru ca asocierea să nu mai fie semnificativă, limită scrisă acum în capitol. La Ipoteza VII au fost găsite trei neconcordanțe noi (Anexa A.7). Pentru capitolele 16 și 18, controalele măsoară cât valorează o absență (`date/protocol_controale_documentare.md`): singura mențiune a României în stenograma de la Malta arată puțin, deoarece și ceilalți aliați ai Uniunii Sovietice apar rar. Primul tabel de mai jos cuprinde două corecturi, privind descrierea procedeului de codificare. Al doilea redă formele vechi și cele noi ale unor formulări; ele nu sunt numărate printre corecturi.
 
+Versiunea 4.4 nu modifică verdictele. Ea adaugă o versiune scurtă în engleză, repetă testul Ipotezei I pe o a doua statistică a deceselor și corectează șase afirmații, după lectura unor lucrări citate sau neconsultate până atunci. Cuprinsul primei pagini a site-ului este generat din lucrare și arată toate figurile.
+
 ### Corecturi introduse în v4.3
 
 | În versiunile anterioare | În v4.3 |
@@ -2257,11 +2277,9 @@ Versiunea 4.3 nu modifică datele, testele și tăria verdictelor. Ea reformulea
 | Capitolul 5: pentru decesele din București, codificatorilor le-ar fi fost ascunse numele (v4.0–v4.2) | Era ascuns numai numele victimei. În cel puțin 26 dintre cele 362 de texte au rămas nume întregi ale altor persoane; textele nu au fost publicate, iar codurile nu se modifică |
 | Capitolul 5: datele experimentelor E1–E4 erau prezentate ca publice, fără precizare (v4.0–v4.2) | Fragmentele trimise modelelor nu fuseseră publicate; ele sunt publicate în v4.3, în `texte_mascate/` |
 
-### Corecturi pregătite după v4.3
+### Corecturi introduse în v4.4
 
-Corecturile provin din lectura lucrărilor citate și a unor publicații care nu fuseseră consultate. Datele, testele și verdictele nu se modifică.
-
-| În versiunile anterioare | Forma corectată |
+| În versiunile anterioare | În v4.4 |
 |---|---|
 | Capitolul 7: Richard Andrew Hall și Roland O. Thomasson erau prezentați ca doi autori | Thomasson este pseudonimul lui Hall, potrivit propriei declarații (Thomasson 2025, p. 75, n. 1); textele lor nu sunt două surse independente |
 | Capitolul 7: concentrarea deceselor în județele cu garnizoane majore și repartizarea lor pe județe erau prezentate ca rezultate ale studiului | Prima a fost observată de Siani-Davies (1995), a doua, publicată de Marin (2010). Studiului îi aparține testul statistic |

@@ -100,6 +100,9 @@ def compara(D, T):
     return o
 
 
+def p4(x): return nr(x, 4) if round(x, 4) else '<0,0001'   # ca la testul inițial: patru zecimale
+
+
 def p1(x): return x if isinstance(x, float) else x[-1]
 
 
@@ -115,7 +118,7 @@ def scrie(O, T):
     print('REPETAREA TESTULUI IPOTEZEI I PE STATISTICA PUBLICATĂ DE MARIN (2010)')
     e = verificari(T); print('Totalurile tipărite:', 'corespund sumelor' if not e else ''); [print('  ', x) for x in e]
     for nume, n, m, a, b, p, q, c in O:
-        print(f'{nume}: {a} din {a + b} de decese în cele {n} județe cu garnizoane ({nr(100 * a / (a + b), 1)}%); medii {nr(a / n, 2)} și {nr(b / m, 2)}; p_mean = {nr(p, 4)}, p_rank = {nr(q, 4)}')
+        print(f'{nume}: {a} din {a + b} de decese în cele {n} județe cu garnizoane ({nr(100 * a / (a + b), 1)}%); medii {nr(a / n, 2)} și {nr(b / m, 2)}; p_mean = {p4(p)}, p_rank = {p4(q)}')
         print(f'   efectivele Securității: ρ = {nr(c[1][0], 3)} (p = {nr(p1(c[1][1]), 4)}) între județele cu garnizoane; ρ = {nr(c[0][0], 3)} (p = {nr(p1(c[0][1]), 4)}) între celelalte')
     print('Concluzia, după regula din protocol:', concluzie(O))
 
