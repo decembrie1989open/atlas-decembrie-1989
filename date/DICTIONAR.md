@@ -41,6 +41,33 @@ Rânduri: 42. Un rând este un județ sau municipiul București. Date preluate d
 | `iso_code` | codul internațional al județului | text |
 | `populatie_urbana_1992` | locuitorii municipiilor și orașelor din județ | număr întreg |
 
+### `decese_marin_2010.csv`
+Rânduri: 44. Un rând este un județ, o categorie fără județ sau totalul general din statistica publicată de Institutul Revoluției Române (Marin 2010, tabelele A, A1 și A2). O celulă goală înseamnă că sursa nu indică niciun deces. Date preluate din surse, prin program, după `protocol_repetare_ipoteza1.md`. Folosit la repetarea testului Ipotezei I.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `judet` | numele județului, fără diacritice; Bucureștiul și Ilfovul sunt publicate împreună, iar ultimele trei rânduri nu sunt județe | text |
+| `17` | persoanele decedate la 17 decembrie 1989 | număr întreg; gol |
+| `18` | persoanele decedate la 18 decembrie 1989 | număr întreg; gol |
+| `19` | persoanele decedate la 19 decembrie 1989 | număr întreg; gol |
+| `20` | persoanele decedate la 20 decembrie 1989 | număr întreg; gol |
+| `21` | persoanele decedate la 21 decembrie 1989 | număr întreg; gol |
+| `22` | persoanele decedate la 22 decembrie 1989 | număr întreg; gol |
+| `23` | persoanele decedate la 23 decembrie 1989 | număr întreg; gol |
+| `24` | persoanele decedate la 24 decembrie 1989 | număr întreg; gol |
+| `25` | persoanele decedate la 25 decembrie 1989 | număr întreg; gol |
+| `26` | persoanele decedate la 26 decembrie 1989 | număr întreg; gol |
+| `27` | persoanele decedate la 27 decembrie 1989 | număr întreg; gol |
+| `28` | persoanele decedate la 28 decembrie 1989 | număr întreg; gol |
+| `29` | persoanele decedate la 29 decembrie 1989 | număr întreg; gol |
+| `30` | persoanele decedate la 30 decembrie 1989 | număr întreg; gol |
+| `31` | persoanele decedate la 31 decembrie 1989 | număr întreg; gol |
+| `data_necunoscuta` | persoanele decedate în decembrie 1989 la o dată neprecizată | număr întreg; gol |
+| `total_dec` | totalul tipărit pentru decembrie 1989 | număr întreg; gol |
+| `dupa_1_ian` | persoanele decedate după 1 ianuarie 1990 | număr întreg; gol |
+| `total` | totalul tipărit | număr întreg; gol |
+| `tabelul` | tabelul din care provin cifrele; rândurile Clujului și Oltului lipsesc din tabelul A și sunt suma tabelelor pentru civili și pentru militari | `A` = tabelul general; `A1 + A2` = suma tabelelor pentru civili și militari |
+
 ### `dataset_bucuresti_dispozitiv_1989.csv`
 Rânduri: 31. Un rând este un obiectiv apărat de armată în București sau Ilfov ori un grup de alte locuri. Date preluate din extrasul rechizitoriului din 2019; gruparea pe zone aparține autorului.
 

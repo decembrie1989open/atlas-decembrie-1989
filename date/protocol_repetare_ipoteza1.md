@@ -41,4 +41,7 @@ Valorile p nu intră în familia celor șapte teste corectate prin procedura Hol
 Cele două tabele numără, în mare parte, aceleași victime; acordul lor nu este o confirmare independentă a deceselor. Lista garnizoanelor rămâne cea a autorului. Tabelul lui Marin consemnează județul în care a survenit decesul, care poate fi cel al spitalului. Asocierea nu arată cauza.
 
 ## Abateri
-Niciuna până la data calculului.
+Consemnate după extragere și înaintea calculului testelor.
+
+1. **Rândurile județelor Cluj și Olt lipsesc din tabelul A**, deși totalul general le cuprinde. Valorile lor sunt luate din tabelele A1 (civili) și A2 (militari) ale aceleiași lucrări, p. 16, 17, 19 și 20, adunate: 45 de decese în Cluj și 3 în Olt. După completare, toate sumele pe rânduri și pe coloane sunt egale cu totalurile tipărite.
+2. Coordonatele din PDF sunt rotite, iar antetul se caută ca rând care cuprinde toate zilele; programul a fost completat după commitul protocolului.

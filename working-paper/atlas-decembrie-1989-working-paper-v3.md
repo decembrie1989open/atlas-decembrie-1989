@@ -232,12 +232,13 @@ Cifrele din 2022, 857 de morți și 2.382 de răniți, nu au fost introduse în 
 
 ### Toate seturile de date
 
-Setul județean este numai unul dintre cele adunate sau create pentru acest studiu. Repository-ul cuprinde 29 de tabele, prezentate mai jos după conținut. Coloana *Originea* arată ce fel de verificare permite fiecare. O cifră *preluată* poate fi confruntată cu documentul, iar una *calculată* poate fi obținută din nou, cu scriptul și cu textele-sursă. Una *codificată* este o încadrare după o regulă scrisă, deci o judecată care poate fi contestată. *Codificat separat* înseamnă că încadrarea a fost făcută de instanțe ale unui model de limbaj care nu primiseră ipoteza și bilanțul (capitolul 5).
+Setul județean este numai unul dintre cele adunate sau create pentru acest studiu. Repository-ul cuprinde 30 de tabele, prezentate mai jos după conținut. Coloana *Originea* arată ce fel de verificare permite fiecare. O cifră *preluată* poate fi confruntată cu documentul, iar una *calculată* poate fi obținută din nou, cu scriptul și cu textele-sursă. Una *codificată* este o încadrare după o regulă scrisă, deci o judecată care poate fi contestată. *Codificat separat* înseamnă că încadrarea a fost făcută de instanțe ale unui model de limbaj care nu primiseră ipoteza și bilanțul (capitolul 5).
 
 | Setul | Fișierele | Rânduri | Originea | Folosit la |
 |---|---|---:|---|---|
 | **Județele** | `dataset_42_judete_1989.csv` | 42 | Preluat; trei caracteristici, codificate de un singur codificator | Ipotezele I și II |
 | **Populația urbană în 1992** | `populatie_urbana_1992.csv` | 42 | Preluat | Ipoteza I |
+| **Decesele pe județe și pe zile, a doua statistică** | `decese_marin_2010.csv` | 44 | Preluat | Ipoteza I, repetarea testului |
 | **Dispozitivul militar din București și Ilfov** | `dataset_bucuresti_dispozitiv_1989.csv` | 31 | Preluat; gruparea pe zone aparține autorului | București |
 | **Textele mascate** | `texte_mascate/pachete.csv`; `texte_mascate/fragmente.csv` | 18; 229 | Extras din surse și mascat | Ipoteza II; experimentele E1–E4 |
 | **Condițiile din orașe și bilanțurile lor** | `teste_v4/t1_coduri.csv`; `teste_v4/t1_bilant.csv` | 54; 18 | Codificat separat; bilanțurile, preluate | Ipoteza II |
