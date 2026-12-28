@@ -740,7 +740,7 @@ def make_fig4():
                 txt(d, x, mid + 18, sub, FR(21), INK2, anchor="mm")
         cy += rh + 1
     txt(d, M, cy + 22, "Cluj-Napoca: 236 de cadre în întregul județ Cluj, care include Turda. Codificare realizată de autor, după cunoașterea bilanțurilor.", FR(21), INK2, anchor="lm")
-    txt(d, M, cy + 52, "„Neconsemnat”: sursele nu descriu condiția; nu înseamnă că ea a lipsit. Temeiul fiecărei codificări: Anexa A.1.", FR(21), INK2, anchor="lm")
+    txt(d, M, cy + 52, "„Neconsemnat”: sursele nu descriu condiția; nu înseamnă că ea a lipsit. Temeiul fiecărei codificări: Anexa A.2.", FR(21), INK2, anchor="lm")
     finish_canvas(img, OUT_DIR / "fig4_anatomia_pacii_perechi_oglinda_hip019.png")
 
 
@@ -761,8 +761,8 @@ def make_fig5():
             "fiecare cu verdict și cu probele care ar infirma-o",
             "autorul alege întrebările și decide ce se păstrează",
         ], "Cine lucrează: autorul și modelele de limbaj"),
-        ("3", "Citatele", FOREST, "627 de texte între ghilimele", [
-            "492 de citate din surse, căutate la locul indicat; 135 declarate separat",
+        ("3", "Citatele", FOREST, "628 de texte între ghilimele", [
+            "488 de citate din surse, căutate la locul indicat; 140 declarate separat",
             "194 de ancore în fișele ipotezelor",
             "se verifică existența citatului, nu interpretarea",
         ], "Cine lucrează: programul"),

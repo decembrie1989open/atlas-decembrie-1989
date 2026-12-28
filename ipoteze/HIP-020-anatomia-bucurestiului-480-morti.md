@@ -5,7 +5,7 @@
 - **Statut față de literatură:** cunoscut (foc între unități proprii); cuantificat aici
 - **Studiul de caz:** București, studiu de caz pentru Ipotezele II și III
 - **Verdict:** Incidentele în care ambele părți sunt identificate, cu cel puțin 15,4% dintre decese, ilustrează mecanismul Ipotezelor II și III, nu și ponderea lui. Pentru celelalte decese, împrejurările, autorul și proiectilul rămân, de regulă, necunoscute.
-- **Locul în lucrare:** capitolul 11, Figura 10; Anexa A.5.
+- **Locul în lucrare:** capitolul 11, Figura 10; Anexele A.3 și E.7.
 - **Surse principale:** `OFF-2019` și `OFF-2022` (rechizitoriile din dosarul nr. `11/P/2014`), `OFF-1994` Partea IV (Raportul Senatului, București), `PRM-1989-monitorul-oficial-nr2-25dec` (`T0`), `DOS-2011-cedo-asociatia-21-decembrie` (`T3`), `PRM-1989-sri-fond-11408-vol5-tvr` și `vol9-efective-dss` (`T1`, surse instituționale posibil părtinitoare).
 
 Rechizitoriile sunt acte de acuzare. Nu există o hotărâre pe fond, iar persoanele acuzate beneficiază de prezumția de nevinovăție.
@@ -174,7 +174,7 @@ Unele diferențe pot fi simple greșeli de transcriere. Vezi și [HIP-011](HIP-0
 
 ## Completări în v3.8
 
-În ordonanța din 2015, `18` dintre cele `362` de decese din București de după 22 decembrie pot fi încadrate ca foc între unități proprii (unul din `2 ianuarie 1990`), `8` au fost provocate de o persoană în uniformă de gărzi patriotice, `35` de focul militarilor, al gărzilor sau al filtrelor asupra unor civili, iar pentru `293` autorul nu este indicat (`date/decese_ordonanta_2015_agregat.csv`). Rezultatul nu confirmă ponderea de `6,4%`: numai patru decese apar sigur în ambele calcule. Cifrele provin din recitirea tuturor cazurilor pentru v4.0 (Anexa A.5); cele publicate în v3.8–v3.9.2 erau `25`, `36` și `284`.
+În ordonanța din 2015, `18` dintre cele `362` de decese din București de după 22 decembrie pot fi încadrate ca foc între unități proprii (unul din `2 ianuarie 1990`), `8` au fost provocate de o persoană în uniformă de gărzi patriotice, `35` de focul militarilor, al gărzilor sau al filtrelor asupra unor civili, iar pentru `293` autorul nu este indicat (`date/decese_ordonanta_2015_agregat.csv`). Rezultatul nu confirmă ponderea de `6,4%`: numai patru decese apar sigur în ambele calcule. Cifrele provin din recitirea tuturor cazurilor pentru v4.0 (Anexa A.3); cele publicate în v3.8–v3.9.2 erau `25`, `36` și `284`.
 
 ## Controale adăugate în v4.3
 

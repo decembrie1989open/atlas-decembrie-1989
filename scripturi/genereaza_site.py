@@ -5,7 +5,7 @@
   python3 -B scripturi/genereaza_site.py --proba     nu scrie nimic; eșuează dacă o pagină diferă de lucrare sau dacă un bloc al lucrării lipsește de pe site
 
 O zonă marcată:   <!-- lucrare: LOC | CE | opțiuni -->…<!-- /lucrare -->
-  LOC   numărul capitolului (8), anexa (A.2, B, C, D), „sinteza”
+  LOC   numărul capitolului (8), anexa (A, A.2, B, C, D, E.4), „ER” (erata v3.2–v4.2, din fișierul ei), „sinteza”
   CE    titlu · titlu-intreg (cu „Ipoteza II.”) · numar · nota (LOC antet) · caseta [k] · intro · text · infirmare [k] · tabel k · legenda k · randuri k · sectiune: Titlul · procedee · surse · lista · enunt II (propoziția ipotezei, până la primul „;”)
         „sectiune: Titlul / 2” sau „/ Începutul grupei” alege o grupă, adică paragrafele de după un titlu îngroșat de la începutul unui paragraf (0 = cele dinaintea primului)
   opțiuni  tabele (tabelele rămân în text) · fara-titlu · carduri · rand (casete pe rânduri, cu tabele) · grupa-titlu · stats · p=1-2 (paragrafele indicate) · f=1-3 (frazele indicate) · fara-lead (fără titlul îngroșat) · inline (fără <p>)
@@ -20,7 +20,7 @@ R=legaturi.R; PAGINI=('index.html','concluzii.html','metodologie.html','ghid.htm
 # Adresa fiecărui capitol și a fiecărei anexe. Adresele publicate nu se schimbă, chiar dacă numărul capitolului se schimbă.
 TINTE={'1':'index.html#ipoteze','2':'metodologie.html#literatura-metodei','19':'ghid.html#ghid','3':'metodologie.html#corpus','4':'metodologie.html#procedee','5':'metodologie.html#codificare','6':'metodologie.html#reproducere','7':'concluzii.html#literatura','8':'pilon1.html#hip-018',
  '9':'pilon1.html#hip-019','10':'pilon1.html#hip-017','11':'bucuresti.html#focare','12':'pilon2.html#hip-027','13':'pilon2.html#hip-022','14':'pilon2.html#hip-003','15':'pilon2.html#hip-011','16':'pilon3.html#hip-012',
- '17':'pilon3.html#hip-028','18':'pilon3.html#hip-029','20':'concluzii.html#concluzii','B':'anexe.html#anexa-b','C':'anexe.html#anexa-c','D':'anexe.html#anexa-d'}
+ '17':'pilon3.html#hip-028','18':'pilon3.html#hip-029','20':'concluzii.html#concluzii','B':'anexe.html#anexa-b','C':'anexe.html#anexa-c','D':'anexe.html#anexa-d','A':'anexe.html#anexele-a-e','E':'anexe.html#anexele-a-e'}
 IPOTEZE={m[2]:m[1] for m in re.finditer(r'(?m)^## (\d+)\. Ipoteza ([IVX]+)\.',(R/'working-paper/atlas-decembrie-1989-working-paper-v3.md').read_text(encoding='utf8'))}   # numărul ipotezei → capitolul
 
 # ---------- textul ----------
@@ -37,17 +37,17 @@ def linie(t,tot=False):
     return re.sub(r'(?<!\*)\*([^*]+)\*(?!\*)',r'<em>\1</em>',s)
 class Bloc:
     def __init__(b,fel,src,cap,sect,grupa): b.fel,b.src,b.cap,b.sect,b.grupa=fel,src,cap,sect,grupa; b.html=''; b.folosit=0; b.fraze=set()
-def blocuri(md):
+def blocuri(md,cap=None):
     """Blocurile lucrării, în ordine: caseta, titlu, p, lista, tabel, figura, infirmare."""
-    B=[]; cap=sect=None; gr=0; L=md.split('\n'); i=0
+    B=[]; sect=None; gr=0; L=md.split('\n'); i=0
     def pune(f,s): B.append(Bloc(f,s,cap,sect,gr))
     while i<len(L):
         l=L[i].rstrip(); i+=1
         if not l or l=='---' or re.match(r'# ',l): continue
         m=re.match(r'(#{2,3}) (.+)',l)
         if m:
-            t=m[2]; a=re.match(r'(?:Anexa )?([A-D](?:\.\d+)?|\d+)\b',t); gr=0
-            if len(m[1])==2 or re.match(r'A\.\d',t): cap,sect=a[1],None; pune('titlu',t)
+            t=m[2]; a=re.match(r'(?:Anexa )?([A-E](?:\.\d+)?|\d+)\b',t); gr=0
+            if len(m[1])==2 or re.match(r'[AE]\.\d',t): cap,sect=a[1],None; pune('titlu',t)
             else: sect=t; pune('h3',t)
         elif l[0]=='>':
             q=[l]
@@ -95,7 +95,7 @@ def randare(B):
     n=defaultdict(int)
     for b in B:
         tot=b.sect in('Bibliografie','Sistemul de citare')
-        if b.fel=='titlu': b.html=f'<h2>{linie(re.sub(r"^(?:Anexa [B-D] — |[0-9]+[.] (?:Ipoteza [IVX]+[.] )?)","",fara_hip(b.src)))}</h2>'
+        if b.fel=='titlu': b.html=f'<h2>{linie(re.sub(r"^(?:Anexa [A-E] — |[0-9]+[.] (?:Ipoteza [IVX]+[.] )?)","",fara_hip(b.src)))}</h2>'
         elif b.fel in('h3','h3b'): b.html=f'<h3>{linie(b.src)}</h3>'
         elif b.fel=='h4': b.html=f'<h4>{linie(b.src)}</h4>'
         elif b.fel=='caseta': b.html=caseta(b.src)
@@ -146,10 +146,12 @@ def alege(B,loc,ce,op):
     elif fel=='intro': X=[b for b in C if b.sect is None and b.fel in('p','lista')]
     elif fel=='surse': X=[b for b in C if b.fel=='tabel'][:1]
     elif fel=='procedee': X=[b for b in C if b.sect==C_PROC]
-    else: X=[b for b in C if (b.sect is not None or loc[0] in 'ABCDs') and b.fel not in('titlu','caseta','infirmare')]
+    else: X=[b for b in C if (b.sect is not None or loc[0] in 'ABCDEs') and b.fel not in('titlu','caseta','infirmare')]
     if not X: raise ValueError(f'{loc} | {ce}: niciun bloc')
     return X
-ABSENTE={'A':'ordinea anexelor în PDF; pe site, fiecare anexă se află la ipoteza ei'}   # blocurile care nu au loc pe site, cu motivul
+def absent(b):
+    """Blocurile care nu au loc pe site: nota fișierului cu erata veche și rezumatul ei din Anexa D, deoarece site-ul redă tot istoricul."""
+    return b.cap=='ER' and b.sect is None or b.cap=='D' and b.sect.startswith('Modificările din') and (b.fel=='lista' or b.src.startswith('Cele 177 de corecturi'))
 C_PROC='Procedeele de calcul și scripturile'
 def lead(b):
     """Desparte titlul îngroșat de la începutul unui paragraf de restul lui."""
@@ -258,8 +260,8 @@ def legende(B,s):
 REPETATE=('Niciuna dintre cele două versiuni nu a fost confirmată pe fond',)   # statutul procesual și prezumția de nevinovăție: în caseta primei pagini și în capitolul 1
 def genereaza():
     """Întoarce paginile noi și problemele: trimiteri fără adresă, adrese inexistente, blocuri absente de pe site."""
-    B=blocuri(legaturi.LP.read_text(encoding='utf8')); V={p:(R/p).read_text(encoding='utf8') for p in (*PAGINI,'assets/site.js')}
-    for p,s in V.items(): TINTE.update({x.upper().replace('ANEXA-A','A.'):f'{p}#{x}' for x in re.findall(r'<details[^>]* id="(anexa-a\d+)"',s)})
+    B=blocuri(legaturi.LP.read_text(encoding='utf8'))+blocuri(legaturi.ERATA.read_text(encoding='utf8'),'ER'); V={p:(R/p).read_text(encoding='utf8') for p in (*PAGINI,'assets/site.js')}
+    for p,s in V.items(): TINTE.update({f'{x[0].upper()}.{x[1:]}':f'{p}#{d}-{x}' for d,x in re.findall(r'<details[^>]* id="(metoda|dosar)-([ae]\d+)"',s)})
     e=randare(B); N={p:pagina(B,p,s) for p,s in V.items()}; ID={p:set(re.findall(r'\bid="([^"]+)"',s)) for p,s in N.items()}
     for p,s in N.items():
         for h in set(re.findall(r'href="((?:[\w-]+\.html)?#[^"]+)"',s)):
@@ -268,7 +270,7 @@ def genereaza():
         d=[x for x in ID[p] if len(re.findall(rf'\bid="{re.escape(x)}"',s))>1]; e+=[f'{p}: identificatorul {x} se repetă' for x in d]
     for p,s in N.items():   # un paragraf întreg apare o singură dată pe pagină
         c=Counter(t for t in (re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',x)).strip() for m in MARCAJ.finditer(s) for x in re.split(r'</?(?:p|td|th|li|div)\b[^>]*>',m[0])) if len(t)>120); e+=[f'{p}: textul apare de {n} ori: „{t[:80]}”' for t,n in c.items() if n>1 and not t.startswith(REPETATE)]
-    e+=[f'lipsește de pe site: {b.cap}{", „"+b.sect+"”" if b.sect else ""}: {str(b.src)[:90]}' for b in B if not b.folosit and b.fel not in('titlu','h3') and b.cap not in ABSENTE]
+    e+=[f'lipsește de pe site: {b.cap}{", „"+b.sect+"”" if b.sect else ""}: {str(b.src)[:90]}' for b in B if not b.folosit and b.fel not in('titlu','h3') and not absent(b)]
     return V,N,e,B
 if __name__=='__main__':
     try: V,N,e,B=genereaza()

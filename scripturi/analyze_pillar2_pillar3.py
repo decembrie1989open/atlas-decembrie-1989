@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Audit determinist și calcule reproductibile pentru Ipotezele III–X și Anexa A
+Audit determinist și calcule reproductibile pentru Ipotezele III–X și Anexele A și E
 — Atlasul Decembrie 1989 (Working Paper v3.8).
 
 Fără dependențe externe (doar biblioteca standard Python 3).

@@ -5,7 +5,7 @@ statut: activă
 versiune: "v3.8"
 ipoteza: "Ipoteza I. În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene."
 verdict: "Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu arată cauza."
-incadrare: "capitolul 8, împreună cu HIP-016; Anexa A.2, Figura 25"
+incadrare: "capitolul 8, împreună cu HIP-016; Anexa A.1, Figura 25"
 nivel_evidenta: "asociere de rang robustă; interpretare exploratorie"
 tip_corelatie: "cunoscut (cei mai mulți morți sunt după 22 decembrie); cuantificat aici pe județe"
 data_formulare: "2026-12-21"
@@ -20,7 +20,7 @@ ipoteze_conexe: [HIP-011, HIP-016, HIP-017, HIP-019]
 
 # HIP-018 — Cele două faze ale violenței: `16–21` și `22–27 decembrie 1989`
 
-**Locul în lucrare (v4.3):** Ipoteza I. În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene; capitolul 8, împreună cu HIP-016; Anexa A.2, Figura 25.
+**Locul în lucrare (v4.3):** Ipoteza I. În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene; capitolul 8, împreună cu HIP-016; Anexa A.1, Figura 25.
 
 **Verdict:** Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu arată cauza.
 

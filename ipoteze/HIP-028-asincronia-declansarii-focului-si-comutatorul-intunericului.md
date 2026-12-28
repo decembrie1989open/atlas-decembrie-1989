@@ -5,7 +5,7 @@
 - **Statut față de literatură:** noutatea nu a fost verificată față de cronologiile existente
 - **Ipoteza:** IX. Documentele datează primele focuri din 13 orașe la ore diferite și, cu o singură excepție, după apusul soarelui.
 - **Verdict:** Descriptivă. Testul inferențial publicat anterior a fost retras.
-- **Locul în lucrare:** capitolul 17, Figura 16; Anexa A.10.
+- **Locul în lucrare:** capitolul 17, Figura 16; Anexele A.8 și E.12.
 - **Surse principale:** `OFF-1994` Părțile III, IV, V, VI, VII (`T2`), `OFF-2019`, `OFF-2022` și `DOS-2011-cedo-asociatia-21-decembrie` (`T3`); complementar, `ORD-2010`, `OFF-2019-I` și `Bălan 2011`
 
 ---

@@ -3,7 +3,7 @@
 - **Versiune:** v3.8
 - **Ipoteza:** V. Rechizitoriile concentrează mențiunile nominale asupra inculpaților.
 - **Verdict:** Susținută. Afirmația din v3.1 potrivit căreia ierarhia actorilor nu se corelează cu cea din Raportul Senatului a fost infirmată.
-- **Locul în lucrare:** capitolul 13, Figura 12; Anexa A.15.
+- **Locul în lucrare:** capitolul 13, Figura 12; Anexa A.5.
 - **Statutul constatării:** numărătoare descriptivă, fără test de semnificație
 - **Statut față de literatură:** neclasificat separat în lucrare; noutatea nu a fost verificată
 - **Surse principale:** `OFF-1994` (opt părți și *Opiniile separate*, `T2`), `OFF-2006` (Raportul Tismăneanu, `T3`), `OFF-2019` (extrasul anonimizat), `OFF-2019-I` (volumul I integral) și `OFF-2022` (rechizitoriile din dosarul `11/P/2014`, `T3`). Complementar: `PRM-1989-sri-fond-11408-vol8` și `vol6` (`T1`, sursă instituțională cu interese proprii).

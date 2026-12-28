@@ -4,7 +4,7 @@
   - Figura 12 -> fig11_selectie_biologica_hip022.png   (HIP-022, Ipoteza V)
   - Figura 16 -> fig12_asincronie_intuneric_hip028.png (HIP-028, Ipoteza IX)
   - Figura 17 -> fig13_semnatura_balistica_hip029.png  (HIP-029, Ipoteza X)
-  - Figura 26 -> fig14_orbire_cibernetica_hip023.png   (HIP-023, Anexa A.12)
+  - Figura 26 -> fig14_orbire_cibernetica_hip023.png   (HIP-023, Anexa E.8)
 
 Numărul și legenda figurii sunt tipărite de lucrare sub imagine și nu apar în imagine.
 Toate valorile sunt cele din working-paper/atlas-decembrie-1989-working-paper-v3.md.
@@ -519,7 +519,7 @@ def make_fig11_hip029():
 
 
 # ==============================================================================
-# Figura 26 (HIP-023, Anexa A.12): producția de energie raportată și cea reală
+# Figura 26 (HIP-023, Anexa E.8): producția de energie raportată și cea reală
 # ==============================================================================
 def make_fig12_hip023():
     im, d = canvas()
@@ -572,7 +572,7 @@ def make_fig12_hip023():
     rect(d, M, 566, split_x - 30, 616, fill=PETROL_SOFT, outline=PETROL, width=1.3, radius=5)
     txt(d, (M + split_x - 30)/2, 591, "Rezerva lacurilor, estimată: circa 70 de zile, apoi 50 (12–13 decembrie)", FB(18), PETROL, anchor="mm", maxw=split_x - 90)
 
-    # B. Diferența raportat - real, 4–8 decembrie (Anexa A.12)
+    # B. Diferența raportat - real, 4–8 decembrie (Anexa E.8)
     rx = split_x + 28
     rw = W - M - rx
     txt(d, rx, 16, "B. Raportat minus real, 4–8 decembrie (MW)", FSB(20), OXFORD, maxw=rw)

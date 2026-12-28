@@ -153,7 +153,8 @@ def incarca_surse():
 
 def blocuri_md(t):
     """[(linia, text, linkuri)] pentru fiecare rând din Markdown (un rând este un paragraf sau un rând de tabel)."""
-    t = t[:t.index("\n## Anexa D")]
+    i, j = t.index("\n## Anexa D"), t.index("\n## Anexa E")
+    t = t[:i] + "\n" * t.count("\n", i, j) + t[j:]   # erata lipsește, dar numerele liniilor rămân
     out = []
     for nr, rand in enumerate(t.split("\n"), 1):
         linkuri = []

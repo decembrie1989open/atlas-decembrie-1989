@@ -22,7 +22,8 @@ def suprafete(figuri=True):
     T=citeste(LP); S={'fișa '+p.name[:7]:curat(p.read_text(encoding='utf8')) for p in sorted((R/'ipoteze').glob('*.md'))}
     S|={p.name:curat((lambda s:s if figuri else fara_figuri(s))(p.read_text(encoding='utf8')),True) for p in sorted(R.glob('*.html'))}; S['README.md']=curat(citeste('README.md'))
     d=json.loads(citeste('.zenodo.json'))['description']; a=re.split(r'<strong>EN:',d); S['.zenodo.json']=curat(a[0],True)+(englez(curat(a[1],True)) if len(a)>1 else '')
-    return curat(T.split('\n## Anexa D',1)[0]),curat(T.split('\n## Anexa D',1)[1]),S
+    a,d=T.split('\n## Anexa D',1); d,z=d.split('\n## Anexa E',1)   # erata: Anexa D și fișierul cu versiunile anterioare
+    return curat(a+'\n## Anexa E'+z),curat(d+'\n'+citeste('working-paper/erata-v3.2-v4.2.md')),S
 CITAT=re.compile(r'(?m)^\s*>.*$|„[^”\n]{0,1200}”|"[^"\n]{0,1200}"|«[^»\n]*»')   # citatele sunt verificate în surse de audit_citate.py
 TRIMITERE=re.compile(r'\b(?:p|pp|ep|vol|art|alin|nr|fila|filele|dosar\w*|UM|nota|partea|versiun\w*|versions?|v)\b\.? ?[\dIVXL][\dIVXL.,–\- ]*(?: ?↗ ?,? ?[\d–\-]+)*|\bL\d[\d–\-L]*|\b\d{1,2}[:.]\d\d\b|\b(?:19|20)\d\d\b',re.I)
 def fara_citate(s): return TRIMITERE.sub(lambda m:' '*len(m[0]),CITAT.sub(lambda m:re.sub(r'[^\n]',' ',m[0]),s))
@@ -125,7 +126,7 @@ def ipoteze_capitole(S):
     return n,e
 def text_vechi(P,S,A,D=''):
     """Frazele site-ului care urmează lucrarea trebuie să fie identice cu ale ei; zonele marcate sunt verificate și de genereaza_site.py."""
-    F0=re.compile(r'^Anexa (?=[A-D]\.\d)|\s*\(Fig\. [^)]+\)'); N=lambda f:' '.join(re.sub(r'[\W_]+',' ',CAP.sub('',f.replace('↗','')).lower()).split()); T=N((P+' '+D).replace('\n',' ')); n=0; e=[]
+    F0=re.compile(r'^Anexa (?=[A-E]\.\d)|\s*\(Fig\. [^)]+\)'); N=lambda f:' '.join(re.sub(r'[\W_]+',' ',CAP.sub('',f.replace('↗','')).lower()).split()); T=N((P+' '+D).replace('\n',' ')); n=0; e=[]
     F=list(fraze(P)); I=defaultdict(set); [I[w].add(i) for i,(_,c,_) in enumerate(F) for w in c]
     for k,s in S.items():
         if not k.endswith('.html') or k in NEVERIFICATE: continue

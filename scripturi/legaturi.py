@@ -6,7 +6,7 @@ audit_citate.py, inclusiv sursa moștenită („L134” după „Partea VII, L13
 """
 import html,importlib.util,re,sys
 from pathlib import Path
-R=Path(__file__).resolve().parent.parent; LP=R/'working-paper/atlas-decembrie-1989-working-paper-v3.md'
+R=Path(__file__).resolve().parent.parent; LP=R/'working-paper/atlas-decembrie-1989-working-paper-v3.md'; ERATA=R/'working-paper/erata-v3.2-v4.2.md'
 BLOB='https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main'
 _a,sys.argv=sys.argv,sys.argv[:1]
 _s=importlib.util.spec_from_file_location('audit_citate',R/'scripturi/audit_citate.py'); A=importlib.util.module_from_spec(_s); sys.modules['audit_citate']=A; _s.loader.exec_module(A); sys.argv=_a
@@ -57,7 +57,7 @@ def adresa(sid,fel,a,b):
     if fel=='ep': return EPISOADE.get(a,'anexe.html#surse-complementare')
     return EXTERNE.get(sid)
 def lista(cap,el,t):
-    """Elementele unei enumerări după un cuvânt-cap: „capitolele 3 și 4”, „Anexele A.12 și A.13”."""
+    """Elementele unei enumerări după un cuvânt-cap: „capitolele 3 și 4”, „Anexele A.2 și E.2”."""
     for m in re.finditer(rf'\b{cap}\s+(?=((?:{el})(?:(?:\s?[–-]\s?|, | și | sau )(?:{el}))*))',t):
         for k,e in enumerate(re.finditer(el,m[1])): i=m.end()+e.start(); yield (m.start() if k==0 else i),m.end()+e.end(),e[0]
 def eticheta(href,text):
@@ -93,7 +93,7 @@ class Legator:
         if s.text.strip(' ¦\n'): s.nr+=1; s.antet or s.leaga()
         s.reset()
     def leaga(s):
-        erata=s.capitol=='D'; limita=s.celule[1] if erata and len(s.celule)>1 else 0; ales=[]   # coloana cu textul vechi nu se leagă
+        erata=s.capitol in('D','ER'); limita=s.celule[1] if erata and len(s.celule)>1 else 0; ales=[]   # coloana cu textul vechi nu se leagă
         for x in sorted(([] if s.fara_surse else s.surse())+s.interne(),key=lambda x:(x[0],-x[1])):
             if x[0]>=limita and x[2] and not(ales and x[0]<ales[-1][1]): ales.append(x)
         inl={}
@@ -133,7 +133,7 @@ class Legator:
             if f not in s.numita: continue
             # paginile unor volume din dosar („vol. XII Documente, p. 2–17”) sau ale altor lucrări nu aparțin sursei moștenite
             if f=='p' and re.search(r'(?:\b[Vv]ol\. ?[XVI\d]+|\b[Vv]olumul [XVI]+|Documente)[^();]{0,14}$',t[:m.start()]) and not(nume and nume[1].startswith('PRM-1989-sri') and m.start()-nume[0]<25): continue
-            if t[:m.start()].endswith('trimiterile de forma ') or s.capitol=='D' and s.origine[f]!=s.nr: continue
+            if t[:m.start()].endswith('trimiterile de forma ') or s.capitol in('D','ER') and s.origine[f]!=s.nr: continue
             sid=next((x for frag,g,x in STABILITE if g==f and frag in t[max(0,m.start()-160,nume[0] if nume else 0):m.end()]),s.numita[f])   # numai dacă nicio altă sursă nu este numită între timp
             for k,e in enumerate(re.finditer(NR,m[0])):
                 x=re.match(r'(\d+)(?:\s?[–-]\s?L?(\d+))?',e[0]); a,b=int(x[1]),int(x[2] or x[1])
@@ -146,10 +146,11 @@ class Legator:
     def interne(s):
         t,o=s.text,[]
         for a,b,n in lista(r'[Cc]apitol(?:ul|ului|ele|elor)',r'\d+(?![\d.])',t):
-            if s.capitol=='D': continue   # în erată, numerele capitolelor sunt cele vechi
+            if s.capitol in('D','ER'): continue   # în erată, numerele capitolelor sunt cele vechi
             if n!=s.capitol: o.append((a,b,s.tinta(n,t)))
-        for a,b,n in lista(r'Anex(?:a|ei|ele|elor)',r'[A-D](?:\.\d+)?\b',t):
-            if n!=s.capitol and n!='A': o.append((a,b,s.tinta(n,t)))
+        for a,b,n in lista(r'Anex(?:a|ei|ele|elor)',r'[A-E](?:\.\d+)?\b',t):
+            if n!=s.capitol and s.capitol!='ER':   # în erata v3.2–v4.2, numerele anexelor sunt cele vechi
+                o.append((a,b,s.tinta(n,t)))
         for m in re.finditer(r'\bHIP-\d{3}\b',t):
             f=next((R/'ipoteze').glob(m[0]+'-*.md'),None)
             if f: o.append((m.start(),m.end(),f'{BLOB}/ipoteze/{f.name}'))

@@ -13,7 +13,8 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent)); import nume_protejate,suprafete
 R=Path(__file__).resolve().parent.parent; REF=R/'teste/referinta'; ARG=set(sys.argv[1:])
 LP='working-paper/atlas-decembrie-1989-working-paper-v3.md'; T=(R/LP).read_text(encoding='utf8')
-CORP,ERATA=T.split('\n## Anexa D',1); EXT=(R/'texte_externe').exists()
+CORP,ERATA=T.split('\n## Anexa D',1); ERATA,_e=ERATA.split('\n## Anexa E',1); CORP+='\n## Anexa E'+_e; ERATA=(R/'working-paper/erata-v3.2-v4.2.md').read_text(encoding='utf8')+'\n'+ERATA   # textul curent este în jurul Anexei D
+EXT=(R/'texte_externe').exists()
 nr=lambda x,z:f'{x:.{z}f}'.replace('.',',')
 def citeste(f):
     with open(R/f,encoding='utf8') as h: return list(csv.DictReader(h))
@@ -99,8 +100,8 @@ def _():
     return e
 @test('Trimiterile interne există')
 def _():
-    A=set(re.findall(r'^### A\.(\d+)',CORP,re.M)); C=capitole()
-    e=[f'Anexa A.{x} nu există' for x in sorted(set(re.findall(r'Anexa A\.(\d+)',CORP))-A)]+[f'capitolul {x} nu există' for x in sorted({int(x) for x in re.findall(r'\bcapitolul (\d+)',CORP)}-set(C))]
+    A=set(re.findall(r'^### ([AE]\.\d+)',CORP,re.M)); C=capitole()
+    e=[f'Anexa {x} nu există' for x in sorted(set(re.findall(r'(?<![\w.`–])[AE]\.\d+\b',CORP))-A)]+[f'capitolul {x} nu există' for x in sorted({int(x) for x in re.findall(r'\bcapitolul (\d+)',CORP)}-set(C))]
     return e+[f'fișierul {f} nu există' for f in sorted(set(re.findall(r'`((?:date|scripturi|teste)/[\w./-]+\.\w+)`',CORP))) if not (R/f).exists()]
 @test('Procedeele folosite sunt descrise în metodologie')
 def _():
@@ -239,10 +240,11 @@ def _():
             if m: d.setdefault(m[1],q[k])
         return d
     N={'una':1,'două':2}; X={m[1]:sum(l.startswith('|') for l in m[2].split('\n'))-2*len(re.findall(r'^\|[-:| ]+\|$',m[2],re.M)) for m in re.finditer(r'^### Corecturi introduse în v([\d.]+)\n(.*?)(?=^### |\Z)',ERATA,re.M|re.S)}
-    Y={v:N.get(n) or int(n) for n,v in re.findall(r'(\d+|una|două) (?:introduse )?în v([\d.]+\d)',r[r.index('Anexa D enumeră'):].split('\n')[0])}
-    e+=[f'README: corecturi {Y}, în Anexa D {X}'] if X!=Y else []
+    Y={v:N.get(n) or int(n) for n,v in re.findall(r'(\d+|una|două) (?:introduse )?în v([\d.]+\d)',r[r.index('Erata enumeră'):].split('\n')[0])}
+    e+=[f'README: corecturi {Y}, în erată {X}'] if X!=Y else []
     tot=sum(X.values()); h=(R/'anexe.html').read_text(encoding='utf8'); S=set(re.findall(r'data-count="errata">(\d+)<',h)); D=re.findall(r'enumeră cele (\d+) de corecturi',r)
-    e+=[f'totalul corecturilor: README {D}, anexe.html {sorted(S)}, în Anexa D {tot}'] if D!=[str(tot)] or S!={str(tot)} else []
+    e+=[f'totalul corecturilor: README {D}, anexe.html {sorted(S)}, în erată {tot}'] if D!=[str(tot)] or S!={str(tot)} else []
+    b=h[h.index('<tbody id="abbr-tbody"'):].split('</tbody>')[0].count('<tr>'); A=set(re.findall(r'data-count="abbr">(\d+)<',h)); e+=[f'anexe.html anunță {sorted(A)} abrevieri; tabelul are {b}'] if A!={str(b)} else []
     e+=[f'anexe.html: tabelul {t} nu intră în numărătoare' for t in re.findall(r'<tbody id="(errata\d*-tbody)"',h) if f'#{t} tr' not in h]
     a,b=tab(T,4),tab(r,3); return e+[f'README, Ipoteza {k}: capitolul {b.get(k)}, în lucrare {a[k]}' for k in a if a[k]!=b.get(k)]
 @test('Fiecare fișier are o singură licență, iar citarea și regulile de contribuție corespund lucrării')
@@ -397,7 +399,7 @@ def _():
     O+=[(f'{f}, {d}',[R_.index(x) for x in re.findall(x_,F[f])]) for f in ('pilon1.html','pilon2.html','pilon3.html') for d,x_ in (('butoane',r'class="jp-num">([IVX]+)<'),('secțiuni',r'<span class="roman">([IVX]+)\.'))]
     e+=[f'{f}: ordinea este {x}' for f,x in O if not x or x!=sorted(x)]
     # Anexa A: lista de la început corespunde titlurilor
-    A={}; [A.setdefault(r,[]).append(s) for s,x in re.findall(r'(?m)^### (A\.\d+) \(Ipotez(?:a|ele) ([IVX, și]+)\)',CORP) for r in re.findall(r'[IVX]+',x)]; Q={r:re.findall(r'A\.\d+',x) for r,x in re.findall(r'Ipoteza ([IVX]+) – ([A\d., și]+?)(?=[;]|\. A\.17)',CORP)}
+    A={}; [A.setdefault(r,[]).append(s) for s,x in re.findall(r'(?m)^### ([AE]\.\d+) \(Ipotez(?:a|ele) ([IVX, și]+)\)',CORP) for r in re.findall(r'[IVX]+',x)]; Q={r:re.findall(r'[AE]\.\d+',x) for r,x in re.findall(r'Ipoteza ([IVX]+) – ([AE\d., și]+?)(?=[;]|\. E\.1 )',CORP)}
     if A!=Q: e.append(f'Anexa A: lista este {Q}, titlurile dau {A}')
     # o adresă publicată cu numărul vechi duce la ipoteza pe care o desemna
     for r,o in a.items():
@@ -408,11 +410,11 @@ def _():
 def _():
     e=[]; L=[]; c=''
     for l in T.split('\n'):   # numărul, legenda, fișierul și capitolul sau anexa
-        if m:=re.match(r'## (?:(\d+)\.|Anexa)|### (A\.\d+)',l): c=m[1] or m[2] or ''
+        if m:=re.match(r'## (?:(\d+)\.|Anexa)|### ([AE]\.\d+)',l): c=m[1] or m[2] or ''
         if m:=re.match(r'!\[(?:Figura (\w+) — )?([^\]]+)\]\((?:\.\./)?([^)]+)\)',l): L.append((m[1],m[2],m[3],c))
     F={f.split('/')[-1]:n for n,_,f,_ in L}; LOC={n:x for n,_,_,x in L}; LEG={n:x for n,x,_,_ in L}; ord_=[str(i) for i in range(1,len(L)+1)]
     if [x[0] for x in L]!=ord_: e.append(f'ordinea din lucrare: {[x[0] for x in L]}')
-    b=re.findall(r'(?m)^\| (\d+) \| ([MGC]?\d+[AB]?) \| [^|]+ \| (?:Anexa )?(A?\.?\d+) \|$',ERATA.split('### Corespondența figurilor')[1].split('\n### ')[0]) if '### Corespondența figurilor' in ERATA else []
+    b=re.findall(r'(?m)^\| (\d+) \| ([MGC]?\d+[AB]?) \| [^|]+ \| (?:Anexa )?((?:[AE]\.)?\d+) \|$',ERATA.split('### Corespondența figurilor')[1].split('\n### ')[0]) if '### Corespondența figurilor' in ERATA else []
     if [x[0] for x in b]!=ord_ or len({x[1] for x in b})!=len(b): e.append(f'Anexa D: corespondența figurilor este {b}')
     e+=[f'Anexa D: Figura {n} este în {LOC.get(n)}, nu în {x}' for n,_,x in b if LOC.get(n)!=x]
     # numărul vechi rămâne numai în erată; în rest, lângă un fișier, o legendă, un capitol sau o anexă, el este cel din lucrare
@@ -424,7 +426,7 @@ def _():
         P=[(x,y) for x,y in re.findall(r'\bFig(?:ura|\.) (\d+)\s*->\s*(\w+\.png)',t)]+[(x,y) for x,y in re.findall(r'!\[Figura (\d+) — [^\]]+\]\([^)]*?(\w+\.png)\)',t)]+[(x,y) for x,y in re.findall(r'aria-label="(?:Mărește )?Figura (\d+)[^"]*">\s*<img src="[^"]*?(\w+\.png)"',t)]+[(x,y) for y,x in re.findall(r'src:\s*"[^"]*?(\w+\.png)",(?:\s*alt: "[^"]*",)?\s*cap:\s*"(?:<strong>)?Figura (\d+)',t)]
         for x,y in P: n+=1; e+=[f'{f}: {y} este numită Figura {x}; în lucrare, {F.get(y)}'] if F.get(y)!=x else []
         for x,y in re.findall(r'Figura (\d+)(?:</strong>)? — ([^<"\]\n]{12,}?)(?=\.?[<"\]\n])',t): n+=1; e+=[f'{f}: legenda Figurii {x} este „{y[:60]}”'] if x in LEG and not LEG[x].replace('`','').startswith(y.rstrip('.').replace('&nbsp;',' ')) else []
-        for y,x in re.findall(r'(?:capitolul|Anexa) (A?\.?\d+), Figura (\d+)',t): n+=1; e+=[f'{f}: Figura {x} este în {LOC.get(x)}, nu în {y}'] if LOC.get(x)!=y else []
+        for y,x in re.findall(r'(?:capitolul|Anexa) ((?:[AE]\.)?\d+), Figura (\d+)',t): n+=1; e+=[f'{f}: Figura {x} este în {LOC.get(x)}, nu în {y}'] if LOC.get(x)!=y else []
     # „(Fig. N)” din cuprinsul primei pagini și din butoane
     TI={u:c for c,u in re.findall(r"'(\d+)':'([\w.]+#[\w-]+)'",(R/'scripturi/genereaza_site.py').read_text(encoding='utf8'))}
     for f in ('index.html','pilon1.html','pilon2.html','pilon3.html'):
@@ -434,6 +436,35 @@ def _():
     for f,x in (('assets/site.js',re.findall(r'cap:"Figura (\d+)',S['assets/site.js'])),('index.html, planșe',re.findall(r'class="car-leg">.*?<strong>Figura (\d+)',S['index.html'])),('index.html, miniaturi',re.findall(r'class="car-mini" aria-label="Figura (\d+)',S['index.html'])),('README.md',re.findall(r'(?m)^!\[Figura (\d+)',S['README.md'])[:2])):
         if x!=sorted(x,key=int): e.append(f'{f}: ordinea planșelor este {x}')
     return e+([] if n>=150 else [f'numai {n} trimiteri verificate'])
+@test('Anexele A și E: fiecare secțiune are un singur loc, în ordinea ipotezelor, iar trimiterile vechi duc la conținutul lor')
+def _():
+    O='I II III IV V VI VII VIII IX X'.split(); H=[(k,re.findall(r'\b[IVX]+\b',x) if x.startswith('Ipotez') else []) for k,x in re.findall(r'(?m)^### ([AE]\.\d+) \(([^)]*)\)',CORP)]; S=dict(H); e=[]
+    for a in 'AE':
+        k=[x for x,_ in H if x[0]==a]; v=[max(map(O.index,h),default=-1) for x,h in H if x[0]==a]   # o secțiune comună stă la ultima dintre ipotezele ei
+        e+=[f'Anexa {a}: secțiunile sunt {k}'] if k!=[f'{a}.{i}' for i in range(1,len(k)+1)] else []; e+=[f'Anexa {a} nu urmează ordinea ipotezelor: {v}'] if v!=sorted(v) else []
+    # o secțiune citată într-un capitol sau într-o fișă ține de ipoteza ei; un număr vechi ar duce la altă ipoteză
+    ALTE={('X','E.10')}   # capitolul 18 trimite la anchetele incomplete
+    for r,x in re.findall(r'(?ms)^## \d+\. Ipoteza ([IVX]+)\. .*?\n(.*?)(?=^#{1,2} )',CORP): e+=[f'Ipoteza {r}: trimite la {k}, care ține de {S.get(k)}' for k in re.findall(r'(?<![\w.`–])[AE]\.\d+\b',x) if r not in S.get(k,[]) and (r,k) not in ALTE]
+    hip={h:r for r,x in re.findall(r'(?m)^## \d+\. Ipoteza ([IVX]+)\. .*?\((`HIP[^)]*)\)$',CORP) for h in re.findall(r'HIP-\d+',x)}; n=0
+    for p in sorted((R/'ipoteze').glob('*.md')):
+        t=p.read_text(encoding='utf8'); K=re.findall(r'(?<![\w.`–])[AE]\.\d+\b',t); h=p.name[:7]; n+=len(K); e+=[f'{h}: Anexa {k} nu există' for k in set(K)-set(S)]
+        if h in hip and K and hip[h] not in S.get(K[0],[]): e.append(f'{h} (Ipoteza {hip[h]}): prima trimitere este la {K[0]}, care ține de {S.get(K[0])}')
+    # site-ul: o singură secțiune pentru fiecare titlu, cu eticheta anexei ei; adresele vechi, după tabelul din Anexa D
+    P={p.name:p.read_text(encoding='utf8') for p in R.glob('*.html')}; L={}
+    for f,t in P.items():
+        for c,d,x,k in re.findall(r'<details class="annex (\w+)" id="(metoda|dosar)-([ae]\d+)"[^>]*>\s*<summary>Anexa <!-- lucrare: ([AE]\.\d+) \|',t):
+            L.setdefault(k,[]).append((f,f'{d}-{x}')); e+=[f'{f}: {d}-{x} are eticheta {c} și textul {k}'] if c!=d or (d=='metoda')!=(k[0]=='A') or k.replace('.','').lower()!=x else []
+        a=re.sub(r'(?s)<!-- lucrare: (?:ER|D) \|.*?<!-- /lucrare -->','',t); e+=[f'{f}: Anexa {k} nu există' for k in set(re.findall(r'Anex(?:a|ei) ([AE]\.\d+)\b',a))-set(S)]   # istoricul și erata păstrează numerele vechi
+    e+=[f'{k}: pe site apare de {len(L.get(k,[]))} ori' for k in S if len(L.get(k,[]))!=1]
+    d=ERATA.split('### Corespondența anexelor')[1].split('\n### ')[0]; V={a:re.findall(r'[AE]\.\d+',b) for a,b in re.findall(r'(?m)^\| (A\.\d+) \| ([^|]+) \|',d)}
+    if sorted(V,key=lambda x:int(x[2:]))!=[f'A.{i}' for i in range(1,15)]: e.append(f'Anexa D: corespondența anexelor cuprinde {list(V)}')
+    e+=[f'Anexa D: secțiunile noi {sorted(set(S)-{x for y in V.values() for x in y})} nu sunt anunțate'] if {x for x in S if x not in {z for y in V.values() for z in y}}!=set(re.findall(r'[AE]\.\d+',re.search(r'Secțiunile (.+?) sunt noi',d)[1])) else []
+    for f,t in P.items():
+        for a,g,y in re.findall(r'<span id="anexa-(a\d+)" data-moved="([^"#]*)#([^"]+)"',t):
+            n+=1; k='A.'+a[1:]; e+=[f'{f}#anexa-{a} duce la {g or f}#{y}, nu la {V.get(k)}'] if (g or f,y) not in [z for x in V.get(k,[]) for z in L.get(x,[])] else []
+    q=re.search(r'Cele (\d+) de corecturi introduse în versiunile 3\.2–4\.2',ERATA); X=ERATA.split('### Corecturi introduse în v4.3')[0]; X=X[X.index('### Corecturi introduse în v3.2'):].split('\n## ')[0].split('\n### Coresp')[0]; m=sum(l.startswith('|') for l in X.split('\n'))-2*len(re.findall(r'(?m)^\|[-:| ]+\|$',X))
+    if not q or int(q[1])!=m: e.append(f'Anexa D anunță {q and q[1]} corecturi până la v4.2; fișierul cuprinde {m}')
+    return e+([] if n>40 else [f'numai {n} trimiteri verificate'])
 @test('Textul introductiv al unei pagini prezintă ipotezele ei')
 def _():
     e=[]; R_='I II III IV V VI VII VIII IX X'.split()
@@ -470,7 +501,7 @@ def _():
     l,w,t=R3('lucrare'),R3('pagini HTML'),R3('total'); s=lambda x:f'{x:,}'.replace(',','.')
     sc=re.search(r'(\d+) numai după transcrierea.*?; (\d+) sub 12 caractere',o); C=lambda f:(R/f).read_text(encoding='utf8'); n,r,x=s(t[0]),s(t[1]+t[2]),s(t[3]); de=lambda k:'de ' if k%100==0 or k%100>19 else ''   # „601 citate”, dar „474 de citate”
     L=[('capitolul 3',CORP,f'{n} {de(t[0])}ocurențe ({s(l[0])} în lucrare și {s(w[0])} pe site), {r} reproduc surse'),('capitolul 3',CORP,f'Celelalte {x} sunt titluri'),('capitolul 3',CORP,f'mai scurte de 12 caractere, {sc[2]} la număr'),('capitolul 3',CORP,f'În {sc[1]} de cazuri, comparația'),
-       ('antetul lucrării',T,f'{r} {de(t[1]+t[2])}citate în lucrare și pe site'),('anexe.html',C('anexe.html'),f'{r} {de(t[1]+t[2])}citate în lucrare și pe site'),('README',C('README.md'),f'{n} {de(t[0])}texte între ghilimele, dintre care {r} sunt citate'),('Figura 12',C('scripturi/generate_macro_figures.py'),f'"{n} {de(t[0])}texte între ghilimele"'),('Figura 12',C('scripturi/generate_macro_figures.py'),f'{r} {de(t[1]+t[2])}citate din surse, căutate la locul indicat; {x} declarate separat')]
+       ('antetul lucrării',T,f'{r} {de(t[1]+t[2])}citate în lucrare și pe site'),('anexe.html',C('anexe.html'),f'{r} {de(t[1]+t[2])}citate în lucrare și pe site'),('README',C('README.md'),f'{n} {de(t[0])}texte între ghilimele, dintre care {r} sunt citate'),('Figura 1',C('scripturi/generate_macro_figures.py'),f'"{n} {de(t[0])}texte între ghilimele"'),('Figura 1',C('scripturi/generate_macro_figures.py'),f'{r} {de(t[1]+t[2])}citate din surse, căutate la locul indicat; {x} declarate separat')]
     if not EXT: L=[x for x in L if x[2].startswith(('Celelalte','"'))]   # celelalte cifre se pot calcula numai cu texte_externe/
     return [f'{a} nu conține „{f}”' for a,b,f in L if f not in b]
 @test('Numărul citatelor care cer texte nepublicate este cel calculat')

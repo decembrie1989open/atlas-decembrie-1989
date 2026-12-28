@@ -1502,3 +1502,8 @@ main .cards-rand > .m-card.intro > .fx-fig { margin-top: 0; }
 
 /* ---- Planșa din antetul paginii bucuresti.html ---- */
 .hero-plate img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+
+/* Anexele A (metodă) și E (dosar documentar): eticheta din fața titlului */
+details.annex.metoda > summary::before, details.annex.dosar > summary::before { display: inline-block; margin-right: 8px; padding: 1px 7px; border: 1px solid currentColor; font-family: "Inter", sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: .03em; vertical-align: 2px; }
+details.annex.metoda > summary::before { content: "Metodă"; color: var(--oxford); }
+details.annex.dosar > summary::before { content: "Dosar"; color: var(--ink-2); }

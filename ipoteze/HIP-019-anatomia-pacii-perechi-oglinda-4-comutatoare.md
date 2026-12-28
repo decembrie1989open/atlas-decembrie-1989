@@ -5,7 +5,7 @@ statut: activă
 versiune: "v3.8"
 ipoteza: "Ipoteza II. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități."
 verdict: "Exploratorie. Potrivit documentelor, orașele în care trei dintre cele patru condiții (C1–C3) erau mai bine îndeplinite au avut mai puțini morți; codificatorii au recunoscut însă o parte dintre orașe, iar fără codurile lor relația nu se mai observă. Cazul Turda rămâne parțial neexplicat."
-incadrare: "capitolul 9, Figura 8; Anexa A.1"
+incadrare: "capitolul 9, Figura 8; Anexele A.2 și E.2"
 nivel_evidenta: "exploratoriu"
 tip_corelatie: "cunoscut (foc între unități proprii, arme la civili); cuantificat aici pe județe"
 data_formulare: "2026-12-21"
@@ -23,7 +23,7 @@ ipoteze_conexe: [HIP-016, HIP-017, HIP-018, HIP-020, HIP-029]
 
 # HIP-019 — Orașe vecine, bilanțuri diferite: patru condiții locale (`22–27 decembrie 1989`)
 
-**Locul în lucrare (v4.3):** Ipoteza II. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități; capitolul 9, Figura 8; Anexa A.1.
+**Locul în lucrare (v4.3):** Ipoteza II. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități; capitolul 9, Figura 8; Anexele A.2 și E.2.
 
 **Verdict:** Exploratorie. Potrivit documentelor, orașele în care trei dintre cele patru condiții (C1–C3) erau mai bine îndeplinite au avut mai puțini morți; codificatorii au recunoscut însă o parte dintre orașe, iar fără codurile lor relația nu se mai observă. Cazul Turda rămâne parțial neexplicat.
 
@@ -97,7 +97,7 @@ La Brăila, celor doi ofițeri activi li s-a adăugat un general în rezervă, c
 | | **Cluj-Napoca** | 236 *(județ)* | Da | Parțial | Parțial; da din 23 dec. | Parțial | **0** |
 | **Termen de control** | **Sibiu** | 143 | Nu | Parțial | Nu | Nu | **86** |
 
-„Neconsemnat” indică faptul că sursele nu documentează condiția, nu că aceasta nu era îndeplinită. Temeiul fiecărei codificări este indicat în Anexa A.1 a lucrării.
+„Neconsemnat” indică faptul că sursele nu documentează condiția, nu că aceasta nu era îndeplinită. Temeiul fiecărei codificări este indicat în Anexa A.2 a lucrării.
 
 Niciunul dintre cele trei cazuri cu bilanț redus nu are toate cele patru condiții documentate. În nicio pereche o condiție nu este îndeplinită în măsură mai mare în orașul cu bilanț ridicat, dar niciuna nu diferă clar în toate cele trei perechi. `C4` și `C3` diferă clar numai în perechile A și B. La Turda, ca și la Cluj-Napoca, este consemnată numai verificarea unor informații (`Partea VII, L845`), iar lipsa cooperării o afirmă numai parchetele militare, ca fond al schimburilor de focuri pe care ar trebui să le explice. `C1` este consemnată numai la Cluj-Napoca; `C2` poate fi comparată numai în perechea C. Contrastul depinde și de tipul sursei: Galațiul și Prahova sunt cunoscute mai ales din note ale SRI, iar notele de același tip despre Brăila și Brașov (`Vol. 2, L8827–8843`; `Vol. 12, L892–896`) prezintă și acolo cadrele Securității ca subordonate armatei.
 
