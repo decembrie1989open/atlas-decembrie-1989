@@ -9,7 +9,7 @@ Codurile m1–c3 numesc fișierele și adresele de pe site și nu se schimbă; n
 Pe site și în PDF, figurile intră ca text (HTML), nu ca imagini: genereaza_site.py cheamă figura(). Ele nu folosesc <p>, ca să nu preia stilul paragrafelor paginii. Cifrele sunt citite din date, din rezultatele
 de referință (teste/referinta/), recalculate la fiecare rulare a testelor, sau din tabelele lucrării. Imaginile cer Chromium (variabila CHROME).
 """
-import csv,hashlib,html,math,os,random,re,subprocess,sys,tempfile
+import csv,hashlib,html,json,math,os,random,re,subprocess,sys,tempfile
 from functools import lru_cache
 from pathlib import Path
 sys.dont_write_bytecode=True
@@ -320,27 +320,33 @@ sha=lambda b:hashlib.sha256(b).hexdigest()[:20]
 def cerute():
     """{imaginea: (cheia, amprenta a ceea ce trebuie să reprezinte)}"""
     css=citeste('assets/figuri.css'); X={f'scheme/{k.lower()}.png':(k,sha((figura(k)+css).encode())) for k in FIGURI}
+    import figuri_en as en   # versiunea scurtă în engleză
+    X|={f'scheme-en/{k.lower()}.png':('EN:'+k,sha((en.figura(k)+css).encode())) for k in en.CHEI}
+    X['scheme-en/harta.png']=('EN:HARTA',sha((R/'figuri/fig1_harta_romania_hip016.png').read_bytes()+json.dumps(en.T,ensure_ascii=False).encode()))
     return X|{f'mini/{p.name}':(p,sha(p.read_bytes())) for p in sorted((R/'figuri').glob('*.png'))}
 def chrome():
     C=[os.environ.get('CHROME','')]+sorted(map(str,Path.home().glob('.cache/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell')))[::-1]
     return next((c for c in C if c and Path(c).exists()),None) or sys.exit('Chromium nu a fost găsit; indicați calea în variabila CHROME')
 def deseneaza(K):
     from PIL import Image,ImageChops
+    import figuri_en as en
+    if 'EN:HARTA' in K: en.harta(R/'figuri/scheme-en/harta.png'); K=[k for k in K if k!='EN:HARTA']
+    fis=lambda k:k.replace(':','_'); text=lambda k:en.figura(k[3:]) if k.startswith('EN:') else figura(k)
     C=chrome()
     with tempfile.TemporaryDirectory() as d:
         P=[]
         for k in K:
-            f=Path(d)/f'{k}.html'; f.write_text(f'<!DOCTYPE html><html lang="ro"><meta charset="utf-8"><style>{citeste("assets/figuri.css")} body{{margin:0;padding:18px;background:#FAF9F6}} .fx{{font-size:15px;font-family:Lato,Inter,sans-serif}}</style>{figura(k)}</html>',encoding='utf8')
-            P.append(subprocess.Popen([C,'--no-sandbox','--disable-gpu','--hide-scrollbars',f'--user-data-dir={d}/u{k}','--window-size=1040,1500','--force-device-scale-factor=2',f'--screenshot={d}/{k}.png',f'file://{f}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
+            f=Path(d)/f'{fis(k)}.html'; f.write_text(f'<!DOCTYPE html><html lang="{'en' if k.startswith('EN:') else 'ro'}"><meta charset="utf-8"><style>{citeste("assets/figuri.css")} body{{margin:0;padding:18px;background:#FAF9F6}} .fx{{font-size:15px;font-family:Lato,Inter,sans-serif}}</style>{text(k)}</html>',encoding='utf8')
+            P.append(subprocess.Popen([C,'--no-sandbox','--disable-gpu','--hide-scrollbars',f'--user-data-dir={d}/u{k}','--window-size=1040,1500','--force-device-scale-factor=2',f'--screenshot={d}/{fis(k)}.png',f'file://{f}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
             if len(P)%4==0: [p.wait(60) for p in P]
         [p.wait(60) for p in P]
         for k in K:
-            i=Image.open(f'{d}/{k}.png').convert('RGB'); b=ImageChops.difference(i,Image.new('RGB',i.size,'#FAF9F6')).getbbox()
-            i.crop((0,0,i.width,min(i.height,b[3]+36))).quantize(128).save(SCHEME/f'{k.lower()}.png',optimize=True)
+            i=Image.open(f'{d}/{fis(k)}.png').convert('RGB'); b=ImageChops.difference(i,Image.new('RGB',i.size,'#FAF9F6')).getbbox()
+            i.crop((0,0,i.width,min(i.height,b[3]+36))).quantize(128).save((R/'figuri/scheme-en' if k.startswith('EN:') else SCHEME)/f"{k.lower().replace('en:','')}.png",optimize=True)
 def probleme():
     A=dict((l.split('\t')[0],l.split('\t')[1:]) for l in (AMPRENTE.read_text(encoding='utf8').splitlines()[1:] if AMPRENTE.exists() else [])); X=cerute()
     o=[(k,f'figuri/{n} nu corespunde figurii sau planșei; rulați scripturi/genereaza_figuri.py') for n,(k,h) in X.items() if not (R/'figuri'/n).exists() or A.get(n)!=[h,sha((R/'figuri'/n).read_bytes())]]
-    return o+[(None,f'figuri/amprente.tsv: {n} nu mai este folosită') for n in A if n not in X]+[(None,f'figuri/{d.name}/{p.name} nu este folosită') for d in (SCHEME,MINI) for p in d.glob('*') if f'{d.name}/{p.name}' not in X]
+    return o+[(None,f'figuri/amprente.tsv: {n} nu mai este folosită') for n in A if n not in X]+[(None,f'figuri/{d.name}/{p.name} nu este folosită') for d in (SCHEME,MINI,R/'figuri/scheme-en') for p in d.glob('*') if f'{d.name}/{p.name}' not in X]
 if __name__=='__main__':
     X=probleme()
     if '--proba' in sys.argv: print('\n'.join(t for _,t in X) or 'Imaginile corespund figurilor.'); sys.exit(bool(X))

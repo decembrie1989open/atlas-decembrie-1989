@@ -36,7 +36,8 @@ Tot prin e-mail pot scrie titularii drepturilor asupra unui text sau asupra unei
 Pentru modificări mari, deschideți întâi un tichet, ca să nu lucrați degeaba.
 
 - **Textul se schimbă în lucrare**, în `working-paper/atlas-decembrie-1989-working-paper-v3.md`. Pe site, pasajele aflate între `<!-- lucrare: … -->` și `<!-- /lucrare -->` sunt copiate din lucrare cu `python3 -B scripturi/genereaza_site.py` și nu se editează direct.
-- **Figurile explicative** (M1–M5, G1–G4, C1–C3) se schimbă în `scripturi/genereaza_figuri.py`.
+- **Versiunea scurtă în engleză** se schimbă în `working-paper/atlas-december-1989-short-en.md`, iar pagina și PDF-ul se generează cu `python3 -B scripturi/genereaza_engleza.py --pdf`. Lucrarea în română este textul de referință.
+- **Figurile explicative** (M1–M16, G1–G8, C1–C3) se schimbă în `scripturi/genereaza_figuri.py`.
 - **Testele** se rulează înainte de trimitere:
 
   ```

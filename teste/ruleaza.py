@@ -603,11 +603,50 @@ def _():
         n=re.sub(r', p\. N$','',x)
         e+=[f'{n}: citată în {u}, deși este sursă neoficială' for u,z in (('capitolul 1',cap1),('caseta unui verdict',casete)) if n in z or n.split()[0] in z]
     return e
+EN=R/'working-paper/atlas-december-1989-short-en.md'
+VERDICTE_EN={'Asociere robustă':'Robust association','Exploratorie':'Exploratory','Mecanism plauzibil':'Plausible mechanism','Susținută':'Supported','Descriptivă':'Descriptive'}
+CONDITII_EN={'listă de garnizoane stabilite de autor':'list drawn up by the author','nu arată cauza':'does not show the cause','recunoscute de codificatori':'recognised by the coders','Turda rămâne':'Turda case remains','semnalelor radar':'radar signals','direcția incertă':'direction uncertain','stenogramă refăcută':'reconstructed transcript','vol. XII':'vol. XII','cel puțin cinci':'at least five','în limitele corpusului':'within the limits of the corpus','testul inferențial retras':'inferential test was withdrawn','nu dovedește absența atacatorilor':'does not prove the absence of attackers'}
+RETRASE_EN=[(r'\bindependent (?:human )?coders\b(?! )','codificatorii sunt separați, nu independenți'),(r'(?<!not )(?<!cannot )\bproves? that\b|\b(?:proved|proven) that\b','un verdict nu este o dovadă'),(r'(?<!not )\bblind coding\b(?!.{0,60}\bnot\b)','procedeul se numește „coding of masked texts”'),(r'\bunmasks?\b|\breveals? the truth\b|\bgroundbreaking\b','registru academic')]
+def engleza(E=None,ro=None):
+    """Problemele versiunii engleze: cifre, verdicte, condiții, citate, versiune și termeni care nu corespund lucrării."""
+    E=EN.read_text(encoding='utf8') if E is None else E; ro=ro or T; e=[]; text=E.split('\n## Notes')[0]
+    C=set(re.findall(r'\d[\d.,]*\d|\d',ro+ERATA)); C|={x.rstrip('.,') for x in C}
+    for l in text.split('\n'):
+        x=re.sub(r'\]\([^)]*\)|`[^`]*`|^#+ [\d.]+|\((?:Figure|Section)s? [\d.]+\)|\b(?:Figure|Section|Sections) \d+(?:\.\d+)?(?: and \d+)?|\b[A-Z]\d\b|^\d+\. |\[\d\]|\b[Vv]ersion \d+\.\d+','',l)
+        for n in re.findall(r'(?<![\w.])\d(?:[\d,.]*\d)?',x):
+            z=n.translate(str.maketrans(',.','.,'))
+            if z not in C and not(len(n)==1): e.append(f'cifra {n} nu se află în lucrare: „{l.strip()[:90]}”')
+    f=lambda t:{m[1]:[c.strip() for c in m[0].strip('|').split('|')] for m in re.finditer(r'^\| \*\*([IVX]+)\*\* \|.*$',t,re.M)}
+    a,b=f(ro[ro.index('\n## 1. '):ro.index('\n## 2. ')]),f(text)
+    if list(a)!=list(b) or len(a)!=10: e.append(f'ipotezele: {list(a)} în lucrare, {list(b)} în engleză')
+    for k in a.keys()&b.keys():
+        r=next((v for q,v in VERDICTE_EN.items() if a[k][3].startswith(q)),None)
+        if not r or not b[k][3].startswith(r): e.append(f'Ipoteza {k}: „{a[k][3][:50]}” în lucrare, „{b[k][3][:50]}” în engleză')
+        e+=[f'Ipoteza {k}: condiția „{q}” lipsește din verdictul englez' for q,v in CONDITII_EN.items() if q in a[k][3] and v not in b[k][3]]
+        if a[k][4]!=b[k][4]: e.append(f'Ipoteza {k}: capitolul {b[k][4]} în engleză, {a[k][4]} în lucrare')
+    v=[re.search(r'Working Paper v([\d.]+\d)',t)[1] for t in (ro,E)]; e+=[f'versiunea de bază este v{v[1]}, lucrarea este v{v[0]}'] if v[0]!=v[1] else []
+    n=lambda s:re.sub(r'\s+',' ',re.sub(r'[*`]','',s)); surse=n(ro)+' '.join(n(p.read_text(encoding='utf8')) for p in [*(R/'texte').glob('*.txt'),*(R/'texte_mascate').rglob('*') ] if p.is_file())
+    for q in re.findall(r'„([^”]+)”',E.split('\n## Notes')[1].split('\n## ')[0]):
+        if n(q).rstrip('.') not in surse: e.append(f'originalul „{q[:70]}” nu se află în lucrare sau în surse')
+    e+=[f'lucrarea {u} nu se află în bibliografia română' for u in re.findall(r'\]\((https?://[^)\s]+)\)',E.split('\n## References')[1]) if u not in ro]
+    e+=[f'{m}: „{x[0]}”' for p,m in RETRASE_EN for x in re.finditer(p,text)]
+    return e
+@test('Versiunea engleză are cifrele, verdictele, citatele și sursele lucrării')
+def _():
+    e=engleza(); p=re.search(r'of (\d+) pages, remains the reference',EN.read_text(encoding='utf8')); q=re.search(r'PDF, (\d+) p',(R/'index.html').read_text(encoding='utf8'))
+    e+=[f'versiunea română are {q and q[1]} pagini pe site, {p and p[1]} în textul englez'] if not(p and q and p[1]==q[1]) else []
+    if 'href="en/index.html"' not in (R/'index.html').read_text(encoding='utf8'): e.append('index.html nu are link către versiunea engleză')
+    return e
 @test('PDF-ul conține textul actual al lucrării','publicare')
 def _():
-    f=list((R/'working-paper').glob('*.pdf'))
-    if len(f)!=1: return [f'{len(f)} fișiere PDF în working-paper/, nu unul']
+    f=[R/LP.replace('.md','.pdf')]; x=sorted(p.name for p in (R/'working-paper').glob('*.pdf')); y=sorted([f[0].name,EN.with_suffix('.pdf').name])
+    if x!=y: return [f'fișierele PDF din working-paper/ sunt {x}, nu {y}']
     n,e=suprafete.pdf(suprafete.suprafete()[0],f[0].read_bytes()); return ([f'{len(e)} din {n} fraze lipsesc din PDF:'] if e else [])+e
+@test('PDF-ul englez conține textul actual','publicare')
+def _():
+    s=lambda t:re.sub(r'[^a-z0-9]','',re.sub(r'<[^>]+>','',t).lower()); P=EN.with_suffix('.pdf'); b=s(re.sub(r'\n\s*\d+\s*\n?\f','\n',subprocess.run(['pdftotext','-layout',str(P),'-'],capture_output=True,text=True).stdout)); h=(R/'en/index.html').read_text(encoding='utf8').split('<main>')[1]
+    F=[x for p in re.findall(r'<(?:p|li|h[23])\b[^>]*>(.*?)</(?:p|li|h[23])>',h) for x in re.split(r'(?<=[.!?”]) (?=[A-Z])',re.sub(r'<[^>]+>','',p)) if len(x)>30]
+    import html; r=[x for x in F if s(html.unescape(x)) not in b]; return ([f'{len(r)} din {len(F)} fraze lipsesc din PDF-ul englez:'] if r else [])+r
 @test('Site-ul și versiunile corespund lucrării','publicare')
 def _():
     # tabelele de erată de pe site citează legitim formele vechi
@@ -617,7 +656,7 @@ def _():
     v=re.search(r'Working Paper v([\d.]+)',(R/'README.md').read_text(encoding='utf8')); z=re.search(r'"version": *"v?([\d.]+)"',(R/'.zenodo.json').read_text(encoding='utf8')); u=re.findall(r'\| În v([\d.]+) \|',ERATA)[-1:]
     z=z or re.search(r'"title": *"[^"]*Working Paper v([\d.]+)',(R/'.zenodo.json').read_text(encoding='utf8')); x={'README':v and v[1],'.zenodo.json':z and z[1],'Anexa D':u and u[0],'lucrarea':re.search(r'\*\*Working Paper v([\d.]+)',T)[1]}
     x|={f'{f} („{k}”)':k for f in S for k in set(re.findall(r'(?:brand-ver">|<title>[^<]*|og:title" content="[^"]*|</strong> — |cite-text"[^>]*>[^<]*)Working Paper v([\d.]*\d)|PDF v([\d.]*\d)',(R/f).read_text(encoding='utf8'))) for k in k if k}
-    P=subprocess.run(['pdfinfo',str(next((R/'working-paper').glob('*.pdf')))],capture_output=True,text=True).stdout; P=re.search(r'Pages: +(\d+)',P)[1]
+    P=subprocess.run(['pdfinfo',str(R/LP.replace('.md','.pdf'))],capture_output=True,text=True).stdout; P=re.search(r'Pages: +(\d+)',P)[1]
     e+=[f'{f}: {n} pagini, PDF-ul are {P}' for f,t in [*((f,(R/f).read_text(encoding='utf8')) for f in S),('README',(R/'README.md').read_text(encoding='utf8'))] for n in set(re.findall(r'PDF v[\d.]+ \((\d+) p|[Ll]ucrarea \(PDF, (\d+) |integrală, PDF \((\d+) p',t)) for n in n if n and n!=P]
     return e+([f'versiuni diferite: {x}'] if len({k.removesuffix('.0') for k in x.values() if k})>1 else [])
 
