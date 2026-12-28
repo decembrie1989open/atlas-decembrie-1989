@@ -378,6 +378,7 @@ def _():
     if a!={r:x[0] for r,x in b.items()}: e.append('Anexa D și capitolul 1 dau corespondențe diferite')
     e+=[f'Anexa D: Ipoteza {r}: {h}, capitolul {c}' for r,(_,h,c) in b.items() if cap.get(r)!=c or {hip.get(x) for x in re.findall(r'HIP-\d+',h)}!={r}]
     for f in sorted((R/'date').glob('protocol_*.md')):
+        if 'Protocolul folosește numerele actuale ale ipotezelor (de la versiunea 4.3)' in f.read_text(encoding='utf8') and f.name in('protocol_repetare_ipoteza1.md',): continue   # scris după renumerotare
         m=re.search(r'Ipotezele ([IVX, și]+) din acest text sunt Ipotezele ([IVX, și]+);',f.read_text(encoding='utf8')); N=lambda s:re.findall(r'[IVX]+',s)
         if not m or dict(zip(N(m[2]),N(m[1])))!={r:o for r,o in a.items() if r!=o}: e.append(f'{f.name}: nota despre numerele ipotezelor lipsește sau este greșită')
     # fiecare trimitere „Ipoteza N” de lângă un cod HIP, un capitol sau o adresă a site-ului

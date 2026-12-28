@@ -478,6 +478,7 @@ Calculul privind ordinea orașelor (Anexa A.4) pornește de la numărul ordinilo
 | `experimente_v4.py` | Calculează recunoașterea orașelor de către modelul-codificator, influența informației primite asupra codului și testul pe orașe refăcut cu fragmente (`date/protocol_experimente_v4.md`) | Capitolul 5 |
 | `genereaza_actori.py` | Construiește pagina actorilor din tabelul relațiilor, fiecare cu sursa și tipul ei de probă; nu calculează un rezultat și nu este folosit ca probă pentru o ipoteză | Pagina actorilor |
 | `genereaza_site.py`, `legaturi.py`, `navigare.py` | Scriu textul lucrării în paginile site-ului, transformă trimiterile în linkuri și leagă paginile în ordinea meniului; la fiecare modificare verifică dacă paginile sunt identice cu lucrarea și dacă niciun paragraf nu lipsește | Site-ul |
+| `repetare_ipoteza1.py` | Repetă testul Ipotezei I pe statistica deceselor publicată de Marin (2010), după un protocol scris înaintea calculului (`date/protocol_repetare_ipoteza1.md`) | Capitolul 8; Anexa A.1 |
 | `figuri_en.py`, `genereaza_engleza.py` | Traduc textele din opt figuri, fără a schimba cifrele, și scriu pagina și PDF-ul versiunii scurte în engleză; testele de regresie compară cifrele, verdictele, citatele și bibliografia ei cu lucrarea | Versiunea engleză |
 | `audit_corpus.py` | Caută în surse pasajele citate în fișele de ipoteză și în extrase | Fișele de ipoteză |
 | `audit_citate.py` | Caută în surse textele puse între ghilimele | Lucrarea și site-ul |
