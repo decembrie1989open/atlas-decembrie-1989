@@ -4,7 +4,7 @@ titlu: "Bilanțurile oficiale ale victimelor, 1989–2022: erori de adunare și 
 data_formulare: 2026-12-20
 versiune: v3.8
 ipoteza: "Ipoteza V. Bilanțurile oficiale conțin neconcordanțe care pot fi găsite prin recalculare și prin compararea documentelor."
-verdict: "Susținută; cinci neconcordanțe, pe care oricine le poate verifica."
+verdict: "Susținută; cel puțin cinci neconcordanțe, pe care oricine le poate verifica."
 incadrare: "capitolul 15, Figura 6, împreună cu HIP-013; Anexa A.7"
 statut_constatare: "verificare aritmetică directă"
 statut_noutate: "inventarul erorilor: posibil nou (de verificat); proporția morților după 22 decembrie: cunoscută"

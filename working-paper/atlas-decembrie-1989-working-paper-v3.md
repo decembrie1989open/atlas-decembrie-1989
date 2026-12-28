@@ -55,7 +55,7 @@ Termenii din tabel sunt explicați în capitolele 4 și 5. *Codificarea* este î
 | **II** | În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene | Statistică: teste prin permutări | Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu arată cauza | 8 |
 | **III** | Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate | Documentară: cazuri atestate; statistică, pentru rolul verificării | Mecanism plauzibil, descris de documente; originea semnalelor radar nestabilită | 10, 11 |
 | **IV** | Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică | Documentară | Susținută în limitele corpusului | 16 |
-| **V** | Bilanțurile oficiale conțin neconcordanțe care pot fi găsite prin recalculare și prin compararea documentelor | Deterministă: recalculare | Susținută; cinci neconcordanțe, pe care oricine le poate verifica | 15 |
+| **V** | Bilanțurile oficiale conțin neconcordanțe care pot fi găsite prin recalculare și prin compararea documentelor | Deterministă: recalculare | Susținută; cel puțin cinci neconcordanțe, pe care oricine le poate verifica | 15 |
 | **VI** | Termenul „terorist”, atribuit de rechizitorii teleconferinței din 20 decembrie, nu apare în stenograma publicată | Deterministă: căutare în text; stenogramă refăcută | Susținută pe textul disponibil, o stenogramă refăcută; condiționată de vol. XII | 14 |
 | **VII** | Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent | Deterministă: comparație de text; clasificarea pasajelor, de autor | Susținută; izvor comun dovedit pentru unele pasaje, direcția incertă pentru rest | 12 |
 | **VIII** | Rechizitoriile concentrează mențiunile nominale asupra inculpaților | Deterministă: numărare | Susținută | 13 |
@@ -413,6 +413,7 @@ Calculul privind ordinea orașelor (Anexa A.9) pornește de la numărul ordinilo
 | `analyze_pillar2_pillar3.py` | Compară textele, reface adunările din documentele oficiale, numără cuvintele și mențiunile actorilor, ordonează orele debutului și raportează muniția la numărul morților | Ipotezele III–X și Anexa A |
 | `controale_text.py` | Repetă compararea textelor, numărarea mențiunilor și căutarea unui termen cu alte praguri, alte liste și alte forme (`date/protocol_controale_text.md`) | Ipotezele VI–VIII |
 | `controale_statistice.py` | Verifică la câte schimbări rezistă rezultatele din capitolele 9, 10, 11, 15 și 17 și câte totaluri oficiale sunt corecte (`date/protocol_controale_statistice.md`) | Ipotezele I, III, V, IX; București |
+| `controale_documentare.py` | Arată cât valorează o absență și ce poate spune un raport între două cifre, pentru capitolele 16 și 18 (`date/protocol_controale_documentare.md`) | Ipotezele IV și X |
 | `exemple_metodologie.py` | Calculează exemplele din această secțiune | Capitolul 4 |
 | `teste_v4.py` | Calculează acordul între codificatori, corelația de rang pentru orașe și testul exact Fisher, după protocolul prealabil | Ipotezele I și III; Anexa A.5 |
 | `extrage_fragmente.py` | Extrage fragmentele experimentelor din textele mascate și compară textele mascate cu sursele | Capitolul 5 |
@@ -1068,7 +1069,7 @@ Căutarea dovedește absența termenului din stenograma disponibilă, nu și din
 >
 > **IPOTEZA V.** Bilanțurile oficiale conțin neconcordanțe care pot fi găsite prin recalculare și prin compararea documentelor.
 >
-> **Verdict:** Susținută; cinci neconcordanțe, pe care oricine le poate verifica.
+> **Verdict:** Susținută; cel puțin cinci neconcordanțe, pe care oricine le poate verifica.
 
 **Ce demonstrează capitolul.** Cea mai simplă verificare, o adunare, găsește erori în acte oficiale. Capitolul arată totodată ce nu vede un program care adună: cifra corect calculată, dar atribuită altei categorii sau altui loc.
 
@@ -2615,7 +2616,7 @@ Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile
 | Ipoteza II, verdictul: Asociere robustă în variantele de codificare testate, pe baza unei liste de garnizoane stabilite de autor; relația cauzală nu este demonstrată | Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu arată cauza |
 | Ipoteza III, verdictul: Mecanism plauzibil; originea semnalelor radar nestabilită | Mecanism plauzibil, descris de documente. În cele 42 de întâlniri dintre forțe proprii pentru care textul permite o concluzie, focul este consemnat în 17 din 21 de cazuri când verificarea nu era posibilă și în 4 din 21 când era. Frecvența reală nu este cunoscută, iar originea semnalelor radar rămâne nestabilită |
 | Ipoteza IV, enunțul: Sursele nu susțin o intervenție sovietică decisă în prealabil | Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică; verdictul precizează că privește ce s-a găsit în documente |
-| Ipoteza V.a, enunțul: Bilanțurile oficiale conțin erori; verdictul: Susținută; verificabilă prin recalcularea totalurilor și prin compararea documentelor | Bilanțurile oficiale conțin neconcordanțe care pot fi găsite prin recalculare și prin compararea documentelor; Susținută; cinci neconcordanțe, pe care oricine le poate verifica |
+| Ipoteza V.a, enunțul: Bilanțurile oficiale conțin erori; verdictul: Susținută; verificabilă prin recalcularea totalurilor și prin compararea documentelor | Bilanțurile oficiale conțin neconcordanțe care pot fi găsite prin recalculare și prin compararea documentelor; Susținută; cel puțin cinci neconcordanțe, pe care oricine le poate verifica |
 | Ipoteza V.b: anchetele au fost conduse, cel puțin până în 2004, de procurori militari fără independență ierarhică față de instituția cercetată | Nu mai este ipoteză: constatarea aparține CEDO și este prezentată drept context în capitolul 15 și în Anexa A.13, împreună cu motivul pentru care efectul ei nu poate fi testat. Ipoteza V.a devine Ipoteza V |
 | Ipoteza VI, enunțul: Termenul *terorist* este atribuit teleconferinței din 20 decembrie fără temei în textul disponibil | Termenul *terorist*, atribuit de rechizitorii teleconferinței din 20 decembrie, nu apare în stenograma publicată |
 | Ipoteza IX, enunțul: În orașele pentru care debutul tirurilor este datat, acesta s-a produs la ore diferite și, cu o singură excepție, după apusul soarelui | Documentele datează primele focuri din 13 orașe la ore diferite și, cu o singură excepție, după apusul soarelui |
