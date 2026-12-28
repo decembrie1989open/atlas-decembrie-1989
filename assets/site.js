@@ -121,8 +121,6 @@ function openTab(id, btn) {
    O ancoră goală cu data-moved, păstrată pe pagina veche, are același efect. */
 const MOVED_SECTIONS = {
   "index.html": { "presa": "#citare" },
-  "pilon2.html": { "hip-027": "pilon3.html#hip-027", "hip-022": "pilon3.html#hip-022" },
-  "pilon3.html": { "hip-012": "pilon2.html#hip-012" },
   "metodologie.html": {
     "corpus-viz": "#corpus", "contrib-sub": "#corpus", "metod-tabs": "#audit", "t-arch": "#audit",
     "t-sources": "#corpus", "t-stats": "#statistica", "t-filter5": "#audit"
@@ -147,7 +145,7 @@ window.addEventListener("hashchange", followMovedSection);
   if (!nav) return;
   const sect = [...document.querySelectorAll(".pagina-text > section[id]")].filter(s => s.querySelector("h2"));
   if (sect.length < 2 && !document.querySelector(".pagina-text h3")) { return; }
-  const text = h => h.textContent.trim().replace(/\s+/g, " ");
+  const text = h => h.textContent.trim().replace(/\s+/g, " ").replace(/^([IVX]+\.)(?=\S)/, "$1 ");
   const lista = document.createElement("ol"), puncte = [];
   const leg = (id, t) => { const a = document.createElement("a"); a.href = "#" + id; a.textContent = t; return a; };
   sect.forEach(s => {

@@ -1,7 +1,7 @@
 # HIP-022: Pe cine numesc rapoartele — Senat (1994), Raportul Tismăneanu (2006) și rechizitoriile (2019, 2022)
 
 - **Versiune:** v3.8
-- **Ipoteza:** VIII. Rechizitoriile concentrează mențiunile nominale asupra inculpaților.
+- **Ipoteza:** V. Rechizitoriile concentrează mențiunile nominale asupra inculpaților.
 - **Verdict:** Susținută. Afirmația din v3.1 potrivit căreia ierarhia actorilor nu se corelează cu cea din Raportul Senatului a fost infirmată.
 - **Locul în lucrare:** capitolul 13, Figura 9; Anexa A.15.
 - **Statutul constatării:** numărătoare descriptivă, fără test de semnificație

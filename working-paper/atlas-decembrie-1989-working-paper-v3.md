@@ -3,7 +3,7 @@
 **Working Paper v4.3 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv și date:** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`  
 **Corpus analizat:** 43 de surse, 1.400.902 cuvinte (77,9% din afara Fondului SRI): 33 de texte incluse în repository și 10 surse externe, indicate prin link | 194 de ancore în fișele de ipoteză și 492 de citate în lucrare și pe site, verificate automat | 14 planșe și 12 figuri explicative  
-**Notă de versiune:** v4.3 completează v4.2, fără modificarea datelor, a testelor și a tăriei verdictelor. Verdictele sunt reformulate astfel încât să privească documentele și datele, nu evenimentele, iar capitolele 7–18 sunt rescrise în jurul procedeului pe care îl demonstrează. Pentru capitolele 9–18 sunt adăugate controale care arată cât depind rezultatele de alegerile autorului și de tăcerile surselor. Constatările CEDO despre anchete, prezentate până acum ca Ipoteza V.b, devin context. Sunt publicate fragmentele mascate folosite în experimentele E1–E4. Ordinea lucrării rămâne cea din v4.0: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corecturile, istoricul versiunilor și corespondența capitolelor se află în Anexa D.
+**Notă de versiune:** v4.3 completează v4.2, fără modificarea datelor, a testelor și a tăriei verdictelor. Verdictele sunt reformulate astfel încât să privească documentele și datele, nu evenimentele, iar capitolele 7–18 sunt rescrise în jurul procedeului pe care îl demonstrează. Pentru capitolele 9–18 sunt adăugate controale care arată cât depind rezultatele de alegerile autorului și de tăcerile surselor. Constatările CEDO despre anchete, prezentate până acum ca Ipoteza V.b, devin context. Sunt publicate fragmentele mascate folosite în experimentele E1–E4. Ordinea lucrării rămâne cea din v4.0: partea I prezintă metoda, iar partea a II-a, aplicația ei. Ipotezele sunt renumerotate în ordinea capitolelor. Corecturile, istoricul versiunilor și corespondența capitolelor și a ipotezelor se află în Anexa D.
 
 ---
 
@@ -11,11 +11,11 @@
 >
 > **1. Metoda (capitolele 2–6 și 19).** Întrebările despre conținutul documentelor au primit răspunsuri pe care oricine le poate reface: totaluri, citate, pasaje comune. Testele statistice au arătat regularități, nu cauze. Modelul de limbaj a încadrat fragmentele aproape la fel la două rulări (kappa 0,782), iar informațiile adevărate sau false despre oraș și despre numărul morților nu i-au modificat sistematic răspunsurile. El a recunoscut însă orașul în 24,2% dintre răspunsuri, deși numele fuseseră eliminate, astfel încât codificarea nu poate fi numită oarbă. Acordul cu codificatori umani nu a fost măsurat.
 >
-> **2. Violența după 22 decembrie (Ipotezele I–III).** Potrivit rechizitoriului din 2019, singurul care conține un bilanț public complet pe județe, între 22 și 27 decembrie 1989, după plecarea lui Nicolae Ceaușescu, și-au pierdut viața 853 de persoane, de peste cinci ori mai multe decât în perioada anterioară, începută la 16 decembrie. În cele 18 județe cu garnizoane majore s-au înregistrat 93,0% dintre decesele din provincie. Asocierea rămâne semnificativă statistic după corecția pentru teste multiple, dar nu demonstrează o relație cauzală; în interiorul acestui grup de județe nu s-a constatat o corelație între numărul morților și efectivele Securității județene (II). Prezența unei garnizoane nu este o condiție suficientă: în patru dintre aceste județe a fost înregistrat cel mult un deces. Compararea a trei perechi de orașe examinează patru condiții locale care ar putea explica parțial diferențele dintre bilanțuri: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități. Niciuna nu diferă clar în toate cele trei perechi; pentru Turda, armata și parchetele militare dau explicații opuse deceselor. În niciunul dintre orașele cu bilanț redus nu sunt documentate toate cele patru condiții (I, exploratorie). Absența legăturilor dintre unități și alarmele neverificate constituie un mecanism plauzibil al transformării unor incidente izolate în confruntări armate; originea semnalelor radar nu este stabilită (III). În București și Ilfov, cel puțin 74 dintre cele 480 de decese (15,4%) s-au produs în incidente documentate între unități proprii.
+> **2. Violența după 22 decembrie (Ipotezele I–III).** Potrivit rechizitoriului din 2019, singurul care conține un bilanț public complet pe județe, între 22 și 27 decembrie 1989, după plecarea lui Nicolae Ceaușescu, și-au pierdut viața 853 de persoane, de peste cinci ori mai multe decât în perioada anterioară, începută la 16 decembrie. În cele 18 județe cu garnizoane majore s-au înregistrat 93,0% dintre decesele din provincie. Asocierea rămâne semnificativă statistic după corecția pentru teste multiple, dar nu demonstrează o relație cauzală; în interiorul acestui grup de județe nu s-a constatat o corelație între numărul morților și efectivele Securității județene (I). Prezența unei garnizoane nu este o condiție suficientă: în patru dintre aceste județe a fost înregistrat cel mult un deces. Compararea a trei perechi de orașe examinează patru condiții locale care ar putea explica parțial diferențele dintre bilanțuri: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități. Niciuna nu diferă clar în toate cele trei perechi; pentru Turda, armata și parchetele militare dau explicații opuse deceselor. În niciunul dintre orașele cu bilanț redus nu sunt documentate toate cele patru condiții (II, exploratorie). Absența legăturilor dintre unități și alarmele neverificate constituie un mecanism plauzibil al transformării unor incidente izolate în confruntări armate; originea semnalelor radar nu este stabilită (III). În București și Ilfov, cel puțin 74 dintre cele 480 de decese (15,4%) s-au produs în incidente documentate între unități proprii.
 >
-> **3. Explicații și evidențe oficiale (Ipotezele IV–VI).** Documentele consultate nu conțin o decizie prealabilă de intervenție sovietică (IV). Mai multe bilanțuri oficiale conțin totaluri care nu corespund sumei componentelor sau cifre atribuite eronat altei categorii ori altei arii teritoriale (V). Contextul acestor cifre este cunoscut: potrivit Curții Europene a Drepturilor Omului, anchetele au fost conduse, cel puțin până în 2004, de procurori militari fără independență ierarhică. Textul publicat al teleconferinței din 20 decembrie, o stenogramă refăcută la 4 ianuarie 1990, nu conține termenul „terorist”, pe care ambele rechizitorii i-l atribuie; constatarea rămâne condiționată de confruntarea cu volumul XII al dosarului (VI).
+> **3. Documentele oficiale, verificate prin calcul (Ipotezele IV–VII).** Raportul Senatului și rechizitoriul din 2019 conțin pasaje comune, care reprezintă 3,6% din textul rechizitoriului (5.836 din 160.443 de cuvinte). Dintre acestea, 1.309 cuvinte sunt proză neatribuită, adică nici citate, nici documente reproduse, aflată în întregime în capitolele consacrate contextului și evenimentelor petrecute până în seara zilei de 22 decembrie. Pasajele comune provin fie din preluare directă, fie dintr-un izvor comun; concordanța lor are, prin urmare, valoarea unei singure mărturii (IV). Rechizitoriile concentrează mențiunile nominale asupra celor trei inculpați (V). Textul publicat al teleconferinței din 20 decembrie, o stenogramă refăcută la 4 ianuarie 1990, nu conține termenul „terorist”, pe care ambele rechizitorii i-l atribuie; constatarea rămâne condiționată de confruntarea cu volumul XII al dosarului (VI). Mai multe bilanțuri oficiale conțin totaluri care nu corespund sumei componentelor sau cifre atribuite eronat altei categorii ori altei arii teritoriale (VII). Contextul acestor cifre este cunoscut: potrivit Curții Europene a Drepturilor Omului, anchetele au fost conduse, cel puțin până în 2004, de procurori militari fără independență ierarhică.
 >
-> **4. Documentele și limitele lor (Ipotezele VII–X).** Raportul Senatului și rechizitoriul din 2019 conțin pasaje comune, care reprezintă 3,6% din textul rechizitoriului (5.836 din 160.443 de cuvinte). Dintre acestea, 1.309 cuvinte sunt proză neatribuită, adică nici citate, nici documente reproduse, aflată în întregime în capitolele consacrate contextului și evenimentelor petrecute până în seara zilei de 22 decembrie. Pasajele comune provin fie din preluare directă, fie dintr-un izvor comun; concordanța lor are, prin urmare, valoarea unei singure mărturii (VII). Rechizitoriile concentrează mențiunile nominale asupra celor trei inculpați (VIII). Documentele datează primele focuri din 13 orașe la ore diferite și, cu o singură excepție, după apusul soarelui (IX, descriptivă). Actele de anchetă descriu drept excesiv și în mare măsură necontrolat consumul de circa 12,6 milioane de cartușe; puținele documente militare cunoscute semnalează și ele un consum exagerat și nerespectarea regimului de foc, fără să aprecieze totalul național. Constatarea nu dovedește absența unor atacatori (X).
+> **4. Explicațiile concurente și limitele calculului (Ipotezele VIII–X).** Documentele consultate nu conțin o decizie prealabilă de intervenție sovietică (VIII). Documentele datează primele focuri din 13 orașe la ore diferite și, cu o singură excepție, după apusul soarelui (IX, descriptivă). Actele de anchetă descriu drept excesiv și în mare măsură necontrolat consumul de circa 12,6 milioane de cartușe; puținele documente militare cunoscute semnalează și ele un consum exagerat și nerespectarea regimului de foc, fără să aprecieze totalul național. Constatarea nu dovedește absența unor atacatori (X).
 >
 > **5. Întinderea concluziilor.** Datele permit analiza condițiilor în care violența s-a amplificat, nu și identificarea autorilor tirurilor neelucidate. Rechizitoriul din 2022 atribuie violența inducerii în eroare a populației de către noua conducere; probele prezentate atestă panica și focul între unități proprii, dar nu permit alegerea între trei explicații: panica neprovocată, provocarea din partea unui număr redus de trăgători și alarmarea deliberată de către persoane care îi cunoșteau falsitatea.
 
@@ -27,7 +27,7 @@ Documentele oficiale despre decembrie 1989 însumează peste un milion de cuvint
 
 Lucrarea nu propune o nouă istorie a Revoluției și nu concurează cercetarea de arhivă. Partea I descrie metoda și erorile ei măsurate. Partea a II-a o aplică la zece ipoteze despre violența din decembrie 1989 și despre documentele care o descriu. Partea a III-a arată cum poate fi folosită de istorici, juriști și jurnaliști. Subiectul a fost ales pentru că oferă condiții rare: un corpus întins și în mare parte public, cifre care pot fi recalculate, mai multe versiuni oficiale ale acelorași fapte și o controversă în care verificarea contează.
 
-Momentul este favorabil și pentru că o parte dintre documente a devenit publică abia la 22 decembrie 2022, când Serviciul Român de Informații (SRI) a declasificat cele 13 volume ale dosarului său intern despre revoluție. Declasificarea este ulterioară celui de-al doilea rechizitoriu, din 29 iulie 2022, și celor mai multe dintre lucrările discutate în capitolul 7. Volumele conțin efectivele Securității pe județe, pe care se întemeiază comparația dintre distribuția cadrelor și cea a morților (Ipoteza II), și relatări locale despre Galați și Prahova (Ipoteza I). Nou este însă accesul publicului, nu neapărat informația: dosarul s-a format din corespondența cu Comisia senatorială, în 1991 și 1992, iar documentele au fost alese de instituție (capitolul 3).
+Momentul este favorabil și pentru că o parte dintre documente a devenit publică abia la 22 decembrie 2022, când Serviciul Român de Informații (SRI) a declasificat cele 13 volume ale dosarului său intern despre revoluție. Declasificarea este ulterioară celui de-al doilea rechizitoriu, din 29 iulie 2022, și celor mai multe dintre lucrările discutate în capitolul 7. Volumele conțin efectivele Securității pe județe, pe care se întemeiază comparația dintre distribuția cadrelor și cea a morților (Ipoteza I), și relatări locale despre Galați și Prahova (Ipoteza II). Nou este însă accesul publicului, nu neapărat informația: dosarul s-a format din corespondența cu Comisia senatorială, în 1991 și 1992, iar documentele au fost alese de instituție (capitolul 3).
 
 Rechizitoriul din 2019 reține 1.006 morți între 16 și 27 decembrie 1989, dintre care 153 până la 22 decembrie și 853 după această dată (`OFF-2019 L2550–L2552`). Cel din 2022 păstrează cifra primei perioade și indică 857 de morți între 22 decembrie, ora 16:00, și 30 decembrie (`OFF-2022, p. 123, 250`). Cea mai mare parte a deceselor s-a produs după căderea regimului, când armata trecuse de partea noii puteri. Dezbaterea publică și o parte a istoriografiei au căutat explicația acestei disproporții în identitatea trăgătorilor: cadre ale Securității, agenți străini sau executanți ai unei diversiuni a noii conduceri. Formulată astfel, problema nu poate fi rezolvată pe baza surselor accesibile, deoarece anchetele nu au stabilit autorii, iar absența probelor poate fi atribuită deopotrivă inexistenței atacatorilor și insuficienței cercetării judiciare.
 
@@ -51,22 +51,28 @@ Termenii din tabel sunt explicați în capitolele 4 și 5. *Codificarea* este î
 
 | Nr. | Ipoteza | Tipul probei | Verdict | Capitol |
 |---|---|---|---|:---:|
-| **I** | Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități | Documentară: comparație de cazuri; test statistic exploratoriu | Exploratorie; o parte dintre orașe au fost recunoscute de codificatori, iar cazul Turda rămâne parțial neexplicat | 9, 11 |
-| **II** | În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene | Statistică: teste prin permutări | Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu arată cauza | 8 |
+| **I** | În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene | Statistică: teste prin permutări | Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu arată cauza | 8 |
+| **II** | Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități | Documentară: comparație de cazuri; test statistic exploratoriu | Exploratorie; o parte dintre orașe au fost recunoscute de codificatori, iar cazul Turda rămâne parțial neexplicat | 9, 11 |
 | **III** | Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate | Documentară: cazuri atestate; statistică, pentru rolul verificării | Mecanism plauzibil, descris de documente; originea semnalelor radar nestabilită | 10, 11 |
-| **IV** | Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică | Documentară | Susținută în limitele corpusului | 16 |
-| **V** | Bilanțurile oficiale conțin neconcordanțe care pot fi găsite prin recalculare și prin compararea documentelor | Deterministă: recalculare | Susținută; cel puțin cinci neconcordanțe, pe care oricine le poate verifica | 15 |
+| **IV** | Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent | Deterministă: comparație de text; clasificarea pasajelor, de autor | Susținută; izvor comun dovedit pentru unele pasaje, direcția incertă pentru rest | 12 |
+| **V** | Rechizitoriile concentrează mențiunile nominale asupra inculpaților | Deterministă: numărare | Susținută | 13 |
 | **VI** | Termenul „terorist”, atribuit de rechizitorii teleconferinței din 20 decembrie, nu apare în stenograma publicată | Deterministă: căutare în text; stenogramă refăcută | Susținută pe textul disponibil, o stenogramă refăcută; condiționată de vol. XII | 14 |
-| **VII** | Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent | Deterministă: comparație de text; clasificarea pasajelor, de autor | Susținută; izvor comun dovedit pentru unele pasaje, direcția incertă pentru rest | 12 |
-| **VIII** | Rechizitoriile concentrează mențiunile nominale asupra inculpaților | Deterministă: numărare | Susținută | 13 |
+| **VII** | Bilanțurile oficiale conțin neconcordanțe care pot fi găsite prin recalculare și prin compararea documentelor | Deterministă: recalculare | Susținută; cel puțin cinci neconcordanțe, pe care oricine le poate verifica | 15 |
+| **VIII** | Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică | Documentară | Susținută în limitele corpusului | 16 |
 | **IX** | Documentele datează primele focuri din 13 orașe la ore diferite și, cu o singură excepție, după apusul soarelui | Descriptivă: datare | Descriptivă; testul inferențial retras | 17 |
 | **X** | Documentele militare cunoscute și actele de anchetă descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat | Documentară; raportul cartușe–morți, orientativ | Susținută ca descriere a documentelor; nu dovedește absența atacatorilor | 18 |
 
 *Tipul probei* arată cum a fost examinată ipoteza, nu cât de sigură este. Proba *statistică* este un test inferențial, cu date și script publicate. Proba *deterministă* aplică unei surse sau unui set de date o regulă explicită, astfel încât oricine poate reface rezultatul; codificarea prealabilă poate cuprinde totuși judecăți ale autorului. Proba *documentară* rezultă din lectura și confruntarea surselor. *Descriptivă* este ordonarea datelor fără test.
 
-Ipotezele nu au aceeași funcție. Primele trei formează modelul explicativ propus, pe două niveluri: declanșarea incidentelor, uneori neelucidată, și amplificarea lor. Ipoteza II descrie distribuția teritorială a deceselor înregistrate, Ipoteza I analizează diferențele dintre orașele comparate, iar Ipoteza III descrie mecanismul prin care un incident a putut evolua într-o confruntare armată. Ipoteza IV examinează explicația concurentă a unei intervenții externe; celelalte explicații concurente sunt confruntate cu modelul în capitolul 7.
+Ipotezele nu au aceeași funcție. Primele trei formează modelul explicativ propus, pe două niveluri: declanșarea incidentelor, uneori neelucidată, și amplificarea lor. Ipoteza I descrie distribuția teritorială a deceselor înregistrate, Ipoteza II analizează diferențele dintre orașele comparate, iar Ipoteza III descrie mecanismul prin care un incident a putut evolua într-o confruntare armată. Ipoteza VIII examinează explicația concurentă a unei intervenții externe; celelalte explicații concurente sunt confruntate cu modelul în capitolul 7.
 
-Ipoteza VII condiționează valoarea probatorie a surselor pentru toate celelalte ipoteze. Documentele care reproduc același text sunt considerate o singură mărturie; regula este aplicată în întreaga lucrare, iar fundamentarea ei este expusă în capitolul 12. Ipotezele V, VI și VIII au, de asemenea, ca obiect documentele: exactitatea cifrelor, exactitatea unui citat și distribuția mențiunilor. Ipotezele IX și X au rol auxiliar: prima verifică dacă o declanșare simultană la nivel național este compatibilă cu sursele, iar a doua, ce arată consumul de muniție despre conducerea focului și despre adversar. Respingerea lor nu ar afecta modelul; respingerea Ipotezei II l-ar lipsi de cadrul teritorial, iar respingerea Ipotezei VII ar impune reevaluarea tuturor concordanțelor.
+Ipoteza IV condiționează valoarea probatorie a surselor pentru toate celelalte ipoteze. Documentele care reproduc același text sunt considerate o singură mărturie; regula este aplicată în întreaga lucrare, iar fundamentarea ei este expusă în capitolul 12. Ipotezele V, VI și VII au, de asemenea, ca obiect documentele: distribuția mențiunilor, exactitatea unui citat și exactitatea cifrelor. Ipotezele IX și X au rol auxiliar: prima verifică dacă o declanșare simultană la nivel național este compatibilă cu sursele, iar a doua, ce arată consumul de muniție despre conducerea focului și despre adversar. Respingerea lor nu ar afecta modelul; respingerea Ipotezei I l-ar lipsi de cadrul teritorial, iar respingerea Ipotezei IV ar impune reevaluarea tuturor concordanțelor.
+
+În partea a II-a, capitolele sunt grupate după felul în care calculul contribuie la probă. Ipotezele I–III sunt examinate și prin teste statistice, Ipotezele IV–VII, prin calcul asupra textelor, iar Ipotezele VIII–X, mai ales prin documente, deoarece calculul nu le poate decide. Începând cu versiunea 4.3, numerele ipotezelor urmează această ordine. În versiunile 3.3–4.2 și în protocoalele scrise înaintea calculelor, șase dintre ele aveau alt număr:
+
+| Numărul actual | I | II | III | IV | V | VI | VII | VIII | IX | X |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Numărul din v3.3–v4.2** | II | I | III | VII | VIII | VI | V | IV | IX | X |
 
 ### Scara verdictelor și testele statistice
 
@@ -194,9 +200,9 @@ Sursele sunt grupate după momentul redactării: `T0` (decembrie 1989, cu excep�
 
 Sursele complementare nu fac parte din corpus și nu intră în numărul de cuvinte sau în testele principale; sunt citate prin link (Anexa C). Ele sunt separate după emitent. *Oficial* este documentul emis de o instituție a statului, chiar dacă a devenit public prin presă sau pe un blog; *neoficiale* sunt lucrările de autor, articolele de presă și textele de pe bloguri. Distincția arată cine răspunde de text, nu dacă afirmațiile lui sunt adevărate.
 
-**Documente oficiale.** Din această categorie fac parte ordonanțele din 2010 și 2015, sinteza Parchetelor Militare din 1992, încheierea Înaltei Curți din 2024, tabelul de frontieră, stenograma refăcută, datele recensământului, constatările Institutului Central pentru Tehnică Militară din 1990, sinteza militară din 1991, fragmentele din *Sinteza Parchetelor* și scanările din dosarul penal. Rechizitoriul din 2019 este folosit în două forme: extrasul anonimizat, inclus în corpus și citat prin linii (`OFF-2019 L…`), și volumul I integral, de 501 pagini, difuzat ulterior de presă și neinclus în repository deoarece conține date personale. Acesta este sursă complementară, în primul rând pentru măsurătorile Ipotezelor VII și VIII, și este citat prin pagina fișierului PDF (`OFF-2019-I, p. N`, [*Luju*](https://luju.ro/static/files/2021/martie/26/rechizitoriu_Revolutia_1989.pdf)). Ordonanța din 2015 și recensământul sunt publicate de instituțiile emitente; accesul la celelalte este, în cea mai mare parte, indirect. Ordonanța din 2010 a fost transcrisă de Marius Mioc în 154 de episoade, cu omisiuni semnalate; originalul nu a putut fi consultat. Sinteza militară și scanările provin de pe blogurile lui Richard Andrew Hall și Roland O. Thomasson, care susțin existența teroriștilor și ale căror selecții pot reflecta această poziție. O piesă publicată poate dovedi existența și conținutul unui document, nu frecvența unui fenomen în dosar. Rapoartele de unitate sunt tratate ca afirmații ale părții care le-a redactat.
+**Documente oficiale.** Din această categorie fac parte ordonanțele din 2010 și 2015, sinteza Parchetelor Militare din 1992, încheierea Înaltei Curți din 2024, tabelul de frontieră, stenograma refăcută, datele recensământului, constatările Institutului Central pentru Tehnică Militară din 1990, sinteza militară din 1991, fragmentele din *Sinteza Parchetelor* și scanările din dosarul penal. Rechizitoriul din 2019 este folosit în două forme: extrasul anonimizat, inclus în corpus și citat prin linii (`OFF-2019 L…`), și volumul I integral, de 501 pagini, difuzat ulterior de presă și neinclus în repository deoarece conține date personale. Acesta este sursă complementară, în primul rând pentru măsurătorile Ipotezelor IV și V, și este citat prin pagina fișierului PDF (`OFF-2019-I, p. N`, [*Luju*](https://luju.ro/static/files/2021/martie/26/rechizitoriu_Revolutia_1989.pdf)). Ordonanța din 2015 și recensământul sunt publicate de instituțiile emitente; accesul la celelalte este, în cea mai mare parte, indirect. Ordonanța din 2010 a fost transcrisă de Marius Mioc în 154 de episoade, cu omisiuni semnalate; originalul nu a putut fi consultat. Sinteza militară și scanările provin de pe blogurile lui Richard Andrew Hall și Roland O. Thomasson, care susțin existența teroriștilor și ale căror selecții pot reflecta această poziție. O piesă publicată poate dovedi existența și conținutul unui document, nu frecvența unui fenomen în dosar. Rapoartele de unitate sunt tratate ca afirmații ale părții care le-a redactat.
 
-**Surse neoficiale.** Cea mai folosită este cartea lui Romeo Bălan, *Victimele Revoluției. Timișoara – 1989* (`Bălan 2011`). Autorul a instrumentat asemenea cauze ca procuror militar, dar cartea nu este un act al Parchetului. Ea descrie caz cu caz decesele de la Timișoara, după dosare care nu au putut fi consultate pentru acest studiu. Servește codificării celor 22 de decese de după 22 decembrie (Ipoteza X), datării primului foc la Timișoara (Ipoteza IX) și unei variante de calcul privind armele distribuite civililor (Ipoteza I). Niciun verdict și nicio probă principală nu o citează. Din aceeași categorie fac parte comentariul lui Roland O. Thomasson la rechizitoriul din 2019 și articolele enumerate în bibliografie, la punctul I.4.
+**Surse neoficiale.** Cea mai folosită este cartea lui Romeo Bălan, *Victimele Revoluției. Timișoara – 1989* (`Bălan 2011`). Autorul a instrumentat asemenea cauze ca procuror militar, dar cartea nu este un act al Parchetului. Ea descrie caz cu caz decesele de la Timișoara, după dosare care nu au putut fi consultate pentru acest studiu. Servește codificării celor 22 de decese de după 22 decembrie (Ipoteza X), datării primului foc la Timișoara (Ipoteza IX) și unei variante de calcul privind armele distribuite civililor (Ipoteza II). Niciun verdict și nicio probă principală nu o citează. Din aceeași categorie fac parte comentariul lui Roland O. Thomasson la rechizitoriul din 2019 și articolele enumerate în bibliografie, la punctul I.4.
 
 Nici corpusul nu este alcătuit numai din acte oficiale: el cuprinde mărturia lui Bernard Marshall, fost angajat al ambasadei britanice, și studiul lui Thomas Blanton, care însoțește documentele sovietice din *CWIHP Bulletin*.
 
@@ -219,17 +225,17 @@ Setul județean este numai unul dintre cele adunate sau create pentru acest stud
 | Setul | Fișierele | Rânduri | Originea | Folosit la |
 |---|---|---:|---|---|
 | **Județele** | `dataset_42_judete_1989.csv` | 42 | Preluat; trei caracteristici, codificate de un singur codificator | Ipotezele I și II |
-| **Populația urbană în 1992** | `populatie_urbana_1992.csv` | 42 | Preluat | Ipoteza II |
+| **Populația urbană în 1992** | `populatie_urbana_1992.csv` | 42 | Preluat | Ipoteza I |
 | **Dispozitivul militar din București și Ilfov** | `dataset_bucuresti_dispozitiv_1989.csv` | 31 | Preluat; gruparea pe zone aparține autorului | București |
-| **Textele mascate** | `texte_mascate/pachete.csv`; `texte_mascate/fragmente.csv` | 18; 229 | Extras din surse și mascat | Ipoteza I; experimentele E1–E4 |
-| **Condițiile din orașe și bilanțurile lor** | `teste_v4/t1_coduri.csv`; `teste_v4/t1_bilant.csv` | 54; 18 | Codificat separat; bilanțurile, preluate | Ipoteza I |
+| **Textele mascate** | `texte_mascate/pachete.csv`; `texte_mascate/fragmente.csv` | 18; 229 | Extras din surse și mascat | Ipoteza II; experimentele E1–E4 |
+| **Condițiile din orașe și bilanțurile lor** | `teste_v4/t1_coduri.csv`; `teste_v4/t1_bilant.csv` | 54; 18 | Codificat separat; bilanțurile, preluate | Ipoteza II |
 | **Întâlnirile dintre forțe proprii** | `teste_v4/t2_episoade.csv` | 102 | Codificat separat; deznodământul, notat de cel care a pregătit textele | Ipoteza III |
 | **Decesele din ordonanța din 2015** | `decese_ordonanta_2015_agregat.csv`; `teste_v4/t3_coduri.csv`; `teste_v4/t3b_diferente.csv` | 19; 72; 19 | Codificat de un singur codificator; un eșantion, codificat și separat | București |
 | **Decesele de la Timișoara** | `decese_timisoara_post22.csv` | 22 | Codificat de un singur codificator | Ipoteza X |
-| **Pasajele comune, clasificate** | `clasificare_pasaje_senat_rechizitoriu.csv`; `clasificare_pasaje_senat_rechizitoriu_2019_integral.csv`; `clasificare_pasaje_senat_rechizitoriu_2022.csv` | 91; 178; 109 | Pozițiile, calculate; categoria, codificată de un singur codificator | Ipoteza VII |
-| **Pozițiile pasajelor comune** | `pozitii_text_comun.csv`; `pozitii_text_comun_2019_integral.csv`; `pozitii_text_comun_sinteza1992.csv` | 602; 1.338; 65 | Calculat | Ipoteza VII |
-| **Mențiunile actorilor-cheie** | `mentiuni_actori_rapoarte.csv` | 26 | Calculat; trei coloane, completate de autor | Ipoteza VIII |
-| **Totalurile de victime citite** | `totaluri_citite.csv` | 21 | Semnalat de program, încadrat la lectură | Ipoteza V |
+| **Pasajele comune, clasificate** | `clasificare_pasaje_senat_rechizitoriu.csv`; `clasificare_pasaje_senat_rechizitoriu_2019_integral.csv`; `clasificare_pasaje_senat_rechizitoriu_2022.csv` | 91; 178; 109 | Pozițiile, calculate; categoria, codificată de un singur codificator | Ipoteza IV |
+| **Pozițiile pasajelor comune** | `pozitii_text_comun.csv`; `pozitii_text_comun_2019_integral.csv`; `pozitii_text_comun_sinteza1992.csv` | 602; 1.338; 65 | Calculat | Ipoteza IV |
+| **Mențiunile actorilor-cheie** | `mentiuni_actori_rapoarte.csv` | 26 | Calculat; trei coloane, completate de autor | Ipoteza V |
+| **Totalurile de victime citite** | `totaluri_citite.csv` | 21 | Semnalat de program, încadrat la lectură | Ipoteza VII |
 | **Răspunsurile modelelor de limbaj** | `experimente_v4/e1.csv`; `experimente_v4/e1_bilant.csv`; `experimente_v4/e2.csv`; `experimente_v4/strat.csv`; `experimente_v4/fragmente_agregat.csv` | 868; 72; 4.066; 229; 54 | Răspunsuri primite; ultimul tabel, calculat | Experimentele E1–E4 |
 | **Controalele rezultatelor** | `controale_text.csv`; `controale_statistice.csv`; `controale_documentare.csv` | 34; 74; 43 | Calculat | Capitolele 9–18 |
 | **Textele între ghilimele care nu sunt citate** | `citate_exceptii.csv` | 32 | Declarat de autor | Verificarea citatelor |
@@ -246,7 +252,7 @@ Un exemplu arată cum lucrează. Capitolul 19 citează fraza „Sosirea subunit�
 
 Două scripturi, adică două programe scurte, compară citatele cu sursele. Ambele normalizează textul, împart fiecare citat la punctele de omisiune și caută segmentele de cel puțin 12 caractere la locul indicat, cu o toleranță de cinci linii. Scriptul `audit_corpus.py` controlează fișele de ipoteză, documente separate în care sunt adunate dovezile fiecărei ipoteze, și extrasele din directorul `extractii/`. Fișele cuprind 194 de *ancore*, adică trimiteri la un loc precis dintr-o sursă, toate verificate automat; 49 dintre ele privesc surse neincluse în repository și pot fi verificate numai după descărcarea acestora.
 
-Scriptul `audit_citate.py` controlează textele puse între ghilimele în lucrare, cu excepția Anexei D, și în paginile site-ului, cu excepția tabelelor de erată. Trimiterile la pagini au o toleranță de o pagină, iar citatele mai scurte de 12 caractere, 52 la număr, sunt căutate numai la locul indicat. Dintre cele 626 de ocurențe (307 în lucrare și 319 pe site), 492 reproduc surse și au fost regăsite la locul indicat; pentru 274 dintre acestea este nevoie de texte neincluse în repository. Celelalte 134 sunt titluri, nume de cauze, termeni discutați și formulări proprii, precum și patru ocurențe pentru care nu există un text de comparație. Toate sunt declarate, cu motivul, în `date/citate_exceptii.csv`. În 38 de cazuri, comparația s-a făcut cu transcrieri de lucru ale unor scanări, iar pasajele au fost confruntate separat cu imaginea. **Verificarea stabilește numai că textul citat există în sursă, la locul indicat.**
+Scriptul `audit_citate.py` controlează textele puse între ghilimele în lucrare, cu excepția Anexei D, și în paginile site-ului, cu excepția tabelelor de erată. Trimiterile la pagini au o toleranță de o pagină, iar citatele mai scurte de 12 caractere, 52 la număr, sunt căutate numai la locul indicat. Dintre cele 627 de ocurențe (307 în lucrare și 320 pe site), 492 reproduc surse și au fost regăsite la locul indicat; pentru 274 dintre acestea este nevoie de texte neincluse în repository. Celelalte 135 sunt titluri, nume de cauze, termeni discutați și formulări proprii, precum și patru ocurențe pentru care nu există un text de comparație. Toate sunt declarate, cu motivul, în `date/citate_exceptii.csv`. În 38 de cazuri, comparația s-a făcut cu transcrieri de lucru ale unor scanări, iar pasajele au fost confruntate separat cu imaginea. **Verificarea stabilește numai că textul citat există în sursă, la locul indicat.**
 
 Interpretarea, contextul omis, exactitatea transcrierii OCR și fidelitatea republicării Raportului Senatului față de original rămân în afara verificării. Nu sunt controlate parafrazele, cifrele preluate din surse fără ghilimele și textul planșelor. Unele texte-sursă nu au diacritice, iar citatele preluate din ele au fost completate; comparația nu ține seama de această diferență. Când o ancoră indică mai multe pasaje, citatul este căutat în tot intervalul dintre ele, astfel încât verificarea este mai puțin strictă. O recitire independentă, în context, a tuturor ancorelor nu a fost efectuată. Piesele citate sub forma `Dosar` au fost reverificate numai după notele de lucru.
 
@@ -437,20 +443,20 @@ Calculul privind ordinea orașelor (Anexa A.9) pornește de la numărul ordinilo
 
 | Script | Operații | Rezultatele se referă la |
 |---|---|---|
-| `analyze_macro_hypotheses.py` | Citește setul de date județean și populația urbană; calculează mediile, rangurile, corelațiile, valorile `p`, corecția Holm și variantele de codificare | Ipoteza II și testele din capitolele 1, 8 și 9 |
+| `analyze_macro_hypotheses.py` | Citește setul de date județean și populația urbană; calculează mediile, rangurile, corelațiile, valorile `p`, corecția Holm și variantele de codificare | Ipoteza I și testele din capitolele 1, 8 și 9 |
 | `analyze_pillar2_pillar3.py` | Compară textele, reface adunările din documentele oficiale, numără cuvintele și mențiunile actorilor, ordonează orele debutului și raportează muniția la numărul morților | Ipotezele III–X și Anexa A |
-| `controale_text.py` | Repetă compararea textelor, numărarea mențiunilor și căutarea unui termen cu alte praguri, alte liste și alte forme (`date/protocol_controale_text.md`) | Ipotezele VI–VIII |
-| `controale_statistice.py` | Verifică la câte schimbări rezistă rezultatele din capitolele 9, 10, 11, 15 și 17 și câte totaluri oficiale sunt corecte (`date/protocol_controale_statistice.md`) | Ipotezele I, III, V, IX; București |
-| `controale_documentare.py` | Arată cât valorează o absență și ce poate spune un raport între două cifre, pentru capitolele 16 și 18 (`date/protocol_controale_documentare.md`) | Ipotezele IV și X |
+| `controale_text.py` | Repetă compararea textelor, numărarea mențiunilor și căutarea unui termen cu alte praguri, alte liste și alte forme (`date/protocol_controale_text.md`) | Ipotezele IV–VI |
+| `controale_statistice.py` | Verifică la câte schimbări rezistă rezultatele din capitolele 9, 10, 11, 15 și 17 și câte totaluri oficiale sunt corecte (`date/protocol_controale_statistice.md`) | Ipotezele II, III, VII, IX; București |
+| `controale_documentare.py` | Arată cât valorează o absență și ce poate spune un raport între două cifre, pentru capitolele 16 și 18 (`date/protocol_controale_documentare.md`) | Ipotezele VIII și X |
 | `exemple_metodologie.py` | Calculează exemplele din această secțiune | Capitolul 4 |
-| `teste_v4.py` | Calculează acordul între codificatori, corelația de rang pentru orașe și testul exact Fisher, după protocolul prealabil | Ipotezele I și III; Anexa A.5 |
+| `teste_v4.py` | Calculează acordul între codificatori, corelația de rang pentru orașe și testul exact Fisher, după protocolul prealabil | Ipotezele II și III; Anexa A.5 |
 | `extrage_fragmente.py` | Extrage fragmentele experimentelor din textele mascate și compară textele mascate cu sursele | Capitolul 5 |
 | `experimente_v4.py` | Calculează recunoașterea orașelor de către modelul-codificator, influența informației primite asupra codului și testul pe orașe refăcut cu fragmente (`date/protocol_experimente_v4.md`) | Capitolul 5 |
 | `genereaza_actori.py` | Construiește pagina actorilor din tabelul relațiilor, fiecare cu sursa și tipul ei de probă; nu calculează un rezultat și nu este folosit ca probă pentru o ipoteză | Pagina actorilor |
 | `genereaza_site.py`, `legaturi.py` | Scriu textul lucrării în paginile site-ului și transformă trimiterile în linkuri; la fiecare modificare verifică dacă paginile sunt identice cu lucrarea și dacă niciun paragraf nu lipsește | Site-ul |
 | `audit_corpus.py` | Caută în surse pasajele citate în fișele de ipoteză și în extrase | Fișele de ipoteză |
 | `audit_citate.py` | Caută în surse textele puse între ghilimele | Lucrarea și site-ul |
-| `extrage_rechizitoriu_2019.py` | Extrage textul rechizitoriului din 2019 din fișierul PDF difuzat de presă | Ipotezele VII și VIII |
+| `extrage_rechizitoriu_2019.py` | Extrage textul rechizitoriului din 2019 din fișierul PDF difuzat de presă | Ipotezele IV și V |
 | `generate_macro_figures.py`, `generate_pillar3_figures.py` | Desenează planșele | Figurile 1–13 |
 | `genereaza_figuri.py` | Compune figurile explicative din date și din rezultatele celorlalte scripturi | Figurile M1–M5, G1–G4 și C1–C3 |
 
@@ -475,7 +481,7 @@ Asocierea cu garnizoanele rămâne stabilă în cinci variante de calcul, inclus
 
 Corecția Holm–Bonferroni (Holm 1979) pentru cele șapte teste principale este prezentată în capitolul 1; testele secundare nu sunt corectate. Patru verificări adăugate în v3.8 se află în afara acestei familii. Controlul prin populația urbană calculează corelația parțială de rang și permută statutul de garnizoană numai între județe din aceeași cvartilă de populație (capitolul 8 și Anexa A.2). Recodificarea fiecărei garnizoane, pe rând, drept județ fără garnizoană majoră păstrează asocierea (cel puțin 70,0% dintre morți; `p_rank` de cel mult 0,0002). În cele 22 de județe fără garnizoană majoră, nu se observă o asociere între efectivele Securității și numărul morților (ρ = 0,041; p = 0,85). Rezultatul privind armele distribuite civililor este sensibil la codificare: nu mai este semnificativ în cele 14 județe cu secțiuni proprii în Raportul Senatului, unde absența mențiunii poate fi interpretată (`p_rank` = 0,2533), dar devine semnificativ și între garnizoane dacă este recodificat Sibiul, unde distribuirea a fost parțială (`p_rank` = 0,0101).
 
-Caracteristicile județelor codificate cu 1 sau 0, condițiile `C1–C4` ale Ipotezei I (comandă unică, civili neînarmați, evidența cadrelor Securității, verificare reciprocă), clasificarea pasajelor comune și încadrarea deceselor au fost codificate inițial de un singur autor, care cunoștea bilanțurile. Condițiile `C1–C4` și încadrarea deceselor sunt supuse, în versiunea 4.0, codificării pe text mascat descrise în capitolul 5. Lista garnizoanelor, distribuirea armelor, distrugerea arhivelor și clasificarea pasajelor comune rămân fără un al doilea codificator și fără o măsură a acordului. Confirmarea ar cere ca lista garnizoanelor și codificarea condițiilor să fie refăcute de persoane care nu cunosc bilanțul.
+Caracteristicile județelor codificate cu 1 sau 0, condițiile `C1–C4` ale Ipotezei II (comandă unică, civili neînarmați, evidența cadrelor Securității, verificare reciprocă), clasificarea pasajelor comune și încadrarea deceselor au fost codificate inițial de un singur autor, care cunoștea bilanțurile. Condițiile `C1–C4` și încadrarea deceselor sunt supuse, în versiunea 4.0, codificării pe text mascat descrise în capitolul 5. Lista garnizoanelor, distribuirea armelor, distrugerea arhivelor și clasificarea pasajelor comune rămân fără un al doilea codificator și fără o măsură a acordului. Confirmarea ar cere ca lista garnizoanelor și codificarea condițiilor să fie refăcute de persoane care nu cunosc bilanțul.
 
 ---
 
@@ -503,10 +509,10 @@ Tabelul enumeră cele trei teste și corectura care a urmat. Ultima coloană ind
 
 | Test | Ipoteza | Unitățile codificate | Codificatori | Măsura |
 |---|---|---|---|---|
-| T1 | I | Cele 16 orașe cu secțiune proprie în Raportul Senatului | Trei | Alfa Krippendorff; corelație de rang, cu test prin permutare |
+| T1 | II | Cele 16 orașe cu secțiune proprie în Raportul Senatului | Trei | Alfa Krippendorff; corelație de rang, cu test prin permutare |
 | T2 | III | Întâlnirile dintre forțe aflate de aceeași parte, cu sau fără foc | Doi | Kappa Cohen; testul exact Fisher |
-| T3 | I și III, cazul București | 72 dintre cele 362 de decese, alese aleatoriu | Unul, față de prima codificare | Kappa Cohen |
-| T3b | I și III, cazul București | Toate cele 362 de decese | Trei, fiecare cu altă parte a cazurilor | Verificarea fiecărei diferențe în ordonanța din 2015 |
+| T3 | II și III, cazul București | 72 dintre cele 362 de decese, alese aleatoriu | Unul, față de prima codificare | Kappa Cohen |
+| T3b | II și III, cazul București | Toate cele 362 de decese | Trei, fiecare cu altă parte a cazurilor | Verificarea fiecărei diferențe în ordonanța din 2015 |
 
 T3b este o corectură hotărâtă după rezultatul T3, nu un test. Dezacordurile nu sunt îndreptate înaintea calculării acordului, iar rezultatele nefavorabile se raportează în aceleași condiții ca cele favorabile.
 
@@ -677,11 +683,11 @@ Raportul Senatului formulează el însuși această dificultate în cazul Brăil
 
 # Partea a II-a, a. Probă statistică
 
-## 8. Ipoteza II. O asociere statistică și capcanele ei: decesele și garnizoanele (`HIP-018` + `HIP-016` + `HIP-024`)
+## 8. Ipoteza I. O asociere statistică și capcanele ei: decesele și garnizoanele (`HIP-018` + `HIP-016` + `HIP-024`)
 
 > **PROCEDEUL DEMONSTRAT.** Testul prin permutare, urmat de verificarea explicațiilor concurente.
 >
-> **IPOTEZA II.** În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene.
+> **IPOTEZA I.** În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene.
 >
 > **Verdict:** Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu arată cauza.
 
@@ -728,11 +734,11 @@ Aceeași distribuție este compatibilă cu două explicații opuse: garnizoana c
 
 ---
 
-## 9. Ipoteza I. Codificarea pe text mascat și controalele ei: condițiile locale din orașele vecine (`HIP-019`)
+## 9. Ipoteza II. Codificarea pe text mascat și controalele ei: condițiile locale din orașele vecine (`HIP-019`)
 
 > **PROCEDEUL DEMONSTRAT.** Codificarea unor texte mascate de către modele de limbaj, urmată de o corelație de rang și de controalele ei.
 >
-> **IPOTEZA I.** Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități.
+> **IPOTEZA II.** Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități.
 >
 > **Verdict:** Exploratorie. Potrivit documentelor, orașele în care trei dintre cele patru condiții (C1–C3) erau mai bine îndeplinite au avut mai puțini morți; codificatorii au recunoscut însă o parte dintre orașe, iar fără codurile lor relația nu se mai observă. Cazul Turda rămâne parțial neexplicat.
 
@@ -853,17 +859,17 @@ Testul arată că focul este consemnat mai des acolo unde verificarea lipsea, nu
 
 ---
 
-## 11. București. Ce se poate spune când autorul nu este cunoscut: studiu de caz pentru Ipotezele I și III (`HIP-020`)
+## 11. București. Ce se poate spune când autorul nu este cunoscut: studiu de caz pentru Ipotezele II și III (`HIP-020`)
 
 > **PROCEDEUL DEMONSTRAT.** Încadrarea fiecărui deces după ceea ce arată documentul și calculul intervalului posibil atunci când lipsesc date.
 >
 > **OBIECTUL CAZULUI.** Cele 480 de decese din București (409) și Ilfov (71), 56,3% din total, permit confruntarea ipotezelor formulate pentru provincie cu un caz din afara acesteia.
 >
-> **Verdict:** Incidentele în care ambele părți sunt identificate, cu cel puțin 15,4% dintre decese, ilustrează mecanismul Ipotezelor I și III, nu și ponderea lui. Pentru celelalte decese, împrejurările, autorul și proiectilul rămân, de regulă, necunoscute.
+> **Verdict:** Incidentele în care ambele părți sunt identificate, cu cel puțin 15,4% dintre decese, ilustrează mecanismul Ipotezelor II și III, nu și ponderea lui. Pentru celelalte decese, împrejurările, autorul și proiectilul rămân, de regulă, necunoscute.
 
 **Ce demonstrează capitolul.** Pentru cele mai multe decese din Capitală, documentele nu arată cine a tras. Capitolul arată cum se numără corect în asemenea condiții: rezultatul nu este o pondere, ci un interval, iar o numărătoare limitată la cazurile lămurite ar conduce la altă concluzie.
 
-Potrivit Ipotezei I, incidentele grave ar trebui să se producă acolo unde lipsesc comanda comună și verificarea; potrivit Ipotezei III, ele ar trebui să urmeze o succesiune formată din alarmă, sosire neanunțată și foc, în absența legăturii dintre părți. Ipotezele ar fi contrazise de decese concentrate în afara obiectivelor apărate, de o pondere mare a proiectilelor atipice sau de incidente între unități care comunicau.
+Potrivit Ipotezei II, incidentele grave ar trebui să se producă acolo unde lipsesc comanda comună și verificarea; potrivit Ipotezei III, ele ar trebui să urmeze o succesiune formată din alarmă, sosire neanunțată și foc, în absența legăturii dintre părți. Ipotezele ar fi contrazise de decese concentrate în afara obiectivelor apărate, de o pondere mare a proiectilelor atipice sau de incidente între unități care comunicau.
 
 ![Figura 4 — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020)](../figuri/fig9_anatomia_bucurestiului_480_hip020.png)
 
@@ -897,7 +903,7 @@ Pentru București, focul propriu poate explica orice pondere între 5,0% și 86,
 
 **4. Alegerea incidentelor.** Cele șase incidente au fost reținute tocmai pentru că ambele părți sunt cunoscute, iar lista lor nu este exhaustivă. Ele arată cum a funcționat mecanismul, nu cât de frecvent a fost.
 
-### Ce adaugă cazul la Ipotezele I și III
+### Ce adaugă cazul la Ipotezele II și III
 
 Cazul este compatibil cu ambele ipoteze și precizează două dintre condiții. Comanda unică trebuie să fie efectivă la fața locului: unitățile primiseră ordinul de a executa numai ordinele MApN, dar efectivele masate în perimetre reduse, „de cele mai multe ori, […] nu se cunoşteau între ele” (`OFF-2019 L2704–2731`). Recunoașterea reciprocă trebuie să ajungă la toți apărătorii. Două sosiri ale trupelor de Securitate, trimise în sprijin și privite cu suspiciune, arată diferența. La Otopeni, coloana fusese recunoscută la intersecția cu DN 1, dar recunoașterea nu a ajuns la apărătorii aerogării, iar 48 de persoane au murit; la Boteni, comandantul bazei a primit el însuși trupele, fără victime (`OFF-2022, p. 113, 117–118`; Partea IV, L772–775). Cele două cazuri nu sunt independente: al doilea s-a produs în seara aceleiași zile.
 
@@ -913,11 +919,11 @@ Pentru cele mai multe decese, documentele publice nu arată cine a tras, iar nic
 
 # Partea a II-a, b. Probă deterministă, prin calcul asupra textelor
 
-## 12. Ipoteza VII. Textul comun și mărturia unică: Raportul Senatului și rechizitoriile (`HIP-027`)
+## 12. Ipoteza IV. Textul comun și mărturia unică: Raportul Senatului și rechizitoriile (`HIP-027`)
 
 > **PROCEDEUL DEMONSTRAT.** Detectarea automată a textului comun, urmată de clasificarea pasajelor după sursa pe care o indică documentul.
 >
-> **IPOTEZA VII.** Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent.
+> **IPOTEZA IV.** Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent.
 >
 > **Verdict:** Susținută pentru pasajele comune. Izvorul comun este dovedit numai pentru pasajele din *Sinteza Parchetelor Militare (1990–1994)*, folosită de ambele instituții. Pentru proza locală, preluarea din Raport este explicația mai economică, dar nedovedită.
 
@@ -987,11 +993,11 @@ Programul nu arată cine a preluat de la cine. Direcția se stabilește prin cri
 
 ---
 
-## 13. Ipoteza VIII. Numărarea numelor și efectul mascării: persoanele din rechizitorii (`HIP-022`)
+## 13. Ipoteza V. Numărarea numelor și efectul mascării: persoanele din rechizitorii (`HIP-022`)
 
 > **PROCEDEUL DEMONSTRAT.** Numărarea mențiunilor nominale, compararea ierarhiilor și măsurarea efectului mascării.
 >
-> **IPOTEZA VIII.** Rechizitoriile concentrează mențiunile nominale asupra inculpaților.
+> **IPOTEZA V.** Rechizitoriile concentrează mențiunile nominale asupra inculpaților.
 >
 > **Verdict:** Susținută. Afirmația din v3.1 potrivit căreia ierarhia actorilor nu se corelează cu cea din Raportul Senatului a fost infirmată.
 
@@ -1092,11 +1098,11 @@ Căutarea dovedește absența termenului din stenograma disponibilă, nu și din
 
 ---
 
-## 15. Ipoteza V. Recalcularea totalurilor: bilanțurile oficiale ale victimelor (`HIP-011` + `HIP-013`)
+## 15. Ipoteza VII. Recalcularea totalurilor: bilanțurile oficiale ale victimelor (`HIP-011` + `HIP-013`)
 
 > **PROCEDEUL DEMONSTRAT.** Recalcularea totalurilor din componente, prin lectură și cu un program, și urmărirea aceleiași cifre de la un document la altul.
 >
-> **IPOTEZA V.** Bilanțurile oficiale conțin neconcordanțe care pot fi găsite prin recalculare și prin compararea documentelor.
+> **IPOTEZA VII.** Bilanțurile oficiale conțin neconcordanțe care pot fi găsite prin recalculare și prin compararea documentelor.
 >
 > **Verdict:** Susținută; cel puțin cinci neconcordanțe, pe care oricine le poate verifica.
 
@@ -1166,11 +1172,11 @@ O adunare greșită arată că bilanțul nu este sigur, nu care este cifra adev�
 
 # Partea a II-a, c. Probă documentară: unde calculul nu poate decide
 
-## 16. Ipoteza IV. Proba cerută și proba găsită: intervenția sovietică (`HIP-012` + `HIP-010` + `HIP-005`)
+## 16. Ipoteza VIII. Proba cerută și proba găsită: intervenția sovietică (`HIP-012` + `HIP-010` + `HIP-005`)
 
 > **PROCEDEUL DEMONSTRAT.** Stabilirea documentului care ar dovedi fiecare afirmație, căutarea lui în corpus și măsurarea valorii pe care o are o căutare fără rezultat.
 >
-> **IPOTEZA IV.** Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică.
+> **IPOTEZA VIII.** Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică.
 >
 > **Verdict:** Susținută în limitele corpusului. Privește ce s-a găsit în documente, nu ce s-a hotărât la Moscova. Activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza acestuia. O declarație din 2017 afirmă contrariul, iar alte două, din 2018, pun diversiunea pe seama unor militari apropiați de Moscova; rechizitoriul nu reproduce niciun document în sprijin.
 
@@ -1205,7 +1211,7 @@ Contraprobele sunt testimoniale și târzii. Fostul șef al Direcției I a Secur
 
 **3. Un sold nu arată câți au rămas.** În decembrie 1989 au fost înregistrate 69.022 de intrări și 72.875 de ieșiri ale cetățenilor sovietici, potrivit cifrelor publicate de Peter Siani-Davies după Sergiu Nicolaescu (n. 176); intrările diferă de cele din Raportul Senatului, probabil printr-o eroare de adunare (Anexa A.6). Lavinia Betea și Larry Watts, citați în [*Adevărul*](https://adevarul.ro/stiri-interne/societate/ce-cautau-peste-25000-de-rusi-in-decembrie-1989-2410460.html), susțin totuși că circa 25.000 de persoane ar fi rămas. Pentru ca ambele cifre să fie adevărate, cel puțin 28.853 dintre ieșiri ar trebui să aparțină unor persoane intrate înainte de 1 decembrie sau neînregistrate la intrare, un număr egal cu 41,8% din intrările lunii. Datele nu arată dacă asemenea persoane existau, iar după 22 decembrie punctele de trecere au funcționat „cu un minim de control” (`OFF-2019-I, p. 428`). Calculul nu infirmă deci estimarea, dar arată ce ar trebui să găsească cine vrea să o confirme.
 
-**4. Două relatări pot fi una singură.** La 23 decembrie, un general român l-a întrebat pe șeful Marelui Stat Major sovietic „dacă s-ar putea conta pe un ajutor militar sovietic împotriva teroriştilor” (*Opinii separate*, L1048–1049). Ofițerul care a făcut legătura repetă în 2017 aproape aceeași formulă (`OFF-2022, p. 270`). După criteriul Ipotezei VII, repetarea nu este o confirmare independentă. Textele atestă o întrebare pornită de la București, a cărei inițiativă politică este contestată, nu executarea unui plan al Moscovei.
+**4. Două relatări pot fi una singură.** La 23 decembrie, un general român l-a întrebat pe șeful Marelui Stat Major sovietic „dacă s-ar putea conta pe un ajutor militar sovietic împotriva teroriştilor” (*Opinii separate*, L1048–1049). Ofițerul care a făcut legătura repetă în 2017 aproape aceeași formulă (`OFF-2022, p. 270`). După criteriul Ipotezei IV, repetarea nu este o confirmare independentă. Textele atestă o întrebare pornită de la București, a cărei inițiativă politică este contestată, nu executarea unui plan al Moscovei.
 
 ### Ce nu decide calculul
 
@@ -1544,21 +1550,21 @@ Regulile provin dintr-un singur corpus, în limba română, despre un singur eve
 
 ### Rezultatele auditului și limitele capitolelor 8–11
 
-Cele zece ipoteze nu au același grad de certitudine. Cele care privesc textele (V, VII și VIII) pot fi verificate direct, prin lectură, recalculare și comparație, și sunt cel mai solid întemeiate; Ipoteza VI rămâne condiționată de un document neconsultat. Cele care explică violența depind de fapte cunoscute numai prin aceste texte, iar rezultatele capitolelor 12, 13, 17 și 18 limitează concluziile capitolelor 8–11.
+Cele zece ipoteze nu au același grad de certitudine. Cele care privesc textele (IV, V și VII) pot fi verificate direct, prin lectură, recalculare și comparație, și sunt cel mai solid întemeiate; Ipoteza VI rămâne condiționată de un document neconsultat. Cele care explică violența depind de fapte cunoscute numai prin aceste texte, iar rezultatele capitolelor 12, 13, 17 și 18 limitează concluziile capitolelor 8–11.
 
 ![Figura C2 — Cele zece ipoteze, după tipul probei principale și după verdict](../figuri/scheme/c2.png)
 
-Pentru Ipoteza II, limitarea este redusă. Bilanțul pe județe provine dintr-un singur document, fără o bază nominală publică, iar pentru Sibiu cifrele din 2022 nu concordă cu cele din 2019. Asocierea cu garnizoanele se menține însă și fără acest județ (90,9% dintre morți), iar erorile constatate nu ar putea-o produce decât dacă ar fi distribuite sistematic după prezența garnizoanelor.
+Pentru Ipoteza I, limitarea este redusă. Bilanțul pe județe provine dintr-un singur document, fără o bază nominală publică, iar pentru Sibiu cifrele din 2022 nu concordă cu cele din 2019. Asocierea cu garnizoanele se menține însă și fără acest județ (90,9% dintre morți), iar erorile constatate nu ar putea-o produce decât dacă ar fi distribuite sistematic după prezența garnizoanelor.
 
 Pentru Ipoteza III, limita principală este consemnarea: ar ajunge ca sursele să fi omis 16 întâlniri fără foc, în care verificarea nu era posibilă, pentru ca asocierea dintre lipsa verificării și foc să nu mai fie semnificativă (capitolul 10). Pentru București, ponderea focului propriu poate fi orice valoare între 5,0% și 86,5% (capitolul 11).
 
-Pentru Ipoteza I, limitarea este considerabilă. Prahova este cunoscută numai dintr-o notă a SRI, Galațiul, din note ale SRI și din ordonanța din 2010, iar celelalte orașe, mai ales din Părțile V și VII ale Raportului Senatului, aceleași din care provine o parte a prozei locale a rechizitoriilor. Repetarea descrierii în 2019 și în 2022 nu o confirmă. În plus, niciunul dintre cele trei cazuri de violență limitată nu are toate cele patru condiții documentate. Numai pentru Brașov lipsa legăturilor dintre unități apare și în texte care nu preiau cele două părți ale Raportului: decizia parchetului militar citată de CEDO și ordonanța din 2010, care reia însă *Sinteza* (Anexa A.9). Ambele redau anchete ale parchetelor militare. Raportul însuși este citat după o republicare neoficială, necolaționată cu originalul, de care depind și măsurătorile Ipotezei VII (capitolul 3).
+Pentru Ipoteza II, limitarea este considerabilă. Prahova este cunoscută numai dintr-o notă a SRI, Galațiul, din note ale SRI și din ordonanța din 2010, iar celelalte orașe, mai ales din Părțile V și VII ale Raportului Senatului, aceleași din care provine o parte a prozei locale a rechizitoriilor. Repetarea descrierii în 2019 și în 2022 nu o confirmă. În plus, niciunul dintre cele trei cazuri de violență limitată nu are toate cele patru condiții documentate. Numai pentru Brașov lipsa legăturilor dintre unități apare și în texte care nu preiau cele două părți ale Raportului: decizia parchetului militar citată de CEDO și ordonanța din 2010, care reia însă *Sinteza* (Anexa A.9). Ambele redau anchete ale parchetelor militare. Raportul însuși este citat după o republicare neoficială, necolaționată cu originalul, de care depind și măsurătorile Ipotezei IV (capitolul 3).
 
 Auditul limitează și concluziile negative. Anchetele, conduse cel puțin până în 2004 de procurori militari fără independență ierarhică, au rămas incomplete. Absența oricărui suspect a cărui calitate de terorist să fi fost dovedită constituie, de aceea, un argument împotriva existenței unei forțe numeroase, nu și împotriva unor trăgători izolați. Rechizitoriile, concentrate asupra celor care mai puteau fi judecați, nu pot servi singure la reconstituirea comenzii militare.
 
 ### Concluziile comune ale Ipotezelor I–III
 
-Ipoteza II descrie distribuția teritorială a deceselor, iar Ipotezele I și III, condițiile în care un incident s-a extins. Luate împreună, ele permit o precizare pe care niciuna nu o oferă separat: factorul care revine cel mai des în cazurile comparabile este verificarea reciprocă dinaintea deschiderii focului (C4), realizată pe căi diferite: contactul direct dintre comandanți, controlul alarmelor sau oprirea unui ordin greșit. La Arad, la Boteni și Otopeni, în Prahova și la Cluj-Napoca, situații asemănătoare au avut consecințe diferite, după cum această verificare s-a produs sau nu. În comparația perechilor, C4 diferă însă clar numai în două dintre ele, ca și evidența cadrelor (C3); la Turda, lipsa verificării este afirmată numai de parchetele militare (Anexa A.1). Verificarea trebuie însă comunicată întregului dispozitiv: la Otopeni, coloana fusese recunoscută, dar recunoașterea nu a ajuns la apărători; în blocul Romarta, simpla declarare a identității nu a oprit focul (capitolul 10). Exemplele provin din trei surse, Raportul Senatului, rechizitoriul din 2022 și o notă a SRI, deși fiecare caz are, de regulă, o singură sursă.
+Ipoteza I descrie distribuția teritorială a deceselor, iar Ipotezele II și III, condițiile în care un incident s-a extins. Luate împreună, ele permit o precizare pe care niciuna nu o oferă separat: factorul care revine cel mai des în cazurile comparabile este verificarea reciprocă dinaintea deschiderii focului (C4), realizată pe căi diferite: contactul direct dintre comandanți, controlul alarmelor sau oprirea unui ordin greșit. La Arad, la Boteni și Otopeni, în Prahova și la Cluj-Napoca, situații asemănătoare au avut consecințe diferite, după cum această verificare s-a produs sau nu. În comparația perechilor, C4 diferă însă clar numai în două dintre ele, ca și evidența cadrelor (C3); la Turda, lipsa verificării este afirmată numai de parchetele militare (Anexa A.1). Verificarea trebuie însă comunicată întregului dispozitiv: la Otopeni, coloana fusese recunoscută, dar recunoașterea nu a ajuns la apărători; în blocul Romarta, simpla declarare a identității nu a oprit focul (capitolul 10). Exemplele provin din trei surse, Raportul Senatului, rechizitoriul din 2022 și o notă a SRI, deși fiecare caz are, de regulă, o singură sursă.
 
 Celelalte condiții sunt mai puțin susținute de probe. Din cazul București rezultă că o comandă unică numai formală nu este suficientă, iar din cazul Prahova, că disciplina focului poate opri un ordin greșit. Efectul distribuirii armelor nu poate fi separat de cel al garnizoanelor și de documentarea inegală a județelor. Evidența cadrelor Securității nu poate fi interpretată separat, deoarece acordul codificatorilor asupra ei este sub prag (alfa = 0,639), iar sursele o descriu divergent; la Cluj-Napoca, potrivit SRI, și la Brăila, potrivit Raportului, cadrele plecaseră la domiciliu în 22 decembrie. Întreruperea legăturilor telefonice, începută la 22 decembrie și extinsă a doua zi la legăturile guvernamentale cu județele, a putut agrava o deficiență de comunicare preexistentă.
 
@@ -1566,7 +1572,7 @@ Modelul explicativ are trei limite principale. Asocierea este stabilită la nive
 
 ### Explicații compatibile cu datele
 
-Ipotezele IV, IX și X reduc numărul explicațiilor plauzibile, fără să permită alegerea uneia singure. Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică, iar cronologia contrazice o declanșare la aceeași oră în toate orașele. O forță adversă numeroasă este puțin plauzibilă, deoarece documentele nu confirmă morți, prizonieri și armament capturat în proporții corespunzătoare și nu există suspecți cu participare dovedită. Rămân compatibile cu datele trei explicații: panica neprovocată, provocarea din partea unui număr redus de trăgători, indiferent de apartenența lor, amplificată de ripostă, și alarmarea deliberată de către persoane care îi cunoșteau falsitatea. Toate trei implică victime în garnizoane, foc între unități proprii și un consum foarte mare de muniție; ele pot coexista, în combinații diferite de la un oraș la altul.
+Ipotezele VIII, IX și X reduc numărul explicațiilor plauzibile, fără să permită alegerea uneia singure. Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică, iar cronologia contrazice o declanșare la aceeași oră în toate orașele. O forță adversă numeroasă este puțin plauzibilă, deoarece documentele nu confirmă morți, prizonieri și armament capturat în proporții corespunzătoare și nu există suspecți cu participare dovedită. Rămân compatibile cu datele trei explicații: panica neprovocată, provocarea din partea unui număr redus de trăgători, indiferent de apartenența lor, amplificată de ripostă, și alarmarea deliberată de către persoane care îi cunoșteau falsitatea. Toate trei implică victime în garnizoane, foc între unități proprii și un consum foarte mare de muniție; ele pot coexista, în combinații diferite de la un oraș la altul.
 
 ![Figura C3 — Explicațiile slăbite de date și cele trei care rămân compatibile cu ele](../figuri/scheme/c3.png)
 
@@ -1578,7 +1584,7 @@ Utilizarea anterioară a termenului „terorist” în limbajul armatei și al S
 
 ### Aspecte neexplicate
 
-Modelul explicativ nu arată cine a tras primul. Autorii focurilor din vehicule de la Reșița și Arad și ai primelor rafale din Piața Palatului nu pot fi stabiliți din corpus, deși pentru acestea din urmă rechizitoriul indică militari sau civili înarmați din aceeași tabără (Anexa A.5), iar pentru Turda armata și parchetele militare dau explicații incompatibile. Bruiajul radarelor de bord are numai explicații parțiale, neverificate tehnic. Cu excepția posibilă a Turdei și a Pieței Palatului, aceste cazuri nu se reduc la foc între unități proprii și nici nu dovedesc, luate împreună, existența unei organizații. Rămâne nestabilit și dacă garnizoanele au fost mai ales sursa violenței sau ținta ei. Testul privind arhivele (II) este neconcludent.
+Modelul explicativ nu arată cine a tras primul. Autorii focurilor din vehicule de la Reșița și Arad și ai primelor rafale din Piața Palatului nu pot fi stabiliți din corpus, deși pentru acestea din urmă rechizitoriul indică militari sau civili înarmați din aceeași tabără (Anexa A.5), iar pentru Turda armata și parchetele militare dau explicații incompatibile. Bruiajul radarelor de bord are numai explicații parțiale, neverificate tehnic. Cu excepția posibilă a Turdei și a Pieței Palatului, aceste cazuri nu se reduc la foc între unități proprii și nici nu dovedesc, luate împreună, existența unei organizații. Rămâne nestabilit și dacă garnizoanele au fost mai ales sursa violenței sau ținta ei. Testul privind arhivele (I) este neconcludent.
 
 ### Verificări necesare ale metodei
 
@@ -1588,26 +1594,26 @@ Trei verificări au rămas în afara acestei versiuni. Prima este codificarea un
 
 | Document | Informația așteptată | Accesul public | Ipoteza vizată |
 |---|---|---|---|
-| Jurnalele de luptă ale unităților MApN, decembrie 1989 (109 volume la dosar, `OFF-2022, p. 247`) | Ora și originea primelor focuri; legăturile dintre unități; condițiile `C1–C4` în toate garnizoanele | Nepublicate; extrase pentru Timișoara (`Bălan 2011`) și pentru unități din București și Brașov (`Dosar`) | I, III, IX |
-| Efectivele reale ale MApN pe garnizoane, împreună cu populația urbană | Menținerea asocierii cu garnizoanele după controlul ambilor factori | Populația urbană, inclusă în capitolul 8; efectivele pe garnizoane, neidentificate | II |
-| Volumele II–IV ale rechizitoriului din 2022 (situația morților și a răniților) | Împrejurările fiecărui caz; diferența dintre 853 și 857 | Neidentificate public | V; cazul București |
+| Jurnalele de luptă ale unităților MApN, decembrie 1989 (109 volume la dosar, `OFF-2022, p. 247`) | Ora și originea primelor focuri; legăturile dintre unități; condițiile `C1–C4` în toate garnizoanele | Nepublicate; extrase pentru Timișoara (`Bălan 2011`) și pentru unități din București și Brașov (`Dosar`) | II, III, IX |
+| Efectivele reale ale MApN pe garnizoane, împreună cu populația urbană | Menținerea asocierii cu garnizoanele după controlul ambilor factori | Populația urbană, inclusă în capitolul 8; efectivele pe garnizoane, neidentificate | I |
+| Volumele II–IV ale rechizitoriului din 2022 (situația morților și a răniților) | Împrejurările fiecărui caz; diferența dintre 853 și 857 | Neidentificate public | VII; cazul București |
 | Registrele medico-legale, inclusiv cele privind cadavrele neidentificate | Proiectilul și distanța; existența celor 36 de „teroriști” revendicați la București și a celor trei de la Brașov | Numai rapoarte individuale, citate în actele Parchetului | X; cazul București |
 | Cele 1.100 de expertize balistice din 2005–2007 și rapoartele din 1990–1991 | Legătura dintre armă, proiectil și victimă | Cifra provine dintr-o scrisoare a Secției Parchetelor Militare din 5 iunie 2008, citată de CEDO (*Asociația „21 Decembrie 1989”*, §38); rapoartele din 2005–2007, neidentificate | X |
 | Planșetele punctelor de comandă, dosarele CAAT din 1990 și anexele sintezei din 1991 | Originea țintelor radar, în absența înregistrărilor declarate distruse | Neidentificate public | III |
-| Tabelele de frontieră, `1–31 decembrie 1989` (vol. XIV Documente, p. 9–42; `OFF-2022, p. 305`) | Numărul cetățenilor sovietici aflați în țară la 1 decembrie și rămași după 22 decembrie | Cifre parțiale: `22–30 decembrie` (`MI-1991`) și totalul lunii, din sursă secundară (capitolul 16) | IV |
+| Tabelele de frontieră, `1–31 decembrie 1989` (vol. XIV Documente, p. 9–42; `OFF-2022, p. 305`) | Numărul cetățenilor sovietici aflați în țară la 1 decembrie și rămași după 22 decembrie | Cifre parțiale: `22–30 decembrie` (`MI-1991`) și totalul lunii, din sursă secundară (capitolul 16) | VIII |
 | Teleconferința din `20 decembrie`: înregistrarea sau vol. XII Documente, p. 2–17 (`OFF-2022, p. 32`; `OFF-2019-I, p. 47`) | Prezența cuvântului „terorist” în intervenția rostită | Stenograma refăcută la `4 ianuarie 1990` (`STEN-1989`); stenograma inițială și înregistrarea, neidentificate | VI |
-| *Sinteza Parchetelor Militare (1990–1994)*, text integral (la dosar, `OFF-2022, p. 316–317`) | Direcția preluărilor dintre textele oficiale | Extrase de 9.605 cuvinte în rechizitoriul din 2019 (`OFF-2019-I, p. 129, 184–210, 302–303, 438–440`) și fragmente publicate în presă; un text anterior, din 1992, accesibil integral (`SINT-1992`) | VII |
-| Încheierea Înaltei Curți din `20 septembrie 2024` | Motivele restituirii și statutul probelor | Accesibilă numai soluția; motivarea, neidentificată | VII, prin statutul *Sintezei* |
+| *Sinteza Parchetelor Militare (1990–1994)*, text integral (la dosar, `OFF-2022, p. 316–317`) | Direcția preluărilor dintre textele oficiale | Extrase de 9.605 cuvinte în rechizitoriul din 2019 (`OFF-2019-I, p. 129, 184–210, 302–303, 438–440`) și fragmente publicate în presă; un text anterior, din 1992, accesibil integral (`SINT-1992`) | IV |
+| Încheierea Înaltei Curți din `20 septembrie 2024` | Motivele restituirii și statutul probelor | Accesibilă numai soluția; motivarea, neidentificată | IV, prin statutul *Sintezei* |
 
-Pentru Ipoteza VIII este suficientă repetarea analizei pe o listă de actori stabilită independent. Prioritare sunt jurnalele, registrele medico-legale și expertizele. Jurnalele cer însă o critică prealabilă: un fost ministru al apărării a declarat că unele au fost refăcute după evenimente și conțin date nereale, iar un fost șef al Marelui Stat Major, că refacerea a fost ordonată pentru a ascunde erori de comandă, deși acuzarea consideră că multe au rămas autentice (`OFF-2022, p. 312–314`), iar *Sinteza* constatase că unii comandanți alteraseră documente pentru a acredita „atacuri aşa-zis teroriste” (p. 33).
+Pentru Ipoteza V este suficientă repetarea analizei pe o listă de actori stabilită independent. Prioritare sunt jurnalele, registrele medico-legale și expertizele. Jurnalele cer însă o critică prealabilă: un fost ministru al apărării a declarat că unele au fost refăcute după evenimente și conțin date nereale, iar un fost șef al Marelui Stat Major, că refacerea a fost ordonată pentru a ascunde erori de comandă, deși acuzarea consideră că multe au rămas autentice (`OFF-2022, p. 312–314`), iar *Sinteza* constatase că unii comandanți alteraseră documente pentru a acredita „atacuri aşa-zis teroriste” (p. 33).
 
 ---
 
 ## Anexa A — Documentare suplimentară
 
-Secțiunile urmează ordinea ipotezelor, cu excepția Anexelor A.12–A.17, care completează Ipotezele VII, V, I, VIII și III și capitolul 7.
+Secțiunile își păstrează numerele din versiunile anterioare, pentru ca trimiterile mai vechi să rămână valabile, astfel încât ele nu urmează ordinea ipotezelor. Fiecare ipoteză este completată de: Ipoteza I – A.2; Ipoteza II – A.1, A.5 și A.14; Ipoteza III – A.3, A.4, A.5 și A.16; Ipoteza IV – A.9 și A.12; Ipoteza V – A.15; Ipoteza VI – A.8; Ipoteza VII – A.7 și A.13; Ipoteza VIII – A.6; Ipoteza IX – A.10; Ipoteza X – A.11. A.17 completează capitolul 7.
 
-### A.1 (Ipoteza I) Temeiul codificării C1–C4 și perechile de orașe
+### A.1 (Ipoteza II) Temeiul codificării C1–C4 și perechile de orașe
 
 | Caz | `C1` comandă unică | `C2` civili neînarmați | `C3` evidența cadrelor | `C4` verificare reciprocă |
 |---|---|---|---|---|
@@ -1669,7 +1675,7 @@ La Hipodromul Ploiești s-a tras de două ori asupra a două autoblindate, iar d
 
 Comportamentul la București al unui regiment din aceeași garnizoană arată că rezultatul nu depinde de o trăsătură permanentă a unităților. În noaptea de 22 spre 23 decembrie, efective ale unei unități din Ploiești au deschis focul asupra militarilor din Televiziune, pe care îi considerau teroriști (`OFF-2022, p. 207`). Un militar al `UM 01065` Ploiești declară că subunitatea sa înaintase trăgând spre Parcul Herăstrău fără o țintă precisă și fără să fi fost atacată, iar apoi a fost ea însăși ținta unor focuri venite dinspre Consulatul sovietic, care au ucis un militar (p. 210).
 
-### A.2 (Ipoteza II) Testele complete, cele două faze, populația urbană și arhivele
+### A.2 (Ipoteza I) Testele complete, cele două faze, populația urbană și arhivele
 
 **Județele și testele.** Au fost considerate majore garnizoanele cu un comandament de armată, de divizie sau de marină, cu o bază aeriană importantă, o școală militară de ofițeri ori unități de blindate sau de rachete antiaeriene. Au fost încadrate astfel 18 județe: Arad, Bacău, Bihor, Brașov, Brăila, Buzău, Caraș-Severin, Cluj, Constanța, Dâmbovița, Dolj, Hunedoara, Iași, Mureș, Prahova, Sibiu, Timiș și Vrancea. Efectivele Securității cuprind ofițerii, maiștrii militari și subofițerii structurilor județene (Vol. 9, p. 4).
 
@@ -1769,11 +1775,11 @@ Raportul Senatului consemnează cinci fenomene care nu se explică în mod evide
 
 **Alarmele aeriene și focul asupra propriilor forțe.** În trei cazuri, focul a fost precedat de o alarmă sau de un zvon privind un atac aerian, fără ca legătura cu un anumit semnal radar să fie dovedită. La Brăila, alarma a fost transmisă prin stația de amplificare (Anexa A.1). La Coșereni, apărătorii unui divizion de rachete, avertizați telefonic că vor fi atacați de elicoptere ale teroriștilor, au tras asupra unui elicopter militar și l-au silit să aterizeze (Partea VIII, L94, după `CAAT-1991, p. 186`). În seara de 23 decembrie a fost doborât elicopterul cu generalii Constantin Nuță și Velicu Mihalea; sursele nu concordă asupra unității care a tras, dar Raportul consemnează zvonul unui atac cu elicoptere și neînștiințarea unităților survolate (Partea VIII, L607–609).
 
-### A.5 (Ipotezele I și III) București și Ilfov: incidentele, localizarea și încadrarea deceselor
+### A.5 (Ipotezele II și III) București și Ilfov: incidentele, localizarea și încadrarea deceselor
 
 **Dispozitivul.** Capitala concentra 11.032 de militari, la 30 de obiective și în alte locuri din garnizoană, aduși și din alte 14 garnizoane (`OFF-2019 L2766–2840`).
 
-**Comanda formală nu este suficientă (Ipoteza I).** Notele telefonice 38 și 39, transmise la 22 decembrie, ora 14:10, dispuneau ca unitățile să execute numai ordinele MApN (`OFF-2019 L2704–2718`). Condiția C1 era îndeplinită formal, dar efectivele masate în perimetre reduse, „de cele mai multe ori, […] nu se cunoşteau între ele” (L2725–2731), iar Raportul Senatului constată lipsa cooperării între subordonări diferite, ceea ce „a făcut posibilă amplificarea erorilor” (Partea IV, L653). Relevantă este comanda exercitată efectiv asupra tuturor forțelor din același loc, nu unicitatea ei ierarhică.
+**Comanda formală nu este suficientă (Ipoteza II).** Notele telefonice 38 și 39, transmise la 22 decembrie, ora 14:10, dispuneau ca unitățile să execute numai ordinele MApN (`OFF-2019 L2704–2718`). Condiția C1 era îndeplinită formal, dar efectivele masate în perimetre reduse, „de cele mai multe ori, […] nu se cunoşteau între ele” (L2725–2731), iar Raportul Senatului constată lipsa cooperării între subordonări diferite, ceea ce „a făcut posibilă amplificarea erorilor” (Partea IV, L653). Relevantă este comanda exercitată efectiv asupra tuturor forțelor din același loc, nu unicitatea ei ierarhică.
 
 **Coloanele chemate în ajutor (Ipoteza III).** Succesiunea cerută de ipoteză, alarmă, sosire neanunțată și foc în absența legăturii, se regăsește, în grade diferite, la trei formațiuni convocate la sediul MApN și primite cu foc de apărătorii acestuia, în aproximativ 24 de ore: parașutiștii din Buzău (4 morți), studenții Academiei Tehnice Militare (5 morți) și echipajele USLA (7 morți). Fiecare fusese convocată printr-un alt canal al aceleiași conduceri, iar informația nu a ajuns, potrivit Raportului, la forțele din dispozitiv. Lipsa legăturii este elementul cel mai bine atestat. Studenților nu li se comunicaseră semnale de recunoaștere și date de lucru pentru mijloacele de legătură (Partea IV, L676–680); cu echipajele USLA, legătura radio era imposibilă, „întrucât frecvenţele de lucru ale acestora nu erau cunoscute” (L758).
 
@@ -1836,7 +1842,7 @@ Raportate la cei 409 morți ai Capitalei din rechizitoriul din 2019, cele 356 de
 
 **Aprecierea din *Opiniile separate*.** Nici *Opiniile separate* nu exclud „indivizi înarmaţi” care au acționat cu intenție, dar constată că „nu există dovezi că a existat o organizaţie absolut ocultă care la comandă unică a declanşat în întreaga ţară o acţiune coerentă” (L952).
 
-### A.6 (Ipoteza IV) Documentele despre o intervenție, ajutorul militar sovietic și traficul de frontieră
+### A.6 (Ipoteza VIII) Documentele despre o intervenție, ajutorul militar sovietic și traficul de frontieră
 
 Prima parte a anexei prezintă documentele și declarațiile rezumate în capitolul 16. Dacă intervenția ar fi fost decisă în prealabil, ar trebui să poată fi identificate o referire la România în convorbirile de la Malta, o conducere sovietică informată înaintea prăbușirii regimului, o inițiativă militară venită de la Moscova și grupuri rămase în țară, asociate locurilor violenței.
 
@@ -1848,7 +1854,7 @@ Valoarea acestor texte este limitată de proveniența lor. Documentele ruse au f
 
 **Cererea sau oferta de ajutor.** Contraproba principală privește zilele de 22–24 decembrie. Ambele rechizitorii susțin că Ion Iliescu și generalul Nicolae Militaru au solicitat la 23 decembrie intervenția sovietică, împiedicată de refuzul generalului Ștefan Gușă, șeful Marelui Stat Major (`OFF-2019 L4245–4263`; `OFF-2022, p. 270–271`). Persoanele vizate au negat solicitarea (`OFF-2022, p. 275`). În Raportul Senatului, Gușă declara că „s-a cerut clar măcar o brigadă de desant” și că Militaru știa acest lucru (Partea IV, L581), în timp ce Partea a III-a menționează „ofertele ruşilor” (L35).
 
-Textul cel mai apropiat de evenimente este o cronologie atribuită fondului MApN din decembrie 1989, reprodusă în *Opiniile separate* după un volum al armatei. La 22 decembrie, ora 18:40, întrebat despre eventuale concentrări de trupe, comandamentul sovietic răspundea că la frontieră „nu se concentrează nici un fel de trupe” și oferea „sprijin în orice domeniu” (L1043–1047). La 23 decembrie, în jurul prânzului, „în prezenţa unor reprezentanţi ai conducerii F.S.N.”, generalul Nicolae Eftimescu l-a întrebat pe generalul Moiseev, șeful Marelui Stat Major sovietic, „dacă s-ar putea conta pe un ajutor militar sovietic împotriva teroriştilor”; răspunsul a fost că problema poate fi discutată numai între guverne (L1048–1049). Eftimescu, în fața comisiei senatoriale (L1094–1096), și ofițerul care a făcut legătura, în 2017 (`OFF-2022, p. 270`), repetă aproape aceeași formulă și îi menționează printre cei prezenți pe Ion Iliescu și pe generalul Militaru, Eftimescu cu rezerve; după criteriul Ipotezei VII, repetarea nu constituie o confirmare independentă. Textele atestă o întrebare exploratorie, nu o cerere formală.
+Textul cel mai apropiat de evenimente este o cronologie atribuită fondului MApN din decembrie 1989, reprodusă în *Opiniile separate* după un volum al armatei. La 22 decembrie, ora 18:40, întrebat despre eventuale concentrări de trupe, comandamentul sovietic răspundea că la frontieră „nu se concentrează nici un fel de trupe” și oferea „sprijin în orice domeniu” (L1043–1047). La 23 decembrie, în jurul prânzului, „în prezenţa unor reprezentanţi ai conducerii F.S.N.”, generalul Nicolae Eftimescu l-a întrebat pe generalul Moiseev, șeful Marelui Stat Major sovietic, „dacă s-ar putea conta pe un ajutor militar sovietic împotriva teroriştilor”; răspunsul a fost că problema poate fi discutată numai între guverne (L1048–1049). Eftimescu, în fața comisiei senatoriale (L1094–1096), și ofițerul care a făcut legătura, în 2017 (`OFF-2022, p. 270`), repetă aproape aceeași formulă și îi menționează printre cei prezenți pe Ion Iliescu și pe generalul Militaru, Eftimescu cu rezerve; după criteriul Ipotezei IV, repetarea nu constituie o confirmare independentă. Textele atestă o întrebare exploratorie, nu o cerere formală.
 
 Inițiativa politică este contestată. Generalul Gușă o atribuia conducerii țării, „în frunte cu Ion Iliescu”, care ar fi intenționat, credea el, să facă cererea prin el (*Opinii separate*, L1060–1064). Un alt general, care declara că nu știe rusă, afirma că asistase la o convorbire telefonică a lui Ion Iliescu cu Moscova, în seara de 22 spre 23 decembrie (L1072–1090). Ion Iliescu a calificat acuzația drept „o minciună sfruntată” și a susținut că numai Marele Stat Major discutase cu Moscova (L1098–1102). Mărturiile sunt ulterioare, provin de la persoane implicate și nu concordă în privința datei și a participanților.
 
@@ -1866,7 +1872,7 @@ Estimările privind numărul combatanților nu suplinesc absența seriei complet
 
 Un fost adjunct al `UM 0110`, unitatea de contraspionaj pentru țările socialiste, descrie automobile Lada îndreptate spre Iugoslavia, ocupate în majoritate de bărbați sub 50 de ani, cu „ţinută atletică” și vorbitori, în general, de limba română, care evitau cazarea publică. Supravegherea lor nu a relevat „nimic compromiţător” și nicio activitate ostilă; plecarea celor mai mulți i s-a părut totuși „finalul unei misiuni îndeplinite”, iar serviciul i-a considerat atunci o posibilă avangardă a altor forțe, neidentificate ulterior (`OFF-2022, p. 305`). În aceeași calitate, el declara și că exista „o preocupare din partea sovieticilor pentru înlăturarea acestuia, fără o schimbare de regim”, cu referire la Nicolae Ceaușescu, și că serviciul sovietic cel mai activ în România era GRU (p. 276). Staționarea în afara hotelurilor este semnalată și în Timiș, Caraș-Severin, Brăila și Brașov (Partea I, L287, L289, L292; Partea VII, L504).
 
-**Legăturile atribuite noii conduceri.** Rechizitoriul din 2022 susține o teză distinctă de cea a intervenției: o grupare civilă și militară, condusă politic de Ion Iliescu și formată înainte de 1989, ar fi urmărit înlăturarea lui Nicolae Ceaușescu, „dar menţinerea României în sfera de influenţă a URSS” (`OFF-2022, p. 22–23, 26`). Pentru Ipoteza IV, probele invocate trebuie separate după ceea ce pot dovedi.
+**Legăturile atribuite noii conduceri.** Rechizitoriul din 2022 susține o teză distinctă de cea a intervenției: o grupare civilă și militară, condusă politic de Ion Iliescu și formată înainte de 1989, ar fi urmărit înlăturarea lui Nicolae Ceaușescu, „dar menţinerea României în sfera de influenţă a URSS” (`OFF-2022, p. 22–23, 26`). Pentru Ipoteza VIII, probele invocate trebuie separate după ceea ce pot dovedi.
 
 Prima categorie privește legăturile personale. Cea mai puternică este declarația din 2018 a unui fost ministru al apărării, potrivit căruia generalul Nicolae Militaru „s-a autodenunţat şi a relatat, în scris, legătura lui reală cu GRU”, serviciul sovietic de informații militare; documentul i-ar fi fost predat în 1980 (`OFF-2022, p. 95`). *Opiniile separate* menționau autodenunțul fără să indice sursa (L1597). Rechizitoriul nu reproduce nici înscrisul, nici documentarul „Corbii”, în care contraspionajul reunise datele despre grup (`OFF-2022, p. 23, 25`). Dacă legătura este reală, ea face plauzibile informarea Moscovei și preferința ei pentru noua conducere; nu dovedește o decizie de intervenție.
 
@@ -1894,7 +1900,7 @@ Ofertele semnalate la frontieră sunt ulterioare prăbușirii regimului și nu a
 
 **Notele de contraspionaj (`HIP-024`).** `SRI Vol. 10` cuprinde note ale Direcției a III-a pentru 1–17 decembrie 1989. Dintre cei 455 de cetățeni străini aflați în obiectivele economice supravegheate, 124 erau din URSS, cel mai numeros grup (L505–510). Termenul „sovietic” apare totuși numai de trei ori, iar contextele nu indică o activitate ostilă (L539–544, L554–558, L560–563). Absența are o valoare limitată: volumul se oprește la 17 decembrie, iar activitatea unităților specializate, precum `UM 0110`, nu este reflectată în el.
 
-### A.7 (Ipoteza V) Neconcordanțele numerice ale bilanțurilor oficiale
+### A.7 (Ipoteza VII) Neconcordanțele numerice ale bilanțurilor oficiale
 
 | Document | Cifrele declarate | Neconcordanța constatată |
 |---|---|---|
@@ -1945,7 +1951,7 @@ Dintre cele nouă atestări din tabel, numai cele din 18 și 19 decembrie aplic�
 
 **Schimbarea sensului după 22 decembrie.** După 22 decembrie, cuvântul își schimbă referentul. Aplicat la Timișoara manifestanților sau unor presupuși agenți străini, el ajunge să îi desemneze pe presupușii apărători ai fostului regim, în sintagma „securiști-teroriști”, pe care *Opiniile separate* o numesc „de largă circulaţie” când relatează uciderea a doi bărbați fără documente de identitate în Piața Iancului, la 23 decembrie (L907–908; Anexa A.11). Noul sens apare la conducerea politică încă din 22 decembrie, în jurul orei 19:00, când Ion Iliescu atribuia la televizor focurile din Piața Palatului unei unități a Securității „special pregătită ca să-l apere pe Ceauşescu” și vorbea despre contralovitura „acestei unităţi de sinucigași şi de terorişti” (`OFF-2022, p. 81–82`). Declarația unui martor că termenul „a fost lansat de TVR” (p. 163, 251–252) nu poate privi apariția cuvântului, ci momentul în care publicul l-a întâlnit cu noul referent. Un ofițer de la Otopeni declara la 20 ianuarie 1990 că primise la 22 decembrie, în jurul orei 15:00, misiunea de a interveni „împotriva eventualilor terorişti” (`OFF-2019-I, p. 248`); dacă termenul figura în ordin, el este apropiat în timp de mesajele televizate descrise de martorul citat, care urmărise programul până la ora 16:00–17:00, iar ordinea lor nu poate fi stabilită. Istoria termenului dovedește vechimea cuvântului, nu și pe cea a noului sens. Ea nu permite să se stabilească dacă presupușii trăgători au existat: *Opiniile separate*, care constată că niciunui suspect reținut nu i s-a dovedit această calitate, precizează, într-o formulare preluată din sinteza parchetului din 1992 (capitolul 18), că aceasta „nu înseamnă că astfel de elemente nu au putut exista” (L905).
 
-### A.9 (Ipoteza VII) Relațiile textuale care completează filiația Senat–Parchet
+### A.9 (Ipoteza IV) Relațiile textuale care completează filiația Senat–Parchet
 
 **SRI și Senat.** Dintre cuvintele comune, 1.067 provin din Vol. 7 și apar în Partea VIII (L72–104). Un pasaj despre bruiajul de la Reșița apare și în Vol. 4, și în Partea VIII (L106).
 
@@ -2062,7 +2068,7 @@ Obiectele examinate în 1991 au fost predate la peste un an după fapte. O confu
 
 **Codificarea deceselor de la Timișoara.** Cele 22 de cazuri descrise de Bălan includ o sinucidere, un accident și cazul unui civil înarmat care a deschis focul asupra colegilor și a militarilor și a fost împușcat, reținându-se legitima apărare (`Bălan 2011, p. 154–155`). În variantele rezonabile de încadrare, focul propriilor forțe explică între două și cinci decese, iar focul asupra civililor, între cinci și opt. Dintre cele nouă decese cu autor neidentificat, unul privește o santinelă de la Centrala telefonică, ucisă după ce somase și trăsese; Bălan consideră cert numai că focul a venit din imobilele din spatele clădirii (p. 156–157). El numără 20 de morți, fără sinucidere și accident, în timp ce setul de date indică 19 pentru întregul județ Timiș; diferența nu a putut fi explicată.
 
-### A.12 (Ipoteza VII) Concordanța prin ajustarea evidențelor: producția de energie raportată și cea reală, 4–8 decembrie 1989 (`HIP-023`)
+### A.12 (Ipoteza IV) Concordanța prin ajustarea evidențelor: producția de energie raportată și cea reală, 4–8 decembrie 1989 (`HIP-023`)
 
 Cazul nu contribuie la explicația violenței de după 22 decembrie și nu face obiectul unei ipoteze. El ilustrează regula formulată în capitolul 12 printr-o situație diferită: acolo, acordul dintre documentele oficiale provine din preluarea aceluiași text; aici, raportul scris și cifrele de pe terminalele Guvernului concordă deoarece, potrivit unei note a Securității, au fost corelate deliberat. În ambele situații, concordanța a două surse oficiale nu constituie o confirmare.
 
@@ -2088,7 +2094,7 @@ Constatarea se întemeiază pe o singură notă, redactată de o instituție car
 
 ---
 
-### A.13 (Ipoteza V) Parcursul dosarului principal și constatările CEDO despre anchete
+### A.13 (Ipoteza VII) Parcursul dosarului principal și constatările CEDO despre anchete
 
 | Data | Actul și autoritatea | Efectul |
 |---|---|---|
@@ -2131,7 +2137,7 @@ Acuzarea propune și o explicație politică, distinctă de subordonarea ierarhi
 
 Aceste constatări privesc direct rechizitoriul din 2022. El invocă *Sinteza Parchetelor Militare*, întemeiată pe „analiza temeinică” a 2.317 cauze, pentru a afirma „fără echivoc” că nu au existat teroriști (`OFF-2022, p. 248`). Fragmentul publicat este mai rezervat: cercetările „nu au furnizat indicii temeinice care să ducă la convingerea” existenței lor (*Sinteza*, p. 142–143). Concluzia acuzării se întemeiază astfel, în parte, pe anchete dintre care unele, precum cea de la Brașov, fuseseră infirmate ca incomplete. Absența probelor din aceste anchete nu poate fi echivalată cu proba absenței.
 
-### A.14 (Ipoteza I) Comanda la nivel central: titularii și divergențele surselor
+### A.14 (Ipoteza II) Comanda la nivel central: titularii și divergențele surselor
 
 Condiția C1 cere o comandă unică și efectivă. La nivel central, ea poate fi verificată indirect: dacă a existat, documentele ar trebui să indice, pentru fiecare funcție, aceeași persoană și același moment al schimbării. Tabelul arată titularii la patru momente. Mențiunea *neprecizat* înseamnă că sursele folosite nu indică titularul.
 
@@ -2149,9 +2155,9 @@ Condiția C1 cere o comandă unică și efectivă. La nivel central, ea poate fi
 
 **Aprecierile Parchetului.** Două acte ale aceleiași instituții descriu diferit comanda. Ordonanța din 2015 afirmă că ea nu era „concentrată în mâinile unei singure persoane, ci disipată între generalii Guşă Ştefan, Atanasie Victor Stănculescu şi Nicolae Militaru” (`ORD-2015, p. 381`). Rechizitoriul din 2022 numește ministerul „unica instituţie neafectată de vidul de putere” (`OFF-2022, p. 76`), dar reproduce și declarația unui martor din fosta Securitate, care afirmă că aflase de la generalul Vlad că ordinele transmise prin generalul Nicolae Eftimescu contraveneau celor date de generalul Gușă (p. 98). Declarația este deci indirectă. În sens contrar, Virgil Măgureanu a susținut că „la armată nu a existat un gol de putere”, deoarece generalul Stănculescu a condus-o până la numirea lui Nicolae Militaru (`OFF-2019-I, p. 240`).
 
-**Ce rezultă pentru ipoteză.** Sursele nu atestă o comandă unică la nivel central între 22 și 24 decembrie. Constatarea este compatibilă cu Ipoteza I, dar nu o probează: ea nu arată ce ordine au ajuns în fiecare oraș și nici dacă divergența lor a produs victime. Ordonanța din 2015 a fost infirmată, iar declarațiile au fost date după mulți ani. Relațiile dintre persoane și instituții, inclusiv afilierile atribuite de martori, sunt prezentate pe pagina actorilor de pe site, cu sursa fiecăreia și, unde a fost găsită, cu contraproba; ele nu sunt folosite ca probe în lucrare.
+**Ce rezultă pentru ipoteză.** Sursele nu atestă o comandă unică la nivel central între 22 și 24 decembrie. Constatarea este compatibilă cu Ipoteza II, dar nu o probează: ea nu arată ce ordine au ajuns în fiecare oraș și nici dacă divergența lor a produs victime. Ordonanța din 2015 a fost infirmată, iar declarațiile au fost date după mulți ani. Relațiile dintre persoane și instituții, inclusiv afilierile atribuite de martori, sunt prezentate pe pagina actorilor de pe site, cu sursa fiecăreia și, unde a fost găsită, cu contraproba; ele nu sunt folosite ca probe în lucrare.
 
-### A.15 (Ipoteza VIII) Explicația procedurală a concentrării asupra inculpaților
+### A.15 (Ipoteza V) Explicația procedurală a concentrării asupra inculpaților
 
 Concentrarea ar putea exprima o apreciere istorică a responsabilităților sau o constrângere a procedurii. Explicațiile se deosebesc prin tratamentul celor care nu mai puteau fi judecați. Rechizitoriul din 2019 reține fapte de după 22 decembrie în sarcina a 9 decidenți, dintre care 6 muriseră la data întocmirii lui; trimiterea în judecată a rămas posibilă numai pentru Ion Iliescu, Gelu Voican Voiculescu și generalul Iosif Rus. Pentru Tudor Postelnicu și generalul Iulian Vlad, deja judecați, a operat autoritatea de lucru judecat. Obiectul actului din 2022 se limitează astfel la faptele imputate celor trei (`OFF-2022, p. 22, 341`). Textul este compatibil cu această explicație: între 2019 și 2022, mențiunile lui Gelu Voican Voiculescu cresc de la 62 la 113, iar ale generalului Rus, de la 61 la 106, în timp ce ale generalilor Militaru și Stănculescu, decedați, scad de la 178 la 125 și de la 161 la 126. Durata anchetelor, descrisă în Anexa A.13, a restrâns cercul persoanelor care mai puteau răspunde penal.
 
@@ -2187,7 +2193,7 @@ Trei mărturii se apropie mai mult de o asemenea probă, fiecare la alt nivel. L
 
 **Panica și focul între unități proprii.** Explicația este susținută de incidente în care ambele părți sunt identificate. Aceleași cazuri îi indică însă și limita: la Brăila, în noaptea de 26 spre 27 decembrie, subunitatea luată drept teroristă fusese atacată mai întâi cu foc din clădirile învecinate (Partea VII, L179). Eroarea de identificare explică producerea victimelor, nu și originea primului foc.
 
-**Folosirea anterioară a volumelor SRI.** O parte dintre date provin din volumele SRI, accesibile publicului abia din decembrie 2022, după al doilea rechizitoriu și după cele mai multe dintre lucrările citate în capitolul 7. Noutatea unei surse nu este însă noutatea unei concluzii: studiul folosește aceste volume mai ales pentru efectivele Securității pe județe (Ipoteza II) și pentru Galați și Prahova (Ipoteza I). După declasificare, volumele au fost folosite punctual. Marius Mioc (2022) a publicat totalurile efectivelor din volumul 9, iar Mădălin Hodor (2023) le-a comentat; Dan Vătăman (2023) și Andrei Ursu (2026) citează documente izolate. Căutarea făcută până la 27 decembrie 2026 nu a identificat o analiză sistematică a celor 13 volume și nici un test statistic al distribuției cadrelor pe județe. Ea nu a putut cuprinde cărțile apărute după 2022 fără text public, tezele de doctorat și o parte dintre reviste.
+**Folosirea anterioară a volumelor SRI.** O parte dintre date provin din volumele SRI, accesibile publicului abia din decembrie 2022, după al doilea rechizitoriu și după cele mai multe dintre lucrările citate în capitolul 7. Noutatea unei surse nu este însă noutatea unei concluzii: studiul folosește aceste volume mai ales pentru efectivele Securității pe județe (Ipoteza I) și pentru Galați și Prahova (Ipoteza II). După declasificare, volumele au fost folosite punctual. Marius Mioc (2022) a publicat totalurile efectivelor din volumul 9, iar Mădălin Hodor (2023) le-a comentat; Dan Vătăman (2023) și Andrei Ursu (2026) citează documente izolate. Căutarea făcută până la 27 decembrie 2026 nu a identificat o analiză sistematică a celor 13 volume și nici un test statistic al distribuției cadrelor pe județe. Ea nu a putut cuprinde cărțile apărute după 2022 fără text public, tezele de doctorat și o parte dintre reviste.
 
 ## Anexa B — Abrevieri și notații
 
@@ -2196,7 +2202,7 @@ Trei mărturii se apropie mai mult de o asemenea probă, fiecare la alt nivel. L
 | **Almaz-2** | Sistem sovietic automatizat de interfață între radarele de sol, aviația de vânătoare și rachetele CAAT, invocat în ambele rechizitorii ca mijloc posibil de generare a țintelor false (Anexa A.4). |
 | **AMAE** | Arhiva Ministerului Afacerilor Externe al României. |
 | **ANIC** | Arhivele Naționale Istorice Centrale (București). |
-| **C1–C4** | Cele patru condiții locale ale Ipotezei I: `C1` comandă militară unică; `C2` civili neînarmați; `C3` evidența și prezența cadrelor Securității; `C4` verificare reciprocă între unități, adică recunoașterea forțelor proprii și controlul alarmelor înaintea focului, comunicate întregului dispozitiv, și disciplină de foc. |
+| **C1–C4** | Cele patru condiții locale ale Ipotezei II: `C1` comandă militară unică; `C2` civili neînarmați; `C3` evidența și prezența cadrelor Securității; `C4` verificare reciprocă între unități, adică recunoașterea forțelor proprii și controlul alarmelor înaintea focului, comunicate întregului dispozitiv, și disciplină de foc. |
 | **CAAT** | Comandamentul Apărării Antiaeriene a Teritoriului (structura MApN responsabilă de radiolocație și de rachetele antiaeriene). |
 | **CC al PCR** | Comitetul Central al Partidului Comunist Român. |
 | **CEDO** | Curtea Europeană a Drepturilor Omului (Strasbourg); șase hotărâri analizate, din 2009–2016. |
@@ -2218,7 +2224,7 @@ Trei mărturii se apropie mai mult de o asemenea probă, fiecare la alt nivel. L
 | **NSAEBB** | *National Security Archive Electronic Briefing Book* (Washington). |
 | **OCR** | *Optical Character Recognition*, recunoașterea optică a caracterelor în documentele scanate. |
 | **OFF-1994 / OFF-2019 / OFF-2022** | Raportul Comisiei Senatoriale (`1994`) și cele două rechizitorii din dosarul nr. 11/P/2014: extrasul anonimizat din aprilie `2019` și textul din `29 iulie 2022`. Părțile I–VIII, citate fără cod, sunt cele ale Raportului Senatului. |
-| **OFF-2019-I** | Volumul I integral al rechizitoriului din 5 aprilie `2019` (501 p.), citat prin pagina fișierului PDF; sursă complementară, folosită mai ales pentru măsurătorile Ipotezelor VII și VIII. |
+| **OFF-2019-I** | Volumul I integral al rechizitoriului din 5 aprilie `2019` (501 p.), citat prin pagina fișierului PDF; sursă complementară, folosită mai ales pentru măsurătorile Ipotezelor IV și V. |
 | **ORD-2010 / ICTM-1990 / CAAT-1991 / ÎCCJ-2024 / Dosar** | Surse complementare oficiale (Anexa C): ordonanța din `18 octombrie 2010`, citată pe episoade (`ep.`), studiul Institutului Central pentru Tehnică Militară din `2 aprilie 1990`, sinteza Marelui Stat Major și a CAAT din `3 mai 1991`, încheierea din `14 iunie 2024` și scanări din dosarul penal, citate pe volum și pagină. |
 | **ORD-2015 / SINT-1992 / STEN-1989 / MI-1991 / INS-1992** | Surse complementare oficiale (Anexa C): ordonanța de clasare din 14 octombrie `2015`, sinteza Parchetelor Militare din `1992`, stenograma refăcută a teleconferinței din 20 decembrie `1989`, tabelul de frontieră al Ministerului de Interne din `1991` și recensământul din `1992`. |
 | **Bălan 2011** | Sursă complementară neoficială (Anexa C): cartea lui Romeo Bălan despre victimele de la Timișoara. |
@@ -2425,7 +2431,7 @@ Lista cuprinde izvoarele și lucrările citate sau incluse în corpus. Codul din
 
 ### Corespondența capitolelor
 
-În versiunea 4.0, metoda precedă aplicația, iar capitolele sunt renumerotate. Ipotezele își păstrează numerele. Capitolele 1–13 aveau aceeași numerotare începând cu v3.3. În tabelele de erată, numerele capitolelor sunt cele vechi.
+În versiunea 4.0, metoda precedă aplicația, iar capitolele sunt renumerotate. Capitolele 1–13 aveau aceeași numerotare începând cu v3.3. În tabelele de erată, numerele capitolelor sunt cele vechi.
 
 | Capitolul din v3.8–v3.9.2 | Capitolul din v4.0 |
 |---|---|
@@ -2446,6 +2452,23 @@ Lista cuprinde izvoarele și lucrările citate sau incluse în corpus. Codul din
 | 15 | 3–6 |
 | – | 2 și 19 (noi) |
 
+### Corespondența ipotezelor
+
+În versiunea 4.0, capitolele au fost grupate după tipul probei, iar ipotezele și-au păstrat numerele. În versiunea 4.3, ele sunt renumerotate în ordinea capitolelor. Codurile `HIP` ale fișelor nu se schimbă. În protocoale, în istoricul versiunilor 3.3–4.2 și în tabelele de erată, numerele ipotezelor sunt cele vechi; în tabelele privind v4.3, coloana din stânga le păstrează pe cele vechi, iar cea din dreapta le folosește pe cele noi.
+
+| Ipoteza din v4.3 | Ipoteza din v3.3–v4.2 | Obiectul | Fișele | Capitolul |
+|---|---|---|---|---|
+| I | II | Decesele și garnizoanele | `HIP-018` + `HIP-016` + `HIP-024` | 8 |
+| II | I | Condițiile locale din orașele vecine | `HIP-019` | 9 |
+| III | III | Verificarea și deschiderea focului | `HIP-017` + `HIP-007` | 10 |
+| IV | VII | Textul comun al documentelor | `HIP-027` | 12 |
+| V | VIII | Mențiunile nominale din rechizitorii | `HIP-022` | 13 |
+| VI | VI | Termenul „terorist” în teleconferința din 20 decembrie | `HIP-003` | 14 |
+| VII | V | Bilanțurile victimelor | `HIP-011` + `HIP-013` | 15 |
+| VIII | IV | Intervenția sovietică | `HIP-012` + `HIP-010` + `HIP-005` | 16 |
+| IX | IX | Cronologia primelor focuri | `HIP-028` | 17 |
+| X | X | Consumul de muniție | `HIP-029` | 18 |
+
 ### Modificările din versiunile 3.3–4.3
 
 Versiunea 3.3 readuce, după reverificarea în surse, dovezi valide eliminate în v3.2, este reorganizată în jurul a unsprezece ipoteze, introduce în corpus rechizitoriul din 29 iulie 2022 și recodifică după surse condițiile C1–C4 (Anexa A.1).
@@ -2458,7 +2481,7 @@ Versiunea 4.1 nu modifică setul de date județean, testele principale și verdi
 
 Versiunea 4.2 nu modifică datele, testele și verdictele. Ea adaugă douăsprezece figuri explicative în capitolele 4, 5, 19 și 20 și pe paginile corespunzătoare ale site-ului; cifrele lor sunt calculate sau citite din date, din rezultatele scripturilor și din lucrare, iar un test verifică dacă ele corespund textului. Planșele de pe prima pagină a site-ului sunt grupate într-un carusel. Numărul textelor între ghilimele controlate automat crește cu două, la 605, deoarece caruselul repetă de două ori un termen citat.
 
-Versiunea 4.3 nu modifică datele, testele și tăria verdictelor. Ea reformulează verdictele astfel încât să privească documentele și datele, nu evenimentele, rescrie capitolele 7–18 în jurul procedeului pe care îl demonstrează, mută în Anexa A detaliile testelor și ale documentelor, trece fosta Ipoteză V.b printre elementele de context, deoarece este o constatare a CEDO, nu un rezultat al calculului, și publică fragmentele mascate folosite în experimentele E1–E4. Enunțurile Ipotezelor I și III, testate după un protocol scris înainte, rămân neschimbate. Pentru capitolele 12–14, comparația textelor, numărarea mențiunilor și căutarea termenului au fost repetate cu alte praguri, alte liste și alte forme, după o regulă scrisă înaintea calculului (`date/protocol_controale_text.md`); verdictele se mențin. Pentru capitolele 9, 10, 11, 15 și 17, controalele arată la câte schimbări rezistă rezultatele (`date/protocol_controale_statistice.md`). La Ipoteza III, ajung 16 întâlniri nemenționate de surse pentru ca asocierea să nu mai fie semnificativă, limită scrisă acum în capitol. La Ipoteza V au fost găsite trei neconcordanțe noi (Anexa A.7). Pentru capitolele 16 și 18, controalele măsoară cât valorează o absență (`date/protocol_controale_documentare.md`): singura mențiune a României în stenograma de la Malta arată puțin, deoarece și ceilalți aliați ai Uniunii Sovietice apar rar. Ultimul tabel redă formele vechi și cele noi; ele nu sunt numărate printre corecturi.
+Versiunea 4.3 nu modifică datele, testele și tăria verdictelor. Ea reformulează verdictele astfel încât să privească documentele și datele, nu evenimentele, rescrie capitolele 7–18 în jurul procedeului pe care îl demonstrează, mută în Anexa A detaliile testelor și ale documentelor, trece fosta Ipoteză V.b printre elementele de context, deoarece este o constatare a CEDO, nu un rezultat al calculului, și publică fragmentele mascate folosite în experimentele E1–E4. Ipotezele sunt renumerotate în ordinea capitolelor. Enunțurile Ipotezelor II și III, testate după un protocol scris înainte, rămân neschimbate. Pentru capitolele 12–14, comparația textelor, numărarea mențiunilor și căutarea termenului au fost repetate cu alte praguri, alte liste și alte forme, după o regulă scrisă înaintea calculului (`date/protocol_controale_text.md`); verdictele se mențin. Pentru capitolele 9, 10, 11, 15 și 17, controalele arată la câte schimbări rezistă rezultatele (`date/protocol_controale_statistice.md`). La Ipoteza III, ajung 16 întâlniri nemenționate de surse pentru ca asocierea să nu mai fie semnificativă, limită scrisă acum în capitol. La Ipoteza VII au fost găsite trei neconcordanțe noi (Anexa A.7). Pentru capitolele 16 și 18, controalele măsoară cât valorează o absență (`date/protocol_controale_documentare.md`): singura mențiune a României în stenograma de la Malta arată puțin, deoarece și ceilalți aliați ai Uniunii Sovietice apar rar. Ultimul tabel redă formele vechi și cele noi; ele nu sunt numărate printre corecturi.
 
 Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile corectate în v3.3, prezente în versiunile publicate anterior (v3.2, v3.1 sau ambele), al treilea, corecturile din v3.4, ale unor erori prezente în v3.3 și, în parte, în versiunile anterioare, al patrulea, corecturile din v3.6, privind descrierea a două surse, al cincilea, o corectură din v3.7, al șaselea, cele 69 de corecturi din v3.8, rezultate din verificarea integrală a lucrării și din documentele identificate ulterior, al șaptelea, două corecturi din v3.8.1, privind un grafic de pe site și subtitlul PDF-ului, al optulea, cele 25 de corecturi din v4.0, al nouălea, trei corecturi din v4.1, al zecelea, două corecturi din v4.2, privind aspectul site-ului, iar al unsprezecelea, două corecturi din v4.3, privind descrierea procedeului de codificare. În rest, sunt înregistrate numai afirmațiile publicate anterior și corectate, nu și completările. Până la v3.7, setul de date județean nu s-a modificat, iar dintre testele pe județe s-a corectat numai valoarea privind recodificarea Sibiului; v3.8 corectează morții din Faza 1 în trei județe și testul care depinde de ei.
 
@@ -2706,21 +2729,22 @@ Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile
 | Ipoteza III, verdictul: Mecanism plauzibil; originea semnalelor radar nestabilită | Mecanism plauzibil, descris de documente. În cele 42 de întâlniri dintre forțe proprii pentru care textul permite o concluzie, focul este consemnat în 17 din 21 de cazuri când verificarea nu era posibilă și în 4 din 21 când era. Frecvența reală nu este cunoscută, iar originea semnalelor radar rămâne nestabilită |
 | Ipoteza IV, enunțul: Sursele nu susțin o intervenție sovietică decisă în prealabil | Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică; verdictul precizează că privește ce s-a găsit în documente |
 | Ipoteza V.a, enunțul: Bilanțurile oficiale conțin erori; verdictul: Susținută; verificabilă prin recalcularea totalurilor și prin compararea documentelor | Bilanțurile oficiale conțin neconcordanțe care pot fi găsite prin recalculare și prin compararea documentelor; Susținută; cel puțin cinci neconcordanțe, pe care oricine le poate verifica |
-| Ipoteza V.b: anchetele au fost conduse, cel puțin până în 2004, de procurori militari fără independență ierarhică față de instituția cercetată | Nu mai este ipoteză: constatarea aparține CEDO și este prezentată drept context în capitolul 15 și în Anexa A.13, împreună cu motivul pentru care efectul ei nu poate fi testat. Ipoteza V.a devine Ipoteza V |
+| Ipoteza V.b: anchetele au fost conduse, cel puțin până în 2004, de procurori militari fără independență ierarhică față de instituția cercetată | Nu mai este ipoteză: constatarea aparține CEDO și este prezentată drept context în capitolul 15 și în Anexa A.13, împreună cu motivul pentru care efectul ei nu poate fi testat. Ipoteza V.a devine Ipoteza VII |
 | Ipoteza VI, enunțul: Termenul *terorist* este atribuit teleconferinței din 20 decembrie fără temei în textul disponibil | Termenul *terorist*, atribuit de rechizitorii teleconferinței din 20 decembrie, nu apare în stenograma publicată |
 | Ipoteza IX, enunțul: În orașele pentru care debutul tirurilor este datat, acesta s-a produs la ore diferite și, cu o singură excepție, după apusul soarelui | Documentele datează primele focuri din 13 orașe la ore diferite și, cu o singură excepție, după apusul soarelui |
 | Ipoteza X, verdictul: Susținută; nu dovedește absența atacatorilor | Susținută ca descriere a documentelor; nu dovedește absența atacatorilor |
-| Capitolul 9: Ipoteza I. Condițiile locale și bilanțurile orașelor vecine | Ipoteza I. Codificarea pe text mascat și controalele ei: condițiile locale din orașele vecine; perechile de orașe și explicațiile concurente sunt prezentate în Anexa A.1 |
+| Capitolul 9: Ipoteza I. Condițiile locale și bilanțurile orașelor vecine | Ipoteza II. Codificarea pe text mascat și controalele ei: condițiile locale din orașele vecine; perechile de orașe și explicațiile concurente sunt prezentate în Anexa A.1 |
 | Capitolul 10: Ipoteza III. Comunicațiile întrerupte, alarmele și amplificarea incidentelor | Ipoteza III. Toate întâlnirile, nu numai incidentele: verificarea și deschiderea focului; comunicațiile, semnalele radar și cazurile sunt prezentate în Anexele A.3, A.4 și A.16 |
-| Capitolul 11: București, studiu de caz pentru Ipotezele I și III | București. Ce se poate spune când autorul nu este cunoscut: studiu de caz pentru Ipotezele I și III; incidentele sunt prezentate în Anexa A.5 |
-| Capitolul 12: Ipoteza VII. Filiația textuală a documentelor oficiale | Ipoteza VII. Textul comun și mărturia unică: Raportul Senatului și rechizitoriile; direcția preluării, textul din 1992 și ordinea orașelor sunt prezentate în Anexa A.9 |
-| Capitolul 13: Ipoteza VIII. Distribuția mențiunilor nominale în rechizitorii | Ipoteza VIII. Numărarea numelor și efectul mascării: persoanele din rechizitorii; explicația procedurală este prezentată în Anexa A.15 |
+| Capitolul 11: București, studiu de caz pentru Ipotezele I și III | București. Ce se poate spune când autorul nu este cunoscut: studiu de caz pentru Ipotezele II și III; incidentele sunt prezentate în Anexa A.5 |
+| Capitolul 12: Ipoteza VII. Filiația textuală a documentelor oficiale | Ipoteza IV. Textul comun și mărturia unică: Raportul Senatului și rechizitoriile; direcția preluării, textul din 1992 și ordinea orașelor sunt prezentate în Anexa A.9 |
+| Capitolul 13: Ipoteza VIII. Distribuția mențiunilor nominale în rechizitorii | Ipoteza V. Numărarea numelor și efectul mascării: persoanele din rechizitorii; explicația procedurală este prezentată în Anexa A.15 |
 | Capitolul 14: Ipoteza VI. Termenul „terorist” și teleconferința din 20 decembrie | Ipoteza VI. Căutarea unui termen și limitele absenței: „terorist” în teleconferința din 20 decembrie; atestările anterioare și schimbarea sensului sunt prezentate în Anexa A.8 |
-| Capitolul 15: Ipoteza V. Evidența victimelor: bilanțurile oficiale și contextul anchetelor | Ipoteza V. Recalcularea totalurilor: bilanțurile oficiale ale victimelor; constatările CEDO despre anchete sunt prezentate în Anexa A.13 |
-| Capitolul 16: Ipoteza IV. Intervenția sovietică: cerințele probei și conținutul surselor | Ipoteza IV. Proba cerută și proba găsită: intervenția sovietică; documentele și declarațiile sunt prezentate în Anexa A.6 |
+| Capitolul 15: Ipoteza V. Evidența victimelor: bilanțurile oficiale și contextul anchetelor | Ipoteza VII. Recalcularea totalurilor: bilanțurile oficiale ale victimelor; constatările CEDO despre anchete sunt prezentate în Anexa A.13 |
+| Capitolul 16: Ipoteza IV. Intervenția sovietică: cerințele probei și conținutul surselor | Ipoteza VIII. Proba cerută și proba găsită: intervenția sovietică; documentele și declarațiile sunt prezentate în Anexa A.6 |
 | Capitolul 16: lipsa unei referiri la schimbarea puterii de la București în stenograma de la Malta, fără termen de comparație | Este comparată cu mențiunile celorlalte state aliate, la fel de rare; valoarea ei este redusă |
 | Capitolul 18: Ipoteza X. Consumul de muniție și focul necontrolat | Ipoteza X. Un raport și limitele lui: consumul de muniție și focul necontrolat; contraprobele sunt prezentate în Anexa A.11 |
 | Capitolul 7: argumentele celor patru explicații, în text | Rezumate după documentul care le-ar deosebi; prezentate integral în Anexa A.17 |
 | Capitolul 17: Ipoteza IX. Cronologia primelor focuri | Ipoteza IX. Un test retras: cronologia primelor focuri; contextul debuturilor este prezentat în Anexa A.10 |
 | Capitolul 3: dintre tabelele cu date este descris numai cel pe județe; celelalte apar numai în dicționar | Secțiune nouă, cu toate cele 29 de tabele, originea și folosirea lor |
 | Capitolul 1: studiul urmărea o explicație a diferențelor dintre bilanțurile unor orașe comparabile | Studiul verifică dacă datele și documentele permit această comparație și ce se poate deduce din ea |
+| Numerele ipotezelor nu urmau ordinea capitolelor: capitolul 8 prezenta Ipoteza II, iar capitolul 9, Ipoteza I | Ipotezele sunt numerotate în ordinea capitolelor; corespondența se află la începutul anexei |

@@ -5,13 +5,13 @@ Numerotarea urmează cele zece ipoteze din lucrare. Legenda
 fiecărei figuri este tipărită sub imagine, de aceea imaginile nu conțin număr,
 titlu sau trimitere la capitol.
 
-  Fig. 1   -> fig4_anatomia_pacii_perechi_oglinda_hip019.png  (Ipoteza I · HIP-019)
-  Fig. 2A  -> fig3_doua_revolutii_decuplate_hip018.png        (Ipoteza II · HIP-018)
-  Fig. 2B  -> fig1_harta_romania_hip016.png                   (Ipoteza II · HIP-016)
+  Fig. 1   -> fig4_anatomia_pacii_perechi_oglinda_hip019.png  (Ipoteza II · HIP-019)
+  Fig. 2A  -> fig3_doua_revolutii_decuplate_hip018.png        (Ipoteza I · HIP-018)
+  Fig. 2B  -> fig1_harta_romania_hip016.png                   (Ipoteza I · HIP-016)
   Fig. 3   -> fig2_graf_motor_bistratificat_hip017.png        (Ipoteza III · HIP-017 + HIP-007)
   Fig. 4   -> fig9_anatomia_bucurestiului_480_hip020.png      (București · HIP-020)
-  Fig. 5   -> fig6_audit_pista_sovietica_v2.png               (Ipoteza IV · HIP-012 + HIP-010 + HIP-005)
-  Fig. 6   -> fig7_audit_matematic_si_cedo_v2.png             (Ipoteza V · HIP-011 + HIP-013)
+  Fig. 5   -> fig6_audit_pista_sovietica_v2.png               (Ipoteza VIII · HIP-012 + HIP-010 + HIP-005)
+  Fig. 6   -> fig7_audit_matematic_si_cedo_v2.png             (Ipoteza VII · HIP-011 + HIP-013)
   Fig. 7   -> fig8_audit_nlp_terorist_20dec_v2.png            (Ipoteza VI · HIP-003)
   Fig. 12  -> fig5_metodologie_pipeline.png                   (Metodologie)
   (Fig. 8–12 -> scripturi/generate_pillar3_figures.py)
@@ -761,8 +761,8 @@ def make_fig5():
             "fiecare cu verdict și cu probele care ar infirma-o",
             "autorul alege întrebările și decide ce se păstrează",
         ], "Cine lucrează: autorul și modelele de limbaj"),
-        ("3", "Citatele", FOREST, "626 de texte între ghilimele", [
-            "492 de citate din surse, căutate la locul indicat; 134 declarate separat",
+        ("3", "Citatele", FOREST, "627 de texte între ghilimele", [
+            "492 de citate din surse, căutate la locul indicat; 135 declarate separat",
             "194 de ancore în fișele ipotezelor",
             "se verifică existența citatului, nu interpretarea",
         ], "Cine lucrează: programul"),

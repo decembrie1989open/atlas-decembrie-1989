@@ -1,5 +1,7 @@
 # Protocolul testelor din v4.0
 
+> **Numerele ipotezelor.** Protocolul folosește numerele din versiunile 3.3–4.2. Din versiunea 4.3, Ipotezele I, II, IV, V, VII și VIII din acest text sunt Ipotezele II, I, VIII, VII, IV și V; Ipotezele III, VI, IX și X își păstrează numerele. Notă adăugată la 28 decembrie 2026; restul textului nu este modificat.
+
 Fixat la 27 decembrie 2026, înaintea oricărei codificări și a oricărui calcul. Data este cea a commitului local; protocolul nu a fost depus într-un registru public. Orice abatere se consemnează la sfârșit, cu motivul ei.
 
 ## Ce se știa la data protocolului

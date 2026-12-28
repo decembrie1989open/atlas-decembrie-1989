@@ -967,7 +967,7 @@ html = f'''<!DOCTYPE html>
 
 <nav class="pager-band" aria-label="Navigare între capitole">
   <div class="pager-grid">
-    <a class="pager-link prev" href="bucuresti.html"><span class="pager-dir">&#8592; Secțiunea anterioară</span><span class="pager-title">București</span><span class="pager-sub">Capitolul 11: studiu de caz pentru Ipotezele I și III</span></a>
+    <a class="pager-link prev" href="bucuresti.html"><span class="pager-dir">&#8592; Secțiunea anterioară</span><span class="pager-title">București</span><span class="pager-sub">Capitolul 11: studiu de caz pentru Ipotezele II și III</span></a>
     <a class="pager-link next" href="metodologie.html"><span class="pager-dir">Secțiunea următoare &#8594;</span><span class="pager-title">Metodologie</span><span class="pager-sub">Corpusul, verificarea citatelor și procedeele de calcul</span></a>
   </div>
 </nav>

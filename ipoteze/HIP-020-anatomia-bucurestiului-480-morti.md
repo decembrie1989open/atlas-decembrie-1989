@@ -3,8 +3,8 @@
 - **Versiune:** v3.8
 - **Statut:** studiu de caz; analiză documentară
 - **Statut față de literatură:** cunoscut (foc între unități proprii); cuantificat aici
-- **Studiul de caz:** București, studiu de caz pentru Ipotezele I și III
-- **Verdict:** Incidentele în care ambele părți sunt identificate, cu cel puțin 15,4% dintre decese, ilustrează mecanismul Ipotezelor I și III, nu și ponderea lui. Pentru celelalte decese, împrejurările, autorul și proiectilul rămân, de regulă, necunoscute.
+- **Studiul de caz:** București, studiu de caz pentru Ipotezele II și III
+- **Verdict:** Incidentele în care ambele părți sunt identificate, cu cel puțin 15,4% dintre decese, ilustrează mecanismul Ipotezelor II și III, nu și ponderea lui. Pentru celelalte decese, împrejurările, autorul și proiectilul rămân, de regulă, necunoscute.
 - **Locul în lucrare:** capitolul 11, Figura 4; Anexa A.5.
 - **Surse principale:** `OFF-2019` și `OFF-2022` (rechizitoriile din dosarul nr. `11/P/2014`), `OFF-1994` Partea IV (Raportul Senatului, București), `PRM-1989-monitorul-oficial-nr2-25dec` (`T0`), `DOS-2011-cedo-asociatia-21-decembrie` (`T3`), `PRM-1989-sri-fond-11408-vol5-tvr` și `vol9-efective-dss` (`T1`, surse instituționale posibil părtinitoare).
 

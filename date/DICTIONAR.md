@@ -33,7 +33,7 @@ Rânduri: 42. Un rând este un județ sau municipiul București. Efectivele și 
 | `observatii` | precizări despre cifrele județului | text sau gol |
 
 ### `populatie_urbana_1992.csv`
-Rânduri: 42. Un rând este un județ sau municipiul București. Date preluate din recensământul din 7 ianuarie 1992, folosite la controlul Ipotezei II.
+Rânduri: 42. Un rând este un județ sau municipiul București. Date preluate din recensământul din 7 ianuarie 1992, folosite la controlul Ipotezei I.
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
@@ -103,7 +103,7 @@ Rânduri: 19. Un rând este un deces din București la care recitirea după regu
 ## Testele T1 și T2
 
 ### `teste_v4/t1_coduri.csv`
-Rânduri: 54. Un rând cuprinde răspunsurile unui codificator pentru un oraș: trei codificatori și 18 orașe. Codificate separat, pe text mascat, adică fără nume și fără mențiuni despre victime (testul T1, Ipoteza I).
+Rânduri: 54. Un rând cuprinde răspunsurile unui codificator pentru un oraș: trei codificatori și 18 orașe. Codificate separat, pe text mascat, adică fără nume și fără mențiuni despre victime (testul T1, Ipoteza II).
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
@@ -241,7 +241,7 @@ Rânduri: 4066. Un rând este codul dat unui fragment însoțit de o anumită in
 Un *pasaj comun* este o succesiune de cel puțin 12 cuvinte identice în două documente. În toate fișierele de mai jos, categoriile arată ce fel de text este pasajul.
 
 ### `controale_documentare.csv`
-Rânduri: 43. Un rând este o valoare a unui control descris în `protocol_controale_documentare.md` (Ipotezele IV și X). Date calculate. Coloanele care nu privesc un control sunt goale.
+Rânduri: 43. Un rând este o valoare a unui control descris în `protocol_controale_documentare.md` (Ipotezele VIII și X). Date calculate. Coloanele care nu privesc un control sunt goale.
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
@@ -253,7 +253,7 @@ Rânduri: 43. Un rând este o valoare a unui control descris în `protocol_contr
 | `din` | totalul la care se raportează: intrări sau ieșiri (D2), decese (D4c) | număr întreg; gol |
 
 ### `controale_statistice.csv`
-Rânduri: 74. Un rând este o variantă a unui control descris în `protocol_controale_statistice.md` (Ipotezele I, III, V, IX și București). Date calculate. Coloanele care nu privesc un control sunt goale.
+Rânduri: 74. Un rând este o variantă a unui control descris în `protocol_controale_statistice.md` (Ipotezele II, III, VII, IX și București). Date calculate. Coloanele care nu privesc un control sunt goale.
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
@@ -268,7 +268,7 @@ Rânduri: 74. Un rând este o variantă a unui control descris în `protocol_con
 | `din` | câte au fost examinate | număr întreg; gol |
 
 ### `totaluri_citite.csv`
-Rânduri: 21. Un rând este un total semnalat de program și citit apoi în document (Ipoteza V, controlul S4). Totalurile exacte găsite de program nu apar aici.
+Rânduri: 21. Un rând este un total semnalat de program și citit apoi în document (Ipoteza VII, controlul S4). Totalurile exacte găsite de program nu apar aici.
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
@@ -280,7 +280,7 @@ Rânduri: 21. Un rând este un total semnalat de program și citit apoi în docu
 | `observatie` | la ce se referă totalul | text |
 
 ### `controale_text.csv`
-Rânduri: 34. Un rând este o variantă a unui control descris în `protocol_controale_text.md` (Ipotezele VI–VIII). Date calculate. Coloanele care nu privesc un control sunt goale.
+Rânduri: 34. Un rând este o variantă a unui control descris în `protocol_controale_text.md` (Ipotezele IV–VI). Date calculate. Coloanele care nu privesc un control sunt goale.
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
@@ -298,7 +298,7 @@ Rânduri: 34. Un rând este o variantă a unui control descris în `protocol_con
 | `apropiate` | la C4, cuvintele aflate la cel mult două litere de termenul căutat | text; gol |
 
 ### `clasificare_pasaje_senat_rechizitoriu.csv`
-Rânduri: 91. Un rând este un pasaj din extrasul rechizitoriului din 2019 aflat și în Raportul Senatului. Pozițiile sunt calculate, iar categoria este codificată de un singur codificator (Ipoteza VII).
+Rânduri: 91. Un rând este un pasaj din extrasul rechizitoriului din 2019 aflat și în Raportul Senatului. Pozițiile sunt calculate, iar categoria este codificată de un singur codificator (Ipoteza IV).
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
@@ -337,7 +337,7 @@ Rânduri: 109. Aceleași informații, pentru rechizitoriul din 29 iulie 2022.
 | `justificare` | motivul încadrării | text |
 
 ### `pozitii_text_comun.csv`
-Rânduri: 602. Un rând este locul unui pasaj comun într-un document. Date calculate, din care este desenată o parte a figurilor Ipotezei VII. Lungimea pasajului este diferența dintre `sfarsit` și `inceput`.
+Rânduri: 602. Un rând este locul unui pasaj comun într-un document. Date calculate, din care este desenată o parte a figurilor Ipotezei IV. Lungimea pasajului este diferența dintre `sfarsit` și `inceput`.
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
@@ -371,7 +371,7 @@ Rânduri: 65. Un rând este un pasaj comun sintezei Parchetelor Militare din 199
 | `cuvinte_text_1992` | lungimea pasajului | număr întreg |
 
 ### `mentiuni_actori_rapoarte.csv`
-Rânduri: 26. Un rând este o persoană cu funcție publică. Mențiunile sunt numărate de un script; ultimele trei coloane sunt completate de autor (Ipoteza VIII).
+Rânduri: 26. Un rând este o persoană cu funcție publică. Mențiunile sunt numărate de un script; ultimele trei coloane sunt completate de autor (Ipoteza V).
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|

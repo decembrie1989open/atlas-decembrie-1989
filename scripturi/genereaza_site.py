@@ -6,7 +6,7 @@
 
 O zonă marcată:   <!-- lucrare: LOC | CE | opțiuni -->…<!-- /lucrare -->
   LOC   numărul capitolului (8), anexa (A.2, B, C, D), „sinteza”
-  CE    titlu · titlu-intreg (cu „Ipoteza I.”) · numar · nota (LOC antet) · caseta [k] · intro · text · infirmare [k] · tabel k · legenda k · randuri k · sectiune: Titlul · procedee · surse · lista · enunt II (propoziția ipotezei, până la primul „;”)
+  CE    titlu · titlu-intreg (cu „Ipoteza II.”) · numar · nota (LOC antet) · caseta [k] · intro · text · infirmare [k] · tabel k · legenda k · randuri k · sectiune: Titlul · procedee · surse · lista · enunt II (propoziția ipotezei, până la primul „;”)
         „sectiune: Titlul / 2” sau „/ Începutul grupei” alege o grupă, adică paragrafele de după un titlu îngroșat de la începutul unui paragraf (0 = cele dinaintea primului)
   opțiuni  tabele (tabelele rămân în text) · fara-titlu · carduri · rand (casete pe rânduri, cu tabele) · grupa-titlu · stats · p=1-2 (paragrafele indicate) · f=1-3 (frazele indicate) · fara-lead (fără titlul îngroșat) · inline (fără <p>)
 """
@@ -18,10 +18,10 @@ sys.path.insert(0,str(Path(__file__).resolve().parent)); sys.dont_write_bytecode
 import genereaza_figuri as figuri, legaturi
 R=legaturi.R; PAGINI=('index.html','concluzii.html','metodologie.html','ghid.html','pilon1.html','bucuresti.html','pilon2.html','pilon3.html','anexe.html')
 # Adresa fiecărui capitol și a fiecărei anexe. Adresele publicate nu se schimbă, chiar dacă numărul capitolului se schimbă.
-TINTE={'1':'index.html#ipoteze','2':'metodologie.html#literatura-metodei','19':'ghid.html#ghid','3':'metodologie.html#corpus','4':'metodologie.html#procedee','5':'metodologie.html#codificare','6':'metodologie.html#reproducere','7':'concluzii.html#literatura','8':'pilon1.html#ipoteza-2',
- '9':'pilon1.html#ipoteza-1','10':'pilon1.html#ipoteza-3','11':'bucuresti.html#focare','12':'pilon3.html#ipoteza-7','13':'pilon3.html#ipoteza-8','14':'pilon2.html#ipoteza-6','15':'pilon2.html#ipoteza-5','16':'pilon2.html#ipoteza-4',
- '17':'pilon3.html#ipoteza-9','18':'pilon3.html#ipoteza-10','20':'concluzii.html#concluzii','B':'anexe.html#anexa-b','C':'anexe.html#anexa-c','D':'anexe.html#anexa-d'}
-IPOTEZE={'I':'9','II':'8','III':'10','IV':'16','V':'15','VI':'14','VII':'12','VIII':'13','IX':'17','X':'18'}
+TINTE={'1':'index.html#ipoteze','2':'metodologie.html#literatura-metodei','19':'ghid.html#ghid','3':'metodologie.html#corpus','4':'metodologie.html#procedee','5':'metodologie.html#codificare','6':'metodologie.html#reproducere','7':'concluzii.html#literatura','8':'pilon1.html#hip-018',
+ '9':'pilon1.html#hip-019','10':'pilon1.html#hip-017','11':'bucuresti.html#focare','12':'pilon2.html#hip-027','13':'pilon2.html#hip-022','14':'pilon2.html#hip-003','15':'pilon2.html#hip-011','16':'pilon3.html#hip-012',
+ '17':'pilon3.html#hip-028','18':'pilon3.html#hip-029','20':'concluzii.html#concluzii','B':'anexe.html#anexa-b','C':'anexe.html#anexa-c','D':'anexe.html#anexa-d'}
+IPOTEZE={m[2]:m[1] for m in re.finditer(r'(?m)^## (\d+)\. Ipoteza ([IVX]+)\.',(R/'working-paper/atlas-decembrie-1989-working-paper-v3.md').read_text(encoding='utf8'))}   # numărul ipotezei → capitolul
 
 # ---------- textul ----------
 def cod(x,tot=False):

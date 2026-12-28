@@ -269,6 +269,7 @@ def _():
 def _():
     F=re.findall(r'src:"(figuri/[^"]+)", cap:"([^"]+)"',(R/'assets/site.js').read_text(encoding='utf8')); h=(R/'index.html').read_text(encoding='utf8'); L={b.split('../')[-1]:a for a,b in re.findall(r'!\[(Figura \d[^\]]+)\]\(([^)]+)\)',T)}
     e=[f'{f}: legenda de pe site nu este cea din lucrare' for f,c in F if L.get(f)!=c]+[f'{f} lipsește din lista planșelor' for f in L if f not in dict(F)]
+    TI=tinte_ipoteze()
     P=re.findall(r'(?s)<figure class="car-pag".*?</figure>',h); M=re.findall(r'class="car-mini" aria-label="Figura (\w+), ([^"]+)"><img src="figuri/mini/([^"]+)"[^>]*/><span><b>(\w+)</b> ([^<]+)</span>',h)
     if not len(P)==len(M)==len(L): e.append(f'{len(L)} planșe în lucrare, {len(P)} în carusel, {len(M)} miniaturi')
     for i,(p,m) in enumerate(zip(P,M),1):
@@ -278,7 +279,7 @@ def _():
         if (m[0],m[3],m[1],'figuri/'+m[2])!=(n,n,m[4],src): e.append(f'Figura {n}: miniatura este {m}')
         if f'aria-label="{i} din {len(P)}"' not in p: e.append(f'Figura {n}: poziția din carusel este greșită')
         q=re.search(r'enunt ([IVX]+)',p); 
-        if q and (et!=f'Ipoteza {q[1]}' or u[2]!=f'ipoteza-{["I","II","III","IV","V","VI","VII","VIII","IX","X"].index(q[1])+1}'): e.append(f'Figura {n}: eticheta „{et}”, enunțul Ipotezei {q[1]} și linkul {u[1]}#{u[2]} nu se potrivesc')
+        if q and (et!=f'Ipoteza {q[1]}' or f'{u[1]}#{u[2]}'!=TI.get(q[1])): e.append(f'Figura {n}: eticheta „{et}”, enunțul Ipotezei {q[1]} și linkul {u[1]}#{u[2]} nu se potrivesc')
         if f'id="{u[2]}"' not in (R/u[1]).read_text(encoding='utf8'): e.append(f'Figura {n}: {u[1]}#{u[2]} nu există')
     return e
 FARA_STIL={'prev','fisa-id','rel-t','biblio','chip-n','sort-ind','t1','r1','r2','r3'}   # folosite de scripturi sau ca repere, fără înfățișare proprie
@@ -354,6 +355,51 @@ def _():
     for f in sorted(x.name for x in R.glob("*.html")):
         p=P(); p.feed((R/f).read_text(encoding='utf8')); e+=[f'{f}:{n}: tabel în interiorul unei coloane; se mută după închiderea ei' for n in p.e]
     return e
+def tinte_ipoteze():
+    """Ipoteza → adresa ei pe site, din generatorul site-ului; numărul vine din titlul capitolului."""
+    g=(R/'scripturi/genereaza_site.py').read_text(encoding='utf8'); C=dict(re.findall(r"'(\d+)':'([\w.]+#[\w-]+)'",g)); return {r:C[c] for c,r in re.findall(r'(?m)^## (\d+)\. Ipoteza ([IVX]+)\.',CORP)}
+@test('Ipotezele sunt numerotate în ordinea capitolelor, cu același cod HIP peste tot')
+def _():
+    e=[]; R_='I II III IV V VI VII VIII IX X'.split(); L=re.findall(r'(?m)^## (\d+)\. Ipoteza ([IVX]+)\. .*?\((`HIP[^)]*)\)$',CORP); cap={r:c for c,r,_ in L}; hip={h:r for _,r,x in L for h in re.findall(r'HIP-\d+',x)}
+    if [r for _,r,_ in L]!=R_ or sorted(L,key=lambda x:int(x[0]))!=L: e.append(f'ordinea din lucrare: {[(c,r) for c,r,_ in L]}')
+    rm=(R/'README.md').read_text(encoding='utf8')
+    for n,t in (('capitolul 1',CORP),('README.md',rm)):
+        T=re.findall(r'(?m)^\| \*\*([IVX]+)\*\* \|.*$',t)
+        if T!=R_: e.append(f'{n}: tabelul ipotezelor are ordinea {T}')
+    for l in re.findall(r'(?m)^\| \*\*[IVX]+\*\* \|.*$',rm):
+        r=re.match(r'\| \*\*([IVX]+)',l)[1]; e+=[f'README.md: {h} apare la Ipoteza {r}; în lucrare, {hip[h]}' for h in re.findall(r'\[(HIP-\d+)\]',l) if h in hip and hip[h]!=r]
+    if re.findall(r'(?m)^### Ipoteza ([IVX]+)\.',rm)!=R_: e.append('README.md: secțiunile ipotezelor nu sunt în ordine')
+    # corespondența cu numerele vechi: capitolul 1, Anexa D și nota din protocoale spun același lucru
+    v=re.search(r'\| Numărul actual \|(.+)\|\n.*\n\| \*\*Numărul din v3\.3–v4\.2\*\* \|(.+)\|',CORP); a={x.strip():y.strip() for x,y in zip(v[1].split('|'),v[2].split('|'))} if v else {}
+    b={r:(o,h,c) for r,o,h,c in re.findall(r'(?m)^\| ([IVX]+) \| ([IVX]+) \| [^|]+ \| ([^|]+) \| (\d+) \|$',ERATA)}
+    if list(a)!=R_ or sorted(a.values())!=sorted(R_): e.append(f'capitolul 1: corespondența este {a}')
+    if a!={r:x[0] for r,x in b.items()}: e.append('Anexa D și capitolul 1 dau corespondențe diferite')
+    e+=[f'Anexa D: Ipoteza {r}: {h}, capitolul {c}' for r,(_,h,c) in b.items() if cap.get(r)!=c or {hip.get(x) for x in re.findall(r'HIP-\d+',h)}!={r}]
+    for f in sorted((R/'date').glob('protocol_*.md')):
+        m=re.search(r'Ipotezele ([IVX, și]+) din acest text sunt Ipotezele ([IVX, și]+);',f.read_text(encoding='utf8')); N=lambda s:re.findall(r'[IVX]+',s)
+        if not m or dict(zip(N(m[2]),N(m[1])))!={r:o for r,o in a.items() if r!=o}: e.append(f'{f.name}: nota despre numerele ipotezelor lipsește sau este greșită')
+    # fiecare trimitere „Ipoteza N” de lângă un cod HIP, un capitol sau o adresă a site-ului
+    F={'lucrarea':CORP,'README.md':rm,**{p.name:p.read_text(encoding='utf8') for d,g in (('ipoteze','*.md'),('scripturi','*.py'),('.','*.html')) for p in (R/d).glob(g)},'ATRIBUIRE':(R/'date/ATRIBUIRE_SI_SURSE.md').read_text(encoding='utf8')}; TI=tinte_ipoteze(); n=0
+    for f,t in F.items():
+        if f=='anexe.html': t=t[:t.index('id="anexa-d"')]+t[t.index('id="resurse"'):]
+        for r,h in [(x[0],x[1]) for x in re.findall(r'Ipotez(?:a|ei) ([IVX]+)\b[^\n.;()<>]{0,12}(HIP-\d+)',t)]+[(y,x) for x,y in re.findall(r'(HIP-\d+)`?[,)·; ]{1,3}Ipoteza ([IVX]+)\b',t)]:
+            n+=1; e+=[f'{f}: Ipoteza {r}, {h}; în lucrare, {hip[h]}'] if h in hip and hip[h]!=r else []
+        for u,r in re.findall(r'<a [^>]*href="([^"]+)"[^>]*>(?:Ipoteza )?([IVX]+)(?: &#8594;)?</a>',t): n+=1; e+=[f'{f}: linkul „{r}” duce la {u}; ar trebui {TI[r]}'] if r in TI and u!=TI[r] and u!='#'+TI[r].split('#')[1] else []
+    # câmpul „Ipoteza:” al fiecărei fișe; București și fișele din Anexa A nu dau numele unui capitol
+    for p in sorted((R/'ipoteze').glob('HIP-*.md')):
+        h=p.name[:7]; m=re.search(r'(?:Ipotez(?:a|ei)|\*\*Ipoteza:\*\*) ([IVX]+)\b','\n'.join(F[p.name].split('\n')[:12]))
+        if h in hip: n+=1; e+=[f'{p.name}: câmpul „Ipoteza” este {m and m[1]}; în lucrare, {hip[h]}'] if not m or m[1]!=hip[h] else []
+    for f in ('pilon1.html','pilon2.html','pilon3.html'):
+        for i,k,r in re.findall(r'(?s)<section id="(hip-\d+)" class="band[^>]*>.*?Capitolul (\d+) .*?<span class="roman">([IVX]+)\.',F[f]): n+=1; e+=[f'{f}: secțiunea {i} este Ipoteza {r}, capitolul {k}'] if TI.get(r)!=f'{f}#{i}' or cap[r]!=k else []
+        for i,r in re.findall(r'class="jump-pill" href="#(hip-\d+)"><span class="jp-num">([IVX]+)<',F[f]): n+=1; e+=[f'{f}: butonul {r} duce la {i}'] if TI.get(r)!=f'{f}#{i}' else []
+    # Anexa A: lista de la început corespunde titlurilor
+    A={}; [A.setdefault(r,[]).append(s) for s,x in re.findall(r'(?m)^### (A\.\d+) \(Ipotez(?:a|ele) ([IVX, și]+)\)',CORP) for r in re.findall(r'[IVX]+',x)]; Q={r:re.findall(r'A\.\d+',x) for r,x in re.findall(r'Ipoteza ([IVX]+) – ([A\d., și]+?)(?=[;]|\. A\.17)',CORP)}
+    if A!=Q: e.append(f'Anexa A: lista este {Q}, titlurile dau {A}')
+    # o adresă publicată cu numărul vechi duce la ipoteza pe care o desemna
+    for r,o in a.items():
+        k=R_.index(o)+1; f=f'pilon{1 if k<4 else 2 if k<7 else 3}.html'; m=re.search(rf'id="ipoteza-{k}" data-moved="([^"]+)"',F[f]); x=m and (m[1] if '.html' in m[1] else f+m[1])
+        if x!=TI.get(r): e.append(f'{f}#ipoteza-{k} duce la {x}; ar trebui {TI.get(r)}')
+    return e+([] if n>=60 else [f'numai {n} trimiteri verificate'])
 @test('Textul introductiv al unei pagini prezintă ipotezele ei')
 def _():
     e=[]; R_='I II III IV V VI VII VIII IX X'.split()

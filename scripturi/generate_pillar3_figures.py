@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generează 5 planșe ale lucrării (fundal #FAF9F6, 2160 x 975 px, supraeșantionare Lanczos):
-  - Figura 8  -> fig10_arbore_copiere_hip027.png       (HIP-027, Ipoteza VII)
-  - Figura 9  -> fig11_selectie_biologica_hip022.png   (HIP-022, Ipoteza VIII)
+  - Figura 8  -> fig10_arbore_copiere_hip027.png       (HIP-027, Ipoteza IV)
+  - Figura 9  -> fig11_selectie_biologica_hip022.png   (HIP-022, Ipoteza V)
   - Figura 10 -> fig12_asincronie_intuneric_hip028.png (HIP-028, Ipoteza IX)
   - Figura 11 -> fig13_semnatura_balistica_hip029.png  (HIP-029, Ipoteza X)
   - Figura 13 -> fig14_orbire_cibernetica_hip023.png   (HIP-023, Anexa A.12)
@@ -125,7 +125,7 @@ def save_plate(im, name):
 
 
 # ==============================================================================
-# Figura 8 (HIP-027, Ipoteza VII): textele comune dintre documentele oficiale
+# Figura 8 (HIP-027, Ipoteza IV): textele comune dintre documentele oficiale
 # ==============================================================================
 # Limitele capitolelor I–VII în volumul integral din 2019, în unități lexicale (CAP_2019I din analyze_pillar2_pillar3.py)
 CAP_I, CAP_VIII = 921, 42730
@@ -255,7 +255,7 @@ def make_fig8_hip027():
 
 
 # ==============================================================================
-# Figura 9 (HIP-022, Ipoteza VIII): mențiunile nominale ale actorilor
+# Figura 9 (HIP-022, Ipoteza V): mențiunile nominale ale actorilor
 # ==============================================================================
 def make_fig9_hip022():
     im, d = canvas()

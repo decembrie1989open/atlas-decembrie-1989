@@ -3,7 +3,7 @@ id: HIP-019
 titlu: "Orașe vecine, bilanțuri diferite: trei perechi de orașe și patru condiții locale după 22 decembrie 1989"
 statut: activă
 versiune: "v3.8"
-ipoteza: "Ipoteza I. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități."
+ipoteza: "Ipoteza II. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități."
 verdict: "Exploratorie. Potrivit documentelor, orașele în care trei dintre cele patru condiții (C1–C3) erau mai bine îndeplinite au avut mai puțini morți; codificatorii au recunoscut însă o parte dintre orașe, iar fără codurile lor relația nu se mai observă. Cazul Turda rămâne parțial neexplicat."
 incadrare: "capitolul 9, Figura 1; Anexa A.1"
 nivel_evidenta: "exploratoriu"
@@ -23,7 +23,7 @@ ipoteze_conexe: [HIP-016, HIP-017, HIP-018, HIP-020, HIP-029]
 
 # HIP-019 — Orașe vecine, bilanțuri diferite: patru condiții locale (`22–27 decembrie 1989`)
 
-**Locul în lucrare (v4.0):** Ipoteza I. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități; capitolul 9, Figura 1; Anexa A.1.
+**Locul în lucrare (v4.3):** Ipoteza II. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități; capitolul 9, Figura 1; Anexa A.1.
 
 **Verdict:** Exploratorie. Potrivit documentelor, orașele în care trei dintre cele patru condiții (C1–C3) erau mai bine îndeplinite au avut mai puțini morți; codificatorii au recunoscut însă o parte dintre orașe, iar fără codurile lor relația nu se mai observă. Cazul Turda rămâne parțial neexplicat.
 

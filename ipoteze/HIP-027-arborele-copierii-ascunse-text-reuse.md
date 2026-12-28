@@ -1,7 +1,7 @@
 # HIP-027: Textele comune dintre notele SRI, Raportul Senatului (1994) și rechizitoriile din 2019 și 2022
 
 - **Versiune:** v3.8
-- **Ipoteza:** VII. Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent.
+- **Ipoteza:** IV. Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent.
 - **Verdict:** Susținută pentru pasajele comune. Izvorul comun este dovedit numai pentru pasajele din *Sinteza Parchetelor Militare (1990–1994)*, folosită de ambele instituții. Pentru proza locală, preluarea din Raport este explicația mai economică, dar nedovedită.
 - **Locul în lucrare:** capitolul 12, Figura 8; Anexa A.9.
 - **Statutul constatării:** verificare directă în text, reproductibilă

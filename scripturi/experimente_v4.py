@@ -208,7 +208,7 @@ def e4(D,model,rec=()):
         r,pv=(perm(a,b) if p else (spearman(a,b),None)) if len(q)>=6 else (None,None)
         print(f'    {n}: N = {len(q)}; rho = {f3(r)}'+(f'; p = {f4(pv)}' if p else '')); return r,pv,q
     r,p,q=run('PRINCIPAL, T1b',S.get); principala=len(q)>=MIN_ORASE
-    print(f'    orașe rămase: {len(q)}; pragul de {MIN_ORASE}: '+('atins' if principala else 'neatins')+('' if model!='claude' else '; T1b este analiza principală a Ipotezei I' if principala else '; T1b nu înlocuiește T1'))
+    print(f'    orașe rămase: {len(q)}; pragul de {MIN_ORASE}: '+('atins' if principala else 'neatins')+('' if model!='claude' else '; T1b este analiza principală a Ipotezei II' if principala else '; T1b nu înlocuiește T1'))
     if D['t1']:
         z=[(S[o],t) for o in P if S[o] is not None and (t:=scor_t1(D['t1'],o)) is not None]
         if len(z)>=6: print(f'    concordanța cu scorul T1: N = {len(z)}; rho = {f3(spearman(*map(list,zip(*z))))}')
