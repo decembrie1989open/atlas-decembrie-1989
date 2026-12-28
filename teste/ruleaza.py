@@ -183,6 +183,7 @@ def _():
     for f in sorted(set(F)&set(V)):
         with open(F[f],encoding='utf8') as h: n=sum(1 for _ in csv.reader(h))-1
         if n!=V[f]: e.append(f'{f}: {n} rânduri, capitolul 3 indică {V[f]}')
+    M=(R/'metodologie.html').read_text(encoding='utf8'); e+=[f'metodologie.html: {f} nu are link de descărcare' for f in sorted(V) if not re.search(rf'href="(?:date/)?{re.escape(f)}" download',M)]
     for t,u in ((s[1],'capitolul 3'),(CORP+ERATA,'Anexa D')):
         if f'{len(F)} de tabele' not in t: e.append(f'{u} nu indică {len(F)} de tabele')
     return e

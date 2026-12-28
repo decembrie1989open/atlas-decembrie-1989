@@ -793,6 +793,7 @@ table.data-grid tbody tr:hover { background: var(--paper); }
 .t-ochre { color: var(--ochre); border-color: #E5D4B3; background: var(--ochre-soft); }
 
 /* Visual Corpus & Methodology Analytics Studio */
+.table-note + .viz-grid, .stats-table + .viz-grid { margin-top: 28px; }
 .viz-grid { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 24px; }
 .viz-card { background: var(--white); border: 1px solid var(--rule); padding: 20px 22px; display: flex; flex-direction: column; }
 .viz-head {

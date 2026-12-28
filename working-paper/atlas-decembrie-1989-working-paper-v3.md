@@ -214,7 +214,7 @@ Cifrele din 2022, 857 de morți și 2.382 de răniți, nu au fost introduse în 
 
 ### Toate seturile de date
 
-Setul județean este numai unul dintre cele adunate sau create pentru acest studiu. Repository-ul cuprinde 29 de tabele, prezentate mai jos după conținut. Coloana *Originea* arată ce fel de verificare permite fiecare. O cifră *preluată* poate fi confruntată cu documentul, iar una *calculată* poate fi obținută din nou cu scriptul. Una *codificată* este o încadrare după o regulă scrisă, deci o judecată care poate fi contestată. *Codificat separat* înseamnă că încadrarea a fost făcută de instanțe ale unui model de limbaj care nu primiseră ipoteza și bilanțul (capitolul 5).
+Setul județean este numai unul dintre cele adunate sau create pentru acest studiu. Repository-ul cuprinde 29 de tabele, prezentate mai jos după conținut. Coloana *Originea* arată ce fel de verificare permite fiecare. O cifră *preluată* poate fi confruntată cu documentul, iar una *calculată* poate fi obținută din nou, cu scriptul și cu textele-sursă. Una *codificată* este o încadrare după o regulă scrisă, deci o judecată care poate fi contestată. *Codificat separat* înseamnă că încadrarea a fost făcută de instanțe ale unui model de limbaj care nu primiseră ipoteza și bilanțul (capitolul 5).
 
 | Setul | Fișierele | Rânduri | Originea | Folosit la |
 |---|---|---:|---|---|

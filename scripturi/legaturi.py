@@ -153,8 +153,8 @@ class Legator:
         for m in re.finditer(r'\bHIP-\d{3}\b',t):
             f=next((R/'ipoteze').glob(m[0]+'-*.md'),None)
             if f: o.append((m.start(),m.end(),f'{BLOB}/ipoteze/{f.name}'))
-        for m in re.finditer(r'\b(?:(?:date|scripturi|ipoteze|texte)/)?[\w.-]+\.(?:csv|py|md|geojson)\b',t):
-            c=m[0] if '/' in m[0] else next((f'{d}/{m[0]}' for d in('scripturi','date') if (R/d/m[0]).exists()),'')
+        for m in re.finditer(r'\b(?:(?:date/)?(?:teste_v4|experimente_v4)/|(?:date|scripturi|ipoteze|texte|texte_mascate)/)?[\w.-]+\.(?:csv|py|md|geojson)\b',t):
+            c=(m[0] if (R/m[0]).exists() else f'date/{m[0]}') if '/' in m[0] else next((f'{d}/{m[0]}' for d in('scripturi','date') if (R/d/m[0]).exists()),'')
             if c and (R/c).exists(): o.append((m.start(),m.end(),c if c.endswith('.csv') else f'{BLOB}/{c}'))
         return o
     def tinta(s,n,t):
