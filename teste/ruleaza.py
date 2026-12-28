@@ -26,7 +26,7 @@ LENTE=['analyze_pillar2_pillar3.py','experimente_v4.py','analyze_macro_hypothese
 ex=ThreadPoolExecutor(6); a=[ex.submit(ruleaza,s) for s in ordine(REZ+AUD) if s in LENTE[:1]]; b=[ex.submit(proba,s) for s in ordine(CONTROL)]; a+=[ex.submit(ruleaza,s) for s in ordine(REZ+AUD) if s not in LENTE[:1]]   # cele lungi pornesc primele
 def nume():
     n=nume_protejate.lista(); return nume_protejate.director(nume_protejate.Cautare(n)) if n else None
-c=ex.submit(nume); IES=dict(x.result() for x in a); PROBE=dict(x.result() for x in b); NUME=c.result(); ex.shutdown()
+c=ex.submit(nume); d=ex.submit(lambda:subprocess.run([sys.executable,'-B',str(R/'scripturi/audit_citate.py'),'--fara-externe'],cwd=R,capture_output=True,text=True).stdout) if EXT else None; IES=dict(x.result() for x in a); PROBE=dict(x.result() for x in b); NUME=c.result(); CITATE_REPO=d.result() if d else IES['audit_citate.py'].stdout; ex.shutdown()
 TESTE=[]
 ISTORIC=re.compile(r'în loc de|publicate în v|[Vv]ersiun')   # rândurile din fișe care citează valoarea veche ca atare
 def test(nume,grup='baza'): return lambda f:TESTE.append((nume,grup,f)) or f
@@ -378,8 +378,7 @@ def _():
     return [f'{a} nu conține „{f}”' for a,b,f in L if f not in b]
 @test('Numărul citatelor care cer texte nepublicate este cel calculat')
 def _():
-    if EXT: return []   # se poate număra numai fără texte_externe/, cum rulează testele pe GitHub
-    n=[int(x) for x in re.search(r'(?m)^total +([\d ]+)$',IES['audit_citate.py'].stdout)[1].split()][4]
+    n=[int(x) for x in re.search(r'(?m)^total +([\d ]+)$',CITATE_REPO)[1].split()][4]
     return [] if f'pentru {n} dintre acestea este nevoie de texte neincluse' in CORP else [f'capitolul 3 nu indică {n} de citate care cer texte neincluse']
 @test('Comparația Claude–Gemini din capitolul 5 este cea calculată')
 def _():

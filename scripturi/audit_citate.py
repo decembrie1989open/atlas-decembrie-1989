@@ -143,7 +143,7 @@ class Sursa:
 
 def incarca_surse():
     surse = {}
-    for d in ("texte", "texte_externe", "texte_externe/complementare"):
+    for d in ("texte",) if "--fara-externe" in sys.argv else ("texte", "texte_externe", "texte_externe/complementare"):   # opțiunea arată ce poate verifica un cititor care are numai repository-ul
         for p in sorted((ROOT / d).glob("*.txt")):
             surse[p.stem] = Sursa(p)
     return surse
