@@ -395,7 +395,7 @@ def _():
         for i,k,r in re.findall(r'(?s)<section id="(hip-\d+)" class="band[^>]*>.*?Capitolul (\d+) .*?<span class="roman">([IVX]+)\.',F[f]): n+=1; e+=[f'{f}: secțiunea {i} este Ipoteza {r}, capitolul {k}'] if TI.get(r)!=f'{f}#{i}' or cap[r]!=k else []
         for i,r in re.findall(r'class="jump-pill" href="#(hip-\d+)"><span class="jp-num">([IVX]+)<',F[f]): n+=1; e+=[f'{f}: butonul {r} duce la {i}'] if TI.get(r)!=f'{f}#{i}' else []
     # cuprinsul primei pagini, butoanele și secțiunile fiecărei pagini urmează ordinea lucrării
-    O=[('index.html, cuprins',[int(x) for x in re.findall(r'class="tl-code">(?:<!--.*?-->)?(\d+)',l)]) for l in re.findall(r'(?s)<ul class="toc-list">.*?</ul>',F['index.html'])]
+    O=[('index.html, cuprins',[int(x) for x in re.findall(r'class="tl-code">(?:<!--.*?-->)?(\d+)',l)]) for l in re.findall(r'(?s)<ul class="toc-list">.*?</ul>',F['index.html']) if re.search(r'tl-code">(?:<!--.*?-->)?\d',l)]
     O+=[(f'{f}, {d}',[R_.index(x) for x in re.findall(x_,F[f])]) for f in ('pilon1.html','pilon2.html','pilon3.html') for d,x_ in (('butoane',r'class="jp-num">([IVX]+)<'),('secțiuni',r'<span class="roman">([IVX]+)\.'))]
     e+=[f'{f}: ordinea este {x}' for f,x in O if not x or x!=sorted(x)]
     # Anexa A: lista de la început corespunde titlurilor
@@ -406,6 +406,28 @@ def _():
         k=R_.index(o)+1; f=f'pilon{1 if k<4 else 2 if k<7 else 3}.html'; m=re.search(rf'id="ipoteza-{k}" data-moved="([^"]+)"',F[f]); x=m and (m[1] if '.html' in m[1] else f+m[1])
         if x!=TI.get(r): e.append(f'{f}#ipoteza-{k} duce la {x}; ar trebui {TI.get(r)}')
     return e+([] if n>=60 else [f'numai {n} trimiteri verificate'])
+@test('Cuprinsul primei pagini corespunde meniului, capitolelor și figurilor')
+def _():
+    c=lambda s:re.sub(r'\s+',' ',re.sub(r'<!--.*?-->|<[^>]+>|&nbsp;',' ',s)).strip(); I=(R/'index.html').read_text(encoding='utf8'); L=(R/'working-paper/atlas-decembrie-1989-working-paper-v3.md').read_text(encoding='utf8').split('\n'); e=[]
+    O=list(dict.fromkeys(re.findall(r'href="(\w+\.html)"',re.search(r'(?s)<nav\b[^>]*>.*?</nav>',I)[0])))[1:]; G=re.split(r'<div class="toc-group[ "]',I[I.index('<div class="toc-grid">'):I.index('</section>',I.index('<div class="toc-grid">'))])[1:]
+    P=[re.search(r'class="toc-group-cta" href="([^"]+)"',g)[1] for g in G]; e+=[f'grupurile sunt {P}, iar meniul cere {O}'] if P!=O else []
+    cap=None; FIG={}; CAP=[]
+    for l in L:
+        if m:=re.match(r'## (?:(\d+)\.|Anexa ([A-E])\b)',l): cap=m[1] or m[2]; CAP.append(cap)
+        elif m:=re.match(r'!\[Figura (\d+) ',l): FIG.setdefault(cap,set()).add(int(m[1]))
+    vaz={}
+    for f,g in zip(P,G):
+        t=(R/f).read_text(encoding='utf8'); h=c(re.search(r'(?s)<h1[^>]*>(.*?)</h1>',t)[1]); h3=c(re.search(r'(?s)<h3>(.*?)</h3>',g)[1])
+        if not h.startswith(h3): e.append(f'{f} este numită „{h3}”, iar titlul ei este „{h}”')
+        for h_,cod,rest in re.findall(r'(?s)<li><a href="([^"]+)"><span class="tl-code">(.*?)</span>\s*<span>(.*?)</span></a>',g):
+            if h_.split('#')[0]!=f: e.append(f'{f}: rândul „{c(rest)}” duce la {h_}')
+            if '#' in h_ and f'id="{h_.split("#")[1]}"' not in t: e.append(f'{h_} nu există')
+            x=re.search(r'\(Fig\. ([\d–, și]+)\)$',c(rest)); s=set()
+            for a,b in re.findall(r'(\d+)(?:–(\d+))?',x[1] if x else ''): s|=set(range(int(a),int(b or a)+1))
+            for k in c(cod).split(', '): vaz.setdefault(k,set()).update(s)
+            if s and s!=set().union(*(FIG.get(k,set()) for k in c(cod).split(', '))): e.append(f'capitolul {c(cod)}: figurile indicate sunt {sorted(s)}')
+    e+=[f'capitolul sau anexa {k} lipsește din cuprins' for k in CAP if k not in vaz]+[f'capitolul {k}: figurile {sorted(x)} nu sunt indicate' for k,x in FIG.items() if k in vaz and not x<=vaz[k]]
+    return e
 @test('Linkurile de la sfârșitul paginilor urmează ordinea meniului')
 def _():
     c=lambda s:re.sub(r'\s+',' ',re.sub(r'<[^>]+>|&nbsp;',' ',s)).strip(); P={p.name:p.read_text(encoding='utf8') for p in R.glob('*.html')}; e=[]
@@ -464,7 +486,9 @@ def _():
     TI={u:c for c,u in re.findall(r"'(\d+)':'([\w.]+#[\w-]+)'",(R/'scripturi/genereaza_site.py').read_text(encoding='utf8'))}
     for f in ('index.html','pilon1.html','pilon2.html','pilon3.html'):
         for u,x in re.findall(r'href="([\w.]*#[\w-]+)"><span class="(?:tl-code|jp-num)">.*?\(Fig\. ([^)]+)\)',S[f]):
-            c=TI.get(u if u[0]!='#' else f+u); N=re.findall(r'\d+',x); n+=1; e+=[f'{f}: {u}, capitolul {c}: Fig. {x}'] if LOC.get(N[0])!=c or any(k not in LOC for k in N) else []
+            c=TI.get(u if u[0]!='#' else f+u); N=re.findall(r'\d+',x); n+=1
+            if u=='anexe.html#anexele-a-e': c=LOC.get(N[0]) if [LOC.get(k,'')[:1] for k in N]==['A','E'] else None   # un singur rând pentru cele două anexe
+            e+=[f'{f}: {u}, capitolul {c}: Fig. {x}'] if LOC.get(N[0])!=c or any(k not in LOC for k in N) else []
     # planșele se răsfoiesc în ordinea numerelor
     for f,x in (('assets/site.js',re.findall(r'cap:"Figura (\d+)',S['assets/site.js'])),('index.html, planșe',re.findall(r'class="car-leg">.*?<strong>Figura (\d+)',S['index.html'])),('index.html, miniaturi',re.findall(r'class="car-mini" aria-label="Figura (\d+)',S['index.html'])),('README.md',re.findall(r'(?m)^!\[Figura (\d+)',S['README.md'])[:2])):
         if x!=sorted(x,key=int): e.append(f'{f}: ordinea planșelor este {x}')

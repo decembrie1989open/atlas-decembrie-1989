@@ -262,7 +262,8 @@ def genereaza():
     """Întoarce paginile noi și problemele: trimiteri fără adresă, adrese inexistente, blocuri absente de pe site."""
     B=blocuri(legaturi.LP.read_text(encoding='utf8'))+blocuri(legaturi.ERATA.read_text(encoding='utf8'),'ER'); V={p:(R/p).read_text(encoding='utf8') for p in (*PAGINI,'assets/site.js')}
     for p,s in V.items(): TINTE.update({f'{x[0].upper()}.{x[1:]}':f'{p}#{d}-{x}' for d,x in re.findall(r'<details[^>]* id="(metoda|dosar)-([ae]\d+)"',s)})
-    e=randare(B); N={p:pagina(B,p,navigare.aplica(p,s) if p.endswith('.html') else s) for p,s in V.items()}; ID={p:set(re.findall(r'\bid="([^"]+)"',s)) for p,s in N.items()}
+    nav=lambda p,s:navigare.aplica(p,navigare.pune_cuprinsul(s,legaturi.LP.read_text(encoding='utf8')) if p=='index.html' else s) if p.endswith('.html') else s
+    e=randare(B); N={p:pagina(B,p,nav(p,s)) for p,s in V.items()}; ID={p:set(re.findall(r'\bid="([^"]+)"',s)) for p,s in N.items()}
     for p,s in N.items():
         for h in set(re.findall(r'href="((?:[\w-]+\.html)?#[^"]+)"',s)):
             q,_,a=h.partition('#')

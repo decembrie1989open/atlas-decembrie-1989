@@ -1062,6 +1062,7 @@ footer a:hover { color: #FAF9F6; text-decoration: underline; }
   font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 600;
   color: var(--oxford); flex-shrink: 0; min-width: 34px;
 }
+.toc-list .tl-fig { white-space: nowrap; }
 .toc-group-cta {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: 12.6px; font-weight: 600; color: var(--oxford);

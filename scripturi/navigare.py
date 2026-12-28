@@ -23,3 +23,53 @@ def aplica(f,t):
     t,n=re.subn(r'(?s)<nav class="pager-band".*?</nav>',lambda _:pager(f),t)
     if n!=1: raise ValueError(f'{f}: linkurile de la sfârșit apar de {n} ori')
     return t
+
+# ---------- cuprinsul de pe prima pagină ----------
+# pagina: (clasa culorii, eticheta, descrierea, [(capitol sau semn, ancora, textul; None = titlul din lucrare)])
+CUPRINS={
+ 'metodologie.html':('ox','Metoda · Capitolele 2–6','Statistica, comparația textelor, modelul de limbaj drept codificator și erorile lor măsurate.',[(2,'literatura-metodei',None),(3,'corpus',None),(4,'procedee',None),(5,'codificare',None),(6,'reproducere',None),('–','explorer','Tabel interactiv: 42 de unități teritoriale')]),
+ 'ghid.html':('ox','Ghidul · Capitolul 19','Cum pot fi folosite procedeele de istorici, juriști și jurnaliști; un caz urmat pas cu pas.',[(19,'ghid',None)]),
+ 'pilon1.html':('','Aplicația · Capitolele 8–10','Garnizoanele majore, condițiile locale, comunicațiile și alarmele.',[(8,'hip-018',None),(9,'hip-019',None),(10,'hip-017',None)]),
+ 'bucuresti.html':('','Aplicația · Capitolul 11','Studiu de caz pentru Ipotezele II și III.',[(11,'focare',None),(11,'tvr','Televiziunea: distribuția în timp a răniților'),(11,'dispozitiv','Dispozitivul militar, pe obiective (tabel interactiv)')]),
+ 'pilon2.html':('p2','Aplicația · Capitolele 12–15','Textul comun, mențiunile nominale, termenul „terorist” și bilanțurile.',[(12,'hip-027',None),(13,'hip-022',None),(14,'hip-003',None),(15,'hip-011',None)]),
+ 'pilon3.html':('p3','Aplicația · Capitolele 16–18','Intervenția sovietică, primele focuri și muniția.',[(16,'hip-012',None),(17,'hip-028',None),(18,'hip-029',None)]),
+ 'concluzii.html':('','Capitolele 1, 7 și 20','Întrebările studiului, explicațiile propuse de alți autori și ceea ce s-a putut verifica.',[(1,'intrebarea',None),(7,'literatura',None),(20,'concluzii',None)]),
+ 'actori.html':('ox','Actorii','Funcțiile, afilierile atribuite și conflictele, la patru momente din decembrie 1989.',[('–','','Arborele interactiv și biografiile')]),
+ 'anexe.html':('ox','Anexele A–E','Regulile și testele, dosarul documentar, sursele și corecturile.',[('A, E','anexele-a-e','Regulile și testele; dosarul documentar'),('B','anexa-b','Abrevieri și notații'),('C','anexa-c','Lista celor 43 de surse'),('D','anexa-d','Erată')])}
+def figuri(lucrare):
+    """{capitolul sau anexa: „Fig. 3–5”}, după locul legendelor din lucrare"""
+    import re
+    c=None; F={}
+    for l in lucrare.split('\n'):
+        if m:=re.match(r'## (?:(\d+)\.|Anexa ([A-E])\b)',l): c=m[1] or m[2]
+        elif m:=re.match(r'!\[Figura (\d+) ',l): F.setdefault(c,[]).append(int(m[1]))
+    for k,x in F.items():
+        if x!=list(range(x[0],x[-1]+1)): raise ValueError(f'capitolul {k}: figurile {x} nu sunt consecutive')
+    return {k:f'Fig. {x[0]}' if len(x)==1 else f'Fig. {x[0]} și {x[1]}' if len(x)==2 else f'Fig. {x[0]}–{x[-1]}' for k,x in F.items()}
+def cuprins(lucrare):
+    """Un grup pentru fiecare pagină, în ordinea meniului; titlurile capitolelor sunt completate apoi din lucrare."""
+    F=figuri(lucrare); o=[]
+    if [p[0] for p in PAGINI[1:]]!=list(CUPRINS): raise ValueError('cuprinsul nu urmează ordinea paginilor')
+    for f,titlu,_ in PAGINI[1:]:
+        cl,et,desc,L=CUPRINS[f]; r=[]; pus=set()
+        for c,a,text in L:
+            fig=', '.join(F[k] for k in str(c).split(', ') if k in F and k not in pus).replace(', Fig.',' și'); pus|=set(str(c).split(', '))
+            cod=f'<!-- lucrare: {c} | numar --><!-- /lucrare -->' if isinstance(c,int) else c
+            r.append(f'          <li><a href="{f}{"#"+a if a else ""}"><span class="tl-code">{cod}</span><span>{text or f"<!-- lucrare: {c} | titlu-intreg --><!-- /lucrare -->"}{f' <span class="tl-fig">({fig})</span>' if fig else ""}</span></a></li>\n')
+        o.append(f'''    <div class="toc-group{' '+cl if cl else ''}">
+      <div>
+        <div class="toc-group-kicker">{et}</div>
+        <h3>{titlu}</h3>
+        <p class="toc-desc">{desc}</p>
+        <ul class="toc-list">
+{''.join(r)}        </ul>
+      </div>
+      <a class="toc-group-cta" href="{f}">Deschide pagina &#8594;</a>
+    </div>
+''')
+    return '  <div class="toc-grid">\n'+''.join(o)+'  </div>\n</section>'
+def pune_cuprinsul(t,lucrare):
+    import re
+    t,n=re.subn(r'(?s)  <div class="toc-grid">.*?</section>',lambda _:cuprins(lucrare),t)
+    if n!=1: raise ValueError(f'index.html: cuprinsul apare de {n} ori')
+    return t
