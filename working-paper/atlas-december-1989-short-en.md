@@ -229,7 +229,7 @@ The difference is significant (Fisher's exact test, *p* = 0.0001; 0.0003 after c
 **How it can mislead.**
 
 1. *Encounters without fire are missing from the documents.* A fight is recorded more easily than a meeting at which nothing happened. If the sources had omitted 16 encounters without fire in which verification was not possible, the association would no longer be significant. The rule written before the computation required at least 21. The condition is not met: the result may be, in part or entirely, an effect of recording.
-2. *The source explains the fire by the lack of verification.* Documents may mention the missing link mainly when shots were fired. Of a company sent to the Television building, the Senate Report says that its arrival, "not having been announced, provoked the return fire".[2]
+2. *The source explains the fire by the lack of verification.* Documents may mention the missing link mainly when shots were fired. Of a company sent to the Television building, the Senate Report says that its arrival, "not having been announced, led to the response".[2]
 3. *Episodes without a conclusion.* The 60 uncoded episodes ended in fire less often (16 of 60) than the others (21 of 42). In the most unfavourable distribution they reverse the association.
 4. *Origin of the texts.* The summaries were written by the one who had compiled the list and knew the outcome, and 24 of the 42 episodes come from Bucharest and Brașov.
 
