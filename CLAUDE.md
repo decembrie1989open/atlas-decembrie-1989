@@ -48,6 +48,7 @@ Regulile stabile ale studiului, pentru oricine lucrează la el, om sau model de 
 |---|---|
 | O cifră sau o codificare | datele, textul, Anexa A, fișa `HIP`, figurile, site-ul, Anexa D |
 | Un verdict | capitolul 1, capitolul ipotezei, fișa `HIP`, README, site-ul |
+| Orice conținut al lucrării care apare și în engleză | versiunea engleză (`working-paper/atlas-december-1989-short-en.md`, pagina `en/` și PDF-ul), cel târziu în aceeași versiune. Lucrarea în română este originalul: engleza o urmează și nu conține nimic în plus |
 | Un procedeu nou | capitolele 3–6 și `metodologie.html`, exemplul de calcul, secțiunea privind inteligența artificială |
 | Un set nou de fișe despre persoane | protocolul, evaluarea impactului, nota de informare; hotărârea autorului înaintea oricărei transmiteri |
 | O afirmație greșită | Anexa D și un rând în `teste/afirmatii_retrase.csv` |
