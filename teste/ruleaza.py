@@ -170,6 +170,22 @@ def _():
             elif v.startswith('număr întreg'): e+=[f'{f}, {c}: „{y}” nu este număr întreg' for y in sorted(x-{''}) if not re.fullmatch(r'-?\d+',y)]
             elif not v.startswith('text'): e.append(f'{f}, {c}: felul valorilor nu este indicat')
     return e
+@test('Capitolul 3 numește fiecare set de date, cu numărul de rânduri')
+def _():
+    s=re.search(r'(?s)### Toate seturile de date\n(.*?)\n### ',CORP); e=[]; V={}
+    if not s: return ['lipsește secțiunea']
+    for l in re.findall(r'(?m)^\| \*\*.*$',s[1]):
+        c=[x.strip() for x in l.strip('|').split('|')]; f=re.findall(r'`([^`]+)`',c[1]); n=[int(x.replace('.','')) for x in c[2].split(';')]
+        if len(f)!=len(n): e.append(f'{c[0]}: {len(f)} fișiere, {len(n)} numere')
+        V.update(zip(f,n))
+    F={str(p.relative_to(R/'date')):p for p in (R/'date').rglob('*.csv')}|{f'texte_mascate/{p.name}':p for p in (R/'texte_mascate').glob('*.csv')}
+    e+=[f'{f}: nu este numit în capitolul 3' for f in sorted(set(F)-set(V))]+[f'{f}: este numit, dar nu există' for f in sorted(set(V)-set(F))]
+    for f in sorted(set(F)&set(V)):
+        with open(F[f],encoding='utf8') as h: n=sum(1 for _ in csv.reader(h))-1
+        if n!=V[f]: e.append(f'{f}: {n} rânduri, capitolul 3 indică {V[f]}')
+    for t,u in ((s[1],'capitolul 3'),(CORP+ERATA,'Anexa D')):
+        if f'{len(F)} de tabele' not in t: e.append(f'{u} nu indică {len(F)} de tabele')
+    return e
 @test('Figurile, linkurile interne și ancorele există')
 def _():
     d=(R/LP).parent; e=[f'figura {x} lipsește' for x in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',CORP) if not (d/x).exists()]; I=set(re.findall(r'!\[Figura ([MGC]?\d+[A-Z]?)',CORP))

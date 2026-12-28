@@ -212,6 +212,32 @@ Fișierul `date/dataset_42_judete_1989.csv` cuprinde, pentru fiecare județ, efe
 
 Cifrele din 2022, 857 de morți și 2.382 de răniți, nu au fost introduse în set, deoarece volumul public nu le repartizează pe județe, iar intervalul lor este altul: 22 decembrie, ora 16:00 – 30 decembrie (`OFF-2022, p. 123`). Cum bilanțul primei faze se oprește la ora 12:06 (p. 250), cele aproape patru ore intermediare, în care se situează o parte dintre victimele de la Sibiu (p. 66), nu aparțin formal niciunuia dintre cele două totaluri.
 
+### Toate seturile de date
+
+Setul județean este numai unul dintre cele adunate sau create pentru acest studiu. Repository-ul cuprinde 29 de tabele, prezentate mai jos după conținut. Coloana *Originea* arată ce fel de verificare permite fiecare. O cifră *preluată* poate fi confruntată cu documentul, iar una *calculată* poate fi obținută din nou cu scriptul. Una *codificată* este o încadrare după o regulă scrisă, deci o judecată care poate fi contestată. *Codificat separat* înseamnă că încadrarea a fost făcută de instanțe ale unui model de limbaj care nu primiseră ipoteza și bilanțul (capitolul 5).
+
+| Setul | Fișierele | Rânduri | Originea | Folosit la |
+|---|---|---:|---|---|
+| **Județele** | `dataset_42_judete_1989.csv` | 42 | Preluat; trei caracteristici, codificate de un singur codificator | Ipotezele I și II |
+| **Populația urbană în 1992** | `populatie_urbana_1992.csv` | 42 | Preluat | Ipoteza II |
+| **Dispozitivul militar din București și Ilfov** | `dataset_bucuresti_dispozitiv_1989.csv` | 31 | Preluat; gruparea pe zone aparține autorului | București |
+| **Textele mascate** | `texte_mascate/pachete.csv`; `texte_mascate/fragmente.csv` | 18; 229 | Extras din surse și mascat | Ipoteza I; experimentele E1–E4 |
+| **Condițiile din orașe și bilanțurile lor** | `teste_v4/t1_coduri.csv`; `teste_v4/t1_bilant.csv` | 54; 18 | Codificat separat; bilanțurile, preluate | Ipoteza I |
+| **Întâlnirile dintre forțe proprii** | `teste_v4/t2_episoade.csv` | 102 | Codificat separat; deznodământul, notat de cel care a pregătit textele | Ipoteza III |
+| **Decesele din ordonanța din 2015** | `decese_ordonanta_2015_agregat.csv`; `teste_v4/t3_coduri.csv`; `teste_v4/t3b_diferente.csv` | 19; 72; 19 | Codificat de un singur codificator; un eșantion, codificat și separat | București |
+| **Decesele de la Timișoara** | `decese_timisoara_post22.csv` | 22 | Codificat de un singur codificator | Ipoteza X |
+| **Pasajele comune, clasificate** | `clasificare_pasaje_senat_rechizitoriu.csv`; `clasificare_pasaje_senat_rechizitoriu_2019_integral.csv`; `clasificare_pasaje_senat_rechizitoriu_2022.csv` | 91; 178; 109 | Pozițiile, calculate; categoria, codificată de un singur codificator | Ipoteza VII |
+| **Pozițiile pasajelor comune** | `pozitii_text_comun.csv`; `pozitii_text_comun_2019_integral.csv`; `pozitii_text_comun_sinteza1992.csv` | 602; 1.338; 65 | Calculat | Ipoteza VII |
+| **Mențiunile actorilor-cheie** | `mentiuni_actori_rapoarte.csv` | 26 | Calculat; trei coloane, completate de autor | Ipoteza VIII |
+| **Totalurile de victime citite** | `totaluri_citite.csv` | 21 | Semnalat de program, încadrat la lectură | Ipoteza V |
+| **Răspunsurile modelelor de limbaj** | `experimente_v4/e1.csv`; `experimente_v4/e1_bilant.csv`; `experimente_v4/e2.csv`; `experimente_v4/strat.csv`; `experimente_v4/fragmente_agregat.csv` | 868; 72; 4.066; 229; 54 | Răspunsuri primite; ultimul tabel, calculat | Experimentele E1–E4 |
+| **Controalele rezultatelor** | `controale_text.csv`; `controale_statistice.csv`; `controale_documentare.csv` | 34; 74; 43 | Calculat | Capitolele 9–18 |
+| **Textele între ghilimele care nu sunt citate** | `citate_exceptii.csv` | 32 | Declarat de autor | Verificarea citatelor |
+
+*Fișierele se află în directorul `date/`, cu excepția celor din `texte_mascate/`. Numerele sunt în ordinea fișierelor.*
+
+Numărul rândurilor nu este numărul cazurilor. Cele 4.066 de răspunsuri din `e2.csv` privesc aceleași 229 de fragmente, iar cele 19 rânduri ale ordonanței din 2015 sunt totaluri care însumează 620 de decese. Descrierile individuale ale acestor decese nu sunt publicate, pentru protecția persoanelor, și nici lista numelor înlocuite la mascare. Fișierul `date/DICTIONAR.md` explică fiecare coloană și fiecare cod, iar `date/ATRIBUIRE_SI_SURSE.md` indică proveniența datelor. Tabelul relațiilor dintre actori, din care este generată pagina *Actori* a site-ului, nu este publicat ca fișier și nu intră în niciun calcul.
+
 ### Obiectul și limitele auditului automat
 
 Auditul verifică dacă fiecare citat există în sursa indicată. El a fost introdus deoarece versiunile anterioare conțineau formulări între ghilimele care nu se aflau în documente (Anexa D).
@@ -2696,4 +2722,5 @@ Primul tabel cuprinde corecturile introduse în v3.2. Al doilea cuprinde erorile
 | Capitolul 18: Ipoteza X. Consumul de muniție și focul necontrolat | Ipoteza X. Un raport și limitele lui: consumul de muniție și focul necontrolat; contraprobele sunt prezentate în Anexa A.11 |
 | Capitolul 7: argumentele celor patru explicații, în text | Rezumate după documentul care le-ar deosebi; prezentate integral în Anexa A.17 |
 | Capitolul 17: Ipoteza IX. Cronologia primelor focuri | Ipoteza IX. Un test retras: cronologia primelor focuri; contextul debuturilor este prezentat în Anexa A.10 |
+| Capitolul 3: dintre tabelele cu date este descris numai cel pe județe; celelalte apar numai în dicționar | Secțiune nouă, cu toate cele 29 de tabele, originea și folosirea lor |
 | Capitolul 1: studiul urmărea o explicație a diferențelor dintre bilanțurile unor orașe comparabile | Studiul verifică dacă datele și documentele permit această comparație și ce se poate deduce din ea |
