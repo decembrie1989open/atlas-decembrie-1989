@@ -407,6 +407,7 @@ Calculul privind ordinea orașelor (capitolul 12) pornește de la numărul ordin
 |---|---|---|
 | `analyze_macro_hypotheses.py` | Citește setul de date județean și populația urbană; calculează mediile, rangurile, corelațiile, valorile `p`, corecția Holm și variantele de codificare | Ipoteza II și testele din capitolele 1, 8 și 9 |
 | `analyze_pillar2_pillar3.py` | Compară textele, reface adunările din documentele oficiale, numără cuvintele și mențiunile actorilor, ordonează orele debutului și raportează muniția la numărul morților | Ipotezele III–X și Anexa A |
+| `controale_text.py` | Repetă compararea textelor, numărarea mențiunilor și căutarea unui termen cu alte praguri, alte liste și alte forme (`date/protocol_controale_text.md`) | Ipotezele VI–VIII |
 | `exemple_metodologie.py` | Calculează exemplele din această secțiune | Capitolul 4 |
 | `teste_v4.py` | Calculează acordul între codificatori, corelația de rang pentru orașe și testul exact Fisher, după protocolul prealabil | Ipotezele I și III; Anexa A.5 |
 | `extrage_fragmente.py` | Extrage fragmentele experimentelor din textele mascate și compară textele mascate cu sursele | Capitolul 5 |
