@@ -119,3 +119,11 @@ Rapoartele se refac cu [analyze_pillar2_pillar3.py](../scripturi/analyze_pillar2
 Condiția de infirmare a fost reformulată: dovada unor atacatori nu ar infirma ipoteza, care privește conducerea focului, ci ar modifica aprecierea asupra forței adverse.
 
 Codificarea celor `22` de decese de la Timișoara de după 22 decembrie nu identifică niciun atac dovedit al unor forțe organizate; în nouă cazuri, autorul focului rămâne necunoscut (`date/decese_timisoara_post22.csv`).
+
+## Controale adăugate în v4.3
+
+- **Raportul național** depinde puțin de bilanț (sub `1%` între cele trei totaluri din rechizitorii) și mai mult de interval: `2,1` milioane de cartușe pe zi, la 6 zile, sau `1,4` milioane, la 9 zile.
+- **Ce nu se vede în raport:** `126.000` de cartușe trase de atacatori ar schimba consumul cu `1%`.
+- **Lipsa oricărui caz probat:** la o șansă de `50%` ca un atacator aflat printre suspecți să fie dovedit, ar fi putut rămâne nedescoperiți cel mult `4`; la `10%`, `28`; la `1%`, `298`.
+- **Timișoara:** focul armatei explică între `45,5%` și `86,4%` dintre cele `22` de decese; eventualii atacatori, cel mult `40,9%`.
+- Regula: `date/protocol_controale_documentare.md`; valorile: `date/controale_documentare.csv`.

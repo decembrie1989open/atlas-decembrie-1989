@@ -240,6 +240,18 @@ Rânduri: 4066. Un rând este codul dat unui fragment însoțit de o anumită in
 
 Un *pasaj comun* este o succesiune de cel puțin 12 cuvinte identice în două documente. În toate fișierele de mai jos, categoriile arată ce fel de text este pasajul.
 
+### `controale_documentare.csv`
+Rânduri: 43. Un rând este o valoare a unui control descris în `protocol_controale_documentare.md` (Ipotezele IV și X). Date calculate. Coloanele care nu privesc un control sunt goale.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `control` | controlul din protocol | `D1` = căutarea în stenograma de la Malta; `D2` = trecerile de frontieră; `D3` = lipsa cazurilor probate; `D4a` = termenii raportului dintre cartușe și morți; `D4b` = cartușele care nu se văd în raport; `D4c` = decesele de la Timișoara |
+| `varianta` | ce s-a numărat sau ce s-a presupus | text |
+| `valoare` | rezultatul; la D4c, numărul deceselor cu această cauză atestată | text: număr cu virgulă |
+| `minim` | la D4c, ponderea minimă, în procente | text: număr cu virgulă; gol |
+| `maxim` | la D4c, ponderea maximă, în procente | text: număr cu virgulă; gol |
+| `din` | totalul la care se raportează: intrări sau ieșiri (D2), decese (D4c) | număr întreg; gol |
+
 ### `controale_statistice.csv`
 Rânduri: 74. Un rând este o variantă a unui control descris în `protocol_controale_statistice.md` (Ipotezele I, III, V, IX și București). Date calculate. Coloanele care nu privesc un control sunt goale.
 
@@ -377,7 +389,7 @@ Rânduri: 26. Un rând este o persoană cu funcție publică. Mențiunile sunt n
 ## Controlul citatelor
 
 ### `citate_exceptii.csv`
-Rânduri: 33. Un rând este un text dintre ghilimele care nu poate fi căutat ca atare în surse. Lista este folosită de `scripturi/audit_citate.py`.
+Rânduri: 32. Un rând este un text dintre ghilimele care nu poate fi căutat ca atare în surse. Lista este folosită de `scripturi/audit_citate.py`.
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|

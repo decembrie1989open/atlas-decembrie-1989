@@ -74,3 +74,9 @@ Lipsa dovezilor pentru o înțelegere la Malta este cunoscută în literatura de
 ## 6. Documente care ar lămuri chestiunea
 
 Consemnările americane ale întâlnirilor din `2–3 decembrie 1989` și materialele pregătitoare ale Consiliului Național de Securitate.
+
+## Controale adăugate în v4.3
+
+- **Căutarea extinsă** în stenograma de la Malta (circa `14.150` de cuvinte), care admite greșeli de transcriere, nu găsește altă mențiune a României decât cea cunoscută.
+- **Termenul de comparație:** Polonia și Republica Democrată Germană apar de câte `2` ori, Cehoslovacia o dată, Ungaria și Bulgaria niciodată; Cuba apare de `18` ori. Mediana celor cinci state aliate este `1`, cât România, astfel încât tăcerea despre România arată puțin.
+- Regula: `date/protocol_controale_documentare.md`; valorile: `date/controale_documentare.csv`.

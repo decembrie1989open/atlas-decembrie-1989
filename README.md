@@ -4,7 +4,7 @@
 
 **Working Paper v4.3 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
-- **Lucrarea (PDF, 122 pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
+- **Lucrarea (PDF, 124 pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
 - **Site interactiv:** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)
 - **DOI (toate versiunile):** [10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)
 - **Contact:** `decembrie1989.open@gmail.com`
@@ -17,7 +17,7 @@ Studiul arată ce se poate stabili prin calcul despre un eveniment cunoscut mai 
 
 Rechizitoriul din 2019, sursa bilanțului pe județe, și cel din 29 iulie 2022, versiunea de referință a acuzării, sunt acte pe care nicio instanță nu le-a confirmat pe fond; cauza a fost restituită definitiv la parchet la 20 septembrie 2024. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.
 
-v4.3 completează v4.2, fără modificarea datelor, a testelor și a tăriei verdictelor. Verdictele sunt reformulate astfel încât să privească documentele și datele, nu evenimentele, iar capitolele 8–15 și 17 sunt rescrise în jurul procedeului pe care îl demonstrează. Pentru capitolele 9–15 și 17 sunt adăugate controale care arată cât depind rezultatele de alegerile autorului și de tăcerile surselor. Constatările CEDO despre anchete, prezentate până acum ca Ipoteza V.b, devin context. Sunt publicate fragmentele mascate folosite în experimentele E1–E4. Ordinea lucrării rămâne cea din v4.0: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corecturile, istoricul versiunilor și corespondența capitolelor se află în Anexa D. Anexa D enumeră cele 179 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8, două în v3.8.1, 25 în v4.0, 3 în v4.1, două în v4.2 și două în v4.3.
+v4.3 completează v4.2, fără modificarea datelor, a testelor și a tăriei verdictelor. Verdictele sunt reformulate astfel încât să privească documentele și datele, nu evenimentele, iar capitolele 7–18 sunt rescrise în jurul procedeului pe care îl demonstrează. Pentru capitolele 9–18 sunt adăugate controale care arată cât depind rezultatele de alegerile autorului și de tăcerile surselor. Constatările CEDO despre anchete, prezentate până acum ca Ipoteza V.b, devin context. Sunt publicate fragmentele mascate folosite în experimentele E1–E4. Ordinea lucrării rămâne cea din v4.0: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corecturile, istoricul versiunilor și corespondența capitolelor se află în Anexa D. Anexa D enumeră cele 179 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8, două în v3.8.1, 25 în v4.0, 3 în v4.1, două în v4.2 și două în v4.3.
 
 ## Corpusul
 
@@ -27,7 +27,7 @@ v4.3 completează v4.2, fără modificarea datelor, a testelor și a tăriei ver
 | Surse externe, indicate prin link | 10 | 686.526 |
 | **Total analizat** | **43** | **1.400.902** |
 
-Fondul SRI 11408, declasificat la 22 decembrie 2022, reprezintă 22,1% dintre cuvinte; restul de 77,9% provine din alte surse. Fișele din `ipoteze/` conțin 194 de ancore către surse, iar lucrarea și site-ul, 612 texte între ghilimele, dintre care 478 sunt citate din surse; restul sunt titluri, termeni și formulări proprii, enumerate în [`date/citate_exceptii.csv`](date/citate_exceptii.csv). Ancorele și citatele sunt verificate automat. Verificarea stabilește numai că textul citat există în sursă, la locul indicat; interpretarea și contextul omis rămân în afara ei. Raportul Senatului este folosit după o republicare online neoficială (Ziariști Online), necolaționată cu originalul; proveniența fiecărui text este descrisă în [`texte/README.md`](texte/README.md).
+Fondul SRI 11408, declasificat la 22 decembrie 2022, reprezintă 22,1% dintre cuvinte; restul de 77,9% provine din alte surse. Fișele din `ipoteze/` conțin 194 de ancore către surse, iar lucrarea și site-ul, 626 de texte între ghilimele, dintre care 492 sunt citate din surse; restul sunt titluri, termeni și formulări proprii, enumerate în [`date/citate_exceptii.csv`](date/citate_exceptii.csv). Ancorele și citatele sunt verificate automat. Verificarea stabilește numai că textul citat există în sursă, la locul indicat; interpretarea și contextul omis rămân în afara ei. Raportul Senatului este folosit după o republicare online neoficială (Ziariști Online), necolaționată cu originalul; proveniența fiecărui text este descrisă în [`texte/README.md`](texte/README.md).
 
 Sursele complementare oficiale (volumul I integral al rechizitoriului din 2019, ordonanțele din 2010 și 2015, sinteza Parchetelor Militare din 1992, încheierea Înaltei Curți din 2024, stenograma refăcută a teleconferinței din 20 decembrie, tabelul de frontieră din 1991, recensământul din 1992, documente militare din 1990–1991, fragmente din *Sinteza Parchetelor Militare* și scanări din dosarul penal) și cele neoficiale (în primul rând cartea lui Romeo Bălan despre victimele de la Timișoara) sunt citate prin link. Ele nu fac parte din corpus și nu intră în numărul de cuvinte sau în testele principale. Volumul I integral al rechizitoriului din 2019 servește măsurătorilor Ipotezelor VII și VIII, sinteza din 1992, unei comparații textuale, iar recensământul, controlului suplimentar al Ipotezei II. Lista lor se află în [`date/ATRIBUIRE_SI_SURSE.md`](date/ATRIBUIRE_SI_SURSE.md).
 
@@ -100,9 +100,9 @@ Cele 480 de decese din București și Ilfov reprezintă 56,3% din totalul morți
 
 ## Aplicația. Explicații și evidențe oficiale
 
-### Ipoteza IV. Intervenția sovietică ([HIP-012](ipoteze/HIP-012-mitul-malta-panama-doctrina-brejnev.md), [HIP-010](ipoteze/HIP-010-interventia-sovietica-si-contradictia-t0.md), [HIP-005](ipoteze/HIP-005-anatomia-cifrelor-turisti-sovietici.md))
+### Ipoteza IV. Proba cerută și proba găsită: intervenția sovietică ([HIP-012](ipoteze/HIP-012-mitul-malta-panama-doctrina-brejnev.md), [HIP-010](ipoteze/HIP-010-interventia-sovietica-si-contradictia-t0.md), [HIP-005](ipoteze/HIP-005-anatomia-cifrelor-turisti-sovietici.md))
 
-Documentele consultate nu conțin o decizie prealabilă de intervenție sovietică. Ele documentează creșterea intrărilor de cetățeni sovietici, de la 30.879 în decembrie 1988 la 67.530 în decembrie 1989, și un demers exploratoriu pe linie militară, pornit de la București, a cărui inițiativă politică este contestată. Verdictul privește starea probelor: activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza corpusului.
+Documentele consultate nu conțin o decizie prealabilă de intervenție sovietică. Ele documentează creșterea intrărilor de cetățeni sovietici, de la 30.879 în decembrie 1988 la 67.530 în decembrie 1989, și un demers exploratoriu pe linie militară, pornit de la București, a cărui inițiativă politică este contestată. Verdictul privește starea probelor: activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza corpusului. În stenograma de la Malta, România apare o singură dată, dar tăcerea arată puțin: ceilalți aliați ai Uniunii Sovietice apar la fel de rar.
 
 ![Figura 5 — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005)](figuri/fig6_audit_pista_sovietica_v2.png)
 
@@ -138,7 +138,7 @@ Ponderea celor trei inculpați în mențiunile actorilor-cheie crește de la 12,
 
 ![Figura 10 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)](figuri/fig12_asincronie_intuneric_hip028.png)
 
-### Ipoteza X. Consumul de muniție și focul necontrolat ([HIP-029](ipoteze/HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md))
+### Ipoteza X. Un raport și limitele lui: consumul de muniție și focul necontrolat ([HIP-029](ipoteze/HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md))
 
 Rechizitoriul din 2022 atribuie forțelor MApN circa 12,6 milioane de cartușe trase între 22 și 30 decembrie, adică 14.702 raportat la fiecare dintre cele 857 de decese din același interval. La Otopeni, din registrul unui singur regiment rezultă 9.961 de cartușe la un deces. Cifra atestă un volum de foc foarte mare; lipsa de control rezultă din documentele care descriu modul de conducere a focului, între care registrul aceluiași regiment și ordinul Marelui Stat Major din 23 decembrie, redat de Raportul Senatului, privind „limitarea consumului exagerat de muniţie”. O forță adversă numeroasă este puțin plauzibilă, deoarece documentele nu confirmă morți, prizonieri și armament capturat în proporții corespunzătoare; consumul singur nu permite distincția dintre focul dezorganizat și riposta la o provocare limitată. În privința simulatoarelor de foc, a căror existență rechizitoriile o consideră nedovedită, Raportul Senatului reproduce două declarații contrare. Cele șase expertize cunoscute din 1990–1991 nu leagă niciun proiectil „atipic” de o victimă. *Opiniile separate* consemnează însă uciderea a doi necunoscuți într-un apartament din Piața Iancului, identificat ca loc din care se trăgea; relatarea rămâne neverificată.
 
@@ -146,7 +146,7 @@ Rechizitoriul din 2022 atribuie forțelor MApN circa 12,6 milioane de cartușe t
 
 ## Anexe
 
-- **Anexa A — Documentare suplimentară**, în ordinea ipotezelor (A.1–A.16): temeiul codificării C1–C4 și perechile de orașe, evoluția victimelor între cele două faze, rețelele de comunicații și fenomenele radar, localizarea deceselor din București, relatările despre ajutorul militar sovietic și traficul de frontieră, inventarul neconcordanțelor numerice, atestările termenului „terorist”, relațiile textuale, debutul focului în 14 orașe, expertizele criminalistice, producția de energie, parcursul dosarului principal, titularii funcțiilor centrale și explicația procedurală a mențiunilor din rechizitorii.
+- **Anexa A — Documentare suplimentară**, în ordinea ipotezelor (A.1–A.17): temeiul codificării C1–C4 și perechile de orașe, evoluția victimelor între cele două faze, rețelele de comunicații și fenomenele radar, localizarea deceselor din București, relatările despre ajutorul militar sovietic și traficul de frontieră, inventarul neconcordanțelor numerice, atestările termenului „terorist”, relațiile textuale, debutul focului în 14 orașe, expertizele criminalistice, producția de energie, parcursul dosarului principal, titularii funcțiilor centrale explicația procedurală a mențiunilor din rechizitorii și argumentele explicațiilor concurente.
 - **Anexa B — Abrevieri și notații**
 - **Anexa C — Lista celor 43 de surse**, sursele complementare și bibliografia
 - **Anexa D — Erată**: corecturile introduse în v3.2, v3.3, v3.4, v3.6, v3.7, v3.8, v3.8.1, v4.0, v4.1, v4.2 și v4.3

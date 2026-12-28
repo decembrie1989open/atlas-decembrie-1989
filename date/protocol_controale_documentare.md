@@ -38,4 +38,10 @@ O căutare fără rezultat valorează numai cât poate găsi.
 `python3 scripturi/controale_documentare.py --proba` verifică funcțiile pe texte și cifre inventate, înaintea rulării pe datele reale.
 
 ## Abateri
-Niciuna până la data scrierii.
+Niciuna.
+
+## Rezultatul
+- **D1.** Căutarea este valabilă: găsește trei dintre cele cinci state aliate. România apare o dată, iar mediana celorlalte cinci este 1, deci condiția nu este îndeplinită și absența arată puțin. Căutarea extinsă nu a găsit nicio altă formă a numelui.
+- **D2.** Pentru 25.000 de persoane rămase, cel puțin 28.853 dintre ieșiri ar trebui să aparțină altor persoane; pentru 40.000, 43.853.
+- **D3.** Numărul maxim de atacatori nedovediți printre suspecți este 4, 13, 28, 58 și 298, la șanse de 50%, 20%, 10%, 5% și 1%. O afirmație despre inexistența lor nu este permisă.
+- **D4.** La Timișoara, minimul pentru focul armatei este 45,5% din cele 22 de cazuri și 52,6% fără cele trei cu altă explicație; formularea „cele mai multe decese” nu este permisă.

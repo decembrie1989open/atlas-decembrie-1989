@@ -761,8 +761,8 @@ def make_fig5():
             "fiecare cu verdict și cu probele care ar infirma-o",
             "autorul alege întrebările și decide ce se păstrează",
         ], "Cine lucrează: autorul și modelele de limbaj"),
-        ("3", "Citatele", FOREST, "612 texte între ghilimele", [
-            "478 de citate din surse, căutate la locul indicat; 134 declarate separat",
+        ("3", "Citatele", FOREST, "626 de texte între ghilimele", [
+            "492 de citate din surse, căutate la locul indicat; 134 declarate separat",
             "194 de ancore în fișele ipotezelor",
             "se verifică existența citatului, nu interpretarea",
         ], "Cine lucrează: programul"),

@@ -1,0 +1,43 @@
+  D1 | cuvinte în stenogramă | valoare = 14152
+  D1 | România: mențiuni | valoare = 1
+  D1 | România: mențiuni în textul fără spații | valoare = 1
+  D1 | România: cuvinte apropiate | valoare = 0
+  D1 | Polonia: mențiuni | valoare = 2
+  D1 | Ungaria: mențiuni | valoare = 0
+  D1 | Republica Democrată Germană: mențiuni | valoare = 2
+  D1 | Cehoslovacia: mențiuni | valoare = 1
+  D1 | Bulgaria: mențiuni | valoare = 0
+  D1 | Nicaragua: mențiuni | valoare = 6
+  D1 | Cuba: mențiuni | valoare = 18
+  D1 | Panama: mențiuni | valoare = 3
+  D1 | Filipine: mențiuni | valoare = 4
+  D1 | Afganistan: mențiuni | valoare = 5
+  D1 | mediana celor cinci state aliate | valoare = 1,0000
+  D2 | 22–30 decembrie: ieșiri minus intrări | valoare = 1492 | din = 12589
+  D2 | decembrie: ieșiri minus intrări | valoare = 3853 | din = 69022
+  D2 | 10000 de persoane rămase: ieșiri ale altor persoane | valoare = 13853 | din = 72875
+  D2 | 10000 de persoane rămase: procent din intrări | valoare = 20,0704
+  D2 | 20000 de persoane rămase: ieșiri ale altor persoane | valoare = 23853 | din = 72875
+  D2 | 20000 de persoane rămase: procent din intrări | valoare = 34,5585
+  D2 | 25000 de persoane rămase: ieșiri ale altor persoane | valoare = 28853 | din = 72875
+  D2 | 25000 de persoane rămase: procent din intrări | valoare = 41,8026
+  D2 | 40000 de persoane rămase: ieșiri ale altor persoane | valoare = 43853 | din = 72875
+  D2 | 40000 de persoane rămase: procent din intrări | valoare = 63,5348
+  D3 | șansa de 50%: cel mult atâția atacatori nedovediți | valoare = 4
+  D3 | șansa de 20%: cel mult atâția atacatori nedovediți | valoare = 13
+  D3 | șansa de 10%: cel mult atâția atacatori nedovediți | valoare = 28
+  D3 | șansa de 5%: cel mult atâția atacatori nedovediți | valoare = 58
+  D3 | șansa de 1%: cel mult atâția atacatori nedovediți | valoare = 298
+  D3 | 10 de atacatori: șansa minimă, în procente | valoare = 25,8866
+  D3 | 50 de atacatori: șansa minimă, în procente | valoare = 5,8155
+  D3 | 100 de atacatori: șansa minimă, în procente | valoare = 2,9513
+  D4a | cartușe la un deces, 853 de morți | valoare = 14771,3951
+  D4a | cartușe la un deces, 857 de morți | valoare = 14702,4504
+  D4a | cartușe la un deces, 862 de morți | valoare = 14617,1694
+  D4a | cartușe pe zi, 6 zile | valoare = 2100000,0000
+  D4a | cartușe pe zi, 9 zile | valoare = 1400000,0000
+  D4b | cartușe care schimbă consumul cu 1% | valoare = 126000
+  D4c | focul armatei, toate cazurile | valoare = 10 | minim = 45,4545 | maxim = 86,3636 | din = 22
+  D4c | atacatori, toate cazurile | valoare = 0 | minim = 0,0000 | maxim = 40,9091 | din = 22
+  D4c | focul armatei, fără cele trei cazuri cu altă explicație | valoare = 10 | minim = 52,6316 | maxim = 100,0000 | din = 19
+  D4c | atacatori, fără cele trei cazuri cu altă explicație | valoare = 0 | minim = 0,0000 | maxim = 47,3684 | din = 19

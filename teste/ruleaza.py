@@ -19,7 +19,7 @@ def citeste(f):
     with open(R/f,encoding='utf8') as h: return list(csv.DictReader(h))
 def git(*a): return subprocess.run(['git','-C',str(R),*a],capture_output=True,text=True)
 def ruleaza(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s),*(['date/teste_v4'] if s=='teste_v4.py' else [])],cwd=R,capture_output=True,text=True)
-REZ=['teste_v4.py','extrage_fragmente.py','experimente_v4.py','analyze_macro_hypotheses.py','exemple_metodologie.py','controale_text.py','controale_statistice.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
+REZ=['teste_v4.py','extrage_fragmente.py','experimente_v4.py','analyze_macro_hypotheses.py','exemple_metodologie.py','controale_text.py','controale_statistice.py','controale_documentare.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
 CONTROL=[p.name for p in sorted((R/'scripturi').glob('*.py')) if "'--proba'" in p.read_text(encoding='utf8')]
 def proba(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s),'--proba'],cwd=R,capture_output=True,text=True)
 LENTE=['analyze_pillar2_pillar3.py','experimente_v4.py','analyze_macro_hypotheses.py']; ordine=lambda L:sorted(L,key=lambda s:LENTE.index(s) if s in LENTE else 9)

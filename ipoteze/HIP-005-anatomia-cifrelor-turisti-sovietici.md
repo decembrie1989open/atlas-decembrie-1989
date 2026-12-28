@@ -94,3 +94,8 @@ Un extras din situația Ministerului de Interne nr. 80755 din 1 aprilie 1991 ind
 Pentru întreaga lună, Siani-Davies indică, după Nicolaescu, `69.022` de intrări și `72.875` de ieșiri (sold `−3.853`), față de `30.879` și `32.672` în decembrie `1988` (sold `−1.793`). Totalul intrărilor depășește cifra Senatului cu `1.492`, exact soldul intervalului `22–30 decembrie`; probabil, ieșirile acestui interval au fost adunate în locul intrărilor. Deducția nu a fost confruntată cu tabelele originale.
 
 Teza contrară, că circa `25.000` de persoane ar fi rămas în țară, multe până în toamna anului `1990` (Lavinia Betea și Larry Watts, citați în *Adevărul*, 23 decembrie 2024), nu este confirmată de aceste cifre, dar nici exclusă: numărul celor aflați în țară la 1 decembrie rămâne necunoscut, iar comandantul trupelor de grăniceri declară că, după `22 decembrie`, punctele de trecere au funcționat „cu un minim de control” (`OFF-2019-I`, p. 428).
+
+## Controale adăugate în v4.3
+
+- **Ce ar presupune o estimare:** pentru ca `25.000` dintre cei intrați în decembrie 1989 să fi rămas în țară, cel puțin `28.853` dintre ieșirile lunii ar trebui să aparțină unor persoane intrate înainte de 1 decembrie sau neînregistrate la intrare, un număr egal cu `41,8%` din intrări. Pentru `40.000`, numărul este `43.853`. Calculul nu infirmă estimările; arată ce ar trebui să se găsească în tabelele de frontieră.
+- Regula: `date/protocol_controale_documentare.md`; valorile: `date/controale_documentare.csv`.
