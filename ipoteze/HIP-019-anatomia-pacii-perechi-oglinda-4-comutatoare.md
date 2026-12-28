@@ -139,3 +139,9 @@ Codificarea a fost făcută de autor, care cunoștea bilanțul. La Brăila, `C3`
 ## Completări în v4.0
 
 Recodificarea condițiilor `C1–C3` pentru cele 16 orașe din Raportul Senatului, fără comunicarea ipotezei și a bilanțului, dă o corelație negativă cu numărul morților (`ρ = −0,702`, `p = 0,0142`, 12 orașe). Mascarea a fost însă insuficientă: numai cu codurile celor care nu au recunoscut orașul, relația nu mai este vizibilă (`ρ = −0,213`, șase orașe). Verdictul rămâne exploratoriu (capitolul 9).
+
+## Controale adăugate în v4.3
+
+- **Codificatorii, separat:** corelațiile sunt `−0,768`, `−0,697` și `−0,530`; ultima nu este semnificativă (`p = 0,0757`).
+- **Ce putea vedea controlul recunoașterii:** cu șase orașe, o corelație este semnificativă numai de la `0,886` în sus. Dintre cele `924` de grupe de șase orașe, `20` au o corelație la fel de slabă ca orașele nerecunoscute (`−0,213`); cu toate codurile, aceleași orașe dau `−0,176`. Relația stă în orașele recunoscute, iar cauza nu poate fi stabilită.
+- Regula: `date/protocol_controale_statistice.md`; valorile: `date/controale_statistice.csv`.

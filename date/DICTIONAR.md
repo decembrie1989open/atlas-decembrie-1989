@@ -240,6 +240,33 @@ Rânduri: 4066. Un rând este codul dat unui fragment însoțit de o anumită in
 
 Un *pasaj comun* este o succesiune de cel puțin 12 cuvinte identice în două documente. În toate fișierele de mai jos, categoriile arată ce fel de text este pasajul.
 
+### `controale_statistice.csv`
+Rânduri: 74. Un rând este o variantă a unui control descris în `protocol_controale_statistice.md` (Ipotezele I, III, V, IX și București). Date calculate. Coloanele care nu privesc un control sunt goale.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `control` | controlul din protocol | `S1a` = codurile fiecărui codificator; `S1b` = cea mai mică corelație care ar fi semnificativă; `S1c` = grupele de șase orașe; `S2` = tabelul de bază; `S2a` = întâlnirile fără foc nemenționate; `S2b` = lipsa verificării menționată numai fiindcă s-a tras; `S2c` = episoadele fără concluzie; `S3` = decesele cu autor necunoscut; `S4` = totalurile recalculate; `S5a` = testul retras, cu alte alegeri; `S5b` = testul retras, cu orașe corelate |
+| `varianta` | ce s-a schimbat sau ce s-a numărat | text |
+| `n` | câte orașe, episoade sau decese intră în calcul | număr întreg; gol |
+| `valoare` | la S1, corelația; la S2c, sensul diferenței (1 = focul este mai frecvent fără verificare, −1 = invers); la S3, ponderea între decesele cu autor indicat; la S4, media potrivirilor întâmplătoare; la S5a, ponderea întunericului; la S5b, corelația dintre orașe | text: număr cu virgulă; gol |
+| `p` | valoarea `p` | text: număr cu virgulă; gol |
+| `minim` | cea mai mică valoare: corelația (S1c), ponderea în procente (S3) sau `p` (S5a) | text: număr cu virgulă; gol |
+| `maxim` | cea mai mare valoare, în același sens | text: număr cu virgulă; gol |
+| `numar` | câte cazuri, grupe, împărțiri sau totaluri îndeplinesc condiția | număr întreg; gol |
+| `din` | câte au fost examinate | număr întreg; gol |
+
+### `totaluri_citite.csv`
+Rânduri: 21. Un rând este un total semnalat de program și citit apoi în document (Ipoteza V, controlul S4). Totalurile exacte găsite de program nu apar aici.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `document` | codul documentului din corpus | text |
+| `linia` | linia din textul documentului | număr întreg |
+| `total` | totalul declarat | număr întreg |
+| `incadrare` | rezultatul lecturii | `neconcordanță` = componentele sunt prezentate drept complete, dar suma diferă; `exact la lectură` = suma este corectă, dar programul nu o vede; `listă parțială` = componentele nu acoperă totalul; `citire greșită` = numărul nu este un total |
+| `suma` | suma componentelor, când sunt enumerate toate | număr întreg; gol |
+| `observatie` | la ce se referă totalul | text |
+
 ### `controale_text.csv`
 Rânduri: 34. Un rând este o variantă a unui control descris în `protocol_controale_text.md` (Ipotezele VI–VIII). Date calculate. Coloanele care nu privesc un control sunt goale.
 

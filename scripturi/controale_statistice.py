@@ -20,9 +20,8 @@ TABEL = R / 'date/controale_statistice.csv'
 CITITE = R / 'date/totaluri_citite.csv'
 TV4 = str(R / 'date/teste_v4')
 CAMPURI = ('control', 'varianta', 'n', 'valoare', 'p', 'minim', 'maxim', 'numar', 'din')
-VICTIME = 'morti|mort|decedati|decese|ucisi|ucise|victime|raniti|ranite|retinuti|retinute|arestati|arestate|suspecti'
-TERMENI = VICTIME + '|persoane|militari|civili|cadre|ofiteri|subofiteri|maistri|soldati|elevi|studenti|salariati'
-ANUNT = r'\b(?:din|dintre) care\b|\b(?:din|dintre) acestia\b|\brespectiv\b|\bastfel\b'
+VICTIME = 'morti|mort|decedati|decedate|decedat|decese|ucisi|ucise|ucis|victime|raniti|ranite|retinuti|retinute|arestati|arestate|suspecti'
+ANUNT = r'\b(?:din|dintre) care\b|\b(?:din|dintre) acestia\b|\bdin total\b|\brespectiv\b|\bastfel\b'
 DOCUMENTE = [('Raportul Senatului', [f'OFF-1994-comisia-senatoriala-part{x}' for x in ('1', '2-media', '3-timisoara', '4-bucuresti', '5-cluj', '6-sibiu', '7-national', '8-extern')]),
              ('Opiniile separate', ['OFF-1994-comisia-senatoriala-opinii-separate']),
              ('Rechizitoriul din 2019, extras', ['OFF-2019-parchet-militar-rechizitoriu']),
@@ -125,42 +124,39 @@ INAINTE = re.compile(r'(?:\bu\.? ?m\.?|\bnr\.?|\bart\.?|\bp\.|\bpag\.?|\bora|\bo
 LUNI = r'\s*(?:ianuarie|februarie|martie|aprilie|mai|iunie|iulie|august|septembrie|octombrie|noiembrie|decembrie)\b'
 
 
-def persoane(t):
-    """Numerele de persoane: (poziția, cuvântul, valoarea, este victimă)."""
-    o = []
+def numere(t):
+    """Numerele întregi, fără ani, date, ore, unități, pagini și dosare: (poziția, cuvântul, valoarea)."""
+    o = []; w = 0; u = 0
     for m in NUMAR.finditer(t):
-        v = int(m.group(1).replace('.', ''))
+        w += len(t[u:m.start()].split()); u = m.start(); v = int(m.group(1).replace('.', ''))
         if (1900 <= v <= 2025 and '.' not in m.group(1)) or INAINTE.search(t[max(0, m.start() - 12):m.start()]) or re.match(LUNI, t[m.end():]): continue
-        u = re.match(rf'(?:\W+\w+){{0,3}}?\W+({TERMENI})\b', t[m.end():m.end() + 90])
-        if u and not re.search(r'\d', u.group(0)): o.append((m.start(), len(t[:m.start()].split()), v, bool(re.fullmatch(VICTIME, u.group(1)))))
+        o.append((m.start(), w, v))
     return o
 
 
-def suma(P, i, tinta, raza=80, maxim=8):
-    """Există două până la opt numere consecutive, înainte sau după al i-lea, la cel mult `raza` cuvinte, cu suma tinta?"""
-    for pas in (1, -1):
-        L = []; j = i + pas
-        while 0 <= j < len(P) and abs(P[j][1] - P[i][1]) <= raza: L.append(P[j][2]); j += pas
-        for a in range(len(L)):
-            s = 0
-            for b in range(a, min(len(L), a + maxim)):
-                s += L[b]
-                if b > a and s == tinta: return True
-                if s > tinta: break
-    return False
+def exact(L, tinta, maxim=8):
+    """Suma primelor două până la opt componente este egală cu ținta?"""
+    return any(sum(L[:k]) == tinta for k in range(2, min(len(L), maxim) + 1))
+
+
+def cuvinte(t, a, n):
+    """Capătul (poziția) celor n cuvinte care urmează după poziția a; n negativ: începutul celor dinainte."""
+    if n < 0: m = re.search(rf'(?:\S+\s+){{0,{-n}}}$', t[max(0, a - 200):a]); return a - len(m.group(0))
+    m = re.match(rf'\s*(?:\S+\s+){{0,{n}}}', t[a:a + 1200]); return a + len(m.group(0))
 
 
 def totaluri(t):
     """(exacte, potriviri întâmplătoare, de citit) într-un text fără diacritice."""
-    P = persoane(t); ex = []; citit = []; gres = 0
-    for i, (poz, _, v, vict) in enumerate(P):
-        if not vict or v < 20: continue
-        if suma(P, i, v): ex.append((poz, v))
-        else:
-            sf = re.search(r'\.(?=\s+[^\d\s])|\n\s*\n', t[poz:]); capat = poz + (sf.start() if sf else len(t))
-            a = re.search(ANUNT, t[poz:capat])
-            if a and sum(poz + a.start() < q[0] < capat for q in P) >= 2: citit.append((poz, v))
-        gres += sum(suma(P, i, v + d) for d in (-2, -1, 1, 2))
+    P = numere(t); ex = []; citit = []; gres = 0
+    for poz, _, v in P:
+        if v < 20: continue
+        dupa = poz + len(re.match(r'[\d.]*\d', t[poz:]).group(0))
+        if not re.search(rf'\b(?:{VICTIME})\b', t[cuvinte(t, poz, -8):poz] + ' | ' + t[dupa:cuvinte(t, dupa, 8)]): continue
+        a = re.search(ANUNT, t[dupa:cuvinte(t, dupa, 12)])
+        if not a: continue
+        b = dupa + a.end(); c = cuvinte(t, b, 60); L = [q[2] for q in P if b <= q[0] < c]
+        if len(L) < 2: continue
+        (ex if exact(L, v) else citit).append((poz, v)); gres += sum(exact(L, v + d) for d in (-2, -1, 1, 2))
     return ex, gres / 4, citit
 
 
@@ -181,7 +177,7 @@ def s4(arata=False):
                 if arata: print(f'\n## {d} | L{C[-1][1]} | {v}\n   ' + ' '.join(t[max(0, poz - 60):poz + 420].split()))
         k = [H.get(x) for x in C]
         o += [('S4', f'{nume}: totaluri exacte', None, None, None, None, None, ex), ('S4', f'{nume}: potriviri întâmplătoare, în medie', None, float(gr)),
-              ('S4', f'{nume}: citite', None, None, None, None, None, len(C))] + [('S4', f'{nume}: {i}', None, None, None, None, None, k.count(i), len(C)) for i in ('neconcordanță', 'listă parțială', 'citire greșită')]
+              ('S4', f'{nume}: citite', None, None, None, None, None, len(C))] + [('S4', f'{nume}: {i}', None, None, None, None, None, k.count(i), len(C)) for i in ('neconcordanță', 'exact la lectură', 'listă parțială', 'citire greșită')]
         if None in k and not arata: print('  [!] totaluri necitite:', [x for x, y in zip(C, k) if y is None][:5])
     return o
 
@@ -219,9 +215,10 @@ def proba():
     assert s2((0, 10, 10, 0, 0, 0))[0][4] < 0.001 and pana_la(lambda k: (0, 10, 10, k))[0] > 10
     assert pana_la(lambda k: (5, 5, 5, 5 + k))[0] == 0 and sens(1, 9, 9, 1) == 1 and sens(9, 1, 1, 9) == -1
     assert tuple(round(x, 2) for x in margini(2, 90, 100)) == (0.2, 0.02, 0.92)
-    t = simplu('Au murit 100 de persoane decedate și 30 de răniți, dintre care 10 militari și 20 de civili. În 1989, la U.M. 01234, la 22 decembrie, 45% nu.\n\nTotal: 50 de morți, dintre care 20 de militari și 25 de civili.')
-    e, g, c = totaluri(t); assert [v for _, v in e] == [30] and [v for _, v in c] == [50], (e, c)
-    assert [p[2] for p in persoane(simplu('1.104 morți, 3.352 de răniți; p. 12 persoane; ora 14 militari; 5 decembrie, militari'))] == [1104, 3352]
+    t = simplu('Au fost 30 de răniți, dintre care 10 militari și 20 de civili. În 1989, la U.M. 01234, la 22 decembrie, 45% nu.\n\nTotal: 50 de morți, dintre care 20 de militari și 25 de civili. Alte 90 de mașini, dintre care 40 roșii și 50 albe.')
+    e, g, c = totaluri(t); assert [v for _, v in e] == [30] and [v for _, v in c][:1] == [50] and 90 not in [v for _, v in c] and g == 0, (e, g, c)
+    assert exact([10, 5, 5], 20) and not exact([10, 5, 5], 10) and not exact([20], 20)
+    assert [p[2] for p in numere(simplu('1.104 morți, 3.352 de răniți; p. 12 persoane; ora 14 militari; 5 decembrie, 7 militari'))] == [1104, 3352, 7]
     assert abs(binom(13, 14, 15.08 / 24) - 0.0237) < 5e-5 and abs(binom(5, 10, .5) - 1) < 1e-9 and binom(10, 10, .5, .9) > binom(10, 10, .5)
     assert abs(intuneric(24 + 12 + 8 / 60) - (24 - 16.75 + 7 + 50 / 60) / 24) < 1e-9 and intuneric(16) == 0
     print('[OK] Funcțiile dau valorile de control.')

@@ -1,0 +1,75 @@
+control,varianta,n,valoare,p,minim,maxim,numar,din
+S1a,codificatorul A,12,"-0,7682","0,0060",,,,
+S1a,codificatorul B,12,"-0,5299","0,0757",,,,
+S1a,codificatorul C,12,"-0,6968","0,0136",,,,
+S1a,codificatorii A și B,12,"-0,6655","0,0218",,,,
+S1a,codificatorii A și C,12,"-0,7873","0,0037",,,,
+S1a,codificatorii B și C,12,"-0,6472","0,0248",,,,
+S1b,"cea mai mică corelație semnificativă, 6 orașe",6,"0,8857",,,,,
+S1b,"cea mai mică corelație semnificativă, 8 orașe",8,"0,7381",,,,,
+S1b,"cea mai mică corelație semnificativă, 10 orașe",10,"0,6485",,,,,
+S1b,"cea mai mică corelație semnificativă, 12 orașe",12,"0,5874",,,,,
+S1c,"orașele nerecunoscute, codurile celor care nu le-au recunoscut",6,"-0,2125",,,,,
+S1c,"aceleași orașe, toate codurile",6,"-0,1765",,,,,
+S1c,grupe de 6 orașe cu o corelație cel puțin la fel de slabă,12,"-0,6983",,"-0,9852","0,0000",20,924
+S2,tabelul de bază,42,,"0,0001",,,,
+S2a,întâlniri fără foc nemenționate,,,"0,0504",,,16,
+S2b,episoade scoase,,,"0,0816",,,12,
+S2b,episoade trecute la „verificare posibilă”,,,"0,0516",,,6,
+S2c,împărțire egală,102,"1,0000","0,0129",,,,
+S2c,cea mai favorabilă ipotezei,102,"1,0000","0,0000",,,,
+S2c,cea mai nefavorabilă ipotezei,102,"-1,0000","0,0059",,,,
+S2c,"împărțiri cu același sens și p < 0,05",,,,,,460,765
+S2c,"împărțiri cu sens opus și p < 0,05",,,,,,9,765
+S3,București: foc propriu,362,"26,8657",,"4,9724","86,4641",18,67
+S3,București: foc asupra civililor,362,"52,2388",,"9,6685","91,1602",35,67
+S3,Ilfov: foc propriu,14,"30,7692",,"28,5714","35,7143",4,13
+S3,Ilfov: foc asupra civililor,14,"61,5385",,"57,1429","64,2857",8,13
+S3,provincie: foc propriu,244,"32,3529",,"13,5246","71,7213",33,102
+S3,provincie: foc asupra civililor,244,"51,9608",,"21,7213","79,9180",53,102
+S4,Raportul Senatului: totaluri exacte,,,,,,9,
+S4,"Raportul Senatului: potriviri întâmplătoare, în medie",,"0,5000",,,,,
+S4,Raportul Senatului: citite,,,,,,9,
+S4,Raportul Senatului: neconcordanță,,,,,,5,9
+S4,Raportul Senatului: exact la lectură,,,,,,2,9
+S4,Raportul Senatului: listă parțială,,,,,,2,9
+S4,Raportul Senatului: citire greșită,,,,,,0,9
+S4,Opiniile separate: totaluri exacte,,,,,,5,
+S4,"Opiniile separate: potriviri întâmplătoare, în medie",,"0,2500",,,,,
+S4,Opiniile separate: citite,,,,,,9,
+S4,Opiniile separate: neconcordanță,,,,,,2,9
+S4,Opiniile separate: exact la lectură,,,,,,1,9
+S4,Opiniile separate: listă parțială,,,,,,4,9
+S4,Opiniile separate: citire greșită,,,,,,2,9
+S4,"Rechizitoriul din 2019, extras: totaluri exacte",,,,,,2,
+S4,"Rechizitoriul din 2019, extras: potriviri întâmplătoare, în medie",,"0,0000",,,,,
+S4,"Rechizitoriul din 2019, extras: citite",,,,,,3,
+S4,"Rechizitoriul din 2019, extras: neconcordanță",,,,,,1,3
+S4,"Rechizitoriul din 2019, extras: exact la lectură",,,,,,0,3
+S4,"Rechizitoriul din 2019, extras: listă parțială",,,,,,1,3
+S4,"Rechizitoriul din 2019, extras: citire greșită",,,,,,1,3
+S4,Rechizitoriul din 2022: totaluri exacte,,,,,,1,
+S4,"Rechizitoriul din 2022: potriviri întâmplătoare, în medie",,"0,0000",,,,,
+S4,Rechizitoriul din 2022: citite,,,,,,0,
+S4,Rechizitoriul din 2022: neconcordanță,,,,,,0,0
+S4,Rechizitoriul din 2022: exact la lectură,,,,,,0,0
+S4,Rechizitoriul din 2022: listă parțială,,,,,,0,0
+S4,Rechizitoriul din 2022: citire greșită,,,,,,0,0
+S5a,"14 orașe, Buzăul seara; o zi întreagă",14,"0,6283","0,0237",,,,
+S5a,"14 orașe, Buzăul seara; până la Brăila",14,"0,5312","0,0023",,,,
+S5a,"14 orașe, Buzăul seara; până la miezul nopții următoare",14,"0,6227","0,0236",,,,
+S5a,"14 orașe, Buzăul seara; până la Caransebeș",14,"0,6120","0,0132",,,,
+S5a,"14 orașe, Buzăul la prânz; o zi întreagă",14,"0,6283","0,0978",,,,
+S5a,"14 orașe, Buzăul la prânz; până la Brăila",14,"0,5312","0,0153",,,,
+S5a,"14 orașe, Buzăul la prânz; până la miezul nopții următoare",14,"0,6227","0,0966",,,,
+S5a,"14 orașe, Buzăul la prânz; până la Caransebeș",14,"0,6120","0,0961",,,,
+S5a,13 orașe datate; o zi întreagă,13,"0,6283","0,0400",,,,
+S5a,13 orașe datate; până la Brăila,13,"0,5312","0,0042",,,,
+S5a,13 orașe datate; până la miezul nopții următoare,13,"0,6227","0,0402",,,,
+S5a,13 orașe datate; până la Caransebeș,13,"0,6120","0,0217",,,,
+S5a,11 orașe cu oră consemnată; o zi întreagă,11,"0,6283","0,0634",,,,
+S5a,11 orașe cu oră consemnată; până la Brăila,11,"0,5312","0,0134",,,,
+S5a,11 orașe cu oră consemnată; până la miezul nopții următoare,11,"0,6227","0,0619",,,,
+S5a,11 orașe cu oră consemnată; până la Caransebeș,11,"0,6120","0,0601",,,,
+S5a,"combinații cu p < 0,05",,,,"0,0023","0,0978",10,16
+S5b,"corelația dintre orașe de la care p ≥ 0,05",14,"0,0300","0,0569",,,,

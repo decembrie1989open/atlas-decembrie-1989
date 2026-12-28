@@ -762,6 +762,7 @@ table.data-grid thead th[data-sort]:hover { background: var(--stone-deep); }
   cursor: pointer;
 }
 table.data-grid tbody th { padding: 8.5px 12px; border-top: 1px solid var(--rule); vertical-align: middle; text-align: left; font-weight: 600; }
+table.data-grid thead th[style*="cursor:default"] { white-space: normal; vertical-align: bottom; }
 table.data-grid.stats { min-width: 680px; }
 table.data-grid.stats thead th { white-space: normal; text-transform: none; vertical-align: bottom; }
 .page-lead a:not([class]), .m-card a:not([class]), .table-note a:not([class]) { color: var(--oxford); }
@@ -1270,6 +1271,7 @@ main .cards-2 h3, main .hotspots-grid h3 { break-after: avoid; }
 main .cards-2 p, main .hotspots-grid p { orphans: 2; widows: 2; }
 main .band > .m-card:has(p + p) { columns: 26em; column-gap: clamp(30px, 3.4vw, 56px); }
 main .band > .m-card h3 { column-span: all; }
+main .table-card + .refute-note { margin-top: 22px; }
 main .refute-note { background: none; padding: 12px 0 0; border-left: 0; border-top: 2px solid var(--ink); font-size: 14.5px; }
 main .tldr-box { background: none; border: 0; border-top: 2px solid var(--ink); padding: 18px 0 0; }
 main header.hero h1 { font-size: clamp(31px, 3.1vw, 48px); }

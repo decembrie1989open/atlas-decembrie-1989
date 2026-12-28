@@ -58,6 +58,10 @@ Rechizitoriile sunt acte de acuzare. Cauza a fost restituită definitiv la parch
 - Televiziune: `61` de militari și `213` civili răniți fac `274`, nu `267` (`Partea IV, L860`). Defalcarea zilnică `56/25/10` din aceeași sursă se referă la „victime”, nu la morți, și nu poate fi comparată cu cei `78` de morți.
 - Benzile de altitudine CAAT însumează `142%` (`Partea VIII, L124`).
 
+## 2a. Câte totaluri sunt corecte (v4.3)
+
+Un program a căutat în Raportul Senatului, în *Opiniile separate*, în extrasul public al rechizitoriului din `2019` și în rechizitoriul din `2022` totalurile scrise lângă componentele lor. Dintre cele `28` cu toate componentele enumerate, `8` sunt greșite. Trei nu erau cunoscute: `43` de morți la București în noaptea de `21` spre `22 decembrie`, cu `33` în enumerare (Partea IV, `L511`); `55` de răniți la Cluj-Napoca, cu `54` pe zone (Partea V, `L396–397`); `978` de persoane reținute în Banat, cu `968` după locul reținerii (*Opiniile separate*, `L763`). Programul vede numai două dintre cele cinci neconcordanțe din capitolul 15; celelalte cer compararea documentelor. Regula: `date/protocol_controale_statistice.md`; încadrarea fiecărui total: `date/totaluri_citite.csv`.
+
 ## 3. Citate din surse
 
 - Stenograma procesului și comunicatul TVR: `[PRM-1989-proces-targoviste-25dec | T0 | L60, L135, L196, L342–L348, L362]`

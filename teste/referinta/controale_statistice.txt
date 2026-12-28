@@ -1,0 +1,74 @@
+  S1a | codificatorul A | n = 12 | valoare = -0,7682 | p = 0,0060
+  S1a | codificatorul B | n = 12 | valoare = -0,5299 | p = 0,0757
+  S1a | codificatorul C | n = 12 | valoare = -0,6968 | p = 0,0136
+  S1a | codificatorii A și B | n = 12 | valoare = -0,6655 | p = 0,0218
+  S1a | codificatorii A și C | n = 12 | valoare = -0,7873 | p = 0,0037
+  S1a | codificatorii B și C | n = 12 | valoare = -0,6472 | p = 0,0248
+  S1b | cea mai mică corelație semnificativă, 6 orașe | n = 6 | valoare = 0,8857
+  S1b | cea mai mică corelație semnificativă, 8 orașe | n = 8 | valoare = 0,7381
+  S1b | cea mai mică corelație semnificativă, 10 orașe | n = 10 | valoare = 0,6485
+  S1b | cea mai mică corelație semnificativă, 12 orașe | n = 12 | valoare = 0,5874
+  S1c | orașele nerecunoscute, codurile celor care nu le-au recunoscut | n = 6 | valoare = -0,2125
+  S1c | aceleași orașe, toate codurile | n = 6 | valoare = -0,1765
+  S1c | grupe de 6 orașe cu o corelație cel puțin la fel de slabă | n = 12 | valoare = -0,6983 | minim = -0,9852 | maxim = 0,0000 | numar = 20 | din = 924
+  S2 | tabelul de bază | n = 42 | p = 0,0001
+  S2a | întâlniri fără foc nemenționate | p = 0,0504 | numar = 16
+  S2b | episoade scoase | p = 0,0816 | numar = 12
+  S2b | episoade trecute la „verificare posibilă” | p = 0,0516 | numar = 6
+  S2c | împărțire egală | n = 102 | valoare = 1,0000 | p = 0,0129
+  S2c | cea mai favorabilă ipotezei | n = 102 | valoare = 1,0000 | p = 0,0000
+  S2c | cea mai nefavorabilă ipotezei | n = 102 | valoare = -1,0000 | p = 0,0059
+  S2c | împărțiri cu același sens și p < 0,05 | numar = 460 | din = 765
+  S2c | împărțiri cu sens opus și p < 0,05 | numar = 9 | din = 765
+  S3 | București: foc propriu | n = 362 | valoare = 26,8657 | minim = 4,9724 | maxim = 86,4641 | numar = 18 | din = 67
+  S3 | București: foc asupra civililor | n = 362 | valoare = 52,2388 | minim = 9,6685 | maxim = 91,1602 | numar = 35 | din = 67
+  S3 | Ilfov: foc propriu | n = 14 | valoare = 30,7692 | minim = 28,5714 | maxim = 35,7143 | numar = 4 | din = 13
+  S3 | Ilfov: foc asupra civililor | n = 14 | valoare = 61,5385 | minim = 57,1429 | maxim = 64,2857 | numar = 8 | din = 13
+  S3 | provincie: foc propriu | n = 244 | valoare = 32,3529 | minim = 13,5246 | maxim = 71,7213 | numar = 33 | din = 102
+  S3 | provincie: foc asupra civililor | n = 244 | valoare = 51,9608 | minim = 21,7213 | maxim = 79,9180 | numar = 53 | din = 102
+  S4 | Raportul Senatului: totaluri exacte | numar = 9
+  S4 | Raportul Senatului: potriviri întâmplătoare, în medie | valoare = 0,5000
+  S4 | Raportul Senatului: citite | numar = 9
+  S4 | Raportul Senatului: neconcordanță | numar = 5 | din = 9
+  S4 | Raportul Senatului: exact la lectură | numar = 2 | din = 9
+  S4 | Raportul Senatului: listă parțială | numar = 2 | din = 9
+  S4 | Raportul Senatului: citire greșită | numar = 0 | din = 9
+  S4 | Opiniile separate: totaluri exacte | numar = 5
+  S4 | Opiniile separate: potriviri întâmplătoare, în medie | valoare = 0,2500
+  S4 | Opiniile separate: citite | numar = 9
+  S4 | Opiniile separate: neconcordanță | numar = 2 | din = 9
+  S4 | Opiniile separate: exact la lectură | numar = 1 | din = 9
+  S4 | Opiniile separate: listă parțială | numar = 4 | din = 9
+  S4 | Opiniile separate: citire greșită | numar = 2 | din = 9
+  S4 | Rechizitoriul din 2019, extras: totaluri exacte | numar = 2
+  S4 | Rechizitoriul din 2019, extras: potriviri întâmplătoare, în medie | valoare = 0,0000
+  S4 | Rechizitoriul din 2019, extras: citite | numar = 3
+  S4 | Rechizitoriul din 2019, extras: neconcordanță | numar = 1 | din = 3
+  S4 | Rechizitoriul din 2019, extras: exact la lectură | numar = 0 | din = 3
+  S4 | Rechizitoriul din 2019, extras: listă parțială | numar = 1 | din = 3
+  S4 | Rechizitoriul din 2019, extras: citire greșită | numar = 1 | din = 3
+  S4 | Rechizitoriul din 2022: totaluri exacte | numar = 1
+  S4 | Rechizitoriul din 2022: potriviri întâmplătoare, în medie | valoare = 0,0000
+  S4 | Rechizitoriul din 2022: citite | numar = 0
+  S4 | Rechizitoriul din 2022: neconcordanță | numar = 0 | din = 0
+  S4 | Rechizitoriul din 2022: exact la lectură | numar = 0 | din = 0
+  S4 | Rechizitoriul din 2022: listă parțială | numar = 0 | din = 0
+  S4 | Rechizitoriul din 2022: citire greșită | numar = 0 | din = 0
+  S5a | 14 orașe, Buzăul seara; o zi întreagă | n = 14 | valoare = 0,6283 | p = 0,0237
+  S5a | 14 orașe, Buzăul seara; până la Brăila | n = 14 | valoare = 0,5312 | p = 0,0023
+  S5a | 14 orașe, Buzăul seara; până la miezul nopții următoare | n = 14 | valoare = 0,6227 | p = 0,0236
+  S5a | 14 orașe, Buzăul seara; până la Caransebeș | n = 14 | valoare = 0,6120 | p = 0,0132
+  S5a | 14 orașe, Buzăul la prânz; o zi întreagă | n = 14 | valoare = 0,6283 | p = 0,0978
+  S5a | 14 orașe, Buzăul la prânz; până la Brăila | n = 14 | valoare = 0,5312 | p = 0,0153
+  S5a | 14 orașe, Buzăul la prânz; până la miezul nopții următoare | n = 14 | valoare = 0,6227 | p = 0,0966
+  S5a | 14 orașe, Buzăul la prânz; până la Caransebeș | n = 14 | valoare = 0,6120 | p = 0,0961
+  S5a | 13 orașe datate; o zi întreagă | n = 13 | valoare = 0,6283 | p = 0,0400
+  S5a | 13 orașe datate; până la Brăila | n = 13 | valoare = 0,5312 | p = 0,0042
+  S5a | 13 orașe datate; până la miezul nopții următoare | n = 13 | valoare = 0,6227 | p = 0,0402
+  S5a | 13 orașe datate; până la Caransebeș | n = 13 | valoare = 0,6120 | p = 0,0217
+  S5a | 11 orașe cu oră consemnată; o zi întreagă | n = 11 | valoare = 0,6283 | p = 0,0634
+  S5a | 11 orașe cu oră consemnată; până la Brăila | n = 11 | valoare = 0,5312 | p = 0,0134
+  S5a | 11 orașe cu oră consemnată; până la miezul nopții următoare | n = 11 | valoare = 0,6227 | p = 0,0619
+  S5a | 11 orașe cu oră consemnată; până la Caransebeș | n = 11 | valoare = 0,6120 | p = 0,0601
+  S5a | combinații cu p < 0,05 | minim = 0,0023 | maxim = 0,0978 | numar = 10 | din = 16
+  S5b | corelația dintre orașe de la care p ≥ 0,05 | n = 14 | valoare = 0,0300 | p = 0,0569

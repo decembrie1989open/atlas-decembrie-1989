@@ -81,6 +81,10 @@ Fișa adună orele la care documentele oficiale plasează debutul focului, adic�
 
 ---
 
+## 4a. Testul retras, refăcut cu alte alegeri (v4.3)
+
+Pentru patru moduri de a număra orașele și patru intervale în care putea să înceapă focul, valoarea `p` variază între `0,0023` și `0,0978`; în `10` dintre cele `16` combinații se află sub `0,05`. O corelație de `0,03` între orașe este suficientă pentru ca varianta retrasă să treacă de prag. Calculul arată de ce testul nu putea fi păstrat; el nu îl înlocuiește. Regula: `date/protocol_controale_statistice.md`; valorile: `date/controale_statistice.csv`.
+
 ## 5. Corecții față de versiunile anterioare
 
 - **În v3.8:** Sibiu, circa ora `12:00`, în loc de `12:15`, care era ora incidentului ulterior dintre IJMI și `UM 01512`; intervalul Sibiu–Brăila este de circa `29` de ore, nu de `28,75`.

@@ -175,3 +175,8 @@ Unele diferențe pot fi simple greșeli de transcriere. Vezi și [HIP-011](HIP-0
 ## Completări în v3.8
 
 În ordonanța din 2015, `18` dintre cele `362` de decese din București de după 22 decembrie pot fi încadrate ca foc între unități proprii (unul din `2 ianuarie 1990`), `8` au fost provocate de o persoană în uniformă de gărzi patriotice, `35` de focul militarilor, al gărzilor sau al filtrelor asupra unor civili, iar pentru `293` autorul nu este indicat (`date/decese_ordonanta_2015_agregat.csv`). Rezultatul nu confirmă ponderea de `6,4%`: numai patru decese apar sigur în ambele calcule. Cifrele provin din recitirea tuturor cazurilor pentru v4.0 (Anexa A.5); cele publicate în v3.8–v3.9.2 erau `25`, `36` și `284`.
+
+## Controale adăugate în v4.3
+
+- **Intervalul posibil:** în București, focul propriu poate explica între `5,0%` și `86,5%` dintre decesele descrise în ordonanța din 2015, iar focul asupra civililor, între `9,7%` și `91,2%`. Între decesele cu autor indicat, ponderile sunt `26,9%` și `52,2%`; ele nu pot fi extinse la celelalte.
+- Regula: `date/protocol_controale_statistice.md`; valorile: `date/controale_statistice.csv`.

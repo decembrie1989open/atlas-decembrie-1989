@@ -19,7 +19,7 @@ def citeste(f):
     with open(R/f,encoding='utf8') as h: return list(csv.DictReader(h))
 def git(*a): return subprocess.run(['git','-C',str(R),*a],capture_output=True,text=True)
 def ruleaza(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s),*(['date/teste_v4'] if s=='teste_v4.py' else [])],cwd=R,capture_output=True,text=True)
-REZ=['teste_v4.py','extrage_fragmente.py','experimente_v4.py','analyze_macro_hypotheses.py','exemple_metodologie.py','controale_text.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
+REZ=['teste_v4.py','extrage_fragmente.py','experimente_v4.py','analyze_macro_hypotheses.py','exemple_metodologie.py','controale_text.py','controale_statistice.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
 CONTROL=[p.name for p in sorted((R/'scripturi').glob('*.py')) if "'--proba'" in p.read_text(encoding='utf8')]
 def proba(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s),'--proba'],cwd=R,capture_output=True,text=True)
 LENTE=['analyze_pillar2_pillar3.py','experimente_v4.py','analyze_macro_hypotheses.py']; ordine=lambda L:sorted(L,key=lambda s:LENTE.index(s) if s in LENTE else 9)
@@ -320,6 +320,30 @@ def _():
     e+=[f'{x}: '+('imagine cu drepturi rezervate, care ar intra în arhiva versiunii' if x in X else 'exclusă din arhivă, deși nu are drepturi rezervate') for x in sorted(X^G)]   # hotărârea autorului, 27.12.2026
     if rez and 'drepturi rezervate' not in (R/'LICENSE').read_text(encoding='utf8'): e.append('LICENSE: nu pomenește imaginile cu drepturi rezervate')
     e+=[f'{f}: nu spune că fotografiile au alt regim juridic' for f in ('LICENSE','README.md','.zenodo.json','index.html') if 'img-actori/' not in (R/f).read_text(encoding='utf8')]
+    return e
+@test('Tabelele de pe site nu stau într-o coloană îngustă')
+def _():
+    from html.parser import HTMLParser
+    GOL={'img','br','hr','meta','link','input','source','wbr'}
+    class P(HTMLParser):
+        def __init__(s): super().__init__(); s.st=[]; s.e=[]
+        def handle_starttag(s,n,at):
+            c=(dict(at).get('class') or '').split()
+            if 'table-card' in c and any('spread' in x for x in s.st): s.e.append(s.getpos()[0])
+            if n not in GOL: s.st.append(c)
+        def handle_endtag(s,n):
+            if n not in GOL and s.st: s.st.pop()
+    e=[]
+    for f in sorted(x.name for x in R.glob("*.html")):
+        p=P(); p.feed((R/f).read_text(encoding='utf8')); e+=[f'{f}:{n}: tabel în interiorul unei coloane; se mută după închiderea ei' for n in p.e]
+    return e
+@test('Textul introductiv al unei pagini prezintă ipotezele ei')
+def _():
+    e=[]; R_='I II III IV V VI VII VIII IX X'.split()
+    for f in ('pilon2.html','pilon3.html'):
+        s=(R/f).read_text(encoding='utf8'); a,b=re.search(r'Ipotezele ([IVX]+)–([IVX]+)</span>',s).groups(); ale=set(R_[R_.index(a):R_.index(b)+1])
+        lead=re.search(r'(?s)<p class="page-lead">(.*?)</p>',s)[1]; gasite=set(re.findall(r'\(([IVX]+)[,)]',lead))
+        if gasite!=ale: e.append(f'{f}: pagina are {sorted(ale)}, textul introductiv {sorted(gasite)}')
     return e
 @test('Nota unui tabel stă sub tabelul ei și apare o singură dată pe pagină')
 def _():

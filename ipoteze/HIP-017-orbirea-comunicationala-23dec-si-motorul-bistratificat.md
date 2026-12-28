@@ -5,7 +5,7 @@ statut: activă
 versiune: "v3.8"
 ipoteza: "Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate."
 verdict: "Mecanism plauzibil, descris de documente. În cele 42 de întâlniri dintre forțe proprii pentru care textul permite o concluzie, focul este consemnat în 17 din 21 de cazuri când verificarea nu era posibilă și în 4 din 21 când era. Frecvența reală nu este cunoscută, iar originea semnalelor radar rămâne nestabilită."
-incadrare: "capitolul 10, Figura 3, împreună cu HIP-007; Anexa A.3"
+incadrare: "capitolul 10, Figura 3, împreună cu HIP-007; Anexele A.3 și A.16"
 nivel_evidenta: "mecanism plauzibil; dovezi documentare, fără test statistic"
 tip_corelatie: "cunoscut (foc între unități proprii); noutatea rolului atribuit comunicațiilor nu a fost verificată"
 data_formulare: "2026-12-21"
@@ -21,7 +21,7 @@ ipoteze_conexe: [HIP-007, HIP-016, HIP-018, HIP-019, HIP-027]
 
 # HIP-017 — Comunicații întrerupte, alarme și incidente locale după `22 decembrie 1989`
 
-**Locul în lucrare (v4.0):** Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate; capitolul 10, Figura 3, împreună cu HIP-007; Anexa A.3.
+**Locul în lucrare (v4.0):** Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate; capitolul 10, Figura 3, împreună cu HIP-007; Anexele A.3 și A.16.
 
 **Verdict:** Mecanism plauzibil, descris de documente. În cele 42 de întâlniri dintre forțe proprii pentru care textul permite o concluzie, focul este consemnat în 17 din 21 de cazuri când verificarea nu era posibilă și în 4 din 21 când era. Frecvența reală nu este cunoscută, iar originea semnalelor radar rămâne nestabilită.
 
@@ -122,3 +122,10 @@ Rechizitoriul din `2022` nu analizează niciunul dintre cele trei incidente de m
 ## Completări în v4.0
 
 Din 102 întâlniri între forțe proprii, 42 au putut fi codificate după posibilitatea verificării. S-a tras în 4 din 21 de cazuri când verificarea era posibilă și în 17 din 21 când nu era (testul exact Fisher, `p = 0,0001`). Rolul alarmelor nu a putut fi testat (capitolul 10).
+
+## Controale adăugate în v4.3
+
+- **Întâlniri nemenționate de surse:** ajung `16` fără foc, în care verificarea nu era posibilă, pentru ca asocierea să nu mai fie semnificativă. Regula cerea cel puțin `21`; rezultatul poate fi deci, în parte sau în întregime, un efect al consemnării.
+- **Lipsa verificării, menționată numai fiindcă s-a tras:** același efect îl au `12` episoade scoase sau `6` trecute la „verificare posibilă”.
+- **Cele `60` de episoade fără concluzie,** împărțite în mod egal, slăbesc asocierea, fără să o înlăture (`p = 0,0129`).
+- Regula: `date/protocol_controale_statistice.md`; valorile: `date/controale_statistice.csv`.
