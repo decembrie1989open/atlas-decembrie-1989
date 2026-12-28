@@ -15,9 +15,11 @@ Regulile stabile ale studiului, pentru oricine lucrează la el, om sau model de 
 
 ## 3. Proba
 - Unde se poate, ipoteza se verifică statistic sau determinist. Unde nu se poate, se spune acest lucru și de ce.
-- **Protocolul precede calculul.** Populația, regula de codificare, testul, pragul și rezultatul care ar infirma ipoteza se scriu în `date/protocol_*.md` și intră într-un commit înaintea codificării. Scriptul se verifică pe date fictive.
+- **Protocolul precede calculul.** Populația, regula de codificare, testul, pragul și rezultatul care ar infirma ipoteza se scriu în `date/protocol_*.md` și intră într-un commit înaintea codificării. Scriptul se verifică pe date fictive, înainte ca rezultatele codificării să fie citite. Persoanele din datele fictive sunt inventate, iar fișierul spune acest lucru.
 - Se examinează toate cazurile care îndeplinesc regula, nu cele cunoscute. Niciun caz nu se elimină după codificare.
 - **Codificarea oarbă.** Cine pregătește textele nu codifică; cine codifică nu cunoaște bilanțul, ipoteza sau codurile anterioare. Se raportează acordul inițial, fără corectarea prealabilă a dezacordurilor.
+- **Condițiile codificării cu modele.** Codificatorii lucrează în directoare goale, fără acest fișier. Unde se poate, sunt două modele diferite. Pentru un răspuns afirmativ se cere fragmentul literal care îl susține, iar programul verifică dacă el se află în text.
+- **Mascarea se măsoară.** O instanță separată încearcă să ghicească informația ascunsă. Dacă reușește peste pragul din protocol, procedeul se numește „codificare pe text mascat”, nu „codificare oarbă”.
 - Modelele de limbaj folosite drept codificatori se numesc „codificatori separați”, nu independenți, și nu înlocuiesc codificarea de către persoane.
 - Teste bilaterale, exacte sau prin permutare; 20.000 de repetări; `seed = 42`; corecția Holm pentru testele principale.
 - O corectură se aplică tuturor cazurilor de același fel, în ambele direcții, după o regulă scrisă înainte.
@@ -33,6 +35,9 @@ Regulile stabile ale studiului, pentru oricine lucrează la el, om sau model de 
 - Nu se publică numele victimelor, ale rudelor, ale martorilor și ale militarilor fără funcție publică, nici rânduri de date care permit identificarea lor. Inculpații și personalitățile publice pot fi numiți.
 - Afilierile, mai ales cele cu servicii secrete, se formulează ca afirmații ale cuiva, cu sursa lor.
 - Textele cu date personale și cele cu drepturi rezervate rămân local (`texte_externe/`).
+- **Mascat nu înseamnă anonim.** Dacă sursa este publică, textul mascat poate fi căutat în ea. Fișele despre persoane fără funcție publică se tratează ca date personale, iar descrierea rănilor, ca date privind sănătatea.
+- **Seturile de fișe individuale nu se trimit unui serviciu extern, unui model de limbaj sau altor persoane** înainte de a fi stabilite în scris temeiul legal, contractul cu furnizorul, datele strict necesare și evaluarea impactului. Până atunci se prelucrează numai local, prin programe care afișează totaluri; textele nu se afișează nici în sesiunea de lucru cu un model.
+- Din aceste seturi se publică numai totaluri. Grupurile de 1–4 persoane se ascund, inclusiv când pot fi deduse prin scădere.
 
 ## 6. Scrisul
 - Registru academic sobru, în română, cu diacritice. Paragraful are teză, dovadă și interpretare.
@@ -44,6 +49,7 @@ Regulile stabile ale studiului, pentru oricine lucrează la el, om sau model de 
 | O cifră sau o codificare | datele, textul, Anexa A, fișa `HIP`, figurile, site-ul, Anexa D |
 | Un verdict | capitolul 1, capitolul ipotezei, fișa `HIP`, README, site-ul |
 | Un procedeu nou | capitolele 3–6 și `metodologie.html`, exemplul de calcul, secțiunea privind inteligența artificială |
+| Un set nou de fișe despre persoane | protocolul, evaluarea impactului, nota de informare; hotărârea autorului înaintea oricărei transmiteri |
 | O afirmație greșită | Anexa D și un rând în `teste/afirmatii_retrase.csv` |
 | Versiunea | README, `.zenodo.json`, `CITATION.cff`, `LICENSE`, notele de versiune, Anexa D, PDF-ul |
 
