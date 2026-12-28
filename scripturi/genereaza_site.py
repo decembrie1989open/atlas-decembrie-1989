@@ -197,6 +197,9 @@ def surse(b):
 def zona(B,marcaj):
     p=[x.strip() for x in marcaj.split('|')]; loc,ce=p[0],p[1]; op=dict((x.split('=',1)+[''])[:2] for x in (p[2].split() if len(p)>2 else [])); X=alege(B,loc,ce,op); fel=ce.split()[0]
     T='tabele' in op or 'rand' in op or fel in('tabel','procedee','randuri','surse','erata','enunt'); F=fel=='legenda'
+    nota=lambda b:B[k] if (k:=next(i for i,x in enumerate(B) if x is b)+1)<len(B) and B[k].fel=='p' and B[k].html.startswith('<p class="table-note">') else None
+    if fel=='tabel': X=[y for b in X for y in(b,nota(b)) if y]   # nota de sub un tabel rămâne lângă el
+    elif not T: N=[id(nota(b)) for b in X if b.fel=='tabel']; X=[b for b in X if id(b) not in N]
     Y=[b for b in X if (b.fel!='tabel' or T) and (b.fel!='figura' or F or schema(b))]
     if fel=='procedee': Y=[b for b in Y if b.fel=='h3' or b.grupa!=max(x.grupa for x in X)]
     for b in Y:

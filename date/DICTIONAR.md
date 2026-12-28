@@ -240,6 +240,24 @@ Rânduri: 4066. Un rând este codul dat unui fragment însoțit de o anumită in
 
 Un *pasaj comun* este o succesiune de cel puțin 12 cuvinte identice în două documente. În toate fișierele de mai jos, categoriile arată ce fel de text este pasajul.
 
+### `controale_text.csv`
+Rânduri: 34. Un rând este o variantă a unui control descris în `protocol_controale_text.md` (Ipotezele VI–VIII). Date calculate. Coloanele care nu privesc un control sunt goale.
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `control` | controlul din protocol | `C1` = pragul de lungime; `C2` = toleranța comparației; `C3` = lista de persoane; `C4` = căutarea termenului |
+| `varianta` | documentul și pragul, varianta comparației, lista sau textul examinat | text |
+| `cuvinte` | la C1 și C2, câte cuvinte din rechizitoriul din 2019 se află în pasaje comune; la C4, lungimea textului | număr întreg; gol |
+| `pondere` | cuvintele comune, raportate la întregul rechizitoriu | text: procente, cu virgulă; gol |
+| `pondere_I_VII` | aceeași pondere, în capitolele I–VII | text: procente, cu virgulă; gol |
+| `pondere_rest` | aceeași pondere, în restul actului | text: procente, cu virgulă; gol |
+| `senat` | la C3, ponderea inculpaților în mențiunile din Raportul Senatului | text: procente, cu virgulă; gol |
+| `rechizitoriu_2019` | aceeași pondere, în volumul integral din 2019 | text: procente, cu virgulă; gol |
+| `rechizitoriu_2022` | aceeași pondere, în rechizitoriul din 2022; pe ultimele două rânduri de la C3, procentul listelor în care ponderea este mai mare în ambele rechizitorii | text: procente, cu virgulă; gol |
+| `gasite` | la C4, câte cuvinte încep cu „teror” | număr întreg; gol |
+| `fara_spatii` | la C4, de câte ori apare „teror” în textul fără spații | număr întreg; gol |
+| `apropiate` | la C4, cuvintele aflate la cel mult două litere de termenul căutat | text; gol |
+
 ### `clasificare_pasaje_senat_rechizitoriu.csv`
 Rânduri: 91. Un rând este un pasaj din extrasul rechizitoriului din 2019 aflat și în Raportul Senatului. Pozițiile sunt calculate, iar categoria este codificată de un singur codificator (Ipoteza VII).
 

@@ -96,6 +96,7 @@ Lista nu este exhaustivă, deoarece textul volumelor SRI provine din recunoaște
 ## 5. Limite și explicații alternative
 
 - **Textul teleconferinței este cunoscut dintr-o singură stenogramă, publicată pe Wikisource și în *Revista 22*.** Rechizitoriul citează la `L244–L258` un pasaj aproape identic cu versiunea din *Revista 22*, probabil din aceeași stenogramă; citatul nu constituie o confirmare independentă. Este necesară colaționarea cu stenograma sau cu înregistrarea originală.
+- **Căutarea a fost verificată.** Aceeași regulă găsește cele `6` apariții din cuvântare, iar în teleconferință nu există nici forme care diferă prin cel mult două litere, nici cuvinte despărțite greșit (`date/controale_text.csv`).
 - **Diferența de vocabular poate avea o explicație simplă.** Cuvântarea putea fi redactată dinainte, iar intervenția din teleconferință putea fi improvizată. Omiterea marilor puteri putea fi și o precauție diplomatică.
 - **Atestările anterioare nu arată un lanț de transmitere.** Ele arată numai că termenul circula în armată și în Securitate înainte de cuvântare. Rechizitoriul din `2022` deduce din planul din august că introducerea elementului „terorist” a fost „facilă” (p. 258); documentul dovedește existența unui scenariu, nu și folosirea lui intenționată.
 - **Sursele nu sunt toate independente.** Teleconferința și cuvântarea provin din aceeași colecție publicată, iar jurnalul Diviziei 18 este cunoscut aici numai prin citarea din sentință.

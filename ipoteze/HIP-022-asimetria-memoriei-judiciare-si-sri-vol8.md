@@ -3,7 +3,7 @@
 - **Versiune:** v3.8
 - **Ipoteza:** VIII. Rechizitoriile concentrează mențiunile nominale asupra inculpaților.
 - **Verdict:** Susținută. Afirmația din v3.1 potrivit căreia ierarhia actorilor nu se corelează cu cea din Raportul Senatului a fost infirmată.
-- **Locul în lucrare:** capitolul 13, Figura 9.
+- **Locul în lucrare:** capitolul 13, Figura 9; Anexa A.15.
 - **Statutul constatării:** numărătoare descriptivă, fără test de semnificație
 - **Statut față de literatură:** neclasificat separat în lucrare; noutatea nu a fost verificată
 - **Surse principale:** `OFF-1994` (opt părți și *Opiniile separate*, `T2`), `OFF-2006` (Raportul Tismăneanu, `T3`), `OFF-2019` (extrasul anonimizat), `OFF-2019-I` (volumul I integral) și `OFF-2022` (rechizitoriile din dosarul `11/P/2014`, `T3`). Complementar: `PRM-1989-sri-fond-11408-vol8` și `vol6` (`T1`, sursă instituțională cu interese proprii).
@@ -141,7 +141,7 @@ A treia notă consemnează o afirmație a unei singure persoane. Ea nu este veri
 
 ## 7. Limite
 
-- **Alegerea celor `26` de actori aparține autorului** și influențează rezultatul.
+- **Alegerea celor `26` de actori aparține autorului** și influențează procentele. În `20.000` de liste cu câte `12` dintre cele `23` de persoane neinculpate, ponderea inculpaților este însă de fiecare dată mai mare în rechizitorii decât în Raportul Senatului (`date/controale_text.csv`). Listele provin din aceeași selecție și nu înlocuiesc una independentă.
 - **Mascarea afectează direct numărătoarea.** Un actor cu `0` mențiuni nominale poate fi discutat pe larg în rechizitoriu, cum este cazul generalilor Stănculescu și Gușă. În volumul integral, primul are `161` de mențiuni (`11,4%`, a treia valoare din listă), iar al doilea `61`. Cei `7` actori mascați trec de la `2` mențiuni în extras la `290` în volumul integral și la `224` în `2022`.
 - **Numărul mențiunilor nu măsoară responsabilitatea** și nici atenția critică a autorilor.
 - **Cele trei texte au scopuri diferite:** o anchetă parlamentară, un raport despre dictatură și un act de acuzare.

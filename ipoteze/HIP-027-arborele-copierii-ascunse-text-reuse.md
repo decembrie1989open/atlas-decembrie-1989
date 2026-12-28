@@ -100,7 +100,7 @@ Dacă ordinea din fiecare grup ar fi fost aleasă independent și la întâmplar
 - **Extrasul din `2019` este anonimizat**, cu `472` de semne de omisiune, și servește numai drept control. Cifrele de referință provin din volumul integral, care nu este redistribuit, deoarece conține date personale.
 - **Categoriile sunt atribuite de autor**, fragment cu fragment. Dintre cuvintele atribuite Senatului, `1.260` (note ale Securității, `OFF-2019-I`, p. 9–13) sunt acoperite numai de anunțul că documentele se află în Raport.
 - **Notele SRI au fost citite prin OCR.** Erorile de recunoaștere pot ascunde potriviri, așa că cifrele pentru SRI sunt, probabil, minime.
-- **Pragurile sunt alegeri ale autorului:** șapte cuvinte pentru secvențe și `12` pentru pasaje.
+- **Pragurile sunt alegeri ale autorului:** șapte cuvinte pentru secvențe și `12` pentru pasaje. Repetată cu praguri între `8` și `30` de cuvinte, comparația dă același rezultat: textul comun cu Raportul este de șapte până la nouă ori mai dens în capitolele I–VII decât în rest, iar perechile de control nu au aproape nimic în comun. Cu o comparație strictă rămân `5.031` de cuvinte, cu una mai tolerantă, `6.639` (`date/controale_text.csv`).
 
 ## 5. Consecința pentru celelalte fișe
 

@@ -1,0 +1,35 @@
+CONTROALELE PROCEDEELOR DE TEXT (capitolele 12–14)
+  C1 | Senat, 8 cuvinte | cuvinte=7731 | pondere=4,82 | pondere_I_VII=13,14 | pondere_rest=1,89
+  C1 | Senat, 10 cuvinte | cuvinte=6471 | pondere=4,03 | pondere_I_VII=11,43 | pondere_rest=1,43
+  C1 | Senat, 12 cuvinte | cuvinte=5836 | pondere=3,64 | pondere_I_VII=10,30 | pondere_rest=1,29
+  C1 | Senat, 15 cuvinte | cuvinte=5310 | pondere=3,31 | pondere_I_VII=9,35 | pondere_rest=1,18
+  C1 | Senat, 20 cuvinte | cuvinte=4442 | pondere=2,77 | pondere_I_VII=7,90 | pondere_rest=0,96
+  C1 | Senat, 30 cuvinte | cuvinte=3587 | pondere=2,24 | pondere_I_VII=6,45 | pondere_rest=0,75
+  C1 | SRI, 8 cuvinte | cuvinte=90 | pondere=0,06 | pondere_I_VII=0,04 | pondere_rest=0,06
+  C1 | SRI, 10 cuvinte | cuvinte=0 | pondere=0,00 | pondere_I_VII=0,00 | pondere_rest=0,00
+  C1 | SRI, 12 cuvinte | cuvinte=0 | pondere=0,00 | pondere_I_VII=0,00 | pondere_rest=0,00
+  C1 | SRI, 15 cuvinte | cuvinte=0 | pondere=0,00 | pondere_I_VII=0,00 | pondere_rest=0,00
+  C1 | SRI, 20 cuvinte | cuvinte=0 | pondere=0,00 | pondere_I_VII=0,00 | pondere_rest=0,00
+  C1 | SRI, 30 cuvinte | cuvinte=0 | pondere=0,00 | pondere_I_VII=0,00 | pondere_rest=0,00
+  C1 | Tismăneanu, 8 cuvinte | cuvinte=47 | pondere=0,03 | pondere_I_VII=0,00 | pondere_rest=0,04
+  C1 | Tismăneanu, 10 cuvinte | cuvinte=23 | pondere=0,01 | pondere_I_VII=0,00 | pondere_rest=0,02
+  C1 | Tismăneanu, 12 cuvinte | cuvinte=23 | pondere=0,01 | pondere_I_VII=0,00 | pondere_rest=0,02
+  C1 | Tismăneanu, 15 cuvinte | cuvinte=23 | pondere=0,01 | pondere_I_VII=0,00 | pondere_rest=0,02
+  C1 | Tismăneanu, 20 cuvinte | cuvinte=23 | pondere=0,01 | pondere_I_VII=0,00 | pondere_rest=0,02
+  C1 | Tismăneanu, 30 cuvinte | cuvinte=0 | pondere=0,00 | pondere_I_VII=0,00 | pondere_rest=0,00
+  C2 | strictă | cuvinte=5031 | pondere=3,14 | pondere_I_VII=8,92 | pondere_rest=1,10
+  C2 | folosită | cuvinte=5836 | pondere=3,64 | pondere_I_VII=10,30 | pondere_rest=1,29
+  C2 | largă | cuvinte=6639 | pondere=4,14 | pondere_I_VII=11,75 | pondere_rest=1,46
+  C3 | lista autorului | senat=12,3 | rechizitoriu_2019=33,1 | rechizitoriu_2022=45,3
+  C3 | minim, după eliminarea unei persoane | senat=12,4 | rechizitoriu_2019=33,3 | rechizitoriu_2022=45,4
+  C3 | maxim, după eliminarea unei persoane | senat=14,9 | rechizitoriu_2019=37,9 | rechizitoriu_2022=50,3
+  C3 | 2,5% din liste | senat=16,2 | rechizitoriu_2019=40,3 | rechizitoriu_2022=53,2
+  C3 | mediana listelor | senat=21,2 | rechizitoriu_2019=48,7 | rechizitoriu_2022=61,4
+  C3 | 97,5% din liste | senat=30,9 | rechizitoriu_2019=62,1 | rechizitoriu_2022=72,9
+  C3 | Ion Iliescu | senat=8,3 | rechizitoriu_2019=24,4 | rechizitoriu_2022=27,9
+  C3 | Gelu Voican Voiculescu | senat=2,7 | rechizitoriu_2019=4,4 | rechizitoriu_2022=8,9
+  C3 | gl. Iosif Rus | senat=1,2 | rechizitoriu_2019=4,3 | rechizitoriu_2022=8,4
+  C3 | liste cu ponderea mai mare în ambele rechizitorii | rechizitoriu_2022=100,0
+  C3 | eliminări cu ponderea mai mare în ambele rechizitorii | rechizitoriu_2022=100,0
+  C4 | teleconferința | cuvinte=886 | gasite=0 | fara_spatii=0
+  C4 | cuvântarea televizată | cuvinte=1811 | gasite=6 | fara_spatii=6

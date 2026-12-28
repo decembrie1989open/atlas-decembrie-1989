@@ -26,4 +26,8 @@ Erau cunoscute: valorile la pragul de 12 cuvinte, inclusiv lipsa pasajelor comun
 - **Regula:** dacă o formă găsită la (c) sau (d) este, la lectură, termenul căutat scris greșit, Ipoteza VI se reexaminează. Toate formele găsite se publică.
 
 ## Abateri
-Se adaugă aici, cu data lor.
+- **28 decembrie 2026, C1.** La prima rulare, formulele prea frecvente erau recunoscute numai în documentul comparat, nu în întregul corpus, ca în programul principal; la 12 cuvinte rezultau 5.848 de cuvinte comune în loc de 5.836. C1 folosește acum chiar funcția programului principal, iar scriptul se oprește dacă ea și funcția proprie, folosită la C2, nu dau același rezultat. Diferențele dintre cele două rulări sunt de cel mult 0,2 puncte procentuale și nu schimbă niciun răspuns.
+- **Precizare, C1.** Cele 19 cuvinte comune cu Raportul Tismăneanu, menționate mai sus, privesc extrasul din 2019. În volumul integral sunt 23.
+
+## Rezultatul
+Toate condițiile sunt îndeplinite: C1 (a) și (b) la fiecare prag de cel puțin 12 cuvinte; C2 în cele trei variante; C3 în toate cele 23 de eliminări și în toate cele 20.000 de liste; la C4 nu a fost găsită nicio formă apropiată. Valorile se află în `controale_text.csv`.

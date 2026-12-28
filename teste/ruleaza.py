@@ -19,7 +19,7 @@ def citeste(f):
     with open(R/f,encoding='utf8') as h: return list(csv.DictReader(h))
 def git(*a): return subprocess.run(['git','-C',str(R),*a],capture_output=True,text=True)
 def ruleaza(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s),*(['date/teste_v4'] if s=='teste_v4.py' else [])],cwd=R,capture_output=True,text=True)
-REZ=['teste_v4.py','extrage_fragmente.py','experimente_v4.py','analyze_macro_hypotheses.py','exemple_metodologie.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
+REZ=['teste_v4.py','extrage_fragmente.py','experimente_v4.py','analyze_macro_hypotheses.py','exemple_metodologie.py','controale_text.py','analyze_pillar2_pillar3.py']; AUD=['audit_citate.py','audit_corpus.py']
 CONTROL=[p.name for p in sorted((R/'scripturi').glob('*.py')) if "'--proba'" in p.read_text(encoding='utf8')]
 def proba(s): return s,subprocess.run([sys.executable,'-B',str(R/'scripturi'/s),'--proba'],cwd=R,capture_output=True,text=True)
 LENTE=['analyze_pillar2_pillar3.py','experimente_v4.py','analyze_macro_hypotheses.py']; ordine=lambda L:sorted(L,key=lambda s:LENTE.index(s) if s in LENTE else 9)
@@ -320,6 +320,14 @@ def _():
     e+=[f'{x}: '+('imagine cu drepturi rezervate, care ar intra în arhiva versiunii' if x in X else 'exclusă din arhivă, deși nu are drepturi rezervate') for x in sorted(X^G)]   # hotărârea autorului, 27.12.2026
     if rez and 'drepturi rezervate' not in (R/'LICENSE').read_text(encoding='utf8'): e.append('LICENSE: nu pomenește imaginile cu drepturi rezervate')
     e+=[f'{f}: nu spune că fotografiile au alt regim juridic' for f in ('LICENSE','README.md','.zenodo.json','index.html') if 'img-actori/' not in (R/f).read_text(encoding='utf8')]
+    return e
+@test('Nota unui tabel stă sub tabelul ei și apare o singură dată pe pagină')
+def _():
+    e=[]
+    for f in sorted(R.glob('*.html')):
+        h=f.read_text(encoding='utf8'); N=[re.sub(r'<[^>]+>','',x).strip() for x in re.findall(r'<p class="table-note"[^>]*>(.*?)</p>',h,re.S)]
+        e+=[f'{f.name}: nota „{x[:70]}” apare de {N.count(x)} ori' for x in sorted(set(N)) if x and N.count(x)>1]
+        e+=[f'{f.name}: zona „{z}” are în text o notă fără tabelul ei' for z,x in re.findall(r'<!-- lucrare: ([^>]*?) -->(.*?)<!-- /lucrare -->',h,re.S) if re.search(r'\| (?:text|intro)\b',z) and 'tabele' not in z and 'class="table-note"' in x]
     return e
 @test('Capitolele sunt în ordine')
 def _():

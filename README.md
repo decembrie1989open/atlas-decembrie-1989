@@ -17,7 +17,7 @@ Studiul arată ce se poate stabili prin calcul despre un eveniment cunoscut mai 
 
 Rechizitoriul din 2019, sursa bilanțului pe județe, și cel din 29 iulie 2022, versiunea de referință a acuzării, sunt acte pe care nicio instanță nu le-a confirmat pe fond; cauza a fost restituită definitiv la parchet la 20 septembrie 2024. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.
 
-v4.3 completează v4.2, fără modificarea datelor, a testelor și a tăriei verdictelor. Verdictele sunt reformulate astfel încât să privească documentele și datele, nu evenimentele, iar capitolul 8 este rescris în jurul procedeului pe care îl demonstrează. Constatările CEDO despre anchete, prezentate până acum ca Ipoteza V.b, devin context. Sunt publicate fragmentele mascate folosite în experimentele E1–E4. Ordinea lucrării rămâne cea din v4.0: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corecturile, istoricul versiunilor și corespondența capitolelor se află în Anexa D. Anexa D enumeră cele 179 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8, două în v3.8.1, 25 în v4.0, 3 în v4.1, două în v4.2 și două în v4.3.
+v4.3 completează v4.2, fără modificarea datelor, a testelor și a tăriei verdictelor. Verdictele sunt reformulate astfel încât să privească documentele și datele, nu evenimentele, iar capitolele 8, 12, 13 și 14 sunt rescrise în jurul procedeului pe care îl demonstrează. Pentru ultimele trei sunt adăugate controale care arată cât depind rezultatele de alegerile autorului. Constatările CEDO despre anchete, prezentate până acum ca Ipoteza V.b, devin context. Sunt publicate fragmentele mascate folosite în experimentele E1–E4. Ordinea lucrării rămâne cea din v4.0: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corecturile, istoricul versiunilor și corespondența capitolelor se află în Anexa D. Anexa D enumeră cele 179 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8, două în v3.8.1, 25 în v4.0, 3 în v4.1, două în v4.2 și două în v4.3.
 
 ## Corpusul
 
@@ -27,7 +27,7 @@ v4.3 completează v4.2, fără modificarea datelor, a testelor și a tăriei ver
 | Surse externe, indicate prin link | 10 | 686.526 |
 | **Total analizat** | **43** | **1.400.902** |
 
-Fondul SRI 11408, declasificat la 22 decembrie 2022, reprezintă 22,1% dintre cuvinte; restul de 77,9% provine din alte surse. Fișele din `ipoteze/` conțin 194 de ancore către surse, iar lucrarea și site-ul, 605 texte între ghilimele, dintre care 474 sunt citate din surse; restul sunt titluri, termeni și formulări proprii, enumerate în [`date/citate_exceptii.csv`](date/citate_exceptii.csv). Ancorele și citatele sunt verificate automat. Verificarea stabilește numai că textul citat există în sursă, la locul indicat; interpretarea și contextul omis rămân în afara ei. Raportul Senatului este folosit după o republicare online neoficială (Ziariști Online), necolaționată cu originalul; proveniența fiecărui text este descrisă în [`texte/README.md`](texte/README.md).
+Fondul SRI 11408, declasificat la 22 decembrie 2022, reprezintă 22,1% dintre cuvinte; restul de 77,9% provine din alte surse. Fișele din `ipoteze/` conțin 194 de ancore către surse, iar lucrarea și site-ul, 608 texte între ghilimele, dintre care 474 sunt citate din surse; restul sunt titluri, termeni și formulări proprii, enumerate în [`date/citate_exceptii.csv`](date/citate_exceptii.csv). Ancorele și citatele sunt verificate automat. Verificarea stabilește numai că textul citat există în sursă, la locul indicat; interpretarea și contextul omis rămân în afara ei. Raportul Senatului este folosit după o republicare online neoficială (Ziariști Online), necolaționată cu originalul; proveniența fiecărui text este descrisă în [`texte/README.md`](texte/README.md).
 
 Sursele complementare oficiale (volumul I integral al rechizitoriului din 2019, ordonanțele din 2010 și 2015, sinteza Parchetelor Militare din 1992, încheierea Înaltei Curți din 2024, stenograma refăcută a teleconferinței din 20 decembrie, tabelul de frontieră din 1991, recensământul din 1992, documente militare din 1990–1991, fragmente din *Sinteza Parchetelor Militare* și scanări din dosarul penal) și cele neoficiale (în primul rând cartea lui Romeo Bălan despre victimele de la Timișoara) sunt citate prin link. Ele nu fac parte din corpus și nu intră în numărul de cuvinte sau în testele principale. Volumul I integral al rechizitoriului din 2019 servește măsurătorilor Ipotezelor VII și VIII, sinteza din 1992, unei comparații textuale, iar recensământul, controlului suplimentar al Ipotezei II. Lista lor se află în [`date/ATRIBUIRE_SI_SURSE.md`](date/ATRIBUIRE_SI_SURSE.md).
 
@@ -108,7 +108,7 @@ Mai multe bilanțuri oficiale conțin totaluri care nu corespund sumei component
 
 ![Figura 6 — Bilanțurile oficiale, erorile de adunare și soluțiile din cinci anchete examinate de CEDO (HIP-011 + HIP-013)](figuri/fig7_audit_matematic_si_cedo_v2.png)
 
-### Ipoteza VI. Termenul „terorist” și teleconferința din 20 decembrie ([HIP-003](ipoteze/HIP-003-teroristi-si-inversiunea-20dec.md))
+### Ipoteza VI. Căutarea unui termen și limitele absenței: „terorist” în teleconferința din 20 decembrie ([HIP-003](ipoteze/HIP-003-teroristi-si-inversiunea-20dec.md))
 
 Ambele rechizitorii afirmă că Nicolae Ceaușescu i-a numit „teroriști” pe manifestanți în teleconferința din 20 decembrie. Textul publicat al teleconferinței nu conține cuvântul, iar alte documente îl atestă mai devreme în vocabularul armatei și al Securității, cel mai vechi fiind un plan de aplicație din 30 august 1989. Verificarea se întemeiază pe o singură stenogramă, refăcută la 4 ianuarie 1990 și publicată pe Wikisource și în *Revista 22*, și rămâne condiționată de colaționarea cu volumul XII al dosarului sau cu înregistrarea.
 
@@ -116,13 +116,13 @@ Ambele rechizitorii afirmă că Nicolae Ceaușescu i-a numit „teroriști” pe
 
 ## Aplicația. Documentele și limitele lor
 
-### Ipoteza VII. Filiația textuală a documentelor oficiale ([HIP-027](ipoteze/HIP-027-arborele-copierii-ascunse-text-reuse.md))
+### Ipoteza VII. Textul comun și mărturia unică: Raportul Senatului și rechizitoriile ([HIP-027](ipoteze/HIP-027-arborele-copierii-ascunse-text-reuse.md))
 
 Raportul Senatului (1994) și rechizitoriul din 2019 au în comun 178 de fragmente, cu 5.836 de cuvinte (3,6% din volumul integral; 10,3% din capitolele despre context și despre evenimentele de până în seara zilei de 22 decembrie și 1,3% din rest), și prezintă orașele din provincie cu aceleași patru abateri de la ordinea alfabetică. Dintre aceste cuvinte, 1.309 sunt proză neatribuită, adică nici citate, nici documente reproduse ([clasificarea fiecărui fragment](date/clasificare_pasaje_senat_rechizitoriu_2019_integral.csv)). Al doilea document reia pasaje din primul sau ambele derivă dintr-un text comun; în pasajele comune, concordanța lor are valoarea unei singure mărturii. Rechizitoriul din 2022 nu mai citează Raportul, exclus din probe în 2020, dar păstrează 1.185 dintre cele 1.309 cuvinte. *Sinteza Parchetelor Militare (1990–1994)*, din care rechizitoriul din 2019 reproduce extrase de 9.605 cuvinte, este un izvor comun dovedit pentru unele pasaje; pentru rest, direcția preluării rămâne incertă.
 
 ![Figura 8 — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027)](figuri/fig10_arbore_copiere_hip027.png)
 
-### Ipoteza VIII. Distribuția mențiunilor nominale în rechizitorii ([HIP-022](ipoteze/HIP-022-asimetria-memoriei-judiciare-si-sri-vol8.md))
+### Ipoteza VIII. Numărarea numelor și efectul mascării: persoanele din rechizitorii ([HIP-022](ipoteze/HIP-022-asimetria-memoriei-judiciare-si-sri-vol8.md))
 
 Ponderea celor trei inculpați în mențiunile actorilor-cheie crește de la 12,3% în Raportul Senatului la 33,1% în rechizitoriul din 2019 și la 45,3% în cel din 2022. Explicația principală este procedurală: numai persoanele în viață pot fi trimise în judecată. Corelația dintre ierarhiile actorilor din Raportul Senatului și din rechizitorii este moderată (`ρ = +0,399` în 2019 și `+0,435` în 2022); valoarea foarte slabă publicată inițial era un efect al extrasului anonimizat. Raportul Tismăneanu, consacrat dictaturii, menționează doar marginal comanda militară din decembrie 1989.
 
@@ -142,7 +142,7 @@ Rechizitoriul din 2022 atribuie forțelor MApN circa 12,6 milioane de cartușe t
 
 ## Anexe
 
-- **Anexa A — Documentare suplimentară**, în ordinea ipotezelor (A.1–A.14): temeiul codificării C1–C4 și verificarea alarmelor în Prahova, evoluția victimelor între cele două faze, rețelele de comunicații și fenomenele radar, localizarea deceselor din București, relatările despre ajutorul militar sovietic și traficul de frontieră, inventarul neconcordanțelor numerice, atestările termenului „terorist”, relațiile textuale, debutul focului în 14 orașe, expertizele criminalistice, producția de energie, parcursul dosarului principal și titularii funcțiilor centrale.
+- **Anexa A — Documentare suplimentară**, în ordinea ipotezelor (A.1–A.15): temeiul codificării C1–C4 și verificarea alarmelor în Prahova, evoluția victimelor între cele două faze, rețelele de comunicații și fenomenele radar, localizarea deceselor din București, relatările despre ajutorul militar sovietic și traficul de frontieră, inventarul neconcordanțelor numerice, atestările termenului „terorist”, relațiile textuale, debutul focului în 14 orașe, expertizele criminalistice, producția de energie, parcursul dosarului principal, titularii funcțiilor centrale și explicația procedurală a mențiunilor din rechizitorii.
 - **Anexa B — Abrevieri și notații**
 - **Anexa C — Lista celor 43 de surse**, sursele complementare și bibliografia
 - **Anexa D — Erată**: corecturile introduse în v3.2, v3.3, v3.4, v3.6, v3.7, v3.8, v3.8.1, v4.0, v4.1, v4.2 și v4.3

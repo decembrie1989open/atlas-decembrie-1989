@@ -7,8 +7,8 @@
   python3 scripturi/controale_text.py --proba   verifică funcțiile pe texte inventate
 
 Fără texte_externe/, C1 și C2 nu se pot reface; valorile lor sunt citite din tabel."""
-import contextlib, csv, io, random, re, sys
-from collections import defaultdict
+import csv, random, sys
+from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -21,15 +21,14 @@ FORME = ('terorist', 'teroristi', 'teroriste', 'terorism', 'teroare')
 INCULPATI, REPETARI, MARIME = 3, 20000, 12
 
 
-def pasaje(a, b, n=7, gol=4, minim=12, identice=0.0, strict=False):
+def pasaje(a, b, n=7, gol=4, minim=12, identice=0.0, strict=False, frecvente=frozenset()):
     """Pasajele comune: (început în A, sfârșit în A, început în B, sfârșit în B, cuvinte din A aflate în șiruri identice).
     Șirurile identice de n cuvinte sunt legate dacă între ele diferă cel mult `gol` cuvinte (strict: niciunul)."""
     poz = defaultdict(list)
     for j in range(len(b) - n + 1): poz[tuple(b[j:j + n])].append(j)
     lant = []; deschise = []
     for i in range(len(a) - n + 1):
-        L = poz.get(tuple(a[i:i + n]), ())
-        if len(L) > 15: continue                      # formulele foarte frecvente, ca în programul principal
+        L = poz.get(tuple(a[i:i + n]), ()) if hash(tuple(a[i:i + n])) not in frecvente else ()
         deschise = [c for c in deschise if i - c[-1][0] <= n + gol]
         for j in L:
             for c in reversed(deschise):
@@ -44,6 +43,11 @@ def pasaje(a, b, n=7, gol=4, minim=12, identice=0.0, strict=False):
         k = len({x + d for x, _ in c for d in range(n)})
         if min(e - s, u - t) >= minim and k >= identice * (e - s): o.append((s, e, t, u, k))
     return o
+
+
+def formule(docs, n, maxim=15):
+    """Șirurile de n cuvinte care apar de peste 15 ori în corpus: formule administrative, excluse ca în programul principal."""
+    c = Counter(hash(tuple(t[i:i + n])) for t in docs for i in range(len(t) - n + 1)); return frozenset(k for k, v in c.items() if v > maxim)
 
 
 def acoperire(sp): return {i for s, e, *_ in sp for i in range(s, e)}
@@ -86,20 +90,27 @@ nr = lambda x, z=2: f'{x:.{z}f}'.replace('.', ',')
 
 def calc_externe():
     """C1 și C2; None dacă lipsesc textele nepublicate."""
-    lin = P.citeste_paginat(P.OFF2019I); tism = R / 'texte_externe/OFF-2006-comisia-tismaneanu-raport.txt'
-    if lin is None or not tism.exists(): return None
+    lin = P.citeste_paginat(P.OFF2019I)
+    if lin is None or not (R / 'texte_externe/OFF-2006-comisia-tismaneanu-raport.txt').exists(): return None
     T, L, _ = P.unitati(lin)
     a = next(l for n, l in P.CAP_2019I if n.startswith('I ') or n == 'I-II'); b = next(l for n, l in P.CAP_2019I if n.startswith('VIII'))
     sus = {i for i, l in enumerate(L) if a <= l < b}; n1, n2 = len(sus), len(T) - len(sus)
-    cit = lambda sab: [P.tokenize(f.read_text(encoding='utf8')) for f in sorted((R / 'texte').glob(sab))]
-    G = {'Senat': cit('OFF-1994-*.txt'), 'SRI': cit('PRM-1989-sri-*.txt'), 'Tismăneanu': [P.tokenize(tism.read_text(encoding='utf8'))]}
-    def m(nume, var, control, **k):
-        s = [p for d in G[nume] for p in pasaje(T, d, **k)]
-        for prag in (PRAGURI if control == 'C1' else (12,)):
-            ac = acoperire([p for p in s if min(p[1] - p[0], p[3] - p[2]) >= prag]); x = len(ac & sus)
-            yield dict(control=control, varianta=f'{nume}, {prag} cuvinte' if control == 'C1' else var, cuvinte=len(ac), pondere=pr(len(ac) / len(T), 2), pondere_I_VII=pr(x / n1, 2), pondere_rest=pr((len(ac) - x) / n2, 2))
-    o = [r for g in G for r in m(g, '', 'C1', minim=8)]
-    for var, k in (('strictă', dict(strict=True)), ('folosită', {}), ('largă', dict(n=5, gol=6, identice=.75))): o += m('Senat', var, 'C2', **k)
+    fis = sorted((R / 'texte').glob('*.txt')) + [f for f in sorted((R / 'texte_externe').glob('*.txt')) if f.stem not in (P.OFF2022, P.OFF2019I)]
+    D = {f.stem: dict(grp=P.inst_group(f.stem), toks=P.tokenize(f.read_text(encoding='utf8', errors='replace'))) for f in fis if f.stem != P.OFF2019}
+    D[P.OFF2019I] = dict(grp='T3_PARCHET19', toks=T); G = {'Senat': 'T2_SENAT', 'SRI': 'T1_SRI', 'Tismăneanu': 'T3_TISM'}
+    def rand(control, varianta, ac):
+        x = len(ac & sus); return dict(control=control, varianta=varianta, cuvinte=len(ac), pondere=pr(len(ac) / len(T), 2), pondere_I_VII=pr(x / n1, 2), pondere_rest=pr((len(ac) - x) / n2, 2))
+    o = []
+    for nume, g in G.items():
+        d = {k: v for k, v in D.items()}; per = {(g, 'T3_PARCHET19'), ('T3_PARCHET19', g)}; _, _, sp = P.text_reuse(d, per, minim=8)
+        # (început, sfârșit) în al doilea document, apoi în primul, în ordinea alfabetică a numelor
+        s = [((x[0], x[1]) if x[2] != P.OFF2019I else (x[3], x[4]), x[5]) for x in sp]
+        for prag in PRAGURI: o.append(rand('C1', f'{nume}, {prag} cuvinte', acoperire([p for p, w in s if w >= prag])))
+    toate = [v['toks'] for v in D.values()]; F = {n: formule(toate, n) for n in (5, 7)}; S = [v['toks'] for v in D.values() if v['grp'] == 'T2_SENAT']
+    for var, k in (('strictă', dict(strict=True)), ('folosită', {}), ('largă', dict(n=5, gol=6, identice=.75))):
+        o.append(rand('C2', var, acoperire([p for d in S for p in pasaje(T, d, frecvente=F[k.get('n', 7)], **k)])))
+    u = {(r['control'], r['varianta']): r['cuvinte'] for r in o}
+    if u['C1', 'Senat, 12 cuvinte'] != u['C2', 'folosită']: sys.exit(f'Cele două programe nu dau același rezultat: {u}')
     return o
 
 
@@ -136,6 +147,7 @@ def proba():
     Z = X[:7] + t(5) + X[12:]; b3 = B[:200] + Z + B[200:]
     ok('cinci schimbate', pasaje(a, b3), []); ok('cinci schimbate, larg', len(pasaje(a, b3, n=5, gol=6, identice=.6)), 1); ok('larg, sub trei sferturi', pasaje(a, b3, n=5, gol=6, identice=.8), [])
     ok('sub prag', pasaje(A[:100] + X[:11] + A[100:], b), [])
+    ok('formule', len(formule([X * 16], 7)) > 0 and pasaje(a, b, frecvente=formule([(X + ['x']) * 16], 7)), [])
     ok('acoperire', len(acoperire([(0, 10, 0, 0, 0), (5, 12, 0, 0, 0)])), 12)
     ok('distanța', [distanta('terorist', 'terorist'), distanta('tororist', 'terorist'), distanta('turist', 'terorist') > 1], [0, 1, True])
     c = cautare('Acești tero riști și un Terorist, un tororist.'); ok('căutarea', (c['gasite'], c['fara_spatii'], c['apropiate']), (1, 2, ['tororist']))

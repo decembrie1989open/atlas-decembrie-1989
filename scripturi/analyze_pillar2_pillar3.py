@@ -208,8 +208,8 @@ def run_pillar2():
 PERECHI_POZITII = {("T2_SENAT", "T3_PARCHET19"), ("T2_SENAT", "T3_PARCHET22"), ("T3_PARCHET19", "T3_PARCHET22")}
 
 
-def text_reuse(docs, perechi=None):
-    """Secvențe comune de 7 cuvinte între grupuri instituționale, înlănțuite în pasaje de cel puțin 12 cuvinte."""
+def text_reuse(docs, perechi=None, minim=12):
+    """Secvențe comune de 7 cuvinte între grupuri instituționale, înlănțuite în pasaje de cel puțin `minim` cuvinte."""
     N = 7
     inv = defaultdict(list)
     for did, d in docs.items():
@@ -259,7 +259,7 @@ def text_reuse(docs, perechi=None):
             s1, e1 = ch[0][0], ch[-1][0] + N
             s2, e2 = ch[0][1], ch[-1][1] + N
             wlen = min(e1 - s1, e2 - s2)
-            if wlen >= 12:
+            if wlen >= minim:
                 spans.append((wlen, docs[d1]["grp"], docs[d2]["grp"]))
                 if (docs[d1]["grp"], docs[d2]["grp"]) in (perechi or PERECHI_POZITII):
                     sr_spans.append((s2, e2, d1, s1, e1, wlen))
