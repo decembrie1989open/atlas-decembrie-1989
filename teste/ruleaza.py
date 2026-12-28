@@ -81,8 +81,8 @@ def _():
     return e
 @test('Fiecare ipoteză are tipul probei, verdict și criteriu de infirmare')
 def _():
-    e=[]; H=[[c.strip() for c in l.strip('|').split('|')] for l in CORP.split('\n') if re.match(r'\| \*\*[IVX]+(\.[ab])?\*\* \|',l)][:11]; C=capitole()
-    if len(H)<11: e.append(f'tabelul din capitolul 1 are {len(H)} ipoteze, nu 11')
+    e=[]; H=[[c.strip() for c in l.strip('|').split('|')] for l in CORP.split('\n') if re.match(r'\| \*\*[IVX]+(\.[ab])?\*\* \|',l)][:10]; C=capitole()
+    if len(H)<10: e.append(f'tabelul din capitolul 1 are {len(H)} ipoteze, nu 10')
     for h in H:
         if len(h)!=5: e.append(f'{h[0]}: {len(h)} coloane, nu 5'); continue
         if not h[2].startswith(('Statistică','Deterministă','Documentară','Descriptivă')): e.append(f'{h[0]}: tip de probă necunoscut „{h[2]}”')

@@ -3,8 +3,7 @@ id: HIP-013
 titlu: "Anchetele despre Decembrie 1989 în șase hotărâri CEDO (2009–2016)"
 data_formulare: 2026-12-20
 versiune: v3.8
-ipoteza: "Ipoteza V.b. Anchetele au fost conduse, cel puțin până în 2004, de procurori militari fără independență ierarhică față de instituția cercetată."
-verdict: "Susținută ca deficiență instituțională constatată de Curte; efectul asupra soluțiilor nu este dovedit și explică numai o parte a blocajului judiciar."
+rol: "Context al Ipotezei V. Constatările aparțin CEDO, nu sunt un rezultat al studiului și nu primesc un verdict."
 incadrare: "capitolul 15, Figura 6, împreună cu HIP-011"
 statut_constatare: "verificare documentară directă"
 statut_noutate: "cunoscut, inclusiv din hotărârile CEDO"
@@ -21,11 +20,11 @@ surse_implicate:
 
 # HIP-013 — Anchetele despre Decembrie 1989 în șase hotărâri CEDO
 
-## 1. Ipoteza
+## 1. Constatarea
 
 Șase hotărâri CEDO pronunțate între `2009` și `2016` descriu anchete închise în anii 1990 și reluate ulterior, într-o perioadă în care procurorii militari făceau parte din ierarhia militară. Ele oferă o explicație instituțională parțială pentru slăbiciunea anchetelor, fără să stabilească autorii faptelor. Subordonarea militară nu explică toate cazurile: la Târgu Secuiesc ancheta aparținea procurorilor civili (*Agache*, `§9`).
 
-**Cum poate fi infirmată:** prin acte care arată că procurorii militari nu erau subordonați ierarhic. Ponderea acestui factor în soluțiile de închidere ar fi redusă de documente care indică alte motive.
+**Statutul în lucrare.** Până la versiunea 4.2, constatarea era Ipoteza V.b. Efectul ei asupra soluțiilor nu poate fi testat cu documentele publice; motivele sunt arătate în capitolul 15.
 
 Presa a relatat despre trei hotărâri CEDO noi, pronunțate în toamna anului `2026` (*Gîndilă*, *Sandu* și *Chirca*). Ele nu sunt incluse în corpus.
 
