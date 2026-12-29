@@ -90,7 +90,7 @@ Pentru fiecare relație examinată statistic a fost ales un singur test principa
 | Frontiera cu URSS și morți | `0,0285` | `0,0856` | Nesemnificativ după corecție |
 | Distrugerea arhivelor și morți | `0,5672` | `0,5672` | Neconcludent |
 
-Ipotezele au fost formulate după explorarea acelorași date, astfel încât valorile `p` nu au caracterul confirmator al unui test stabilit anterior analizei. Procedura este descrisă în capitolul 4, iar testele T1–T3, în capitolul 5; ele au fost stabilite printr-un protocol anterior codificării.
+Ipotezele au fost formulate după explorarea acelorași date (secțiunea *De unde provin cele zece ipoteze*, la începutul părții I), astfel încât valorile `p` nu au caracterul confirmator al unui test stabilit anterior analizei. Procedura este descrisă în capitolul 4, iar testele T1–T3, în capitolul 5; ele au fost stabilite printr-un protocol anterior codificării.
 
 ### Sursele și statutul lor procedural
 
@@ -105,6 +105,58 @@ Sunt numite persoanele care ocupau funcții de conducere la nivel central, cele 
 ---
 
 # Partea I. Metoda
+
+### Cum este verificată o ipoteză
+
+Capitolele 2–6 prezintă procedeele separat. Secțiunea de față arată cum se combină ele în verificarea unei ipoteze și în ce capitol este explicat fiecare.
+
+Procedeul de verificare depinde de obiectul afirmației. Lucrarea folosește trei tipuri de probă, iar fiecare ipoteză este încadrată în unul dintre ele.
+
+| Tipul probei | Obiectul afirmației | Procedeul | Limita concluziei | Ipotezele |
+|---|---|---|---|---|
+| Deterministă | Conținutul unui document: prezența unui termen, corectitudinea unui total, identitatea unor pasaje din două texte | Căutare în text, recalculare, comparație automată a textelor (capitolul 4) | Rezultatul este același la orice repetare. Nu stabilește cauza unei erori și nici dacă documentul este complet | IV–VII (capitolele 12–15) |
+| Statistică | Asocierea dintre două caracteristici ale unei mulțimi de cazuri: județe, orașe, întâlniri între unități | Codificarea tuturor cazurilor după o regulă scrisă, urmată de un test de asociere (capitolele 4 și 5) | Stabilește dacă asocierea observată o depășește pe cea care ar rezulta din întâmplare, nu și dacă este cauzală | I–III (capitolele 8–11) |
+| Documentară | Existența unei decizii, datarea unui fapt sau caracterizarea unei acțiuni, atunci când datele nu permit un test | Se precizează documentul care ar atesta afirmația și se constată dacă el se află în corpus (capitolul 3) | Concluzia este valabilă în limitele corpusului. Absența documentului nu dovedește absența faptului | VIII–X (capitolele 16–18) |
+
+Verificarea statistică are șase etape, a căror ordine este obligatorie. (1) Ipoteza este reformulată ca relație între două caracteristici observabile și se precizează rezultatul care ar infirma-o. (2) Se stabilește populația, adică toate cazurile care îndeplinesc o regulă scrisă, nu numai cele deja cunoscute. (3) Se scrie regula de codificare, criteriul după care fiecărui caz i se atribuie o categorie. (4) Se aleg testul statistic și pragul de semnificație. Primele patru etape sunt consemnate într-un protocol datat, anterior codificării. (5) Cazurile sunt codificate pe texte mascate, din care au fost eliminate numele și deznodământul, de un codificator care nu cunoaște ipoteza. (6) Se efectuează calculul, se examinează explicațiile concurente și se formulează verdictul, pe scara din capitolul 1.
+
+Ipoteza III ilustrează aceste etape. Relația examinată este cea dintre posibilitatea verificării reciproce și deschiderea focului, la întâlnirile dintre forțe aflate de aceeași parte. Populația cuprinde toate întâlnirile consemnate în documente, inclusiv cele încheiate fără foc: 102. Textul permite codificarea a 42 dintre ele. Atunci când verificarea era posibilă, focul a fost deschis în 4 din 21 de întâlniri; atunci când nu era posibilă, în 17 din 21. Testul stabilește probabilitatea ca o asemenea diferență să apară din întâmplare; limitele rezultatului sunt discutate în capitolul 10, iar cazul este prezentat etapă cu etapă în capitolul 19.
+
+Ordinea descrisă nu a fost respectată de toate testele. Testele T1–T3 au un protocol anterior codificării (capitolul 5). Testele pe județe din capitolul 8 au fost formulate după explorarea acelorași date, astfel încât valorile lor `p` nu au caracter confirmator, ceea ce capitolele 1 și 8 precizează.
+
+Capitolele Părții I urmează aceste etape: capitolul 2 prezintă literatura din care provin procedeele, capitolul 3, sursele și seturile de date, capitolul 4, calculele, explicate pe exemple reduse, capitolul 5, folosirea unui model de limbaj drept codificator și erorile măsurate ale acestui procedeu, iar capitolul 6, controlul concordanței cifrelor de la o versiune la alta.
+
+### De unde provin cele zece ipoteze
+
+Ipotezele nu au fost stabilite înaintea citirii corpusului. Ele au rezultat din explorarea lui, între 20 și 25 decembrie 2026, și au fost selectate de autor după patru criterii. Secțiunea descrie acest parcurs, deoarece de el depinde valoarea testelor.
+
+Explorarea a produs 29 de ipoteze de lucru, numerotate `HIP-001`–`HIP-029`. Ele au fost propuse de modelul de limbaj în cursul lecturii corpusului, la cererea autorului, fiecare într-o fișă cu enunțul, sursele și criteriul de infirmare. Primele 15, din 20 decembrie, erau constatări punctuale: erori de adunare în bilanțuri, atestările termenului „terorist”, datarea unor documente diplomatice. La 21 decembrie au fost formulate patru ipoteze despre violența de după 22 decembrie: asocierea cu garnizoanele, lipsa legăturilor dintre unități, cele două faze și perechile de orașe vecine. Între 22 și 25 decembrie s-au adăugat cazul București și verificările asupra textelor: pasajele comune, numărarea numelor, datarea primelor focuri și consumul de muniție.
+
+Autorul a reținut o ipoteză dacă îndeplinea patru criterii. (1) Perioada: privește violența de după 22 decembrie sau documentele care o descriu. (2) Posibilitatea verificării: există un test statistic, un calcul asupra textului sau un document care ar putea-o infirma. (3) Generalitatea: privește mai multe cazuri, nu un singur oraș sau o singură eroare. (4) Unitatea: cuprinde o singură afirmație. Criteriile au fost aplicate de autor în cursul lucrului, fără a fi consemnate; formularea lor este ulterioară selecției.
+
+Dintre cele 29 de fișe, 17 au fost grupate în cele zece ipoteze, una a rămas în Anexa E.8, iar 11 au fost abandonate.
+
+| Ipoteza | Fișele din care provine | Data fișelor |
+|---|---|---|
+| I | `HIP-018`, `HIP-016`, `HIP-024` | 21–25 decembrie |
+| II | `HIP-019` | 21 decembrie |
+| III | `HIP-017`, `HIP-007` | 20–21 decembrie |
+| II și III, București | `HIP-020` | 22 decembrie |
+| IV | `HIP-027` | 25 decembrie |
+| V | `HIP-022` | 25 decembrie |
+| VI | `HIP-003` | 20 decembrie |
+| VII | `HIP-011`, `HIP-013` | 20 decembrie |
+| VIII | `HIP-012`, `HIP-010`, `HIP-005` | 20 decembrie |
+| IX | `HIP-028` | 25 decembrie |
+| X | `HIP-029` | 25 decembrie |
+
+Cele 11 fișe abandonate și motivul fiecăreia sunt enumerate în Anexa F. Două priveau represiunea de până la 22 decembrie, două, un singur oraș sau o singură eroare, două reuneau constatări fără legătură între ele și au fost împărțite, două au fost absorbite sau înlocuite de alte ipoteze, una privea presa, iar una presupunea o intenție pe care documentele nu o dovedesc. A unsprezecea, ipoteza despre comanda disputată a armatei, a fost reexaminată la 27 decembrie și nu a fost reținută, deoarece două dintre cele trei consecințe ale ei nu s-au verificat.
+
+Acest parcurs limitează concluziile în mod diferit, după tipul probei. Proba deterministă (Ipotezele IV–VII) este cel mai puțin afectată: prezența unui termen într-un text sau corectitudinea unui total nu depind de momentul în care a fost pusă întrebarea; depind de el numai alegerile de calcul, adică pragurile și listele de nume, verificate prin variantele din capitolul 4. Proba statistică (Ipotezele I–III) este cea mai afectată. Ipotezele au fost formulate după citirea acelorași date pe care sunt testate, iar lista garnizoanelor a fost întocmită după cunoașterea bilanțurilor. Valorile `p` arată, de aceea, că o relație există în date, fără a o confirma independent, iar corecția pentru teste multiple acoperă numai testele raportate, nu și încercările care le-au precedat. Variantele de calcul și repetarea pe statistica lui Marin (2010) arată că rezultatul nu depinde de un județ, de o codificare sau de o singură sursă a cifrelor; ele nu sunt confirmări independente, deoarece privesc aceleași decese. Numai testele T1–T3 au avut un protocol anterior codificării, iar ipotezele lor provin tot din explorarea corpusului. Proba documentară (Ipotezele VIII–X) este puțin afectată, deoarece concluzia ei este oricum limitată la conținutul corpusului.
+
+O confirmare ar cere date care nu au fost văzute la formularea ipotezelor: o listă a garnizoanelor întocmită de alt cercetător, după un document din epocă, o codificare făcută de persoane care nu cunosc bilanțul sau alte date despre aceleași zile. Evenimentul fiind unic, testele nu pot fi repetate pe un eșantion nou.
+
+În sfârșit, ipotezele au fost propuse de un model de limbaj și selectate de un singur autor. Alt cercetător, pe același corpus, ar fi putut reține alte ipoteze, iar unele dintre cele reținute pot relua observații din literatura pe care modelul a parcurs-o la antrenare (capitolul 7).
 
 ## 2. Literatura metodei
 
@@ -265,7 +317,7 @@ Un exemplu arată cum lucrează. Capitolul 19 citează fraza „Sosirea subunit�
 
 Două scripturi, adică două programe scurte, compară citatele cu sursele. Ambele normalizează textul, împart fiecare citat la punctele de omisiune și caută segmentele de cel puțin 12 caractere la locul indicat, cu o toleranță de cinci linii. Scriptul `audit_corpus.py` controlează fișele de ipoteză, documente separate în care sunt adunate dovezile fiecărei ipoteze, și extrasele din directorul `extractii/`. Fișele cuprind 194 de *ancore*, adică trimiteri la un loc precis dintr-o sursă, toate verificate automat; 49 dintre ele privesc surse neincluse în repository și pot fi verificate numai după descărcarea acestora.
 
-Scriptul `audit_citate.py` controlează textele puse între ghilimele în lucrare, cu excepția Anexei D, și în paginile site-ului, cu excepția tabelelor de erată. Trimiterile la pagini au o toleranță de o pagină, iar citatele mai scurte de 12 caractere, 52 la număr, sunt căutate numai la locul indicat. Dintre cele 642 de ocurențe (313 în lucrare și 329 pe site), 488 reproduc surse și au fost regăsite la locul indicat; pentru 274 dintre acestea este nevoie de texte neincluse în repository. Celelalte 154 sunt titluri, nume de cauze, termeni discutați și formulări proprii, precum și șase ocurențe pentru care nu există un text de comparație. Toate sunt declarate, cu motivul, în `date/citate_exceptii.csv`. În 38 de cazuri, comparația s-a făcut cu transcrieri de lucru ale unor scanări, iar pasajele au fost confruntate separat cu imaginea. **Verificarea stabilește numai că textul citat există în sursă, la locul indicat.**
+Scriptul `audit_citate.py` controlează textele puse între ghilimele în lucrare, cu excepția Anexei D, și în paginile site-ului, cu excepția tabelelor de erată. Trimiterile la pagini au o toleranță de o pagină, iar citatele mai scurte de 12 caractere, 52 la număr, sunt căutate numai la locul indicat. Dintre cele 644 de ocurențe (314 în lucrare și 330 pe site), 488 reproduc surse și au fost regăsite la locul indicat; pentru 274 dintre acestea este nevoie de texte neincluse în repository. Celelalte 156 sunt titluri, nume de cauze, termeni discutați și formulări proprii, precum și șase ocurențe pentru care nu există un text de comparație. Toate sunt declarate, cu motivul, în `date/citate_exceptii.csv`. În 38 de cazuri, comparația s-a făcut cu transcrieri de lucru ale unor scanări, iar pasajele au fost confruntate separat cu imaginea. **Verificarea stabilește numai că textul citat există în sursă, la locul indicat.**
 
 ![Figura 5 — Verificarea unui citat: textul din lucrare, locul indicat din sursă și comparația lor, urmate de rezultatul pentru toate citatele](../figuri/scheme/m9.png)
 
@@ -366,7 +418,7 @@ Produsele sunt calculate cu valorile nerotunjite, astfel încât ultima zecimal�
 
 *Rezultatul din lucrare.* Frontiera cu URSS arată efectul corecției. Luată separat, valoarea 0,0285 ar fi fost considerată semnificativă; ca unul dintre cele șapte teste, ea devine 0,0856 și nu mai poate fi deosebită de o coincidență. Asocierea cu garnizoanele se menține.
 
-Varianta simplă, care poartă numele matematicianului Carlo Emilio Bonferroni, înmulțește toate valorile cu numărul testelor. Varianta în trepte, propusă de statisticianul Sture Holm (1979) și folosită aici, oferă aceeași protecție, dar este mai puțin severă. Corecția nu înlătură o altă limită: ipotezele au fost formulate după examinarea acelorași date, iar confirmarea lor ar cere date independente.
+Varianta simplă, care poartă numele matematicianului Carlo Emilio Bonferroni, înmulțește toate valorile cu numărul testelor. Varianta în trepte, propusă de statisticianul Sture Holm (1979) și folosită aici, oferă aceeași protecție, dar este mai puțin severă. Corecția nu înlătură o altă limită: ipotezele au fost formulate după examinarea acelorași date, iar confirmarea lor ar cere date independente (secțiunea *De unde provin cele zece ipoteze*).
 
 **Controlul prin populația urbană.** Orașele mari puteau avea atât garnizoane, cât și mai multe victime. Pentru a separa cele două efecte, sunt comparate între ele numai județe cu populații urbane apropiate.
 
@@ -615,7 +667,7 @@ Rezultatul are patru limite:
 
 ### Folosirea inteligenței artificiale
 
-Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5.6 (Anthropic) și Gemini 4 Carbon (Google), cu nivelul de efort setat pe „extra”. Acestea au fost folosite pentru căutarea în corpus, formularea ipotezelor, scrierea codului, redactare și revizie. În versiunea 4.0, instanțe separate ale modelului Claude Opus 5.6 au fost folosite și drept codificatori, în condițiile descrise la secțiunea privind codificarea pe text mascat. Gemini 4 Hydrogen a fost folosit numai pentru repetarea experimentelor E1–E4. Autorul a ales întrebările, a stabilit conținutul reținut și a verificat vizual tabelele esențiale din Vol. 9. Citatele și cifrele calculate sunt verificate cu scripturile publice, nu preluate din memoria modelului.
+Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5.6 (Anthropic) și Gemini 4 Carbon (Google), cu nivelul de efort setat pe „extra”. Acestea au fost folosite pentru căutarea în corpus, formularea ipotezelor (secțiunea *De unde provin cele zece ipoteze*), scrierea codului, redactare și revizie. În versiunea 4.0, instanțe separate ale modelului Claude Opus 5.6 au fost folosite și drept codificatori, în condițiile descrise la secțiunea privind codificarea pe text mascat. Gemini 4 Hydrogen a fost folosit numai pentru repetarea experimentelor E1–E4. Autorul a ales întrebările, a stabilit conținutul reținut și a verificat vizual tabelele esențiale din Vol. 9. Citatele și cifrele calculate sunt verificate cu scripturile publice, nu preluate din memoria modelului.
 
 Această organizare a muncii nu a prevenit toate erorile. Versiunea 3.1 conținea afirmații fără acoperire în surse, inclusiv una într-o figură, enumerate în erata de pe site (Anexa D). Reviziile ulterioare, realizate tot cu asistență AI, nu înlocuiesc evaluarea unui istoric.
 
@@ -2659,3 +2711,21 @@ Obiectele examinate în 1991 au fost predate la peste un an după fapte. O confu
 **Simulatoarele de foc.** Folosirea lor ar explica o parte din consum prin provocare, dar niciun document nu descrie un exemplar examinat. Ambele rechizitorii susțin că ancheta nu a găsit nicio probă (`OFF-2019 L4481–4485`; `OFF-2022, p. 299`), în timp ce Raportul Senatului afirmă că unele au fost capturate; potrivit militarilor, ar fi fost predate Procuraturii, unde evidența lor nu mai poate fi urmărită (Partea IV, L999). Același raport reproduce declarațiile a doi locuitori din zona Televiziunii care descriu asemenea dispozitive (Partea IV, L997–998).
 
 Rechizitoriul din 2022 reproduce, la rândul lui, declarațiile a doi foști miniștri ai apărării: potrivit primului, asemenea dispozitive se fabricau în România din anii 1970; potrivit celui de-al doilea, care nu le-a văzut, le deținea numai Batalionul 404 Buzău. O notă nesemnată și nedatată relatează că militari ai acestui batalion au instalat simulatoare în jurul Comitetului Județean din Timișoara (p. 300–301), deci înainte de 22 decembrie și de către armată. Începând cu 22 decembrie, batalionul a acționat la București; acuzarea precizează că deținerea dispozitivelor nu dovedește folosirea lor (p. 300). Întrebat cine deținea asemenea aparate, fostul șef al Departamentului Securității Statului răspunsese că „tot Securitatea le avea” (Partea IV, L995). Bălan arată că armata nu a prezentat anchetei asemenea aparate, dar, pe baza martorilor oculari, consideră că ele au fost folosite (`Bălan 2011, p. 170`). Sinteza militară din 1991 susține că dispozitivele au fost folosite „pe scară largă” (`CAAT-1991, p. 189`), iar *Sinteza Parchetelor*, că nu s-au găsit (p. 132), afirmație care, după context, privește numai o zonă a Capitalei. Lipsa lor din dosar nu permite deci concluzia că ele nu au fost folosite.
+
+## Anexa F — Ipotezele de lucru care nu au fost reținute
+
+Anexa enumeră cele 11 ipoteze de lucru care nu au ajuns în lucrare, dintre cele 29 descrise în secțiunea *De unde provin cele zece ipoteze*, de la începutul părții I. Motivele au fost stabilite la 29 decembrie 2026, din conținutul fișelor și din textul lucrării, și au fost confirmate de autor; numai pentru `HIP-021` există o consemnare anterioară, din 27 decembrie. Fișele nu sunt publicate.
+
+| Fișa (data) | Ce susținea | Ce se regăsește în lucrare | Motivul abandonării |
+|---|---|---|---|
+| `HIP-001` (20 decembrie) | Detașarea armatei în economie ar fi lăsat garnizoana Timișoara fără efective la 17 decembrie | Nimic | Privește represiunea de până la 22 decembrie; un singur caz, fără test |
+| `HIP-002` (20 decembrie) | O eroare de datare într-o ediție americană a documentelor diplomatice (19 în loc de 20 decembrie) | Convorbirea din 20 decembrie, în Anexa E.11 | Constatare punctuală |
+| `HIP-004` (20 decembrie) | Trei constatări despre frontiere, un zvon și umflarea cifrelor victimelor | Traficul de frontieră, în Anexa E.11 | Reunea teme fără legătură între ele |
+| `HIP-006` (20 decembrie) | Ordine contradictorii ale Ministerului Apărării Naționale la 17 decembrie, la Timișoara | Nimic | Privește 17 decembrie; reconstituire, fără test |
+| `HIP-008` (20 decembrie) | Sibiu față de Cluj: trei versiuni oficiale ale unui zbor și cauzele bilanțului de la Sibiu | Perechea Turda–Cluj (Ipoteza II) | Înlocuită de comparația pe perechi (`HIP-019`) |
+| `HIP-009` (20 decembrie) | Otopeni și USLA: foc între unități proprii, alături de cazuri neexplicate | Anexa E.7 și capitolul 11 | Absorbită în cazul București (`HIP-020`) și în Ipoteza III |
+| `HIP-014` (20 decembrie) | *Misiuni-capcană* ca tipar național; mesaje ale USLA nedifuzate de televiziune | Nimic, ca tipar | Presupune o intenție pe care documentele nu o dovedesc |
+| `HIP-015` (20 decembrie) | Trei constatări din volumele SRI: comunicațiile radio, efectivele Securității, energia | Efectivele (Ipoteza I), energia (Anexa E.8), comunicațiile radio (Ipoteza III) | Împărțită între alte fișe |
+| `HIP-021` (23 decembrie) | Comanda armatei, împărțită între sediul Comitetului Central și Ministerul Apărării Naționale; rolul Direcției Operații | Anexa E.3 | Reexaminată la 27 decembrie: două dintre cele trei consecințe ale ei nu s-au verificat |
+| `HIP-025` (23 decembrie) | Sibiu în detaliu: 86 de morți și patru anomalii | Calculul fără Sibiu și Brașov (Ipoteza I) | Studiu al unui singur oraș |
+| `HIP-026` (23 decembrie) | Creșterea cifrelor victimelor în presa internațională, de la 73 la 100.000 | Cifrele din stenograma de la Târgoviște, în Anexa A.7 | Privește presa, nu documentele oficiale |

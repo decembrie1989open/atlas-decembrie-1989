@@ -12,7 +12,7 @@ PAGINI=(('index.html','Acasă','Sinteza studiului și cele zece ipoteze'),
  ('pilon3.html','Explicațiile concurente și limitele calculului','Capitolele 16–18: Ipotezele VIII–X'),
  ('concluzii.html','Întrebarea, literatura și concluziile','Capitolele 1, 7 și 20'),
  ('actori.html','Actorii și relațiile dintre ei','Arborele actorilor, cu biografii și surse'),
- ('anexe.html','Anexele: reguli, dosar, surse și erată','Anexele A–E'))
+ ('anexe.html','Anexele: reguli, dosar, surse și erată','Anexele A–F'))
 def pager(f):
     i=[p[0] for p in PAGINI].index(f); L=[]
     link=lambda p,cl,et:f'    <a class="pager-link {cl}" href="{p[0]}">\n      <span class="pager-dir">{et}</span>\n      <span class="pager-title">{p[1]}</span>\n      <span class="pager-sub">{p[2]}</span>\n    </a>\n'
@@ -27,7 +27,7 @@ def aplica(f,t):
 # ---------- cuprinsul de pe prima pagină ----------
 # pagina: (clasa culorii, eticheta, descrierea, [(capitol sau semn, ancora, textul; None = titlul din lucrare)])
 CUPRINS={
- 'metodologie.html':('ox','Metoda · Capitolele 2–6','Statistica, comparația textelor, modelul de limbaj drept codificator și erorile lor măsurate.',[(2,'literatura-metodei',None),(3,'corpus',None),(4,'procedee',None),(5,'codificare',None),(6,'reproducere',None),('–','explorer','Tabel interactiv: 42 de unități teritoriale')]),
+ 'metodologie.html':('ox','Metoda · Capitolele 2–6','Statistica, comparația textelor, modelul de limbaj drept codificator și erorile lor măsurate.',[('–','verificare','Cum este verificată o ipoteză'),('–','provenienta','De unde provin cele zece ipoteze'),(2,'literatura-metodei',None),(3,'corpus',None),(4,'procedee',None),(5,'codificare',None),(6,'reproducere',None),('–','explorer','Tabel interactiv: 42 de unități teritoriale')]),
  'ghid.html':('ox','Ghidul · Capitolul 19','Cum pot fi folosite procedeele de istorici, juriști și jurnaliști; un caz urmat pas cu pas.',[(19,'ghid',None)]),
  'pilon1.html':('','Aplicația · Capitolele 8–10','Garnizoanele majore, condițiile locale, comunicațiile și alarmele.',[(8,'hip-018',None),(9,'hip-019',None),(10,'hip-017',None)]),
  'bucuresti.html':('','Aplicația · Capitolul 11','Studiu de caz pentru Ipotezele II și III.',[(11,'focare',None),(11,'tvr','Televiziunea: distribuția în timp a răniților'),(11,'dispozitiv','Dispozitivul militar, pe obiective (tabel interactiv)')]),
@@ -35,13 +35,13 @@ CUPRINS={
  'pilon3.html':('p3','Aplicația · Capitolele 16–18','Intervenția sovietică, primele focuri și muniția.',[(16,'hip-012',None),(17,'hip-028',None),(18,'hip-029',None)]),
  'concluzii.html':('','Capitolele 1, 7 și 20','Întrebările studiului, explicațiile propuse de alți autori și ceea ce s-a putut verifica.',[(1,'intrebarea',None),(7,'literatura',None),(20,'concluzii',None)]),
  'actori.html':('ox','Actorii','Funcțiile, afilierile atribuite și conflictele, la patru momente din decembrie 1989.',[('–','','Arborele interactiv și biografiile')]),
- 'anexe.html':('ox','Anexele A–E','Regulile și testele, dosarul documentar, sursele și corecturile.',[('A, E','anexele-a-e','Regulile și testele; dosarul documentar'),('B','anexa-b','Abrevieri și notații'),('C','anexa-c','Lista celor 43 de surse'),('D','anexa-d','Erată')])}
+ 'anexe.html':('ox','Anexele A–F','Regulile și testele, dosarul documentar, sursele și corecturile.',[('A, E','anexele-a-e','Regulile și testele; dosarul documentar'),('B','anexa-b','Abrevieri și notații'),('C','anexa-c','Lista celor 43 de surse'),('D','anexa-d','Erată'),('F','ipoteze-de-lucru','Ipotezele de lucru care nu au fost reținute')])}
 def figuri(lucrare):
     """{capitolul sau anexa: „Fig. 3–5”}, după locul legendelor din lucrare"""
     import re
     c=None; F={}
     for l in lucrare.split('\n'):
-        if m:=re.match(r'## (?:(\d+)\.|Anexa ([A-E])\b)',l): c=m[1] or m[2]
+        if m:=re.match(r'## (?:(\d+)\.|Anexa ([A-F])\b)',l): c=m[1] or m[2]
         elif m:=re.match(r'!\[Figura (\d+) ',l): F.setdefault(c,[]).append(int(m[1]))
     for k,x in F.items():
         if x!=list(range(x[0],x[-1]+1)): raise ValueError(f'capitolul {k}: figurile {x} nu sunt consecutive')

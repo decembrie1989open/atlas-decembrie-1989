@@ -5,7 +5,7 @@
   python3 -B scripturi/genereaza_site.py --proba     nu scrie nimic; eșuează dacă o pagină diferă de lucrare sau dacă un bloc al lucrării lipsește de pe site
 
 O zonă marcată:   <!-- lucrare: LOC | CE | opțiuni -->…<!-- /lucrare -->
-  LOC   numărul capitolului (8), anexa (A, A.2, B, C, D, E.4), „ER” (erata v3.2–v4.2, din fișierul ei), „sinteza”
+  LOC   numărul capitolului (8), „P1” (secțiunile de la începutul părții I, dinaintea capitolului 2), anexa (A, A.2, B, C, D, E.4, F), „ER” (erata v3.2–v4.2, din fișierul ei), „sinteza”
   CE    titlu · titlu-intreg (cu „Ipoteza II.”) · numar · nota (LOC antet) · caseta [k] · intro · text · infirmare [k] · tabel k · legenda k · randuri k · sectiune: Titlul · procedee · surse · lista · enunt II (propoziția ipotezei, până la primul „;”)
         „sectiune: Titlul / 2” sau „/ Începutul grupei” alege o grupă, adică paragrafele de după un titlu îngroșat de la începutul unui paragraf (0 = cele dinaintea primului)
   opțiuni  tabele (tabelele rămân în text) · fara-titlu · carduri · rand (casete pe rânduri, cu tabele) · grupa-titlu · stats · p=1-2 (paragrafele indicate) · f=1-3 (frazele indicate) · fara-lead (fără titlul îngroșat) · inline (fără <p>)
@@ -20,7 +20,7 @@ R=legaturi.R; PAGINI=('index.html','concluzii.html','metodologie.html','ghid.htm
 # Adresa fiecărui capitol și a fiecărei anexe. Adresele publicate nu se schimbă, chiar dacă numărul capitolului se schimbă.
 TINTE={'1':'index.html#ipoteze','2':'metodologie.html#literatura-metodei','19':'ghid.html#ghid','3':'metodologie.html#corpus','4':'metodologie.html#procedee','5':'metodologie.html#codificare','6':'metodologie.html#reproducere','7':'concluzii.html#literatura','8':'pilon1.html#hip-018',
  '9':'pilon1.html#hip-019','10':'pilon1.html#hip-017','11':'bucuresti.html#focare','12':'pilon2.html#hip-027','13':'pilon2.html#hip-022','14':'pilon2.html#hip-003','15':'pilon2.html#hip-011','16':'pilon3.html#hip-012',
- '17':'pilon3.html#hip-028','18':'pilon3.html#hip-029','20':'concluzii.html#concluzii','B':'anexe.html#anexa-b','C':'anexe.html#anexa-c','D':'anexe.html#anexa-d','A':'anexe.html#anexele-a-e','E':'anexe.html#anexele-a-e'}
+ '17':'pilon3.html#hip-028','18':'pilon3.html#hip-029','20':'concluzii.html#concluzii','B':'anexe.html#anexa-b','C':'anexe.html#anexa-c','D':'anexe.html#anexa-d','A':'anexe.html#anexele-a-e','E':'anexe.html#anexele-a-e','F':'anexe.html#ipoteze-de-lucru','P1':'metodologie.html#verificare'}
 IPOTEZE={m[2]:m[1] for m in re.finditer(r'(?m)^## (\d+)\. Ipoteza ([IVX]+)\.',(R/'working-paper/atlas-decembrie-1989-working-paper-v3.md').read_text(encoding='utf8'))}   # numărul ipotezei → capitolul
 
 # ---------- textul ----------
@@ -43,10 +43,11 @@ def blocuri(md,cap=None):
     def pune(f,s): B.append(Bloc(f,s,cap,sect,gr))
     while i<len(L):
         l=L[i].rstrip(); i+=1
+        if re.match(r'# Partea I\. ',l): cap,sect,gr='P1',None,0   # secțiunile dintre titlul părții I și capitolul 2
         if not l or l=='---' or re.match(r'# ',l): continue
         m=re.match(r'(#{2,3}) (.+)',l)
         if m:
-            t=m[2]; a=re.match(r'(?:Anexa )?([A-E](?:\.\d+)?|\d+)\b',t); gr=0
+            t=m[2]; a=re.match(r'(?:Anexa )?([A-F](?:\.\d+)?|\d+)\b',t); gr=0
             if len(m[1])==2 or re.match(r'[AE]\.\d',t): cap,sect=a[1],None; pune('titlu',t)
             else: sect=t; pune('h3',t)
         elif l[0]=='>':
@@ -83,7 +84,7 @@ def tabel(b,titlu):
         return '<tr>'+''.join((f'<th scope="row">{linie(x)}</th>' if k==0 and b.cap in RAND_TH else f'<td{" class=%snum%s"%(chr(34),chr(34)) if num[k] else ""}>{linie(x)}</td>') for k,x in enumerate(c))+'</tr>'
     return (f'<div class="table-card"><div class="table-scroll full" tabindex="0" role="region" aria-label="{html.escape(titlu)}"><table class="data-grid">\n<thead><tr>'
       +''.join(f'<th scope="col"{" class=%snum%s"%(chr(34),chr(34)) if n else ""} style="cursor:default;">{linie(x)}</th>' for x,n in zip(a,num))+'</tr></thead>\n<tbody>\n'+'\n'.join(map(rand,b.src[2:]))+'\n</tbody></table></div></div>')
-RAND_TH={'1','2','4','7','19','20','B'}
+RAND_TH={'1','2','4','7','19','20','B','F','P1'}
 fara_hip=lambda t:re.sub(r'\s*\((?:`HIP-\d+`(?: \+ )?)+\)$','',t)
 def caseta(P):
     o=[]
@@ -95,7 +96,7 @@ def randare(B):
     n=defaultdict(int)
     for b in B:
         tot=b.sect in('Bibliografie','Sistemul de citare')
-        if b.fel=='titlu': b.html=f'<h2>{linie(re.sub(r"^(?:Anexa [A-E] — |[0-9]+[.] (?:Ipoteza [IVX]+[.] )?)","",fara_hip(b.src)))}</h2>'
+        if b.fel=='titlu': b.html=f'<h2>{linie(re.sub(r"^(?:Anexa [A-F] — |[0-9]+[.] (?:Ipoteza [IVX]+[.] )?)","",fara_hip(b.src)))}</h2>'
         elif b.fel in('h3','h3b'): b.html=f'<h3>{linie(b.src)}</h3>'
         elif b.fel=='h4': b.html=f'<h4>{linie(b.src)}</h4>'
         elif b.fel=='caseta': b.html=caseta(b.src)
@@ -110,7 +111,7 @@ def randare(B):
     nou,jurnal=legaturi.leaga(corp,TINTE)
     for i,x in re.findall(r'(?s)<!--bloc (\d+)-->(.*?)(?=<!--capitol|\Z)',nou): B[int(i)].html=re.sub(r'(?s)<code>(.*?)</code>',rupe,x)
     for b in B:
-        if b.fel=='tabel' and b.cap in('1','20'): b.html=ipoteze_in_tabel(b.html)
+        if b.fel=='tabel' and b.cap in('1','20','P1'): b.html=ipoteze_in_tabel(b.html)
     return jurnal
 def rupe(m):
     """Numele lungi de fișiere se pot despărți la capăt de rând, după linia de subliniere."""
@@ -146,7 +147,7 @@ def alege(B,loc,ce,op):
     elif fel=='intro': X=[b for b in C if b.sect is None and (b.fel in('p','lista') or schema(b))]
     elif fel=='surse': X=[b for b in C if b.fel=='tabel'][:1]
     elif fel=='procedee': X=[b for b in C if b.sect==C_PROC]
-    else: X=[b for b in C if (b.sect is not None or loc[0] in 'ABCDEs') and b.fel not in('titlu','caseta','infirmare')]
+    else: X=[b for b in C if (b.sect is not None or loc[0] in 'ABCDEFs') and b.fel not in('titlu','caseta','infirmare')]
     if not X: raise ValueError(f'{loc} | {ce}: niciun bloc')
     return X
 def absent(b):

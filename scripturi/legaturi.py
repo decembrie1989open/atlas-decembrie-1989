@@ -149,7 +149,7 @@ class Legator:
         for a,b,n in lista(r'[Cc]apitol(?:ul|ului|ele|elor)',r'\d+(?![\d.])',t):
             if s.capitol in('D','ER'): continue   # în erată, numerele capitolelor sunt cele vechi
             if n!=s.capitol: o.append((a,b,s.tinta(n,t)))
-        for a,b,n in lista(r'Anex(?:a|ei|ele|elor)',r'[A-E](?:\.\d+)?\b',t):
+        for a,b,n in lista(r'Anex(?:a|ei|ele|elor)',r'[A-F](?:\.\d+)?\b',t):
             if n!=s.capitol and s.capitol!='ER':   # în erata v3.2–v4.2, numerele anexelor sunt cele vechi
                 o.append((a,b,s.tinta(n,t)))
         for m in re.finditer(r'\bHIP-\d{3}\b',t):

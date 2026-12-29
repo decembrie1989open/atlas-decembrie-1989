@@ -360,6 +360,42 @@ def _():
 def tinte_ipoteze():
     """Ipoteza → adresa ei pe site, din generatorul site-ului; numărul vine din titlul capitolului."""
     g=(R/'scripturi/genereaza_site.py').read_text(encoding='utf8'); C=dict(re.findall(r"'(\d+)':'([\w.]+#[\w-]+)'",g)); return {r:C[c] for c,r in re.findall(r'(?m)^## (\d+)\. Ipoteza ([IVX]+)\.',CORP)}
+@test('Secțiunile de la începutul părții I: fișele fiecărei ipoteze, cele 29 de fișe de lucru, tipurile de probă și cifrele exemplului')
+def _():
+    e=[]; H=lambda s:re.findall(r'HIP-\d{3}',s); sec=lambda a:(re.search(rf'(?ms)^###? {re.escape(a)}$(.*?)(?=^#{{1,3}} |\Z)',CORP) or ['',''])[1]
+    S1,S2,F=sec('Cum este verificată o ipoteză'),sec('De unde provin cele zece ipoteze'),sec('Anexa F — Ipotezele de lucru care nu au fost reținute')
+    if not(S1 and S2 and F): return ['lipsește una dintre secțiunile „Cum este verificată o ipoteză”, „De unde provin cele zece ipoteze” sau Anexa F']
+    # 1. tabelul ipotezelor față de titlurile capitolelor
+    TIT={r:H(x) for r,x in re.findall(r'(?m)^## \d+\. Ipoteza ([IVX]+)\. .*?\(((?:`HIP-\d+`(?: \+ )?)+)\)$',CORP)}; TIT['II și III, București']=H((re.search(r'(?m)^## \d+\. București\..*$',CORP) or [''])[0])
+    TAB={r:H(x) for r,x in re.findall(r'(?m)^\| ([IVX][^|]*?) \| ((?:`HIP-\d+`(?:, )?)+) \|',S2)}
+    e+=[f'Ipoteza {r}: tabelul din partea I dă {TAB.get(r)}, iar titlul capitolului, {TIT.get(r)}' for r in dict.fromkeys([*TIT,*TAB]) if TAB.get(r)!=TIT.get(r)]
+    # 2. cele 29 de fișe: reținute, rămase în Anexa E, abandonate
+    ret={h for x in TAB.values() for h in x}; dosar=set(H(' '.join(re.findall(r'(?m)^### E\.\d+ .*$',CORP)))); ab=re.findall(r'(?m)^\| `(HIP-\d{3})` \(',F); toate={f'HIP-{k:03d}' for k in range(1,30)}; fis={f.name[:7] for f in (R/'ipoteze').glob('HIP-*.md')}
+    if len(ab)!=len(set(ab)) or ret&dosar or ret&set(ab) or dosar&set(ab) or ret|dosar|set(ab)!=toate: e.append(f'cele 29 de fișe nu sunt împărțite fără rest: {len(ret)} reținute, {sorted(dosar)} în Anexa E, {len(ab)} în Anexa F; lipsesc {sorted(toate-ret-dosar-set(ab))}')
+    if fis!=ret|dosar: e.append(f'directorul ipoteze/ diferă de fișele reținute: {sorted(fis^(ret|dosar))}')
+    for tipar,val in ((r'Explorarea a produs (\d+) de ipoteze de lucru',29),(r'Dintre cele (\d+) de fișe',29),(r'fișe, (\d+) au fost grupate în cele zece ipoteze',len(ret)),(r'iar (\d+) au fost abandonate',len(ab)),(r'Cele (\d+) fișe abandonate',len(ab))):
+        m=re.search(tipar,S2)
+        if not m or int(m[1])!=val: e.append(f'partea I: „{tipar}” ar trebui să dea {val}; în text: {m and m[1]}')
+    if len(dosar)!=1 or 'una a rămas în Anexa E.8' not in S2 or not re.search(r'(?m)^### E\.8 .*HIP-023',CORP): e.append('fișa rămasă în Anexa E nu mai este una singură, în E.8')
+    m=re.search(r'Anexa enumeră cele (\d+) ipoteze de lucru care nu au ajuns în lucrare, dintre cele (\d+)',F)
+    if not m or (int(m[1]),int(m[2]))!=(len(ab),29): e.append('Anexa F: numărul fișelor din introducere nu este cel din tabel')
+    m=re.search(r'enumerate în Anexa F\. (.*?A unsprezecea,)',S2); n=m and sum({'Două':2,'două':2,'trei':3,'una':1}.get(w.strip(','),0) for w in m[1].split())+1
+    if n!=len(ab): e.append(f'partea I: motivele abandonării însumează {n}, iar Anexa F are {len(ab)} fișe')
+    # 3. tabelul tipurilor de probă față de părțile lucrării
+    P={}; k=None
+    for l in CORP.split('\n'):
+        if m:=re.match(r'# Partea a II-a, [abc]\. Probă (\w+)',l): k=m[1]; P[k]=([],[])
+        elif l.startswith('# '): k=None
+        elif k and (m:=re.match(r'## (\d+)\. (?:Ipoteza ([IVX]+)\.)?',l)): P[k][0].append(m[1]); m[2] and P[k][1].append(m[2])
+    for k,(c,r) in P.items():
+        x=f'| {r[0]}–{r[-1]} (capitolele {c[0]}–{c[-1]}) |'; rd=next((l for l in S1.split('\n') if l.startswith(f'| {k.capitalize()} |')),'')
+        if not rd.endswith(x): e.append(f'tabelul tipurilor de probă, rândul „{k}”: ar trebui să se încheie cu „{x}”')
+    if len(P)!=3: e.append(f'părțile cu probă: {list(P)}')
+    # 4. exemplul Ipotezei III, din date
+    E=citeste('date/teste_v4/t2_episoade.csv'); C=[r for r in E if r['verificare_a']==r['verificare_b'] and r['verificare_a'] in('da','nu')]; f=lambda v:(sum(r['foc']=='da' for r in C if r['verificare_a']==v),sum(r['verificare_a']==v for r in C))
+    for x in (f'fără foc: {len(E)}.',f'codificarea a {len(C)} dintre ele','în %d din %d de întâlniri; atunci când nu era posibilă, în %d din %d.'%(*f('da'),*f('nu'))):
+        if x not in S1: e.append(f'exemplul Ipotezei III: „{x}” nu se află în secțiune')
+    return e
 @test('Ipotezele sunt numerotate în ordinea capitolelor, cu același cod HIP peste tot')
 def _():
     e=[]; R_='I II III IV V VI VII VIII IX X'.split(); L=re.findall(r'(?m)^## (\d+)\. Ipoteza ([IVX]+)\. .*?\((`HIP[^)]*)\)$',CORP); cap={r:c for c,r,_ in L}; hip={h:r for _,r,x in L for h in re.findall(r'HIP-\d+',x)}
@@ -414,7 +450,7 @@ def _():
     P=[re.search(r'class="toc-group-cta" href="([^"]+)"',g)[1] for g in G]; e+=[f'grupurile sunt {P}, iar meniul cere {O}'] if P!=O else []
     cap=None; FIG={}; CAP=[]
     for l in L:
-        if m:=re.match(r'## (?:(\d+)\.|Anexa ([A-E])\b)',l): cap=m[1] or m[2]; CAP.append(cap)
+        if m:=re.match(r'## (?:(\d+)\.|Anexa ([A-F])\b)',l): cap=m[1] or m[2]; CAP.append(cap)
         elif m:=re.match(r'!\[Figura (\d+) ',l): FIG.setdefault(cap,set()).add(int(m[1]))
     vaz={}
     for f,g in zip(P,G):
@@ -434,14 +470,14 @@ def _():
     c=lambda s:re.sub(r'\s+',' ',re.sub(r'<[^>]+>|&nbsp;',' ',s)).strip(); P={p.name:p.read_text(encoding='utf8') for p in R.glob('*.html')}; e=[]
     MEN={f:list(dict.fromkeys(re.findall(r'href="(\w+\.html)"',re.search(r'(?s)<nav\b[^>]*>.*?</nav>',t)[0]))) for f,t in P.items()}; O=MEN['index.html']
     e+=[f'{f}: meniul are altă ordine' for f,m in MEN.items() if m!=O]; e+=[f'meniul nu cuprinde {sorted(set(P)-set(O))}'] if set(P)!=set(O) else []
-    H1={f:c(re.search(r'(?s)<h1[^>]*>(.*?)</h1>',t)[1]) for f,t in P.items()}; CAPT={f:re.search(r'(?:Capitol(?:ul|ele)|Anexele) (\d+(?:–\d+)?(?:(?:, | și )\d+)*|[A-E]–[A-E])',c(t[t.index('</nav>'):][:9000])) for f,t in P.items()}
+    H1={f:c(re.search(r'(?s)<h1[^>]*>(.*?)</h1>',t)[1]) for f,t in P.items()}; CAPT={f:re.search(r'(?:Capitol(?:ul|ele)|Anexele) (\d+(?:–\d+)?(?:(?:, | și )\d+)*|[A-F]–[A-F])',c(t[t.index('</nav>'):][:9000])) for f,t in P.items()}
     for i,f in enumerate(O):
         N=re.findall(r'(?s)<nav class="pager-band".*?</nav>',P[f]); L=re.findall(r'(?s)<a class="pager-link (prev|next)" href="([^"]+)">.*?class="pager-title">(.*?)</span>\s*<span class="pager-sub">(.*?)</span>',N[0]) if len(N)==1 else []
         v=([('prev',O[i-1])] if i else [])+[('next',O[(i+1)%len(O)])]
         if [(a,b) for a,b,_,_ in L]!=v: e.append(f'{f}: linkurile duc la {[(a,b) for a,b,_,_ in L]}, iar meniul cere {v}')
         for _,b,t,s in L:
             if b!='index.html' and not H1.get(b,'').startswith(c(t)): e.append(f'{f}: {b} este numită „{t}”, iar titlul ei este „{H1.get(b)}”')
-            m=re.search(r'(?:Capitol(?:ul|ele)|Anexele) (\d+(?:–\d+)?(?:(?:, | și )\d+)*|[A-E]–[A-E])',s)
+            m=re.search(r'(?:Capitol(?:ul|ele)|Anexele) (\d+(?:–\d+)?(?:(?:, | și )\d+)*|[A-F]–[A-F])',s)
             if m and (not CAPT.get(b) or m[1]!=CAPT[b][1]): e.append(f'{f}: {b} cuprinde {CAPT.get(b) and CAPT[b][0]}, nu {m[0]}')
     return e
 @test('Fiecare rând pliabil de pe site are un semn vizibil')

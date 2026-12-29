@@ -10,7 +10,7 @@
 >
 > The language model applied a written rule consistently (kappa 0.782 between two runs), and true or false information about the city and the death toll did not systematically change its codes. It nevertheless recognised the city in 24.2% of its answers although the names had been removed. The procedure is therefore called *coding of masked texts*, not blind coding. Agreement with human coders has not been measured; this is the main limit of the study.
 
-This is not a translation. It is a self-contained account of the method and of three applications. The Romanian version, of 128 pages, remains the reference text: it contains all ten hypotheses, the rules, the tables and the documentary file. Chapter numbers in this text refer to it.
+This is not a translation. It is a self-contained account of the method and of three applications. The Romanian version, of 131 pages, remains the reference text: it contains all ten hypotheses, the rules, the tables and the documentary file. Chapter numbers in this text refer to it.
 
 ---
 
@@ -304,6 +304,8 @@ A method that can show its errors is more useful than one that does not look for
 **Memory and reading.** The corpus concerns an event about which the model has read. Applying the same method to documents about which it can know nothing would separate reading from memory.
 
 **A list made by the author.** The list of garrisons, the choice of paired cities and the classification of the shared passages are the author's judgments. They are published so that they can be replaced.
+
+**Where the hypotheses come from.** The ten hypotheses were not fixed before the corpus was read. Between 20 and 25 December 2026 the language model proposed 29 working hypotheses, at the author's request, while the corpus was being read. The author grouped 17 of them into the ten hypotheses, kept one in an appendix and abandoned 11. The author applied four criteria: the hypothesis concerns the violence after 22 December or the documents that describe it, it can be contradicted by a test, a computation or a document, it covers more than one case, and it makes a single statement. The criteria were not written down beforehand. The statistical hypotheses (I–III) are the most affected: they were tested on the data from which they were derived, and the correction for multiple tests covers only the tests reported, not the attempts that preceded them. A confirmation would require data not seen when the hypotheses were formulated, such as a list of garrisons drawn up by another researcher. Another researcher, working on the same corpus, might have retained other hypotheses. The abandoned hypotheses, with the reason for each, are listed in Appendix F of the Romanian version.
 
 **Missing sources.** The unit logs of December 1989 (109 volumes in the case file), the ballistic reports and the volumes of the 2022 indictment on the dead and the wounded have not been found in public form. They could decide questions that computation cannot. The history of the events belongs to those who can read and criticise such documents.
 
