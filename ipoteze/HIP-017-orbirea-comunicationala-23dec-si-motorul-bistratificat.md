@@ -21,7 +21,7 @@ ipoteze_conexe: [HIP-007, HIP-016, HIP-018, HIP-019, HIP-027]
 
 # HIP-017 — Comunicații întrerupte, alarme și incidente locale după `22 decembrie 1989`
 
-**Locul în lucrare (v4.4):** Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate; capitolul 10, Figura 20, împreună cu HIP-007; Anexele E.4 și E.6.
+**Locul în lucrare (v4.5):** Ipoteza III. Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate; capitolul 10, Figura 20, împreună cu HIP-007; Anexele E.4 și E.6.
 
 **Verdict:** Mecanism plauzibil, descris de documente. În cele 42 de întâlniri dintre forțe proprii pentru care textul permite o concluzie, focul este consemnat în 17 din 21 de cazuri când verificarea nu era posibilă și în 4 din 21 când era. Frecvența reală nu este cunoscută, iar originea semnalelor radar rămâne nestabilită.
 

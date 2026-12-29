@@ -704,7 +704,7 @@ def _():
     e=[]; S={p.name:re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',re.split(r'<h[1-4][^>]*>[^<]*Erat[ăa]',p.read_text(encoding='utf8'))[0])) for p in R.glob('*.html')}; tot=' '.join(S.values())
     e+=[f"{r['id']} în {f}: {r['motiv']}" for r in citeste('teste/afirmatii_retrase.csv') for f,s in S.items() if re.search(r['tipar'],s) and f!='metodologie.html']
     e+=[f'verdict absent de pe site: „{v[:90]}”' for v in re.findall(r'> \*\*Verdict:\*\* (.+)',CORP) if re.sub(r'[*`]','',v).strip()[:60] not in tot]
-    v=re.search(r'Working Paper v([\d.]+)',(R/'README.md').read_text(encoding='utf8')); z=re.search(r'"version": *"v?([\d.]+)"',(R/'.zenodo.json').read_text(encoding='utf8')); u=re.findall(r'\| În v([\d.]+) \|',ERATA)[-1:]
+    v=re.search(r'Working Paper v([\d.]+)',(R/'README.md').read_text(encoding='utf8')); z=re.search(r'"version": *"v?([\d.]+)"',(R/'.zenodo.json').read_text(encoding='utf8')); u=re.findall(r'(?m)^### Modificările din versiunile [\d.]+–([\d.]+)$',ERATA)[-1:]   # titlul secțiunii, nu ultimul tabel de corecturi: o versiune poate să nu aibă corecturi
     z=z or re.search(r'"title": *"[^"]*Working Paper v([\d.]+)',(R/'.zenodo.json').read_text(encoding='utf8')); x={'README':v and v[1],'.zenodo.json':z and z[1],'Anexa D':u and u[0],'lucrarea':re.search(r'\*\*Working Paper v([\d.]+)',T)[1]}
     x|={f'{f} („{k}”)':k for f in S for k in set(re.findall(r'(?:brand-ver">|<title>[^<]*|og:title" content="[^"]*|</strong> — |cite-text"[^>]*>[^<]*)Working Paper v([\d.]*\d)|PDF v([\d.]*\d)',(R/f).read_text(encoding='utf8'))) for k in k if k}
     P=subprocess.run(['pdfinfo',str(R/LP.replace('.md','.pdf'))],capture_output=True,text=True).stdout; P=re.search(r'Pages: +(\d+)',P)[1]

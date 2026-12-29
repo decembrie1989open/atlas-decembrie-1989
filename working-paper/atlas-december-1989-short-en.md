@@ -1,6 +1,6 @@
 # What Can Be Established by Computation? Statistics, Text Comparison and Language Models Applied to Official Documents on Romania's December 1989
 
-**Short English version, based on Working Paper v4.4 (December 2026) | December 1989 · Open Data (independent project in text and data analysis) | Concept DOI: `10.5281/zenodo.25481446`**
+**Short English version, based on Working Paper v4.5 (December 2026) | December 1989 · Open Data (independent project in text and data analysis) | Concept DOI: `10.5281/zenodo.25481446`**
 
 **Interactive site and data (in Romanian):** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`
 

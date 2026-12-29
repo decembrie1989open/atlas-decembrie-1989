@@ -1,9 +1,9 @@
 # Ce se poate verifica prin calcul? Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989
 
-**Working Paper v4.4 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
+**Working Paper v4.5 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv și date:** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`  
 **Corpus analizat:** 43 de surse, 1.400.902 cuvinte (77,9% din afara Fondului SRI): 33 de texte incluse în repository și 10 surse externe, indicate prin link | 194 de ancore în fișele de ipoteză și 488 de citate în lucrare și pe site, verificate automat | 14 planșe și 27 de figuri explicative  
-**Notă de versiune:** v4.4 completează v4.3, fără modificarea verdictelor. Este adăugată o versiune scurtă în engleză. Testul Ipotezei I este repetat pe o a doua statistică a deceselor, după un protocol scris înaintea calculului, cu același rezultat. Studiul este pus în relație cu lucrări care nu fuseseră consultate, iar șase afirmații sunt corectate (Anexa D). Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D, iar corecturile din v3.2–v4.2, în erata de pe site.
+**Notă de versiune:** v4.5 completează v4.4, fără modificarea datelor, a testelor și a verdictelor. La începutul părții I sunt adăugate două secțiuni: prima arată cum este verificată o ipoteză, după tipul probei, iar a doua, cum s-a ajuns la cele zece ipoteze, pornind de la 29 de ipoteze de lucru propuse de modelul de limbaj, și ce rezultă de aici pentru valoarea testelor. Anexa F enumeră ipotezele de lucru care nu au fost reținute, cu motivul fiecăreia. Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D, iar corecturile din v3.2–v4.2, în erata de pe site.
 
 ---
 
@@ -2307,7 +2307,9 @@ Lista cuprinde izvoarele și lucrările citate sau incluse în corpus. Codul din
 | A.13 | E.10 | Parcursul dosarului principal |
 | A.14 | E.3 | Comanda la nivel central |
 
-### Modificările din versiunile 3.3–4.4
+Anexa F este nouă în versiunea 4.5. În versiunea 3.2, litera F desemna erata, devenită Anexa D începând cu versiunea 3.3; adresa veche de pe site, `anexe.html#anexa-f`, duce în continuare la erată.
+
+### Modificările din versiunile 3.3–4.5
 
 Cele 177 de corecturi introduse în versiunile 3.2–4.2 și istoricul complet al acestor versiuni se află pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html#anexa-d) și în fișierul [`erata-v3.2-v4.2.md`](https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/working-paper/erata-v3.2-v4.2.md). Pe scurt:
 
@@ -2321,6 +2323,8 @@ Cele 177 de corecturi introduse în versiunile 3.2–4.2 și istoricul complet a
 Versiunea 4.3 nu modifică datele, testele și tăria verdictelor. Ea reformulează verdictele astfel încât să privească documentele și datele, nu evenimentele, rescrie capitolele 7–18 în jurul procedeului pe care îl demonstrează, separă detaliile testelor (Anexa A) de materialul istoric (Anexa E), trece fosta Ipoteză V.b printre elementele de context, deoarece este o constatare a CEDO, nu un rezultat al calculului, și publică fragmentele mascate folosite în experimentele E1–E4. Ipotezele sunt renumerotate în ordinea capitolelor, iar figurile, în ordinea apariției. Enunțurile Ipotezelor II și III, testate după un protocol scris înainte, rămân neschimbate. Pentru capitolele 12–14, comparația textelor, numărarea mențiunilor și căutarea termenului au fost repetate cu alte praguri, alte liste și alte forme, după o regulă scrisă înaintea calculului (`date/protocol_controale_text.md`); verdictele se mențin. Pentru capitolele 9, 10, 11, 15 și 17, controalele arată la câte schimbări rezistă rezultatele (`date/protocol_controale_statistice.md`). La Ipoteza III, ajung 16 întâlniri nemenționate de surse pentru ca asocierea să nu mai fie semnificativă, limită scrisă acum în capitol. La Ipoteza VII au fost găsite trei neconcordanțe noi (Anexa A.7). Pentru capitolele 16 și 18, controalele măsoară cât valorează o absență (`date/protocol_controale_documentare.md`): singura mențiune a României în stenograma de la Malta arată puțin, deoarece și ceilalți aliați ai Uniunii Sovietice apar rar. Primul tabel de mai jos cuprinde două corecturi, privind descrierea procedeului de codificare. Al doilea redă formele vechi și cele noi ale unor formulări; ele nu sunt numărate printre corecturi.
 
 Versiunea 4.4 nu modifică verdictele. Ea adaugă o versiune scurtă în engleză, repetă testul Ipotezei I pe o a doua statistică a deceselor și corectează șase afirmații, după lectura unor lucrări citate sau neconsultate până atunci. Cuprinsul primei pagini a site-ului este generat din lucrare și arată toate figurile.
+
+Versiunea 4.5 nu modifică datele, testele și verdictele. Ea adaugă, la începutul părții I, două secțiuni: una arată cum este verificată o ipoteză, după tipul probei, iar cealaltă, cum s-a ajuns la cele zece ipoteze, pornind de la 29 de ipoteze de lucru propuse de modelul de limbaj, și ce rezultă de aici pentru valoarea testelor. Ipotezele de lucru care nu au fost reținute sunt enumerate în Anexa F, cu motivul fiecăreia. Versiunea nu conține corecturi.
 
 ### Corecturi introduse în v4.3
 

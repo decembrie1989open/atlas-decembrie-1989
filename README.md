@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481446.svg)](https://doi.org/10.5281/zenodo.25481446)
 
-**Working Paper v4.4 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
+**Working Paper v4.5 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
 - **Lucrarea (PDF, 131 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
 - **Versiunea scurtă în engleză / Short English version:** [pagina](https://decembrie1989open.github.io/atlas-decembrie-1989/en/) · [PDF](working-paper/atlas-december-1989-short-en.pdf) · [Markdown](working-paper/atlas-december-1989-short-en.md). Prezintă metoda și trei aplicații; lucrarea în română este textul de referință.
@@ -18,7 +18,7 @@ Studiul arată ce se poate stabili prin calcul despre un eveniment cunoscut mai 
 
 Rechizitoriul din 2019, sursa bilanțului pe județe, și cel din 29 iulie 2022, versiunea de referință a acuzării, sunt acte pe care nicio instanță nu le-a confirmat pe fond; cauza a fost restituită definitiv la parchet la 20 septembrie 2024. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.
 
-v4.4 completează v4.3, fără modificarea verdictelor. Este adăugată o versiune scurtă în engleză. Testul Ipotezei I este repetat pe o a doua statistică a deceselor, după un protocol scris înaintea calculului, cu același rezultat. Studiul este pus în relație cu lucrări care nu fuseseră consultate, iar șase afirmații sunt corectate (Anexa D). Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D. Erata enumeră cele 185 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8, două în v3.8.1, 25 în v4.0, 3 în v4.1, două în v4.2, două în v4.3 și 6 în v4.4. Cele din v4.3 și v4.4 se află în Anexa D, iar celelalte, împreună cu istoricul versiunilor, pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html#anexa-d) și în [`erata-v3.2-v4.2.md`](working-paper/erata-v3.2-v4.2.md).
+v4.5 completează v4.4, fără modificarea datelor, a testelor și a verdictelor. La începutul părții I sunt adăugate două secțiuni: prima arată cum este verificată o ipoteză, după tipul probei, iar a doua, cum s-a ajuns la cele zece ipoteze, pornind de la 29 de ipoteze de lucru propuse de modelul de limbaj, și ce rezultă de aici pentru valoarea testelor. Anexa F enumeră ipotezele de lucru care nu au fost reținute, cu motivul fiecăreia. Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D. Erata enumeră cele 185 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8, două în v3.8.1, 25 în v4.0, 3 în v4.1, două în v4.2, două în v4.3 și 6 în v4.4; v4.5 nu conține corecturi. Cele din v4.3 și v4.4 se află în Anexa D, iar celelalte, împreună cu istoricul versiunilor, pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html#anexa-d) și în [`erata-v3.2-v4.2.md`](working-paper/erata-v3.2-v4.2.md).
 
 ## Corpusul
 
@@ -203,7 +203,7 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `ghid.html` | Ghidul pentru istorici, juriști și jurnaliști (capitolul 19) |
 | `anexe.html` | Lista secțiunilor din Anexele A și E, abrevieri, surse, bibliografie și erată |
 | `assets/` | Stilurile și scripturile comune ale site-ului |
-| `working-paper/` | Lucrarea v4.4 și versiunea ei scurtă în engleză, în Markdown și PDF |
+| `working-paper/` | Lucrarea v4.5 și versiunea ei scurtă în engleză, în Markdown și PDF |
 | `en/` | Pagina versiunii engleze |
 | `texte/` | Cele 33 de texte incluse și descrierea regimului lor juridic |
 | `figuri/` | Cele 14 planșe (PNG, 300 DPI) și, în `figuri/scheme/`, imaginile celor 27 de figuri explicative (`m1`–`m16`, `g1`–`g8`, `c1`–`c3`), care pe site și în PDF sunt text; `figuri/scheme-en/` cuprinde cele opt figuri ale versiunii engleze |
