@@ -242,7 +242,7 @@ def _():
     N={'una':1,'două':2}; X={m[1]:sum(l.startswith('|') for l in m[2].split('\n'))-2*len(re.findall(r'^\|[-:| ]+\|$',m[2],re.M)) for m in re.finditer(r'^### Corecturi introduse în v([\d.]+)\n(.*?)(?=^### |\Z)',ERATA,re.M|re.S)}
     Y={v:N.get(n) or int(n) for n,v in re.findall(r'(\d+|una|două) (?:introduse )?în v([\d.]+\d)',r[r.index('Erata enumeră'):].split('\n')[0])}
     e+=[f'README: corecturi {Y}, în erată {X}'] if X!=Y else []
-    tot=sum(X.values()); h=(R/'anexe.html').read_text(encoding='utf8'); S=set(re.findall(r'data-count="errata">(\d+)<',h)); D=re.findall(r'enumeră cele (\d+) de corecturi',r)
+    tot=sum(X.values()); h=(R/'anexe.html').read_text(encoding='utf8'); S=set(re.findall(r'data-count="errata">(\d+)<',h)); D=re.findall(r'enumeră cele (\d+) (?:de )?corecturi',r)
     e+=[f'totalul corecturilor: README {D}, anexe.html {sorted(S)}, în erată {tot}'] if D!=[str(tot)] or S!={str(tot)} else []
     b=h[h.index('<tbody id="abbr-tbody"'):].split('</tbody>')[0].count('<tr>'); A=set(re.findall(r'data-count="abbr">(\d+)<',h)); e+=[f'anexe.html anunță {sorted(A)} abrevieri; tabelul are {b}'] if A!={str(b)} else []
     e+=[f'anexe.html: tabelul {t} nu intră în numărătoare' for t in re.findall(r'<tbody id="(errata\d*-tbody)"',h) if f'#{t} tr' not in h]
@@ -722,6 +722,23 @@ def _():
     H={p.name:p.read_text(encoding='utf8') for p in R.glob('*.html')}; g=H['ghid.html']
     e=[] if linkuri_en('ghid.html',g.replace('English PDF (','PDF ('),n) and linkuri_en('ghid.html',g.replace('English PDF (','English PDF (9'),n) else ['controlul nu semnalează un link lipsă sau un număr greșit']
     return e+[x for p,h in H.items() for x in linkuri_en(p,h,n)]
+def linkuri_pdf(xml,ro):
+    """Linkurile greșite ale PDF-ului: pagina citată după „Autor AAAA” duce la altă lucrare, sau textul citat este legat de eticheta altei versiuni."""
+    v=re.search(r'Working Paper v([\d.]+\d)',ro)[1]; e=[f'link către eticheta {x}, lucrarea este v{v}' for x in sorted(set(re.findall(r'/atlas-decembrie-1989/blob/(v[\d.]+\d)/',xml))) if x!='v'+v]
+    B={}
+    for l in ro[ro.index('\n### Bibliografie'):].split('\n## ')[0].split('\n'):
+        y=re.search(r'\b(?:19|20)\d\d\b',l.split('](')[0]) if l.startswith('- ') else None
+        for w in re.findall(r'[A-ZĂÂÎȘȚ][\w-]*[a-zăâîșț]',l[2:].split('*')[0]) if y else ():
+            for a in re.findall(r'\b(?:19|20)\d\d\b',l.split('](')[0]): B.setdefault((w,a),set()).update(u.split('#')[0] for u in re.findall(r'\]\((https?://[^)\s]+)\)',l))
+    t=re.sub(r'\s*\n\s*',' ',re.sub(r'<(?!/?a\b)[^>]*>','',xml))
+    for m in re.finditer(r'<a href="(https?://[^"]+)">\s*(p\. ?\d[\d–, ]*|p\.)\s*</a>',t):
+        p=re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',t[max(0,m.start()-600):m.start()])); q=re.search(r'\b([A-ZĂÂÎȘȚ][\w-]*[a-zăâîșț])(?: et al\.)?,? \(?((?:19|20)\d\d), $',p)
+        if q and q.groups() in B and m[1].split('#')[0] not in B[q.groups()]: e.append(f'„{p[-45:]}{m[2]}” duce la {m[1][:80]}')
+    return e
+@test('Linkurile din PDF duc la lucrarea citată și la versiunea curentă','publicare')
+def _():
+    x=subprocess.run(['pdftohtml','-xml','-stdout','-i',str(R/LP.replace('.md','.pdf'))],capture_output=True,text=True).stdout; ro=(R/LP).read_text(encoding='utf8')
+    return linkuri_pdf(x,ro) if '<a href=' in x else ['PDF-ul nu are linkuri']
 @test('Site-ul și versiunile corespund lucrării','publicare')
 def _():
     # tabelele de erată de pe site citează legitim formele vechi

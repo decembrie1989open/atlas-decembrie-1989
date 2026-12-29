@@ -1,9 +1,9 @@
 # Ce se poate verifica prin calcul? Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989
 
-**Working Paper v4.5 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
+**Working Paper v4.6 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv și date:** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`  
 **Corpus analizat:** 43 de surse, 1.400.902 cuvinte (77,9% din afara Fondului SRI): 33 de texte incluse în repository și 10 surse externe, indicate prin link | 194 de ancore în fișele de ipoteză și 488 de citate în lucrare și pe site, verificate automat | 14 planșe și 27 de figuri explicative  
-**Notă de versiune:** v4.5 completează v4.4, fără modificarea datelor, a testelor și a verdictelor. La începutul părții I sunt adăugate două secțiuni: prima prezintă verificarea unei ipoteze, după tipul probei, iar a doua, formarea celor zece ipoteze, pornind de la 29 de ipoteze de lucru propuse de modelul de limbaj, și consecințele acestui parcurs pentru valoarea testelor. Anexa F enumeră ipotezele de lucru care nu au fost reținute, cu motivul fiecăreia. Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D, iar corecturile din v3.2–v4.2, în erata de pe site.
+**Notă de versiune:** v4.6 revizuiește v4.5, fără modificarea datelor, a testelor și a verdictelor. Lucrarea, fișele ipotezelor, documentația datelor, site-ul, figurile și versiunea engleză au fost supuse unei lecturi critice: formulările aproximative, neclare sau colocviale au fost înlocuite, au fost adăugate precizări și trimiteri, iar remarcile fără funcție au fost eliminate. Titlurile a șapte capitole și ale a 51 de secțiuni sunt reformulate, iar 31 de afirmații inexacte sunt corectate (Anexa D). Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D, iar corecturile din v3.2–v4.2, în erata de pe site.
 
 ---
 
@@ -669,7 +669,7 @@ Rezultatul are patru limite:
 
 Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5.6 (Anthropic) și Gemini 4 Carbon (Google), cu nivelul de efort „xhigh”. Acestea au fost folosite pentru căutarea în corpus, formularea ipotezelor (secțiunea *Proveniența ipotezelor*), scrierea codului, redactare și revizie. În versiunea 4.0, instanțe separate ale modelului Claude Opus 5.6 au fost folosite și drept codificatori, în condițiile descrise la secțiunea privind codificarea pe text mascat. Gemini 4 Hydrogen a fost folosit numai pentru repetarea experimentelor E1–E4. După versiunea 4.5, Claude Fable 5.2 (Anthropic) a fost folosit pentru lectura critică a formulărilor din lucrare, din fișe, din documentația datelor, de pe site, din figuri și din versiunea engleză: o instanță separată a citit fiecare parte și a propus reformulări, precizări și eliminări, iar o a doua instanță a verificat fiecare propunere înaintea aplicării; propunerile care ating conținutul nu au fost aplicate, ci prezentate autorului. În aceeași revizie, Claude Sonnet 5.6 (Anthropic) a fost folosit pentru verificarea vizuală a așezării textului pe planșele redesenate. Autorul a ales întrebările, a stabilit conținutul reținut și a verificat vizual tabelele esențiale din Vol. 9. Citatele și cifrele calculate sunt verificate cu scripturile publice, nu preluate din memoria modelului.
 
-Această organizare a muncii nu a prevenit toate erorile. Versiunea 3.1 conținea afirmații fără acoperire în surse, inclusiv una într-o figură, enumerate în erata de pe site (Anexa D). Reviziile ulterioare, realizate tot cu ajutorul modelelor de limbaj, nu înlocuiesc evaluarea unui istoric.
+Această organizare a muncii nu a prevenit toate erorile. Versiunea 3.1 conținea afirmații fără acoperire în surse, inclusiv una într-o figură, enumerate în erata de pe site (Anexa D). La lectura critică de după versiunea 4.5, verificarea făcută de a doua instanță nu a oprit o cifră luată din altă numărătoare decât cea numită în frază; ea a fost descoperită de testele de regresie. Cele 161 de schimbări ale textului românesc care adăugau cifre au fost apoi verificate separat; pentru cinci dintre ele, sursa nu a putut fi consultată. Reviziile ulterioare, realizate tot cu ajutorul modelelor de limbaj, nu înlocuiesc evaluarea unui istoric.
 
 ---
 
@@ -2309,7 +2309,7 @@ Lista cuprinde izvoarele și lucrările citate sau incluse în corpus. Codul din
 
 Anexa F este nouă în versiunea 4.5. În versiunea 3.2, litera F desemna erata, devenită Anexa D începând cu versiunea 3.3; adresa veche de pe site, `anexe.html#anexa-f`, duce în continuare la erată.
 
-### Modificările din versiunile 3.3–4.5
+### Modificările din versiunile 3.3–4.6
 
 Cele 177 de corecturi introduse în versiunile 3.2–4.2 și istoricul complet al acestor versiuni se află pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html#anexa-d) și în fișierul [`erata-v3.2-v4.2.md`](https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/working-paper/erata-v3.2-v4.2.md). Pe scurt:
 
@@ -2320,11 +2320,13 @@ Cele 177 de corecturi introduse în versiunile 3.2–4.2 și istoricul complet a
 - **v4.0** pune metoda înaintea aplicației, indică tipul probei pentru fiecare ipoteză și introduce protocolul prealabil și codificatorii separați. Încadrarea verdictelor nu se schimbă.
 - **v4.1–v4.2** repetă experimentele cu un al doilea model de limbaj și adaugă figurile explicative; setul de date județean, testele principale și verdictele rămân aceleași.
 
-Versiunea 4.3 nu modifică datele, testele și tăria verdictelor. Ea reformulează verdictele astfel încât să privească documentele și datele, nu evenimentele, rescrie capitolele 7–18, organizându-l pe fiecare după procedeul pe care îl ilustrează, separă detaliile testelor (Anexa A) de materialul istoric (Anexa E), trece fosta Ipoteză V.b printre elementele de context, deoarece este o constatare a CEDO, nu un rezultat al calculului, și publică fragmentele mascate folosite în experimentele E1–E4. Ipotezele sunt renumerotate în ordinea capitolelor, iar figurile, în ordinea apariției. Enunțurile Ipotezelor II și III, testate după un protocol scris înaintea codificării și a calculului, rămân neschimbate. Pentru capitolele 12–14, comparația textelor, numărarea mențiunilor și căutarea termenului au fost repetate cu alte praguri, alte liste și alte forme, după o regulă scrisă înaintea calculului (`date/protocol_controale_text.md`); verdictele se mențin. Pentru capitolele 9, 10, 11, 15 și 17, controalele arată la câte schimbări rezistă rezultatele (`date/protocol_controale_statistice.md`). La Ipoteza III, omiterea de către surse a 16 întâlniri fără foc în care verificarea nu era posibilă ar fi suficientă pentru ca asocierea să nu mai fie semnificativă; numărul este sub pragul de 21 de omisiuni din regula scrisă înaintea calculului, astfel încât capitolul 10 precizează că rezultatul poate fi un efect al modului de consemnare. La Ipoteza VII au fost găsite trei neconcordanțe noi (Anexa A.7). Pentru capitolele 16 și 18, controalele evaluează valoarea probatorie a unei absențe (`date/protocol_controale_documentare.md`): faptul că România este menționată o singură dată în stenograma de la Malta are o valoare redusă, deoarece celelalte cinci state ale Tratatului de la Varșovia aliate cu Uniunea Sovietică sunt menționate de cel mult două ori fiecare. Tabelul corecturilor introduse în v4.3 cuprinde două corecturi: una privește descrierea mascării în codificarea deceselor din București, iar cealaltă, caracterul public al datelor experimentelor E1–E4. Tabelul reformulărilor introduse în v4.3, aflat după cel al corecturilor din v4.4, redă formele vechi și cele noi ale unor formulări; ele nu sunt numărate printre corecturi.
+Versiunea 4.3 nu modifică datele, testele și tăria verdictelor. Ea reformulează verdictele astfel încât să privească documentele și datele, nu evenimentele, rescrie capitolele 7–18, organizându-l pe fiecare după procedeul pe care îl ilustrează, separă detaliile testelor (Anexa A) de materialul istoric (Anexa E), trece fosta Ipoteză V.b printre elementele de context, deoarece este o constatare a CEDO, nu un rezultat al calculului, și publică fragmentele mascate folosite în experimentele E1–E4. Ipotezele sunt renumerotate în ordinea capitolelor, iar figurile, în ordinea apariției. Enunțurile Ipotezelor II și III, testate după un protocol scris înaintea codificării și a calculului, rămân neschimbate. Pentru capitolele 12–14, comparația textelor, numărarea mențiunilor și căutarea termenului au fost repetate cu alte praguri, alte liste și alte forme, după o regulă scrisă înaintea calculului (`date/protocol_controale_text.md`); verdictele se mențin. Pentru capitolele 9, 10, 11, 15 și 17, controalele arată la câte schimbări rezistă rezultatele (`date/protocol_controale_statistice.md`). La Ipoteza III, omiterea de către surse a 16 întâlniri fără foc în care verificarea nu era posibilă ar fi suficientă pentru ca asocierea să nu mai fie semnificativă; numărul este sub pragul de 21 de omisiuni din regula scrisă înaintea calculului, astfel încât capitolul 10 precizează că rezultatul poate fi un efect al modului de consemnare. La Ipoteza VII au fost găsite trei neconcordanțe noi (Anexa A.7). Pentru capitolele 16 și 18, controalele evaluează valoarea probatorie a unei absențe (`date/protocol_controale_documentare.md`): faptul că România este menționată o singură dată în stenograma de la Malta are o valoare redusă, deoarece celelalte cinci state ale Tratatului de la Varșovia aliate cu Uniunea Sovietică sunt menționate de cel mult două ori fiecare. Tabelul corecturilor introduse în v4.3 cuprinde două corecturi: una privește descrierea mascării în codificarea deceselor din București, iar cealaltă, caracterul public al datelor experimentelor E1–E4. Tabelul reformulărilor introduse în v4.3, aflat după tabelele corecturilor, redă formele vechi și cele noi ale unor formulări; ele nu sunt numărate printre corecturi.
 
 Versiunea 4.4 nu modifică verdictele. Ea adaugă o versiune scurtă în engleză, repetă testul Ipotezei I pe o a doua statistică a deceselor și corectează șase afirmații, după lectura unor lucrări citate sau neconsultate până atunci. Cuprinsul primei pagini a site-ului este generat din lucrare și arată toate figurile.
 
 Versiunea 4.5 nu modifică datele, testele și verdictele. Ea adaugă, la începutul părții I, două secțiuni: una arată cum este verificată o ipoteză, după tipul probei, iar cealaltă, cum s-a ajuns la cele zece ipoteze, pornind de la 29 de ipoteze de lucru propuse de modelul de limbaj, și ce rezultă de aici pentru valoarea testelor. Ipotezele de lucru care nu au fost reținute sunt enumerate în Anexa F, cu motivul fiecăreia. Versiunea nu conține corecturi.
+
+Versiunea 4.6 nu modifică datele, testele și verdictele. Ea este rezultatul unei lecturi critice a formulărilor, în care fiecare propunere a fost verificată de un al doilea cititor (capitolul 5, *Folosirea inteligenței artificiale*). Tabelul corecturilor introduse în v4.6 cuprinde cele 31 de afirmații inexacte din lucrare. Alte corecturi, în 38 de locuri din fișele ipotezelor, din README, din documentația datelor, de pe site și din figuri și în opt locuri din versiunea engleză, nu sunt cuprinse în tabel. Ultimul tabel al secțiunii redă titlurile schimbate; titlurile și reformulările nu sunt numărate printre corecturi.
 
 ### Corecturi introduse în v4.3
 
@@ -2343,6 +2345,42 @@ Versiunea 4.5 nu modifică datele, testele și verdictele. Ea adaugă, la încep
 | Anexa E.1: lipsa indiciilor materiale ale unei acțiuni organizate era afirmată fără limitare | Afirmația privește corpusul; sunt indicate documentele invocate de Ursu, Hodor și Thomasson (2018), pe care studiul de față nu le-a verificat |
 | Anexa E.11: despre ajutorul sovietic, textele ar fi atestat numai o întrebare exploratorie | Afirmația este valabilă pentru canalul militar. Pentru cel diplomatic, o telegramă a Ambasadei Poloniei din 23 decembrie consemnează o cerere adresată Ambasadei sovietice, iar un diplomat sovietic o relatează din amintire; ambele relatări au la origine Ambasada sovietică și nu sunt confirmări independente |
 | Bibliografie: articolul despre generalul Pahonțu era atribuit numai lui Andrei Ursu | Autorii sunt Andrei Ursu și Mihai Dănilă |
+
+### Corecturi introduse în v4.6
+
+| În versiunile anterioare | În v4.6 |
+|---|---|
+| Capitolul 1: volumul de peste un milion de cuvinte era atribuit în întregime documentelor despre decembrie 1989, scrise de instituții implicate în evenimente | Totalul de 1.400.902 cuvinte este al corpusului. Dintre acestea, 418.830 aparțin raportului Comisiei Prezidențiale din 2006, care privește întreaga perioadă comunistă; unele documente provin de la instituții implicate în evenimente, altele, de la instituțiile care le-au cercetat ulterior |
+| Capitolul 1: anchetele ar fi lăsat nestabiliți autorii deceselor, fără excepție | Anchetele au stabilit autorii numai pentru o parte dintre decese (capitolul 11; Anexa E.7) |
+| Partea I, *Procedura de verificare a ipotezelor*: capitolele părții I ar fi corespuns celor șase etape ale verificării | Capitolele 2–6 nu corespund etapelor; textul arată numai cum sunt organizate |
+| Capitolul 2: fiecare secțiune ar fi pornit de la o problemă practică | Ultima secțiune, *Elemente preluate și contribuții proprii*, face excepție |
+| Capitolul 3: Sinteza militară și scanările ar fi provenit de pe blogurile a doi autori, Hall și Thomasson | Cele două bloguri au același autor: Thomasson este pseudonimul lui Hall (Thomasson 2025, p. 75, n. 1) |
+| Capitolul 4: valoarea `p` = 0,0002 era prezentată ca rezultat al testului privind diferența dintre medii | Valoarea aparține corelației parțiale, recalculată la fiecare redistribuire a statutului de garnizoană în interiorul grupurilor |
+| Capitolul 4: distrugerea documentelor Securității era prezentată ca raportată de cele opt județe | Variabila arată ce consemnează sursele despre cele opt județe; valoarea 0 înseamnă că sursele nu consemnează faptul, nu că el nu s-a produs |
+| Capitolul 4: biblioteca Pillow ar fi fost necesară numai pentru planșe | Este necesară și pentru figurile explicative și pentru pagina actorilor; figurile explicative și PDF-ul versiunii engleze cer, în plus, un program Chromium, iar extragerea textului din fișiere PDF, programul `pdftotext` |
+| Capitolul 5: nivelul de efort al modelelor de limbaj era numit *extra* | Nivelul se numește *xhigh* |
+| Capitolul 8: toate cifrele testului ar fi provenit din tabelul deceselor din rechizitoriul din 2019 | Numai numărul deceselor provine din acest tabel; efectivele Securității provin din dosarul SRI, iar populația urbană, din recensământul din 1992 |
+| Capitolul 15: trei dintre cele cinci neconcordanțe ar fi rezultat din compararea documentelor | Cele trei nu pot fi găsite de program deoarece privesc o cifră atribuită altei categorii, un tabel și două totaluri diferite ale aceluiași act |
+| Capitolul 16: numărul mai mare al ieșirilor decât al intrărilor era prezentat fără sursă, alături de o trimitere la Raportul Senatului, care consemnează numai intrările | Afirmația este atribuită surselor complementare (Anexa E.11) |
+| Capitolul 16: condiția în care absența României din stenograma de la Malta ar fi constituit un indiciu era formulată astfel încât părea îndeplinită | Condiția scrisă în protocol privește mediana mențiunilor celorlalte cinci state, care este 1; ea nu este îndeplinită |
+| Capitolul 16 și Anexa E.11: editorul american al documentelor sovietice ar fi afirmat că ele îi confereau Ministerului de Externe al Federației Ruse o imagine pozitivă | Potrivit lui Thomas Blanton, autorul studiului care însoțește documentele, ministerul le-a declasificat și le-a publicat selectiv deoarece partea sovietică apare în ele în mod favorabil în dialogul cu americanii |
+| Capitolul 19: al treilea cod ar fi fost adăugat în protocol înaintea codificării | Codul lipsea din protocol; a fost introdus în program și în instrucțiune înaintea codificării |
+| Capitolul 19: corelația pe care s-a întemeiat concluzia retrasă era indicată cu valoarea 0,089 | Valoarea publicată în versiunea 3.1 era 0,040; 0,089 este valoarea obținută prin numărătoarea actuală |
+| Capitolul 19: corpusul era prezentat ca fiind în întregime în limba română | Dintre cele 43 de surse, 36 sunt în limba română |
+| Capitolul 20: pentru primele rafale din Piața Palatului, trimiterea era la Anexa A.3 | Trimiterea corectă este la Anexele E.7 și E.12 |
+| Anexa B: pentru sistemul de generare a țintelor false, trimiterea era la Anexa A.4 | Trimiterea corectă este la Anexa E.5 |
+| Anexa C: antetul tabelului anunța titlul complet și proveniența arhivistică a fiecărei surse | Coloana cuprinde titlul sau o descriere a sursei |
+| Anexa C: codurile din bibliografie erau prezentate ca forme folosite în text | Codurile sunt formele prescurtate ale identificatorilor sau ale formelor de citare din tabelele anexei; unele nu apar în text |
+| Anexa D: despre toate tabelele de erată se afirma că folosesc numerele vechi ale capitolelor | Numerele vechi se află numai în erata versiunilor 3.2–4.2; tabelele din această anexă folosesc numerele introduse în v4.0 |
+| Anexa D: tabelul reformulărilor din v4.3 era indicat drept al doilea, deși între timp fusese adăugat tabelul corecturilor din v4.4 | Tabelele sunt indicate prin titlu, nu prin poziție |
+| Anexa E.2: rechizitoriul din 2022 ar fi constatat că la Cluj-Napoca nu au existat victime | Rechizitoriul explică numărul redus al victimelor, două persoane rănite |
+| Anexa E.2: pentru versiunea contrară, trimiterea era la un tabel de la începutul anexei | Trimiterea corectă este la tabelul din Anexa A.2 |
+| Anexa E.5: ambii martori ar fi dedus o acțiune din interior | Primul o deduce din coincidența descrisă; al doilea deduce din limba apelurilor existența unui plan stabilit din timp și apreciază, separat, că diversiunea a fost executată de elemente ale armatei |
+| Anexa E.10: actul din 7 decembrie 2004 era numit redeschidere și plasat cu două săptămâni înaintea împlinirii termenului de 15 ani | Actul este începerea urmăririi penale, dispusă odată cu redeschiderea dosarului și în luna în care se împlinea termenul |
+| Anexa E.12: Raportul Senatului ar fi atribuit unor persoane neidentificate focul asupra unităților din toate orașele citate | Raportul îl atribuie unor persoane sau elemente neidentificate la Târgoviște și la Craiova și unor elemente numite teroriste la Turda; la Reșița nu indică autorii |
+| Anexa E.13: cifra de 478.141 de cartușe era prezentată ca total consemnat de registru | Registrul consemnează consumul pe categorii; cifra este suma, calculată în studiu, a celor nouă categorii de cartușe de 7,62 mm și de 14,5 mm |
+| Anexa E.13: rechizitoriile s-ar fi referit la toate instituțiile | Rechizitoriile numesc MApN, serviciile de informații, justiția și mass-media |
+| Anexa E.13: întrebarea adresată fostului șef al instituției ar fi privit deținătorul simulatoarelor | Întrebarea privea existența simulatoarelor |
 
 ### Reformulări introduse în v4.3
 
@@ -2375,6 +2413,56 @@ Versiunea 4.5 nu modifică datele, testele și verdictele. Ea adaugă, la încep
 | Numerele ipotezelor nu urmau ordinea capitolelor: capitolul 8 prezenta Ipoteza II, iar capitolul 9, Ipoteza I | Ipotezele sunt numerotate în ordinea capitolelor; corespondența se află la începutul anexei |
 | Numerele figurilor nu urmau ordinea apariției: Figura 12 era prima, urmată de M1–M5 și de 2B | Figurile formează o singură serie, de la 1 la 41, în ordinea apariției; corespondența se află la începutul anexei |
 | Anexa A cuprindea și regulile codificării, și materialul istoric | Anexa A cuprinde numai regulile, testele și tabelele; materialul istoric formează Anexa E (Dosar documentar), iar corecturile din v3.2–v4.2 se află pe site |
+
+### Titluri reformulate în v4.6
+
+Titlurile secțiunilor sunt scrise cursiv. Titlurile paragrafelor au fost reformulate după aceeași regulă și nu sunt enumerate; în capitolele 7–18, *Ce demonstrează capitolul* a devenit *Obiectul capitolului*, iar în capitolele 8–18, *Cum poate fi infirmată* a devenit *Criteriul de infirmare*.
+
+| Capitolul | Titlul anterior | Titlul din v4.6 |
+|---|---|---|
+| 1 | Întrebarea, sursele și cele zece ipoteze | Întrebarea de cercetare, sursele și ipotezele |
+| 1 | *Întrebările metodei și răspunsurile obținute* | *Întrebări metodologice și rezultate* |
+| Partea I | *Cum este verificată o ipoteză* | *Procedura de verificare a ipotezelor* |
+| Partea I | *De unde provin cele zece ipoteze* | *Proveniența ipotezelor* |
+| 2 | *De la coduri la concluzii statistice* | *Folosirea codurilor în inferența statistică* |
+| 2 | *Influența unei informații străine de text* | *Influența informațiilor exterioare textului* |
+| 2 | *Influența rezultatului așteptat asupra oamenilor* | *Influența rezultatului așteptat asupra codificatorilor umani* |
+| 2 | *Ce preia și ce adaugă studiul* | *Elemente preluate și contribuții proprii* |
+| 3 | *Toate seturile de date* | *Seturile de date* |
+| 5 | *Măsurarea efectului pe care îl are recunoașterea orașului* | *Măsurarea efectului recunoașterii orașului* |
+| 6 | *Ce este un test de regresie* | *Definiția testului de regresie* |
+| 6 | *Ce se verifică* | *Obiectul verificărilor* |
+| 6 | *Reproducere* | *Reproducerea rezultatelor* |
+| 7 | *Ce constatare le poate deosebi* | *Constatări care diferențiază explicațiile* |
+| 8 | O asociere statistică și capcanele ei: decesele și garnizoanele | Asocierea statistică dintre decese și garnizoane și sursele ei de eroare |
+| 8 | *Un test care nu poate răspunde* | *Un test neconcludent: distrugerea arhivelor* |
+| 8–12, 16 | *Patru feluri în care rezultatul poate înșela*; în capitolul 9, *Cinci feluri…* | *Surse posibile de eroare* |
+| 8–18 | *Ce nu decide calculul* | *Aspecte care nu pot fi stabilite prin calcul* |
+| 10 | Toate întâlnirile, nu numai incidentele: verificarea și deschiderea focului | Verificarea reciprocă și deschiderea focului: analiza tuturor întâlnirilor consemnate |
+| 10 | *Alarmele și semnalele radar: ce nu a putut fi testat* | *Alarmele și semnalele radar: aspecte netestabile* |
+| 11 | București. Ce se poate spune când autorul nu este cunoscut: studiu de caz pentru Ipotezele II și III | București. Analiza deceselor cu autor neidentificat: studiu de caz pentru Ipotezele II și III |
+| 11 | *Ce adaugă cazul la Ipotezele II și III* | *Contribuția cazului la Ipotezele II și III* |
+| 12 | *O verificare oferită de rechizitoriul din 2022* | *Verificarea pe baza rechizitoriului din 2022* |
+| 12 | *Regula care rezultă* | *Regula metodologică rezultată* |
+| 13 | *O concluzie falsă, produsă de mascare* | *Concluzie eronată produsă de mascare* |
+| 13, 17 | *Alte trei feluri în care rezultatul poate înșela*; în capitolul 17, *Alte două feluri…* | *Alte surse posibile de eroare* |
+| 14 | *Patru feluri în care absența poate înșela* | *Surse posibile de eroare în constatarea absenței* |
+| 14 | *O afirmație verificată prin aceeași căutare* | *Verificarea unei afirmații conexe prin același procedeu* |
+| 15 | *Patru feluri în care verificarea poate înșela* | *Surse posibile de eroare ale verificării* |
+| 15 | *Un test care nu poate fi făcut: independența anchetelor* | *Un test imposibil de efectuat: independența anchetelor* |
+| 16 | Proba cerută și proba găsită: intervenția sovietică | Proba necesară și proba identificată: intervenția sovietică |
+| 17 | Un test retras: cronologia primelor focuri | Cronologia primelor focuri: un test retras |
+| 17 | *De ce testul a fost retras* | *Motivele retragerii testului* |
+| 18 | Un raport și limitele lui: consumul de muniție și focul necontrolat | Consumul de muniție și focul necontrolat: un raport orientativ și limitele lui |
+| 18 | *Cinci feluri în care cifrele pot înșela* | *Surse posibile de eroare în interpretarea cifrelor* |
+| 19 | *Ce se poate cere unui model de limbaj* | *Utilizări adecvate ale modelelor de limbaj* |
+| 19 | *Ce nu se poate cere* | *Utilizări neadecvate* |
+| 19 | *Un caz urmat de la întrebare la publicare* | *Studiu de caz: de la întrebarea de cercetare la publicare* |
+| 19 | *Trei greșeli din care provin regulile* | *Trei erori care au fundamentat regulile* |
+| 19 | *Lucrul fără cunoștințe de programare* | *Aplicarea metodei fără cunoștințe de programare* |
+| 19 | *Precauții pentru fiecare profesie* | *Precauții specifice fiecărei profesii* |
+| 20 | *Ce s-a putut verifica prin calcul* | *Rezultate verificate prin calcul* |
+| Anexa D | Erată: ce s-a schimbat față de versiunile anterioare | Erată: modificări față de versiunile anterioare |
 
 ---
 

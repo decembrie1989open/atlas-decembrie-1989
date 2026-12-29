@@ -133,7 +133,7 @@ class Legator:
             if f not in s.numita: continue
             # paginile unor volume din dosar („vol. XII Documente, p. 2–17”) sau ale altor lucrări nu aparțin sursei moștenite
             if f=='p' and re.search(r'(?:\b[Vv]ol\. ?[XVI\d]+|\b[Vv]olumul [XVI]+|Documente)[^();]{0,14}$',t[:m.start()]) and not(nume and nume[1].startswith('PRM-1989-sri') and m.start()-nume[0]<25): continue
-            if f=='p' and not(nume and re.fullmatch(r'[ ,]*(?:(?:19|20)\d\d)?, ',t[nume[0]:m.start()])) and re.search(r'\b[A-ZĂÂÎȘȚ][\w-]*[a-zăâîșț](?: et al\.)?,? \(?(?:19|20)\d\d, $',t[:m.start()]): continue   # „(Marin 2010, p. 12)”: pagina este a lucrării citate, nu a sursei moștenite; „(Bălan 2011, p. 93)” numește o sursă din corpus
+            if f=='p' and not(nume and re.fullmatch(r'[ ,]*(?:(?:19|20)\d\d)?, ',t[nume[0]:m.start()])) and re.search(r'\b(?!Rechizitoriu)[A-ZĂÂÎȘȚ][\w-]*[a-zăâîșț](?: et al\.)?,? \(?(?:19|20)\d\d, $',t[:m.start()]): continue   # „(Marin 2010, p. 12)”: pagina este a lucrării citate, nu a sursei moștenite; „(Bălan 2011, p. 93)” numește o sursă din corpus
             if t[:m.start()].endswith('trimiterile de forma ') or s.capitol in('D','ER') and s.origine[f]!=s.nr: continue
             sid=next((x for frag,g,x in STABILITE if g==f and frag in t[max(0,m.start()-160,nume[0] if nume else 0):m.end()]),s.numita[f])   # numai dacă nicio altă sursă nu este numită între timp
             for k,e in enumerate(re.finditer(NR,m[0])):
