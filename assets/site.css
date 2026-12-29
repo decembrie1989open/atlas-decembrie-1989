@@ -1528,6 +1528,7 @@ main details.rel > summary { background-image: none; }   /* relațiile dintre ac
 /* Pagina „Acasă”: cifrele principale și planșele stau în coloana textului, după ipoteze */
 main .ledger-band.in-text { padding: 4px 0 22px; border-bottom: 0; }
 .pagina-text > .carusel { padding-top: clamp(34px, 3.4vw, 50px); padding-bottom: clamp(34px, 3.4vw, 50px); }
+.pagina-text > .carusel:first-child { border-top: 0; border-bottom: 1px solid var(--rule); }   /* prima secțiune: antetul are deja linia lui */
 .pagina-text > .carusel .car-cap h2 { font-size: clamp(26px, 2.5vw, 38px); }
 @media (min-width: 1121px) { .pagina-text .car-pag { grid-template-columns: minmax(0, 1fr) 270px; } }
 main .pagina .tldr-head h2, main .pagina .toc-band h2 { font-size: clamp(26px, 2.5vw, 38px); line-height: 1.1; }

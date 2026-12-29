@@ -289,7 +289,7 @@ FARA_STIL={'prev','fisa-id','rel-t','biblio','chip-n','sort-ind','t1','r1','r2',
 @test('Prima pagină prezintă obiectul și ipotezele înaintea rezultatelor, iar titlurile nu sunt întrebări sau propoziții colocviale')
 def _():
     import html
-    h=(R/'index.html').read_text(encoding='utf8'); O=['metoda','ipoteze','sinteza','intrebari-metodologice','planse','cuprins','despre','citare']; P=[h.find(f'<section id="{x}"') if x!='planse' else h.find('id="planse"') for x in O]
+    h=(R/'index.html').read_text(encoding='utf8'); O=['planse','metoda','ipoteze','sinteza','intrebari-metodologice','cuprins','despre','citare']; P=[h.find(f'<section id="{x}"') if x!='planse' else h.find('id="planse"') for x in O]
     e=[f'index.html: ordinea secțiunilor {[x for _,x in sorted(zip(P,O))]}, nu {O}'] if -1 in P or P!=sorted(P) else []
     curat=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>|[*`]','',s))).strip()
     L=[('lucrarea',x) for x in re.findall(r'(?m)^#{2,4} (.+)$',T)+re.findall(r'(?m)^\*\*([^*\n]{4,90}[.?])\*\*',T)+re.findall(r'!\[Figura \d+ — ([^\]]+)\]',T)]
