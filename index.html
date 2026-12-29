@@ -4,10 +4,10 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Ce se poate verifica prin calcul? — Atlas Decembrie 1989, Working Paper v4.5</title>
-<meta name="description" content="Ce se poate verifica prin statistică, comparație de texte și modele de limbaj în documentele oficiale despre decembrie 1989: metoda, erorile ei măsurate și zece ipoteze, fiecare cu verdict și condiție de infirmare. 43 de surse, 1.400.902 cuvinte, date și cod deschise."/>
+<meta name="description" content="Statistică, comparație automată de texte și modele de limbaj aplicate documentelor oficiale despre decembrie 1989: metoda, erorile ei măsurate și zece ipoteze, fiecare cu verdict și criteriu de infirmare. 43 de surse, 1.400.902 cuvinte, date și cod deschise."/>
 <meta name="author" content="Decembrie 1989 · Open Data"/>
 <meta property="og:title" content="Ce se poate verifica prin calcul? — Atlas Decembrie 1989, Working Paper v4.5"/>
-<meta property="og:description" content="Ce se poate verifica prin statistică, comparație de texte și modele de limbaj în documentele oficiale despre decembrie 1989: metoda, erorile ei măsurate și zece ipoteze, fiecare cu verdict și condiție de infirmare. 43 de surse, 1.400.902 cuvinte, date și cod deschise."/>
+<meta property="og:description" content="Statistică, comparație automată de texte și modele de limbaj aplicate documentelor oficiale despre decembrie 1989: metoda, erorile ei măsurate și zece ipoteze, fiecare cu verdict și criteriu de infirmare. 43 de surse, 1.400.902 cuvinte, date și cod deschise."/>
 <meta property="og:image" content="https://decembrie1989open.github.io/atlas-decembrie-1989/figuri/fig1_harta_romania_hip016.png"/>
 <meta property="og:type" content="article"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -68,15 +68,18 @@
       <h1 class="serif">Ce se poate verifica prin calcul? Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989</h1>
     </div>
     <div>
-      <p class="hero-lead"><!-- lucrare: sinteza | text | p=1 fara-lead inline -->Studiul arată ce se poate stabili prin calcul despre un eveniment cunoscut mai ales din documente oficiale și unde calculul nu mai ajunge. Procedeele sunt statistica, comparația automată a textelor și modelele de limbaj folosite drept codificatori. Aplicația este violența din decembrie 1989, analizată prin 43 de surse, cu 1.400.902 cuvinte, și prin zece ipoteze, fiecare cu un verdict.<!-- /lucrare --></p>
+      <p class="hero-lead"><!-- lucrare: sinteza | text | p=1 fara-lead inline -->
+Studiul examinează ce afirmații despre un eveniment cunoscut mai ales din documente oficiale pot fi verificate prin calcul și care sunt limitele calculului. Procedeele sunt statistica, comparația automată a textelor și modelele de limbaj folosite drept codificatori. Aplicația este violența din decembrie 1989, analizată prin 43 de surse, cu 1.400.902 cuvinte, și prin zece ipoteze, fiecare cu un verdict.
+<!-- /lucrare --></p>
       <div class="cta-row">
         <a class="btn btn-primary" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Descarcă lucrarea (PDF, 131 p.)
+          Lucrarea integrală (PDF, 131 p.)
         </a>
+        <a class="btn" href="#metoda">Obiectul studiului &#8595;</a>
+        <a class="btn" href="#ipoteze">Ipotezele &#8595;</a>
         <a class="btn" href="#sinteza">Rezultatele &#8595;</a>
-        <a class="btn" href="#ipoteze">Cele zece ipoteze &#8595;</a>
-        <a class="btn" href="#cuprins">Paginile site-ului &#8595;</a>
+        <a class="btn" href="#cuprins">Cuprinsul &#8595;</a>
         <a class="btn" href="ghid.html">Ghid pentru istorici, juriști și jurnaliști &#8594;</a>
         <a class="btn" href="en/index.html" lang="en" hreflang="en">Short English version &#8594;</a>
         <a class="btn" href="working-paper/atlas-december-1989-short-en.pdf" target="_blank" rel="noopener" lang="en" hreflang="en">English PDF (20 p.)</a>
@@ -85,69 +88,84 @@
 
   </div>
 </header>
-<section class="carusel" id="planse" aria-roledescription="carusel" aria-label="Planșele studiului">
-  <div class="car-cap"><h2 class="serif">Planșele studiului</h2><span class="car-nr" aria-live="polite">1 / 14</span><button type="button" class="car-b" data-pas="-1" aria-label="Planșa anterioară"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button><button type="button" class="car-b" data-pas="1" aria-label="Planșa următoare"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button></div>
-  <div class="car-banda" tabindex="0" aria-label="Planșe; se răsfoiesc cu săgețile stânga și dreapta">
-      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="1 din 14">
-        <button type="button" class="car-img" onclick="openLightboxByIdx(0)" aria-label="Mărește Figura 3"><img src="figuri/fig5_metodologie_pipeline.png" alt=""/></button>
-        <figcaption><p class="car-et">Metoda</p><p class="car-en">De la documente la verdict: ordinea în care au fost făcute verificările.</p><p class="car-leg"><!-- lucrare: 3 | legenda 1 --><strong>Figura 3</strong> — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică, codificare pe text mascat și evaluare.<!-- /lucrare --></p><p class="car-act"><a href="metodologie.html#corpus">Vezi analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(0)">Mărește</button></p></figcaption>
-      </figure>
-      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="2 din 14">
-        <button type="button" class="car-img" onclick="openLightboxByIdx(1)" aria-label="Mărește Figura 18"><img src="figuri/fig1_harta_romania_hip016.png" alt="" loading="lazy"/></button>
-        <figcaption><p class="car-et">Ipoteza I</p><p class="car-en"><!-- lucrare: 1 | enunt I -->În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 8 | legenda --><strong>Figura 18</strong> — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016); geometria județelor: Runfola et al. 2020.<!-- /lucrare --></p><p class="car-act"><a href="pilon1.html#hip-018">Vezi analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(1)">Mărește</button></p></figcaption>
-      </figure>
-      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="3 din 14">
-        <button type="button" class="car-img" onclick="openLightboxByIdx(2)" aria-label="Mărește Figura 19"><img src="figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png" alt="" loading="lazy"/></button>
-        <figcaption><p class="car-et">Ipoteza II</p><p class="car-en"><!-- lucrare: 1 | enunt II -->Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 9 | legenda 1 --><strong>Figura 19</strong> — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019).<!-- /lucrare --></p><p class="car-act"><a href="pilon1.html#hip-019">Vezi analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(2)">Mărește</button></p></figcaption>
-      </figure>
-      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="4 din 14">
-        <button type="button" class="car-img" onclick="openLightboxByIdx(3)" aria-label="Mărește Figura 20"><img src="figuri/fig2_graf_motor_bistratificat_hip017.png" alt="" loading="lazy"/></button>
-        <figcaption><p class="car-et">Ipoteza III</p><p class="car-en"><!-- lucrare: 1 | enunt III -->Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 10 | legenda 1 --><strong>Figura 20</strong> — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007).<!-- /lucrare --></p><p class="car-act"><a href="pilon1.html#hip-017">Vezi analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(3)">Mărește</button></p></figcaption>
-      </figure>
-      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="5 din 14">
-        <button type="button" class="car-img" onclick="openLightboxByIdx(4)" aria-label="Mărește Figura 21"><img src="figuri/fig9_anatomia_bucurestiului_480_hip020.png" alt="" loading="lazy"/></button>
-        <figcaption><p class="car-et">Ipotezele II și III</p><p class="car-en">Studiu de caz: cele două ipoteze, verificate pe evenimentele din Capitală.</p><p class="car-leg"><!-- lucrare: 11 | legenda 1 --><strong>Figura 21</strong> — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020).<!-- /lucrare --></p><p class="car-act"><a href="bucuresti.html#focare">Vezi analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(4)">Mărește</button></p></figcaption>
-      </figure>
-      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="6 din 14">
-        <button type="button" class="car-img" onclick="openLightboxByIdx(5)" aria-label="Mărește Figura 22"><img src="figuri/fig10_arbore_copiere_hip027.png" alt="" loading="lazy"/></button>
-        <figcaption><p class="car-et">Ipoteza IV</p><p class="car-en"><!-- lucrare: 1 | enunt IV -->Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 12 | legenda 1 --><strong>Figura 22</strong> — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027).<!-- /lucrare --></p><p class="car-act"><a href="pilon2.html#hip-027">Vezi analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(5)">Mărește</button></p></figcaption>
-      </figure>
-      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="7 din 14">
-        <button type="button" class="car-img" onclick="openLightboxByIdx(6)" aria-label="Mărește Figura 23"><img src="figuri/fig11_selectie_biologica_hip022.png" alt="" loading="lazy"/></button>
-        <figcaption><p class="car-et">Ipoteza V</p><p class="car-en"><!-- lucrare: 1 | enunt V -->Rechizitoriile concentrează mențiunile nominale asupra inculpaților.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 13 | legenda 1 --><strong>Figura 23</strong> — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitorii și în Raportul Tismăneanu (HIP-022).<!-- /lucrare --></p><p class="car-act"><a href="pilon2.html#hip-022">Vezi analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(6)">Mărește</button></p></figcaption>
-      </figure>
-      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="8 din 14">
-        <button type="button" class="car-img" onclick="openLightboxByIdx(7)" aria-label="Mărește Figura 24"><img src="figuri/fig8_audit_nlp_terorist_20dec_v2.png" alt="" loading="lazy"/></button>
-        <figcaption><p class="car-et">Ipoteza VI</p><p class="car-en"><!-- lucrare: 1 | enunt VI -->Termenul „terorist”, atribuit de rechizitorii teleconferinței din 20 decembrie, nu apare în stenograma publicată.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 14 | legenda 1 --><strong>Figura 24</strong> — Vocabularul teleconferinței și al cuvântării televizate din 20 decembrie și atestările anterioare ale termenului „terorist” (HIP-003).<!-- /lucrare --></p><p class="car-act"><a href="pilon2.html#hip-003">Vezi analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(7)">Mărește</button></p></figcaption>
-      </figure>
-      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="9 din 14">
-        <button type="button" class="car-img" onclick="openLightboxByIdx(8)" aria-label="Mărește Figura 25"><img src="figuri/fig7_audit_matematic_si_cedo_v2.png" alt="" loading="lazy"/></button>
-        <figcaption><p class="car-et">Ipoteza VII</p><p class="car-en"><!-- lucrare: 1 | enunt VII -->Bilanțurile oficiale conțin neconcordanțe care pot fi găsite prin recalculare și prin compararea documentelor.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 15 | legenda 1 --><strong>Figura 25</strong> — Bilanțurile oficiale, erorile de adunare și soluțiile din cinci anchete examinate de CEDO (HIP-011 + HIP-013).<!-- /lucrare --></p><p class="car-act"><a href="pilon2.html#hip-011">Vezi analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(8)">Mărește</button></p></figcaption>
-      </figure>
-      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="10 din 14">
-        <button type="button" class="car-img" onclick="openLightboxByIdx(9)" aria-label="Mărește Figura 26"><img src="figuri/fig6_audit_pista_sovietica_v2.png" alt="" loading="lazy"/></button>
-        <figcaption><p class="car-et">Ipoteza VIII</p><p class="car-en"><!-- lucrare: 1 | enunt VIII -->Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 16 | legenda 1 --><strong>Figura 26</strong> — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005).<!-- /lucrare --></p><p class="car-act"><a href="pilon3.html#hip-012">Vezi analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(9)">Mărește</button></p></figcaption>
-      </figure>
-      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="11 din 14">
-        <button type="button" class="car-img" onclick="openLightboxByIdx(10)" aria-label="Mărește Figura 27"><img src="figuri/fig12_asincronie_intuneric_hip028.png" alt="" loading="lazy"/></button>
-        <figcaption><p class="car-et">Ipoteza IX</p><p class="car-en"><!-- lucrare: 1 | enunt IX -->Documentele datează primele focuri din 13 orașe la ore diferite și, cu o singură excepție, după apusul soarelui.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 17 | legenda 1 --><strong>Figura 27</strong> — Ora primului foc terestru în orașele cu debut documentat (HIP-028).<!-- /lucrare --></p><p class="car-act"><a href="pilon3.html#hip-028">Vezi analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(10)">Mărește</button></p></figcaption>
-      </figure>
-      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="12 din 14">
-        <button type="button" class="car-img" onclick="openLightboxByIdx(11)" aria-label="Mărește Figura 28"><img src="figuri/fig13_semnatura_balistica_hip029.png" alt="" loading="lazy"/></button>
-        <figcaption><p class="car-et">Ipoteza X</p><p class="car-en"><!-- lucrare: 1 | enunt X -->Documentele militare cunoscute și actele de anchetă descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 18 | legenda 1 --><strong>Figura 28</strong> — Muniția raportată la numărul morților, pe locuri documentate (HIP-029).<!-- /lucrare --></p><p class="car-act"><a href="pilon3.html#hip-029">Vezi analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(11)">Mărește</button></p></figcaption>
-      </figure>
-      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="13 din 14">
-        <button type="button" class="car-img" onclick="openLightboxByIdx(12)" aria-label="Mărește Figura 40"><img src="figuri/fig3_doua_revolutii_decuplate_hip018.png" alt="" loading="lazy"/></button>
-        <figcaption><p class="car-et">Ipoteza I</p><p class="car-en"><!-- lucrare: 1 | enunt I -->În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: A.1 | legenda 1 --><strong>Figura 40</strong> — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018).<!-- /lucrare --></p><p class="car-act"><a href="pilon1.html#hip-018">Vezi analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(12)">Mărește</button></p></figcaption>
-      </figure>
-      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="14 din 14">
-        <button type="button" class="car-img" onclick="openLightboxByIdx(13)" aria-label="Mărește Figura 41"><img src="figuri/fig14_orbire_cibernetica_hip023.png" alt="" loading="lazy"/></button>
-        <figcaption><p class="car-et">Anexa E.8</p><p class="car-en">Un caz în care documentele înseși arată că cifra raportată fusese ajustată.</p><p class="car-leg"><!-- lucrare: E.8 | legenda 1 --><strong>Figura 41</strong> — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023).<!-- /lucrare --></p><p class="car-act"><a href="pilon2.html#dosar-e8">Vezi analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(13)">Mărește</button></p></figcaption>
-      </figure>
+<div class="pagina">
+<nav class="local" aria-label="În această pagină"></nav>
+<div class="pagina-text">
+<section id="metoda" class="band">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Capitolul 1</div>
+      <h2 class="serif">Obiectul studiului</h2>
+    </div>
+    <a class="band-link" href="metodologie.html">Metodologia &#8594;</a>
   </div>
-  <div class="car-minis" role="group" aria-label="Alege planșa"><button type="button" class="car-mini" aria-label="Figura 3, Etapele"><img src="figuri/mini/fig5_metodologie_pipeline.png" alt="" loading="lazy"/><span><b>3</b> Etapele</span></button><button type="button" class="car-mini" aria-label="Figura 18, Harta"><img src="figuri/mini/fig1_harta_romania_hip016.png" alt="" loading="lazy"/><span><b>18</b> Harta</span></button><button type="button" class="car-mini" aria-label="Figura 19, Orașe"><img src="figuri/mini/fig4_anatomia_pacii_perechi_oglinda_hip019.png" alt="" loading="lazy"/><span><b>19</b> Orașe</span></button><button type="button" class="car-mini" aria-label="Figura 20, Comunicații"><img src="figuri/mini/fig2_graf_motor_bistratificat_hip017.png" alt="" loading="lazy"/><span><b>20</b> Comunicații</span></button><button type="button" class="car-mini" aria-label="Figura 21, București"><img src="figuri/mini/fig9_anatomia_bucurestiului_480_hip020.png" alt="" loading="lazy"/><span><b>21</b> București</span></button><button type="button" class="car-mini" aria-label="Figura 22, Texte comune"><img src="figuri/mini/fig10_arbore_copiere_hip027.png" alt="" loading="lazy"/><span><b>22</b> Texte comune</span></button><button type="button" class="car-mini" aria-label="Figura 23, Actori"><img src="figuri/mini/fig11_selectie_biologica_hip022.png" alt="" loading="lazy"/><span><b>23</b> Actori</span></button><button type="button" class="car-mini" aria-label="Figura 24, Vocabular"><img src="figuri/mini/fig8_audit_nlp_terorist_20dec_v2.png" alt="" loading="lazy"/><span><b>24</b> Vocabular</span></button><button type="button" class="car-mini" aria-label="Figura 25, Bilanțuri"><img src="figuri/mini/fig7_audit_matematic_si_cedo_v2.png" alt="" loading="lazy"/><span><b>25</b> Bilanțuri</span></button><button type="button" class="car-mini" aria-label="Figura 26, Pista sovietică"><img src="figuri/mini/fig6_audit_pista_sovietica_v2.png" alt="" loading="lazy"/><span><b>26</b> Pista sovietică</span></button><button type="button" class="car-mini" aria-label="Figura 27, Cronologie"><img src="figuri/mini/fig12_asincronie_intuneric_hip028.png" alt="" loading="lazy"/><span><b>27</b> Cronologie</span></button><button type="button" class="car-mini" aria-label="Figura 28, Muniție"><img src="figuri/mini/fig13_semnatura_balistica_hip029.png" alt="" loading="lazy"/><span><b>28</b> Muniție</span></button><button type="button" class="car-mini" aria-label="Figura 40, Faze"><img src="figuri/mini/fig3_doua_revolutii_decuplate_hip018.png" alt="" loading="lazy"/><span><b>40</b> Faze</span></button><button type="button" class="car-mini" aria-label="Figura 41, Energie"><img src="figuri/mini/fig14_orbire_cibernetica_hip023.png" alt="" loading="lazy"/><span><b>41</b> Energie</span></button></div>
+  <div class="cards-rand"><div class="m-card lat"><!-- lucrare: 1 | intro | p=1-2 -->
+<p>Documentele oficiale despre decembrie 1989 însumează peste un milion de cuvinte, au fost scrise de instituții implicate în evenimente și se citează unele pe altele. Un cititor le poate parcurge, dar nu poate ține evidența tuturor cifrelor, a repetărilor și a contradicțiilor. Un program poate ține această evidență, dar nu poate interpreta rezultatul. Studiul pornește de la această diferență și examinează ce afirmații despre un eveniment istoric pot fi verificate prin calcul, cu ce grad de siguranță și prin ce procedeu.</p>
+<p>Lucrarea nu propune o nouă istorie a Revoluției și nu înlocuiește cercetarea de arhivă. Partea I descrie metoda și erorile ei măsurate. Partea a II-a o aplică la zece ipoteze despre violența din decembrie 1989 și despre documentele care o descriu. Partea a III-a prezintă utilizarea metodei de către istorici, juriști și jurnaliști. Subiectul a fost ales deoarece reunește condiții rare: un corpus întins și în mare parte public, cifre care pot fi recalculate, mai multe versiuni oficiale ale acelorași fapte și o controversă în care verificarea este importantă.</p>
+<!-- /lucrare --></div>
+  <div class="m-card lat"><h3>Contextul documentar: declasificarea dosarului SRI în 2022</h3><!-- lucrare: 1 | intro | p=3 -->
+<p>Cercetarea este favorizată și de accesul recent la o parte dintre documente, devenite publice abia la 22 decembrie 2022, când Serviciul Român de Informații (SRI) a declasificat cele 13 volume ale dosarului său intern despre revoluție. Declasificarea este ulterioară celui de-al doilea rechizitoriu, din 29 iulie 2022, și celor mai multe dintre lucrările discutate în capitolul 7. Volumele conțin efectivele Securității pe județe, pe care se întemeiază comparația dintre distribuția cadrelor și cea a morților (Ipoteza I), și relatări locale despre Galați și Prahova (Ipoteza II). Noutatea privește însă accesul publicului, nu neapărat informația: dosarul s-a format din corespondența cu Comisia senatorială, în 1991 și 1992, iar documentele au fost alese de instituție (<a href="metodologie.html#corpus">capitolul 3</a>).</p>
+<!-- /lucrare --></div></div>
 </section>
-<div class="ledger-band">
+
+<section id="ipoteze" class="band alt">
+  <div class="band-header">
+    <div>
+      <div class="kicker">Capitolul 1</div>
+      <h2 class="serif">Ipotezele</h2>
+    </div>
+    <a class="band-link" href="metodologie.html#statistica">Testele statistice &#8594;</a>
+  </div>
+  <!-- lucrare: 1 | tabel 2 | stats -->
+<div class="table-card"><div class="table-scroll full" tabindex="0" role="region" aria-label="Ipotezele și relațiile dintre ele"><table class="data-grid stats">
+<thead><tr><th scope="col" style="cursor:default;">Nr.</th><th scope="col" style="cursor:default;">Ipoteza</th><th scope="col" style="cursor:default;">Tipul probei</th><th scope="col" style="cursor:default;">Verdict</th><th scope="col" style="cursor:default;">Capitol</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong><a href="pilon1.html#hip-018">I</a></strong></th><td>În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene</td><td>Statistică: teste prin permutări</td><td>Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu arată cauza</td><td><a href="pilon1.html#hip-018">8</a></td></tr>
+<tr><th scope="row"><strong><a href="pilon1.html#hip-019">II</a></strong></th><td>Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități</td><td>Documentară: comparație de cazuri; test statistic exploratoriu</td><td>Exploratorie; o parte dintre orașe au fost recunoscute de codificatori, iar cazul Turda rămâne parțial neexplicat</td><td><a href="pilon1.html#hip-019">9</a>, <a href="bucuresti.html#focare">11</a></td></tr>
+<tr><th scope="row"><strong><a href="pilon1.html#hip-017">III</a></strong></th><td>Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate</td><td>Documentară: cazuri atestate; statistică, pentru rolul verificării</td><td>Mecanism plauzibil, descris de documente; originea semnalelor radar nestabilită</td><td><a href="pilon1.html#hip-017">10</a>, <a href="bucuresti.html#focare">11</a></td></tr>
+<tr><th scope="row"><strong><a href="pilon2.html#hip-027">IV</a></strong></th><td>Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent</td><td>Deterministă: comparație de text; clasificarea pasajelor, de autor</td><td>Susținută; izvor comun dovedit pentru unele pasaje, direcția incertă pentru rest</td><td><a href="pilon2.html#hip-027">12</a></td></tr>
+<tr><th scope="row"><strong><a href="pilon2.html#hip-022">V</a></strong></th><td>Rechizitoriile concentrează mențiunile nominale asupra inculpaților</td><td>Deterministă: numărare</td><td>Susținută</td><td><a href="pilon2.html#hip-022">13</a></td></tr>
+<tr><th scope="row"><strong><a href="pilon2.html#hip-003">VI</a></strong></th><td>Termenul „terorist”, atribuit de rechizitorii teleconferinței din 20 decembrie, nu apare în stenograma publicată</td><td>Deterministă: căutare în text; stenogramă refăcută</td><td>Susținută pe textul disponibil, o stenogramă refăcută; condiționată de vol. XII</td><td><a href="pilon2.html#hip-003">14</a></td></tr>
+<tr><th scope="row"><strong><a href="pilon2.html#hip-011">VII</a></strong></th><td>Bilanțurile oficiale conțin neconcordanțe care pot fi găsite prin recalculare și prin compararea documentelor</td><td>Deterministă: recalculare</td><td>Susținută; cel puțin cinci neconcordanțe, pe care oricine le poate verifica</td><td><a href="pilon2.html#hip-011">15</a></td></tr>
+<tr><th scope="row"><strong><a href="pilon3.html#hip-012">VIII</a></strong></th><td>Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică</td><td>Documentară</td><td>Susținută în limitele corpusului</td><td><a href="pilon3.html#hip-012">16</a></td></tr>
+<tr><th scope="row"><strong><a href="pilon3.html#hip-028">IX</a></strong></th><td>Documentele datează primele focuri din 13 orașe la ore diferite și, cu o singură excepție, după apusul soarelui</td><td>Descriptivă: datare</td><td>Descriptivă; testul inferențial retras</td><td><a href="pilon3.html#hip-028">17</a></td></tr>
+<tr><th scope="row"><strong><a href="pilon3.html#hip-029">X</a></strong></th><td>Documentele militare cunoscute și actele de anchetă descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat</td><td>Documentară; raportul cartușe–morți, orientativ</td><td>Susținută ca descriere a documentelor; nu dovedește absența atacatorilor</td><td><a href="pilon3.html#hip-029">18</a></td></tr>
+</tbody></table></div></div>
+<!-- /lucrare -->
+  <details class="mai-mult"><summary>Relațiile dintre ipoteze, tipul probei, scara verdictelor și numerotarea</summary><div class="cards-rand">
+    <div class="m-card"><h3>Relațiile dintre ipoteze</h3><!-- lucrare: 1 | sectiune: Ipotezele și relațiile dintre ele | fara-titlu p=2-3 -->
+<p>Ipotezele nu au aceeași funcție. Primele trei formează modelul explicativ propus, pe două niveluri: declanșarea incidentelor, uneori neelucidată, și amplificarea lor. Ipoteza I descrie distribuția teritorială a deceselor înregistrate, Ipoteza II analizează diferențele dintre orașele comparate, iar Ipoteza III descrie mecanismul prin care un incident a putut evolua într-o confruntare armată. Ipoteza VIII examinează explicația concurentă a unei intervenții externe; celelalte explicații concurente sunt confruntate cu modelul în capitolul 7.</p>
+<p>Ipoteza IV condiționează valoarea probatorie a surselor pentru toate celelalte ipoteze. Documentele care reproduc același text sunt considerate o singură mărturie; regula este aplicată în întreaga lucrare, iar fundamentarea ei este expusă în capitolul 12. Ipotezele V, VI și VII au, de asemenea, ca obiect documentele: distribuția mențiunilor, exactitatea unui citat și exactitatea cifrelor. Ipotezele IX și X au rol auxiliar: prima verifică dacă o declanșare simultană la nivel național este compatibilă cu sursele, iar a doua examinează concluziile care pot fi deduse din consumul de muniție despre conducerea focului și despre adversar. Respingerea lor nu ar afecta modelul; respingerea Ipotezei I l-ar lipsi de cadrul teritorial, iar respingerea Ipotezei IV ar impune reevaluarea tuturor concordanțelor.</p>
+<!-- /lucrare --></div>
+    <div class="m-card"><h3>Tipul probei și scara verdictelor</h3><!-- lucrare: 1 | sectiune: Ipotezele și relațiile dintre ele | fara-titlu p=1 -->
+<p><em>Tipul probei</em> indică modul în care a fost examinată ipoteza, nu gradul ei de certitudine. Proba <em>statistică</em> este un test inferențial, cu date și script publicate. Proba <em>deterministă</em> constă în aplicarea unei reguli explicite asupra unei surse sau a unui set de date, astfel încât rezultatul poate fi reprodus; codificarea prealabilă poate cuprinde totuși judecăți ale autorului. Proba <em>documentară</em> rezultă din lectura și confruntarea surselor. <em>Descriptivă</em> este ordonarea datelor fără test.</p>
+<!-- /lucrare --><!-- lucrare: 1 | sectiune: Scara verdictelor și testele statistice | fara-titlu p=1-2 -->
+<p><em>Susținută</em> înseamnă că afirmația se verifică direct în documente, prin lectură, recalculare sau comparație de text; condiția de care depinde este indicată alături. <em>Asociere robustă</em> desemnează o relație statistică ce persistă după corecția pentru teste multiple, fără implicație cauzală. <em>Mecanism plauzibil</em> desemnează o explicație ale cărei etape sunt atestate în cazuri concrete, fără ca frecvența lor să fie stabilită. <em>Exploratorie</em> este o ipoteză derivată din puține cazuri, alese după cunoașterea rezultatului. <em>Descriptivă</em> este o ordonare de date fără test inferențial, iar <em>neconcludent</em>, un rezultat care nu permite nici afirmarea, nici respingerea relației. Fiecare capitol indică probele care ar infirma ipoteza examinată, în sensul criteriului formulat de Karl Popper.</p>
+<p>Pentru fiecare relație examinată statistic a fost ales un singur test principal, pe ranguri, iar valorile <code>p</code> ale celor șapte teste au fost ajustate prin procedura Holm–Bonferroni.</p>
+<!-- /lucrare --></div>
+  <div class="m-card"><h3>Ordinea și numerotarea ipotezelor</h3><!-- lucrare: 1 | sectiune: Ipotezele și relațiile dintre ele | fara-titlu p=4 -->
+<p>În partea a II-a, capitolele sunt grupate după felul în care calculul contribuie la probă. Ipotezele I–III sunt examinate și prin teste statistice, Ipotezele IV–VII, prin calcul asupra textelor, iar Ipotezele VIII–X, mai ales prin documente, deoarece calculul nu este suficient pentru a le confirma sau a le infirma. Începând cu versiunea 4.3, numerele ipotezelor urmează această ordine. În versiunile 3.3–4.2 și în protocoalele scrise înaintea calculelor, șase dintre ele aveau alt număr:</p>
+<!-- /lucrare --></div>
+  <!-- lucrare: 1 | tabel 3 | stats -->
+<div class="table-card"><div class="table-scroll full" tabindex="0" role="region" aria-label="Ipotezele și relațiile dintre ele, tabelul 2"><table class="data-grid stats">
+<thead><tr><th scope="col" style="cursor:default;">Numărul actual</th><th scope="col" style="cursor:default;">I</th><th scope="col" style="cursor:default;">II</th><th scope="col" style="cursor:default;">III</th><th scope="col" style="cursor:default;">IV</th><th scope="col" style="cursor:default;">V</th><th scope="col" style="cursor:default;">VI</th><th scope="col" style="cursor:default;">VII</th><th scope="col" style="cursor:default;">VIII</th><th scope="col" style="cursor:default;">IX</th><th scope="col" style="cursor:default;">X</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Numărul din v3.3–v4.2</strong></th><td>II</td><td>I</td><td>III</td><td>VII</td><td>VIII</td><td>VI</td><td>V</td><td>IV</td><td>IX</td><td><a href="pilon3.html#hip-029">X</a></td></tr>
+</tbody></table></div></div>
+<!-- /lucrare -->
+  </div></details>
+</section>
+
+<section id="sinteza" class="tldr-band" aria-label="Sinteza studiului">
+  <div class="tldr-box">
+    <div class="tldr-head">
+      <div>
+        <div class="kicker" style="margin-bottom:2px;">Sinteza studiului</div>
+        <h2>Rezultatele studiului</h2>
+      </div>
+      <a class="band-link" href="#ipoteze">Ipotezele &#8593;</a>
+    </div>
+<div class="ledger-band in-text">
   <div class="ledger-grid">
     <div class="ledger-cell">
       <div class="ledger-val accent">93,0%</div>
@@ -171,40 +189,28 @@
     </div>
   </div>
 </div>
-<div class="pagina">
-<nav class="local" aria-label="În această pagină"></nav>
-<div class="pagina-text">
-<section id="sinteza" class="tldr-band" aria-label="Sinteza studiului">
-  <div class="tldr-box">
-    <div class="tldr-head">
-      <div>
-        <div class="kicker" style="margin-bottom:2px;">Sinteza studiului</div>
-        <h2>Rezultatele metodei și ale ipotezelor</h2>
-      </div>
-      <a class="band-link" href="#ipoteze">Tabelul ipotezelor &#8595;</a>
-    </div>
     <div class="tldr-metoda">
       <span class="tldr-num">Metoda · Capitolele 2–6 și 19</span>
-      <h3>Ce se poate verifica prin calcul</h3>
+      <h3>Rezultate privind metoda</h3>
       <!-- lucrare: sinteza | text | p=2 fara-lead -->
-<p>Întrebările despre conținutul documentelor au primit răspunsuri pe care oricine le poate reface: totaluri, citate, pasaje comune. Testele statistice au arătat regularități, nu cauze. Modelul de limbaj a încadrat fragmentele aproape la fel la două rulări (kappa 0,782), iar informațiile adevărate sau false despre oraș și despre numărul morților nu i-au modificat sistematic răspunsurile. El a recunoscut însă orașul în 24,2% dintre răspunsuri, deși numele fuseseră eliminate, astfel încât codificarea nu poate fi numită oarbă, adică făcută fără cunoașterea cazului. Acordul cu codificatori umani nu a fost măsurat.</p>
+<p>Întrebările privind conținutul documentelor au primit răspunsuri reproductibile: totaluri, citate, pasaje comune. Testele statistice au pus în evidență regularități, fără a le stabili cauzele. La două rulări, modelul de limbaj a încadrat fragmentele în mare măsură identic (kappa 0,782), iar informațiile adevărate sau false despre oraș și despre numărul morților nu i-au modificat sistematic răspunsurile. El a recunoscut însă orașul în 24,2% dintre răspunsuri, deși numele fuseseră eliminate, astfel încât codificarea nu poate fi numită oarbă, adică făcută fără cunoașterea cazului. Acordul cu codificatori umani nu a fost măsurat.</p>
 <!-- /lucrare -->
-      <a class="tldr-jump" href="metodologie.html">Deschide metodologia &#8594;</a> <a class="tldr-jump" href="ghid.html">Deschide ghidul &#8594;</a>
+      <a class="tldr-jump" href="metodologie.html">Metodologie &#8594;</a> <a class="tldr-jump" href="ghid.html">Ghid &#8594;</a>
     </div>
     <div class="tldr-grid">
       <div class="tldr-step s1">
         <span class="tldr-num">Aplicația · Ipotezele I–III</span>
         <h3>Violența după 22 decembrie</h3>
         <!-- lucrare: sinteza | text | p=3 fara-lead f=1-8 -->
-<p>Potrivit rechizitoriului din 2019, singurul care conține un bilanț public complet pe județe, între 22 și 27 decembrie 1989, după plecarea lui Nicolae Ceaușescu, și-au pierdut viața 853 de persoane, de peste cinci ori mai multe decât în perioada anterioară, începută la 16 decembrie. În cele 18 județe cu garnizoane majore s-au înregistrat 93,0% dintre decesele din provincie. Asocierea rămâne semnificativă statistic după corecția pentru teste multiple, dar nu demonstrează o relație cauzală; în interiorul acestui grup de județe nu s-a constatat o corelație între numărul morților și efectivele Securității județene (I). Prezența unei garnizoane nu este o condiție suficientă: în patru dintre aceste județe a fost înregistrat cel mult un deces. Compararea a trei perechi de orașe examinează patru condiții locale care ar putea explica parțial diferențele dintre bilanțuri: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități. Niciuna nu diferă clar în toate cele trei perechi; pentru Turda, armata și parchetele militare dau explicații opuse deceselor. În niciunul dintre orașele cu bilanț redus nu sunt documentate toate cele patru condiții (II, exploratorie). Absența legăturilor dintre unități și alarmele neverificate constituie un mecanism plauzibil al transformării unor incidente izolate în confruntări armate; originea semnalelor radar nu este stabilită (III).</p>
+<p>Potrivit rechizitoriului din 2019, singurul care conține un bilanț public complet pe județe, între 22 și 27 decembrie 1989, după plecarea lui Nicolae Ceaușescu, și-au pierdut viața 853 de persoane, de peste cinci ori mai multe decât în perioada anterioară, începută la 16 decembrie. În cele 18 județe cu garnizoane majore s-au înregistrat 93,0% dintre decesele din provincie. Asocierea rămâne semnificativă statistic după corecția pentru teste multiple, dar nu demonstrează o relație cauzală; în interiorul acestui grup de județe nu s-a constatat o corelație între numărul morților și efectivele Securității județene (I). Prezența unei garnizoane nu este o condiție suficientă: în patru dintre aceste județe a fost înregistrat cel mult un deces. Comparația dintre trei perechi de orașe privește patru condiții locale care ar putea explica parțial diferențele dintre bilanțuri: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități. Niciuna nu diferă clar în toate cele trei perechi; pentru Turda, explicațiile armatei și cele ale parchetelor militare privind decesele sunt opuse. În niciunul dintre orașele cu bilanț redus nu sunt documentate toate cele patru condiții (II, exploratorie). Absența legăturilor dintre unități și alarmele neverificate constituie un mecanism plauzibil al transformării unor incidente izolate în confruntări armate; originea semnalelor radar nu este stabilită (III).</p>
 <!-- /lucrare -->
-        <a class="tldr-jump" href="pilon1.html">Deschide pagina &#8594;</a>
+        <a class="tldr-jump" href="pilon1.html">Capitolele 8–10 &#8594;</a>
       </div>
       <div class="tldr-step s3">
         <span class="tldr-num">Aplicația · Capitolul 11</span>
         <h3>București</h3>
         <!-- lucrare: sinteza | text | p=3 fara-lead f=9 --><p>În București și Ilfov, cel puțin 74 dintre cele 480 de decese (15,4%) s-au produs în incidente documentate între unități proprii.</p><!-- /lucrare -->
-        <a class="tldr-jump" href="bucuresti.html">Deschide București &#8594;</a>
+        <a class="tldr-jump" href="bucuresti.html">Capitolul 11 &#8594;</a>
       </div>
       <div class="tldr-step s2">
         <span class="tldr-num">Aplicația · Ipotezele IV–VII</span>
@@ -212,7 +218,7 @@
         <!-- lucrare: sinteza | text | p=4 fara-lead -->
 <p>Raportul Senatului și rechizitoriul din 2019 conțin pasaje comune, care reprezintă 3,6% din textul rechizitoriului (5.836 din 160.443 de cuvinte). Dintre acestea, 1.309 cuvinte sunt proză neatribuită, adică nici citate, nici documente reproduse, aflată în întregime în capitolele consacrate contextului și evenimentelor petrecute până în seara zilei de 22 decembrie. Pasajele comune provin fie din preluare directă, fie dintr-un izvor comun; concordanța lor are, prin urmare, valoarea unei singure mărturii (IV). Rechizitoriile concentrează mențiunile nominale asupra celor trei inculpați (V). Textul publicat al teleconferinței din 20 decembrie, o stenogramă refăcută la 4 ianuarie 1990, nu conține termenul „terorist”, pe care ambele rechizitorii i-l atribuie; constatarea rămâne condiționată de confruntarea cu volumul XII al dosarului (VI). Mai multe bilanțuri oficiale conțin totaluri care nu corespund sumei componentelor sau cifre atribuite eronat altei categorii ori altei arii teritoriale (VII). Contextul acestor cifre este cunoscut: potrivit Curții Europene a Drepturilor Omului, anchetele au fost conduse, cel puțin până în 2004, de procurori militari fără independență ierarhică.</p>
 <!-- /lucrare -->
-        <a class="tldr-jump" href="pilon2.html">Deschide pagina &#8594;</a>
+        <a class="tldr-jump" href="pilon2.html">Capitolele 12–15 &#8594;</a>
       </div>
       <div class="tldr-step s4">
         <span class="tldr-num">Aplicația · Ipotezele VIII–X</span>
@@ -220,99 +226,112 @@
         <!-- lucrare: sinteza | text | p=5 fara-lead -->
 <p>Documentele consultate nu conțin o decizie prealabilă de intervenție sovietică (VIII). Documentele datează primele focuri din 13 orașe la ore diferite și, cu o singură excepție, după apusul soarelui (IX, descriptivă). Actele de anchetă descriu drept excesiv și în mare măsură necontrolat consumul de circa 12,6 milioane de cartușe; puținele documente militare cunoscute semnalează și ele un consum exagerat și nerespectarea regimului de foc, fără să aprecieze totalul național. Constatarea nu dovedește absența unor atacatori (X).</p>
 <!-- /lucrare -->
-        <a class="tldr-jump" href="pilon3.html">Deschide pagina &#8594;</a>
+        <a class="tldr-jump" href="pilon3.html">Capitolele 16–18 &#8594;</a>
       </div>
     </div>
-    <div class="tldr-foot"><!-- lucrare: sinteza | text | p=6 inline -->
-<strong>5. Întinderea concluziilor.</strong> Datele permit analiza condițiilor în care violența s-a amplificat, nu și identificarea autorilor tirurilor neelucidate. Rechizitoriul din 2022 atribuie violența inducerii în eroare a populației de către noua conducere; probele prezentate atestă panica și focul între unități proprii, dar nu permit alegerea între trei explicații: panica neprovocată, provocarea din partea unui număr redus de trăgători și alarmarea deliberată de către persoane care îi cunoșteau falsitatea.
-<!-- /lucrare --></div>
+    <div class="tldr-metoda">
+      <span class="tldr-num">Capitolul 20</span>
+      <h3>Întinderea concluziilor</h3>
+      <!-- lucrare: sinteza | text | p=6 fara-lead -->
+<p>Datele permit analiza condițiilor în care violența s-a amplificat, nu și identificarea autorilor tirurilor neelucidate. Rechizitoriul din 2022 atribuie violența inducerii în eroare a populației de către noua conducere; probele prezentate atestă panica și focul între unități proprii, dar nu permit alegerea între trei explicații: panica neprovocată, provocarea din partea unui număr redus de trăgători și alarmarea deliberată de către persoane care îi cunoșteau falsitatea.</p>
+<!-- /lucrare -->
+      <a class="tldr-jump" href="concluzii.html#concluzii">Concluzii și limite &#8594;</a>
+    </div>
   </div>
 </section>
 
-<section id="ipoteze" class="band alt">
+<section id="intrebari-metodologice" class="band">
   <div class="band-header">
     <div>
       <div class="kicker">Capitolul 1</div>
-      <h2 class="serif">Cele zece ipoteze</h2>
+      <h2 class="serif">Întrebări metodologice și rezultate</h2>
     </div>
-    <a class="band-link" href="metodologie.html#statistica">Testele statistice &#8594;</a>
+    <a class="band-link" href="metodologie.html">Metodologie &#8594;</a>
   </div>
-  <!-- lucrare: 1 | tabel 2 | stats -->
-<div class="table-card"><div class="table-scroll full" tabindex="0" role="region" aria-label="Ipotezele și relațiile dintre ele"><table class="data-grid stats">
-<thead><tr><th scope="col" style="cursor:default;">Nr.</th><th scope="col" style="cursor:default;">Ipoteza</th><th scope="col" style="cursor:default;">Tipul probei</th><th scope="col" style="cursor:default;">Verdict</th><th scope="col" style="cursor:default;">Capitol</th></tr></thead>
-<tbody>
-<tr><th scope="row"><strong><a href="pilon1.html#hip-018">I</a></strong></th><td>În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene</td><td>Statistică: teste prin permutări</td><td>Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu arată cauza</td><td><a href="pilon1.html#hip-018">8</a></td></tr>
-<tr><th scope="row"><strong><a href="pilon1.html#hip-019">II</a></strong></th><td>Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități</td><td>Documentară: comparație de cazuri; test statistic exploratoriu</td><td>Exploratorie; o parte dintre orașe au fost recunoscute de codificatori, iar cazul Turda rămâne parțial neexplicat</td><td><a href="pilon1.html#hip-019">9</a>, <a href="bucuresti.html#focare">11</a></td></tr>
-<tr><th scope="row"><strong><a href="pilon1.html#hip-017">III</a></strong></th><td>Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate</td><td>Documentară: cazuri atestate; statistică, pentru rolul verificării</td><td>Mecanism plauzibil, descris de documente; originea semnalelor radar nestabilită</td><td><a href="pilon1.html#hip-017">10</a>, <a href="bucuresti.html#focare">11</a></td></tr>
-<tr><th scope="row"><strong><a href="pilon2.html#hip-027">IV</a></strong></th><td>Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun; în aceste pasaje, ele nu se confirmă independent</td><td>Deterministă: comparație de text; clasificarea pasajelor, de autor</td><td>Susținută; izvor comun dovedit pentru unele pasaje, direcția incertă pentru rest</td><td><a href="pilon2.html#hip-027">12</a></td></tr>
-<tr><th scope="row"><strong><a href="pilon2.html#hip-022">V</a></strong></th><td>Rechizitoriile concentrează mențiunile nominale asupra inculpaților</td><td>Deterministă: numărare</td><td>Susținută</td><td><a href="pilon2.html#hip-022">13</a></td></tr>
-<tr><th scope="row"><strong><a href="pilon2.html#hip-003">VI</a></strong></th><td>Termenul „terorist”, atribuit de rechizitorii teleconferinței din 20 decembrie, nu apare în stenograma publicată</td><td>Deterministă: căutare în text; stenogramă refăcută</td><td>Susținută pe textul disponibil, o stenogramă refăcută; condiționată de vol. XII</td><td><a href="pilon2.html#hip-003">14</a></td></tr>
-<tr><th scope="row"><strong><a href="pilon2.html#hip-011">VII</a></strong></th><td>Bilanțurile oficiale conțin neconcordanțe care pot fi găsite prin recalculare și prin compararea documentelor</td><td>Deterministă: recalculare</td><td>Susținută; cel puțin cinci neconcordanțe, pe care oricine le poate verifica</td><td><a href="pilon2.html#hip-011">15</a></td></tr>
-<tr><th scope="row"><strong><a href="pilon3.html#hip-012">VIII</a></strong></th><td>Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică</td><td>Documentară</td><td>Susținută în limitele corpusului</td><td><a href="pilon3.html#hip-012">16</a></td></tr>
-<tr><th scope="row"><strong><a href="pilon3.html#hip-028">IX</a></strong></th><td>Documentele datează primele focuri din 13 orașe la ore diferite și, cu o singură excepție, după apusul soarelui</td><td>Descriptivă: datare</td><td>Descriptivă; testul inferențial retras</td><td><a href="pilon3.html#hip-028">17</a></td></tr>
-<tr><th scope="row"><strong><a href="pilon3.html#hip-029">X</a></strong></th><td>Documentele militare cunoscute și actele de anchetă descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat</td><td>Documentară; raportul cartușe–morți, orientativ</td><td>Susținută ca descriere a documentelor; nu dovedește absența atacatorilor</td><td><a href="pilon3.html#hip-029">18</a></td></tr>
-</tbody></table></div></div>
-<!-- /lucrare -->
-  <details class="mai-mult"><summary>Cum se citește tabelul: relațiile dintre ipoteze, tipul probei și scara verdictelor</summary><div class="cards-rand">
-    <div class="m-card"><h3>Relațiile dintre ipoteze</h3><!-- lucrare: 1 | sectiune: Ipotezele și relațiile dintre ele | fara-titlu p=2-3 -->
-<p>Ipotezele nu au aceeași funcție. Primele trei formează modelul explicativ propus, pe două niveluri: declanșarea incidentelor, uneori neelucidată, și amplificarea lor. Ipoteza I descrie distribuția teritorială a deceselor înregistrate, Ipoteza II analizează diferențele dintre orașele comparate, iar Ipoteza III descrie mecanismul prin care un incident a putut evolua într-o confruntare armată. Ipoteza VIII examinează explicația concurentă a unei intervenții externe; celelalte explicații concurente sunt confruntate cu modelul în capitolul 7.</p>
-<p>Ipoteza IV condiționează valoarea probatorie a surselor pentru toate celelalte ipoteze. Documentele care reproduc același text sunt considerate o singură mărturie; regula este aplicată în întreaga lucrare, iar fundamentarea ei este expusă în capitolul 12. Ipotezele V, VI și VII au, de asemenea, ca obiect documentele: distribuția mențiunilor, exactitatea unui citat și exactitatea cifrelor. Ipotezele IX și X au rol auxiliar: prima verifică dacă o declanșare simultană la nivel național este compatibilă cu sursele, iar a doua, ce arată consumul de muniție despre conducerea focului și despre adversar. Respingerea lor nu ar afecta modelul; respingerea Ipotezei I l-ar lipsi de cadrul teritorial, iar respingerea Ipotezei IV ar impune reevaluarea tuturor concordanțelor.</p>
-<!-- /lucrare --></div>
-    <div class="m-card"><h3>Tipul probei și scara verdictelor</h3><!-- lucrare: 1 | sectiune: Ipotezele și relațiile dintre ele | fara-titlu p=1 -->
-<p><em>Tipul probei</em> arată cum a fost examinată ipoteza, nu cât de sigură este. Proba <em>statistică</em> este un test inferențial, cu date și script publicate. Proba <em>deterministă</em> aplică unei surse sau unui set de date o regulă explicită, astfel încât oricine poate reface rezultatul; codificarea prealabilă poate cuprinde totuși judecăți ale autorului. Proba <em>documentară</em> rezultă din lectura și confruntarea surselor. <em>Descriptivă</em> este ordonarea datelor fără test.</p>
-<!-- /lucrare --><!-- lucrare: 1 | sectiune: Scara verdictelor și testele statistice | fara-titlu p=1-2 -->
-<p><em>Susținută</em> înseamnă că afirmația se verifică direct în documente, prin lectură, recalculare sau comparație de text; condiția de care depinde este indicată alături. <em>Asociere robustă</em> desemnează o relație statistică ce persistă după corecția pentru teste multiple, fără implicație cauzală. <em>Mecanism plauzibil</em> arată că etapele unei explicații sunt atestate în cazuri concrete, dar nu și frecvența lor. <em>Exploratorie</em> este o ipoteză derivată din puține cazuri, alese după cunoașterea rezultatului. <em>Descriptivă</em> este o ordonare de date fără test inferențial, iar <em>neconcludent</em>, un rezultat care nu permite nici afirmarea, nici respingerea relației. Fiecare capitol indică probele care ar infirma ipoteza examinată, în sensul criteriului formulat de Karl Popper.</p>
-<p>Pentru fiecare relație examinată statistic a fost ales un singur test principal, pe ranguri, iar valorile <code>p</code> ale celor șapte teste au fost ajustate prin procedura Holm–Bonferroni.</p>
-<!-- /lucrare --></div>
-  </div></details>
-  <div class="m-card" style="margin:22px 0;"><h3>Ordinea și numerele ipotezelor</h3><!-- lucrare: 1 | sectiune: Ipotezele și relațiile dintre ele | fara-titlu p=4 -->
-<p>În partea a II-a, capitolele sunt grupate după felul în care calculul contribuie la probă. Ipotezele I–III sunt examinate și prin teste statistice, Ipotezele IV–VII, prin calcul asupra textelor, iar Ipotezele VIII–X, mai ales prin documente, deoarece calculul nu le poate decide. Începând cu versiunea 4.3, numerele ipotezelor urmează această ordine. În versiunile 3.3–4.2 și în protocoalele scrise înaintea calculelor, șase dintre ele aveau alt număr:</p>
-<!-- /lucrare --></div>
-  <!-- lucrare: 1 | tabel 3 | stats -->
-<div class="table-card"><div class="table-scroll full" tabindex="0" role="region" aria-label="Ipotezele și relațiile dintre ele, tabelul 2"><table class="data-grid stats">
-<thead><tr><th scope="col" style="cursor:default;">Numărul actual</th><th scope="col" style="cursor:default;">I</th><th scope="col" style="cursor:default;">II</th><th scope="col" style="cursor:default;">III</th><th scope="col" style="cursor:default;">IV</th><th scope="col" style="cursor:default;">V</th><th scope="col" style="cursor:default;">VI</th><th scope="col" style="cursor:default;">VII</th><th scope="col" style="cursor:default;">VIII</th><th scope="col" style="cursor:default;">IX</th><th scope="col" style="cursor:default;">X</th></tr></thead>
-<tbody>
-<tr><th scope="row"><strong>Numărul din v3.3–v4.2</strong></th><td>II</td><td>I</td><td>III</td><td>VII</td><td>VIII</td><td>VI</td><td>V</td><td>IV</td><td>IX</td><td><a href="pilon3.html#hip-029">X</a></td></tr>
-</tbody></table></div></div>
-<!-- /lucrare -->
-</section>
-
-<section id="metoda" class="band">
-  <div class="band-header">
-    <div>
-      <div class="kicker">Capitolul 1</div>
-      <h2 class="serif">De ce acest studiu și ce a întrebat</h2>
-    </div>
-    <a class="band-link" href="metodologie.html">Metodologia &#8594;</a>
-  </div>
-  <div class="cards-rand"><div class="m-card lat"><!-- lucrare: 1 | intro | p=1-2 -->
-<p>Documentele oficiale despre decembrie 1989 însumează peste un milion de cuvinte, au fost scrise de instituții implicate în evenimente și se citează unele pe altele. Un cititor le poate parcurge, dar nu poate ține evidența tuturor cifrelor, a repetărilor și a contradicțiilor. Un program o poate face, însă nu știe ce înseamnă ceea ce numără. Studiul pornește de la această diferență și întreabă ce afirmații despre un eveniment istoric pot fi verificate prin calcul, cu ce grad de siguranță și prin ce procedeu.</p>
-<p>Lucrarea nu propune o nouă istorie a Revoluției și nu concurează cercetarea de arhivă. Partea I descrie metoda și erorile ei măsurate. Partea a II-a o aplică la zece ipoteze despre violența din decembrie 1989 și despre documentele care o descriu. Partea a III-a arată cum poate fi folosită de istorici, juriști și jurnaliști. Subiectul a fost ales pentru că oferă condiții rare: un corpus întins și în mare parte public, cifre care pot fi recalculate, mai multe versiuni oficiale ale acelorași fapte și o controversă în care verificarea contează.</p>
-<!-- /lucrare --></div>
-  <div class="m-card lat"><h3>De ce acum: documentele SRI, publice din decembrie 2022</h3><!-- lucrare: 1 | intro | p=3 -->
-<p>Momentul este favorabil și pentru că o parte dintre documente a devenit publică abia la 22 decembrie 2022, când Serviciul Român de Informații (SRI) a declasificat cele 13 volume ale dosarului său intern despre revoluție. Declasificarea este ulterioară celui de-al doilea rechizitoriu, din 29 iulie 2022, și celor mai multe dintre lucrările discutate în capitolul 7. Volumele conțin efectivele Securității pe județe, pe care se întemeiază comparația dintre distribuția cadrelor și cea a morților (Ipoteza I), și relatări locale despre Galați și Prahova (Ipoteza II). Nou este însă accesul publicului, nu neapărat informația: dosarul s-a format din corespondența cu Comisia senatorială, în 1991 și 1992, iar documentele au fost alese de instituție (<a href="metodologie.html#corpus">capitolul 3</a>).</p>
-<!-- /lucrare --></div></div>
   <!-- lucrare: 1 | tabel 1 | stats -->
-<div class="table-card"><div class="table-scroll full" tabindex="0" role="region" aria-label="Întrebările metodei și răspunsurile obținute"><table class="data-grid stats">
+<div class="table-card"><div class="table-scroll full" tabindex="0" role="region" aria-label="Întrebări metodologice și rezultate"><table class="data-grid stats">
 <thead><tr><th scope="col" style="cursor:default;">Întrebarea</th><th scope="col" style="cursor:default;">Procedeul</th><th scope="col" style="cursor:default;">Rezultatul</th><th scope="col" style="cursor:default;">Capitol</th></tr></thead>
 <tbody>
-<tr><th scope="row">Pot fi verificate cifrele și citatele din documentele oficiale fără a cunoaște adevărul faptelor?</th><td>Recalcularea totalurilor, căutarea în text</td><td>Da: au fost găsite totaluri greșite și un termen atribuit fără temei în textul disponibil</td><td><a href="pilon2.html#hip-003">14</a>, <a href="pilon2.html#hip-011">15</a></td></tr>
-<tr><th scope="row">Se poate afla dacă două documente se confirmă independent?</th><td>Comparația automată a textelor</td><td>În parte: pasajele comune pot fi găsite și măsurate, dar direcția preluării rămâne adesea incertă</td><td><a href="pilon2.html#hip-027">12</a></td></tr>
-<tr><th scope="row">Poate un model de limbaj să codifice un text fără să recunoască despre ce oraș este vorba?</th><td>Experimentul E1</td><td>Nu în măsura cerută: Claude numește orașul în 24,2% dintre răspunsuri, Gemini în 14,9%; la ambele, limita superioară a intervalului depășește pragul de 15%</td><td><a href="metodologie.html#codificare">5</a></td></tr>
-<tr><th scope="row">Îi modifică răspunsurile o informație despre oraș sau despre numărul morților?</th><td>Experimentul E2</td><td>Nu sistematic: diferențe medii de −0,015, respectiv 0,012, pe o scară de la −1 la +1; la fel la Gemini (0,018 și −0,014)</td><td><a href="metodologie.html#codificare">5</a></td></tr>
-<tr><th scope="row">Dă modelul aceleași răspunsuri la o nouă rulare?</th><td>Experimentul E3</td><td>În mare măsură: kappa 0,782 la Claude și 0,809 la Gemini; între cele două modele, 0,689; acordul cu oamenii nu este măsurat</td><td><a href="metodologie.html#codificare">5</a></td></tr>
-<tr><th scope="row">Se menține o asociere când codificatorul nu cunoaște ipoteza și bilanțul?</th><td>Testele T1 și T2</td><td>La T2, da, cu rezerve. La T1, asocierea apare (ρ = −0,702), dar cititorii de control au recunoscut 15 dintre cele 16 orașe; numai cu codurile celor care nu au recunoscut orașul, ea nu se mai observă (șase orașe)</td><td><a href="metodologie.html#codificare">5</a>, <a href="pilon1.html#hip-019">9</a>, <a href="pilon1.html#hip-017">10</a></td></tr>
-<tr><th scope="row">Se menține asocierea din T1 dacă modelul primește fragmente scurte în locul textului întreg?</th><td>Experimentul E4</td><td>Neconcludent: au rămas opt orașe, la Gemini șapte, sub minimul de zece stabilit înainte</td><td><a href="metodologie.html#codificare">5</a>, <a href="pilon1.html#hip-019">9</a></td></tr>
+<tr><th scope="row">Verificarea cifrelor și a citatelor din documentele oficiale fără cunoașterea adevărului faptelor</th><td>Recalcularea totalurilor, căutarea în text</td><td>Posibilă: au fost identificate totaluri eronate și un termen atribuit fără temei în textul disponibil</td><td><a href="pilon2.html#hip-003">14</a>, <a href="pilon2.html#hip-011">15</a></td></tr>
+<tr><th scope="row">Independența a două documente care se confirmă reciproc</th><td>Comparația automată a textelor</td><td>Posibilă în parte: pasajele comune pot fi identificate și măsurate, dar direcția preluării rămâne adesea incertă</td><td><a href="pilon2.html#hip-027">12</a></td></tr>
+<tr><th scope="row">Codificarea unui text de către un model de limbaj fără recunoașterea orașului descris</th><td>Experimentul E1</td><td>Nerealizată în măsura cerută: Claude numește orașul în 24,2% dintre răspunsuri, Gemini în 14,9%; la ambele, limita superioară a intervalului depășește pragul de 15%</td><td><a href="metodologie.html#codificare">5</a></td></tr>
+<tr><th scope="row">Influența unei informații despre oraș sau despre numărul morților asupra răspunsurilor modelului</th><td>Experimentul E2</td><td>Fără efect sistematic: diferențe medii de −0,015, respectiv 0,012, pe o scară de la −1 la +1; rezultat similar la Gemini (0,018 și −0,014)</td><td><a href="metodologie.html#codificare">5</a></td></tr>
+<tr><th scope="row">Stabilitatea răspunsurilor modelului la o nouă rulare</th><td>Experimentul E3</td><td>Răspunsuri în mare măsură identice: kappa 0,782 la Claude și 0,809 la Gemini; între cele două modele, 0,689; acordul cu codificatori umani nu este măsurat</td><td><a href="metodologie.html#codificare">5</a></td></tr>
+<tr><th scope="row">Menținerea unei asocieri atunci când codificatorul nu cunoaște ipoteza și bilanțul</th><td>Testele T1 și T2</td><td>La T2, asocierea se menține, cu rezerve. La T1, ea apare (ρ = −0,702), dar cititorii de control au recunoscut 15 dintre cele 16 orașe; dacă sunt folosite numai codurile celor care nu au recunoscut orașul, ea nu se mai observă (șase orașe)</td><td><a href="metodologie.html#codificare">5</a>, <a href="pilon1.html#hip-019">9</a>, <a href="pilon1.html#hip-017">10</a></td></tr>
+<tr><th scope="row">Menținerea asocierii din T1 atunci când modelul primește fragmente scurte în locul textului întreg</th><td>Experimentul E4</td><td>Neconcludent: au rămas opt orașe, la Gemini șapte, sub minimul de zece stabilit în prealabil</td><td><a href="metodologie.html#codificare">5</a>, <a href="pilon1.html#hip-019">9</a></td></tr>
 </tbody></table></div></div>
 <!-- /lucrare -->
-  <p class="table-note" style="margin-top:12px;"><!-- lucrare: 1 | sectiune: Întrebările metodei și răspunsurile obținute | inline -->Termenii din tabel sunt explicați în <a href="metodologie.html#procedee">capitolele 4</a> și 5. <em>Codificarea</em> este încadrarea unui caz într-o categorie, după o regulă scrisă, iar <em>kappa</em> măsoară acordul dintre două codificări, dincolo de cel datorat întâmplării.<!-- /lucrare --></p>
+  <p class="table-note" style="margin-top:12px;"><!-- lucrare: 1 | sectiune: Întrebări metodologice și rezultate | inline -->Termenii din tabel sunt explicați în <a href="metodologie.html#procedee">capitolele 4</a> și 5. <em>Codificarea</em> este încadrarea unui caz într-o categorie, după o regulă scrisă, iar <em>kappa</em> măsoară acordul dintre două codificări, dincolo de cel datorat întâmplării.<!-- /lucrare --></p>
+</section>
+
+<section class="carusel" id="planse" aria-roledescription="carusel" aria-label="Planșele studiului">
+  <div class="car-cap"><h2 class="serif">Planșele studiului</h2><span class="car-nr" aria-live="polite">1 / 14</span><button type="button" class="car-b" data-pas="-1" aria-label="Planșa anterioară"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button><button type="button" class="car-b" data-pas="1" aria-label="Planșa următoare"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button></div>
+  <div class="car-banda" tabindex="0" aria-label="Planșe; se răsfoiesc cu săgețile stânga și dreapta">
+      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="1 din 14">
+        <button type="button" class="car-img" onclick="openLightboxByIdx(0)" aria-label="Mărește Figura 3"><img src="figuri/fig5_metodologie_pipeline.png" alt=""/></button>
+        <figcaption><p class="car-et">Metoda</p><p class="car-en">Etapele verificării, de la documente la verdict.</p><p class="car-leg"><!-- lucrare: 3 | legenda 1 --><strong>Figura 3</strong> — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică, codificare pe text mascat și evaluare.<!-- /lucrare --></p><p class="car-act"><a href="metodologie.html#corpus">Analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(0)">Mărește</button></p></figcaption>
+      </figure>
+      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="2 din 14">
+        <button type="button" class="car-img" onclick="openLightboxByIdx(1)" aria-label="Mărește Figura 18"><img src="figuri/fig1_harta_romania_hip016.png" alt="" loading="lazy"/></button>
+        <figcaption><p class="car-et">Ipoteza I</p><p class="car-en"><!-- lucrare: 1 | enunt I -->În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 8 | legenda --><strong>Figura 18</strong> — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016); geometria județelor: Runfola et al. 2020.<!-- /lucrare --></p><p class="car-act"><a href="pilon1.html#hip-018">Analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(1)">Mărește</button></p></figcaption>
+      </figure>
+      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="3 din 14">
+        <button type="button" class="car-img" onclick="openLightboxByIdx(2)" aria-label="Mărește Figura 19"><img src="figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png" alt="" loading="lazy"/></button>
+        <figcaption><p class="car-et">Ipoteza II</p><p class="car-en"><!-- lucrare: 1 | enunt II -->Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 9 | legenda 1 --><strong>Figura 19</strong> — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019).<!-- /lucrare --></p><p class="car-act"><a href="pilon1.html#hip-019">Analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(2)">Mărește</button></p></figcaption>
+      </figure>
+      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="4 din 14">
+        <button type="button" class="car-img" onclick="openLightboxByIdx(3)" aria-label="Mărește Figura 20"><img src="figuri/fig2_graf_motor_bistratificat_hip017.png" alt="" loading="lazy"/></button>
+        <figcaption><p class="car-et">Ipoteza III</p><p class="car-en"><!-- lucrare: 1 | enunt III -->Absența legăturilor dintre unități și alarmele neverificate au transformat incidente izolate în confruntări armate.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 10 | legenda 1 --><strong>Figura 20</strong> — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007).<!-- /lucrare --></p><p class="car-act"><a href="pilon1.html#hip-017">Analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(3)">Mărește</button></p></figcaption>
+      </figure>
+      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="5 din 14">
+        <button type="button" class="car-img" onclick="openLightboxByIdx(4)" aria-label="Mărește Figura 21"><img src="figuri/fig9_anatomia_bucurestiului_480_hip020.png" alt="" loading="lazy"/></button>
+        <figcaption><p class="car-et">Ipotezele II și III</p><p class="car-en">Studiu de caz: aplicarea celor două ipoteze la evenimentele din București.</p><p class="car-leg"><!-- lucrare: 11 | legenda 1 --><strong>Figura 21</strong> — București și Ilfov: dispunerea trupelor, incidentele majore și răniții de la Televiziune (HIP-020).<!-- /lucrare --></p><p class="car-act"><a href="bucuresti.html#focare">Analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(4)">Mărește</button></p></figcaption>
+      </figure>
+      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="6 din 14">
+        <button type="button" class="car-img" onclick="openLightboxByIdx(5)" aria-label="Mărește Figura 22"><img src="figuri/fig10_arbore_copiere_hip027.png" alt="" loading="lazy"/></button>
+        <figcaption><p class="car-et">Ipoteza IV</p><p class="car-en"><!-- lucrare: 1 | enunt IV -->Raportul Senatului și rechizitoriile au pasaje comune, concentrate în prezentarea contextului și a evenimentelor de până în seara zilei de 22 decembrie, provenite unele din altele sau dintr-un izvor comun.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 12 | legenda 1 --><strong>Figura 22</strong> — Textele comune dintre SRI, Senat și Parchet și poziția separată a Raportului Tismăneanu (HIP-027).<!-- /lucrare --></p><p class="car-act"><a href="pilon2.html#hip-027">Analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(5)">Mărește</button></p></figcaption>
+      </figure>
+      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="7 din 14">
+        <button type="button" class="car-img" onclick="openLightboxByIdx(6)" aria-label="Mărește Figura 23"><img src="figuri/fig11_selectie_biologica_hip022.png" alt="" loading="lazy"/></button>
+        <figcaption><p class="car-et">Ipoteza V</p><p class="car-en"><!-- lucrare: 1 | enunt V -->Rechizitoriile concentrează mențiunile nominale asupra inculpaților.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 13 | legenda 1 --><strong>Figura 23</strong> — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitorii și în Raportul Tismăneanu (HIP-022).<!-- /lucrare --></p><p class="car-act"><a href="pilon2.html#hip-022">Analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(6)">Mărește</button></p></figcaption>
+      </figure>
+      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="8 din 14">
+        <button type="button" class="car-img" onclick="openLightboxByIdx(7)" aria-label="Mărește Figura 24"><img src="figuri/fig8_audit_nlp_terorist_20dec_v2.png" alt="" loading="lazy"/></button>
+        <figcaption><p class="car-et">Ipoteza VI</p><p class="car-en"><!-- lucrare: 1 | enunt VI -->Termenul „terorist”, atribuit de rechizitorii teleconferinței din 20 decembrie, nu apare în stenograma publicată.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 14 | legenda 1 --><strong>Figura 24</strong> — Vocabularul teleconferinței și al cuvântării televizate din 20 decembrie și atestările anterioare ale termenului „terorist” (HIP-003).<!-- /lucrare --></p><p class="car-act"><a href="pilon2.html#hip-003">Analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(7)">Mărește</button></p></figcaption>
+      </figure>
+      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="9 din 14">
+        <button type="button" class="car-img" onclick="openLightboxByIdx(8)" aria-label="Mărește Figura 25"><img src="figuri/fig7_audit_matematic_si_cedo_v2.png" alt="" loading="lazy"/></button>
+        <figcaption><p class="car-et">Ipoteza VII</p><p class="car-en"><!-- lucrare: 1 | enunt VII -->Bilanțurile oficiale conțin neconcordanțe care pot fi găsite prin recalculare și prin compararea documentelor.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 15 | legenda 1 --><strong>Figura 25</strong> — Bilanțurile oficiale, erorile de adunare și soluțiile din cinci anchete examinate de CEDO (HIP-011 + HIP-013).<!-- /lucrare --></p><p class="car-act"><a href="pilon2.html#hip-011">Analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(8)">Mărește</button></p></figcaption>
+      </figure>
+      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="10 din 14">
+        <button type="button" class="car-img" onclick="openLightboxByIdx(9)" aria-label="Mărește Figura 26"><img src="figuri/fig6_audit_pista_sovietica_v2.png" alt="" loading="lazy"/></button>
+        <figcaption><p class="car-et">Ipoteza VIII</p><p class="car-en"><!-- lucrare: 1 | enunt VIII -->Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 16 | legenda 1 --><strong>Figura 26</strong> — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005).<!-- /lucrare --></p><p class="car-act"><a href="pilon3.html#hip-012">Analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(9)">Mărește</button></p></figcaption>
+      </figure>
+      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="11 din 14">
+        <button type="button" class="car-img" onclick="openLightboxByIdx(10)" aria-label="Mărește Figura 27"><img src="figuri/fig12_asincronie_intuneric_hip028.png" alt="" loading="lazy"/></button>
+        <figcaption><p class="car-et">Ipoteza IX</p><p class="car-en"><!-- lucrare: 1 | enunt IX -->Documentele datează primele focuri din 13 orașe la ore diferite și, cu o singură excepție, după apusul soarelui.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 17 | legenda 1 --><strong>Figura 27</strong> — Ora primului foc terestru în orașele cu debut documentat (HIP-028).<!-- /lucrare --></p><p class="car-act"><a href="pilon3.html#hip-028">Analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(10)">Mărește</button></p></figcaption>
+      </figure>
+      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="12 din 14">
+        <button type="button" class="car-img" onclick="openLightboxByIdx(11)" aria-label="Mărește Figura 28"><img src="figuri/fig13_semnatura_balistica_hip029.png" alt="" loading="lazy"/></button>
+        <figcaption><p class="car-et">Ipoteza X</p><p class="car-en"><!-- lucrare: 1 | enunt X -->Documentele militare cunoscute și actele de anchetă descriu consumul de muniție ca urmare a unui foc în mare măsură necontrolat.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: 18 | legenda 1 --><strong>Figura 28</strong> — Muniția raportată la numărul morților, pe locuri documentate (HIP-029).<!-- /lucrare --></p><p class="car-act"><a href="pilon3.html#hip-029">Analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(11)">Mărește</button></p></figcaption>
+      </figure>
+      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="13 din 14">
+        <button type="button" class="car-img" onclick="openLightboxByIdx(12)" aria-label="Mărește Figura 40"><img src="figuri/fig3_doua_revolutii_decuplate_hip018.png" alt="" loading="lazy"/></button>
+        <figcaption><p class="car-et">Ipoteza I</p><p class="car-en"><!-- lucrare: 1 | enunt I -->În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore.<!-- /lucrare --></p><p class="car-leg"><!-- lucrare: A.1 | legenda 1 --><strong>Figura 40</strong> — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018).<!-- /lucrare --></p><p class="car-act"><a href="pilon1.html#hip-018">Analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(12)">Mărește</button></p></figcaption>
+      </figure>
+      <figure class="car-pag" role="group" aria-roledescription="planșă" aria-label="14 din 14">
+        <button type="button" class="car-img" onclick="openLightboxByIdx(13)" aria-label="Mărește Figura 41"><img src="figuri/fig14_orbire_cibernetica_hip023.png" alt="" loading="lazy"/></button>
+        <figcaption><p class="car-et">Anexa E.8</p><p class="car-en">Caz documentat de ajustare a cifrelor raportate.</p><p class="car-leg"><!-- lucrare: E.8 | legenda 1 --><strong>Figura 41</strong> — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023).<!-- /lucrare --></p><p class="car-act"><a href="pilon2.html#dosar-e8">Analiza &#8594;</a><button type="button" onclick="openLightboxByIdx(13)">Mărește</button></p></figcaption>
+      </figure>
+  </div>
+  <div class="car-minis" role="group" aria-label="Alege planșa"><button type="button" class="car-mini" aria-label="Figura 3, Etapele"><img src="figuri/mini/fig5_metodologie_pipeline.png" alt="" loading="lazy"/><span><b>3</b> Etapele</span></button><button type="button" class="car-mini" aria-label="Figura 18, Harta"><img src="figuri/mini/fig1_harta_romania_hip016.png" alt="" loading="lazy"/><span><b>18</b> Harta</span></button><button type="button" class="car-mini" aria-label="Figura 19, Orașe"><img src="figuri/mini/fig4_anatomia_pacii_perechi_oglinda_hip019.png" alt="" loading="lazy"/><span><b>19</b> Orașe</span></button><button type="button" class="car-mini" aria-label="Figura 20, Comunicații"><img src="figuri/mini/fig2_graf_motor_bistratificat_hip017.png" alt="" loading="lazy"/><span><b>20</b> Comunicații</span></button><button type="button" class="car-mini" aria-label="Figura 21, București"><img src="figuri/mini/fig9_anatomia_bucurestiului_480_hip020.png" alt="" loading="lazy"/><span><b>21</b> București</span></button><button type="button" class="car-mini" aria-label="Figura 22, Texte comune"><img src="figuri/mini/fig10_arbore_copiere_hip027.png" alt="" loading="lazy"/><span><b>22</b> Texte comune</span></button><button type="button" class="car-mini" aria-label="Figura 23, Actori"><img src="figuri/mini/fig11_selectie_biologica_hip022.png" alt="" loading="lazy"/><span><b>23</b> Actori</span></button><button type="button" class="car-mini" aria-label="Figura 24, Vocabular"><img src="figuri/mini/fig8_audit_nlp_terorist_20dec_v2.png" alt="" loading="lazy"/><span><b>24</b> Vocabular</span></button><button type="button" class="car-mini" aria-label="Figura 25, Bilanțuri"><img src="figuri/mini/fig7_audit_matematic_si_cedo_v2.png" alt="" loading="lazy"/><span><b>25</b> Bilanțuri</span></button><button type="button" class="car-mini" aria-label="Figura 26, Pista sovietică"><img src="figuri/mini/fig6_audit_pista_sovietica_v2.png" alt="" loading="lazy"/><span><b>26</b> Pista sovietică</span></button><button type="button" class="car-mini" aria-label="Figura 27, Cronologie"><img src="figuri/mini/fig12_asincronie_intuneric_hip028.png" alt="" loading="lazy"/><span><b>27</b> Cronologie</span></button><button type="button" class="car-mini" aria-label="Figura 28, Muniție"><img src="figuri/mini/fig13_semnatura_balistica_hip029.png" alt="" loading="lazy"/><span><b>28</b> Muniție</span></button><button type="button" class="car-mini" aria-label="Figura 40, Faze"><img src="figuri/mini/fig3_doua_revolutii_decuplate_hip018.png" alt="" loading="lazy"/><span><b>40</b> Faze</span></button><button type="button" class="car-mini" aria-label="Figura 41, Energie"><img src="figuri/mini/fig14_orbire_cibernetica_hip023.png" alt="" loading="lazy"/><span><b>41</b> Energie</span></button></div>
 </section>
 
 <section id="cuprins" class="toc-band">
   <div class="band-header">
     <div>
       <div class="kicker">Cuprins</div>
-      <h2 class="serif">Capitolele lucrării și paginile site-ului</h2>
+      <h2 class="serif">Cuprinsul lucrării și al site-ului</h2>
     </div>
     <a class="band-link" href="working-paper/atlas-decembrie-1989-working-paper-v3.pdf" target="_blank" rel="noopener">Lucrarea integrală, PDF (131 p.) &#8599;</a>
   </div>
@@ -323,8 +342,8 @@
         <h3>Metodologie</h3>
         <p class="toc-desc">Statistica, comparația textelor, modelul de limbaj drept codificator și erorile lor măsurate.</p>
         <ul class="toc-list">
-          <li><a href="metodologie.html#verificare"><span class="tl-code">–</span><span>Cum este verificată o ipoteză</span></a></li>
-          <li><a href="metodologie.html#provenienta"><span class="tl-code">–</span><span>De unde provin cele zece ipoteze</span></a></li>
+          <li><a href="metodologie.html#verificare"><span class="tl-code">–</span><span>Procedura de verificare a ipotezelor</span></a></li>
+          <li><a href="metodologie.html#provenienta"><span class="tl-code">–</span><span>Proveniența ipotezelor</span></a></li>
           <li><a href="metodologie.html#literatura-metodei"><span class="tl-code"><!-- lucrare: 2 | numar -->2<!-- /lucrare --></span><span><!-- lucrare: 2 | titlu-intreg -->Literatura metodei<!-- /lucrare --> <span class="tl-fig">(Fig. 1 și 2)</span></span></a></li>
           <li><a href="metodologie.html#corpus"><span class="tl-code"><!-- lucrare: 3 | numar -->3<!-- /lucrare --></span><span><!-- lucrare: 3 | titlu-intreg -->Corpusul și auditul surselor<!-- /lucrare --> <span class="tl-fig">(Fig. 3–5)</span></span></a></li>
           <li><a href="metodologie.html#procedee"><span class="tl-code"><!-- lucrare: 4 | numar -->4<!-- /lucrare --></span><span><!-- lucrare: 4 | titlu-intreg -->Procedeele statistice și deterministe<!-- /lucrare --> <span class="tl-fig">(Fig. 6–12)</span></span></a></li>
@@ -339,7 +358,7 @@
       <div>
         <div class="toc-group-kicker">Ghidul · Capitolul 19</div>
         <h3>Ghid pentru istorici, juriști și jurnaliști</h3>
-        <p class="toc-desc">Cum pot fi folosite procedeele de istorici, juriști și jurnaliști; un caz urmat pas cu pas.</p>
+        <p class="toc-desc">Aplicarea procedeelor în istorie, drept și jurnalism; studiu de caz prezentat pe etape.</p>
         <ul class="toc-list">
           <li><a href="ghid.html#ghid"><span class="tl-code"><!-- lucrare: 19 | numar -->19<!-- /lucrare --></span><span><!-- lucrare: 19 | titlu-intreg -->Ghid pentru istorici, juriști și jurnaliști<!-- /lucrare --> <span class="tl-fig">(Fig. 29–36)</span></span></a></li>
         </ul>
@@ -352,9 +371,9 @@
         <h3>Violența după 22 decembrie</h3>
         <p class="toc-desc">Garnizoanele majore, condițiile locale, comunicațiile și alarmele.</p>
         <ul class="toc-list">
-          <li><a href="pilon1.html#hip-018"><span class="tl-code"><!-- lucrare: 8 | numar -->8<!-- /lucrare --></span><span><!-- lucrare: 8 | titlu-intreg -->Ipoteza I. O asociere statistică și capcanele ei: decesele și garnizoanele<!-- /lucrare --> <span class="tl-fig">(Fig. 18)</span></span></a></li>
+          <li><a href="pilon1.html#hip-018"><span class="tl-code"><!-- lucrare: 8 | numar -->8<!-- /lucrare --></span><span><!-- lucrare: 8 | titlu-intreg -->Ipoteza I. Asocierea statistică dintre decese și garnizoane și sursele ei de eroare<!-- /lucrare --> <span class="tl-fig">(Fig. 18)</span></span></a></li>
           <li><a href="pilon1.html#hip-019"><span class="tl-code"><!-- lucrare: 9 | numar -->9<!-- /lucrare --></span><span><!-- lucrare: 9 | titlu-intreg -->Ipoteza II. Codificarea pe text mascat și controalele ei: condițiile locale din orașele vecine<!-- /lucrare --> <span class="tl-fig">(Fig. 19)</span></span></a></li>
-          <li><a href="pilon1.html#hip-017"><span class="tl-code"><!-- lucrare: 10 | numar -->10<!-- /lucrare --></span><span><!-- lucrare: 10 | titlu-intreg -->Ipoteza III. Toate întâlnirile, nu numai incidentele: verificarea și deschiderea focului<!-- /lucrare --> <span class="tl-fig">(Fig. 20)</span></span></a></li>
+          <li><a href="pilon1.html#hip-017"><span class="tl-code"><!-- lucrare: 10 | numar -->10<!-- /lucrare --></span><span><!-- lucrare: 10 | titlu-intreg -->Ipoteza III. Verificarea reciprocă și deschiderea focului: analiza tuturor întâlnirilor consemnate<!-- /lucrare --> <span class="tl-fig">(Fig. 20)</span></span></a></li>
         </ul>
       </div>
       <a class="toc-group-cta" href="pilon1.html">Deschide pagina &#8594;</a>
@@ -365,7 +384,7 @@
         <h3>București</h3>
         <p class="toc-desc">Studiu de caz pentru Ipotezele II și III.</p>
         <ul class="toc-list">
-          <li><a href="bucuresti.html#focare"><span class="tl-code"><!-- lucrare: 11 | numar -->11<!-- /lucrare --></span><span><!-- lucrare: 11 | titlu-intreg -->București. Ce se poate spune când autorul nu este cunoscut: studiu de caz pentru Ipotezele II și III<!-- /lucrare --> <span class="tl-fig">(Fig. 21)</span></span></a></li>
+          <li><a href="bucuresti.html#focare"><span class="tl-code"><!-- lucrare: 11 | numar -->11<!-- /lucrare --></span><span><!-- lucrare: 11 | titlu-intreg -->București. Analiza deceselor cu autor neidentificat: studiu de caz pentru Ipotezele II și III<!-- /lucrare --> <span class="tl-fig">(Fig. 21)</span></span></a></li>
           <li><a href="bucuresti.html#tvr"><span class="tl-code"><!-- lucrare: 11 | numar -->11<!-- /lucrare --></span><span>Televiziunea: distribuția în timp a răniților</span></a></li>
           <li><a href="bucuresti.html#dispozitiv"><span class="tl-code"><!-- lucrare: 11 | numar -->11<!-- /lucrare --></span><span>Dispozitivul militar, pe obiective (tabel interactiv)</span></a></li>
         </ul>
@@ -392,9 +411,9 @@
         <h3>Explicațiile concurente și limitele calculului</h3>
         <p class="toc-desc">Intervenția sovietică, primele focuri și muniția.</p>
         <ul class="toc-list">
-          <li><a href="pilon3.html#hip-012"><span class="tl-code"><!-- lucrare: 16 | numar -->16<!-- /lucrare --></span><span><!-- lucrare: 16 | titlu-intreg -->Ipoteza VIII. Proba cerută și proba găsită: intervenția sovietică<!-- /lucrare --> <span class="tl-fig">(Fig. 26)</span></span></a></li>
-          <li><a href="pilon3.html#hip-028"><span class="tl-code"><!-- lucrare: 17 | numar -->17<!-- /lucrare --></span><span><!-- lucrare: 17 | titlu-intreg -->Ipoteza IX. Un test retras: cronologia primelor focuri<!-- /lucrare --> <span class="tl-fig">(Fig. 27)</span></span></a></li>
-          <li><a href="pilon3.html#hip-029"><span class="tl-code"><!-- lucrare: 18 | numar -->18<!-- /lucrare --></span><span><!-- lucrare: 18 | titlu-intreg -->Ipoteza X. Un raport și limitele lui: consumul de muniție și focul necontrolat<!-- /lucrare --> <span class="tl-fig">(Fig. 28)</span></span></a></li>
+          <li><a href="pilon3.html#hip-012"><span class="tl-code"><!-- lucrare: 16 | numar -->16<!-- /lucrare --></span><span><!-- lucrare: 16 | titlu-intreg -->Ipoteza VIII. Proba necesară și proba identificată: intervenția sovietică<!-- /lucrare --> <span class="tl-fig">(Fig. 26)</span></span></a></li>
+          <li><a href="pilon3.html#hip-028"><span class="tl-code"><!-- lucrare: 17 | numar -->17<!-- /lucrare --></span><span><!-- lucrare: 17 | titlu-intreg -->Ipoteza IX. Cronologia primelor focuri: un test retras<!-- /lucrare --> <span class="tl-fig">(Fig. 27)</span></span></a></li>
+          <li><a href="pilon3.html#hip-029"><span class="tl-code"><!-- lucrare: 18 | numar -->18<!-- /lucrare --></span><span><!-- lucrare: 18 | titlu-intreg -->Ipoteza X. Consumul de muniție și focul necontrolat: un raport orientativ și limitele lui<!-- /lucrare --> <span class="tl-fig">(Fig. 28)</span></span></a></li>
         </ul>
       </div>
       <a class="toc-group-cta" href="pilon3.html">Deschide pagina &#8594;</a>
@@ -402,10 +421,10 @@
     <div class="toc-group">
       <div>
         <div class="toc-group-kicker">Capitolele 1, 7 și 20</div>
-        <h3>Întrebarea, literatura și concluziile</h3>
-        <p class="toc-desc">Întrebările studiului, explicațiile propuse de alți autori și ceea ce s-a putut verifica.</p>
+        <h3>Întrebarea de cercetare, literatura și concluziile</h3>
+        <p class="toc-desc">Întrebarea de cercetare, explicațiile concurente din literatură și rezultatele verificate.</p>
         <ul class="toc-list">
-          <li><a href="concluzii.html#intrebarea"><span class="tl-code"><!-- lucrare: 1 | numar -->1<!-- /lucrare --></span><span><!-- lucrare: 1 | titlu-intreg -->Întrebarea, sursele și cele zece ipoteze<!-- /lucrare --></span></a></li>
+          <li><a href="concluzii.html#intrebarea"><span class="tl-code"><!-- lucrare: 1 | numar -->1<!-- /lucrare --></span><span><!-- lucrare: 1 | titlu-intreg -->Întrebarea de cercetare, sursele și ipotezele<!-- /lucrare --></span></a></li>
           <li><a href="concluzii.html#literatura"><span class="tl-code"><!-- lucrare: 7 | numar -->7<!-- /lucrare --></span><span><!-- lucrare: 7 | titlu-intreg -->Literatura și explicațiile concurente<!-- /lucrare --></span></a></li>
           <li><a href="concluzii.html#concluzii"><span class="tl-code"><!-- lucrare: 20 | numar -->20<!-- /lucrare --></span><span><!-- lucrare: 20 | titlu-intreg -->Concluzii și limite<!-- /lucrare --> <span class="tl-fig">(Fig. 37–39)</span></span></a></li>
         </ul>
@@ -456,7 +475,7 @@
     <div class="note-col">
       <h3>Folosirea inteligenței artificiale</h3>
       <!-- lucrare: 5 | sectiune: Folosirea inteligenței artificiale | fara-titlu p=1 -->
-<p>Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5.6 (Anthropic) și Gemini 4 Carbon (Google), cu nivelul de efort setat pe „extra”. Acestea au fost folosite pentru căutarea în corpus, formularea ipotezelor (secțiunea <em>De unde provin cele zece ipoteze</em>), scrierea codului, redactare și revizie. În versiunea 4.0, instanțe separate ale modelului Claude Opus 5.6 au fost folosite și drept codificatori, în condițiile descrise la secțiunea privind codificarea pe text mascat. Gemini 4 Hydrogen a fost folosit numai pentru repetarea experimentelor E1–E4. Autorul a ales întrebările, a stabilit conținutul reținut și a verificat vizual tabelele esențiale din Vol. 9. Citatele și cifrele calculate sunt verificate cu scripturile publice, nu preluate din memoria modelului.</p>
+<p>Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj: Claude Opus 5.6 (Anthropic) și Gemini 4 Carbon (Google), cu nivelul de efort setat pe „extra”. Acestea au fost folosite pentru căutarea în corpus, formularea ipotezelor (secțiunea <em>Proveniența ipotezelor</em>), scrierea codului, redactare și revizie. În versiunea 4.0, instanțe separate ale modelului Claude Opus 5.6 au fost folosite și drept codificatori, în condițiile descrise la secțiunea privind codificarea pe text mascat. Gemini 4 Hydrogen a fost folosit numai pentru repetarea experimentelor E1–E4. Autorul a ales întrebările, a stabilit conținutul reținut și a verificat vizual tabelele esențiale din Vol. 9. Citatele și cifrele calculate sunt verificate cu scripturile publice, nu preluate din memoria modelului.</p>
 <!-- /lucrare -->
       <p style="margin-top:8px;"><a href="metodologie.html#ai">Metodologie</a></p>
     </div>
@@ -466,7 +485,7 @@
     <div class="hip-tldr">
         <span class="hip-tldr-head">Nota de versiune</span>
         <p><!-- lucrare: antet | nota -->
-<p>v4.5 completează v4.4, fără modificarea datelor, a testelor și a verdictelor. La începutul părții I sunt adăugate două secțiuni: prima arată cum este verificată o ipoteză, după tipul probei, iar a doua, cum s-a ajuns la cele zece ipoteze, pornind de la 29 de ipoteze de lucru propuse de modelul de limbaj, și ce rezultă de aici pentru valoarea testelor. <a href="anexe.html#ipoteze-de-lucru">Anexa F</a> enumeră ipotezele de lucru care nu au fost reținute, cu motivul fiecăreia. Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în <a href="anexe.html#anexa-d">Anexa D</a>, iar corecturile din v3.2–v4.2, în erata de pe site.</p>
+<p>v4.5 completează v4.4, fără modificarea datelor, a testelor și a verdictelor. La începutul părții I sunt adăugate două secțiuni: prima prezintă verificarea unei ipoteze, după tipul probei, iar a doua, formarea celor zece ipoteze, pornind de la 29 de ipoteze de lucru propuse de modelul de limbaj, și consecințele acestui parcurs pentru valoarea testelor. <a href="anexe.html#ipoteze-de-lucru">Anexa F</a> enumeră ipotezele de lucru care nu au fost reținute, cu motivul fiecăreia. Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în <a href="anexe.html#anexa-d">Anexa D</a>, iar corecturile din v3.2–v4.2, în erata de pe site.</p>
 <!-- /lucrare --></p>
         <p>Modificările versiunilor 3.3–3.7 sunt descrise, împreună cu corecturile, în <a href="anexe.html#anexa-d">Anexa D</a>.</p>
       </div>
@@ -483,7 +502,7 @@
   <div class="press-grid">
     <div class="dark-card" style="min-width:0;">
       <h3>Citare recomandată</h3>
-      <p>Textul studiului, tabelele de date, cele 14 planșe și cele 27 de figuri explicative pot fi reutilizate cu menționarea sursei (CC BY 4.0). Textele-sursă din directorul <code>texte/</code> și fotografiile din <code>img-actori/</code> nu intră sub această licență.</p>
+      <p>Textul studiului, tabelele de date, cele 14 planșe și cele 27 de figuri explicative pot fi reutilizate cu menționarea sursei (CC BY 4.0). Textele-sursă din directorul <code>texte/</code> și fotografiile din <code>img-actori/</code> nu fac obiectul acestei licențe.</p>
       <div id="cite-text" class="cite-block mono">Decembrie 1989 · Open Data (2026). Ce se poate verifica prin calcul? Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989. Working Paper v4.5. Zenodo. https://doi.org/10.5281/zenodo.25481446</div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
         <button type="button" class="copy-btn" onclick="copyText('cite-text', this)">
@@ -495,7 +514,7 @@
     </div>
     <div class="dark-card" style="min-width:0;">
       <h3>Reproducerea cifrelor</h3>
-      <p>Scripturile (licență MIT) permit refacerea cifrelor și a verificărilor. Programele care folosesc surse nepublicate în repository, adică în directorul public al proiectului, cer descărcarea prealabilă a acestora în <code>texte_externe/</code>.</p>
+      <p>Scripturile (licență MIT) permit refacerea cifrelor și a verificărilor. Programele care folosesc surse nepublicate în repository, adică în directorul public al proiectului, necesită descărcarea prealabilă a acestora în <code>texte_externe/</code>.</p>
       <div id="cmd-text" class="cite-block mono">git clone https://github.com/decembrie1989open/atlas-decembrie-1989.git
 cd atlas-decembrie-1989
 python3 scripturi/analyze_macro_hypotheses.py
@@ -508,7 +527,7 @@ python3 scripturi/audit_citate.py</div>
           <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           Copiază comenzile
         </button>
-        <a href="https://github.com/decembrie1989open/atlas-decembrie-1989/issues" target="_blank" rel="noopener" style="font-size:13px;">Semnalează o eroare sau un document (GitHub Issues) &#8599;</a>
+        <a href="https://github.com/decembrie1989open/atlas-decembrie-1989/issues" target="_blank" rel="noopener" style="font-size:13px;">Semnalarea unei erori sau a unui document (GitHub Issues) &#8599;</a>
       </div>
     </div>
   </div>

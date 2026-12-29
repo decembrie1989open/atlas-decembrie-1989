@@ -89,7 +89,7 @@ def _():
         if not h[2].startswith(('Statistică','Deterministă','Documentară','Descriptivă')): e.append(f'{h[0]}: tip de probă necunoscut „{h[2]}”')
         c=C.get(int(h[4].split(',')[0]),''); v=re.findall(r'> \*\*Verdict:\*\* (.+)',c); q=h[3].split(';')[0].split(' în ')[0].split(' ca ')[0].split(' pe ')[0].strip('. ')
         if not any(x.startswith(q) for x in v): e.append(f'{h[0]}: verdictul din tabel („{q}”) nu este cel din capitolul {h[4]}')
-        if 'poate fi infirmat' not in c: e.append(f'{h[0]}: capitolul {h[4]} nu arată cum poate fi infirmată')
+        if 'poate fi infirmat' not in c and '**Criteriul de infirmare' not in c: e.append(f'{h[0]}: capitolul {h[4]} nu arată cum poate fi infirmată')
     return e
 @test('Verdictele din fișe sunt cele din lucrare')
 def _():
@@ -153,7 +153,7 @@ def _():
     for f in('strat','e1','e2'):
         L=citeste(f'date/experimente_v4/{f}.csv'); e+=[f'{f}.csv: {len(set(D)^{r["id"] for r in L})} coduri fără pereche în fragmente.csv'] if set(D)!={r['id'] for r in L} else []
         e+=[f'{f}.csv, {r["id"]}: alt oraș sau altă condiție decât în fragmente.csv' for r in L if 'oras' in r and r['id'] in D and (r['oras'],r['conditie'])!=(D[r['id']]['oras'],D[r['id']]['conditie'])][:5]
-    q=re.search(r'arăta astfel:\n\n> (.+)',CORP); n=lambda s:re.sub(r'\W+',' ',s)
+    q=re.search(r'avea următorul conținut:\n\n> (.+)',CORP); n=lambda s:re.sub(r'\W+',' ',s)
     return e+([] if q and any(n(q[1])==n(r['text']) for r in D.values()) else ['exemplul din capitolul 5 nu este un fragment publicat'])
 @test('Dicționarul explică fiecare fișier, coloană și cod din date')
 def _():
@@ -173,7 +173,7 @@ def _():
     return e
 @test('Capitolul 3 numește fiecare set de date, cu numărul de rânduri')
 def _():
-    s=re.search(r'(?s)### Toate seturile de date\n(.*?)\n### ',CORP); e=[]; V={}
+    s=re.search(r'(?s)### Seturile de date\n(.*?)\n### ',CORP); e=[]; V={}
     if not s: return ['lipsește secțiunea']
     for l in re.findall(r'(?m)^\| \*\*.*$',s[1]):
         c=[x.strip() for x in l.strip('|').split('|')]; f=re.findall(r'`([^`]+)`',c[1]); n=[int(x.replace('.','')) for x in c[2].split(';')]
@@ -275,8 +275,9 @@ def _():
     P=re.findall(r'(?s)<figure class="car-pag".*?</figure>',h); M=re.findall(r'class="car-mini" aria-label="Figura (\w+), ([^"]+)"><img src="figuri/mini/([^"]+)"[^>]*/><span><b>(\w+)</b> ([^<]+)</span>',h)
     if not len(P)==len(M)==len(L): e.append(f'{len(L)} planșe în lucrare, {len(P)} în carusel, {len(M)} miniaturi')
     for i,(p,m) in enumerate(zip(P,M),1):
-        src=re.search(r'<img src="([^"]+)"',p)[1]; n=re.search(r'<strong>Figura (\w+)</strong>',p)[1]; K={int(x) for x in re.findall(r'openLightboxByIdx\((\d+)\)',p)}; et=re.search(r'class="car-et">([^<]+)',p)[1]; u=re.search(r'<a href="([^"#]+)#([^"]+)">Vezi',p)
+        src=re.search(r'<img src="([^"]+)"',p)[1]; n=re.search(r'<strong>Figura (\w+)</strong>',p)[1]; K={int(x) for x in re.findall(r'openLightboxByIdx\((\d+)\)',p)}; et=re.search(r'class="car-et">([^<]+)',p)[1]; u=re.search(r'<a href="([^"#]+)#([^"]+)">Analiza',p)
         if not L.get(src,'').startswith(f'Figura {n} —'): e.append(f'planșa {i}: imaginea {src} are legenda Figurii {n}')
+        if not u: e.append(f'Figura {n}: lipsește legătura „Analiza” către capitol'); continue
         if {F[k][0] for k in K}!={src}: e.append(f'Figura {n}: mărirea deschide altă planșă')
         if (m[0],m[3],m[1],'figuri/'+m[2])!=(n,n,m[4],src): e.append(f'Figura {n}: miniatura este {m}')
         if f'aria-label="{i} din {len(P)}"' not in p: e.append(f'Figura {n}: poziția din carusel este greșită')
@@ -285,6 +286,26 @@ def _():
         if f'id="{u[2]}"' not in (R/u[1]).read_text(encoding='utf8'): e.append(f'Figura {n}: {u[1]}#{u[2]} nu există')
     return e
 FARA_STIL={'prev','fisa-id','rel-t','biblio','chip-n','sort-ind','t1','r1','r2','r3'}   # folosite de scripturi sau ca repere, fără înfățișare proprie
+@test('Prima pagină prezintă obiectul și ipotezele înaintea rezultatelor, iar titlurile nu sunt întrebări sau propoziții colocviale')
+def _():
+    import html
+    h=(R/'index.html').read_text(encoding='utf8'); O=['metoda','ipoteze','sinteza','intrebari-metodologice','planse','cuprins','despre','citare']; P=[h.find(f'<section id="{x}"') if x!='planse' else h.find('id="planse"') for x in O]
+    e=[f'index.html: ordinea secțiunilor {[x for _,x in sorted(zip(P,O))]}, nu {O}'] if -1 in P or P!=sorted(P) else []
+    curat=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>|[*`]','',s))).strip()
+    L=[('lucrarea',x) for x in re.findall(r'(?m)^#{2,4} (.+)$',T)+re.findall(r'(?m)^\*\*([^*\n]{4,90}[.?])\*\*',T)+re.findall(r'!\[Figura \d+ — ([^\]]+)\]',T)]
+    for f in sorted(R.glob('*.html')): L+=[(f.name,x) for x in re.findall(r'(?s)<h[2-4][^>]*>(.*?)</h[2-4]>',f.read_text(encoding='utf8'))]
+    for f,x in L:
+        x=re.sub(r'^(?:\d+\.|[IVX]+\.|[A-Z]\.\d+)\s*','',curat(x))
+        if x.endswith('?') or re.match(r'(?:Ce|Cine|Cum|Cât|Câte|Câți|De ce|De unde|Unde|Când)\b',x): e.append(f'{f}: „{x[:90]}”')
+    return e
+@test('Figura citată lângă un fișier de date este desenată din acel fișier')
+def _():
+    I={n:Path(f).name for n,f in re.findall(r'!\[Figura (\d+) — [^\]]+\]\(([^)]+)\)',T)}; S=[s.read_text(encoding='utf8') for s in sorted((R/'scripturi').glob('*.py'))]; e=[]; k=0
+    for f in sorted(R.glob('*.html')):
+        for c,n in ((c,n) for li in re.findall(r'(?s)<li>(.*?)</li>',f.read_text(encoding='utf8')) for c in re.findall(r'href="date/([\w-]+\.csv)"',li) for n in re.findall(r'\(Figura (\d+)\)',li)):
+            k+=1
+            if not any(c in s and I.get(n,'?') in s for s in S): e.append(f'{f.name}: {c} este trimis la Figura {n}, desenată din alte date')
+    return e if k else ['nicio pereche fișier–figură nu a fost găsită']
 @test('Fiecare clasă folosită pe site are un stil')
 def _():
     st=lambda s:set(re.findall(r'\.(-?[A-Za-z_][\w-]*)',s)); C=st(''.join((R/f).read_text(encoding='utf8') for f in ('assets/site.css','assets/figuri.css'))); e=[]
@@ -363,8 +384,8 @@ def tinte_ipoteze():
 @test('Secțiunile de la începutul părții I: fișele fiecărei ipoteze, cele 29 de fișe de lucru, tipurile de probă și cifrele exemplului')
 def _():
     e=[]; H=lambda s:re.findall(r'HIP-\d{3}',s); sec=lambda a:(re.search(rf'(?ms)^###? {re.escape(a)}$(.*?)(?=^#{{1,3}} |\Z)',CORP) or ['',''])[1]
-    S1,S2,F=sec('Cum este verificată o ipoteză'),sec('De unde provin cele zece ipoteze'),sec('Anexa F — Ipotezele de lucru care nu au fost reținute')
-    if not(S1 and S2 and F): return ['lipsește una dintre secțiunile „Cum este verificată o ipoteză”, „De unde provin cele zece ipoteze” sau Anexa F']
+    S1,S2,F=sec('Procedura de verificare a ipotezelor'),sec('Proveniența ipotezelor'),sec('Anexa F — Ipotezele de lucru care nu au fost reținute')
+    if not(S1 and S2 and F): return ['lipsește una dintre secțiunile „Procedura de verificare a ipotezelor”, „Proveniența ipotezelor” sau Anexa F']
     # 1. tabelul ipotezelor față de titlurile capitolelor
     TIT={r:H(x) for r,x in re.findall(r'(?m)^## \d+\. Ipoteza ([IVX]+)\. .*?\(((?:`HIP-\d+`(?: \+ )?)+)\)$',CORP)}; TIT['II și III, București']=H((re.search(r'(?m)^## \d+\. București\..*$',CORP) or [''])[0])
     TAB={r:H(x) for r,x in re.findall(r'(?m)^\| ([IVX][^|]*?) \| ((?:`HIP-\d+`(?:, )?)+) \|',S2)}
@@ -377,7 +398,7 @@ def _():
         m=re.search(tipar,S2)
         if not m or int(m[1])!=val: e.append(f'partea I: „{tipar}” ar trebui să dea {val}; în text: {m and m[1]}')
     if len(dosar)!=1 or 'una a rămas în Anexa E.8' not in S2 or not re.search(r'(?m)^### E\.8 .*HIP-023',CORP): e.append('fișa rămasă în Anexa E nu mai este una singură, în E.8')
-    m=re.search(r'Anexa enumeră cele (\d+) ipoteze de lucru care nu au ajuns în lucrare, dintre cele (\d+)',F)
+    m=re.search(r'Anexa enumeră cele (\d+) ipoteze de lucru care nu au fost reținute în lucrare, dintre cele (\d+)',F)
     if not m or (int(m[1]),int(m[2]))!=(len(ab),29): e.append('Anexa F: numărul fișelor din introducere nu este cel din tabel')
     m=re.search(r'enumerate în Anexa F\. (.*?A unsprezecea,)',S2); n=m and sum({'Două':2,'două':2,'trei':3,'una':1}.get(w.strip(','),0) for w in m[1].split())+1
     if n!=len(ab): e.append(f'partea I: motivele abandonării însumează {n}, iar Anexa F are {len(ab)} fișe')
@@ -616,7 +637,7 @@ def _():
         a=re.search(r'T1b: N = (\d+); rho = ([-\d,]+); p = ([\d,]+)',s['E4']); V.append(m2(f'{CIF[int(a[1])]} orașe; ρ = {a[2]}; p = {a[3]}'))
         e+=[f'{r[0]}, {m}: „{r[k]}”, calculat „{v}”' for r,v in zip(L,V) if r[k]!=v]
     x=re.search(r'COMPARAȚIA MODELELOR pe (\d+) .*?\n.*?același răspuns (\d+), dintre care NC la ambele (\d+); cod la ambele (\d+), dintre care identic (\d+) și opus (\d+); NC numai la unul (\d+)\n.*?comune: ([\d,]+%)',o)
-    e+=[f'textul nu conține „{f}”' for f in (f'la {x[2]} dintre cele {x[1]} fragmente',f'coincidențe, {x[3]}, înseamnă',f'un cod la {x[4]} de fragmente, iar la {x[5]} dintre ele',f'În {x[7]} de cazuri, numai unul',f'orașul în {x[8]} dintre răspunsuri') if f not in CORP]+(['există coduri opuse'] if x[6]!='0' else [])
+    e+=[f'textul nu conține „{f}”' for f in (f'pentru {x[2]} dintre cele {x[1]} fragmente',f'coincidențe, {x[3]}, constau',f'un cod pentru {x[4]} de fragmente, iar pentru {x[5]} dintre ele',f'În {x[7]} de cazuri, numai unul',f'orașul în {x[8]} dintre răspunsuri') if f not in CORP]+(['există coduri opuse'] if x[6]!='0' else [])
     return e
 @test('Sursele complementare sunt separate în oficiale și neoficiale, la fel peste tot')
 def _():

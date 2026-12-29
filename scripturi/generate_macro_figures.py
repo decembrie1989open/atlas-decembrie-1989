@@ -755,32 +755,32 @@ def make_fig5():
             "1.400.902 cuvinte, 77,9% în afara Fondului SRI",
             "33 de texte incluse și 10 surse externe",
             "patru straturi după data redactării, T0–T3",
-        ], "Cine lucrează: autorul și programul OCR"),
+        ], "Realizare: autorul și programul OCR"),
         ("2", "Ipotezele", VIOLET, "10 ipoteze", [
             "formulate după explorarea acelorași date",
             "fiecare cu verdict și cu probele care ar infirma-o",
-            "autorul alege întrebările și decide ce se păstrează",
-        ], "Cine lucrează: autorul și modelele de limbaj"),
+            "autorul formulează întrebările și decide ipotezele reținute",
+        ], "Realizare: autorul și modelele de limbaj"),
         ("3", "Citatele", FOREST, "644 de texte între ghilimele", [
             "488 de citate din surse, căutate la locul indicat; 156 declarate separat",
             "194 de ancore în fișele ipotezelor",
             "se verifică existența citatului, nu interpretarea",
-        ], "Cine lucrează: programul"),
+        ], "Realizare: programul"),
         ("4", "Statistica", BURG, "7 teste principale", [
             "40 de județe, 20.000 de permutări (seed = 42)",
             "corecția Holm–Bonferroni",
             "variante de codificare și controlul populației urbane",
-        ], "Cine lucrează: programul"),
+        ], "Realizare: programul"),
         ("5", "Codificarea pe text mascat", OXFORD, "testele T1–T3, experimentele E1–E4", [
             "protocol scris înaintea codificării",
             "cod identic la repetare în 87,3% din cazuri; kappa 0,782",
             "orașul recunoscut în 24,2% dintre răspunsuri",
-        ], "Cine lucrează: modelul de limbaj, cu instrucțiuni fixate"),
+        ], "Realizare: modelul de limbaj, cu instrucțiuni fixate"),
         ("6", "Evaluarea", OCHRE, "rămâne de făcut", [
             "recitirea independentă a ancorelor, în context",
             "codificarea de către persoane care nu cunosc bilanțul",
             "evaluarea de către un istoric",
-        ], "Cine evaluează: cercetători independenți"),
+        ], "Evaluare: cercetători independenți"),
     ]
     gap, vgap = 30, 26
     cw = (W - 2 * M - 2 * gap) / 3.0
@@ -879,7 +879,7 @@ def make_fig6():
 
     # 4. Cronologia ajutorului
     y = hy + 20
-    txt(d, rx0, y, "4. Ajutorul militar: ce consemnează documentele", FSB(26), INK)
+    txt(d, rx0, y, "4. Ajutorul militar în documentele consultate", FSB(26), INK)
     y += 54
     sxp = rx0 + 172
     ev = [

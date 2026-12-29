@@ -175,7 +175,7 @@ def make_fig8_hip027():
         dx = tw(d, s_, FSB(25)) + 10
         txt(d, x + dx, y + 9, text.format(ro(n)), FR(17), col, maxw=latime - dx)
 
-    txt(d, lx, 16, "A. Cât din fiecare document se regăsește în celelalte", FSB(20), OXFORD, maxw=bw)
+    txt(d, lx, 16, "A. Partea comună cu celelalte documente", FSB(20), OXFORD, maxw=bw)
     SEN, P19, P22, SIN = "Senat 1994", "Rechizitoriu 2019 integral", "Rechizitoriu 2022", "Sinteza 1990-1994"
     x2 = lx + bw/2 + 6
 

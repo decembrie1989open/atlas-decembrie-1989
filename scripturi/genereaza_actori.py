@@ -883,11 +883,11 @@ html = f'''<!DOCTYPE html>
     <div class="breadcrumb"><a href="index.html">Atlas Decembrie 1989</a><span>/</span><span>Actorii{' · ciornă nepublicată' if CIORNA else ''}</span></div>
     <h1 class="serif">Actorii și relațiile dintre ei</h1>
     <p class="page-lead">
-      Schema arată cine conducea instituțiile statului și cui îi erau subordonate acestea la patru momente din decembrie 1989. Separat, ea poate afișa afilierile pe care martori, procurori sau autori de opinii le-au atribuit celor {len(ACT)} de actori și conflictele consemnate între ei. Cele trei feluri de relații au valori probatorii diferite și nu se amestecă.
+      Schema prezintă conducerea și subordonarea instituțiilor statului la patru momente din decembrie 1989. Separat, sunt afișate, la cerere, afilierile pe care martori, procurori sau autori de opinii le-au atribuit celor {len(ACT)} de actori și conflictele consemnate între ei. Cele trei categorii de relații au valori probatorii diferite și sunt prezentate distinct.
     </p>
     <div class="hip-tldr" style="max-width:none;">
-      <span class="hip-tldr-head">Cum se citește o atribuire</span>
-      <p>O afiliere atribuită nu este un fapt stabilit. Pentru fiecare se arată cine o afirmă, în ce an, pe ce bază și ce o contrazice. Din cele {cate(CT['atribuire'], '', 'atribuiri')} afișate, una singură se sprijină pe un document identificat, anterior datei de 22 decembrie 1989: angajamentul cu Securitatea semnat de Victor Atanasie Stănculescu în 1953. Persoanele inculpate beneficiază de prezumția de nevinovăție.</p>
+      <span class="hip-tldr-head">Valoarea probatorie a atribuirilor</span>
+      <p>O afiliere atribuită nu este un fapt stabilit. Pentru fiecare sunt indicate autorul afirmației, anul, temeiul și, dacă există, contraproba. Din cele {cate(CT['atribuire'], '', 'atribuiri')} afișate, una singură se sprijină pe un document identificat, anterior datei de 22 decembrie 1989: angajamentul cu Securitatea semnat de Victor Atanasie Stănculescu în 1953. Persoanele inculpate beneficiază de prezumția de nevinovăție.</p>
     </div>
     <div class="jump-pills">
       <a class="jump-pill" href="#schema">Schema</a>
@@ -903,14 +903,14 @@ html = f'''<!DOCTYPE html>
     <div><div class="kicker">Funcții · atribuiri · conflicte</div><h2 class="serif">Schema la patru momente</h2></div>
     <a class="band-link" href="#lista">Aceleași date, ca listă &#8595;</a>
   </div>
-  <noscript><p class="avert">Schema cere JavaScript. Toate informațiile ei se află în <a href="#lista">lista actorilor</a> și în <a href="#structuri">lista instituțiilor</a>, care funcționează fără el.</p></noscript>
+  <noscript><p class="avert">Schema necesită JavaScript. Informațiile ei se află integral în <a href="#lista">lista actorilor</a> și în <a href="#structuri">lista instituțiilor</a>, accesibile fără JavaScript.</p></noscript>
   <div class="comenzi" id="comenzi">
     <fieldset class="momente"><legend>Momentul</legend>
       {''.join(f'<label><input type="radio" name="moment" value="{m}"{" checked" if m == 0 else ""}/><span><b>{a}</b> {b}</span></label>' for m, (a, b) in enumerate(MOM_T))}
     </fieldset>
     <fieldset class="straturi"><legend>Straturile</legend>
       <label><input type="checkbox" name="strat" value="functii" checked/><svg width="30" height="10" aria-hidden="true"><path class="mu sub" d="M1 5H29"/></svg>Funcții și subordonări</label>
-      <label><input type="checkbox" name="strat" value="atribuiri"/><svg width="30" height="10" aria-hidden="true"><path class="mu atr" d="M1 5H29"/></svg>Afilieri atribuite de cineva</label>
+      <label><input type="checkbox" name="strat" value="atribuiri"/><svg width="30" height="10" aria-hidden="true"><path class="mu atr" d="M1 5H29"/></svg>Afilieri atribuite</label>
       <label><input type="checkbox" name="strat" value="conflicte"/><svg width="30" height="10" aria-hidden="true"><path class="mu con" d="M1 5H23"/><path class="vf" d="M22 1.5L29 5L22 8.5Z"/></svg>Conflicte</label>
     </fieldset>
   </div>
@@ -921,12 +921,12 @@ html = f'''<!DOCTYPE html>
       <p class="sr" id="anunt" aria-live="polite"></p>
       <div class="note-graf">
         <p>Linia continuă leagă o structură de cea căreia îi este subordonată; punctul marchează structura subordonată. Linia punctată arată o subordonare fără citat explicit în corpus. Cercul întrerupt marchează a doua funcție a unei persoane care apare și în altă structură.</p>
-        <p data-strat="atribuiri" hidden>Liniile întrerupte sunt afirmații ale cuiva, nu legături dovedite. Ele nu depind de momentul ales, iar grosimea lor nu indică tăria probei. Alegeți un actor pentru a vedea cine afirmă și pe ce bază.</p>
-        <p data-strat="conflicte" hidden>Săgeata pornește de la cel care acționează sau reproșează. Se văd conflictele începute până la momentul ales; cele ulterioare momentului precedent au linia mai groasă. Un conflict din 7 ianuarie 1990 apare numai în fișe.</p>
+        <p data-strat="atribuiri" hidden>Liniile întrerupte reprezintă afirmații atribuite unui autor, nu legături dovedite. Ele nu depind de momentul ales, iar grosimea lor nu indică tăria probei. Autorul și temeiul fiecărei afirmații sunt indicate în fișa actorului.</p>
+        <p data-strat="conflicte" hidden>Săgeata pornește de la cel care acționează sau reproșează. Sunt afișate conflictele începute până la momentul selectat; cele ulterioare momentului precedent sunt trasate cu o linie mai groasă. Un conflict din 7 ianuarie 1990 apare numai în fișe.</p>
       </div>
     </div>
     <aside class="panou" id="panou" aria-label="Fișa elementului ales">
-      <div id="panou-gol"><h3 class="serif">Alegeți un actor sau o instituție</h3><p>Fișa cuprinde funcția din 1989, biografia, situația judiciară și toate relațiile afișate, fiecare cu sursa, citatul și contraproba ei.</p>{tab_tit}<p class="mic">La Securitate este trecut titularul; după un martor, Gheorghe Logofătu a preluat conducerea unităților după 22 decembrie. La 24 decembrie, Ștefan Gușă era numai titular. Data numirii lui Nicolae Militaru diferă de la o sursă la alta.</p></div>
+      <div id="panou-gol"><h3 class="serif">Fișa actorului sau a instituției</h3><p>Fișa se deschide prin selectarea unui element al schemei și cuprinde funcția din 1989, biografia, situația judiciară și toate relațiile afișate, fiecare cu sursa, citatul și contraproba ei.</p>{tab_tit}<p class="mic">La Securitate este trecut titularul; după un martor, Gheorghe Logofătu a preluat conducerea unităților după 22 decembrie. La 24 decembrie, Ștefan Gușă era numai titular. Data numirii lui Nicolae Militaru diferă de la o sursă la alta.</p></div>
       <div id="panou-fisa" hidden></div>
     </aside>
   </div>
@@ -946,7 +946,7 @@ html = f'''<!DOCTYPE html>
 </section>
 
 <section id="metoda" class="band alt">
-  <div class="band-header"><div><div class="kicker">Metodă și limite</div><h2 class="serif">De unde vin relațiile și ce nu arată schema</h2></div></div>
+  <div class="band-header"><div><div class="kicker">Metodă și limite</div><h2 class="serif">Sursele relațiilor și limitele schemei</h2></div></div>
   <div class="met-g">
     <div>
       <p>Relațiile provin din corpusul studiului: rechizitoriile din 2019 și din 2022, Raportul Comisiei senatoriale și opiniile separate, Monitorul Oficial, decretele CFSN și stenogramele din 17 și 22 decembrie 1989. Presa și Wikipedia sunt folosite numai pentru biografii și pentru situația judiciară. Fiecare citat a fost căutat în text, la locul indicat.</p>
@@ -955,7 +955,7 @@ html = f'''<!DOCTYPE html>
     </div>
     <div>{tab_met}</div>
   </div>
-  <h3 class="sub-h serif">Ce nu arată schema</h3>
+  <h3 class="sub-h serif">Limitele schemei</h3>
   <ul class="limite">
     <li>O legătură atribuită nu este dovedită. Schema arată că cineva a afirmat-o.</li>
     <li>Lipsa unei legături nu înseamnă că ea nu a existat, ci că sursele folosite nu o afirmă sau că nu îndeplinește regula de afișare.</li>

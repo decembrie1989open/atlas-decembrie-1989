@@ -10,15 +10,15 @@
 - **DOI (toate versiunile):** [10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)
 - **Contact:** `decembrie1989.open@gmail.com`
 
-Studiul arată ce se poate stabili prin calcul despre un eveniment cunoscut mai ales din documente oficiale și unde calculul nu mai ajunge. Procedeele sunt statistica, comparația automată a textelor și modelele de limbaj folosite drept codificatori. Aplicația este violența din decembrie 1989, analizată prin 43 de surse, cu 1.400.902 cuvinte, și prin zece ipoteze, fiecare cu un verdict.
+Studiul examinează ce afirmații despre un eveniment cunoscut mai ales din documente oficiale pot fi verificate prin calcul și care sunt limitele calculului. Procedeele sunt statistica, comparația automată a textelor și modelele de limbaj folosite drept codificatori. Aplicația este violența din decembrie 1989, analizată prin 43 de surse, cu 1.400.902 cuvinte, și prin zece ipoteze, fiecare cu un verdict.
 
-**1. Metoda (capitolele 2–6 și 19).** Întrebările despre conținutul documentelor au primit răspunsuri pe care oricine le poate reface: totaluri, citate, pasaje comune. Testele statistice au arătat regularități, nu cauze. Modelul de limbaj a încadrat fragmentele aproape la fel la două rulări (kappa 0,782), iar informațiile adevărate sau false despre oraș și despre numărul morților nu i-au modificat sistematic răspunsurile. El a recunoscut însă orașul în 24,2% dintre răspunsuri, deși numele fuseseră eliminate, astfel încât codificarea nu poate fi numită oarbă, adică făcută fără cunoașterea cazului. Acordul cu codificatori umani nu a fost măsurat.
+**1. Metoda (capitolele 2–6 și 19).** Întrebările privind conținutul documentelor au primit răspunsuri reproductibile: totaluri, citate, pasaje comune. Testele statistice au pus în evidență regularități, fără a le stabili cauzele. La două rulări, modelul de limbaj a încadrat fragmentele în mare măsură identic (kappa 0,782), iar informațiile adevărate sau false despre oraș și despre numărul morților nu i-au modificat sistematic răspunsurile. El a recunoscut însă orașul în 24,2% dintre răspunsuri, deși numele fuseseră eliminate, astfel încât codificarea nu poate fi numită oarbă, adică făcută fără cunoașterea cazului. Acordul cu codificatori umani nu a fost măsurat.
 
 **5. Întinderea concluziilor.** Datele permit analiza condițiilor în care violența s-a amplificat, nu și identificarea autorilor tirurilor neelucidate. Rechizitoriul din 2022 atribuie violența inducerii în eroare a populației de către noua conducere; probele prezentate atestă panica și focul între unități proprii, dar nu permit alegerea între trei explicații: panica neprovocată, provocarea din partea unui număr redus de trăgători și alarmarea deliberată de către persoane care îi cunoșteau falsitatea.
 
 Rechizitoriul din 2019, sursa bilanțului pe județe, și cel din 29 iulie 2022, versiunea de referință a acuzării, sunt acte pe care nicio instanță nu le-a confirmat pe fond; cauza a fost restituită definitiv la parchet la 20 septembrie 2024. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.
 
-v4.5 completează v4.4, fără modificarea datelor, a testelor și a verdictelor. La începutul părții I sunt adăugate două secțiuni: prima arată cum este verificată o ipoteză, după tipul probei, iar a doua, cum s-a ajuns la cele zece ipoteze, pornind de la 29 de ipoteze de lucru propuse de modelul de limbaj, și ce rezultă de aici pentru valoarea testelor. Anexa F enumeră ipotezele de lucru care nu au fost reținute, cu motivul fiecăreia. Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D. Erata enumeră cele 185 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8, două în v3.8.1, 25 în v4.0, 3 în v4.1, două în v4.2, două în v4.3 și 6 în v4.4; v4.5 nu conține corecturi. Cele din v4.3 și v4.4 se află în Anexa D, iar celelalte, împreună cu istoricul versiunilor, pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html#anexa-d) și în [`erata-v3.2-v4.2.md`](working-paper/erata-v3.2-v4.2.md).
+v4.5 completează v4.4, fără modificarea datelor, a testelor și a verdictelor. La începutul părții I sunt adăugate două secțiuni: prima prezintă verificarea unei ipoteze, după tipul probei, iar a doua, formarea celor zece ipoteze, pornind de la 29 de ipoteze de lucru propuse de modelul de limbaj, și consecințele acestui parcurs pentru valoarea testelor. Anexa F enumeră ipotezele de lucru care nu au fost reținute, cu motivul fiecăreia. Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D. Erata enumeră cele 185 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, una în v3.7, 69 în v3.8, două în v3.8.1, 25 în v4.0, 3 în v4.1, două în v4.2, două în v4.3 și 6 în v4.4; v4.5 nu conține corecturi. Cele din v4.3 și v4.4 se află în Anexa D, iar celelalte, împreună cu istoricul versiunilor, pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html#anexa-d) și în [`erata-v3.2-v4.2.md`](working-paper/erata-v3.2-v4.2.md).
 
 ## Corpusul
 
@@ -36,19 +36,19 @@ Sursele complementare oficiale (volumul I integral al rechizitoriului din 2019, 
 
 | Întrebarea | Procedeul | Rezultatul | Capitol |
 |---|---|---|:---:|
-| Pot fi verificate cifrele și citatele din documentele oficiale fără a cunoaște adevărul faptelor? | Recalcularea totalurilor, căutarea în text | Da: au fost găsite totaluri greșite și un termen atribuit fără temei în textul disponibil | 14, 15 |
-| Se poate afla dacă două documente se confirmă independent? | Comparația automată a textelor | În parte: pasajele comune pot fi găsite și măsurate, dar direcția preluării rămâne adesea incertă | 12 |
-| Poate un model de limbaj să codifice un text fără să recunoască despre ce oraș este vorba? | Experimentul E1 | Nu în măsura cerută: Claude numește orașul în 24,2% dintre răspunsuri, Gemini în 14,9%; la ambele, limita superioară a intervalului depășește pragul de 15% | 5 |
-| Îi modifică răspunsurile o informație despre oraș sau despre numărul morților? | Experimentul E2 | Nu sistematic: diferențe medii de −0,015, respectiv 0,012, pe o scară de la −1 la +1; la fel la Gemini (0,018 și −0,014) | 5 |
-| Dă modelul aceleași răspunsuri la o nouă rulare? | Experimentul E3 | În mare măsură: kappa 0,782 la Claude și 0,809 la Gemini; între cele două modele, 0,689; acordul cu oamenii nu este măsurat | 5 |
-| Se menține o asociere când codificatorul nu cunoaște ipoteza și bilanțul? | Testele T1 și T2 | La T2, da, cu rezerve. La T1, asocierea apare (ρ = −0,702), dar cititorii de control au recunoscut 15 dintre cele 16 orașe; numai cu codurile celor care nu au recunoscut orașul, ea nu se mai observă (șase orașe) | 5, 9, 10 |
-| Se menține asocierea din T1 dacă modelul primește fragmente scurte în locul textului întreg? | Experimentul E4 | Neconcludent: au rămas opt orașe, la Gemini șapte, sub minimul de zece stabilit înainte | 5, 9 |
+| Verificarea cifrelor și a citatelor din documentele oficiale fără cunoașterea adevărului faptelor | Recalcularea totalurilor, căutarea în text | Posibilă: au fost identificate totaluri eronate și un termen atribuit fără temei în textul disponibil | 14, 15 |
+| Independența a două documente care se confirmă reciproc | Comparația automată a textelor | Posibilă în parte: pasajele comune pot fi identificate și măsurate, dar direcția preluării rămâne adesea incertă | 12 |
+| Codificarea unui text de către un model de limbaj fără recunoașterea orașului descris | Experimentul E1 | Nerealizată în măsura cerută: Claude numește orașul în 24,2% dintre răspunsuri, Gemini în 14,9%; la ambele, limita superioară a intervalului depășește pragul de 15% | 5 |
+| Influența unei informații despre oraș sau despre numărul morților asupra răspunsurilor modelului | Experimentul E2 | Fără efect sistematic: diferențe medii de −0,015, respectiv 0,012, pe o scară de la −1 la +1; rezultat similar la Gemini (0,018 și −0,014) | 5 |
+| Stabilitatea răspunsurilor modelului la o nouă rulare | Experimentul E3 | Răspunsuri în mare măsură identice: kappa 0,782 la Claude și 0,809 la Gemini; între cele două modele, 0,689; acordul cu codificatori umani nu este măsurat | 5 |
+| Menținerea unei asocieri atunci când codificatorul nu cunoaște ipoteza și bilanțul | Testele T1 și T2 | La T2, asocierea se menține, cu rezerve. La T1, ea apare (ρ = −0,702), dar cititorii de control au recunoscut 15 dintre cele 16 orașe; dacă sunt folosite numai codurile celor care nu au recunoscut orașul, ea nu se mai observă (șase orașe) | 5, 9, 10 |
+| Menținerea asocierii din T1 atunci când modelul primește fragmente scurte în locul textului întreg | Experimentul E4 | Neconcludent: au rămas opt orașe, la Gemini șapte, sub minimul de zece stabilit în prealabil | 5, 9 |
 
 Pentru cele 40 de județe din provincie au fost folosite teste prin permutare (20.000 de repetări, `seed = 42`), iar valorile `p` ale celor șapte teste principale au fost ajustate prin procedura Holm–Bonferroni. Ipotezele au fost formulate după explorarea acelorași date, astfel încât valorile `p` nu au caracterul confirmator al unui test stabilit anterior analizei. Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj, care au fost folosite și drept codificatori; rolul și limitele lor sunt descrise în capitolul 5 și pe [pagina de metodologie](https://decembrie1989open.github.io/atlas-decembrie-1989/metodologie.html#ai).
 
 ![Figura 3 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică, codificare pe text mascat și evaluare](figuri/fig5_metodologie_pipeline.png)
 
-[Ghidul](ghid.html) din capitolul 19 arată, pe un caz urmat pas cu pas, cum pot fi folosite procedeele de istorici, juriști și jurnaliști.
+[Ghidul](ghid.html) din capitolul 19 prezintă, printr-un studiu de caz pe etape, aplicarea procedeelor de către istorici, juriști și jurnaliști.
 
 ## Cele zece ipoteze
 
@@ -69,7 +69,7 @@ Cele 480 de decese din București și Ilfov formează un studiu de caz pentru Ip
 
 ## Aplicația. Violența după 22 decembrie
 
-### Ipoteza I. O asociere statistică și capcanele ei: decesele și garnizoanele ([HIP-018](ipoteze/HIP-018-cele-doua-revolutii-decuplate-16-21-vs-22-27dec.md), [HIP-016](ipoteze/HIP-016-paradoxul-moldovei-frontiera-urss-si-nodurile-militare.md), [HIP-024](ipoteze/HIP-024-revolta-invizibila-ardere-arhive-contraspionaj-vol10-12-13.md))
+### Ipoteza I. Asocierea statistică dintre decese și garnizoane și sursele ei de eroare ([HIP-018](ipoteze/HIP-018-cele-doua-revolutii-decuplate-16-21-vs-22-27dec.md), [HIP-016](ipoteze/HIP-016-paradoxul-moldovei-frontiera-urss-si-nodurile-militare.md), [HIP-024](ipoteze/HIP-024-revolta-invizibila-ardere-arhive-contraspionaj-vol10-12-13.md))
 
 În cele 18 județe cu garnizoane majore s-au înregistrat 93,0% dintre decesele din provincie de după 22 decembrie, asociere care rămâne semnificativă după corecția Holm–Bonferroni (`p = 0,0007`). Prezența unei garnizoane nu este însă o condiție suficientă: în patru dintre aceste județe a fost înregistrat cel mult un deces. Între cele două faze, decuplarea privește amploarea violenței (`r = 0,141`), pe când ordinea județelor rămâne moderat corelată (`ρ = 0,443`); între cele 18 județe cu garnizoane majore, corelația de rang coboară la `0,194` și nu mai este semnificativă (`p = 0,44`). În interiorul aceluiași grup nu se mai observă corelația cu numărul cadrelor de Securitate (`ρ = −0,068`), deși, cu 18 cazuri, un efect moderat nu poate fi exclus. Efectivele județene ale Securității cuprind numai cadrele teritoriale, fără Trupele de Securitate, USLA și Direcția a V-a, astfel încât teza implicării instituției nu poate fi testată prin ele. Controlul prin populația urbană reduce corelația dintre garnizoane și decese de la `0,674` la `0,587`, fără să o elimine. Asocierea dintre distrugerea arhivelor Securității, raportată de opt județe, și numărul morților nu a putut fi stabilită (`p_rank = 0,5672`); variabila reunește distrugeri de documente de natură și amploare diferite.
 
@@ -85,7 +85,7 @@ Brăila și Galați, Brașov și Prahova, Turda și Cluj-Napoca au cunoscut evol
 
 ![Figura 19 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)](figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png)
 
-### Ipoteza III. Toate întâlnirile, nu numai incidentele: verificarea și deschiderea focului ([HIP-017](ipoteze/HIP-017-orbirea-comunicationala-23dec-si-motorul-bistratificat.md), [HIP-007](ipoteze/HIP-007-diversiunea-radioelectronica-si-comunicatiile.md))
+### Ipoteza III. Verificarea reciprocă și deschiderea focului: analiza tuturor întâlnirilor consemnate ([HIP-017](ipoteze/HIP-017-orbirea-comunicationala-23dec-si-motorul-bistratificat.md), [HIP-007](ipoteze/HIP-007-diversiunea-radioelectronica-si-comunicatiile.md))
 
 Testul pornește de la toate cele 102 întâlniri dintre forțe proprii găsite în documente, nu numai de la incidente. Dintre cele 42 care pot fi încadrate, focul este consemnat în 17 din 21 când verificarea nu era posibilă și în 4 din 21 când era. Ar fi de ajuns însă ca sursele să fi omis 16 întâlniri fără foc pentru ca asocierea să nu mai fie semnificativă.
 
@@ -93,7 +93,7 @@ Testul pornește de la toate cele 102 întâlniri dintre forțe proprii găsite 
 
 ![Figura 20 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)](figuri/fig2_graf_motor_bistratificat_hip017.png)
 
-### București. Ce se poate spune când autorul nu este cunoscut: studiu de caz pentru Ipotezele II și III ([HIP-020](ipoteze/HIP-020-anatomia-bucurestiului-480-morti.md))
+### București. Analiza deceselor cu autor neidentificat: studiu de caz pentru Ipotezele II și III ([HIP-020](ipoteze/HIP-020-anatomia-bucurestiului-480-morti.md))
 
 Cele 480 de decese din București și Ilfov reprezintă 56,3% din totalul morților de după 22 decembrie. Incidentele cel mai bine documentate au o structură comună: o coloană chemată în ajutor ajunge în fața unor apărători care nu au fost anunțați și care așteaptă un atac. Cele șase incidente dintre unități proprii cu bilanț separat însumează cel puțin 74 de morți (15,4%). La Otopeni, coloana fusese recunoscută la intersecția cu DN 1, dar recunoașterea nu a ajuns la apărători, și au murit 48 de persoane; la Boteni, în seara aceleiași zile, comandantul bazei a primit el însuși o coloană asemănătoare, fără victime. Cele două cazuri nu sunt independente. Ordonanța din 2010 permite localizarea a circa 85% dintre cele 409 decese din Capitală; în cele mai multe cazuri, împrejurările și autorul rămân necunoscute. În ordonanța din 2015, focul propriu poate explica orice pondere între 5,0% și 86,5% dintre decesele din București: datele nu pot decide.
 
@@ -127,19 +127,19 @@ Mai multe bilanțuri oficiale conțin totaluri care nu corespund sumei component
 
 ## Aplicația. Explicațiile concurente și limitele calculului
 
-### Ipoteza VIII. Proba cerută și proba găsită: intervenția sovietică ([HIP-012](ipoteze/HIP-012-mitul-malta-panama-doctrina-brejnev.md), [HIP-010](ipoteze/HIP-010-interventia-sovietica-si-contradictia-t0.md), [HIP-005](ipoteze/HIP-005-anatomia-cifrelor-turisti-sovietici.md))
+### Ipoteza VIII. Proba necesară și proba identificată: intervenția sovietică ([HIP-012](ipoteze/HIP-012-mitul-malta-panama-doctrina-brejnev.md), [HIP-010](ipoteze/HIP-010-interventia-sovietica-si-contradictia-t0.md), [HIP-005](ipoteze/HIP-005-anatomia-cifrelor-turisti-sovietici.md))
 
 Documentele consultate nu conțin o decizie prealabilă de intervenție sovietică. Ele documentează creșterea intrărilor de cetățeni sovietici, de la 30.879 în decembrie 1988 la 67.530 în decembrie 1989, și un demers exploratoriu pe linie militară, pornit de la București, a cărui inițiativă politică este contestată. Verdictul privește starea probelor: activitatea serviciilor sovietice de informații nu poate fi evaluată pe baza corpusului. În stenograma de la Malta, România apare o singură dată, dar tăcerea arată puțin: ceilalți aliați ai Uniunii Sovietice apar la fel de rar.
 
 ![Figura 26 — Pista sovietică: patru verificări în documente (HIP-012 + HIP-010 + HIP-005)](figuri/fig6_audit_pista_sovietica_v2.png)
 
-### Ipoteza IX. Un test retras: cronologia primelor focuri ([HIP-028](ipoteze/HIP-028-asincronia-declansarii-focului-si-comutatorul-intunericului.md))
+### Ipoteza IX. Cronologia primelor focuri: un test retras ([HIP-028](ipoteze/HIP-028-asincronia-declansarii-focului-si-comutatorul-intunericului.md))
 
 În 12 dintre cele 13 orașe cu debut datat, primul foc este consemnat după apus. Intervalul dintre debutul de la Sibiu și cel de la Brăila este de circa 29 de ore, iar până la cel de la Caransebeș au trecut peste două zile. Decalajele contrazic o declanșare la aceeași oră în toate orașele, dar nu exclud o coordonare pe etape. Testul inferențial publicat anterior a fost retras; refăcut cu 16 combinații de alegeri la fel de îndreptățite, el este semnificativ în 10 dintre ele.
 
 ![Figura 27 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)](figuri/fig12_asincronie_intuneric_hip028.png)
 
-### Ipoteza X. Un raport și limitele lui: consumul de muniție și focul necontrolat ([HIP-029](ipoteze/HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md))
+### Ipoteza X. Consumul de muniție și focul necontrolat: un raport orientativ și limitele lui ([HIP-029](ipoteze/HIP-029-semnatura-balistica-12-6-milioane-cartuse-si-zero-teroristi.md))
 
 Rechizitoriul din 2022 atribuie forțelor MApN circa 12,6 milioane de cartușe trase între 22 și 30 decembrie, adică 14.702 raportat la fiecare dintre cele 857 de decese din același interval. La Otopeni, din registrul unui singur regiment rezultă 9.961 de cartușe la un deces. Cifra atestă un volum de foc foarte mare; lipsa de control rezultă din documentele care descriu modul de conducere a focului, între care registrul aceluiași regiment și ordinul Marelui Stat Major din 23 decembrie, redat de Raportul Senatului, privind „limitarea consumului exagerat de muniţie”. O forță adversă numeroasă este puțin plauzibilă, deoarece documentele nu confirmă morți, prizonieri și armament capturat în proporții corespunzătoare; consumul singur nu permite distincția dintre focul dezorganizat și riposta la o provocare limitată. În privința simulatoarelor de foc, a căror existență rechizitoriile o consideră nedovedită, Raportul Senatului reproduce două declarații contrare. Cele șase expertize cunoscute din 1990–1991 nu leagă niciun proiectil „atipic” de o victimă. *Opiniile separate* consemnează însă uciderea a doi necunoscuți într-un apartament din Piața Iancului, identificat ca loc din care se trăgea; relatarea rămâne neverificată.
 
@@ -186,7 +186,7 @@ python3 scripturi/generate_macro_figures.py
 python3 scripturi/generate_pillar3_figures.py
 ```
 
-Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii din fișierele `date/clasificare_pasaje_senat_rechizitoriu*.csv` (extrasul din 2019, volumul integral din 2019 și volumul din 2022). Refacerea rezultatelor care folosesc surse externe cere descărcarea prealabilă a acestora în directorul `texte_externe/`; în lipsa lor, cele două audituri verifică numai citatele din textele incluse și indică numărul celor necontrolate. Pașii necesari sunt descriși în [`texte/README.md`](texte/README.md).
+Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii din fișierele `date/clasificare_pasaje_senat_rechizitoriu*.csv` (extrasul din 2019, volumul integral din 2019 și volumul din 2022). Refacerea rezultatelor care folosesc surse externe necesită descărcarea prealabilă a acestora în directorul `texte_externe/`; în lipsa lor, cele două audituri verifică numai citatele din textele incluse și indică numărul celor necontrolate. Pașii necesari sunt descriși în [`texte/README.md`](texte/README.md).
 
 ## Structura repository-ului
 

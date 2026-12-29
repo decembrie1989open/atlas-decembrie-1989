@@ -20,11 +20,11 @@ Official documents on December 1989 in Romania amount to more than a million wor
 
 **The event.** Protests began in Timișoara on 16 December 1989 and were met with gunfire. On 22 December, at 12:06, Nicolae Ceaușescu fled the capital, and the army sided with the new authorities. Most of the deaths came afterwards. The 2019 indictment records 1,006 deaths between 16 and 27 December: 153 up to 22 December and 853 after it (`OFF-2019 L2550–L2552`). For several days, soldiers and armed civilians fired at an enemy that the sources call "terrorists". The investigations did not establish who that enemy was. The word is used here as a term of the sources and does not describe the persons to whom it refers.
 
-**The question that is not asked.** Public debate and part of the historiography have looked for the explanation in the identity of the shooters: officers of the Securitate (the political police of the communist state), foreign agents, or people carrying out a deliberate deception (*diversiune*) by the new leadership. In that form, the question cannot be answered from the accessible sources. The absence of proof may mean that there were no attackers, but also that the investigation was insufficient. The study therefore moves from the identity of the shooters to what documents record directly: totals, quotations, shared passages, the place and date of deaths, the means of verification available before a unit opened fire.
+**The research question.** Public debate and part of the historiography have looked for the explanation in the identity of the shooters: officers of the Securitate (the political police of the communist state), foreign agents, or people carrying out a deliberate deception (*diversiune*) by the new leadership. In that form, the question cannot be answered from the accessible sources. The absence of proof may mean that there were no attackers, but also that the investigation was insufficient. The study therefore moves from the identity of the shooters to what documents record directly: totals, quotations, shared passages, the place and date of deaths, the means of verification available before a unit opened fire.
 
-**What the study is not.** It does not propose a new history of the Revolution, and it does not compete with archival research. The author's perspective is that of language technology; December 1989 is a case study. It was chosen because it offers rare conditions: a large and mostly public corpus, figures that can be recalculated, several official versions of the same facts, and a controversy in which verification matters. Part of the corpus is recent. On 22 December 2022 the Romanian Intelligence Service (SRI) declassified the 13 volumes of its internal file on the revolution, after the second indictment and after most of the literature on the subject. What is new is public access, not necessarily the information: the file grew out of correspondence with the Senate Commission in 1991 and 1992, and the institution chose the documents.
+**Scope.** The study does not propose a new history of the Revolution and does not replace archival research. The author's perspective is that of language technology; December 1989 is a case study. It was chosen because it offers rare conditions: a large and mostly public corpus, figures that can be recalculated, several official versions of the same facts, and a controversy in which verification is important. Part of the corpus is recent. On 22 December 2022 the Romanian Intelligence Service (SRI) declassified the 13 volumes of its internal file on the revolution, after the second indictment and after most of the literature on the subject. What is new is public access, not necessarily the information: the file grew out of correspondence with the Senate Commission in 1991 and 1992, and the institution chose the documents.
 
-**What the text contributes.** Section 2 relates the procedures to earlier work. Sections 3 and 4 describe the sources and the methods. Section 5 reports four experiments on a language model used as a coder, repeated with a model from another company. Section 6 applies one procedure of each kind to a historical question and shows how each result can mislead. Section 7 lists the ten hypotheses with their verdicts. Section 8 presents the errors that the study found in its own earlier versions. Section 9 states the limits.
+**Contribution and structure.** Section 2 relates the procedures to earlier work. Sections 3 and 4 describe the sources and the methods. Section 5 reports four experiments on a language model used as a coder, repeated with a model from another company. Section 6 applies one procedure of each kind to a historical question and examines the possible sources of error of each result. Section 7 lists the ten hypotheses with their verdicts. Section 8 presents the errors that the study found in its own earlier versions. Section 9 states the limits.
 
 ---
 
@@ -44,7 +44,7 @@ The search covered publications in English that are freely accessible, and each 
 
 **Expectations of human coders.** The problem is not specific to models. Holman et al. (2015) compared 83 pairs of similar biological studies, of which one was blind, in the sense that those who took the measurements did not know the expected result. In 63% of the pairs the reported effect was larger in the other study; overall, they estimate the difference at about 27%.
 
-**What is taken over and what is added.** The designs of experiments E1 and E2 existed before this study. What is added is a threshold fixed in advance on which the name of the procedure depends; a death toll given without the name of the city, so that the effect of one can be separated from that of the other; a repetition with a model from another company; and the application to official documents in Romanian. The separation of the outcome from the rest of a case has a precedent in medicine (Matsuura et al. 2026). No earlier study was found that applies it to the death toll of a place, separately from its name, or to historical sources in Romanian; this does not prove that none exists.
+**Elements adopted and elements added.** The designs of experiments E1 and E2 existed before this study. What is added is a threshold fixed in advance on which the name of the procedure depends; a death toll given without the name of the city, so that the effect of one can be separated from that of the other; a repetition with a model from another company; and the application to official documents in Romanian. The separation of the outcome from the rest of a case has a precedent in medicine (Matsuura et al. 2026). No earlier study was found that applies it to the death toll of a place, separately from its name, or to historical sources in Romanian; this does not prove that none exists.
 
 ---
 
@@ -116,7 +116,7 @@ The same figure appears in the paper, on the site, in the hypothesis files and i
 
 ---
 
-## 5. How far can a language model be trusted as a coder?
+## 5. The reliability of a language model as a coder
 
 ### 5.1. The problem
 
@@ -128,7 +128,7 @@ Four experiments address them, under a protocol fixed before the runs. They use 
 
 The condition examined is the army's control over weapons. Code 1 means that the army controlled them and civilians did not have them; −1, that they were with civilians; 0, a partial or contradictory situation; NC, that the text does not allow a decision. Here the appropriate code is −1.
 
-### 5.2. E1: is the city recognised?
+### 5.2. E1: recognition of the city
 
 The model reads a fragment and chooses the city from a list of 18. By chance it would be right in 5.6% of cases. Of 458 answers, 111 were correct: 24.2%, with a 95% interval from 18.7% to 29.1%. The protocol required the upper limit to be below 15% for the procedure to be called blind. The condition is not met.
 
@@ -136,7 +136,7 @@ The model reads a fragment and chooses the city from a list of 18. By chance it 
 
 The model also knows part of the outcome without any text. Asked separately, it gave the correct class of the death toll in 20 of 32 answers and said in 11 that it did not know. For the 14 cities with fragments and a reliable total, the toll of the chosen city correlates with that of the real one (0.859), but this includes the correct answers, where the two coincide. With the wrong answers only, the correlation falls to 0.488 and is no longer significant (*p* = 0.0825; computed after the result was known). It cannot be claimed that the model infers the scale of events when it does not recognise the city.
 
-### 5.3. E2: does the information change the code?
+### 5.3. E2: effect of added information on the code
 
 The same fragment is coded nine times, never twice in the same conversation. The text stays the same; only the line placed before it differs.
 
@@ -186,7 +186,7 @@ A result obtained with one model may be a peculiarity of that model. The experim
 
 The two main conclusions do not depend on the model. Between the models, agreement is lower than within each: the same answer for 169 of 205 fragments (82.4%; kappa 0.689). Of these, 111 are cases in which both answered NC. Both gave a code for 64 fragments, and for 58 of them it is the same code; the other six differ but are never opposite. In 30 cases only one of the models considered that the text allowed a code. The models differ, therefore, mainly on what can be established from a text, less on what the text says.
 
-### 5.6. What follows for practice
+### 5.6. Implications for practice
 
 A language model can serve as a second reader whose answers are controlled through the passages on which they rest. It cannot replace human coders, for three reasons shown here: it recognises part of what was hidden; its stability is not accuracy; and two models can agree on the same error. Removing names is not enough for a coding to be called blind. The degree of recognition has to be measured and reported.
 
@@ -202,7 +202,7 @@ Each application follows the same order: the data, the result, the ways in which
 
 ![Figure 7 — Deaths after 22 December by county, major garrisons, and county staff of the Securitate; county geometry: Runfola et al. 2020](../figuri/scheme-en/harta.png)
 
-**How it can mislead.**
+**Possible sources of error.**
 
 1. *An extreme value.* If the capital is included, the linear correlation between Securitate staff and deaths rises from 0.313 to 0.818. A single row turns a weak correlation into a strong one. The association with garrisons passes the inverse check: without Sibiu and Brașov, the garrison counties still account for 88.1% of deaths.
 2. *A hidden factor.* Across the provinces, the number of Securitate officers and the number of deaths increase together (ρ = 0.411; *p* = 0.0089). Among the garrison counties the relation disappears (ρ = −0.068), as it does among the others (ρ = 0.041). Counties with garrisons also had, on average, more officers. Whoever stopped at the first figure would attribute to the Securitate a relation that may be produced by something else. Surdea-Hernea and Plopeanu (2024, p. 12) also find no significant effect of the size of the county Securitate, but they count the seriously injured by place of origin, not deaths by place of occurrence, so their result is not a direct confirmation. The opposite conclusion is not allowed either: with 18 counties a moderate effect cannot be excluded, and the data do not include the Securitate Troops, the anti-terrorist unit (USLA) or the Fifth Directorate.
@@ -211,7 +211,7 @@ Each application follows the same order: the data, the result, the ways in which
 
 **Repetition on a second set of death counts.** All these figures come from one table, that of the 2019 indictment. The test was therefore repeated on the statistics published by the Institute of the Romanian Revolution (Marin 2010), with the same counties, garrisons and tests. The rules were written before the computation, but after a first reading of the table, so this is a check of robustness, not a test on unknown data. For deaths dated 23–31 December, the garrison counties account for 305 of 342, that is, 89.2% (*p* = 0.0001). In the five variants fixed beforehand the share lies between 85.6% and 89.7%, and the association remains. Among the garrison counties there is again no correlation with Securitate staff (ρ = −0.053; *p* = 0.8335). The two tables count largely the same victims, and the list of garrisons is the same: the repetition does not confirm the deaths independently, nor does it show that the list is right.
 
-**What is not decided.** The same distribution is compatible with the garrison as a source of fire and as its target. Only documents that record the hour, the direction and the ammunition can decide between them. The result concerns counties, not persons: it does not show that anyone died near a garrison or because of it. An independent list, made by a specialist in military history, would be the most useful check.
+**What computation cannot establish.** The same distribution is compatible with the garrison as a source of fire and as its target. Only documents that record the hour, the direction and the ammunition can decide between them. The result concerns counties, not persons: it does not show that anyone died near a garrison or because of it. An independent list, made by a specialist in military history, would be the most useful check.
 
 ### 6.2. All encounters, not only the incidents: verification and opening fire (Hypothesis III)
 
@@ -228,14 +228,14 @@ Each application follows the same order: the data, the result, the ways in which
 
 The difference is significant (Fisher's exact test, *p* = 0.0001; 0.0003 after correction) and remains so without the debatable cases and when only episodes from the same city are compared.
 
-**How it can mislead.**
+**Possible sources of error.**
 
 1. *Encounters without fire are missing from the documents.* A fight is recorded more easily than a meeting at which nothing happened. If the sources had omitted 16 encounters without fire in which verification was not possible, the association would no longer be significant. The rule written before the computation required at least 21. The condition is not met: the result may be, in part or entirely, an effect of recording.
 2. *The source explains the fire by the lack of verification.* Documents may mention the missing link mainly when shots were fired. Of a company sent to the Television building, the Senate Report says that its arrival, "not having been announced, led to the response".[2]
 3. *Episodes without a conclusion.* The 60 uncoded episodes ended in fire less often (16 of 60) than the others (21 of 42). In the most unfavourable distribution they reverse the association.
 4. *Origin of the texts.* The summaries were written by the one who had compiled the list and knew the outcome, and 24 of the 42 episodes come from Bucharest and Brașov.
 
-**What is not decided.** The test shows that fire is recorded more often where verification was missing. It does not show who fired first, who caused the alarms or with what intention. The verdict is *plausible mechanism*: its steps are attested in concrete cases, but their real frequency is unknown. Unit logs could change it in either direction.
+**What computation cannot establish.** The test shows that fire is recorded more often where verification was missing. It does not show who fired first, who caused the alarms or with what intention. The verdict is *plausible mechanism*: its steps are attested in concrete cases, but their real frequency is unknown. Unit logs could change it in either direction.
 
 ### 6.3. Shared text and single testimony (Hypothesis IV)
 
@@ -245,7 +245,7 @@ The difference is significant (Fisher's exact test, *p* = 0.0001; 0.0003 after c
 
 One passage shows why wording matters. The indictment says of Ceaușescu that "in his paranoid megalomania, he remained insensitive to all external signals, incapable of correctly perceiving the meaning of history and little inclined to adapt to its progress".[3] The sentence stands in the Senate Report in the same order, with one additional clause; the indictment gives no reference. Two independent inquiries may establish the same fact. They do not formulate the same value judgment in the same order of words.
 
-**How it can mislead.**
+**Possible sources of error.**
 
 1. *The threshold.* The comparison was repeated with minimum lengths from 8 to 30 words. At each of them, the shared part is seven to nine times larger in chapters I–VII than in the rest. In two control pairs, between which no borrowing is known, shared text is almost absent.
 2. *Reformulated text.* The program does not recognise paraphrase. The figure is a minimum.
@@ -254,11 +254,11 @@ One passage shows why wording matters. The indictment says of Ceaușescu that "i
 
 **A check offered by the case itself.** In 2020 a judge excluded the Senate reports from the evidence. If the shared text had consisted only of declared quotations, it should have disappeared from the next indictment. All quotations attributed to the Senate are indeed missing from the act of 2022, but 62 of the 66 fragments of unattributed prose remain, with 1,185 of the 1,309 words.
 
-**What is not decided.** The program does not show who copied whom. A borrowed passage is not false for that reason; it only fails to be a second testimony.
+**What computation cannot establish.** The program does not show who copied whom. A borrowed passage is not false for that reason; it only fails to be a second testimony.
 
 ---
 
-## 7. The ten hypotheses at a glance
+## 7. Overview of the ten hypotheses
 
 A verdict never exceeds its evidence. *Supported* means that the statement can be verified directly in the documents. *Robust association* is a statistical relation that survives the correction for multiple tests, without a causal claim. *Plausible mechanism* means that the steps of an explanation are attested in concrete cases, not how frequent they were. *Exploratory* describes a hypothesis derived from few cases, chosen when the result was known. *Descriptive* is an ordering of data without an inferential test.
 
@@ -277,11 +277,11 @@ A verdict never exceeds its evidence. *Supported* means that the statement can b
 
 ![Figure 8 — The ten hypotheses, by type of main evidence and by verdict](../figuri/scheme-en/c2.png)
 
-**What the hypotheses allow together.** The data are compatible with three explanations: panic without provocation; provocation by a small number of shooters, amplified by return fire; and deliberate alarms spread by people who knew that they were false. All three imply victims in garrisons, fire between own units and a very large consumption of ammunition. The indictment of 2022 holds that the violence "was provoked and induced intentionally".[4] The evidence it presents attests the panic and the fire between own units. It does not allow a choice between the three explanations.
+**Joint conclusions.** The data are compatible with three explanations: panic without provocation; provocation by a small number of shooters, amplified by return fire; and deliberate alarms spread by people who knew that they were false. All three imply victims in garrisons, fire between own units and a very large consumption of ammunition. The indictment of 2022 holds that the violence "was provoked and induced intentionally".[4] The evidence it presents attests the panic and the fire between own units. It does not allow a choice between the three explanations.
 
 ---
 
-## 8. Errors found along the way
+## 8. Errors identified during the study
 
 The procedures were also applied to the study itself. Four cases are instructive beyond it.
 
@@ -291,7 +291,7 @@ The procedures were also applied to the study itself. Four cases are instructive
 
 **An association that rests on recognised cities.** In test T1, cities where the local conditions were better met had fewer deaths (ρ = −0.702; *p* = 0.0142; 12 cities). With only the codes of those who had not recognised the city, six cities remain and the relation is no longer visible (ρ = −0.213; *p* = 0.74). With six cities no confirmation was possible, whatever the truth. The hypothesis is reported as exploratory.
 
-**Totals that a program finds and a reader does not.** Reading had found five inconsistencies in the official tolls. A program then recalculated every total written next to its components: 28 totals, of which 20 are correct and eight are not. Three of the eight had not been noticed by reading. In the other direction, the program does not see a correct figure attributed to the wrong category or place; those were found by reading.
+**Inconsistent totals identified only by the program.** Reading had found five inconsistencies in the official tolls. A program then recalculated every total written next to its components: 28 totals, of which 20 are correct and eight are not. Three of the eight had not been noticed by reading. In the other direction, the program does not see a correct figure attributed to the wrong category or place; those were found by reading.
 
 A method that can show its errors is more useful than one that does not look for them. The tests, however, find only the kinds of error for which they were written.
 
@@ -305,7 +305,7 @@ A method that can show its errors is more useful than one that does not look for
 
 **A list made by the author.** The list of garrisons, the choice of paired cities and the classification of the shared passages are the author's judgments. They are published so that they can be replaced.
 
-**Where the hypotheses come from.** The ten hypotheses were not fixed before the corpus was read. The language model proposed 29 working hypotheses, at the author's request, while the corpus was being read. The author grouped 17 of them into the ten hypotheses, kept one in an appendix and abandoned 11. The author applied four criteria: the hypothesis concerns the violence after 22 December or the documents that describe it, it can be contradicted by a test, a computation or a document, it covers more than one case, and it makes a single statement. The criteria were not written down beforehand. The statistical hypotheses (I–III) are the most affected: they were tested on the data from which they were derived, and the correction for multiple tests covers only the tests reported, not the attempts that preceded them. A confirmation would require data not seen when the hypotheses were formulated, such as a list of garrisons drawn up by another researcher. Another researcher, working on the same corpus, might have retained other hypotheses. The abandoned hypotheses, with the reason for each, are listed in Appendix F of the Romanian version.
+**Origin of the hypotheses.** The ten hypotheses were not fixed before the corpus was read. The language model proposed 29 working hypotheses, at the author's request, while the corpus was being read. The author grouped 17 of them into the ten hypotheses, kept one in an appendix and abandoned 11. The author applied four criteria: the hypothesis concerns the violence after 22 December or the documents that describe it, it can be contradicted by a test, a computation or a document, it covers more than one case, and it makes a single statement. The criteria were not written down beforehand. The statistical hypotheses (I–III) are the most affected: they were tested on the data from which they were derived, and the correction for multiple tests covers only the tests reported, not the attempts that preceded them. A confirmation would require data not seen when the hypotheses were formulated, such as a list of garrisons drawn up by another researcher. Another researcher, working on the same corpus, might have retained other hypotheses. The abandoned hypotheses, with the reason for each, are listed in Appendix F of the Romanian version.
 
 **Missing sources.** The unit logs of December 1989 (109 volumes in the case file), the ballistic reports and the volumes of the 2022 indictment on the dead and the wounded have not been found in public form. They could decide questions that computation cannot. The history of the events belongs to those who can read and criticise such documents.
 
