@@ -370,7 +370,7 @@ def _():
     TAB={r:H(x) for r,x in re.findall(r'(?m)^\| ([IVX][^|]*?) \| ((?:`HIP-\d+`(?:, )?)+) \|',S2)}
     e+=[f'Ipoteza {r}: tabelul din partea I dă {TAB.get(r)}, iar titlul capitolului, {TIT.get(r)}' for r in dict.fromkeys([*TIT,*TAB]) if TAB.get(r)!=TIT.get(r)]
     # 2. cele 29 de fișe: reținute, rămase în Anexa E, abandonate
-    ret={h for x in TAB.values() for h in x}; dosar=set(H(' '.join(re.findall(r'(?m)^### E\.\d+ .*$',CORP)))); ab=re.findall(r'(?m)^\| `(HIP-\d{3})` \(',F); toate={f'HIP-{k:03d}' for k in range(1,30)}; fis={f.name[:7] for f in (R/'ipoteze').glob('HIP-*.md')}
+    ret={h for x in TAB.values() for h in x}; dosar=set(H(' '.join(re.findall(r'(?m)^### E\.\d+ .*$',CORP)))); ab=re.findall(r'(?m)^\| `(HIP-\d{3})` \|',F); toate={f'HIP-{k:03d}' for k in range(1,30)}; fis={f.name[:7] for f in (R/'ipoteze').glob('HIP-*.md')}
     if len(ab)!=len(set(ab)) or ret&dosar or ret&set(ab) or dosar&set(ab) or ret|dosar|set(ab)!=toate: e.append(f'cele 29 de fișe nu sunt împărțite fără rest: {len(ret)} reținute, {sorted(dosar)} în Anexa E, {len(ab)} în Anexa F; lipsesc {sorted(toate-ret-dosar-set(ab))}')
     if fis!=ret|dosar: e.append(f'directorul ipoteze/ diferă de fișele reținute: {sorted(fis^(ret|dosar))}')
     for tipar,val in ((r'Explorarea a produs (\d+) de ipoteze de lucru',29),(r'Dintre cele (\d+) de fișe',29),(r'fișe, (\d+) au fost grupate în cele zece ipoteze',len(ret)),(r'iar (\d+) au fost abandonate',len(ab)),(r'Cele (\d+) fișe abandonate',len(ab))):

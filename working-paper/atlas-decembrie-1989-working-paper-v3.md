@@ -128,29 +128,29 @@ Capitolele Părții I urmează aceste etape: capitolul 2 prezintă literatura di
 
 ### De unde provin cele zece ipoteze
 
-Ipotezele nu au fost stabilite înaintea citirii corpusului. Ele au rezultat din explorarea lui, între 20 și 25 decembrie 2026, și au fost selectate de autor după patru criterii. Secțiunea descrie acest parcurs, deoarece de el depinde valoarea testelor.
+Ipotezele nu au fost stabilite înaintea citirii corpusului. Ele au rezultat din explorarea lui și au fost selectate de autor după patru criterii. Secțiunea descrie acest parcurs, deoarece de el depinde valoarea testelor.
 
-Explorarea a produs 29 de ipoteze de lucru, numerotate `HIP-001`–`HIP-029`. Ele au fost propuse de modelul de limbaj în cursul lecturii corpusului, la cererea autorului, fiecare într-o fișă cu enunțul, sursele și criteriul de infirmare. Primele 15, din 20 decembrie, erau constatări punctuale: erori de adunare în bilanțuri, atestările termenului „terorist”, datarea unor documente diplomatice. La 21 decembrie au fost formulate patru ipoteze despre violența de după 22 decembrie: asocierea cu garnizoanele, lipsa legăturilor dintre unități, cele două faze și perechile de orașe vecine. Între 22 și 25 decembrie s-au adăugat cazul București și verificările asupra textelor: pasajele comune, numărarea numelor, datarea primelor focuri și consumul de muniție.
+Explorarea a produs 29 de ipoteze de lucru, numerotate `HIP-001`–`HIP-029`. Ele au fost propuse de modelul de limbaj în cursul lecturii corpusului, la cererea autorului, fiecare într-o fișă cu enunțul, sursele și criteriul de infirmare. Primele 15 erau constatări punctuale: erori de adunare în bilanțuri, atestările termenului „terorist”, datarea unor documente diplomatice. Următoarele patru priveau violența de după 22 decembrie: asocierea cu garnizoanele, lipsa legăturilor dintre unități, cele două faze și perechile de orașe vecine. Între ultimele zece se află cazul București și verificările asupra textelor: pasajele comune, numărarea numelor, datarea primelor focuri și consumul de muniție.
 
 Autorul a reținut o ipoteză dacă îndeplinea patru criterii. (1) Perioada: privește violența de după 22 decembrie sau documentele care o descriu. (2) Posibilitatea verificării: există un test statistic, un calcul asupra textului sau un document care ar putea-o infirma. (3) Generalitatea: privește mai multe cazuri, nu un singur oraș sau o singură eroare. (4) Unitatea: cuprinde o singură afirmație. Criteriile au fost aplicate de autor în cursul lucrului, fără a fi consemnate; formularea lor este ulterioară selecției.
 
 Dintre cele 29 de fișe, 17 au fost grupate în cele zece ipoteze, una a rămas în Anexa E.8, iar 11 au fost abandonate.
 
-| Ipoteza | Fișele din care provine | Data fișelor |
-|---|---|---|
-| I | `HIP-018`, `HIP-016`, `HIP-024` | 21–25 decembrie |
-| II | `HIP-019` | 21 decembrie |
-| III | `HIP-017`, `HIP-007` | 20–21 decembrie |
-| II și III, București | `HIP-020` | 22 decembrie |
-| IV | `HIP-027` | 25 decembrie |
-| V | `HIP-022` | 25 decembrie |
-| VI | `HIP-003` | 20 decembrie |
-| VII | `HIP-011`, `HIP-013` | 20 decembrie |
-| VIII | `HIP-012`, `HIP-010`, `HIP-005` | 20 decembrie |
-| IX | `HIP-028` | 25 decembrie |
-| X | `HIP-029` | 25 decembrie |
+| Ipoteza | Fișele din care provine |
+|---|---|
+| I | `HIP-018`, `HIP-016`, `HIP-024` |
+| II | `HIP-019` |
+| III | `HIP-017`, `HIP-007` |
+| II și III, București | `HIP-020` |
+| IV | `HIP-027` |
+| V | `HIP-022` |
+| VI | `HIP-003` |
+| VII | `HIP-011`, `HIP-013` |
+| VIII | `HIP-012`, `HIP-010`, `HIP-005` |
+| IX | `HIP-028` |
+| X | `HIP-029` |
 
-Cele 11 fișe abandonate și motivul fiecăreia sunt enumerate în Anexa F. Două priveau represiunea de până la 22 decembrie, două, un singur oraș sau o singură eroare, două reuneau constatări fără legătură între ele și au fost împărțite, două au fost absorbite sau înlocuite de alte ipoteze, una privea presa, iar una presupunea o intenție pe care documentele nu o dovedesc. A unsprezecea, ipoteza despre comanda disputată a armatei, a fost reexaminată la 27 decembrie și nu a fost reținută, deoarece două dintre cele trei consecințe ale ei nu s-au verificat.
+Cele 11 fișe abandonate și motivul fiecăreia sunt enumerate în Anexa F. Două priveau represiunea de până la 22 decembrie, două, un singur oraș sau o singură eroare, două reuneau constatări fără legătură între ele și au fost împărțite, două au fost absorbite sau înlocuite de alte ipoteze, una privea presa, iar una presupunea o intenție pe care documentele nu o dovedesc. A unsprezecea, ipoteza despre comanda disputată a armatei, a fost reexaminată ulterior și nu a fost reținută, deoarece două dintre cele trei consecințe ale ei nu s-au verificat.
 
 Acest parcurs limitează concluziile în mod diferit, după tipul probei. Proba deterministă (Ipotezele IV–VII) este cel mai puțin afectată: prezența unui termen într-un text sau corectitudinea unui total nu depind de momentul în care a fost pusă întrebarea; depind de el numai alegerile de calcul, adică pragurile și listele de nume, verificate prin variantele din capitolul 4. Proba statistică (Ipotezele I–III) este cea mai afectată. Ipotezele au fost formulate după citirea acelorași date pe care sunt testate, iar lista garnizoanelor a fost întocmită după cunoașterea bilanțurilor. Valorile `p` arată, de aceea, că o relație există în date, fără a o confirma independent, iar corecția pentru teste multiple acoperă numai testele raportate, nu și încercările care le-au precedat. Variantele de calcul și repetarea pe statistica lui Marin (2010) arată că rezultatul nu depinde de un județ, de o codificare sau de o singură sursă a cifrelor; ele nu sunt confirmări independente, deoarece privesc aceleași decese. Numai testele T1–T3 au avut un protocol anterior codificării, iar ipotezele lor provin tot din explorarea corpusului. Proba documentară (Ipotezele VIII–X) este puțin afectată, deoarece concluzia ei este oricum limitată la conținutul corpusului.
 
@@ -2718,18 +2718,18 @@ Rechizitoriul din 2022 reproduce, la rândul lui, declarațiile a doi foști min
 
 ## Anexa F — Ipotezele de lucru care nu au fost reținute
 
-Anexa enumeră cele 11 ipoteze de lucru care nu au ajuns în lucrare, dintre cele 29 descrise în secțiunea *De unde provin cele zece ipoteze*, de la începutul părții I. Motivele au fost stabilite la 29 decembrie 2026, din conținutul fișelor și din textul lucrării, și au fost confirmate de autor; numai pentru `HIP-021` există o consemnare anterioară, din 27 decembrie. Fișele nu sunt publicate.
+Anexa enumeră cele 11 ipoteze de lucru care nu au ajuns în lucrare, dintre cele 29 descrise în secțiunea *De unde provin cele zece ipoteze*, de la începutul părții I. Motivele au fost stabilite retrospectiv, din conținutul fișelor și din textul lucrării, și au fost confirmate de autor; numai pentru `HIP-021` există o consemnare anterioară. Fișele nu sunt publicate.
 
-| Fișa (data) | Ce susținea | Ce se regăsește în lucrare | Motivul abandonării |
+| Fișa | Ce susținea | Ce se regăsește în lucrare | Motivul abandonării |
 |---|---|---|---|
-| `HIP-001` (20 decembrie) | Detașarea armatei în economie ar fi lăsat garnizoana Timișoara fără efective la 17 decembrie | Nimic | Privește represiunea de până la 22 decembrie; un singur caz, fără test |
-| `HIP-002` (20 decembrie) | O eroare de datare într-o ediție americană a documentelor diplomatice (19 în loc de 20 decembrie) | Convorbirea din 20 decembrie, în Anexa E.11 | Constatare punctuală |
-| `HIP-004` (20 decembrie) | Trei constatări despre frontiere, un zvon și umflarea cifrelor victimelor | Traficul de frontieră, în Anexa E.11 | Reunea teme fără legătură între ele |
-| `HIP-006` (20 decembrie) | Ordine contradictorii ale Ministerului Apărării Naționale la 17 decembrie, la Timișoara | Nimic | Privește 17 decembrie; reconstituire, fără test |
-| `HIP-008` (20 decembrie) | Sibiu față de Cluj: trei versiuni oficiale ale unui zbor și cauzele bilanțului de la Sibiu | Perechea Turda–Cluj (Ipoteza II) | Înlocuită de comparația pe perechi (`HIP-019`) |
-| `HIP-009` (20 decembrie) | Otopeni și USLA: foc între unități proprii, alături de cazuri neexplicate | Anexa E.7 și capitolul 11 | Absorbită în cazul București (`HIP-020`) și în Ipoteza III |
-| `HIP-014` (20 decembrie) | *Misiuni-capcană* ca tipar național; mesaje ale USLA nedifuzate de televiziune | Nimic, ca tipar | Presupune o intenție pe care documentele nu o dovedesc |
-| `HIP-015` (20 decembrie) | Trei constatări din volumele SRI: comunicațiile radio, efectivele Securității, energia | Efectivele (Ipoteza I), energia (Anexa E.8), comunicațiile radio (Ipoteza III) | Împărțită între alte fișe |
-| `HIP-021` (23 decembrie) | Comanda armatei, împărțită între sediul Comitetului Central și Ministerul Apărării Naționale; rolul Direcției Operații | Anexa E.3 | Reexaminată la 27 decembrie: două dintre cele trei consecințe ale ei nu s-au verificat |
-| `HIP-025` (23 decembrie) | Sibiu în detaliu: 86 de morți și patru anomalii | Calculul fără Sibiu și Brașov (Ipoteza I) | Studiu al unui singur oraș |
-| `HIP-026` (23 decembrie) | Creșterea cifrelor victimelor în presa internațională, de la 73 la 100.000 | Cifrele din stenograma de la Târgoviște, în Anexa A.7 | Privește presa, nu documentele oficiale |
+| `HIP-001` | Detașarea armatei în economie ar fi lăsat garnizoana Timișoara fără efective la 17 decembrie | Nimic | Privește represiunea de până la 22 decembrie; un singur caz, fără test |
+| `HIP-002` | O eroare de datare într-o ediție americană a documentelor diplomatice (19 în loc de 20 decembrie) | Convorbirea din 20 decembrie, în Anexa E.11 | Constatare punctuală |
+| `HIP-004` | Trei constatări despre frontiere, un zvon și umflarea cifrelor victimelor | Traficul de frontieră, în Anexa E.11 | Reunea teme fără legătură între ele |
+| `HIP-006` | Ordine contradictorii ale Ministerului Apărării Naționale la 17 decembrie, la Timișoara | Nimic | Privește 17 decembrie; reconstituire, fără test |
+| `HIP-008` | Sibiu față de Cluj: trei versiuni oficiale ale unui zbor și cauzele bilanțului de la Sibiu | Perechea Turda–Cluj (Ipoteza II) | Înlocuită de comparația pe perechi (`HIP-019`) |
+| `HIP-009` | Otopeni și USLA: foc între unități proprii, alături de cazuri neexplicate | Anexa E.7 și capitolul 11 | Absorbită în cazul București (`HIP-020`) și în Ipoteza III |
+| `HIP-014` | *Misiuni-capcană* ca tipar național; mesaje ale USLA nedifuzate de televiziune | Nimic, ca tipar | Presupune o intenție pe care documentele nu o dovedesc |
+| `HIP-015` | Trei constatări din volumele SRI: comunicațiile radio, efectivele Securității, energia | Efectivele (Ipoteza I), energia (Anexa E.8), comunicațiile radio (Ipoteza III) | Împărțită între alte fișe |
+| `HIP-021` | Comanda armatei, împărțită între sediul Comitetului Central și Ministerul Apărării Naționale; rolul Direcției Operații | Anexa E.3 | Reexaminată ulterior: două dintre cele trei consecințe ale ei nu s-au verificat |
+| `HIP-025` | Sibiu în detaliu: 86 de morți și patru anomalii | Calculul fără Sibiu și Brașov (Ipoteza I) | Studiu al unui singur oraș |
+| `HIP-026` | Creșterea cifrelor victimelor în presa internațională, de la 73 la 100.000 | Cifrele din stenograma de la Târgoviște, în Anexa A.7 | Privește presa, nu documentele oficiale |
