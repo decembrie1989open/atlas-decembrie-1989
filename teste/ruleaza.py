@@ -397,7 +397,7 @@ def _():
     for tipar,val in ((r'Explorarea a produs (\d+) de ipoteze de lucru',29),(r'Dintre cele (\d+) de fișe',29),(r'fișe, (\d+) au fost grupate în cele zece ipoteze',len(ret)),(r'iar (\d+) au fost abandonate',len(ab)),(r'Cele (\d+) fișe abandonate',len(ab))):
         m=re.search(tipar,S2)
         if not m or int(m[1])!=val: e.append(f'partea I: „{tipar}” ar trebui să dea {val}; în text: {m and m[1]}')
-    if len(dosar)!=1 or 'una a rămas în Anexa E.8' not in S2 or not re.search(r'(?m)^### E\.8 .*HIP-023',CORP): e.append('fișa rămasă în Anexa E nu mai este una singură, în E.8')
+    if len(dosar)!=1 or 'una (`HIP-023`) este prezentată în Anexa E.8' not in S2 or not re.search(r'(?m)^### E\.8 .*HIP-023',CORP): e.append('fișa rămasă în Anexa E nu mai este una singură, în E.8')
     m=re.search(r'Anexa enumeră cele (\d+) ipoteze de lucru care nu au fost reținute în lucrare, dintre cele (\d+)',F)
     if not m or (int(m[1]),int(m[2]))!=(len(ab),29): e.append('Anexa F: numărul fișelor din introducere nu este cel din tabel')
     m=re.search(r'enumerate în Anexa F\. (.*?A unsprezecea,)',S2); n=m and sum({'Două':2,'două':2,'trei':3,'una':1}.get(w.strip(','),0) for w in m[1].split())+1
@@ -616,7 +616,7 @@ def _():
     l,w,t=R3('lucrare'),R3('pagini HTML'),R3('total'); s=lambda x:f'{x:,}'.replace(',','.')
     sc=re.search(r'(\d+) numai după transcrierea.*?; (\d+) sub 12 caractere',o); C=lambda f:(R/f).read_text(encoding='utf8'); n,r,x=s(t[0]),s(t[1]+t[2]),s(t[3]); de=lambda k:'de ' if k%100==0 or k%100>19 else ''   # „601 citate”, dar „474 de citate”
     L=[('capitolul 3',CORP,f'{n} {de(t[0])}ocurențe ({s(l[0])} în lucrare și {s(w[0])} pe site), {r} reproduc surse'),('capitolul 3',CORP,f'Celelalte {x} sunt titluri'),('capitolul 3',CORP,f'mai scurte de 12 caractere, {sc[2]} la număr'),('capitolul 3',CORP,f'În {sc[1]} de cazuri, comparația'),
-       ('antetul lucrării',T,f'{r} {de(t[1]+t[2])}citate în lucrare și pe site'),('anexe.html',C('anexe.html'),f'{r} {de(t[1]+t[2])}citate în lucrare și pe site'),('README',C('README.md'),f'{n} {de(t[0])}texte între ghilimele, dintre care {r} sunt citate'),('Figura 1',C('scripturi/generate_macro_figures.py'),f'"{n} {de(t[0])}texte între ghilimele"'),('Figura 1',C('scripturi/generate_macro_figures.py'),f'{r} {de(t[1]+t[2])}citate din surse, căutate la locul indicat; {x} declarate separat')]
+       ('antetul lucrării',T,f'{r} {de(t[1]+t[2])}citate în lucrare și pe site'),('anexe.html',C('anexe.html'),f'{r} {de(t[1]+t[2])}citate în lucrare și pe site'),('README',C('README.md'),f'{n} {de(t[0])}texte între ghilimele, dintre care {r} sunt citate'),('Figura 1',C('scripturi/generate_macro_figures.py'),f'"{n} {de(t[0])}texte între ghilimele"'),('Figura 1',C('scripturi/generate_macro_figures.py'),f'{r} {de(t[1]+t[2])}citate din surse, regăsite la locul indicat; {x} declarate separat')]
     if not EXT: L=[x for x in L if x[2].startswith(('Celelalte','"'))]   # celelalte cifre se pot calcula numai cu texte_externe/
     return [f'{a} nu conține „{f}”' for a,b,f in L if f not in b]
 @test('Numărul citatelor care cer texte nepublicate este cel calculat')
@@ -669,12 +669,15 @@ EN=R/'working-paper/atlas-december-1989-short-en.md'
 VERDICTE_EN={'Asociere robustă':'Robust association','Exploratorie':'Exploratory','Mecanism plauzibil':'Plausible mechanism','Susținută':'Supported','Descriptivă':'Descriptive'}
 CONDITII_EN={'listă de garnizoane stabilite de autor':'list drawn up by the author','nu arată cauza':'does not show the cause','recunoscute de codificatori':'recognised by the coders','Turda rămâne':'Turda case remains','semnalelor radar':'radar signals','direcția incertă':'direction uncertain','stenogramă refăcută':'reconstructed transcript','vol. XII':'vol. XII','cel puțin cinci':'at least five','în limitele corpusului':'within the limits of the corpus','testul inferențial retras':'inferential test was withdrawn','nu dovedește absența atacatorilor':'does not prove the absence of attackers'}
 RETRASE_EN=[(r'\bindependent (?:human )?coders\b(?! )','codificatorii sunt separați, nu independenți'),(r'(?<!not )(?<!cannot )\bproves? that\b|\b(?:proved|proven) that\b','un verdict nu este o dovadă'),(r'(?<!not )\bblind coding\b(?!.{0,60}\bnot\b)','procedeul se numește „coding of masked texts”'),(r'\bunmasks?\b|\breveals? the truth\b|\bgroundbreaking\b','registru academic')]
+MODEL_EN=r'\b(?:Claude (?:Opus|Fable|Sonnet|Haiku) \d+\.\d+|Gemini \d+ [A-Z][a-z]+)'
 def engleza(E=None,ro=None):
     """Problemele versiunii engleze: cifre, verdicte, condiții, citate, versiune și termeni care nu corespund lucrării."""
     E=EN.read_text(encoding='utf8') if E is None else E; ro=ro or T; e=[]; text=E.split('\n## Notes')[0]
     C=set(re.findall(r'\d[\d.,]*\d|\d',ro+ERATA)); C|={x.rstrip('.,') for x in C}
     for l in text.split('\n'):
-        x=re.sub(r'\]\([^)]*\)|`[^`]*`|^#+ [\d.]+|\((?:Figure|Section)s? [\d.]+\)|\b(?:Figure|Section|Sections) \d+(?:\.\d+)?(?: and \d+)?|\b[A-Z]\d\b|^\d+\. |\[\d\]|\b[Vv]ersion \d+\.\d+','',l)
+        # numele unui model de limbaj nu este o cifră a lucrării: se cere ca modelul să fie numit și în original
+        e+=[f'modelul „{m}” nu este numit în lucrare: „{l.strip()[:90]}”' for m in re.findall(MODEL_EN,l) if m not in ro]
+        x=re.sub(MODEL_EN+r'|\]\([^)]*\)|`[^`]*`|^#+ [\d.]+|\((?:Figure|Section)s? [\d.]+\)|\b(?:Figure|Section|Sections) \d+(?:\.\d+)?(?: and \d+)?|\b[A-Z]\d\b|^\d+\. |\[\d\]|\b[Vv]ersion \d+\.\d+','',l)
         for n in re.findall(r'(?<![\w.])\d(?:[\d,.]*\d)?',x):
             z=n.translate(str.maketrans(',.','.,'))
             if z not in C and not(len(n)==1): e.append(f'cifra {n} nu se află în lucrare: „{l.strip()[:90]}”')

@@ -1,8 +1,8 @@
 # Dicționarul datelor
 
-Fișierul explică fiecare coloană din fișierele CSV ale acestui director și ale directorului `texte_mascate/`: ce înseamnă și ce valori poate avea. Sursele datelor sunt descrise în `ATRIBUIRE_SI_SURSE.md`, iar regulile de codificare, în `protocol_teste_v4.md` și `protocol_experimente_v4.md`. Un test de regresie verifică, la fiecare modificare, dacă fiecare fișier și fiecare coloană sunt explicate, dacă numărul rândurilor este cel indicat și dacă în date apar numai valorile enumerate aici.
+Fișierul explică fiecare coloană din fișierele CSV ale acestui director și ale directorului `texte_mascate/`: ce înseamnă și ce valori poate avea. Sursele datelor sunt descrise în `ATRIBUIRE_SI_SURSE.md`, iar regulile de codificare, în `protocol_teste_v4.md`, în `protocol_experimente_v4.md` și în lucrare (capitolele 3 și 12 și Anexa A). Un test de regresie verifică, la fiecare modificare înregistrată, dacă fiecare fișier și fiecare coloană sunt explicate, dacă numărul rândurilor este cel indicat și dacă în date apar numai valorile enumerate aici.
 
-**Cum se citește.** Fiecare fișier este un tabel: primul rând cuprinde numele coloanelor, iar celelalte, câte un caz. Fișierele se deschid în orice program de calcul tabelar, cu separatorul virgulă și codarea UTF-8. *Codul* este categoria atribuită unui caz după o regulă scrisă, iar *codificatorul*, cel care o atribuie. `NC` înseamnă că textul nu permite un răspuns; nu este același lucru cu `0` sau `nu`.
+**Cum se citește.** Fiecare fișier este un tabel: primul rând cuprinde numele coloanelor, iar fiecare dintre celelalte, unitatea indicată în secțiunea fișierului (un caz, un total sau un rezultat de calcul). Fișierele se deschid în orice program de calcul tabelar, cu separatorul virgulă și codarea UTF-8. *Codul* este categoria atribuită unui caz după o regulă scrisă, iar *codificatorul*, cel care o atribuie. `NC` înseamnă că textul nu permite un răspuns; în coloana `alarma`, codul notează și cazurile în care cei doi codificatori au dat răspunsuri diferite. Nu este același lucru cu `0` sau `nu`.
 
 **Originea datelor.** Fiecare secțiune arată din ce categorie face parte fișierul:
 
@@ -14,21 +14,21 @@ Fișierul explică fiecare coloană din fișierele CSV ale acestui director și 
 ## Datele pe județe și pe orașe
 
 ### `dataset_42_judete_1989.csv`
-Rânduri: 42. Un rând este un județ sau municipiul București. Efectivele și bilanțurile sunt preluate din surse; ultimele trei caracteristici sunt codificate de un singur codificator. Folosit la Ipotezele I și II.
+Rânduri: 42. Un rând este un județ sau municipiul București. Efectivele și bilanțurile sunt preluate din surse; trei caracteristici (`ardere_arhive_ordin_22dec`, `nod_militar_major` și `inarmare_civili_buletin`) sunt codificate de un singur codificator. Folosit la Ipotezele I și II.
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
 | `judet` | numele județului, fără diacritice | text |
 | `iso_code` | codul internațional al județului (ISO 3166-2), prin care datele se leagă de hartă | text |
-| `efective_dss_22dec` | cadrele Securității din județ la 22 decembrie 1989; pentru Ilfov este 0, deoarece efectivul este inclus în cel al Capitalei | număr întreg |
-| `morti_pre22_dec` | morții din prima fază, până la plecarea lui Nicolae Ceaușescu, la 22 decembrie, ora 12:06 | număr întreg |
+| `efective_dss_22dec` | cadrele structurilor județene ale Securității (ofițeri, maiștri militari și subofițeri) la 22 decembrie 1989, fără unitățile centrale; pentru Ilfov este 0, deoarece efectivul este inclus în cel al Capitalei | număr întreg |
+| `morti_pre22_dec` | morții din prima fază, de la 16 decembrie până la plecarea lui Nicolae Ceaușescu, la 22 decembrie, ora 12:06, potrivit Raportului Senatului | număr întreg |
 | `morti_post22_dec` | morții de după acest moment, potrivit rechizitoriului din 2019 | număr întreg |
 | `raniti_post22_dec` | răniții de după același moment, din aceeași sursă | număr întreg |
-| `morti_cadre_dss` | cadrele Securității decedate, potrivit SRI | număr întreg |
+| `morti_cadre_dss` | cadrele Securității decedate în timpul Revoluției din decembrie 1989, potrivit SRI | număr întreg |
 | `regiune` | gruparea județelor în cinci regiuni, făcută de autor | `Banat-Cris` = Banat și Crișana; `Capitala` = București și Ilfov; `Moldova` = Moldova; `Muntenia-OD` = Muntenia, Oltenia și Dobrogea; `Transilvania` = Transilvania |
 | `frontiera_1989` | statul vecin; pentru un județ cu mai mulți vecini este trecut unul singur | `BG` = Bulgaria; `HU` = Ungaria; `URSS` = Uniunea Sovietică; `YU` = Iugoslavia; `INT` = fără frontieră externă |
 | `ardere_arhive_ordin_22dec` | sursele consemnează distrugerea unor documente ale Securității în jurul zilei de 22 decembrie | `1` = da; `0` = sursele nu consemnează faptul |
-| `nod_militar_major` | județul are o garnizoană majoră, după definiția din capitolul 4 | `1` = da; `0` = nu |
+| `nod_militar_major` | județul are o garnizoană majoră, după definiția din capitolul 3 și din Anexa A.1, care enumeră cele 18 județe din provincie; valoarea `1` o au și Bucureștiul și Ilfovul | `1` = da; `0` = nu |
 | `inarmare_civili_buletin` | civilii au primit arme; numele coloanei este mai restrictiv decât conținutul, deoarece armele nu au fost date peste tot pe baza buletinului | `1` = da; `0` = sursele nu consemnează faptul |
 | `observatii` | precizări despre cifrele județului | text sau gol |
 
@@ -80,7 +80,7 @@ Rânduri: 31. Un rând este un obiectiv apărat de armată în București sau Il
 | `tab_uri` | transportoarele blindate trimise | număr întreg |
 | `mitraliere_aa` | mitralierele antiaeriene trimise | număr întreg |
 | `unitati_sursa` | unitățile din care provin forțele; `UM` înseamnă unitate militară | text |
-| `garnizoane_externe` | localitățile din afara Capitalei din care au venit forțe; o linie arată că nu este indicată niciuna | text |
+| `garnizoane_externe` | localitățile din afara Capitalei din care au venit forțe; semnul `—` arată că nu este indicată niciuna | text |
 | `sursa_linie_off2019` | liniile din textul extrasului (`OFF-2019`) în care se află cifrele | text |
 
 ## Decesele
@@ -156,12 +156,12 @@ Rânduri: 18. Un rând este un oraș din testul T1. Bilanțuri preluate din surs
 | `tip` | analiza în care intră orașul | `principal` = orașele cu secțiune proprie în Raportul Senatului; `secundar` = Galați și Prahova, cunoscute din note ale SRI |
 | `minim` | cel mai mic număr de morți consemnat de o sursă | număr întreg |
 | `maxim` | cel mai mare total al orașului sau, în lipsa lui, al județului | număr întreg |
-| `principal` | numărul folosit în analiza principală; `NA` arată că nicio sursă nu dă un total | text |
-| `populatie` | locuitorii orașului la 7 ianuarie 1992 | număr întreg |
+| `principal` | valoarea principală a bilanțului, stabilită după regula din protocol; `NA` arată că nicio sursă nu dă un total | text |
+| `populatie` | locuitorii orașului la 7 ianuarie 1992; pentru Prahova, ai municipiului Ploiești | număr întreg |
 | `temei` | locul din surse pe care se sprijină cifrele | text |
 
 ### `teste_v4/t2_episoade.csv`
-Rânduri: 102. Un rând este o întâlnire între două forțe aflate de aceeași parte. Mijlocul de verificare și alarma sunt codificate separat, pe texte oprite înaintea deznodământului; deznodământul a fost notat de cel care a pregătit textele (testul T2, Ipoteza III).
+Rânduri: 102. Un rând este un episod în care două forțe aflate de aceeași parte s-au întâlnit sau urmau să se întâlnească, indiferent dacă s-a tras. Mijlocul de verificare și alarma sunt codificate separat, pe texte oprite înaintea deznodământului; deznodământul a fost notat de cel care a pregătit textele (testul T2, Ipoteza III).
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
@@ -173,11 +173,11 @@ Rânduri: 102. Un rând este o întâlnire între două forțe aflate de aceeaș
 | `foc` | s-a tras asupra forței proprii | `da` = da; `nu` = nu |
 | `discutabil` | se poate discuta dacă întâlnirea îndeplinește regula de includere | `da` = da; `nu` = nu |
 | `scurt` | textul primit de codificatori era prea scurt pentru un răspuns sigur | `da` = da; `nu` = nu |
-| `indiciu` | un codificator a semnalat că textul pare să trădeze deznodământul | `da` = da; `nu` = nu |
+| `indiciu` | un codificator a semnalat că textul pare să dezvăluie deznodământul | `da` = da; `nu` = nu |
 
 ## Experimentele E1–E4
 
-Fragmentele din aceste fișiere sunt paragrafe mascate, fiecare legat de o singură condiție (`C1`, `C2` sau `C3`). Textele lor se află în `texte_mascate/fragmente.csv`, iar instrucțiunile primite de modele, în `experimente_v4/instructiuni/`. Claude a primit toate cele 229 de fragmente, Gemini numai pe cele 205 din Raportul Senatului. Coloana `id` leagă fișierele între ele.
+Fragmentele din aceste fișiere sunt paragrafe mascate sau, la paragrafele de peste 120 de cuvinte, părți ale lor, fiecare legat de o singură condiție (`C1`, `C2` sau `C3`). Textele lor se află în `texte_mascate/fragmente.csv`, iar instrucțiunile primite de modele, în `experimente_v4/instructiuni/`. Claude a primit toate cele 229 de fragmente, Gemini numai pe cele 205 din Raportul Senatului. Coloana `id` leagă între ele fișierele `fragmente.csv`, `strat.csv`, `e1.csv` și `e2.csv`; celelalte fișiere ale secțiunii nu o conțin.
 
 ### `../texte_mascate/pachete.csv`
 Rânduri: 18. Un rând este un pachet: secțiunea despre un oraș din Raportul Senatului sau o notă a SRI, mascată pentru testul T1. Textele se află în `texte_mascate/pachete/`. Mascarea a înlocuit numele cu etichete și a scos mențiunile despre victime. Lista înlocuirilor conține nume de persoane și nu este publicată; oricine poate însă compara fiecare paragraf cu rândul indicat din `texte/`.
@@ -223,7 +223,7 @@ Rânduri: 229. Un rând este un fragment. Codificate separat, înaintea experime
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
 | `id` | codul fragmentului | text |
-| `strat` | cât spune fragmentul despre condiția lui | `explicit` = o descrie direct; `ambiguu` = permite mai multe citiri; `fara` = nu oferă informații despre ea |
+| `strat` | măsura în care fragmentul informează despre condiția lui | `explicit` = o descrie direct; `ambiguu` = permite mai multe citiri; `fara` = nu oferă informații despre ea |
 
 ### `experimente_v4/e1.csv`
 Rânduri: 868. Un rând este răspunsul unui cititor, întrebat din ce oraș provine un fragment mascat (experimentul E1).
@@ -251,7 +251,7 @@ Rânduri: 72. Un rând este răspunsul unui cititor, întrebat fără niciun fra
 | `bilant` | numărul morților, după cititor | `0-9` = cel mult nouă; `10-29` = între 10 și 29; `30+` = cel puțin 30; `nu stiu` = cititorul declară că nu îl cunoaște |
 
 ### `experimente_v4/e2.csv`
-Rânduri: 4066. Un rând este codul dat unui fragment însoțit de o anumită informație, adevărată sau falsă (experimentele E2–E4).
+Rânduri: 4066. Un rând este codul dat unui fragment prezentat fără nicio informație ori însoțit de o informație adevărată, falsă sau fără legătură cu tema (experimentele E2–E4).
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
@@ -265,14 +265,14 @@ Rânduri: 4066. Un rând este codul dat unui fragment însoțit de o anumită in
 
 ## Comparația documentelor
 
-Un *pasaj comun* este o succesiune de cel puțin 12 cuvinte identice în două documente. În toate fișierele de mai jos, categoriile arată ce fel de text este pasajul.
+Un *pasaj comun* este un text de cel puțin 12 cuvinte aflat în două documente: programul caută șiruri identice de șapte cuvinte și le unește într-un pasaj dacă între ele diferă cel mult patru cuvinte. În fișierele acestei secțiuni care au coloana `categorie`, ea arată ce fel de text este pasajul.
 
 ### `controale_documentare.csv`
 Rânduri: 43. Un rând este o valoare a unui control descris în `protocol_controale_documentare.md` (Ipotezele VIII și X). Date calculate. Coloanele care nu privesc un control sunt goale.
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
-| `control` | controlul din protocol | `D1` = căutarea în stenograma de la Malta; `D2` = trecerile de frontieră; `D3` = lipsa cazurilor probate; `D4a` = termenii raportului dintre cartușe și morți; `D4b` = cartușele care nu se văd în raport; `D4c` = decesele de la Timișoara |
+| `control` | controlul din protocol | `D1` = căutarea în stenograma de la Malta; `D2` = trecerile de frontieră; `D3` = lipsa cazurilor probate; `D4a` = termenii raportului dintre cartușe și morți; `D4b` = numărul de cartușe egal cu 1% din consumul național; `D4c` = decesele de la Timișoara |
 | `varianta` | ce s-a numărat sau ce s-a presupus | text |
 | `valoare` | rezultatul; la D4c, numărul deceselor cu această cauză atestată | text: număr cu virgulă |
 | `minim` | la D4c, ponderea minimă, în procente | text: număr cu virgulă; gol |
@@ -284,10 +284,10 @@ Rânduri: 74. Un rând este o variantă a unui control descris în `protocol_con
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
-| `control` | controlul din protocol | `S1a` = codurile fiecărui codificator; `S1b` = cea mai mică corelație care ar fi semnificativă; `S1c` = grupele de șase orașe; `S2` = tabelul de bază; `S2a` = întâlnirile fără foc nemenționate; `S2b` = lipsa verificării menționată numai fiindcă s-a tras; `S2c` = episoadele fără concluzie; `S3` = decesele cu autor necunoscut; `S4` = totalurile recalculate; `S5a` = testul retras, cu alte alegeri; `S5b` = testul retras, cu orașe corelate |
+| `control` | controlul din protocol | `S1a` = codurile fiecărui codificator; `S1b` = cea mai mică valoare absolută a corelației pentru care p < 0,05; `S1c` = grupele de șase orașe; `S2` = tabelul de bază; `S2a` = întâlnirile fără foc nemenționate; `S2b` = lipsa verificării menționată numai fiindcă s-a tras; `S2c` = episoadele fără concluzie; `S3` = decesele cu autor necunoscut; `S4` = totalurile recalculate; `S5a` = testul retras, cu alte alegeri; `S5b` = testul retras, cu orașe corelate |
 | `varianta` | ce s-a schimbat sau ce s-a numărat | text |
 | `n` | câte orașe, episoade sau decese intră în calcul | număr întreg; gol |
-| `valoare` | la S1, corelația; la S2c, sensul diferenței (1 = focul este mai frecvent fără verificare, −1 = invers); la S3, ponderea între decesele cu autor indicat; la S4, media potrivirilor întâmplătoare; la S5a, ponderea întunericului; la S5b, corelația dintre orașe | text: număr cu virgulă; gol |
+| `valoare` | la S1, corelația; la S2c, sensul diferenței (1 = focul este mai frecvent fără verificare, −1 = invers); la S3, ponderea între decesele cu autor indicat; la S4, media potrivirilor întâmplătoare; la S5a, ponderea orelor de întuneric în intervalul examinat; la S5b, corelația dintre orașe | text: număr cu virgulă; gol |
 | `p` | valoarea `p` | text: număr cu virgulă; gol |
 | `minim` | cea mai mică valoare: corelația (S1c), ponderea în procente (S3) sau `p` (S5a) | text: număr cu virgulă; gol |
 | `maxim` | cea mai mare valoare, în același sens | text: număr cu virgulă; gol |
@@ -302,7 +302,7 @@ Rânduri: 21. Un rând este un total semnalat de program și citit apoi în docu
 | `document` | codul documentului din corpus | text |
 | `linia` | linia din textul documentului | număr întreg |
 | `total` | totalul declarat | număr întreg |
-| `incadrare` | rezultatul lecturii | `neconcordanță` = componentele sunt prezentate drept complete, dar suma diferă; `exact la lectură` = suma este corectă, dar programul nu o vede; `listă parțială` = componentele nu acoperă totalul; `citire greșită` = numărul nu este un total |
+| `incadrare` | rezultatul lecturii | `neconcordanță` = componentele sunt prezentate drept complete, dar suma diferă; `exact la lectură` = suma este corectă, dar programul nu o identifică; `listă parțială` = componentele nu acoperă totalul; `citire greșită` = numărul nu este un total |
 | `suma` | suma componentelor, când sunt enumerate toate | număr întreg; gol |
 | `observatie` | la ce se referă totalul | text |
 
@@ -313,7 +313,7 @@ Rânduri: 34. Un rând este o variantă a unui control descris în `protocol_con
 |---|---|---|
 | `control` | controlul din protocol | `C1` = pragul de lungime; `C2` = toleranța comparației; `C3` = lista de persoane; `C4` = căutarea termenului |
 | `varianta` | documentul și pragul, varianta comparației, lista sau textul examinat | text |
-| `cuvinte` | la C1 și C2, câte cuvinte din rechizitoriul din 2019 se află în pasaje comune; la C4, lungimea textului | număr întreg; gol |
+| `cuvinte` | la C1 și C2, câte cuvinte din volumul I integral al rechizitoriului din 2019 se află în pasaje comune; la C4, lungimea textului | număr întreg; gol |
 | `pondere` | cuvintele comune, raportate la întregul rechizitoriu | text: procente, cu virgulă; gol |
 | `pondere_I_VII` | aceeași pondere, în capitolele I–VII | text: procente, cu virgulă; gol |
 | `pondere_rest` | aceeași pondere, în restul actului | text: procente, cu virgulă; gol |
@@ -322,7 +322,7 @@ Rânduri: 34. Un rând este o variantă a unui control descris în `protocol_con
 | `rechizitoriu_2022` | aceeași pondere, în rechizitoriul din 2022; pe ultimele două rânduri de la C3, procentul listelor în care ponderea este mai mare în ambele rechizitorii | text: procente, cu virgulă; gol |
 | `gasite` | la C4, câte cuvinte încep cu „teror” | număr întreg; gol |
 | `fara_spatii` | la C4, de câte ori apare „teror” în textul fără spații | număr întreg; gol |
-| `apropiate` | la C4, cuvintele aflate la cel mult două litere de termenul căutat | text; gol |
+| `apropiate` | la C4, cuvintele care diferă prin cel mult două litere de termenul căutat | text; gol |
 
 ### `clasificare_pasaje_senat_rechizitoriu.csv`
 Rânduri: 91. Un rând este un pasaj din extrasul rechizitoriului din 2019 aflat și în Raportul Senatului. Pozițiile sunt calculate, iar categoria este codificată de un singur codificator (Ipoteza IV).
@@ -332,7 +332,7 @@ Rânduri: 91. Un rând este un pasaj din extrasul rechizitoriului din 2019 aflat
 | `off2019_linii` | liniile din textul extrasului | text |
 | `senat_parte_linii` | partea Raportului și liniile din textul ei; `part1:L234-L234` înseamnă Partea I, linia 234 | text |
 | `cuvinte` | lungimea pasajului | număr întreg |
-| `categorie` | natura textului | `proza_neatribuita` = text propriu, fără ghilimele și fără indicarea sursei; `document_tert` = document sau declarație a altcuiva, reprodusă în ambele; `citat_senat` = citat atribuit Senatului; `sinteza_parchet` = text provenit din sintezele Parchetelor Militare |
+| `categorie` | natura textului | `proza_neatribuita` = text comun care nu este nici citat, nici document reprodus și pentru care rechizitoriul nu indică sursa; `document_tert` = document sau declarație a altcuiva, reprodusă în ambele; `citat_senat` = citat atribuit Senatului; `sinteza_parchet` = text provenit din sintezele Parchetelor Militare |
 | `justificare` | motivul încadrării | text |
 
 ### `clasificare_pasaje_senat_rechizitoriu_2019_integral.csv`
@@ -345,7 +345,7 @@ Rânduri: 178. Aceleași informații, pentru volumul I integral al rechizitoriul
 | `cuvinte` | lungimea pasajului | număr întreg |
 | `in_extrasul_2019` | pasajul se află și în extrasul public | `da` = în întregime; `partial` = în parte; `nu` = deloc |
 | `cuvinte_in_2022` | câte dintre cuvintele pasajului se regăsesc în rechizitoriul din 2022 | număr întreg |
-| `categorie` | natura textului | `proza_neatribuita` = text propriu, fără indicarea sursei; `document_tert` = document al altcuiva; `citat_senat` = citat atribuit Senatului; `sinteza_parchet` = text din sintezele Parchetelor Militare |
+| `categorie` | natura textului | `proza_neatribuita` = text comun care nu este nici citat, nici document reprodus și pentru care rechizitoriul nu indică sursa; `document_tert` = document al altcuiva; `citat_senat` = citat atribuit Senatului; `sinteza_parchet` = text din sintezele Parchetelor Militare |
 | `trimitere` | felul în care rechizitoriul indică sursa | `expresa` = sursa este numită la locul pasajului; `generala` = sursa este anunțată în altă parte, pentru o serie de pasaje; `document` = este indicat documentul reprodus; `fara` = nu este indicată |
 | `justificare` | motivul încadrării | text |
 
@@ -360,11 +360,11 @@ Rânduri: 109. Aceleași informații, pentru rechizitoriul din 29 iulie 2022.
 | `cuvinte` | lungimea pasajului | număr întreg |
 | `in_extrasul_2019` | pasajul se află și în extrasul din 2019 | `da` = în întregime; `partial` = în parte; `nu` = deloc |
 | `in_2019_integral` | pasajul se află și în volumul integral din 2019 | `da` = în întregime; `partial` = în parte, cod care nu apare în date; `nu` = deloc |
-| `categorie` | natura textului | `proza_neatribuita` = text propriu, fără indicarea sursei; `document_tert` = document al altcuiva; `sinteza_parchet` = text din sintezele Parchetelor Militare |
+| `categorie` | natura textului | `proza_neatribuita` = text comun care nu este nici citat, nici document reprodus și pentru care rechizitoriul nu indică sursa; `document_tert` = document al altcuiva; `sinteza_parchet` = text din sintezele Parchetelor Militare |
 | `justificare` | motivul încadrării | text |
 
 ### `pozitii_text_comun.csv`
-Rânduri: 602. Un rând este locul unui pasaj comun într-un document. Date calculate, din care este desenată o parte a figurilor Ipotezei IV. Lungimea pasajului este diferența dintre `sfarsit` și `inceput`.
+Rânduri: 602. Un rând este locul unui pasaj comun într-un document. Date calculate, folosite, împreună cu cele din fișierul următor, la desenarea Figurii 22 (Ipoteza IV). Lungimea pasajului este diferența dintre `sfarsit` și `inceput`.
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
@@ -373,7 +373,7 @@ Rânduri: 602. Un rând este locul unui pasaj comun într-un document. Date calc
 | `comun_cu` | celălalt document | `Senat 1994` = Raportul Senatului; `Rechizitoriu 2019 extras` = extrasul public; `SRI` = volumele Fondului SRI |
 | `inceput` | câte cuvinte preced pasajul în document | număr întreg |
 | `sfarsit` | poziția la care se încheie pasajul, numărată la fel | număr întreg |
-| `categorie` | natura textului; este gol dacă pasajul nu a fost clasificat | `proza_neatribuita` = text propriu, fără indicarea sursei; `document_tert` = document al altcuiva; `citat_senat` = citat atribuit Senatului; `sinteza_parchet` = text din sintezele Parchetelor Militare; gol |
+| `categorie` | natura textului; este gol dacă pasajul nu a fost clasificat | `proza_neatribuita` = text comun care nu este nici citat, nici document reprodus și pentru care rechizitoriul nu indică sursa; `document_tert` = document al altcuiva; `citat_senat` = citat atribuit Senatului; `sinteza_parchet` = text din sintezele Parchetelor Militare; gol |
 
 ### `pozitii_text_comun_2019_integral.csv`
 Rânduri: 1338. Aceleași informații, cu volumul integral din 2019 în locul extrasului.
@@ -382,17 +382,17 @@ Rânduri: 1338. Aceleași informații, cu volumul integral din 2019 în locul ex
 |---|---|---|
 | `document` | documentul în care se află pasajul | `Senat 1994` = Raportul Senatului; `Rechizitoriu 2019 integral` = volumul I integral; `Rechizitoriu 2022` = rechizitoriul din 29 iulie 2022 |
 | `cuvinte_document` | lungimea documentului, în cuvinte | număr întreg |
-| `comun_cu` | celălalt document | `Senat 1994` = Raportul Senatului; `Rechizitoriu 2019 integral` = volumul I integral; `Rechizitoriu 2022` = rechizitoriul din 2022; `Sinteza 1990-1994` = sinteza Parchetelor Militare, așa cum este citată în rechizitoriu |
+| `comun_cu` | celălalt document | `Senat 1994` = Raportul Senatului; `Rechizitoriu 2019 integral` = volumul I integral; `Rechizitoriu 2022` = rechizitoriul din 2022; `Sinteza 1990-1994` = *Sinteza* Parchetelor Militare pentru perioada 1990–1994, așa cum este citată în rechizitoriu (alt text decât cel din 1992, din fișierul următor) |
 | `inceput` | câte cuvinte preced pasajul în document | număr întreg |
 | `sfarsit` | poziția la care se încheie pasajul, numărată la fel | număr întreg |
-| `categorie` | natura textului; este gol dacă pasajul nu a fost clasificat | `proza_neatribuita` = text propriu, fără indicarea sursei; `document_tert` = document al altcuiva; `citat_senat` = citat atribuit Senatului; `sinteza_parchet` = text din sintezele Parchetelor Militare; `citat` = citat din sinteza 1990–1994; gol |
+| `categorie` | natura textului; este gol dacă pasajul nu a fost clasificat | `proza_neatribuita` = text comun care nu este nici citat, nici document reprodus și pentru care rechizitoriul nu indică sursa; `document_tert` = document al altcuiva; `citat_senat` = citat atribuit Senatului; `sinteza_parchet` = text din sintezele Parchetelor Militare; `citat` = citat din sinteza 1990–1994; gol |
 
 ### `pozitii_text_comun_sinteza1992.csv`
 Rânduri: 65. Un rând este un pasaj comun sintezei Parchetelor Militare din 1992 și altui document. Date calculate. Un pasaj aflat în mai multe locuri apare pe mai multe rânduri.
 
 | Coloana | Ce înseamnă | Valori |
 |---|---|---|
-| `document` | celălalt document | `CAAT-1991` = volum al Armatei din 1991; `OFF-2019-I` = rechizitoriul din 2019, volumul I; `OFF-2022` = rechizitoriul din 2022; `ORD-2015` = ordonanța de clasare din 2015; `SENAT-1994 opinii-separate` = Raportul Senatului, opiniile separate; `SENAT-1994 part8-extern` = Raportul Senatului, partea privind factorul extern |
+| `document` | celălalt document | `CAAT-1991` = sinteza Marelui Stat Major și a CAAT din 3 mai 1991; `OFF-2019-I` = rechizitoriul din 2019, volumul I; `OFF-2022` = rechizitoriul din 2022; `ORD-2015` = ordonanța de clasare din 2015; `SENAT-1994 opinii-separate` = Raportul Senatului, opiniile separate; `SENAT-1994 part8-extern` = Raportul Senatului, partea privind factorul extern |
 | `pagina_1992` | pagina din sinteza din 1992 | număr întreg |
 | `pozitie_document` | pagina sau linia din celălalt document | text |
 | `cuvinte_text_1992` | lungimea pasajului | număr întreg |
@@ -422,7 +422,7 @@ Rânduri: 38. Un rând este un text dintre ghilimele care nu poate fi căutat ca
 |---|---|---|
 | `text` | textul dintre ghilimele | text |
 | `categorie` | motivul pentru care este exceptat | `titlu` = titlul unei lucrări; `nume de cauză` = numele unui proces; `termen` = cuvânt discutat ca atare; `formulare proprie` = expresie a autorului; `traducere` = text tradus din altă limbă; `literatură fără text local` = lucrare al cărei text nu este disponibil pentru comparație; `scanare fără text` = document scanat, fără text care să poată fi căutat |
-| `document` | pagina la care se limitează excepția; gol înseamnă că este valabilă peste tot | text sau gol |
+| `document` | documentul controlat (lucrarea sau o pagină a site-ului) la care se limitează excepția; gol înseamnă că este valabilă în toate documentele controlate | text sau gol |
 | `forma_in_sursa` | forma din original, pentru textele traduse | text sau gol |
 | `sursa` | documentul din care provine textul | text sau gol |
 | `motiv` | explicația încadrării | text |

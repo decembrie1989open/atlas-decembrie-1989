@@ -77,14 +77,14 @@ NUME_S = {'stanculescu': ['Victor Stănculescu', 'V. A. Stănculescu'], 'voican'
 ROL = {'r001': 'comandant suprem', 'r002': 'conduce partidul și statul', 'r003': 'prerogative de conducere', 'r004': 'secretar al CC',
        'r005': 'conduce acțiunea', 'r006': 'ministru', 'r007': 'ministru', 'r008': 'conduce, de fapt', 'r018': 'conduce, după un participant',
        'r020': 'membru', 'r025': 'membru, după procuror', 'r026': 'membru, după procuror', 'r028': 'prim-adjunct', 'r029': 'comandant militar',
-       'r030': 'ministru, numit verbal', 'r031': 'ministrul economiei', 'r032': 'ministru', 'r033': 'ministru, prin decret', 'r035': 'șef',
+       'r030': 'ministru, numit verbal', 'r031': 'ministrul economiei', 'r032': 'ministru, de fapt', 'r033': 'ministru, prin decret', 'r035': 'șef',
        'r036': 'șef', 'r037': 'conduce grupa operativă', 'r042': 'locțiitor al șefului', 'r050': 'comandant', 'r051': 'ministru', 'r063': 'șef',
        'r064': 'conduce, cu Ștefan Gușă', 'r067': 'preia unități, după un martor', 'r068': 'preia unitatea, după un martor', 'r009': 'președinte',
        'r038': 'șef'}
 SCURT = {'conduce partidul și statul': ['partid și stat'], 'prerogative de conducere': ['prerogative'], 'conduce grupa operativă': ['grupa operativă'],
          'comandant militar': ['comandant'], 'locțiitor al șefului': ['locțiitor'], 'preia unități, după un martor': ['după un martor'],
          'preia unitatea, după un martor': ['după un martor'], 'conduce, după un participant': ['după un participant', 'după un martor'],
-         'conduce, cu Ștefan Gușă': ['cu Ștefan Gușă', 'cu Șt. Gușă'], 'membru, după procuror': ['după procuror'], 'ministru, numit verbal': ['numit verbal'],
+         'conduce, cu Ștefan Gușă': ['cu Ștefan Gușă', 'cu Șt. Gușă'], 'membru, după procuror': ['după procuror'], 'ministru, numit verbal': ['numit verbal'], 'ministru, de fapt': ['de fapt'],
          'ministru, prin decret': ['ministru'], 'ministrul economiei': ['economie'], 'șef, numai titular': ['numai titular'], 'conduce, de fapt': ['de fapt'],
          'conduce acțiunea': ['conduce'], 'viceprim-ministru': ['vicepremier'], 'prim-ministru': ['premier'], 'vicepreședinte': ['vicepreș.'],
          'decedat la 22.12.1989': ['d. 22.12.1989'], 'decedat înainte de 1989': ['d. înainte de 1989', 'd. înainte de ’89'], 'reținut la 22.12.1989': ['reținut 22.12'],
@@ -189,11 +189,11 @@ def fotografii():
         img.info.clear()   # fără comentariile și metadatele fișierului original
         img.save(dest / f'{i}.jpg', quality=84, optimize=True)
         aut = p['autor']
-        if 'VRTS' in p['licenta']: aut = 'autor necunoscut, colecția MAPN'
+        if 'VRTS' in p['licenta']: aut = 'autor necunoscut, colecția MApN'
         elif re.match(r'(necunoscut|anonim)', aut): aut = 'autor necunoscut'
         d = p['data_foto'].split(' (')[0]; an = re.match(r'\d{4}', d)
         FOTO[i] = {'src': f'img-actori/{i}.jpg', 'autor': aut, 'an': an[0] if an else '',
-                   'data': 'data necunoscută' if not an else 'fotografie din ' + zi(d) + (' (după evenimente)' if int(an[0]) > 1990 else ''),
+                   'data': 'data necunoscută' if not an else 'fotografie din ' + zi(d),
                    'lic': re.sub(r' \(.*\)', '', p['licenta']), 'lic_url': p['url_licenta'], 'pag': p['url_pagina'], 'titlu': p['titlu_fisier']}
     with open(DATE / 'portrete-rezervate.tsv', encoding='utf8') as f: rezervate = list(csv.DictReader(f, delimiter='\t'))
     for p in rezervate:
@@ -239,7 +239,7 @@ def avatar(i):
 # ---------- HTML pentru relații ----------
 def rand(titlu, continut): return f'<div><dt>{titlu}</dt><dd>{continut}</dd></div>'
 def relatie(r, din):
-    q = citat(r); tip = r['tip']; c = e(cine(r)); ct = c.replace(', după ', ', care citează ')
+    q = citat(r); tip = r['tip']; c = e(cine(r)); ct = c.replace(', după ', ', care invocă ')
     if tip == 'functie':
         titlu = f'<b>{e(nume(r["tinta_id"]) if din == r["actor_id"] else nume(r["actor_id"]))}</b>: {e(r["relatie"])}'; clasa = 'fn'
         sub = f'{e(perioada(r))}'
@@ -272,7 +272,7 @@ def fisa(i):
     cf = [r for r in REL if i in (r['actor_id'], r['tinta_id']) and r['tip'] == 'conflict']
     foto = (f'<figure class="foto"><img src="{FOTO[i]["src"]}" width="240" height="300" loading="lazy" alt="{"Portret pictat" if "pictat" in FOTO[i]["autor"] else "Fotografie"}: {e(a["nume"])}{", " + FOTO[i]["an"] if FOTO[i]["an"] else ""}"/>'
             f'<figcaption>{credit(i)}</figcaption></figure>') if i in FOTO else \
-           f'<div class="foto fara"><span class="av av-m t-{a["tabara_22dec"]}" aria-hidden="true">{initiale(i)}</span><span>{"Titularul drepturilor nu a permis reproducerea fotografiei găsite." if i in FARA_ACORD else "Sursa fotografiei găsite nu arată cu certitudine cine este în imagine; ea va fi adăugată numai după confirmare." if i in NECONFIRMATE else "Nu a fost găsită nicio imagine publică însoțită de numele acestei persoane."}</span></div>'
+           f'<div class="foto fara"><span class="av av-m t-{a["tabara_22dec"]}" aria-hidden="true">{initiale(i)}</span><span>{"Titularul drepturilor nu a permis reproducerea fotografiei găsite." if i in FARA_ACORD else "Sursa fotografiei găsite nu arată cu certitudine cine este în imagine; fotografia va fi adăugată numai după confirmare." if i in NECONFIRMATE else "Nu a fost găsită nicio imagine publică însoțită de numele acestei persoane."}</span></div>'
     web = ''.join(f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s["titlu"])}</a>, consultat la {zi(s["consultat"])}</li>' if s['tip'] == 'web'
                   else f'<li>{sursa(s["ref"])}</li>' for s in a['surse'])
     stud = a.get('studii_urss') or 'neconsemnate în sursele consultate'
@@ -857,7 +857,7 @@ fara_foto = (f'Pentru {e(insiruire(_r))} se afișează inițialele, deoarece tit
             (f'Pentru {e(insiruire(_n))} nu a fost găsită nicio imagine publică însoțită de nume.' if _n else '')
 credite = ''.join(f'<li><strong>{e(ACT[i]["nume"])}.</strong> {credit(i)}</li>' for i in ACT if i in FOTO)
 legenda = ''.join(f'<li><span class="pct t-{k}"></span>{e(n)}</li>' for k, n, _ in TABERE)
-descriere = f'Funcțiile, subordonările, afilierile atribuite și conflictele a {len(ACT)} de actori ai Revoluției din decembrie 1989, la patru momente, cu sursa, baza și contraproba fiecărei relații.'
+descriere = f'Funcțiile, subordonările, afilierile atribuite și conflictele a {len(ACT)} de actori ai Revoluției din decembrie 1989, la patru momente, cu sursa și baza fiecărei relații și, unde a fost găsită, cu contraproba.'
 
 html = f'''<!DOCTYPE html>
 <html lang="ro">
@@ -883,11 +883,11 @@ html = f'''<!DOCTYPE html>
     <div class="breadcrumb"><a href="index.html">Atlas Decembrie 1989</a><span>/</span><span>Actorii{' · ciornă nepublicată' if CIORNA else ''}</span></div>
     <h1 class="serif">Actorii și relațiile dintre ei</h1>
     <p class="page-lead">
-      Schema prezintă conducerea și subordonarea instituțiilor statului la patru momente din decembrie 1989. Separat, sunt afișate, la cerere, afilierile pe care martori, procurori sau autori de opinii le-au atribuit celor {len(ACT)} de actori și conflictele consemnate între ei. Cele trei categorii de relații au valori probatorii diferite și sunt prezentate distinct.
+      Schema prezintă conducerea și subordonarea instituțiilor statului la patru momente din decembrie 1989. Separat, sunt afișate, la cerere, afilierile pe care martori, procurori sau autori de opinii le-au atribuit unora dintre cei {len(ACT)} de actori ({len({r['actor_id'] for r in REL if r['tip'] == 'atribuire'})} au cel puțin o atribuire) și conflictele consemnate între actori. Cele trei categorii de relații au valori probatorii diferite și sunt prezentate distinct.
     </p>
     <div class="hip-tldr" style="max-width:none;">
       <span class="hip-tldr-head">Valoarea probatorie a atribuirilor</span>
-      <p>O afiliere atribuită nu este un fapt stabilit. Pentru fiecare sunt indicate autorul afirmației, anul, temeiul și, dacă există, contraproba. Din cele {cate(CT['atribuire'], '', 'atribuiri')} afișate, una singură se sprijină pe un document identificat, anterior datei de 22 decembrie 1989: angajamentul cu Securitatea semnat de Victor Atanasie Stănculescu în 1953. Persoanele inculpate beneficiază de prezumția de nevinovăție.</p>
+      <p>O afiliere atribuită nu este un fapt stabilit. Pentru fiecare sunt indicate autorul afirmației, anul, temeiul și, dacă există, contraproba. Din cele {cate(CT['atribuire'], '', 'atribuiri')} afișate, una singură invocă un document identificat, anterior datei de 22 decembrie 1989: angajamentul de colaborare cu Securitatea din 1953, despre care rechizitoriul din 2019 arată că a fost semnat de Victor Atanasie Stănculescu și că este atașat dosarului, fără să îl reproducă. Persoanele inculpate beneficiază de prezumția de nevinovăție.</p>
     </div>
     <div class="jump-pills">
       <a class="jump-pill" href="#schema">Schema</a>
@@ -926,7 +926,7 @@ html = f'''<!DOCTYPE html>
       </div>
     </div>
     <aside class="panou" id="panou" aria-label="Fișa elementului ales">
-      <div id="panou-gol"><h3 class="serif">Fișa actorului sau a instituției</h3><p>Fișa se deschide prin selectarea unui element al schemei și cuprinde funcția din 1989, biografia, situația judiciară și toate relațiile afișate, fiecare cu sursa, citatul și contraproba ei.</p>{tab_tit}<p class="mic">La Securitate este trecut titularul; după un martor, Gheorghe Logofătu a preluat conducerea unităților după 22 decembrie. La 24 decembrie, Ștefan Gușă era numai titular. Data numirii lui Nicolae Militaru diferă de la o sursă la alta.</p></div>
+      <div id="panou-gol"><h3 class="serif">Fișa actorului sau a instituției</h3><p>Fișa se deschide prin selectarea unui element al schemei și cuprinde funcția din 1989, biografia, situația judiciară și toate relațiile afișate, fiecare cu sursa, citatul și, unde a fost găsită, contraproba.</p>{tab_tit}<p class="mic">La Securitate, Iulian Vlad este trecut ca titular prin deducție: nu este cunoscut un act prin care să fi fost înlocuit până la 31 decembrie; după un martor, Gheorghe Logofătu a preluat conducerea unităților după 22 decembrie. După Comisia senatorială, din 24 decembrie Ștefan Gușă nu și-a mai exercitat de fapt funcția. Data numirii lui Nicolae Militaru diferă de la o sursă la alta.</p></div>
       <div id="panou-fisa" hidden></div>
     </aside>
   </div>
@@ -957,13 +957,13 @@ html = f'''<!DOCTYPE html>
   </div>
   <h3 class="sub-h serif">Limitele schemei</h3>
   <ul class="limite">
-    <li>O legătură atribuită nu este dovedită. Schema arată că cineva a afirmat-o.</li>
+    <li>O legătură atribuită nu este dovedită. Schema arată numai că legătura a fost afirmată de autorul indicat în fișă.</li>
     <li>Lipsa unei legături nu înseamnă că ea nu a existat, ci că sursele folosite nu o afirmă sau că nu îndeplinește regula de afișare.</li>
     <li>Numărul afirmațiilor nu măsoară tăria probei. Mai mulți martori au lucrat în aceleași servicii și au declarat după 23–29 de ani.</li>
     <li>Cele patru momente nu redau schimbările dintre ele, iar unele date diferă de la o sursă la alta; diferențele sunt consemnate în fișe.</li>
     <li>Subordonarea formală nu arată cine a hotărât de fapt și nici dacă un ordin a fost executat.</li>
   </ul>
-  <details class="actor cred"><summary><span class="ac-n"><strong>Creditele fotografiilor</strong></span><span class="ac-r">{cate(len(FOTO), 'fotografie', 'fotografii')}</span></summary><div class="fisa"><p class="mic">Toate fotografiile au fost decupate și redimensionate; fețele nu au fost modificate. {cate(sum('drepturi' not in p for p in FOTO.values()), 'imagine are', 'imagini au')} licență liberă sau se află în domeniul public. Celelalte {sum('drepturi' in p for p in FOTO.values())} nu intră sub licența CC BY 4.0: {cate(sum(p.get('drepturi')==DREPTURI['sursa'] for p in FOTO.values()), 'provine', 'provin')} din surse care permit reproducerea cu menționarea lor, iar {sum(p.get('drepturi')==DREPTURI['rezervate'] for p in FOTO.values())} au drepturi rezervate și se retrag la cererea titularului, la adresa decembrie1989.open@gmail.com. Nimeni nu a fost identificat după chip, ci numai după legendă, titlu sau prezentare verbală{'; unde identificarea este doar probabilă, creditul o spune' if any('probabilă' in p.get('ident', '') for p in FOTO.values()) else ''}. {fara_foto}</p><ul class="mic">{credite}</ul></div></details>
+  <details class="actor cred"><summary><span class="ac-n"><strong>Creditele fotografiilor</strong></span><span class="ac-r">{cate(len(FOTO), 'fotografie', 'fotografii')}</span></summary><div class="fisa"><p class="mic">Toate imaginile au fost decupate și redimensionate; fețele nu au fost modificate. {cate(sum('drepturi' not in p for p in FOTO.values()), 'imagine are', 'imagini au')} licență liberă sau se află în domeniul public. Celelalte {sum('drepturi' in p for p in FOTO.values())} nu intră sub licența CC BY 4.0: {cate(sum(p.get('drepturi')==DREPTURI['sursa'] for p in FOTO.values()), 'provine', 'provin')} din surse care permit reproducerea cu menționarea lor, iar {sum(p.get('drepturi')==DREPTURI['rezervate'] for p in FOTO.values())} au drepturi rezervate și se retrag la cererea titularului, la adresa decembrie1989.open@gmail.com. Nimeni nu a fost identificat după chip, ci numai după textul care însoțește imaginea (legendă, titlu, descrierea, numele ori metadatele fișierului, nume scris pe imagine) sau după prezentarea verbală{'; unde identificarea este doar probabilă, creditul o spune' if any('probabilă' in p.get('ident', '') for p in FOTO.values()) else ''}. {fara_foto}</p><ul class="mic">{credite}</ul></div></details>
 </section>
 </main>
 

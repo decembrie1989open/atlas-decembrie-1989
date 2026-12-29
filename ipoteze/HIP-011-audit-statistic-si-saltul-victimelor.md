@@ -22,21 +22,21 @@ surse_implicate:
 
 ## 1. Ipoteza
 
-Bilanțurile oficiale publicate între `1989` și `2022` conțin erori interne care pot fi verificate prin simplă adunare. Toate converg totuși asupra unui fapt cunoscut: circa `85%` dintre morți sunt de după plecarea lui Nicolae Ceaușescu (`853` din `1.006` în rechizitoriul din `2019`; `857` din `1.010` în cel din `2022`; `942` din `1.104` în *Opiniile separate* și în Raportul Tismăneanu).
+Bilanțurile oficiale publicate între `1989` și `2022` conțin erori interne care pot fi verificate prin simplă adunare. Cele patru bilanțuri care despart decesele dinainte și de după `22 decembrie` plasează totuși circa `85%` dintre morți după plecarea lui Nicolae Ceaușescu (`853` din `1.006` în rechizitoriul din `2019`; `857` din `1.010` în cel din `2022`; `942` din `1.104` în *Opiniile separate* și în Raportul Tismăneanu).
 
 **Cum poate fi infirmată:** prin recalcularea totalurilor la liniile citate sau prin tabelele originale, dacă arată că diferențele provin din transcriere.
 
-Rechizitoriile sunt acte de acuzare. Cauza a fost restituită definitiv la parchet la `20 septembrie 2024` și nu există o hotărâre pe fond.
+Rechizitoriile sunt acte de acuzare. Ambele au fost restituite parchetului: restituirea primului a rămas definitivă la `10 noiembrie 2021`, iar restituirea definitivă a celui de-al doilea a fost dispusă la `20 septembrie 2024`. Nu există o hotărâre pe fond.
 
 ## 2. Verificarea bilanțurilor
 
 | Document | Morți total | Până la 22 dec. | După 22 dec. | Răniți total | Neconcordanță |
 |---|---:|---:|---:|---:|---|
-| Stenograma de la Târgoviște și comunicatul TVR (`25 dec. 1989`) | `64.000` / `>60.000` de victime | — | — | — | Cifre diferite în aceeași zi: `64.000` și `400` de milioane de dolari în sală (`L135`, `L196`); peste `60.000` și peste un miliard în comunicat (`L343–L347`) |
+| Stenograma de la Târgoviște și comunicatul TVR (`25 dec. 1989`) | `64.000` / `>60.000` de victime | — | — | — | Cifre diferite în aceeași zi: `64.000` în sală (`L135`); peste `60.000` în comunicat (`L343`) |
 | Senat, Partea IV (`1994`, `L657`) | `1.104`* | — | `1.104`* | `3.352`* | Total național, prezentat în capitolul despre București și datat „După 22 decembrie 1989”, deși *Opiniile separate* îl împart în `162` și `942` (`L1565`); textul vorbește despre populația civilă, fără a numi orașul: `107 + 997 = 1.104` și `312 + 3.040 = 3.352` |
 | Senat, Opinii separate (`1994`, `L902`, `L913–L932`) | `1.104` | `162` | `942` (`85,3%`) | `3.352` | Răniți în București `127` în loc de `1.275`; repartiția teritorială a suspecților, `1.146 + 727 = 1.873`, nu corespunde totalului de `1.425` |
 | Raportul Tismăneanu (`2006`, `L43124`) | `1.104` | `162` | `942` (`85,3%`) | — | Aceleași cifre ca în *Opiniile separate* |
-| Parchetul militar, scrisoare citată de CEDO (`2008`) | `>1.200` | — | — | `>5.000` | Cu circa `200` de morți și `2.000` de răniți mai mult decât în rechizitoriu (vezi `HIP-013`) |
+| Parchetul militar, scrisoare citată de CEDO (`2008`) | `>1.200` | — | — | `>5.000` | Cu circa `200` de morți și `2.000` de răniți mai mult decât în rechizitoriul din `2019` (vezi `HIP-013`) |
 | Rechizitoriul (`2019`, `L2550–L2555`) | `1.006` | `153` | `853` (`84,8%`) | `2.988` | `890` de răniți până la `22 decembrie`, în loc de `831`: `890` este numărul celor reținuți (`L827–828`). Cu valoarea corectă, `831 + 2.157 = 2.988`. În alte pasaje, același act indică `862` de morți după `22 decembrie` (`L3267`, `L4639`) |
 | Rechizitoriul (`2022`, p. 44, 123, 250) | `1.010` | `153` | `857` (`84,9%`) | `3.213` | Sume calculate aici: `153 + 857` și `831 + 2.382`. Intervalul de după `22 decembrie` este `ora 16:00 – 30 decembrie`; orele `12:06–16:00` nu aparțin niciunui total |
 
@@ -47,9 +47,9 @@ Rechizitoriile sunt acte de acuzare. Cauza a fost restituită definitiv la parch
 1. **Târgoviște.** Cifrele de victime depășesc de peste `50` de ori bilanțurile ulterioare. Dispozitivul publicat al sentinței cuprinde mențiunea „Cu drept de recurs” (`L362`), deși execuția a urmat imediat. Decretul de instituire a tribunalului poartă data de `24 decembrie`, iar funcția de președinte al CFSN a fost dobândită oficial la `26 decembrie`. *Opiniile separate* deduc de aici că actul a fost antedatat (`L986–L988`).
 2. **București.** Bilanțul Capitalei după `22 decembrie` este de `495` de morți în *Opiniile separate* și de `480` în rechizitoriu, cu Ilfov (`409 + 71`), nu de `1.104`.
 3. **Opiniile separate.** Totalul coloanei (`495 + 1.275 = 1.770`) și totalul rândului (`604 + 503 + 1.275 + 970 = 3.352`) arată că lipsește ultima cifră din `1.275`. Este, probabil, o greșeală de tipar.
-4. **Suspecții.** Totalul de `1.425` se verifică pe statut (`820 + 580 + 25`) și pe apartenență, dacă se includ cei `20` de militari MApN (`253 + 547 + 20 + 605`; `OFF-2022`, p. 248). *Opiniile separate* omit această categorie și îi atribuie armatei pe cei `253` din Ministerul de Interne (`L902`); structura identică a unei enumerări din sinteza Parchetului (`SINT-1992`, p. 25) face mai probabilă o eroare de transcriere.
-5. **Rechizitoriul din `2019`.** Pentru perioada de după `22 decembrie` apar patru perechi de cifre: `853` de morți și `2.157` de răniți în cazul lui Ion Iliescu; `862` și `2.150` în partea de sinteză (`L4639`; `862` și la `L3267`); `853` și `2.150` într-un alt caz (`L3606`); `814` și `2.135` în cazul generalului Iosif Rus (`L3877`). Textul nu explică diferențele; tabelul pe județe confirmă valorile `853` și `2.157`. În `2022`, celor trei inculpați li se atribuie aceleași consecințe: `857` de decese, `2.382` de răniri, `585` de privări de libertate și `409` cazuri de suferințe mari (p. 322–323).
-6. **De la `2019` la `2022`.** Creșterea cu `4` morți și `225` de răniți nu este semnalată și nu este explicată. Tabelele nominale se află în volumele V–VIII ale rechizitoriului (p. 339), care nu sunt publice.
+4. **Suspecții.** Totalul de `1.425` se verifică pe statut, adică militari, civili și cetățeni străini (`820 + 580 + 25`) și pe apartenență, dacă se includ cei `20` de militari MApN (`253 + 547 + 20 + 605`; `OFF-2022`, p. 248). *Opiniile separate* omit această categorie și îi atribuie armatei pe cei `253` din Ministerul de Interne (`L902`); structura identică a unei enumerări din sinteza Parchetului (`SINT-1992`, p. 25) face mai probabilă o eroare de transcriere.
+5. **Rechizitoriul din `2019`.** Pentru perioada de după `22 decembrie` apar patru perechi de cifre: `853` de morți și `2.157` de răniți în bilanțul național (`L2552–L2555`) și în cazurile lui Ion Iliescu și Gelu Voican Voiculescu (`L4794–L4795`, `L4812`); `862` și `2.150` în partea de sinteză (`L4639`; `862` și la `L3267`); `853` și `2.150` într-un alt caz (`L3606`); `814` și `2.135` în cazul generalului Iosif Rus (`L3877`). Textul nu explică diferențele; tabelul pe județe confirmă valorile `853` și `2.157`. În `2022`, celor trei inculpați li se atribuie aceleași consecințe: `857` de decese, `2.382` de răniri, `585` de privări de libertate și `409` cazuri de suferințe mari (p. 322–323).
+6. **De la `2019` la `2022`.** Creșterea cu `4` morți și `225` de răniți nu este semnalată și nu este explicată. Prelungirea intervalului de la `27` la `30 decembrie` nu o explică în mod sigur, deoarece actul din `2019` folosește cifra de `853` și pentru intervalul `22–30 decembrie` (`L3606`). Tabelele nominale se află în volumele V–VIII ale rechizitoriului (p. 339), care nu sunt publice.
 
 ### Alte neconcordanțe din documente
 
@@ -60,7 +60,7 @@ Rechizitoriile sunt acte de acuzare. Cauza a fost restituită definitiv la parch
 
 ## 2a. Câte totaluri sunt corecte (v4.3)
 
-Un program a căutat în Raportul Senatului, în *Opiniile separate*, în extrasul public al rechizitoriului din `2019` și în rechizitoriul din `2022` totalurile scrise lângă componentele lor. Dintre cele `28` cu toate componentele enumerate, `8` sunt greșite. Trei nu erau cunoscute: `43` de morți la București în noaptea de `21` spre `22 decembrie`, cu `33` în enumerare (Partea IV, `L511`); `55` de răniți la Cluj-Napoca, cu `54` pe zone (Partea V, `L396–397`); `978` de persoane reținute în Banat, cu `968` după locul reținerii (*Opiniile separate*, `L763`). Programul vede numai două dintre cele cinci neconcordanțe din capitolul 15; celelalte cer compararea documentelor. Regula: `date/protocol_controale_statistice.md`; încadrarea fiecărui total: `date/totaluri_citite.csv`.
+Un program a căutat în Raportul Senatului, în *Opiniile separate*, în extrasul public al rechizitoriului din `2019` și în rechizitoriul din `2022` totalurile scrise lângă componentele lor. Dintre cele `28` cu toate componentele enumerate, `8` nu corespund sumei componentelor. Trei au fost identificate numai de program: `43` de morți la București în noaptea de `21` spre `22 decembrie`, cu `33` în enumerare (Partea IV, `L511`); `55` de răniți la Cluj-Napoca, cu `54` pe zone (Partea V, `L396–397`); `978` de persoane reținute în Banat, cu `968` după locul reținerii (*Opiniile separate*, `L763`). Programul a semnalat numai două dintre cele cinci neconcordanțe din capitolul 15; celelalte cer compararea documentelor. Regula: `date/protocol_controale_statistice.md`; încadrarea fiecărui total: `date/totaluri_citite.csv`.
 
 ## 3. Citate din surse
 
@@ -102,7 +102,7 @@ Un program a căutat în Raportul Senatului, în *Opiniile separate*, în extras
 
 ## 4. Distribuția pe județe
 
-Tabelul pe județe din rechizitoriu (`L2557–L2570`) însumează exact `853` de morți și `2.157` de răniți. București și Ilfov au `480` de morți (`56,3%`), Sibiu `86`, Brașov `68`, Brăila `35`, Buzău `26` și Dolj `22`. Împreună fac `717` (`84,1%`). În `25` dintre cele `40` de județe din provincie au murit cel mult trei persoane, iar în `16` niciuna, dacă cei `2` morți raportați împreună pentru Harghita și Covasna sunt atribuiți câte unul fiecărui județ.
+Tabelul pe județe din rechizitoriu (`L2557–L2570`) însumează exact `853` de morți și `2.157` de răniți. București și Ilfov au `480` de morți (`56,3%`), Sibiu `86`, Brașov `68`, Brăila `35`, Buzău `26` și Dolj `22`. Împreună, ele însumează `717` morți (`84,1%`). În `25` dintre cele `40` de județe din provincie au murit cel mult trei persoane, iar în `16` niciuna, dacă cei `2` morți raportați împreună pentru Harghita și Covasna sunt atribuiți câte unul fiecărui județ.
 
 La `25 decembrie`, *Monitorul Oficial* nr. `2` publică încetarea focului, predarea armelor până la ora `17:00` și trecerea unităților MI sub comanda MApN. Măsurile coincid în timp cu anunțul execuției. Datele nu permit separarea efectelor lor asupra scăderii violenței.
 
@@ -110,7 +110,7 @@ La `25 decembrie`, *Monitorul Oficial* nr. `2` publică încetarea focului, pred
 
 - Diferența dintre `1.104` și `1.006` sau `1.010` morți poate veni din intervale diferite, din includerea unor decese ulterioare sau din criterii diferite. Documentele consultate nu o explică.
 - Unele erori pot fi simple greșeli de transcriere sau de tipar. Ele arată că cifrele nu trebuie preluate fără verificare, nu că au fost modificate intenționat.
-- Raportul Senatului și rechizitoriul sunt texte înrudite (`HIP-027`), iar Raportul Tismăneanu dă aceleași cifre ca *Opiniile separate*. Repetarea unei cifre nu este o confirmare independentă.
+- Raportul Senatului și rechizitoriile au pasaje comune (`HIP-027`), iar Raportul Tismăneanu dă aceleași cifre ca *Opiniile separate*. Repetarea unei cifre nu este o confirmare independentă.
 
 ## 6. Raportarea la literatură
 

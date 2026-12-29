@@ -14,11 +14,11 @@
 
 Notele zilnice ale `UM 0617` arată că o parte a conducerii primea date false despre structura producției de energie. Era majorată producția pe cărbune și era ascuns consumul rezervelor hidroenergetice; totalul raportat era mai mic decât cel real.
 
-1. **Cifrele raportate.** Pentru `4 decembrie`, nota consemnează o producție pe cărbune de `2.830 MW`, față de `3.610 MW` raportați și `4.250 MW` programați. Alți `550 MW`, obținuți în medie în patru hidrocentrale, nu erau raportați. Tabelele anexate (`Vol. 9`, p. 69–73) dau, pentru ora `06:30` (la `8 decembrie`, `06:00`), un total raportat inferior celui real în fiecare dintre zilele de `4–8 decembrie`. Potrivit notei, ministerul a recurs și la modificarea cifrelor afișate pe terminalele video din unele cabinete ale Guvernului.
-2. **Rezervele.** Estimarea pentru lacurile de acumulare scade în note de la circa `70` la `50` de zile. La `12 decembrie`, termocentrala Brazi mai avea păcură pentru circa `35` de ore. Cele circa `135.000` de tone de păcură din rezerva de stat și din custodie fuseseră consumate anterior, între iulie și noiembrie (`Vol. 9, L5080–5093`).
-3. **Efectele.** O notă din `13 decembrie` consemnează întreruperi la `651` de întreprinderi. La București, restanțele de carne tăiată ajung la `4.871 t` la `19 decembrie`.
+1. **Cifrele raportate.** Pentru `4 decembrie`, nota consemnează, ca valori medii, o producție pe cărbune de `2.830 MW`, față de `3.610 MW` raportați și `4.250 MW` programați. Alți `550 MW`, obținuți în medie în patru hidrocentrale, nu erau raportați. Tabelele anexate (`Vol. 9`, p. 69–73) dau, pentru ora `06:30` (la `8 decembrie`, `06:00`), un total raportat inferior celui real în fiecare dintre zilele de `4–8 decembrie`. Potrivit notei, ministerul a recurs și la modificarea cifrelor afișate pe terminalele video din unele cabinete ale Guvernului.
+2. **Rezervele.** Durata estimată până la epuizarea rezervelor din lacurile de acumulare scade în note de la circa `70` la `50` de zile. La `12 decembrie`, termocentrala Brazi mai avea păcură pentru circa `35` de ore. Circa `135.000` de tone de păcură fuseseră consumate anterior, între iulie și noiembrie, din rezervoarele în care erau depozitate rezerva de stat și custodia (`Vol. 9, L5080–5093`).
+3. **Efectele.** O notă din `13 decembrie` consemnează întreruperi la `651` de întreprinderi. La București, restanțele de carne tăiată depășesc `4.871 t` la `19 decembrie`.
 
-**Limita principală.** Afirmația despre terminale provine dintr-o singură notă a unei instituții cu interese proprii. Nu avem note comparabile din anii anteriori și nu știm dacă practica era nouă.
+**Limita principală.** Afirmația despre terminale provine dintr-o singură notă, redactată de o instituție care controla ministerul acuzat. Nu avem note comparabile din anii anteriori și nu știm dacă practica era nouă.
 
 **Cum poate fi infirmată:** prin documente ale ministerului care contrazic cifrele.
 
@@ -98,7 +98,7 @@ Restanțele sunt cumulate de la începutul lunii, deci cresc în fiecare zi în 
 
 - **Data notei.** Nota poartă data olografă de `6 decembrie` (`Vol. 9`, p. 68), deși textul și tabelele descriu și zilele de `7` și `8 decembrie`. Fie data este greșită, fie documentul a fost completat ulterior.
 - **Explicație alternativă.** Situația poate reflecta o stare obișnuită a iernilor din anii 1980, descrisă și de Raportul Tismăneanu. Fără notele din anii anteriori, nu putem arăta că decembrie 1989 a fost diferit.
-- **Legătura cu revoluția.** Notele nu explică declanșarea protestelor de la Timișoara și nu spun nimic despre violența de după `22 decembrie`.
+- **Legătura cu revoluția.** Notele nu explică declanșarea protestelor de la Timișoara și nu se referă la violența de după `22 decembrie`.
 - **Interesul autorilor.** Notele aparțin Securității economice, care controla activitatea ministerelor. Ele trebuie confruntate cu documentele Ministerului Energiei Electrice.
 
 ---

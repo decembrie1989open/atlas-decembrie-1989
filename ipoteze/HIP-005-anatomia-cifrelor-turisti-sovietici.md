@@ -22,14 +22,14 @@ surse_implicate:
 
 ## 1. Ipoteza
 
-Trebuie separate două afirmații care apar adesea împreună:
+Trebuie separate două afirmații:
 
-1. **Creșterea intrărilor de cetățeni sovietici este documentată.** Raportul Senatului consemnează pentru luna decembrie o creștere de la `30.879` în `1988` la `67.530` în `1989`, de circa `2,2` ori. În același timp, totalul intrărilor de străini scade de la `300.879` la `231.967` (`Partea I, L288`). Mai multe rapoarte SRI menționează și ele turiști sovietici.
+1. **Creșterea intrărilor de cetățeni sovietici este documentată.** Raportul Senatului consemnează pentru luna decembrie o creștere de la `30.879` în `1988` la `67.530` în `1989`, de circa `2,2` ori. În același timp, totalul intrărilor de străini scade de la `300.879` la `231.967` (`Partea I, L288`). Cel puțin șase rapoarte județene ale SRI, prezentate în secțiunea 3, menționează și ele turiști sovietici.
 2. **Cifrele de „combatanți” și „agenți” nu au o sursă primară indicată.** Partea a III-a vorbește despre `10.000–20.000` de „posibili combatanţi” (`L37`), iar *Opiniile separate* despre circa `40.000` de „agenţi” (`L1391`).
 
 **Rectificare față de v3.1.** Versiunea anterioară prezenta subiectul ca pe o creștere artificială de la `0` la `40.000` și susținea că sintezele județene ale SRI nu îi menționează pe turiștii sovietici. Ambele afirmații sunt retrase. Raportul județean de la Brașov, invocat atunci ca exemplu de absență, îi menționează explicit la pagina următoare.
 
-**Cum poate fi infirmată:** prin registre de frontieră care arată intrarea și rămânerea în țară a unor grupuri de ordinul zecilor de mii, ori prin documente care atestă misiuni ale acestora. Registrele ar putea, la fel de bine, să corecteze cifrele de intrare din Raportul Senatului.
+**Cum poate fi infirmată:** prin registre de frontieră care arată intrarea și rămânerea în țară a unor grupuri de ordinul zecilor de mii, ori prin documente care atestă misiuni ale acestora. Registrele ar putea, de asemenea, să corecteze cifrele de intrare din Raportul Senatului.
 
 ## 2. Citate din surse
 
@@ -54,30 +54,30 @@ Trebuie separate două afirmații care apar adesea împreună:
 | `SRI Vol. 12`, `L2650` (Dâmbovița) | Intensificarea traficului de autoturisme sovietice |
 | `SRI Vol. 13`, `L536–L542` (Olt) | Număr mare de turiști sovietici în tranzit; puncte de filtru la Slatina pentru numărarea mașinilor care mergeau spre Craiova și Timișoara |
 | `SRI Vol. 13`, `L119–L121` (Hunedoara) | Cetățeni din URSS în tranzit, în număr mai mare decât de obicei |
-| `OFF-1994` Partea I, `L296` (Brăila) | O documentare de presă a MApN din `1992` relatează o coloană de peste `70` de camioane militare pe șoseaua Reni–Giurgiulești, începând din `18 decembrie` |
+| `OFF-1994` Partea I, `L296` (Brăila) | O informare a MApN din `10 februarie 1992`, întocmită după o documentare de presă la Brăila, semnalează o coloană de peste `70` de camioane militare pe șoseaua Reni–Giurgiulești, dincolo de frontieră, începând din `18 decembrie` |
 | `OFF-1994` Partea I, `L292` (Brăila); Partea VII, `L504` (Brașov) | Echipaje de `2–3` bărbați în autoturisme; la Brașov, evitarea cazării |
 | `PRM-1989-cpex-17dec` | În ședința CPEx din `17 decembrie` nu se vorbește despre turiști sovietici. Se vorbește despre cercuri străine de spionaj, „începînd cu Budapesta” (`L12`). Raportul Senatului (Partea I, `L322`) citează însă din aceeași stenogramă un pasaj absent din textul folosit aici: oprirea turismului, inclusiv din țările socialiste vecine, ai căror turiști „sunt trimişi ca agenţi” |
 
-În teleconferința din `17 decembrie`, Nicolae Ceaușescu a anunțat suspendarea primirii turiștilor străini, fără să îi numească separat pe cei sovietici.
+În teleconferința din `17 decembrie`, Nicolae Ceaușescu a anunțat suspendarea primirii turiștilor străini, fără să îi numească separat pe cei sovietici (`PRM-1989-teleconferinta-17dec, L75`).
 
 La Argeș, copiile materialelor trimise de Securitatea județeană la București au fost arse la `22 decembrie` (`SRI Vol. 12`, `L236–L240`). Absența unei mențiuni într-un raport județean nu dovedește deci absența fenomenului.
 
 ## 4. Sursele și limitele lor
 
-- **Cifra de `67.530` privește întreaga lună și provine din Raportul Senatului**, care trimite la anexele sale. Registrele de frontieră nu fac parte din corpus. Nu știm câți dintre acești călători au rămas în țară și cum se împart intrările înainte și după `17` sau `22 decembrie`.
+- **Cifra de `67.530` privește întreaga lună și provine din Raportul Senatului**, care trimite la anexele sale. Registrele de frontieră nu fac parte din corpus. Din corpus nu rezultă câți dintre acești călători au rămas în țară și cum se împart intrările înainte și după `17 decembrie`; pentru `22–30 decembrie`, extrasul citat la sfârșitul fișei indică `12.589` de intrări.
 - **Declarația de la `L287` este mai largă decât fragmentul citat de obicei.** Ea descrie grupuri de `20–30` de mașini, dar vorbește despre ruși și maghiari „de ordinul sutelor şi miilor”.
 - **Rapoartele SRI sunt redactate în `1991–1992`** de o instituție care continua, în parte, fosta Securitate. Termeni precum „suspect” exprimă aprecierea autorilor.
 - **Raportul Senatului preia note SRI**, așa cum arată `HIP-027`. Repetarea unei cifre în ambele nu este o confirmare independentă.
 
 ## 5. Explicații alternative
 
-Staționarea în afara hotelurilor, invocată ca indiciu al unei misiuni, este semnalată în Timiș, Caraș-Severin, Brăila și Brașov (`Partea I, L287, L289, L292`; `Partea VII, L504`) și de un martor din `UM 0110` (`OFF-2022`, p. 305). În Caraș-Severin, afluxul de străini a crescut din a doua parte a lunii noiembrie și a atins maximul între `15` și `20 decembrie` (`Partea I, L289`). Numai pentru ultimele zile ea admite și o explicație administrativă, suspendarea primirii turiștilor străini anunțată la `17 decembrie`.
+Staționarea în afara hotelurilor, invocată ca indiciu al unei misiuni, este semnalată în Timiș, Caraș-Severin, Brăila și Brașov (`Partea I, L287, L289, L292`; `Partea VII, L504`) și de un fost adjunct al `UM 0110`, unitatea de contraspionaj pentru țările socialiste (`OFF-2022`, p. 305). În Caraș-Severin, afluxul de străini a crescut din a doua parte a lunii noiembrie și a atins maximul între `15` și `20 decembrie` (`Partea I, L289`). Numai pentru ultimele zile, staționarea în afara hotelurilor admite și o explicație administrativă: suspendarea primirii turiștilor străini, anunțată la `17 decembrie`.
 
-Un fost adjunct al `UM 0110` descrie grupuri de automobile Lada îndreptate spre Iugoslavia, ocupate în majoritate de bărbați sub 50 de ani, cu „ţinută atletică” și vorbitori, în general, de limba română. El declară că supravegherea lor nu a relevat „nimic compromiţător” și că nu a fost înregistrată nicio activitate ostilă. Plecarea celor mai mulți i s-a părut totuși „finalul unei misiuni îndeplinite”, iar serviciul i-a considerat atunci o posibilă avangardă a altor forțe, care nu au mai fost identificate (`OFF-2022`, p. 305). Este interpretarea unui martor, nu o constatare.
+Fostul adjunct al `UM 0110` descrie grupuri de automobile Lada îndreptate spre Iugoslavia, ocupate în majoritate de bărbați sub 50 de ani, cu „ţinută atletică” și vorbitori, în general, de limba română. El declară că supravegherea lor nu a relevat „nimic compromiţător” și că nu a fost înregistrată nicio activitate ostilă. Plecarea celor mai mulți i s-a părut totuși „finalul unei misiuni îndeplinite”, iar serviciul i-a considerat atunci o posibilă avangardă a altor forțe, care nu au mai fost identificate (`OFF-2022`, p. 305). Este interpretarea unui martor, nu o constatare.
 
-Creșterea poate reflecta tranzitul comercial și turistic spre Iugoslavia, o activitate sporită de informații sau ambele. Datele nu le pot separa. Creșterea intrărilor nu dovedește o operațiune, iar lipsa unei surse pentru cifra de `40.000` nu dovedește că nu au existat activități de informații.
+Creșterea poate reflecta călătorii de tranzit spre Iugoslavia, o activitate sporită de informații sau ambele. Datele nu le pot separa. Creșterea intrărilor nu dovedește o operațiune, iar lipsa unei surse pentru cifra de `40.000` nu dovedește că nu au existat activități de informații.
 
-În cele șapte județe de la frontiera cu URSS au murit `3` persoane după `22 decembrie`. Rezultatul nu este semnificativ după corecția pentru teste multiple (`p = 0,0856`) și se confundă cu lipsa garnizoanelor majore.
+În cele șapte județe de la frontiera cu URSS au murit `3` persoane după `22 decembrie`. Diferența față de celelalte județe nu este semnificativă după corecția pentru teste multiple (`p = 0,0856`); deoarece șase dintre cele șapte județe nu au garnizoane majore, cei doi factori nu pot fi separați.
 
 ## 6. Raportarea la literatură
 

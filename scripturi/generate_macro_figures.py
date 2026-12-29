@@ -329,7 +329,7 @@ def make_fig1():
     sea_x, sea_y = proj(29.25, 44.22)
     txt(d, sea_x, sea_y - 14, "Marea", FSI(24), OXFORD_MID, anchor="mm")
     txt(d, sea_x, sea_y + 16, "Neagră", FSI(24), OXFORD_MID, anchor="mm")
-    txt(d, *proj(28.55, 47.05), "U.R.S.S.", FB(24), PETROL, anchor="mm")
+    txt(d, *proj(28.55, 47.05), "URSS", FB(24), PETROL, anchor="mm")
 
     features = sorted(geo["features"], key=lambda f: 1 if f["properties"]["shapeName"] == "BUCURESTI" else 0)
     centroids, ussr_rings = {}, []
@@ -394,7 +394,7 @@ def make_fig1():
         lx += 43 + text_wh(d, lbl, FR(24))[0] + 28
     rect(d, M + 1, ly + 25, M + 34, ly + 49, outline=PETROL, width=2.6)
     txt(d, M + 46, ly + 38, "județ la frontiera cu URSS", FR(24), INK2, anchor="lm")
-    txt(d, M + 420, ly + 38, "* arme distribuite civililor (4 județe din provincie)", FR(24), INK2, anchor="lm")
+    txt(d, M + 420, ly + 38, "* arme distribuite civililor, potrivit surselor (4 județe din provincie)", FR(24), INK2, anchor="lm")
 
     # Panoul din dreapta: cadre de Securitate și morți, pe județe
     vx = 1186
@@ -469,7 +469,7 @@ def make_fig2():
     txt(d, ax0 + 20, y0 + 94, "Focuri cu autori neidentificați", FI(24), INK2)
     y = y0 + 142
     for head, body in [
-        ("Turda, 22/23 dec.", "Militari loviți în cap, din afara unității (VII, L846–853); versiune contestată de parchetele militare."),
+        ("Turda, 22/23 dec.", "Militari împușcați în cap, din exteriorul unității (VII, L846–853); versiune contestată de parchetele militare."),
         ("Reșița", "Foc dintr-un autoturism ARO aflat în fruntea unei coloane de ambulanțe; un militar ucis (VII, L815)."),
         ("Arad", "Foc dintr-o Dacia fără număr de circulație; un subofițer de miliție ucis (VII, L129)."),
     ]:
@@ -487,9 +487,9 @@ def make_fig2():
     y = y0 + 142
     for head, body in [
         ("Legături neorganizate sau întrerupte",
-         "Brașov: frecvența și parolele radio nu fuseseră stabilite. Rețele ale Securității sunt întrerupte din 22 dec., legăturile guvernamentale cu județele, din 23 dec. (VII, L134)."),
+         "Brașov: frecvența și parolele radio nu fuseseră stabilite. Rețele ale Securității, întrerupte din 22 dec. potrivit unor surse care nu concordă; legăturile guvernamentale cu județele, din 23 dec. (VII, L134)."),
         ("Alarme neverificate",
-         "Ținte radar în majoritate simulate, de origine nestabilită. Alarme transmise prin stația de amplificare (Brăila) sau prin telefon (Coșereni)."),
+         "Ținte radar în majoritate simulate, după rechizitorii și Raportul Senatului; origine nestabilită. Alarme transmise prin stația de amplificare (Brăila) sau prin telefon (Coșereni)."),
         ("Deplasări neanunțate",
          "Eforie Sud: subunitate trimisă la un obiectiv deja păzit; un ofițer ucis (VII, L678–679). Sediul MApN: trei formațiuni chemate în ajutor, supuse focului apărătorilor."),
         ("Controlul rețelelor",
@@ -699,13 +699,13 @@ def make_fig4():
     DA, NU, PA, NC = "Da", "Nu", "Parțial", "Neconsemnat"
     rows = [
         ("PAIR", "Perechea A · la 20 km distanță"),
-        ("Brăila", "95", 35, False, (NU, "trei comandamente"), (NU, "arme pe buletin"), (NU, "trimiși la domiciliu"), (NU, "deplasări neanunțate")),
+        ("Brăila", "95", 35, False, (NU, "trei comandamente"), (NU, "arme, pe baza buletinului"), (NU, "parțial din 24 dec., după SRI"), (NU, "deplasări neanunțate")),
         ("Galați", "147", 2, True, (PA, "conflict cu consiliul local"), (NC, ""), (DA, "prezenți zilnic"), (PA, "informații verificate")),
         ("PAIR", "Perechea B · ambele cu garnizoane majore"),
         ("Brașov", "194", 68, False, (PA, "numai formal"), (NU, "595 înarmați de o unitate"), (PA, "circa 40 de absenți"), (NU, "fără frecvențe și parole")),
-        ("Prahova", "190", 0, True, (PA, "un singur canal de ordine"), (NC, "civili înarmați semnalați"), (DA, "prezenți la ora 8:00"), (PA, "contact direct, în parte")),
+        ("Prahova", "190", 0, True, (PA, "ordine printr-un singur canal"), (NC, "civili înarmați semnalați"), (DA, "prezenți la 23 dec., ora 8:00"), (PA, "contact direct, în parte")),
         ("PAIR", "Perechea C · la 30 km distanță, în același județ"),
-        ("Turda", "(jud. Cluj)", 13, False, (PA, "pichete și pază comune"), (NU, "arme pe buletin"), (PA, "12 ofițeri, sub protecție"), (PA, "nu, după parchetele militare")),
+        ("Turda", "(jud. Cluj)", 13, False, (PA, "pichete și pază comune"), (NU, "arme, pe baza buletinului"), (PA, "12 ofițeri, sub protecție"), (PA, "nu, după parchetele militare")),
         ("Cluj-Napoca", "236", 0, True, (DA, "Armata a 4-a"), (PA, "strânse din 24 dec."), (PA, "da din 23 dec."), (PA, "telefon, patrule")),
         ("PAIR", "Termen de control"),
         ("Sibiu", "143", 86, False, (NU, "fără coordonare"), (PA, "arme la întreprinderi"), (NU, "ieșiți din sedii"), (NU, "dispozitiv neavertizat")),
@@ -753,16 +753,16 @@ def make_fig5():
     stages = [
         ("1", "Corpusul", OXFORD, "43 de surse", [
             "1.400.902 cuvinte, 77,9% în afara Fondului SRI",
-            "33 de texte incluse și 10 surse externe",
+            "33 de texte incluse în repository și 10 surse externe, indicate prin link",
             "patru straturi după data redactării, T0–T3",
         ], "Realizare: autorul și programul OCR"),
         ("2", "Ipotezele", VIOLET, "10 ipoteze", [
-            "formulate după explorarea acelorași date",
+            "formulate după explorarea datelor pe care sunt testate",
             "fiecare cu verdict și cu probele care ar infirma-o",
-            "autorul formulează întrebările și decide ipotezele reținute",
+            "autorul formulează întrebările și hotărăște ce ipoteze sunt reținute",
         ], "Realizare: autorul și modelele de limbaj"),
         ("3", "Citatele", FOREST, "644 de texte între ghilimele", [
-            "488 de citate din surse, căutate la locul indicat; 156 declarate separat",
+            "488 de citate din surse, regăsite la locul indicat; 156 declarate separat",
             "194 de ancore în fișele ipotezelor",
             "se verifică existența citatului, nu interpretarea",
         ], "Realizare: programul"),
@@ -869,7 +869,7 @@ def make_fig6():
     bw_all = lx1 - lx0
     for lbl, part, whole, val in [
         ("7 din cele 40 de județe din provincie", 7, 40, None),
-        ("3 din cei 373 de morți ai provinciei", 3, 373, None),
+        ("3 din cei 373 de morți din provincie, după 22 dec.", 3, 373, None),
     ]:
         txt(d, lx0, y + 12, lbl, FB(23), INK, anchor="lm")
         rect(d, lx0, y + 34, lx1, y + 66, fill=STONE_DEEP)
@@ -887,7 +887,7 @@ def make_fig6():
         ("22 dec., 18:40", "Moscova", OXFORD, "La frontieră „nu se concentrează nici un fel de trupe”; „sprijin în orice domeniu” (cronologia MApN)."),
         ("23 dec., 10:30", "București", BURG, "Televiziunea: „s-a luat legătura cu Ambasada Sovietică, care ne-a promis ajutor militar imediat”."),
         ("23 dec., prânz", "București", BURG, "Întrebare către gen. Moiseev; răspuns: „numai între cele două guverne” (cronologia MApN; martor, 2017)."),
-        ("24 dec.", "Moscova", OXFORD, "Aboimov: intervenția nu este avută în vedere nici teoretic. Gorbaciov: Frontul consideră necesar „un ajutor din afara ţării”."),
+        ("24 dec.", "Moscova", OXFORD, "Aboimov: intervenția nu este avută în vedere nici teoretic. Gorbaciov: Frontul consideră necesar, pentru completarea stocului de muniții, „un ajutor din afara ţării”."),
     ]
     step = 67
     line(d, sxp, y + 14, sxp, y + 14 + 4 * step, color=RULE_STRONG, width=2.4)
@@ -920,8 +920,8 @@ def make_fig7():
     bx, bmax = lx0 + 392, 310
     y = 74
     for lbl, val, vtxt, col in [
-        ("Târgoviște, în sală", 64000, "64.000", BURG),
-        ("Târgoviște, la TVR", 60000, ">60.000", BURG),
+        ("Târgoviște, 25 dec. 1989, în sală", 64000, "64.000", BURG),
+        ("Târgoviște, 25 dec. 1989, la TVR", 60000, ">60.000", BURG),
         ("Scrisoarea Parchetului, 2008", 1200, ">1.200", OCHRE),
         ("Opinii separate, 1994", 1104, "1.104", OXFORD),
         ("Rechizitoriul din 2019", 1006, "1.006", FOREST),
@@ -939,7 +939,7 @@ def make_fig7():
     y = 74
     for src, formula, note in [
         ("Opinii separate, L927", "495 + 1.275 = 1.770", "Răniții din București sunt trecuți 127, nu 1.275."),
-        ("Senat, Partea IV, L781", "51, nu 49", "Morții de la Otopeni: enumerarea depășește totalul declarat."),
+        ("Senat, Partea IV, L781", "49 declarați, 51 enumerați", "Morții de la Otopeni: enumerarea depășește totalul declarat."),
         ("Senat, Partea IV, L657", "107 + 997 = 1.104", "Total național, datat „După 22 decembrie 1989” în capitolul despre București."),
         ("Rechizitoriul din 2019, L2553", "831 + 2.157 = 2.988", "În text, 890 (numărul celor reținuți) în loc de 831 de răniți."),
         ("Rechizitoriul din 2019, L2552, L4639", "853 și 862", "Morți după 22 decembrie: două totaluri; suma pe județe este 853."),
@@ -968,7 +968,7 @@ def make_fig7():
 
     data = [
         ("Cluj-Napoca", [1992.79], 1997.73, "infirmată în 1997"),
-        ("Brașov", [1994.99], 1999.66, "infirmată în 1999, incompletă"),
+        ("Brașov", [1994.99], 1999.66, "infirmată în 1999, ca incompletă"),
         ("București", [1995.72], 2004.93, "redeschis în 2004, 2011 și 2016"),
         ("Timișoara", [1996.24], 1997.82, "infirmată în 1997"),
         ("Târgu Secuiesc", None, None, "niciun document, 1992–1997"),
@@ -1126,9 +1126,9 @@ def make_fig9():
     txt(d, M, hy + 18, "3. Șase incidente între unități proprii: cel puțin 74 din cei 480 de morți (15,4%). Termen de comparație: Boteni", FSB(26), INK)
     ev = [
         ("22 dec., 23:30", "Sediul MApN", "7", "subunitate a Regimentului de Gardă", BURG),
-        ("22 dec., 23:45", "Sediul MApN", "4", "parașutiști din Buzău", BURG),
-        ("23 dec., 01:00", "Sediul MApN", "5", "studenți ai Academiei Tehnice Militare", BURG),
-        ("23 dec., 04:00", "Televiziune", "3", "companie neanunțată, UM 02658", BURG),
+        ("22 dec., circa 23:45", "Sediul MApN", "4", "parașutiști din Buzău", BURG),
+        ("23 dec., circa 01:00", "Sediul MApN", "5", "studenți ai Academiei Tehnice Militare", BURG),
+        ("23 dec., circa 04:00", "Televiziune", "3", "companie neanunțată, UM 02658", BURG),
         ("23 dec., 06:30", "Otopeni", "48", "trupe de Securitate; recunoaștere necomunicată", BURG),
         ("23/24 dec.", "Sediul MApN", "7", "echipaje USLA", BURG),
         ("23 dec., seara", "Boteni", "0", "trupe primite de comandantul bazei", FOREST),

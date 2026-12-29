@@ -34,7 +34,7 @@ CUPRINS={
  'pilon2.html':('p2','Aplicația · Capitolele 12–15','Textul comun, mențiunile nominale, termenul „terorist” și bilanțurile.',[(12,'hip-027',None),(13,'hip-022',None),(14,'hip-003',None),(15,'hip-011',None)]),
  'pilon3.html':('p3','Aplicația · Capitolele 16–18','Intervenția sovietică, primele focuri și muniția.',[(16,'hip-012',None),(17,'hip-028',None),(18,'hip-029',None)]),
  'concluzii.html':('','Capitolele 1, 7 și 20','Întrebarea de cercetare, explicațiile concurente din literatură și rezultatele verificate.',[(1,'intrebarea',None),(7,'literatura',None),(20,'concluzii',None)]),
- 'actori.html':('ox','Actorii','Funcțiile, afilierile atribuite și conflictele, la patru momente din decembrie 1989.',[('–','','Arborele interactiv și biografiile')]),
+ 'actori.html':('ox','Actorii','Funcțiile, la patru momente din decembrie 1989, afilierile atribuite și conflictele consemnate.',[('–','','Schema interactivă și biografiile')]),
  'anexe.html':('ox','Anexele A–F','Regulile și testele, dosarul documentar, sursele și corecturile.',[('A, E','anexele-a-e','Regulile și testele; dosarul documentar'),('B','anexa-b','Abrevieri și notații'),('C','anexa-c','Lista celor 43 de surse'),('D','anexa-d','Erată'),('F','ipoteze-de-lucru','Ipotezele de lucru care nu au fost reținute')])}
 def figuri(lucrare):
     """{capitolul sau anexa: „Fig. 3–5”}, după locul legendelor din lucrare"""

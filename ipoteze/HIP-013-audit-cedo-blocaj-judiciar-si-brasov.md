@@ -24,17 +24,17 @@ surse_implicate:
 
 Șase hotărâri CEDO pronunțate între `2009` și `2016` descriu anchete închise în anii 1990 și reluate ulterior, într-o perioadă în care procurorii militari făceau parte din ierarhia militară. Ele oferă o explicație instituțională parțială pentru slăbiciunea anchetelor, fără să stabilească autorii faptelor. Subordonarea militară nu explică toate cazurile: la Târgu Secuiesc ancheta aparținea procurorilor civili (*Agache*, `§9`).
 
-**Statutul în lucrare.** Până la versiunea 4.2, constatarea era Ipoteza V.b. Efectul ei asupra soluțiilor nu poate fi testat cu documentele publice; motivele sunt arătate în capitolul 15.
+**Statutul în lucrare.** Până la versiunea 4.2, constatarea era Ipoteza V.b. Efectul subordonării procurorilor militari asupra soluțiilor nu poate fi testat cu documentele publice; motivele sunt arătate în capitolul 15.
 
 Presa a relatat despre trei hotărâri CEDO noi, pronunțate în toamna anului `2026` (*Gîndilă*, *Sandu* și *Chirca*). Ele nu sunt incluse în corpus.
 
 ## 2. Ce arată hotărârile
 
-1. **Soluțiile de neurmărire.** Anchetele au fost închise la Cluj (`15 octombrie 1992`), Brașov (`28 decembrie 1994`), București (`20 septembrie 1995`) și Timișoara (`29 martie 1996`). La Târgu Secuiesc, între noiembrie `1992` și noiembrie `1997` nu a fost adăugat niciun document la dosar (*Agache*, `§22`). Dosarul nu dispăruse: o inspecție din `1996` l-a găsit „în nelucrare” (`§25`).
+1. **Soluțiile de neurmărire.** Anchetele au fost închise la Cluj (`15 octombrie 1992`), Brașov (`28 decembrie 1994`), București (`20 septembrie 1995`) și Timișoara (`29 martie 1996`). La Târgu Secuiesc, între noiembrie `1992` și noiembrie `1997` nu a fost adăugat niciun document la dosar (*Agache*, `§22`). O inspecție din `1996` a găsit dosarul „în nelucrare” (`§25`).
 2. **Cele `126` de decizii.** O scrisoare a parchetului din `22 mai 2009` arată că `126` de decizii de neîncepere a urmăririi penale, pronunțate în dosare separate, au fost infirmate, iar dosarele au fost adăugate la dosarul `97/P/1990` (`§36`). **Textul nu spune că deciziile fuseseră emise simultan sau coordonat.**
-3. **Statutul procurorilor militari.** În *Elena Apostol* (`§36`, `L94`), Curtea reține că, din `1990` și cel puțin până în `2004`, anchetele au fost conduse de procurori militari aflați într-un raport de subordonare în cadrul ierarhiei militare. În cazul Timișoarei, procurorii militari erau „subordonaţi acuzaţilor care, în perioada 1990-1991, au fost miniştri ai apărării şi internelor” (*Șandru*, `§74`). Potrivit Curții (*Elena Apostol*, `§37`), încălcarea constatată în *Asociația „21 Decembrie 1989”* s-a întemeiat pe durata procedurilor, perioadele de inactivitate, neimplicarea rudelor și lipsa informării publice, nu pe chestiunea independenței procurorilor militari; aceleași deficiențe apar și în *Elena Apostol*. Constatarea privește condițiile anchetei; efectul asupra soluțiilor nu este dovedit.
+3. **Statutul procurorilor militari.** În *Elena Apostol* (`§36`, `L94`), Curtea reține că, din `1990` și cel puțin până în `2004`, anchetele au fost conduse de procurori militari aflați într-un raport de subordonare în cadrul ierarhiei militare. În cazul Timișoarei, procurorii militari erau „subordonaţi acuzaţilor care, în perioada 1990-1991, au fost miniştri ai apărării şi internelor” (*Șandru*, `§74`). Potrivit Curții (*Elena Apostol*, `§37`), încălcarea constatată în *Asociația „21 Decembrie 1989”* s-a întemeiat pe durata procedurilor, perioadele de inactivitate, neimplicarea rudelor și lipsa informării publice, nu pe chestiunea independenței procurorilor militari; aceleași deficiențe apar și în *Elena Apostol*. Constatarea privind subordonarea se referă la condițiile anchetei; efectul subordonării asupra soluțiilor nu este dovedit.
 4. **Brașov, noaptea de `22/23 decembrie`.** Decizia parchetului militar din `28 decembrie 1994` privește `39` de morți și `82` de răniți din centrul orașului (`§48`).
-5. **O intervenție afirmată la Cluj-Napoca.** Rechizitoriul din `2019` susține, după declarația din `1994` a procurorului militar șef, că ministrul apărării, generalul Victor Stănculescu, ar fi cerut și obținut trecerea acestuia în rezervă (`OFF-2019-I`, p. 285–286). Textul din `2022` nu reia cazul.
+5. **O intervenție afirmată la Cluj-Napoca.** Rechizitoriul din `2019` susține, după declarația din `1994` a procurorului militar șef, că ministrul apărării, generalul Victor Stănculescu, ar fi cerut și obținut trecerea procurorului în rezervă (`OFF-2019-I`, p. 285–286). Textul din `2022` nu reia cazul.
 6. **Autopsiile.** Un medic militar a declarat în `2008` că primise ordin să nu facă autopsii (`§44`).
 7. **Un contraexemplu.** Un raport parlamentar citat în *Agache* (`§63`) consemnează distrugerea a `38` de posturi de miliție în Harghita și Covasna și uciderea a șapte persoane, dintre care șase cadre „active sau în rezervă” ale Miliției și Securității, fără ca victimele să fi folosit armele. Alte `104` cadre au fost maltratate.
 
@@ -56,7 +56,7 @@ Au fost lansate și peste `100` de grenade. O decizie ulterioară a parchetului,
 Cifrele cer trei precizări:
 
 - Ele privesc **numai centrul orașului, într-o singură noapte**. Cei `68` de morți din rechizitoriu se referă la întregul județ, după `22 decembrie`, și nu pot fi raportați la aceste cartușe.
-- Numărul cartușelor **nu arată cine a provocat moartea victimelor**. Câteva focuri țintite pot ucide mai mult decât mii de focuri trase la întâmplare. Ponderea mică a trupelor de securitate nu exclude trăgători izolați.
+- Numărul cartușelor **nu arată cine a provocat moartea victimelor**. Ponderea mică a trupelor de securitate nu exclude trăgători izolați.
 - Decizia din `1994` a fost infirmată în `1999` pentru că ancheta era incompletă (`§52`). Versiunea ei, un foc deschis din greșeală și tir încrucișat, este deci o constatare de etapă.
 
 ## 4. Citate din surse
@@ -88,12 +88,12 @@ Cifrele cer trei precizări:
 - **`2001–2004`:** recursul în anulare din dosarul Timișoara, introdus la `7 august 2001` și admis la `22 martie 2004`.
 - **`7 decembrie 2004`:** punerea sub acuzare a `102` persoane în dosarul `97/P/1990` (`§33`).
 
-Reluarea anchetelor începe deci înainte de reforma din `2004`. Coincidența cu schimbarea statutului procurorilor nu dovedește o relație de cauzalitate.
+Reluarea anchetelor începe deci înaintea modificărilor legislative începute în `2004`, care privesc statutul procurorilor militari. Coincidența actelor din `2004` cu aceste modificări nu dovedește o relație de cauzalitate.
 
 ## 6. Anchetele după rechizitoriul din 2022
 
 - **Numărul dosarelor.** Rechizitoriul din `2022` arată că evenimentele au făcut obiectul a `4.544` de dosare penale, dintre care `1.882` s-au încheiat fără trimitere în judecată, iar `112` au dus la trimiterea în judecată a `275` de persoane (p. 2–3). Pasajul reproduce aproape identic ordonanța de clasare din `2015` (`ORD-2015`, p. 6), deci nu constituie o confirmare independentă. Împreună cu cele `2.172` de dosare reunite și cu cele `32` declinate, categoriile însumează `4.198`; diferența de `346` nu este explicată.
-- **Situația din `1992`.** Sinteza Parchetelor Militare consemna `2.912` dosare înregistrate, dintre care `1.694` soluționate: `62` prin rechizitoriu, `1.309` prin netrimitere în judecată, `170` trecute în evidența autorilor neidentificați și `153` prin alte soluții ([`SINT-1992`, p. 14–15](https://www.luju.ro/static/files/2019/decembrie/22/Raport_Parchet_Militar_-_crime_Revolutie_-_1992_Luju.pdf#page=14)). Dacă evidențele sunt comparabile, circa `70%` dintre cele `1.882` de soluții de netrimitere fuseseră adoptate până în `1992`. Numărul lor nu arată că soluțiile ar fi fost dictate.
+- **Situația din `1992`.** Sinteza Parchetelor Militare consemna `2.912` dosare înregistrate, dintre care `1.694` soluționate: `62` prin rechizitoriu, `1.309` prin netrimitere în judecată, `170` trecute în evidența autorilor neidentificați și `153` prin alte soluții ([`SINT-1992`, p. 14–15](https://www.luju.ro/static/files/2019/decembrie/22/Raport_Parchet_Militar_-_crime_Revolutie_-_1992_Luju.pdf#page=14)). Dacă evidențele sunt comparabile, circa `70%` dintre cele `1.882` de soluții de netrimitere fuseseră adoptate până în `1992`; proporția este orientativă, deoarece o parte dintre soluții, între care cele `126` menționate mai sus, au fost ulterior infirmate. Numărul lor nu arată că soluțiile ar fi fost dictate.
 - **Probele excluse.** La `9 octombrie 2020`, judecătorul de cameră preliminară a constatat neregularitatea primului rechizitoriu și a exclus din probe rapoartele comisiei senatoriale și *Sinteza Parchetelor Militare*. Restituirea a rămas definitivă la `10 noiembrie 2021`. *Sinteza* a fost readusă la dosar în mai `2022` (p. 316–317).
 - **Al doilea rechizitoriu.** Înalta Curte a constatat neregularitatea lui la `14 iunie 2024` ([încheierea, PDF](https://luju.ro/static/files/2024/iulie/14/ICCJ_Revolutie.pdf)), iar restituirea a rămas definitivă la `20 septembrie 2024`.
 - **Ordonanța din `18 octombrie 2010`**, dată în dosarul `97/P/1990` și infirmată la `15 aprilie 2011`, conține descrierea deceselor caz cu caz ([transcriere de Marius Mioc](https://mariusmioc.wordpress.com/2013/05/23/cercetarile-parchetului-in-dosarul-revolutiei-consideratii-generale/)). Infirmarea a privit competența și indivizibilitatea cauzei.
@@ -104,7 +104,7 @@ Reluarea anchetelor începe deci înainte de reforma din `2004`. Coincidența cu
 
 ## 7. Cifrele parchetului militar
 
-În `2008`, parchetul militar comunica peste `1.200` de morți și peste `5.000` de răniți (`§13`). Rechizitoriul din `2019` dă `1.006` morți și `2.988` de răniți, iar cel din `2022`, `1.010` și `3.213` (sume calculate în `HIP-011`). Scrisoarea poate folosi alte criterii sau alt interval, dar documentele consultate nu explică diferența. Pentru noaptea de `21/22 decembrie` la București, un raport din `1990` dă `48` de morți și `150` de răniți (`§14`), în timp ce tabelul din *Opiniile separate* dă `48` de morți și `604` răniți pentru București până la `22 decembrie`. Intervalele nu sunt neapărat identice.
+În `2008`, parchetul militar comunica peste `1.200` de morți și peste `5.000` de răniți (`§13`). Rechizitoriul din `2019` dă `1.006` morți și `2.988` de răniți, iar cel din `2022`, `1.010` și `3.213` (sume calculate în `HIP-011`). Scrisoarea poate folosi alte criterii sau alt interval, dar documentele consultate nu explică diferența. Pentru noaptea de `21/22 decembrie` la București, un raport din `1990` dă `48` de morți și `150` de răniți (`§14`), în timp ce tabelul din *Opiniile separate* dă `48` de morți și `604` răniți pentru București până la `22 decembrie`. Cele două surse nu delimitează intervalul în același fel.
 
 ## 8. Limite
 

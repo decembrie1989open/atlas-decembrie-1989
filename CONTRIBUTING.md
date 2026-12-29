@@ -6,7 +6,7 @@ Lucrarea este un *working paper*, publicat înainte de evaluarea de către alți
 
 ## Cum semnalați o eroare
 
-Deschideți un [tichet pe GitHub](https://github.com/decembrie1989open/atlas-decembrie-1989/issues) sau scrieți la decembrie1989.open@gmail.com. Nu este nevoie de cunoștințe de programare. Ajută mult să indicați:
+Deschideți un [tichet pe GitHub](https://github.com/decembrie1989open/atlas-decembrie-1989/issues) sau scrieți la decembrie1989.open@gmail.com. Nu este nevoie de cunoștințe de programare. Este util să indicați:
 
 1. **locul**: capitolul și pagina din PDF, pagina site-ului, figura sau fișierul;
 2. **ce scrie acum** și **ce credeți că ar trebui să scrie**;
@@ -33,7 +33,7 @@ Tot prin e-mail pot scrie titularii drepturilor asupra unui text sau asupra unei
 
 ## Modificări propuse direct (*pull request*)
 
-Pentru modificări mari, deschideți întâi un tichet, ca să nu lucrați degeaba.
+Pentru modificări mari, deschideți întâi un tichet, pentru ca propunerea să poată fi discutată înainte de a fi scrisă.
 
 - **Textul se schimbă în lucrare**, în `working-paper/atlas-decembrie-1989-working-paper-v3.md`. Pe site, pasajele aflate între `<!-- lucrare: … -->` și `<!-- /lucrare -->` sunt copiate din lucrare cu `python3 -B scripturi/genereaza_site.py` și nu se editează direct.
 - **Versiunea scurtă în engleză** se schimbă în `working-paper/atlas-december-1989-short-en.md`, iar pagina și PDF-ul se generează cu `python3 -B scripturi/genereaza_engleza.py --pdf`. Lucrarea în română este textul de referință.
@@ -44,7 +44,7 @@ Pentru modificări mari, deschideți întâi un tichet, ca să nu lucrați degea
   python3 -B teste/ruleaza.py --fara-externe --fara-lista-nume
   ```
 
-  Cele două opțiuni omit verificările care cer fișiere nepublicate. Este nevoie de Python 3.12 și de istoricul complet al repository-ului (`git clone`, fără `--depth`). Aceleași teste rulează automat pe GitHub.
+  Cele două opțiuni omit verificările care cer fișiere nepublicate. Este nevoie de cel puțin Python 3.12 și de istoricul complet al repository-ului (`git clone`, fără `--depth`). Aceleași teste rulează automat pe GitHub.
 - **PDF-ul** nu se modifică: este refăcut la publicarea fiecărei versiuni.
 - Regulile complete ale studiului se află în [`CLAUDE.md`](CLAUDE.md).
 

@@ -15,22 +15,22 @@
 Cele patru documente distribuie diferit mențiunile nominale între aceiași `26` de actori:
 
 1. **Corelația dintre Senat și rechizitorii este moderată.** Corelația de rang este `ρ = +0,399` în volumul integral din `2019` și `+0,435` în `2022`; fără cei trei inculpați, `+0,366` și `+0,449`; fără cei `7` actori mascați în extras, `+0,262` și `+0,317`. Pentru extrasul din `2019`, valoarea este `ρ = +0,089`. Corelația foarte slabă publicată inițial este un efect al extrasului, anonimizat și incomplet: `11` dintre cei `26` de actori au acolo zero mențiuni, șase dintre ei pentru că sunt mascați.
-2. **Cei trei inculpați ocupă mai mult loc în rechizitorii.** Ponderea lor crește de la `12,3%` (`158` din `1.283` de mențiuni) la `33,1%` în `2019` (`467` din `1.409`, de `2,69` ori) și la `45,3%` în `2022` (`572` din `1.264`, de `3,67` ori). În textul propriu al procurorului, fără citate, ponderea trece de la `32,3%` la `49,3%`; în citate, de la `34,4%` la `37,0%`. Extrasul din `2019` dă `50,8%` (`191` din `376`).
-3. **Raportul Tismăneanu menționează doar marginal comanda militară din decembrie 1989.** `Vasile Milea`, `Ștefan Gușă`, `Nicolae Militaru` și alți comandanți din listă nu apar deloc.
+2. **Cei trei inculpați ocupă mai mult loc în rechizitorii.** Ponderea lor crește de la `12,3%` în Raportul Senatului (`158` din `1.283` de mențiuni) la `33,1%` în `2019` (`467` din `1.409`, de `2,69` ori) și la `45,3%` în `2022` (`572` din `1.264`, de `3,67` ori). Între `2019` și `2022`, în textul propriu al procurorului, fără citate, ponderea trece de la `32,3%` la `49,3%`; în citate, separate aproximativ pe baza ghilimelelor, de la `34,4%` la `37,0%`. Extrasul din `2019` dă `50,8%` (`191` din `376`).
+3. **Raportul Tismăneanu menționează doar marginal comanda militară din decembrie 1989.** Dintre cei `26` de actori, `16` nu sunt menționați, între ei `Vasile Milea`, `Ștefan Gușă` și `Nicolae Militaru`.
 
-Explicația cea mai simplă pentru primele două constatări este procedurală: numai persoanele în viață pot fi trimise în judecată. Un rechizitoriu vorbește firesc mai mult despre inculpați. În `2022`, obiectul cauzei a fost limitat la faptele celor trei (p. 22, 341).
+Explicația cea mai simplă pentru primele două constatări este procedurală: persoanele decedate și cele deja judecate nu mai pot fi trimise în judecată. Prin obiectul lui, un rechizitoriu se referă mai mult la inculpați decât la alte persoane. În `2022`, obiectul cauzei a fost limitat la faptele celor trei (p. 22, 341).
 
 Nu aplicăm un test de semnificație, pentru că mențiunile din același text nu sunt independente.
 
 **Cum poate fi infirmată:** prin refacerea numărătorii pe o listă de actori aleasă independent. Verificările pe volumul integral din `2019` și pe textul din `2022`, cu numele în clar, au confirmat concentrarea asupra inculpaților și au infirmat ideea unei corelații foarte slabe.
 
-**Statutul procedural.** Au fost folosite volumul I integral și extrasul anonimizat al rechizitoriului din aprilie `2019` și textul celui din `29 iulie 2022`. Prima cauză a fost restituită la parchet prin decizie definitivă în noiembrie `2021`. Al doilea rechizitoriu a fost și el restituit definitiv la `20 septembrie 2024`. Ion Iliescu a murit la `5 august 2025`. Nu există o hotărâre pe fond, iar persoanele acuzate beneficiază de prezumția de nevinovăție.
+**Statutul procedural.** Au fost folosite volumul I integral și extrasul anonimizat al rechizitoriului din `5 aprilie 2019` și textul celui din `29 iulie 2022`. Restituirea primului la parchet a rămas definitivă la `10 noiembrie 2021`, iar restituirea definitivă a celui de-al doilea a fost dispusă la `20 septembrie 2024`. Ion Iliescu a murit la `5 august 2025`. Nu există o hotărâre pe fond, iar persoanele acuzate beneficiază de prezumția de nevinovăție.
 
 ---
 
 ## 2. Mențiunile celor 26 de actori
 
-Ofițerii de rang mediu apar prin funcție. „Mascat” înseamnă că numele este înlocuit cu `(...)` în extrasul public din `2019`. Valorile pentru Senat și pentru rechizitorii provin din `date/mentiuni_actori_rapoarte.csv`, dintr-o singură numărătoare, cu omonimele excluse.
+În tabel, ofițerii de rang mediu sunt desemnați prin funcție. „Mascat” înseamnă că numele este înlocuit cu `(...)` în extrasul public din `2019`. Valorile pentru Senat și pentru rechizitorii provin din `date/mentiuni_actori_rapoarte.csv`, dintr-o singură numărătoare, în care fiecare desemnare prin numele de familie reprezintă o mențiune, iar omonimele sunt excluse după citirea contextului.
 
 | Actor | Rol în decembrie 1989 | Senat 1994 | Extras 2019 | Rechizitoriu 2019, integral | Rechizitoriu 2022 | Tismăneanu 2006 | Situația în dispozitivul din 2019 (`L5462–L5558`) |
 |---|---|---:|---:|---:|---:|---:|---|
@@ -72,10 +72,10 @@ Coloanele Senat și rechizitoriu se refac cu `scripturi/analyze_pillar2_pillar3.
 
 ## 3. Anonimizarea și clasările
 
-- **Decidenții.** Rechizitoriul reține fapte în sarcina a `9` decidenți pentru perioada de după `22 decembrie`. Trei au fost trimiși în judecată. Ceilalți șase (generalii Stănculescu, Militaru, Eftimescu și Hortopan, Emil Dumitrescu și Silviu Brucan) muriseră deja, iar cauza a fost clasată. Clasarea prin deces nu stabilește vinovăția.
+- **Decidenții.** Rechizitoriul din `2019` reține fapte în sarcina a `9` decidenți pentru perioada de după `22 decembrie`. Trei au fost trimiși în judecată. Ceilalți șase (generalii Stănculescu, Militaru, Eftimescu și Hortopan, Emil Dumitrescu și Silviu Brucan) muriseră deja, iar cauza a fost clasată. Clasarea prin deces nu stabilește vinovăția.
 - **Lista de la `L3301–L3315`.** Dintre cei nouă generali decedați, patru sunt numiți și cinci sunt mascați. Identitatea celor mascați rezultă din funcția și data decesului. Textul nu explică criteriul.
 - **Generalul Mocanu** este mascat în această listă, dar numit în dispozitiv (`L5534`).
-- **Generalul Gușă**, al doilea cel mai des menționat actor din Raportul Senatului, nu apare în dispozitiv.
+- **Generalul Gușă**, al doilea actor ca număr de mențiuni în Raportul Senatului, nu apare în dispozitiv.
 
 - Lista generalilor decedați: `[OFF-2019-parchet-militar-rechizitoriu | T3 | L3301-L3315]`
   > "(...) , fost ministru al apărării şi colaborator al DSS, a decedat la 19 iunie 2016 [...] Militaru Nicolae, fost ministru al apărării (…), a decedat la 27 decembrie 1997. Eftimescu Nicolae, Şef al Direcţiei Operaţii, (…), a decedat la 06 ianuarie 2006. Dinu Ştefan, fost şef al Direcţiei Informaţii a Armatei (DIA), a decedat la 29 martie 2012. (…), şeful Comandamentului de Apărare Antiaeriană a Teritoriului (CAAT), a decedat la data de 29 decembrie 2016. Hortopan Ion, fost şef al Comandamentului Infanteriei şi Tancurilor (CIT), a decedat la data de 06 aprilie 2000. (…), fost şef al Academiei Militare, (…), a decedat în anul 1993. (...), fost ministru de interne, a decedat la data de 01 noiembrie 2010. (...), fost şef al MStM, a decedat la data de 28 martie 1994."
@@ -103,7 +103,7 @@ Rechizitoriul **acuză** existența unui „pact” între comandanții militari
 
 ## 5. Ce conține Raportul Tismăneanu
 
-Raportul are `418.830` de cuvinte și este consacrat dictaturii comuniste. Oferă fișe biografice pentru conducerea politică și a Securității, dar nu urmărește operațiunile militare din decembrie 1989. Absența comandanților este deci, în parte, firească.
+Raportul are `418.830` de cuvinte și este consacrat dictaturii comuniste. Oferă fișe biografice pentru conducerea politică și a Securității, dar nu urmărește operațiunile militare din decembrie 1989. Absența comandanților este deci, în parte, previzibilă.
 
 - Biografia lui Ion Iliescu înainte de 1989: `[OFF-2006-comisia-tismaneanu-raport | T3 | L9347-L9463]`
   > "Fiu al ilegalistului Alexandru Iliescu, a intrat în UTC în august 1944, a activat în Tineretul Progresist [...] Ion Iliescu (1967-1971). Ceauşescu i-a promovat pe majoritatea activiştilor"
@@ -126,7 +126,7 @@ Raportul are `418.830` de cuvinte și este consacrat dictaturii comuniste. Ofer�
 
 ## 6. Ofițeri trimiși în județe, potrivit SRI
 
-`SRI Vol. 8` cuprinde tabele cu ofițeri ai unor direcții centrale ale Securității trimiși în județe în decembrie 1989. În dreptul unora apare mențiunea „în activitate” la data redactării (`1991–1992`). Tabelele arată că o parte dintre cadre lucrau încă în sistem. Nu arată ce au făcut în timpul evenimentelor, dincolo de scopul oficial al misiunii.
+`SRI Vol. 8` cuprinde tabele cu ofițeri ai unor direcții centrale ale Securității trimiși în județe în decembrie 1989. În dreptul unora apare mențiunea „în activitate” la data redactării (`1991–1992`). Tabelele nu arată ce au făcut ofițerii în timpul evenimentelor, dincolo de scopul oficial al misiunii.
 
 - Adresa de înaintare către comisia senatorială: `[PRM-1989-sri-fond-11408-vol8 | T1 | L55-L61]`
   > "fost desfiintate în decembrie 1989 iar documentele acestora au fost distruse în [...] timpul revoluției sau preluate de Ministerul Apărării Naționale [...] Avind în veiere că unele cadre sînt încă în activitate, rugăm ca exploatarea acestor date să se facă în conformitate cu normele care reglementează lucrul cu docurentele secrete."
@@ -141,11 +141,11 @@ A treia notă consemnează o afirmație a unei singure persoane. Ea nu este veri
 
 ## 7. Limite
 
-- **Alegerea celor `26` de actori aparține autorului** și influențează procentele. În `20.000` de liste cu câte `12` dintre cele `23` de persoane neinculpate, ponderea inculpaților este însă de fiecare dată mai mare în rechizitorii decât în Raportul Senatului (`date/controale_text.csv`). Listele provin din aceeași selecție și nu înlocuiesc una independentă.
-- **Mascarea afectează direct numărătoarea.** Un actor cu `0` mențiuni nominale poate fi discutat pe larg în rechizitoriu, cum este cazul generalilor Stănculescu și Gușă. În volumul integral, primul are `161` de mențiuni (`11,4%`, a treia valoare din listă), iar al doilea `61`. Cei `7` actori mascați trec de la `2` mențiuni în extras la `290` în volumul integral și la `224` în `2022`.
+- **Alegerea celor `26` de actori aparține autorului** și influențează procentele. În `20.000` de liste formate din cei trei inculpați și câte `12` persoane extrase la întâmplare dintre celelalte `23`, ponderea inculpaților este însă de fiecare dată mai mare în rechizitorii decât în Raportul Senatului (`date/controale_text.csv`). Listele provin din aceeași selecție și nu înlocuiesc una independentă.
+- **Mascarea afectează direct numărătoarea.** Un actor fără mențiuni nominale în extras, sau cu numai `2`, poate fi discutat pe larg în rechizitoriu, cum este cazul generalilor Stănculescu (`0` mențiuni) și Gușă (`2`). În volumul integral, primul are `161` de mențiuni (`11,4%`, a treia valoare din listă), iar al doilea `61`. Cei `7` actori mascați trec de la `2` mențiuni în extras la `290` în volumul integral și la `224` în `2022`.
 - **Numărul mențiunilor nu măsoară responsabilitatea** și nici atenția critică a autorilor.
 - **Cele trei texte au scopuri diferite:** o anchetă parlamentară, un raport despre dictatură și un act de acuzare.
-- **Raportul Senatului și rechizitoriul au pasaje comune** (`HIP-027`), deci nu sunt independente nici din acest punct de vedere. Nici cele două rechizitorii nu sunt surse independente una de cealaltă.
+- **Raportul Senatului și rechizitoriul au pasaje comune** (`HIP-027`), deci, în aceste pasaje, nu sunt surse independente. Nici cele două rechizitorii nu sunt surse independente una de cealaltă.
 
 ## 8. Documente care ar lămuri chestiunea
 

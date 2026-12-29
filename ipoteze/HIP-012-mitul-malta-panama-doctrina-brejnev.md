@@ -21,11 +21,11 @@ surse_implicate:
 
 ## 1. Ipoteza
 
-Supoziția unei înțelegeri este anterioară întâlnirii: o notă a Securității din `1 decembrie 1989` anticipa discutarea unor „noi presiuni coordonate” asupra unor țări socialiste, între care România (`OFF-1994` Partea I, `L252`). Nicolae Ceaușescu, la `20 decembrie 1989`, generalul Ștefan Gușă și fostul șef al Securității, în declarațiile din Raportul Senatului, au legat apoi evenimentele din România, respectiv soarta lui Ceaușescu, de întâlnirea Bush–Gorbaciov de la Malta (`2–3 decembrie 1989`).
+Supoziția unei înțelegeri sovieto-americane la Malta este anterioară întâlnirii: o notă a Securității din `1 decembrie 1989` anticipa discutarea unor „noi presiuni coordonate” asupra unor țări socialiste, între care România (`OFF-1994` Partea I, `L252`). Nicolae Ceaușescu, la `20 decembrie 1989`, și fostul șef al Securității, într-o declarație reprodusă în Raportul Senatului, au legat apoi evenimentele din România de întâlnirea Bush–Gorbaciov de la Malta (`2–3 decembrie 1989`); generalul Ștefan Gușă, într-o declarație reprodusă în același raport, a legat de ea soarta lui Ceaușescu.
 
-**Stenograma publicată nu conține o asemenea înțelegere.** Numele lui Ceaușescu și Bucureștiul nu apar, iar România este menționată o singură dată (`ARH-1989-nsarchive-malta-summit`, `L1591`). În acel pasaj, președintele Bush dă România drept exemplu de țară în care valorile occidentale nu înseamnă o intruziune a sistemului american.
+**Stenograma publicată nu conține o asemenea înțelegere.** Numele lui Ceaușescu și Bucureștiul nu apar, iar România este menționată o singură dată (`ARH-1989-nsarchive-malta-summit`, `L1591`). În acel pasaj, România apare într-o enumerare: președintele Bush asigură că valorile occidentale nu înseamnă o intruziune a sistemului american în România, în Cehoslovacia sau chiar în Republica Democrată Germană.
 
-Documentele sovietice publicate în `1998` nu exclud alte niveluri de acțiune. Editorul lor american observă că scrisoarea lui Șevardnadze din `20 decembrie` nu exclude acțiuni ale unor eșaloane inferioare, de exemplu ale rezidenței KGB din București, și citează opinia istoricului R. Craig Nation că implicarea serviciilor de securitate sovietice în complot este „a distinct possibility” (`ARH-1998, L343–L357`), fără să și-o însușească: documentul îi sugerează, dimpotrivă, că KGB nu furniza conducerii informații de calitate (`L351–L352`).
+Documentele diplomatice sovietice, declasificate și publicate selectiv în `1994` de Ministerul de Externe al Federației Ruse și reproduse în `1998` în buletinul CWIHP, nu exclud alte niveluri de acțiune. Editorul lor american observă că scrisoarea lui Șevardnadze din `20 decembrie` nu exclude ca eșaloane inferioare ale aparatului sovietic, de exemplu rezidentul KGB din București, să fi complotat, și citează concluzia lui R. Craig Nation că implicarea forțelor de securitate sovietice în complotul pentru răsturnarea dictatorului este „a distinct possibility” (`ARH-1998, L343–L357`); documentul îi sugerează, în schimb, că KGB nu furniza conducerii informații de calitate (`L351–L352`).
 
 **Cum poate fi infirmată:** printr-un document despre o înțelegere privind România, de exemplu o consemnare americană paralelă a unei discuții care lipsește din stenograma publicată.
 
@@ -53,10 +53,10 @@ Documentele sovietice publicate în `1998` nu exclud alte niveluri de acțiune. 
 ## 3. De la Malta la 24 decembrie: o asemănare de formulare
 
 - **`2–3 decembrie`:** la Malta, în discuția despre sprijinul acordat de Statele Unite guvernului filipinez, Gorbaciov spune că unii vorbesc despre o „doctrină Bush” care ar înlocui „doctrina Brejnev” (`L802–L817`). Despre Panama se vorbește separat, în aceeași convorbire.
-- **`20 decembrie`:** Statele Unite intervin militar în Panama, la ora `01:00` pe coasta de est, adică `08:00` în România. În teleconferința din aceeași zi, Ceaușescu pune împreună Panama și Malta într-un „plan mai general”. Referirile lipsesc din cuvântarea televizată de la ora `19:00` (`HIP-003`).
+- **`20 decembrie`:** Statele Unite intervin militar în Panama, la ora `01:00` pe coasta de est, adică `08:00` în România. În teleconferința din aceeași zi, Ceaușescu leagă intervenția din Panama și întâlnirea de la Malta de un „plan mai general”. Referirile lipsesc din cuvântarea televizată de la ora `19:00` (`HIP-003`).
 - **`24 decembrie`:** adjunctul ministrului de externe sovietic Aboimov îi spune ambasadorului american Jack Matlock că „doctrina Brejnev” le aparține acum americanilor, „ca dar”.
 
-Replica din `24 decembrie` seamănă cu formula folosită la Malta. Nu avem însă o dovadă că Aboimov o relua intenționat. Tema circula deja în discuțiile diplomatice, iar intervenția din Panama este o explicație suficientă. Versiunea anterioară prezenta legătura ca sigură; aici este numai o observație. **Rectificare în v3.3:** formula „doctrina Bush” apare în discuția despre Filipine, nu în cea despre Panama.
+Replica din `24 decembrie` seamănă cu formula folosită la Malta. Nu a fost identificată însă nicio dovadă că Aboimov o relua intenționat. Tema circula deja în discuțiile diplomatice, iar intervenția din Panama este o explicație suficientă. Versiunea anterioară prezenta legătura ca sigură; aici este numai o observație. **Rectificare în v3.3:** formula „doctrina Bush” apare în discuția despre Filipine, nu în cea despre Panama.
 
 ## 4. Limite
 
@@ -77,6 +77,6 @@ Consemnările americane ale întâlnirilor din `2–3 decembrie 1989` și materi
 
 ## Controale adăugate în v4.3
 
-- **Căutarea extinsă** în stenograma de la Malta (circa `14.150` de cuvinte), care admite greșeli de transcriere, nu găsește altă mențiune a României decât cea cunoscută.
-- **Termenul de comparație:** Polonia și Republica Democrată Germană apar de câte `2` ori, Cehoslovacia o dată, Ungaria și Bulgaria niciodată; Cuba apare de `18` ori. Mediana celor cinci state aliate este `1`, cât România, astfel încât tăcerea despre România arată puțin.
+- **Căutarea extinsă**, care admite greșeli de transcriere, nu găsește în stenograma de la Malta (`14.152` de cuvinte) altă mențiune a României decât cea cunoscută.
+- **Termenul de comparație:** Polonia și Republica Democrată Germană apar de câte `2` ori, Cehoslovacia o dată, Ungaria și Bulgaria niciodată; Cuba apare de `18` ori. Mediana celor cinci state aliate este `1`, cât România, astfel încât absența altor mențiuni ale României are o valoare probatorie redusă.
 - Regula: `date/protocol_controale_documentare.md`; valorile: `date/controale_documentare.csv`.

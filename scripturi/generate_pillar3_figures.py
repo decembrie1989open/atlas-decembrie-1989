@@ -166,7 +166,7 @@ def make_fig8_hip027():
 
     def antet(y, titlu, doc):
         txt(d, lx, y, titlu, FB(19), INK)
-        txt(d, rx1, y + 1, f"{ro(total(doc))} de cuvinte = 100%", FR(17), INK2, anchor="ra")
+        txt(d, rx1, y + 1, f"{ro(total(doc))} {'cuvinte' if 0 < total(doc) % 100 < 20 else 'de cuvinte'} = 100%", FR(17), INK2, anchor="ra")
 
     def pondere(x, y, doc, cu, text, col, latime):
         n = suma(doc, cu)
@@ -181,7 +181,7 @@ def make_fig8_hip027():
 
     antet(52, "Raportul Comisiei Senatoriale (1994)", SEN)
     bara(78, 108, SEN, [("SRI", OXFORD), (P19, BURG)])
-    pondere(lx, 112, SEN, "SRI", "provine din notele SRI: {} cuvinte", OXFORD, bw/2 - 10)
+    pondere(lx, 112, SEN, "SRI", "provine din notele SRI: {} de cuvinte", OXFORD, bw/2 - 10)
     pondere(x2, 112, SEN, P19, "se regăsește în rechizitoriul din 2019: {}", BURG, bw/2 - 10)
 
     antet(166, "Rechizitoriul din 2019 (volumul I integral)", P19)
@@ -201,7 +201,7 @@ def make_fig8_hip027():
     rect(d, x2 + 62, 279, x2 + 77, 294, fill=SINTEZA_SOFT)
     pondere(x2 + 83, 270, P19, SIN, "citat din Sinteza*: {} cuvinte", FOREST, bw/2 - 90)
     x = lx
-    for c, t in [("proza_neatribuita", "proză neatribuită"), ("citat_senat", "citate atribuite"), ("document_tert", "documente terțe"), ("sinteza_parchet", "text din Sinteza*")]:
+    for c, t in [("proza_neatribuita", "proză neatribuită"), ("citat_senat", "citate atribuite"), ("document_tert", "documente terțe"), ("sinteza_parchet", "sintezele Parchetului")]:
         rect(d, x, 313, x + 15, 328, fill=cat[c])
         s_ = f"{t}: {ro(suma(P19, SEN, c))}"
         txt(d, x + 21, 310, s_, FR(17), INK2)
@@ -366,7 +366,7 @@ def make_fig10_hip028():
 
     for a, b in nights:
         rect(d, a, py0, b, py1, fill=NIGHT_BG)
-    for xm, lab, col in [(hx(14.1), "22 dec., ziua", OCHRE), ((nights[0][0] + nights[0][1])/2, "noaptea 22/23 dec. (apus: 16:45)", OXFORD),
+    for xm, lab, col in [(hx(14.1), "22 dec., ziua", OCHRE), ((nights[0][0] + nights[0][1])/2, "noaptea 22/23 dec. (apus convențional: 16:45)", OXFORD),
                          (hx(36.3), "23 dec., ziua", OCHRE), ((nights[1][0] + nights[1][1])/2, "23 dec., seara", OXFORD)]:
         txt(d, xm, py0 + 15, lab, FB(17), col, anchor="mm")
 
@@ -375,17 +375,17 @@ def make_fig10_hip028():
         ("Sibiu",       "215 km", 12.00, "circa 12:00, foc asupra mulțimii", OCHRE),
         ("București",   "0 km",   18.50, "18:30, Piața Palatului", OXFORD),
         ("Timișoara",   "409 km", 19.00, "după 19:00, Piața Operei", OXFORD),
-        ("Hunedoara",   "293 km", 20.67, "20:40, ținte aeriene și atacuri asupra cazărmilor", PETROL),
-        ("Reșița",      "343 km", 22.00, "22:00, foc asupra unităților militare", BURG),
+        ("Hunedoara",   "293 km", 20.67, "20:40, ținte aeriene raportate și atacuri asupra cazărmilor (Senat)", PETROL),
+        ("Reșița",      "343 km", 22.00, "22:00, foc asupra unităților militare (Senat)", BURG),
         ("Arad",        "421 km", 23.00, "23:00, cartuș de avertisment; există versiuni concurente", BURG),
         ("Constanța",   "203 km", None,  "oră neconsemnată; tir naval și antiaerian", MUTED),
         ("Târgoviște",  "75 km",  24.25, "00:15, UM 01417", BURG),
         ("Turda",       "299 km", 26.00, "02:00, UM 01291", BURG),
         ("Brașov",      "141 km", 26.50, "02:30, foc asupra unei Dacii 1300", BURG),
-        ("Craiova",     "183 km", 29.50, "cel târziu 05:30, foc asupra unităților militare", BURG),
+        ("Craiova",     "183 km", 29.50, "cel târziu 05:30, foc asupra unităților militare (Senat)", BURG),
         ("Brăila",      "173 km", 41.00, "17:00 (Senat) sau 19:50 (rechizitoriul din 2022)", BURG),
         ("Buzău",       "98 km",  None,  "nedatat, surse divergente", MUTED),
-        ("Caransebeș",  "324 km", None,  "a treia noapte, la peste două zile după Sibiu", BURG),
+        ("Caransebeș",  "324 km", None,  "noaptea 24/25 dec., la peste două zile după Sibiu", BURG),
     ]
     step = 36.4
     ry0 = py0 + 53
@@ -441,7 +441,7 @@ def make_fig10_hip028():
             nota(max(hx(hr) + 14, hx(21.0) + 6) if name == "Hunedoara" else hx(hr) + 14, ry, note, FR(17), INK2)
             dot(d, hx(hr), ry, r, col)
 
-    nota(hx(21.0) + 8, ry0, "alarmele TVR (20:30–21:00)", FB(17), BURG)
+    nota(hx(21.0) + 8, ry0, "valul de alarme TVR (circa 20:30–21:00)", FB(17), BURG)
     nota(hx(12.1) + 8, ry0 + 13*step, "plecarea lui N. Ceaușescu (12:06)", FI(16.5), MUTED)
 
     line(d, px0, py1, px1, py1, INK, 1.6)
@@ -529,7 +529,7 @@ def make_fig12_hip023():
     # A. Producția de energie, 4 decembrie
     txt(d, M, 16, "A. Producția de energie la 4 decembrie 1989 (MW)", FSB(20), OXFORD)
     x = M
-    for lab, col, tc in [("programat", WARM_BAR, INK2), ("raportat", BURG, BURG), ("real", OXFORD, OXFORD)]:
+    for lab, col, tc in [("programat", WARM_BAR, INK2), ("raportat", BURG, BURG), ("real, potrivit unei note a Securității", OXFORD, OXFORD)]:
         rect(d, x, 54, x + 18, 70, fill=col)
         txt(d, x + 25, 62, lab, FB(17), tc, anchor="lm")
         x += 25 + tw(d, lab, FB(17)) + 30
@@ -541,7 +541,7 @@ def make_fig12_hip023():
             (("Cărbune",), [(4250, WARM_BAR), (3610, BURG), (2830, OXFORD)]),
             (("Patru", "hidrocentrale"), [(None, BURG), (550, OXFORD)]),
         ]),
-        ("Dimineața, la oră fixă", [
+        ("La ora 06:30", [
             (("Cărbune",), [(3659, BURG), (3053, OXFORD)]),
             (("Hidrocentrale",), [(1132, BURG), (1996, OXFORD)]),
             (("Producție totală",), [(8489, BURG), (8686, OXFORD)]),

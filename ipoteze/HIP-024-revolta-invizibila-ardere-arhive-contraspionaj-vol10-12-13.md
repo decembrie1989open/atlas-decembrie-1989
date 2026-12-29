@@ -2,7 +2,7 @@
 
 - **Versiune:** v3.8
 - **Statut:** neconcludent (testul arhivelor); descriptiv (notele de contraspionaj și protestele locale)
-- **Statut față de literatură:** testul pe județe este cuantificat aici; noutatea celorlalte observații nu a fost verificată
+- **Statut față de literatură:** testul pe județe este efectuat aici; noutatea celorlalte observații nu a fost verificată
 - **Ipoteza:** I, ca test de control: asocierea dintre distrugerea arhivelor Securității și numărul morților.
 - **Verdict:** Neconcludent: asocierea nu a fost detectată, dar nici exclusă.
 - **Locul în lucrare:** capitolul 8 și Anexa A.1, împreună cu HIP-018 și HIP-016; notele de contraspionaj, în Anexa E.11.
@@ -15,7 +15,7 @@ Notele din `Vol. 12` și `13` sunt răspunsuri redactate în `1991` de structuri
 ## 1. Enunțul ipotezei
 
 1. **Arhivele.** Ipoteza inițială era că județele în care s-au distrus arhive ale Securității au avut alt bilanț al morților după `22 decembrie`. Cele opt județe codificate au în medie `4,75` morți, față de `10,47` în celelalte `32` (`p_mean = 0,4820`; `p_rank = 0,5672`; cu Capitala, `p_rank = 0,6697`). **Rezultatul este neconcludent:** nu arată o legătură, dar nici nu o exclude. Cu numai opt județe, testul are putere redusă.
-2. **Contraspionajul.** În `Vol. 10` nu este semnalată o rețea sovietică. Cuvântul „sovietic” apare de trei ori: o dată despre un cetățean sovietic venit la recepția unor produse (`L539`), o dată despre un specialist sovietic (`L560`) și o dată într-o remarcă a unui specialist est-german despre „Moldova sovietică” (`L556`). Aceleași note arată că `124` dintre cei `455` de cetățeni străini din obiectivele economice erau din URSS, cel mai numeros grup (`L505–510`). Volumul nu acoperă unitățile specializate, precum `UM 0110`.
+2. **Contraspionajul.** În `Vol. 10` nu este semnalată o rețea sovietică. Cuvântul „sovietic” apare de trei ori: o dată despre un cetățean sovietic venit la recepția unor produse (`L539`), o dată despre un specialist sovietic (`L560`) și o dată într-o remarcă a unui specialist est-german despre „Moldova sovietică” (`L556`). Aceleași note arată că `124` dintre cei `455` de cetățeni străini din obiectivele economice erau din URSS, cel mai numeros grup (`L505–510`). Volumul nu acoperă unitățile specializate, precum `UM 0110` (contraspionaj pentru țările socialiste).
 3. **Protestele de dinainte de `22 decembrie`.** Lipsa morților în Faza 1 nu înseamnă lipsa protestelor. Notele consemnează manifeste, refuzuri de salariu și marșuri în județe fără morți în acea perioadă.
 
 **Cum poate fi infirmată:** pentru arhive, printr-o codificare completă și verificată a tuturor județelor, care să arate o asociere; pentru contraspionaj, prin fondurile `UM 0110` și `UM 0544` din decembrie 1989, dacă ele consemnează activități operative sovietice.
@@ -44,7 +44,7 @@ Notele din `Vol. 12` și `13` sunt răspunsuri redactate în `1991` de structuri
 - **Hunedoara, diferențe între birouri:** `[PRM-1989-sri-fond-11408-vol13 | T1 | L179-L191]`
   > *"Orăştie, Haţeg, Călan s-a procedat la distrugerea integrală a documentelor, Biroul de securitate Brad nu a distrus [...] privind agentura, care au fost depozitate la [...] vînători de munte [...] Documentele ce au aparţinut Serviciului de securitate Petroşani au fost distruse pe Valea Jiului de Est, cu excepţia unor mape şi liste ale unor foşti legionari care nu au fost arse integral"*
 
-Opt județe au raportat distrugeri: Arad, Argeș, Giurgiu, Harghita, Hunedoara, Ialomița, Mehedinți și Sălaj. **Numai cinci vorbesc explicit despre ardere.** Giurgiu scrie „distruse din ordin”, iar Ialomița și Sălaj „distruse”. Volumul distrugerilor diferă: uneori este vorba numai despre copii sau despre documentele unor compartimente.
+Opt județe au raportat distrugeri: Arad, Argeș, Giurgiu, Harghita, Hunedoara, Ialomița, Mehedinți și Sălaj. **Numai cinci vorbesc explicit despre ardere.** Giurgiu scrie „distruse din ordin”, iar Ialomița și Sălaj „distruse”. Volumul distrugerilor diferă: pentru Argeș, nota consemnează arderea copiilor unor materiale trimise la București (`Vol. 12, L235–240`), iar pentru Hunedoara, arderea materialelor operative, nu și a celor din arhive (`Vol. 13, L97–98`).
 
 | Grup (`N = 40`) | Județe | Morți Faza 1 (total / medie) | Morți Faza 2 (total / medie) | Test pentru Faza 2 |
 |:---|:---:|:---:|:---:|:---|
@@ -69,9 +69,9 @@ Alte cetățenii apar în același volum de `14` ori (german), de câte `6` ori 
 
 ## 3. Verificări și limite
 
-- **Codificarea.** Valoarea `0` arată numai că sursele nu consemnează o distrugere. Gruparea celor opt județe amestecă situații diferite: ardere, distrugere la ordin și distrugere fără detalii. Există și cazuri rămase în afara grupului, precum Sibiul, unde arhiva a ars odată cu clădirea (`Vol. 13, L1106–1109`), și Sighetu Marmației, unde documentele au fost arse la pătrunderea unor grupuri în sediu (`Vol. 3, L6165–6170`).
-- **Perioada.** `Vol. 10` se oprește la `17 decembrie`. El nu poate spune nimic despre zilele de după `22 decembrie`.
-- **Tăcerea surselor.** Lipsa unei mențiuni nu dovedește lipsa unei activități. Pista sovietică este discutată în capitolul 16, în Anexa E.11 și în [HIP-005](HIP-005-anatomia-cifrelor-turisti-sovietici.md), [HIP-010](HIP-010-interventia-sovietica-si-contradictia-t0.md) și [HIP-012](HIP-012-mitul-malta-panama-doctrina-brejnev.md).
+- **Codificarea.** Valoarea `0` arată numai că sursele nu consemnează o distrugere. Grupul celor opt județe reunește situații diferite: ardere, distrugere la ordin și distrugere fără detalii. Există și cazuri rămase în afara grupului, precum Sibiul, unde arhiva a ars odată cu clădirea (`Vol. 13, L1106–1109`), și Sighetu Marmației, unde documentele au fost arse la pătrunderea unor grupuri în sediu (`Vol. 3, L6165–6170`).
+- **Perioada.** `Vol. 10` cuprinde note datate până la `17 decembrie` și nu conține informații despre zilele de după `22 decembrie`.
+- **Tăcerea surselor.** Lipsa unei mențiuni nu dovedește lipsa unei activități. Explicația prin intervenția sovietică este discutată în capitolul 16, în Anexa E.11 și în [HIP-005](HIP-005-anatomia-cifrelor-turisti-sovietici.md), [HIP-010](HIP-010-interventia-sovietica-si-contradictia-t0.md) și [HIP-012](HIP-012-mitul-malta-panama-doctrina-brejnev.md).
 
 ---
 
