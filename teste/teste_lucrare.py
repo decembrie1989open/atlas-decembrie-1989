@@ -666,6 +666,33 @@ def etapele_verificarii_statistice():
     return erori
 
 
+@test("Criteriile de reținere a unei ipoteze: patru, cu exemple dintre fișele abandonate")
+def criteriile_de_retinere():
+    """Prinde un criteriu pierdut și un exemplu de ipoteză „nereținută” care a fost reținută."""
+    tabelul = re.search(
+        r"(?ms)^\| Criteriul \| Condiția \| Aplicarea la Ipoteza III \| Ipoteză nereținută \|\n.*?\n\n",
+        TEXTUL,
+    )
+    if not tabelul:
+        return ["lipsește tabelul criteriilor"]
+    randuri = re.findall(r"(?m)^\| (\d)\. .*\| ([^|]+) \|$", tabelul[0])
+    erori = []
+    if [numar for numar, _ in randuri] != ["1", "2", "3", "4"]:
+        erori.append(f"criteriile din tabel sunt {[numar for numar, _ in randuri]}, nu 1–4")
+    anexa_f = TEXTUL.split("\n## Anexa F", 1)[1]
+    abandonate = re.findall(r"(?m)^\| `(HIP-\d{3})` \|", anexa_f)
+    for numar, exemplu in randuri:
+        for fisa in coduri_de_fise(exemplu):
+            if fisa not in abandonate:
+                erori.append(f"criteriul {numar}: {fisa} nu este printre fișele din Anexa F")
+    schema = re.search(
+        r'(?s)<div class="table-card etape criterii">.*?</table>', continut("metodologie.html")
+    )
+    if not schema or len(re.findall(r'class="et-nr"', schema[0])) != 4:
+        erori.append("metodologie.html: schema criteriilor lipsește sau nu are patru criterii")
+    return erori
+
+
 # Numerele ipotezelor
 
 

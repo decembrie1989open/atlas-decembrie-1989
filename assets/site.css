@@ -1555,6 +1555,8 @@ main .etape { --faza: var(--oxford); margin: 14px 0 26px !important; border: 1px
 .etape tr.rand-grup + tr th[scope="row"]::after { top: 12px; }
 .etape tr:last-child th[scope="row"]::after { bottom: auto; height: 14px; }
 .etape tr.rand-grup ~ tr.rand-grup ~ tr .et-nr::before { background: var(--burgundy); }
+/* Criteriile de reținere a unei ipoteze: aceeași schemă, fără linia succesiunii */
+.criterii tbody th[scope="row"]::after { content: none !important; }
 @media (min-width: 1121px) { main .pagina .m-card > .table-card.etape { grid-column: 1 / -1; } }
 @media (max-width: 720px) {
   .etape table.data-grid, .etape tbody, .etape tr, .etape td, .etape tbody th { display: block; width: auto; }
@@ -1565,4 +1567,5 @@ main .etape { --faza: var(--oxford); margin: 14px 0 26px !important; border: 1px
   .etape tbody tr:not(.rand-grup) td:last-child { margin: 0 16px 16px 62px; padding: 9px 12px; }
   .etape tbody tr:not(.rand-grup) td:nth-child(n+3)::before { content: "Aplicarea la Ipoteza III"; display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
   .etape tbody tr:not(.rand-grup) td:last-child::before { content: "Exemplu"; }
+  .etape.criterii tbody tr:not(.rand-grup) td:last-child::before { content: "Ipoteză nereținută"; }
 }

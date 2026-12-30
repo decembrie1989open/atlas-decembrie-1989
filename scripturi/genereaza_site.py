@@ -371,8 +371,17 @@ def html_rand(rand, numar_coloane, numerice, cu_antet):
     return f"<tr>{rezultat}</tr>"
 
 
-def html_tabel_etape(antet, randuri):
-    """Etapele verificării statistice: același tabel, desenat ca schemă."""
+# Tabelele din partea I desenate ca schemă, cu rândurile numerotate în cercuri: prima coloană →
+# clasa CSS și denumirea
+SCHEME = {
+    "Etapa": ("etape", "Etapele verificării statistice"),
+    "Criteriul": ("etape criterii", "Criteriile de reținere a unei ipoteze"),
+}
+
+
+def html_schema(antet, randuri):
+    """Un tabel din SCHEME: același conținut, desenat ca schemă."""
+    clasa, denumire = SCHEME[antet[0]]
     coloane = "".join(
         f'<th scope="col" style="cursor:default;">{html_linie(coloana)}</th>' for coloana in antet
     )
@@ -381,8 +390,8 @@ def html_tabel_etape(antet, randuri):
         for rand in randuri
     )
     return (
-        '<div class="table-card etape">'
-        '<table class="data-grid" aria-label="Etapele verificării statistice">\n'
+        f'<div class="table-card {clasa}">'
+        f'<table class="data-grid" aria-label="{denumire}">\n'
         f"<thead><tr>{coloane}</tr></thead>\n"
         f"<tbody>\n{continut}\n</tbody></table></div>"
     )
@@ -397,8 +406,8 @@ def html_tabel(bloc, denumire):
     ]
     cu_antet = bloc.capitol in CAPITOLE_CU_ANTET_DE_RAND
     randuri = [html_rand(rand, len(antet), numerice, cu_antet) for rand in bloc.sursa[2:]]
-    if bloc.capitol == "P1" and antet[0] == "Etapa":
-        return html_tabel_etape(antet, randuri)
+    if bloc.capitol == "P1" and antet[0] in SCHEME:
+        return html_schema(antet, randuri)
 
     coloane = ""
     for coloana, este_numerica in zip(antet, numerice):
