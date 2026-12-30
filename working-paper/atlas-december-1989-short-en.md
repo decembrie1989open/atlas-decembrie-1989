@@ -4,7 +4,7 @@
 
 **About the author:** Bogdan Cioc has worked on projects in natural language processing. The perspective of the study is that of language technology, not that of a historian. The study is independent and belongs to the project *December 1989 · Open Data*, under whose name the previous versions were published.
 
-**Short English version, based on Working Paper v4.6 (December 2026) | December 1989 · Open Data (independent project in text and data analysis) | Concept DOI: `10.5281/zenodo.25481446`**
+**Short English version, based on Working Paper v4.7 (December 2026) | December 1989 · Open Data (independent project in text and data analysis) | Concept DOI: `10.5281/zenodo.25481446`**
 
 **Interactive site and data (in Romanian):** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`
 
@@ -14,7 +14,7 @@
 >
 > In two runs, the language model assigned the same code to a fragment in 87.3% of cases (kappa 0.782), and true or false information about the city and the death toll did not systematically change its codes. It nevertheless recognised the city in 24.2% of its answers (95% interval: 18.7–29.1%; the protocol required an upper limit below 15%), although the names had been removed. The procedure is therefore called *coding of masked texts*, not blind coding. Agreement with human coders has not been measured; this is the main limit of the method.
 
-This is not a translation. It is a self-contained account of the method and of three applications. The Romanian version, of 142 pages, remains the reference text: it contains all ten hypotheses, the rules, the tables and the documentary file. Chapter numbers in this text refer to it.
+This is not a translation. It is a self-contained account of the method and of three applications. The Romanian version, of 143 pages, remains the reference text: it contains all ten hypotheses, the rules, the tables and the documentary file. Chapter numbers in this text refer to it.
 
 ---
 

@@ -23,7 +23,7 @@ ipoteze_conexe: [HIP-016, HIP-017, HIP-018, HIP-020, HIP-029]
 
 # HIP-019 — Orașe vecine, bilanțuri diferite: patru condiții locale (`22–27 decembrie 1989`)
 
-**Locul în lucrare (v4.6):** Ipoteza II. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități; capitolul 9, Figura 19; Anexele A.2 și E.2.
+**Locul în lucrare (v4.7):** Ipoteza II. Diferențele dintre bilanțurile unor orașe vecine, după 22 decembrie, se explică parțial prin patru condiții locale: comanda unică, absența civililor înarmați, evidența cadrelor Securității și verificarea reciprocă între unități; capitolul 9, Figura 19; Anexele A.2 și E.2.
 
 **Verdict:** Exploratorie. Potrivit documentelor, orașele în care trei dintre cele patru condiții (C1–C3) erau mai bine îndeplinite au avut mai puțini morți; codificatorii au recunoscut însă o parte dintre orașe, iar fără codurile lor relația nu se mai observă. Cazul Turda rămâne parțial neexplicat.
 

@@ -3,9 +3,9 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481446.svg)](https://doi.org/10.5281/zenodo.25481446)
 
 **Autor:** Bogdan Cioc  
-**Working Paper v4.6 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
+**Working Paper v4.7 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
-- **Lucrarea (PDF, 142 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
+- **Lucrarea (PDF, 143 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
 - **Versiunea scurtă în engleză / Short English version:** [pagina](https://decembrie1989open.github.io/atlas-decembrie-1989/en/) · [PDF](working-paper/atlas-december-1989-short-en.pdf) · [Markdown](working-paper/atlas-december-1989-short-en.md). Prezintă metoda și trei aplicații; lucrarea în română este textul de referință.
 - **Site interactiv:** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)
 - **DOI (toate versiunile):** [10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)
@@ -19,7 +19,7 @@ Studiul examinează ce afirmații despre Revoluția din decembrie 1989 pot fi ve
 
 Rechizitoriul din 2019, sursa bilanțului pe județe, și cel din 29 iulie 2022, versiunea de referință a acuzării, sunt acte pe care nicio instanță nu le-a confirmat pe fond; cauza a fost restituită definitiv la parchet la 20 septembrie 2024. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.
 
-v4.6 revizuiește v4.5, fără modificarea datelor, a testelor și a tăriei verdictelor. Verdictul Ipotezei I precizează că asocierea nu este confirmată pe date independente. Lucrarea, fișele ipotezelor, documentația datelor, site-ul, figurile și versiunea engleză au fost supuse unei lecturi critice: formulările aproximative, neclare sau colocviale au fost înlocuite, au fost adăugate precizări și trimiteri, iar remarcile fără funcție au fost eliminate. Titlurile a șapte capitole și ale a 51 de secțiuni sunt reformulate, iar 31 de afirmații inexacte sunt corectate (Anexa D). Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D. Erata enumeră cele 216 corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, 1 în v3.7, 69 în v3.8, 2 în v3.8.1, 25 în v4.0, 3 în v4.1, 2 în v4.2, 2 în v4.3, 6 în v4.4 și 31 în v4.6; v4.5 nu conține corecturi. Cele din v4.3, v4.4 și v4.6 se află în Anexa D, iar celelalte, împreună cu istoricul versiunilor, pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html#anexa-d) și în [`erata-v3.2-v4.2.md`](working-paper/erata-v3.2-v4.2.md).
+v4.7 revizuiește v4.6, fără modificarea datelor, a testelor statistice și a verdictelor. Titlul și rezumatul folosesc termenul *modele mari de limbaj* (*Large Language Models*, LLM). Criteriile după care au fost reținute ipotezele sunt prezentate într-un tabel, cu aplicarea lor la Ipoteza III și cu exemple de ipoteze nereținute. Programele și testele de regresie au fost rescrise pentru a fi citite mai ușor, iar rezultatele lor au rămas aceleași. Patru neconcordanțe dintre text și programe sunt corectate (Anexa D). Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D. Erata enumeră cele 220 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, 1 în v3.7, 69 în v3.8, 2 în v3.8.1, 25 în v4.0, 3 în v4.1, 2 în v4.2, 2 în v4.3, 6 în v4.4, 31 în v4.6 și 4 în v4.7; v4.5 nu conține corecturi. Cele din v4.3, v4.4, v4.6 și v4.7 se află în Anexa D, iar celelalte, împreună cu istoricul versiunilor, pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html#anexa-d) și în [`erata-v3.2-v4.2.md`](working-paper/erata-v3.2-v4.2.md).
 
 ## Corpusul
 
@@ -151,7 +151,7 @@ Rechizitoriul din 2022 atribuie forțelor MApN circa 12,6 milioane de cartușe t
 - **Anexa A — Datele, regulile și testele** (A.1–A.9): testele complete pe județe, regula codificării C1–C4, codificarea și localizarea deceselor din București, relațiile textuale, explicația procedurală a mențiunilor din rechizitorii, atestările termenului „terorist”, neconcordanțele numerice, debutul focului în 14 orașe, dintre care unul rămâne nedatat și codificarea deceselor de la Timișoara.
 - **Anexa B — Abrevieri și notații**
 - **Anexa C — Lista celor 43 de surse**, sursele complementare și bibliografia
-- **Anexa D — Erată**: corespondența numerelor vechi cu cele noi, corecturile din v4.3, v4.4 și v4.6, reformulările din v4.3, titlurile reformulate în v4.6 și un rezumat al versiunilor anterioare
+- **Anexa D — Erată**: corespondența numerelor vechi cu cele noi, corecturile din v4.3, v4.4, v4.6 și v4.7, reformulările din v4.3, titlurile reformulate în v4.6 și un rezumat al versiunilor anterioare
 - **Anexa E — Dosar documentar** (E.1–E.13): materialul istoric strâns în timpul studiului, cu versiunile contradictorii și contraprobele; metoda și rezultatele statistice sau textuale pot fi evaluate fără el
 
 Abrevierile, sursele și erata sunt disponibile și pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html).
@@ -204,7 +204,7 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `ghid.html` | Ghidul pentru istorici, juriști și jurnaliști (capitolul 19) |
 | `anexe.html` | Lista secțiunilor din Anexele A și E, abrevieri, surse, bibliografie, erată și ipotezele de lucru care nu au fost reținute (Anexa F) |
 | `assets/` | Stilurile și scripturile comune ale site-ului |
-| `working-paper/` | Lucrarea v4.6 și versiunea ei scurtă în engleză, în Markdown și PDF |
+| `working-paper/` | Lucrarea v4.7 și versiunea ei scurtă în engleză, în Markdown și PDF |
 | `en/` | Pagina versiunii engleze |
 | `texte/` | Cele 33 de texte incluse și descrierea regimului lor juridic |
 | `figuri/` | Cele 14 planșe (PNG, 300 DPI) și, în `figuri/scheme/`, imaginile celor 27 de figuri explicative (`m1`–`m16`, `g1`–`g8`, `c1`–`c3`), care pe site și în PDF sunt redate ca text (HTML), nu ca imagini; `figuri/scheme-en/` cuprinde cele opt figuri ale versiunii engleze |

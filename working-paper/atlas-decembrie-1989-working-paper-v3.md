@@ -2,10 +2,10 @@
 
 **Autor:** Bogdan Cioc  
 **Despre autor:** Bogdan Cioc a lucrat în proiecte de prelucrare automată a limbajului. Perspectiva studiului este cea a tehnologiei limbajului, nu cea a unui istoric. Lucrarea este independentă și face parte din proiectul *Decembrie 1989 · Open Data*, sub numele căruia au fost publicate versiunile anterioare.  
-**Working Paper v4.6 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
+**Working Paper v4.7 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv și date:** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`  
 **Corpus analizat:** 43 de surse, 1.400.902 cuvinte (77,9% din afara Fondului SRI): 33 de texte incluse în repository și 10 surse externe, indicate prin link | 193 de ancore cu citat în fișele de ipoteză și 492 de citate în lucrare și pe site, verificate automat | 14 planșe și 27 de figuri explicative  
-**Notă de versiune:** v4.6 revizuiește v4.5, fără modificarea datelor, a testelor și a tăriei verdictelor. Verdictul Ipotezei I precizează că asocierea nu este confirmată pe date independente. Lucrarea, fișele ipotezelor, documentația datelor, site-ul, figurile și versiunea engleză au fost supuse unei lecturi critice: formulările aproximative, neclare sau colocviale au fost înlocuite, au fost adăugate precizări și trimiteri, iar remarcile fără funcție au fost eliminate. Titlurile a șapte capitole și ale a 51 de secțiuni sunt reformulate, iar 31 de afirmații inexacte sunt corectate (Anexa D). Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D, iar corecturile din v3.2–v4.2, în erata de pe site.
+**Notă de versiune:** v4.7 revizuiește v4.6, fără modificarea datelor, a testelor statistice și a verdictelor. Titlul și rezumatul folosesc termenul *modele mari de limbaj* (*Large Language Models*, LLM). Criteriile după care au fost reținute ipotezele sunt prezentate într-un tabel, cu aplicarea lor la Ipoteza III și cu exemple de ipoteze nereținute. Programele și testele de regresie au fost rescrise pentru a fi citite mai ușor, iar rezultatele lor au rămas aceleași. Patru neconcordanțe dintre text și programe sunt corectate (Anexa D). Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D, iar corecturile din v3.2–v4.2, în erata de pe site.
 
 ---
 
@@ -2334,7 +2334,7 @@ Lista cuprinde izvoarele și lucrările citate sau incluse în corpus. Codul din
 
 Anexa F este nouă în versiunea 4.5. În versiunea 3.2, litera F desemna erata, devenită Anexa D începând cu versiunea 3.3; adresa veche de pe site, `anexe.html#anexa-f`, duce în continuare la erată.
 
-### Modificările din versiunile 3.3–4.6
+### Modificările din versiunile 3.3–4.7
 
 Cele 177 de corecturi introduse în versiunile 3.2–4.2 și istoricul complet al acestor versiuni se află pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html#anexa-d) și în fișierul [`erata-v3.2-v4.2.md`](https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/working-paper/erata-v3.2-v4.2.md). Pe scurt:
 
@@ -2352,6 +2352,8 @@ Versiunea 4.4 nu modifică verdictele. Ea adaugă o versiune scurtă în englez�
 Versiunea 4.5 nu modifică datele, testele și verdictele. Ea adaugă, la începutul părții I, două secțiuni: una arată cum este verificată o ipoteză, după tipul probei, iar cealaltă, cum s-a ajuns la cele zece ipoteze, pornind de la 29 de ipoteze de lucru propuse de modelul de limbaj, și ce rezultă de aici pentru valoarea testelor. Ipotezele de lucru care nu au fost reținute sunt enumerate în Anexa F, cu motivul fiecăreia. Versiunea nu conține corecturi.
 
 Versiunea 4.6 nu modifică datele, testele și tăria verdictelor. Verdictul Ipotezei I precizează, în plus, că asocierea nu este confirmată pe date independente, iar partea I arată care teste au respectat ordinea etapelor și care este consecința abaterilor. Versiunea este rezultatul unei lecturi critice a formulărilor, în care fiecare propunere a fost verificată de un al doilea cititor (capitolul 5, *Folosirea inteligenței artificiale*). Tabelul corecturilor introduse în v4.6 cuprinde cele 31 de afirmații inexacte din lucrare. Alte corecturi, în 38 de locuri din fișele ipotezelor, din README, din documentația datelor, de pe site și din figuri și în opt locuri din versiunea engleză, nu sunt cuprinse în tabel. Ultimul tabel al secțiunii redă titlurile schimbate; titlurile și reformulările nu sunt numărate printre corecturi. Anexa F cuprinde, în plus, o ipoteză examinată după cele 29 de fișe și nereținută, despre un grup format înainte de 1989 și legăturile atribuite unor generali cu serviciile sovietice. Cele șase etape ale verificării statistice, descrise în v4.5 într-un paragraf, sunt prezentate într-un tabel, împreună cu aplicarea lor la Ipoteza III și cu exemple. Lucrarea este semnată de autor, prezentat la începutul ei.
+
+Versiunea 4.7 nu modifică datele, testele statistice și verdictele. Termenul general *modele de limbaj* este înlocuit, în titlu, în rezumat și la prima folosire, cu termenul consacrat, *modele mari de limbaj* (*Large Language Models*, LLM); subtitlul anterior era *Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989*. Cele patru criterii după care au fost reținute ipotezele, descrise până acum într-un paragraf, sunt prezentate într-un tabel. Programele și testele de regresie au fost rescrise pentru a fi citite mai ușor; rezultatele, imaginile și paginile generate au fost comparate cu cele anterioare și au rămas identice. După această comparație au fost uniformizată notația cifrelor afișate de programe și corectat un raport afișat trunchiat, care nu apare în lucrare. Tabelul corecturilor introduse în v4.7 cuprinde neconcordanțele dintre text și programe, găsite la rescriere.
 
 ### Corecturi introduse în v4.3
 
@@ -2406,6 +2408,15 @@ Versiunea 4.6 nu modifică datele, testele și tăria verdictelor. Verdictul Ipo
 | Anexa E.13: cifra de 478.141 de cartușe era prezentată ca total consemnat de registru | Registrul consemnează consumul pe categorii; cifra este suma, calculată în studiu, a celor nouă categorii de cartușe de 7,62 mm și de 14,5 mm |
 | Anexa E.13: rechizitoriile s-ar fi referit la toate instituțiile | Rechizitoriile numesc MApN, serviciile de informații, justiția și mass-media |
 | Anexa E.13: întrebarea adresată fostului șef al instituției ar fi privit deținătorul simulatoarelor | Întrebarea privea existența simulatoarelor |
+
+### Corecturi introduse în v4.7
+
+| În versiunile anterioare | În v4.7 |
+|---|---|
+| Capitolul 3: toate cele 194 de ancore din fișele ipotezelor erau prezentate ca verificate automat | Numai 193 însoțesc un citat, căutat automat; una, din fișa `HIP-003`, indică o numărătoare de cuvinte, refăcută de un alt script. O ancoră fără citat care nu este declarată devine eroare |
+| Capitolul 3: toleranța de cinci linii era indicată pentru toate citatele | La extrasele din `extractii/`, programul folosea patru linii. El folosește acum cinci peste tot; rezultatul este același |
+| Capitolul 4: scriptul testelor pe județe era descris ca citind setul de date județean | Cifrele județelor erau scrise în program, ca și în cel al planșelor. Ambele programe citesc acum tabelul publicat; valorile erau identice |
+| Capitolele 4 și 12: două secvențe comune ar fi fost unite într-un pasaj numai după numărul cuvintelor dintre ele | Programul cere, în plus, ca distanța dintre secvențe să difere de la un text la altul cu cel mult trei cuvinte. Fără această condiție, textul comun al Raportului Senatului și al rechizitoriului din 2019 ar avea 5.851 de cuvinte în loc de 5.836 (`date/protocol_controale_text.md`) |
 
 ### Reformulări introduse în v4.3
 
