@@ -22,8 +22,10 @@ CUM AJUNGE UN PARAGRAF DIN LUCRARE PE SITE
 4. genereaza() verifică rezultatul: fiecare bloc al lucrării apare pe site, un paragraf lung nu se
    repetă pe aceeași pagină, iar adresele din interiorul site-ului există.
 
-Generarea se oprește dacă o zonă rămâne goală, dacă marcajul ei nu este cunoscut sau dacă numește un
-capitol ori o secțiune care nu există în lucrare.
+Generarea se oprește dacă o zonă rămâne goală, dacă marcajul sau o opțiune a ei nu este cunoscută,
+dacă numește un capitol, o secțiune ori o ipoteză care nu există în lucrare sau dacă opțiunile ei ar
+lăsa pe dinafară o listă ori un tabel. Dacă verificarea de la pasul 4 găsește o problemă, nicio
+pagină nu se scrie. O pagină rămasă în urma lucrării nu este o problemă: generarea o aduce la zi.
 
 ZONELE MARCATE
 
@@ -595,6 +597,18 @@ FELUL_BLOCULUI = {
     "nota": "nota",
     "autor": "autor",
 }
+# Opțiunile zonelor, explicate la începutul fișierului.
+OPTIUNI = {
+    "tabele",
+    "fara-titlu",
+    "carduri",
+    "rand",
+    "grupa-titlu",
+    "stats",
+    "fara-lead",
+    "inline",
+}
+OPTIUNI_CU_INTERVAL = {"p", "f"}
 SFARSIT_NELIMITAT = 99  # „p=2-”: până la ultimul paragraf
 FRAZA = re.compile(r"(?<=[.!?])\s+(?=(?:<[^>]+>|[„*])*[A-ZĂÂÎȘȚ])")
 
@@ -602,11 +616,17 @@ FRAZA = re.compile(r"(?<=[.!?])\s+(?=(?:<[^>]+>|[„*])*[A-ZĂÂÎȘȚ])")
 def citeste_marcajul(marcaj):
     """„3 | sectiune: Corpusul | fara-titlu p=2” → locul, cererea și opțiunile, ca dicționar."""
     campuri = [camp.strip() for camp in marcaj.split("|")]
+    if len(campuri) not in (2, 3):
+        raise ValueError("marcajul are forma „LOC | CE | opțiuni”")
     optiuni = {}
-    if len(campuri) > 2:
-        for optiune in campuri[2].split():
-            nume, _, valoare = optiune.partition("=")
-            optiuni[nume] = valoare
+    for optiune in campuri[2].split() if len(campuri) == 3 else ():
+        nume, egal, valoare = optiune.partition("=")
+        if nume in OPTIUNI_CU_INTERVAL:
+            if not re.fullmatch(r"\d+(-\d*)?", valoare):
+                raise ValueError(f"opțiunea „{optiune}” cere un interval, de forma „{nume}=1-2”")
+        elif nume not in OPTIUNI or egal:
+            raise ValueError(f"opțiune necunoscută: „{optiune}”")
+        optiuni[nume] = valoare
     return campuri[0], campuri[1], optiuni
 
 
@@ -803,8 +823,10 @@ def html_text(afisate, optiuni):
 def html_enunt(tabel, numar):
     """Propoziția unei ipoteze din tabelul capitolului 1, până la primul „;”."""
     randuri = map(celule, tabel.sursa[2:])
-    enunt = next(rand[1] for rand in randuri if rand[0].strip("*") == numar)
-    return html_linie(enunt.split(";")[0] + ".")
+    enunturi = [rand[1] for rand in randuri if rand[0].strip("*") == numar]
+    if not enunturi:
+        raise ValueError(f"ipoteza {numar} nu se află în tabelul capitolului 1")
+    return html_linie(enunturi[0].split(";")[0] + ".")
 
 
 def desparte_titlul(bloc):
@@ -826,11 +848,18 @@ def alege_fraze(bloc, continut, indicatie):
 
 
 def html_fragmente(afisate, optiuni):
-    """Paragrafe din care se ia numai o parte sau care intră în interiorul altui element."""
+    """Paragrafe din care se ia numai o parte sau care intră în interiorul altui element.
+
+    Numai titlul secțiunii poate lipsi; un alt bloc (listă, tabel, figură) ar rămâne neafișat.
+    """
     fragmente = []
     for bloc in afisate:
-        if bloc.fel not in ("p", "autor"):
+        if bloc.fel == "h3":
             continue
+        if bloc.fel not in ("p", "autor"):
+            raise ValueError(
+                f"un bloc de felul „{bloc.fel}” nu poate fi afișat cu „inline”, „fara-lead” sau „f=”"
+            )
         continut = desparte_titlul(bloc)[1] if "fara-lead" in optiuni else bloc.html
         if "f" in optiuni:
             continut = alege_fraze(bloc, continut, optiuni["f"])
@@ -1222,7 +1251,10 @@ def genereaza():
 
 
 def main():
-    """Rescrie paginile schimbate sau, cu --proba, numai le verifică."""
+    """Rescrie paginile schimbate sau, cu --proba, numai le verifică.
+
+    Paginile nu se scriu dacă s-a găsit o problemă: site-ul ar rămâne cu ea.
+    """
     try:
         vechi, noi, probleme, blocuri = genereaza()
     except ValueError as eroare:
@@ -1231,6 +1263,8 @@ def main():
     if "--proba" in sys.argv:
         for nume in schimbate:
             probleme.append(f"{nume} nu este la zi cu lucrarea; rulați scripturi/genereaza_site.py")
+    elif probleme:
+        print("Nicio pagină nu a fost scrisă, din cauza problemelor de mai jos.")
     else:
         for nume in schimbate:
             (R / nume).write_text(noi[nume], encoding="utf8")

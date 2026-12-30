@@ -30,9 +30,10 @@ import csv
 import json
 import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
 from PIL import Image
@@ -297,6 +298,7 @@ MARIME_FOTOGRAFIE = (240, 300)
 FOTOGRAFII = {}  # completate, ca și mulțimile următoare, de pregateste_fotografiile()
 FARA_ACORD = set()  # există o imagine, dar titularul a refuzat reproducerea ei
 NECONFIRMATE = set()  # există o imagine, dar sursa nu arată sigur că este a persoanei
+NEPUBLICATE = ("refuzate", "neconfirmate")  # regimurile imaginilor care nu intră în pagină
 DREPTURI = {
     "rezervate": (
         "Drepturile aparțin titularului; imaginea nu intră sub licența CC BY 4.0 și se retrage la "
@@ -311,6 +313,9 @@ DREPTURI = {
 ACTORUL_CU_DOCUMENT = "stanculescu"
 # Parte a unor conflicte, dar fără fișă și fără loc în schemă
 GRUPUL_DE_OFITERI = "ofiteri-mapn"
+# Câmpurile unei relații neafișate care se caută în pagină și lungimea fragmentelor, în cuvinte
+CAMPURI_ASCUNSE = ("citat", "relatie", "nota", "contraproba")
+CUVINTE_LA_RAND = 6
 
 
 # Datele calendaristice
@@ -391,15 +396,20 @@ def text_html(text):
     return escape(str(text), quote=True)
 
 
-def citat(relatie):
-    """Citatul relației, cu numele persoanelor fără fișă înlocuite de o descriere."""
-    text = re.sub(r"\s+", " ", relatie["citat"]).strip()
+def fara_nume_straine(text):
+    """Textul unui citat, cu numele persoanelor fără fișă înlocuite de o descriere."""
     for tipar, inlocuire in INLOCUIRI:
-        text_nou = re.sub(tipar, inlocuire, text)
-        if text_nou != text:
-            CITATE_INLOCUITE.append((relatie["id"], relatie["sursa"]))
-        text = text_nou
+        text = re.sub(tipar, inlocuire, text)
     return text
+
+
+def citat(relatie):
+    """Citatul relației, așa cum apare în pagină; cele cu nume înlocuite se țin minte."""
+    text = re.sub(r"\s+", " ", relatie["citat"]).strip()
+    text_nou = fara_nume_straine(text)
+    if text_nou != text:
+        CITATE_INLOCUITE.append((relatie["id"], relatie["sursa"]))
+    return text_nou
 
 
 def nota_relatiei(relatie):
@@ -586,13 +596,33 @@ def adauga_fotografiile_libere(id_dupa_nume):
             FOTOGRAFII[id_actor] = fotografie_libera(rand_tabel, id_actor)
 
 
+def verifica_regimurile(randuri, id_dupa_nume):
+    """Oprește programul dacă un actor are și o imagine care se publică, și una care nu se publică.
+
+    După ordinea rândurilor, pagina ar putea arăta fotografia și ar spune totodată că lipsește.
+    """
+    regimuri = defaultdict(set)
+    for rand_tabel in randuri:
+        regimuri[rand_tabel["actor"]].add(rand_tabel["drepturi"])
+    for actor, ale_lui in regimuri.items():
+        nepublicate = sorted(ale_lui & set(NEPUBLICATE))
+        if nepublicate and ale_lui - set(NEPUBLICATE):
+            raise SystemExit(
+                f"portrete-rezervate.tsv: {id_dupa_nume.get(actor, actor)} are și o imagine care "
+                f"se publică, și una cu regimul „{', '.join(nepublicate)}”; se păstrează un "
+                "singur regim"
+            )
+
+
 def adauga_fotografiile_rezervate(id_dupa_nume):
     """Adaugă imaginile cu alt regim; cele refuzate ori neconfirmate nu se publică.
 
     O imagine aleasă aici o înlocuiește pe cea liberă. Refuzul sau îndoiala se rețin numai când
-    actorul nu are altă imagine.
+    actorul nu are o imagine liberă.
     """
-    for rand_tabel in citeste_tabel("portrete-rezervate.tsv", "\t"):
+    randuri = citeste_tabel("portrete-rezervate.tsv", "\t")
+    verifica_regimurile(randuri, id_dupa_nume)
+    for rand_tabel in randuri:
         if rand_tabel["actor"] not in id_dupa_nume:
             raise SystemExit(f"portrete-rezervate.tsv: actor necunoscut, {rand_tabel['actor']}")
         id_actor = id_dupa_nume[rand_tabel["actor"]]
@@ -1967,24 +1997,155 @@ def verifica_afirmatiile_fixe():
     assert len(tarzii) == 1
 
 
-def verifica_relatiile_ascunse(html, atribuiri):
-    """Oprește programul dacă pagina cuprinde ceva dintr-o relație care nu se afișează."""
-    perechi_scrise = {(x["a"], x["t"]) for x in atribuiri}
-    perechi_afisate = {(r["actor_id"], r["tinta_id"]) for r in RELATII if r["tip"] == "atribuire"}
+def simplificat(text):
+    """Cuvintele textului, cu litere mici, fără diacritice, despărțite și mărginite de spații."""
+    descompus = unicodedata.normalize("NFKD", text.lower())
+    fara_semne = "".join(c for c in descompus if not unicodedata.combining(c))
+    return f" {' '.join(re.findall(r'\w+', fara_semne))} "
+
+
+def textul_din_html(html):
+    """Textul unei părți din pagină, simplificat: fără etichete, dar cu valorile atributelor."""
+    atribute = " ".join(re.findall(r'\w="([^"]*)"', html))
+    return simplificat(unescape(re.sub(r"<[^<>]+>", " ", html) + " " + atribute))
+
+
+def fisele_din_pagina(html):
+    """Fișele actorilor și ale structurilor: {„actor-…” sau „structura-…”: HTML-ul fișei}."""
+    tipar = (
+        r'(?s)<details class="actor[^"]*" id="([^"]+)">(.*?)(?=<details class="actor|</section>)'
+    )
+    return dict(re.findall(tipar, html))
+
+
+def perechile_din_pagina(html, fise):
+    """Perechile pe care le arată pagina: (tipul relației, actorul, ținta, numărul afirmațiilor).
+
+    Se citesc din pagina scrisă: datele schemei, listele țintelor și titlurile din fișele actorilor.
+    Numărul este None unde pagina nu îl arată.
+    """
+    date_schema = json.loads(re.search(r'(?s) id="date-actori">(.*?)</script>', html)[1])
+    perechi = [("atribuire", x["a"], x["t"], x["n"]) for x in date_schema["atr"]]
+    for la_moment in date_schema["con"]:
+        perechi += [("conflict", x["a"], x["b"], None) for x in la_moment]
+    for id_institutie, institutie in date_schema["inst"].items():
+        for la_moment in institutie["m"]:
+            perechi += [("functie", x["a"], id_institutie, None) for x in la_moment["mem"]]
+            perechi += [
+                ("functie", id_institutie, x["la"], None) for x in la_moment["sub"] if x["c"]
+            ]
+    for tinta in TINTE:
+        lista = re.findall(
+            r'<li><a href="#actor-([^"]+)"[^>]*>[^<]*</a>: (\d+) ', fise[f"structura-{tinta}"]
+        )
+        perechi += [("atribuire", id_actor, tinta, int(numar)) for id_actor, numar in lista]
+        titlu = rf"<h5>{re.escape(text_html(NUME_TINTE[tinta]))}: (\d+) "
+        for id_actor in ACTORI:
+            for numar in re.findall(titlu, fise[f"actor-{id_actor}"]):
+                perechi.append(("atribuire", id_actor, tinta, int(numar)))
+    return perechi
+
+
+def perechi_nejustificate(perechi):
+    """Perechile din pagină fără nicio relație afișabilă ori cu alt număr de afirmații.
+
+    Relațiile afișabile se iau din tabelul întreg, nu din RELATII: astfel se verifică și alegerea
+    lor.
+    """
+    identificatori = defaultdict(list)
+    afisabile = Counter()
+    for r in TOATE_RELATIILE:
+        cheie = (r["tip"], r["actor_id"], r["tinta_id"])
+        identificatori[cheie].append(r["id"])
+        afisabile[cheie] += r["afisare"] == "da"
+    probleme = []
+    for *cheie, numar in perechi:
+        cheie = tuple(cheie)
+        relatii = ", ".join(identificatori[cheie]) or f"fără rând în relatii.csv ({cheie[0]})"
+        if not afisabile[cheie]:
+            probleme.append(f"{relatii}: perechea apare în pagină fără nicio relație afișabilă")
+        elif numar not in (None, afisabile[cheie]):
+            probleme.append(
+                f"{relatii}: pagina numără {numar} afirmații, dar se afișează {afisabile[cheie]}"
+            )
+    return probleme
+
+
+def texte_simplificate(relatie):
+    """Textele relației, simplificate, în forma din tabel și în cea pe care ar avea-o în pagină."""
+    texte = {camp: [relatie[camp]] for camp in CAMPURI_ASCUNSE}
+    texte["citat"].append(fara_nume_straine(re.sub(r"\s+", " ", relatie["citat"]).strip()))
+    texte["nota"].append(nota_relatiei(relatie))
+    return {camp: [simplificat(forma) for forma in forme] for camp, forme in texte.items()}
+
+
+def fragmente(text):
+    """Șirurile de cuvinte căutate în pagină; un text mai scurt se caută întreg."""
+    cuvinte = text.split()
+    ultimul = max(0, len(cuvinte) - CUVINTE_LA_RAND)
+    siruri = [cuvinte[i : i + CUVINTE_LA_RAND] for i in range(ultimul + 1)]
+    return {f" {' '.join(sir)} " for sir in siruri if sir}
+
+
+def texte_ascunse_gasite(ascunsa, text_pagina, afisate):
+    """Câmpurile relației ascunse din care pagina cuprinde un fragment.
+
+    Nu se socotesc fragmentele care aparțin și uneia dintre relațiile afișate, date aici.
+    """
+    permise = "|".join(
+        forma for r in afisate for forme in texte_simplificate(r).values() for forma in forme
+    )
+    return [
+        camp
+        for camp, forme in texte_simplificate(ascunsa).items()
+        if any(
+            fragment in text_pagina and fragment not in permise
+            for forma in forme
+            for fragment in fragmente(forma)
+        )
+    ]
+
+
+def fisa_partii(relatie, camp, fise):
+    """Numele fișei în care ar apărea relația; None pentru grupul de ofițeri, care nu are fișă."""
+    identificator = relatie[camp]
+    for fel in ("actor", "structura"):
+        if f"{fel}-{identificator}" in fise:
+            return f"{fel}-{identificator}"
+    if identificator == GRUPUL_DE_OFITERI:
+        return None
+    raise SystemExit(
+        f"relatii.csv: relația {relatie['id']}, neafișată: „{camp}” nu are fișă în pagină"
+    )
+
+
+def verifica_relatiile_ascunse(html):
+    """Oprește programul dacă pagina cuprinde ceva dintr-o relație care nu se afișează.
+
+    Mesajele numesc relația prin identificatorul ei; textul ei nu se afișează.
+    """
+    fise = fisele_din_pagina(html)
+    probleme = perechi_nejustificate(perechile_din_pagina(html, fise))
+    text_pagina = textul_din_html(html)
+    afisate = [r for r in TOATE_RELATIILE if r["afisare"] == "da"]
     for ascunsa in TOATE_RELATIILE:
         if ascunsa["afisare"] == "da":
             continue
-        pereche = (ascunsa["actor_id"], ascunsa["tinta_id"])
-        assert pereche not in perechi_scrise or pereche in perechi_afisate
-        for camp in ("citat", "relatie", "nota", "contraproba"):
-            text = ascunsa[camp]
-            # același text poate aparține și unei relații care se afișează
-            if text and not any(r[camp] == text for r in RELATII):
-                assert text_html(text) not in html, ("relație neafișabilă în pagină", camp)
-        dupa_inceput = html.split(f'id="actor-{ascunsa["actor_id"]}"')[1]
-        fisa_actorului = dupa_inceput.split('<details class="actor"')[0]
-        assert text_html(ascunsa["citat"][:60]) not in fisa_actorului
-    assert not re.search(r"\br\d{3}\b", html), "identificator de relație în pagină"
+        for camp in texte_ascunse_gasite(ascunsa, text_pagina, afisate):
+            probleme.append(f"{ascunsa['id']}: pagina cuprinde un fragment din „{camp}”")
+        for parte in ("actor_id", "tinta_id"):
+            fisa_ei = fisa_partii(ascunsa, parte, fise)
+            if fisa_ei is None:
+                continue
+            # în fișa unei părți se admit numai textele relațiilor afișate ale acelei părți
+            ale_partii = [r for r in afisate if ascunsa[parte] in (r["actor_id"], r["tinta_id"])]
+            text_fisa = textul_din_html(fise[fisa_ei])
+            for camp in texte_ascunse_gasite(ascunsa, text_fisa, ale_partii):
+                probleme.append(f"{ascunsa['id']}: fișa părții cuprinde un fragment din „{camp}”")
+    if re.search(r"\br\d{3}\b", html):
+        probleme.append("pagina cuprinde un identificator de relație")
+    if probleme:
+        raise SystemExit("actori.html nu a fost scris:\n" + "\n".join(dict.fromkeys(probleme)))
 
 
 # Afișarea
@@ -2016,7 +2177,7 @@ def main():
 
     verifica_afirmatiile_fixe()
     html = pagina(schema, afara, atribuiri)
-    verifica_relatiile_ascunse(html, atribuiri)
+    verifica_relatiile_ascunse(html)
     (RADACINA / "actori.html").write_text(html, encoding="utf8")
 
     print(

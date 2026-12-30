@@ -447,7 +447,10 @@ def tip_loc(sursa):
 
 
 def sursa_numita(gasit, toate_sursele):
-    """Sursa numită de o potrivire a lui RX; None, dacă potrivirea arată numai un loc."""
+    """Sursa numită de o potrivire a lui RX; None, dacă potrivirea arată numai un loc.
+
+    Volumele fondului SRI sunt publicate în texte/; lipsa unuia numit în text oprește programul.
+    """
     fel = gasit.lastgroup
     if fel and fel[0] == "s" and fel[1:].isdigit():
         return NUME[int(fel[1:])][1]
@@ -458,7 +461,14 @@ def sursa_numita(gasit, toate_sursele):
         return SENAT[gasit["rom"]]
     if gasit["vol"]:
         volum = rf"PRM-1989-sri-fond-11408-vol{gasit['nrvol']}(?:-.*)?"
-        return next((sursa for sursa in toate_sursele if re.fullmatch(volum, sursa)), None)
+        numita = next((sursa for sursa in toate_sursele if re.fullmatch(volum, sursa)), None)
+        if numita is None:
+            context = gasit.string[max(0, gasit.start() - 40) : gasit.end() + 20].strip()
+            sys.exit(
+                f"[EROARE] Vol. {gasit['nrvol']} al fondului SRI este numit în text („{context}”), "
+                f"dar PRM-1989-sri-fond-11408-vol{gasit['nrvol']}*.txt lipsește din texte/."
+            )
+        return numita
     return None
 
 

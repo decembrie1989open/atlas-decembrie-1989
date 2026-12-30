@@ -13,7 +13,8 @@ Folosire:
 
 Tabelul este date/controale_documentare.csv. D1 folosește stenograma din texte_externe/, iar D4,
 date/decese_timisoara_post22.csv; cifrele de la D2, D3 și D4 (a, b) sunt cele din protocol. Fără
-texte_externe/, D1 nu se poate reface; valorile lui sunt citite din tabel.
+texte_externe/, D1 nu se poate reface; valorile lui sunt citite din tabel. Dacă nici tabelul nu le
+cuprinde, programul se oprește, fără să scrie nimic.
 """
 
 import csv
@@ -311,6 +312,11 @@ def main():
     din_stenograma = d1()
     if din_stenograma is None:
         randuri = [r for r in vechi if r[0] == "D1"]
+        if not randuri:
+            sys.exit(
+                "[EROARE] D1: stenograma lipsește din texte_externe/, iar valorile ei nu se află în "
+                "date/controale_documentare.csv."
+            )
     else:
         randuri = randuri_scrise(din_stenograma)
     randuri += randuri_scrise(d2() + d3() + d4())

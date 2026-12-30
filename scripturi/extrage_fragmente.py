@@ -708,7 +708,11 @@ def controleaza_fragmentul(fragment, locuri):
     # numele proprii se caută cu literă mare, ca «mare», «arad» din alte cuvinte să nu dea alarme
     # false
     simplificat = fara_diacritice(fara_etichete)
-    if len(simplificat) == len(fara_etichete):
+    if len(simplificat) != len(fara_etichete):
+        # literele celor două texte nu mai au aceeași poziție, deci numele nu se pot căuta
+        explicatie = "numele de locuri nu au fost căutate: fără diacritice, textul are altă lungime"
+        probleme.append((fragment["id"], "loc", explicatie))
+    else:
         for gasit in locuri.finditer(simplificat):
             if fara_etichete[gasit.start()].isupper():
                 context = fara_etichete[max(0, gasit.start() - 25) : gasit.end() + 15]

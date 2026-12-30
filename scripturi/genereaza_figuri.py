@@ -1949,21 +1949,19 @@ ENUNT = {
     "IX": "Documentele datează primele focuri la ore diferite",
     "X": "Documentele descriu un foc în mare măsură necontrolat",
 }
-# Condițiile de care depinde un verdict: verdictul prescurtat, formularea care trebuie să se afle în
-# tabelul din capitolul 1 și textul de pe figură (gol, dacă figura nu îl reia).
+# Condițiile de care depinde un verdict: formularea care trebuie să se afle în tabelul din
+# capitolul 1 și textul de pe figură (gol, dacă figura nu îl reia).
 CONDITII = {
     "I": (
-        "asociere",
         "nu este confirmată pe date independente",
         "neconfirmată pe date independente",
     ),
     "III": (
-        "mecanism",
         "Mecanism plauzibil, descris de documente; originea semnalelor radar nestabilită",
         "",
     ),
-    "VIII": ("susținută", "Susținută în limitele corpusului", "în limitele corpusului"),
-    "VI": ("susținută", "condiționată de vol. XII", "condiționată de vol. XII"),
+    "VIII": ("Susținută în limitele corpusului", "în limitele corpusului"),
+    "VI": ("condiționată de vol. XII", "condiționată de vol. XII"),
 }
 VERDICTE = (
     ("Susținută", "se verifică direct în documente"),
@@ -1995,7 +1993,7 @@ def verifica_ipotezele(ipoteze):
     """Oprește desenarea dacă tabelul din capitolul 1 nu mai corespunde textelor de aici."""
     if set(ipoteze) != set(ENUNT):
         raise ValueError(f"C2: ipotezele din capitolul 1 sunt {sorted(ipoteze)}")
-    for ipoteza, (_, formulare, _) in CONDITII.items():
+    for ipoteza, (formulare, _) in CONDITII.items():
         verdict = ipoteze[ipoteza][1]
         if formulare not in verdict:
             raise ValueError(f"C2: verdictul Ipotezei {ipoteza} s-a schimbat: {verdict}")
@@ -2004,8 +2002,8 @@ def verifica_ipotezele(ipoteze):
 def ipoteza_in_tabel(ipoteza, si_test):
     """Enunțul ipotezei, cu condiția verdictului și cu mențiunea testului statistic suplimentar."""
     note = ""
-    if ipoteza in CONDITII and CONDITII[ipoteza][2]:
-        note += f"<small>{CONDITII[ipoteza][2]}</small>"
+    if ipoteza in CONDITII and CONDITII[ipoteza][1]:
+        note += f"<small>{CONDITII[ipoteza][1]}</small>"
     if si_test:
         note += "<small>și un test statistic</small>"
     return f'<span class="fx-ip"><b>{ipoteza}</b><span>{ENUNT[ipoteza]}{note}</span></span>'

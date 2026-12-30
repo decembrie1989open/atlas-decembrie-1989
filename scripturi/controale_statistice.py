@@ -18,6 +18,7 @@ Fișierele citite:
 Tabelul rezultatelor: date/controale_statistice.csv.
 
 Fără texte_externe/, rechizitoriul din 2022 lipsește de la S4; valorile lui sunt citite din tabel.
+Dacă tabelul nu le cuprinde sau dacă lipsește alt document, programul se oprește și îl numește.
 """
 
 import csv
@@ -63,6 +64,7 @@ DOCUMENTE = [
     ("Rechizitoriul din 2019, extras", ["OFF-2019-parchet-militar-rechizitoriu"]),
     ("Rechizitoriul din 2022", ["OFF-2022-parchet-militar-rechizitoriu"]),
 ]
+DOCUMENT_EXTERN = DOCUMENTE[-1][0]  # singurul care nu este publicat în repository
 INCADRARI = ("neconcordanță", "exact la lectură", "listă parțială", "citire greșită")
 VICTIME = (
     "morti|mort|decedati|decedate|decedat|decese|ucisi|ucise|ucis|victime|raniti|ranite"
@@ -527,15 +529,19 @@ def rezultate_s4(nume, exacte, intamplatoare, incadrari):
 
 
 def s4(arata=False):
-    """Controlul S4; un document care lipsește de pe calculator lasă în listă un None.
+    """Controlul S4; documentul nepublicat, dacă lipsește de pe calculator, lasă în listă un None.
 
-    Cu `arata`, se afișează și fragmentele totalurilor care trebuie citite.
+    Lipsa altui document oprește programul. Cu `arata`, se afișează și fragmentele totalurilor care
+    trebuie citite.
     """
     citite = incadrari_citite()
     rezultate = []
     for nume, documente in DOCUMENTE:
         texte = [text_document(document) for document in documente]
         if None in texte:
+            if nume != DOCUMENT_EXTERN:
+                lipsa = [f"{d}.txt" for d, text in zip(documente, texte) if text is None]
+                sys.exit(f"[EROARE] {nume}: lipsește din texte/ {', '.join(lipsa)}.")
             rezultate.append(None)
             continue
         exacte = intamplatoare = 0
@@ -754,8 +760,13 @@ def main():
     totaluri_s4 = s4()
     tabel = [rand_din(r) for r in s1() + s2() + s3() + totaluri_s4 if r is not None]
     if None in totaluri_s4:
-        document_extern = DOCUMENTE[-1][0]
-        tabel += [r for r in publicat if r[0] == "S4" and r[1].startswith(document_extern)]
+        din_tabel = [r for r in publicat if r[0] == "S4" and r[1].startswith(DOCUMENT_EXTERN)]
+        if not din_tabel:
+            sys.exit(
+                f"[EROARE] {DOCUMENT_EXTERN}: textul lipsește din texte_externe/, iar valorile lui "
+                "nu se află în date/controale_statistice.csv."
+            )
+        tabel += din_tabel
     tabel += [rand_din(r) for r in s5()]
 
     scrie = "--scrie" in sys.argv
