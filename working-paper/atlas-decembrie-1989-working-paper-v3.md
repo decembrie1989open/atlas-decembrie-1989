@@ -1117,6 +1117,8 @@ Au fost numărate mențiunile a 26 de persoane, alese de autor, cu aceleași reg
 
 ![Figura 23 — Mențiunile actorilor-cheie în Raportul Senatului, în rechizitorii și în Raportul Tismăneanu (HIP-022)](../figuri/fig11_selectie_biologica_hip022.png)
 
+Dintre cele 26 de persoane, trei ofițeri de rang mediu sunt desemnați prin funcție, deși numele lor apar în sursele publice: comandantul garnizoanei Sibiu, prezent și în figură, comandantul USLA și șeful de stat-major al USLA.
+
 | Indicator (`N = 26` de actori) | Senat `1994` | Extras `2019` | Parchet `2019` | Parchet `2022` |
 |---|---:|---:|---:|---:|
 | Mențiuni, total | `1.283` | `376` | `1.409` | `1.264` |

@@ -440,6 +440,12 @@ def _():
     if c!=[(f,p)]*2: e.append(f'CITATION.cff: {c}')
     if not re.search(rf'(?m)^### Autorul\n\n{n} ',CORP): e.append('capitolul 6 nu cuprinde prezentarea autorului')
     return e
+@test('Ofițerii desemnați prin funcție sunt anunțați lângă Figura 23, în lucrare și pe planșă')
+def _():
+    s=(R/'scripturi/analyze_pillar2_pillar3.py').read_text(encoding='utf8'); F=re.findall(r'(?m)^    "([^"]+)": "#[0-9a-f]{16}"',s)
+    m=re.search(r'!\[Figura 23 [^\n]+\n\n([^\n]*desemnați prin funcție[^\n]*)',CORP); e=[] if m else ['Figura 23: lipsește nota despre ofițerii desemnați prin funcție']
+    if m: e+=[f'nota de la Figura 23 nu îl indică pe {x}' for x in F if x not in m[1]]+([] if len(F)==3 and ' trei ofițeri' in m[1] else [f'nota de la Figura 23: în script sunt {len(F)} ofițeri desemnați prin funcție'])
+    return e+([] if 'desemnat prin funcție' in (R/'scripturi/generate_pillar3_figures.py').read_text(encoding='utf8') else ['planșa 23 nu precizează desemnarea prin funcție'])
 @test('Ipotezele sunt numerotate în ordinea capitolelor, cu același cod HIP peste tot')
 def _():
     e=[]; R_='I II III IV V VI VII VIII IX X'.split(); L=re.findall(r'(?m)^## (\d+)\. Ipoteza ([IVX]+)\. .*?\((`HIP[^)]*)\)$',CORP); cap={r:c for c,r,_ in L}; hip={h:r for _,r,x in L for h in re.findall(r'HIP-\d+',x)}

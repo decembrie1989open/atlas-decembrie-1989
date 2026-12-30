@@ -295,6 +295,8 @@ def make_fig9_hip022():
             w = max(2, bmax * pct / max_pct)
             rect(d, bx0, by, bx0 + w, by + 13, fill=col)
             txt(d, bx0 + w + 6, by + 6.5, f"{ro(pct, 1)}%", FB(16), tc, anchor="lm")
+        if r["actor"].startswith("comandantul"):
+            txt(d, bx0 + 110, y0 + 25, "ofițer de rang mediu, desemnat prin funcție", FR(16.5), MUTED, anchor="lm")
         txt(d, split_x - 22, y0 + 25, "absent" if absent else "menționat", FR(16.5), MUTED if absent else FOREST, anchor="rm")
         y0 += row_h
         if not ind:
