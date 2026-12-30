@@ -86,7 +86,7 @@ def pagina(md):
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{simplu}</title>
 <meta name="description" content="{html.escape(html.unescape(rez))}"/>
-<meta name="author" content="December 1989 · Open Data"/>
+<meta name="author" content="Bogdan Cioc"/>
 <link href="https://{f}" rel="stylesheet"/>
 <style>{STIL}</style>
 </head>

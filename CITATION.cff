@@ -11,7 +11,8 @@ license: CC-BY-4.0   # textul, datele și figurile; codul este sub MIT, iar text
 url: "https://decembrie1989open.github.io/atlas-decembrie-1989/"
 repository-code: "https://github.com/decembrie1989open/atlas-decembrie-1989"
 authors:
-  - name: "Decembrie 1989 · Open Data"
+  - family-names: Cioc
+    given-names: Bogdan
     email: decembrie1989.open@gmail.com
 keywords:
   - Decembrie 1989
@@ -25,7 +26,8 @@ preferred-citation:
   type: report
   title: "Ce se poate verifica prin calcul? Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989"
   authors:
-    - name: "Decembrie 1989 · Open Data"
+    - family-names: Cioc
+      given-names: Bogdan
   institution:
     name: "Decembrie 1989 · Open Data"
   publisher:

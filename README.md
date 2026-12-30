@@ -2,6 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481446.svg)](https://doi.org/10.5281/zenodo.25481446)
 
+**Autor:** Bogdan Cioc  
 **Working Paper v4.6 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
 - **Lucrarea (PDF, 141 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)

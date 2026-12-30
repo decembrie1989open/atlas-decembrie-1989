@@ -1,5 +1,6 @@
 # Ce se poate verifica prin calcul? Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989
 
+**Autor:** Bogdan Cioc  
 **Working Paper v4.6 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv și date:** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`  
 **Corpus analizat:** 43 de surse, 1.400.902 cuvinte (77,9% din afara Fondului SRI): 33 de texte incluse în repository și 10 surse externe, indicate prin link | 194 de ancore în fișele de ipoteză și 492 de citate în lucrare și pe site, verificate automat | 14 planșe și 27 de figuri explicative  
@@ -704,6 +705,10 @@ Codificările efectuate de modelul de limbaj nu pot fi reproduse identic, deoare
 ### Statutul lucrării
 
 Studiul este publicat ca *working paper*, adică o lucrare făcută publică înainte de *peer review*, evaluarea ei de către specialiști. Observațiile și corecturile specialiștilor sunt binevenite și vor fi avute în vedere în versiunile următoare.
+
+### Autorul
+
+Bogdan Cioc a lucrat în proiecte de prelucrare automată a limbajului. Perspectiva studiului este cea a tehnologiei limbajului, nu cea a unui istoric. Lucrarea este independentă și face parte din proiectul *Decembrie 1989 · Open Data*, sub numele căruia au fost publicate versiunile anterioare.
 
 ---
 
@@ -2326,7 +2331,7 @@ Versiunea 4.4 nu modifică verdictele. Ea adaugă o versiune scurtă în englez�
 
 Versiunea 4.5 nu modifică datele, testele și verdictele. Ea adaugă, la începutul părții I, două secțiuni: una arată cum este verificată o ipoteză, după tipul probei, iar cealaltă, cum s-a ajuns la cele zece ipoteze, pornind de la 29 de ipoteze de lucru propuse de modelul de limbaj, și ce rezultă de aici pentru valoarea testelor. Ipotezele de lucru care nu au fost reținute sunt enumerate în Anexa F, cu motivul fiecăreia. Versiunea nu conține corecturi.
 
-Versiunea 4.6 nu modifică datele, testele și verdictele. Ea este rezultatul unei lecturi critice a formulărilor, în care fiecare propunere a fost verificată de un al doilea cititor (capitolul 5, *Folosirea inteligenței artificiale*). Tabelul corecturilor introduse în v4.6 cuprinde cele 31 de afirmații inexacte din lucrare. Alte corecturi, în 38 de locuri din fișele ipotezelor, din README, din documentația datelor, de pe site și din figuri și în opt locuri din versiunea engleză, nu sunt cuprinse în tabel. Ultimul tabel al secțiunii redă titlurile schimbate; titlurile și reformulările nu sunt numărate printre corecturi. Anexa F cuprinde, în plus, o ipoteză examinată după cele 29 de fișe și nereținută, despre un grup format înainte de 1989 și legăturile atribuite unor generali cu serviciile sovietice.
+Versiunea 4.6 nu modifică datele, testele și verdictele. Ea este rezultatul unei lecturi critice a formulărilor, în care fiecare propunere a fost verificată de un al doilea cititor (capitolul 5, *Folosirea inteligenței artificiale*). Tabelul corecturilor introduse în v4.6 cuprinde cele 31 de afirmații inexacte din lucrare. Alte corecturi, în 38 de locuri din fișele ipotezelor, din README, din documentația datelor, de pe site și din figuri și în opt locuri din versiunea engleză, nu sunt cuprinse în tabel. Ultimul tabel al secțiunii redă titlurile schimbate; titlurile și reformulările nu sunt numărate printre corecturi. Anexa F cuprinde, în plus, o ipoteză examinată după cele 29 de fișe și nereținută, despre un grup format înainte de 1989 și legăturile atribuite unor generali cu serviciile sovietice. Lucrarea este semnată de autor, prezentat în capitolul 6.
 
 ### Corecturi introduse în v4.3
 

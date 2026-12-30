@@ -421,6 +421,21 @@ def _():
     for x in (f'fără foc: {len(E)}.',f'codificarea a {len(C)} dintre ele','în %d din %d de întâlniri; atunci când nu era posibilă, în %d din %d.'%(*f('da'),*f('nu'))):
         if x not in S1: e.append(f'exemplul Ipotezei III: „{x}” nu se află în secțiune')
     return e
+@test('Autorul este același în lucrare, în engleză, pe site, în citare, în metadate și în licență')
+def _():
+    m=re.search(r'(?m)^\*\*Autor:\*\* (\S+) (\S+) *$',T)
+    if not m: return ['antetul lucrării nu numește autorul']
+    p,f=m.groups(); n=f'{p} {f}'; i=f'{f}, {p}'; C=lambda x:(R/x).read_text(encoding='utf8'); e=[]
+    for x,s in (('working-paper/atlas-december-1989-short-en.md',f'**Author:** {n}\n'),('README.md',f'**Autor:** {n}  \n'),('index.html',f'<span>{n}</span>'),('index.html',f'mono">{i} (20'),('LICENSE',f'„{n}, '),('LICENSE',f'Copyright (c) 2026 {n} ')):
+        if s not in C(x): e.append(f'{x} nu conține „{s.strip()}”')
+    for x in sorted([*R.glob('*.html'),*R.glob('en/*.html')]):
+        a=re.findall(r'<meta name="author" content="([^"]*)"',x.read_text(encoding='utf8'))
+        if a!=[n]: e.append(f'{x.relative_to(R)}: autorul din metadate este {a}')
+    z=[c['name'] for c in json.loads(C('.zenodo.json'))['creators']]; c=re.findall(r'family-names: (\S+)\n +given-names: (\S+)',C('CITATION.cff'))
+    if z!=[i]: e.append(f'.zenodo.json: {z}')
+    if c!=[(f,p)]*2: e.append(f'CITATION.cff: {c}')
+    if not re.search(rf'(?m)^### Autorul\n\n{n} ',CORP): e.append('capitolul 6 nu cuprinde prezentarea autorului')
+    return e
 @test('Ipotezele sunt numerotate în ordinea capitolelor, cu același cod HIP peste tot')
 def _():
     e=[]; R_='I II III IV V VI VII VIII IX X'.split(); L=re.findall(r'(?m)^## (\d+)\. Ipoteza ([IVX]+)\. .*?\((`HIP[^)]*)\)$',CORP); cap={r:c for c,r,_ in L}; hip={h:r for _,r,x in L for h in re.findall(r'HIP-\d+',x)}
@@ -706,6 +721,10 @@ def _():
     e+=[f'versiunea română are {q and q[1]} pagini pe site, {p and p[1]} în textul englez'] if not(p and q and p[1]==q[1]) else []
     if 'href="en/index.html"' not in (R/'index.html').read_text(encoding='utf8'): e.append('index.html nu are link către versiunea engleză')
     return e
+@test('Prima pagină a fiecărui PDF numește autorul','publicare')
+def _():
+    n=re.search(r'(?m)^\*\*Autor:\*\* (.+?) *$',T)[1]
+    return [f'{f}: prima pagină nu conține „{n}”' for f in (LP.replace('.md','.pdf'),'working-paper/atlas-december-1989-short-en.pdf') if n not in subprocess.run(['pdftotext','-l','1',str(R/f),'-'],capture_output=True,text=True).stdout]
 @test('PDF-ul conține textul actual al lucrării','publicare')
 def _():
     f=[R/LP.replace('.md','.pdf')]; x=sorted(p.name for p in (R/'working-paper').glob('*.pdf')); y=sorted([f[0].name,EN.with_suffix('.pdf').name])
