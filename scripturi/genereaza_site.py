@@ -67,7 +67,7 @@ def blocuri(md,cap=None):
         elif l.startswith('!['): m=re.match(r'!\[(.+)\]\((?:\.\./)?(.+)\)$',l); pune('figura',(m[1],m[2]))
         elif cap is None:   # antetul lucrării
             if l.startswith('**Notă de versiune:**'): cap='antet'; pune('nota',l.split('**',2)[2].strip()); cap=None
-            if l.startswith('**Despre autor:**'): cap='antet'; pune('autor',l.split('**',2)[2].strip()); cap=None
+            if l.startswith('**Despre autor:**'): cap='antet'; pune('autor',re.sub('^'+re.escape(re.search(r'(?m)^\*\*Autor:\*\* (.+?) *$',md)[1]),'Autorul',l.split('**',2)[2].strip())); cap=None   # pe site, prezentarea nu dă numele
         elif l.startswith('**Criteriul de infirmare'): pune('infirmare',l)
         elif re.fullmatch(r'\*\*[IVX]+\. [^*]+\*\*',l): pune('h3b',l[2:-2])
         elif re.fullmatch(r'\*[IVX]+\.\d+\. [^*]+\*',l): pune('h4',l[1:-1])

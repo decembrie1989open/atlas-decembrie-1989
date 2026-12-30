@@ -867,7 +867,7 @@ html = f'''<!DOCTYPE html>
 <title>Actorii și relațiile dintre ei · {versiune}</title>
 <meta name="description" content="{e(descriere)}"/>
 {'<meta name="robots" content="noindex"/>' if CIORNA else ''}
-<meta name="author" content="Bogdan Cioc"/>
+<meta name="author" content="Decembrie 1989 · Open Data"/>
 {fonturi}
 <style>
 {css}</style>
