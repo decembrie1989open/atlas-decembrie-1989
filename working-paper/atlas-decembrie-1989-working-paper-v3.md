@@ -247,7 +247,7 @@ Separarea deznodământului de restul cazului a fost aplicată în medicină (Ma
 
 ## 3. Corpusul și auditul surselor
 
-![Figura 3 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică, codificare pe text mascat și evaluare](../figuri/fig5_metodologie_pipeline.png)
+![Figura 3 — Etapele de lucru: corpus, ipoteze, protocol și codificare, verificare după tipul probei, verdict, control și evaluare](../figuri/fig5_metodologie_pipeline.png)
 
 ### Corpusul
 

@@ -756,31 +756,31 @@ def make_fig5():
             "33 de texte incluse în repository și 10 surse externe, indicate prin link",
             "patru straturi după data redactării, T0–T3",
         ], "Realizare: autorul și programul OCR"),
-        ("2", "Ipotezele", VIOLET, "10 ipoteze", [
-            "formulate după explorarea datelor pe care sunt testate",
-            "fiecare cu verdict și cu probele care ar infirma-o",
-            "autorul formulează întrebările și hotărăște ce ipoteze sunt reținute",
-        ], "Realizare: autorul și modelele de limbaj"),
-        ("3", "Citatele", FOREST, "648 de texte între ghilimele", [
+        ("2", "Ipotezele", VIOLET, "29 de fișe de lucru, zece ipoteze", [
+            "propuse de modelul de limbaj în cursul lecturii corpusului",
+            "selectate de autor după patru criterii",
+            "fiecare are tipul probei și criteriul de infirmare",
+        ], "Realizare: autorul și modelul de limbaj"),
+        ("3", "Protocolul și codificarea", FOREST, "testele T1–T3, experimentele E1–E4", [
+            "populația, regula, testul și pragul, scrise înaintea codificării",
+            "texte mascate; orașul este recunoscut în 24,2% dintre răspunsuri",
+            "testele pe județe nu au un protocol prealabil",
+        ], "Realizare: autorul și modelul de limbaj"),
+        ("4", "Verificarea, după tipul probei", BURG, "trei tipuri de probă", [
+            "statistică (I–III): șapte teste principale",
+            "deterministă (IV–VII): căutare, recalculare, compararea textelor",
+            "documentară (VIII–X): documentul care ar atesta afirmația, căutat în corpus",
+        ], "Realizare: programul și lectura documentelor"),
+        ("5", "Verdictul", OXFORD, "zece verdicte", [
+            "explicațiile concurente și contraprobele sunt examinate împreună cu probele",
+            "limitele sunt indicate la fiecare ipoteză",
+            "asocierea nu este prezentată drept cauză",
+        ], "Realizare: autorul"),
+        ("6", "Controlul și evaluarea", OCHRE, "648 de texte între ghilimele", [
             "492 de citate din surse, regăsite la locul indicat; 156 declarate separat",
-            "194 de ancore în fișele ipotezelor",
-            "se verifică existența citatului, nu interpretarea",
+            "teste de regresie la fiecare modificare",
+            "neefectuate: codificarea de către persoane, evaluarea de către un istoric",
         ], "Realizare: programul"),
-        ("4", "Statistica", BURG, "7 teste principale", [
-            "40 de județe, 20.000 de permutări (seed = 42)",
-            "corecția Holm–Bonferroni",
-            "variante de codificare și controlul populației urbane",
-        ], "Realizare: programul"),
-        ("5", "Codificarea pe text mascat", OXFORD, "testele T1–T3, experimentele E1–E4", [
-            "protocol scris înaintea codificării",
-            "cod identic la repetare în 87,3% din cazuri; kappa 0,782",
-            "orașul recunoscut în 24,2% dintre răspunsuri",
-        ], "Realizare: modelul de limbaj, cu instrucțiuni fixate"),
-        ("6", "Evaluarea", OCHRE, "rămâne de făcut", [
-            "recitirea independentă a ancorelor, în context",
-            "codificarea de către persoane care nu cunosc bilanțul",
-            "evaluarea de către un istoric",
-        ], "Evaluare: cercetători independenți"),
     ]
     gap, vgap = 30, 26
     cw = (W - 2 * M - 2 * gap) / 3.0

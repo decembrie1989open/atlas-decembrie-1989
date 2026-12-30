@@ -416,6 +416,10 @@ def _():
         x=f'| {r[0]}–{r[-1]} (capitolele {c[0]}–{c[-1]}) |'; rd=next((l for l in S1.split('\n') if l.startswith(f'| {k.capitalize()} |')),'')
         if not rd.endswith(x): e.append(f'tabelul tipurilor de probă, rândul „{k}”: ar trebui să se încheie cu „{x}”')
     if len(P)!=3: e.append(f'părțile cu probă: {list(P)}')
+    # planșa etapelor (Figura 3): aceleași tipuri de probă, protocolul înaintea verificării, verdictul după ea
+    F3=re.search(r'(?s)def make_fig5\(\):(.*?)\ndef ',(R/'scripturi/generate_macro_figures.py').read_text(encoding='utf8'))[1]; TF=re.findall(r'\("\d", "([^"]+)"',F3)
+    e+=[f'Figura 3 nu conține „{k} ({r[0]}–{r[-1]})”' for k,(c,r) in P.items() if f'{k} ({r[0]}–{r[-1]})' not in F3]
+    if TF!=['Corpusul','Ipotezele','Protocolul și codificarea','Verificarea, după tipul probei','Verdictul','Controlul și evaluarea'] or f'"{len(toate)} de fișe de lucru, zece ipoteze"' not in F3: e.append(f'Figura 3: etapele sunt {TF}')
     # 4. exemplul Ipotezei III, din date
     E=citeste('date/teste_v4/t2_episoade.csv'); C=[r for r in E if r['verificare_a']==r['verificare_b'] and r['verificare_a'] in('da','nu')]; f=lambda v:(sum(r['foc']=='da' for r in C if r['verificare_a']==v),sum(r['verificare_a']==v for r in C))
     for x in (f'fără foc: {len(E)}.',f'codificarea a {len(C)} dintre ele','în %d din %d de întâlniri; atunci când nu era posibilă, în %d din %d.'%(*f('da'),*f('nu'))):

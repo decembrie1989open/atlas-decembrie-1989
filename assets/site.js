@@ -1,6 +1,6 @@
 /* Funcții comune și lightbox pentru cele 14 planșe — Atlas Decembrie 1989 (Working Paper v3.8) */
 const FIGURES = [
-  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 3 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică, codificare pe text mascat și evaluare"},
+  {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 3 — Etapele de lucru: corpus, ipoteze, protocol și codificare, verificare după tipul probei, verdict, control și evaluare"},
   {src:"figuri/fig1_harta_romania_hip016.png", cap:"Figura 18 — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016); geometria județelor: Runfola et al. 2020"},
   {src:"figuri/fig4_anatomia_pacii_perechi_oglinda_hip019.png", cap:"Figura 19 — Trei perechi de orașe și cele patru condiții locale C1–C4 (HIP-019)"},
   {src:"figuri/fig2_graf_motor_bistratificat_hip017.png", cap:"Figura 20 — Modelul propus: comunicații întrerupte, alarme și incidente locale (HIP-017 + HIP-007)"},

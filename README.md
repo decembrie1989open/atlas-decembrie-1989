@@ -47,7 +47,7 @@ Sursele complementare oficiale (volumul I integral al rechizitoriului din 2019, 
 
 Pentru cele 40 de județe din provincie au fost folosite teste prin permutare (20.000 de repetări, `seed = 42`), iar valorile `p` ale celor șapte teste principale au fost ajustate prin procedura Holm–Bonferroni. Ipotezele au fost formulate după explorarea datelor pe care sunt testate, astfel încât valorile `p` nu au caracterul confirmator al unui test stabilit anterior analizei. Lucrarea a fost realizată cu ajutorul unor modele mari de limbaj, care au fost folosite și drept codificatori; rolul și limitele lor sunt descrise în capitolul 5 și pe [pagina de metodologie](https://decembrie1989open.github.io/atlas-decembrie-1989/metodologie.html#ai).
 
-![Figura 3 — Etapele de lucru: corpus, formularea ipotezelor, verificarea citatelor, statistică, codificare pe text mascat și evaluare](figuri/fig5_metodologie_pipeline.png)
+![Figura 3 — Etapele de lucru: corpus, ipoteze, protocol și codificare, verificare după tipul probei, verdict, control și evaluare](figuri/fig5_metodologie_pipeline.png)
 
 [Ghidul](https://decembrie1989open.github.io/atlas-decembrie-1989/ghid.html) din capitolul 19 prezintă, printr-un studiu de caz pe etape, aplicarea procedeelor de către istorici, juriști și jurnaliști.
 
