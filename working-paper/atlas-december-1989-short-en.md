@@ -1,4 +1,4 @@
-# What Can Be Established by Computation? Statistics, Text Comparison and Language Models Applied to Official Documents on Romania's December 1989
+# What Can Be Established by Computation? Statistics, Text Comparison and Large Language Models Applied to Official Documents on Romania's December 1989
 
 **Author:** Bogdan Cioc
 
@@ -8,7 +8,7 @@
 
 **Interactive site and data (in Romanian):** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`
 
-> **ABSTRACT.** The study examines which statements about the Romanian Revolution of December 1989 can be verified by computation, on the basis of official documents, and what the limits of this verification are. It applies three families of procedures (statistics; computation on texts, that is, automated comparison, counting of mentions, search for a term and recalculation of totals; and language models used as coders) to the violence of December 1989 in Romania, through 43 sources with 1,400,902 words and ten hypotheses, each with a verdict and a stated condition of refutation.
+> **ABSTRACT.** The study examines which statements about the Romanian Revolution of December 1989 can be verified by computation, on the basis of official documents, and what the limits of this verification are. It applies three families of procedures (statistics; computation on texts, that is, automated comparison, counting of mentions, search for a term and recalculation of totals; and large language models, or LLMs, used as coders) to the violence of December 1989 in Romania, through 43 sources with 1,400,902 words and ten hypotheses, each with a verdict and a stated condition of refutation.
 >
 > Questions about the content of documents received answers that anyone can reproduce. The Senate Report and the 2019 indictment share passages that make up 3.6% of the full first volume of the indictment (5,836 of 160,443 words), so their agreement in those passages counts as one testimony. Eight of the 28 totals that official documents give next to their components do not match the sum of those components. Statistical tests showed regularities, not causes: 347 of the 373 provincial deaths after 22 December (93.0%) were recorded in the 18 counties with major garrisons.
 >
@@ -28,7 +28,7 @@ The corpus comprises 43 sources with 1,400,902 words: documents from December 19
 
 **Scope.** The study does not propose a new history of the Revolution and does not replace archival research. The author's perspective is that of language technology; December 1989 is a case study. It was chosen because it combines a large and mostly public corpus, figures that can be recalculated, several official versions of the same facts, and a controversy in which verification is important. The research also benefits from access to the 13 volumes of the internal file of the Romanian Intelligence Service (SRI) on the Revolution, declassified on 22 December 2022. The declassification came after the second indictment and after most of the works discussed in Chapter 7 of the Romanian version. What is new is access for the public, not for investigators: the file grew out of correspondence with the Senate Commission in 1991 and 1992, and the institution chose the documents.
 
-**Contribution and structure.** Section 2 relates the procedures to earlier work. Sections 3 and 4 describe the sources and the methods. Section 5 reports four experiments on a language model used as a coder, repeated with a model from another company. Section 6 applies one procedure of each kind to a historical question and examines the possible sources of error of each result. Section 7 lists the ten hypotheses with their verdicts. Section 8 presents the errors that the study found in its own earlier versions. Section 9 states the limits.
+**Contribution and structure.** Section 2 relates the procedures to earlier work. Sections 3 and 4 describe the sources and the methods. Section 5 reports four experiments on a large language model (LLM), hereafter a language model, used as a coder, repeated with a model from another company. Section 6 applies one procedure of each kind to a historical question and examines the possible sources of error of each result. Section 7 lists the ten hypotheses with their verdicts. Section 8 presents the errors that the study found in its own earlier versions. Section 9 states the limits.
 
 ---
 

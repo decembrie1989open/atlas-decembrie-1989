@@ -1,4 +1,4 @@
-# Ce se poate verifica prin calcul? Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989
+# Ce se poate verifica prin calcul? Statistică, analiză de text și modele mari de limbaj aplicate documentelor oficiale despre decembrie 1989
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481446.svg)](https://doi.org/10.5281/zenodo.25481446)
 
@@ -11,7 +11,7 @@
 - **DOI (toate versiunile):** [10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)
 - **Contact:** `decembrie1989.open@gmail.com`
 
-Studiul examinează ce afirmații despre Revoluția din decembrie 1989 pot fi verificate prin calcul, pe baza documentelor oficiale, și care sunt limitele acestei verificări. Procedeele sunt statistica, calculul asupra textelor (comparația automată, numărarea mențiunilor, căutarea unui termen și recalcularea totalurilor) și modelele de limbaj folosite drept codificatori. Sunt verificate zece ipoteze despre violența din decembrie 1989 și despre documentele care o descriu, pe un corpus de 43 de surse, cu 1.400.902 cuvinte; fiecare ipoteză are un verdict.
+Studiul examinează ce afirmații despre Revoluția din decembrie 1989 pot fi verificate prin calcul, pe baza documentelor oficiale, și care sunt limitele acestei verificări. Procedeele sunt statistica, calculul asupra textelor (comparația automată, numărarea mențiunilor, căutarea unui termen și recalcularea totalurilor) și modelele mari de limbaj (*Large Language Models*, LLM), folosite drept codificatori. Sunt verificate zece ipoteze despre violența din decembrie 1989 și despre documentele care o descriu, pe un corpus de 43 de surse, cu 1.400.902 cuvinte; fiecare ipoteză are un verdict.
 
 **1. Metoda (capitolele 2–6 și 19).** Întrebările privind conținutul documentelor au primit răspunsuri reproductibile: totaluri, citate, pasaje comune. Testele statistice au pus în evidență regularități, fără a le stabili cauzele. La două rulări, modelul de limbaj a încadrat fragmentele identic în 87,3% din cazuri (kappa 0,782), iar informațiile adevărate sau false despre oraș și despre numărul morților nu i-au modificat sistematic răspunsurile. El a recunoscut însă orașul în 24,2% dintre răspunsuri (interval de 95%: 18,7–29,1%; protocolul cerea o limită superioară sub 15%), deși numele fuseseră eliminate, astfel încât codificarea nu poate fi numită oarbă, adică făcută fără cunoașterea cazului. Acordul cu codificatori umani nu a fost măsurat.
 

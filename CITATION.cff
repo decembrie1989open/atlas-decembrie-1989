@@ -2,7 +2,7 @@
 # Zenodo nu folosește acest fișier: metadatele arhivei vin din .zenodo.json.
 cff-version: 1.2.0
 message: "Dacă folosiți lucrarea, datele sau figurile, vă rugăm să citați lucrarea de mai jos."
-title: "Ce se poate verifica prin calcul? Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989"
+title: "Ce se poate verifica prin calcul? Statistică, analiză de text și modele mari de limbaj aplicate documentelor oficiale despre decembrie 1989"
 type: dataset
 version: v4.6
 date-released: 2026-12-30
@@ -24,7 +24,7 @@ keywords:
   - Open Data
 preferred-citation:
   type: report
-  title: "Ce se poate verifica prin calcul? Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989"
+  title: "Ce se poate verifica prin calcul? Statistică, analiză de text și modele mari de limbaj aplicate documentelor oficiale despre decembrie 1989"
   authors:
     - family-names: Cioc
       given-names: Bogdan

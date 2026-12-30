@@ -1,4 +1,4 @@
-# Ce se poate verifica prin calcul? Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989
+# Ce se poate verifica prin calcul? Statistică, analiză de text și modele mari de limbaj aplicate documentelor oficiale despre decembrie 1989
 
 **Autor:** Bogdan Cioc  
 **Despre autor:** Bogdan Cioc a lucrat în proiecte de prelucrare automată a limbajului. Perspectiva studiului este cea a tehnologiei limbajului, nu cea a unui istoric. Lucrarea este independentă și face parte din proiectul *Decembrie 1989 · Open Data*, sub numele căruia au fost publicate versiunile anterioare.  
@@ -9,7 +9,7 @@
 
 ---
 
-> **SINTEZA STUDIULUI:** Studiul examinează ce afirmații despre Revoluția din decembrie 1989 pot fi verificate prin calcul, pe baza documentelor oficiale, și care sunt limitele acestei verificări. Procedeele sunt statistica, calculul asupra textelor (comparația automată, numărarea mențiunilor, căutarea unui termen și recalcularea totalurilor) și modelele de limbaj folosite drept codificatori. Sunt verificate zece ipoteze despre violența din decembrie 1989 și despre documentele care o descriu, pe un corpus de 43 de surse, cu 1.400.902 cuvinte; fiecare ipoteză are un verdict.
+> **SINTEZA STUDIULUI:** Studiul examinează ce afirmații despre Revoluția din decembrie 1989 pot fi verificate prin calcul, pe baza documentelor oficiale, și care sunt limitele acestei verificări. Procedeele sunt statistica, calculul asupra textelor (comparația automată, numărarea mențiunilor, căutarea unui termen și recalcularea totalurilor) și modelele mari de limbaj (*Large Language Models*, LLM), folosite drept codificatori. Sunt verificate zece ipoteze despre violența din decembrie 1989 și despre documentele care o descriu, pe un corpus de 43 de surse, cu 1.400.902 cuvinte; fiecare ipoteză are un verdict.
 >
 > **1. Metoda (capitolele 2–6 și 19).** Întrebările privind conținutul documentelor au primit răspunsuri reproductibile: totaluri, citate, pasaje comune. Testele statistice au pus în evidență regularități, fără a le stabili cauzele. La două rulări, modelul de limbaj a încadrat fragmentele identic în 87,3% din cazuri (kappa 0,782), iar informațiile adevărate sau false despre oraș și despre numărul morților nu i-au modificat sistematic răspunsurile. El a recunoscut însă orașul în 24,2% dintre răspunsuri (interval de 95%: 18,7–29,1%; protocolul cerea o limită superioară sub 15%), deși numele fuseseră eliminate, astfel încât codificarea nu poate fi numită oarbă, adică făcută fără cunoașterea cazului. Acordul cu codificatori umani nu a fost măsurat.
 >
@@ -137,7 +137,7 @@ Verificarea statistică are șase etape, a căror ordine este obligatorie pentru
 
 Ordinea etapelor este obligatorie pentru un test confirmator. Testele T1 și T3 au respectat-o. La T2, protocolul a omis să precizeze rezultatul care ar contrazice ipoteza (capitolul 5); omisiunea nu modifică valoarea `p`, deoarece cazurile, testul bilateral și pragul erau fixate. Testele pe județe (capitolul 8) au fost formulate după explorarea datelor, înainte ca studiul să folosească protocoale; ele descriu o asociere, dar nu o confirmă. Niciunul dintre teste nu este confirmator, deoarece ipotezele provin din același corpus. Confirmarea cere date noi și un protocol depus în prealabil într-un registru public.
 
-Capitolele părții I sunt organizate astfel: capitolul 2 prezintă literatura din care provin procedeele, capitolul 3, sursele și seturile de date, capitolul 4, calculele, explicate pe exemple reduse, capitolul 5, folosirea unui model de limbaj drept codificator și erorile măsurate ale acestui procedeu, iar capitolul 6, controlul concordanței cifrelor de la o versiune la alta.
+Capitolele părții I sunt organizate astfel: capitolul 2 prezintă literatura din care provin procedeele, capitolul 3, sursele și seturile de date, capitolul 4, calculele, explicate pe exemple reduse, capitolul 5, folosirea unui model mare de limbaj (*Large Language Model*, LLM), denumit în continuare model de limbaj, drept codificator și erorile măsurate ale acestui procedeu, iar capitolul 6, controlul concordanței cifrelor de la o versiune la alta.
 
 ### Proveniența ipotezelor
 
@@ -1449,7 +1449,7 @@ Capitolul se adresează celor care lucrează cu dosare, rapoarte sau arhive de m
 
 ![Figura 29 — Noțiunile folosite în ghid și legătura dintre ele](../figuri/scheme/g5.png)
 
-**Modelul de limbaj** este un program, precum Claude, Gemini sau ChatGPT, care compune un text cuvânt cu cuvânt, pe baza regularităților învățate dintr-un număr foarte mare de scrieri. Dacă nu primește documente și nu are acces la un instrument de căutare, modelul nu consultă nicio sursă atunci când răspunde. Un răspuns bine formulat poate fi, de aceea, eronat, fără ca forma lui să indice acest lucru.
+**Modelul de limbaj**, în sensul de model mare de limbaj (*Large Language Model*, LLM), este un program, precum Claude, Gemini sau ChatGPT, care compune un text cuvânt cu cuvânt, pe baza regularităților învățate dintr-un număr foarte mare de scrieri. Dacă nu primește documente și nu are acces la un instrument de căutare, modelul nu consultă nicio sursă atunci când răspunde. Un răspuns bine formulat poate fi, de aceea, eronat, fără ca forma lui să indice acest lucru.
 
 **Instrucțiunea** este textul prin care i se transmite modelului o cerință. **Sesiunea** este o conversație: într-o sesiune nouă, modelul nu are acces la conținutul celorlalte, dacă programul nu are activată o funcție de memorie.
 
@@ -2003,6 +2003,7 @@ Cele 22 de cazuri includ o sinucidere, un accident și cazul unui civil înarmat
 | **HUDOC** | Baza de date publică a jurisprudenței CEDO. |
 | **IJMI** | Inspectoratul Județean al Ministerului de Interne (reunea Securitatea județeană și Miliția județeană). |
 | **KGB** | Comitetul Securității Statului al URSS. |
+| **LLM** | *Large Language Model*, model mare de limbaj, denumit în text model de limbaj. |
 | **MAE / MI** | Ministerul Afacerilor Externe și Ministerul de Interne. |
 | **MApN** | Ministerul Apărării Naționale. |
 | **NSAEBB** | *National Security Archive Electronic Briefing Book* (Washington). |
