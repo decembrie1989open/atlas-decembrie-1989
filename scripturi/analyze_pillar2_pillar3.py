@@ -7,6 +7,12 @@ Fără dependențe externe (doar biblioteca standard Python 3).
 Rulează pe fișierele publice din texte/ și date/; textele cu redistribuire restrânsă sunt citite din
 texte_externe/ dacă au fost descărcate local (vezi texte/README.md).
 
+Folosire:
+  python3 scripturi/analyze_pillar2_pillar3.py
+
+Afișează rezultatele și le compară cu fișierele CSV din date/; se oprește la prima diferență. Scrie
+numai pozitii_text_comun.csv și pozitii_text_comun_2019_integral.csv, dacă ele lipsesc din date/.
+
 Reproduce:
   [AUDITUL SURSELOR]
     1. HIP-003: Inversiunea lexicală din 20 dec. 1989 (Teleconferință vs. Cuvântare).
@@ -17,124 +23,101 @@ Reproduce:
     5. HIP-022: vezi punctul 14.
     6. HIP-028: Cronologia debutului focului (descriptiv, fără test de semnificație).
     7. HIP-029: Consumul de muniție raportat la victime (descriptiv).
-    8. HIP-024: Control negativ arderea arhivelor DSS (N=40 & N=41) + mențiuni naționale SRI Vol. 10.
-    9. HIP-027: Extrasul anonimizat din 2019 (control): pasajele comune, pe categorii (date/clasificare_pasaje_senat_rechizitoriu.csv).
-   10. HIP-027: Volumul I integral din 2019: Senat–2019, *Sinteza* citată, 2019–2022 (date/clasificare_pasaje_senat_rechizitoriu_2019_integral.csv).
-   11. HIP-027: Textul din 2022: relațiile cu extrasul din 2019 și cu Senatul (date/clasificare_pasaje_senat_rechizitoriu_2022.csv).
+    8. HIP-024: Control negativ arderea arhivelor DSS (N=40 & N=41) + mențiuni naționale SRI
+       Vol. 10.
+    9. HIP-027: Extrasul anonimizat din 2019 (control): pasajele comune, pe categorii
+       (date/clasificare_pasaje_senat_rechizitoriu.csv).
+   10. HIP-027: Volumul I integral din 2019: Senat–2019, *Sinteza* citată, 2019–2022
+       (date/clasificare_pasaje_senat_rechizitoriu_2019_integral.csv).
+   11. HIP-027: Textul din 2022: relațiile cu extrasul din 2019 și cu Senatul
+       (date/clasificare_pasaje_senat_rechizitoriu_2022.csv).
    12. HIP-027: Trimiterile Raportului Senatului la materialele Parchetului.
-   13. HIP-027: Sursele complementare: sinteza militară din 1991, sinteza Parchetelor din 1992, ordonanța din 2010.
-   14. HIP-022: O singură numărătoare a celor 26 de actori pentru Senat, 2019 (extras și integral) și 2022 (date/mentiuni_actori_rapoarte.csv).
+   13. HIP-027: Sursele complementare: sinteza militară din 1991, sinteza Parchetelor din 1992,
+       ordonanța din 2010.
+   14. HIP-022: O singură numărătoare a celor 26 de actori pentru Senat, 2019 (extras și integral)
+       și 2022 (date/mentiuni_actori_rapoarte.csv).
 
 Punctele 10, 11 și 13 cer texte care nu sunt redistribuite, fiindcă numesc persoane private:
   texte_externe/OFF-2019-parchet-militar-rechizitoriu-integral.txt
   texte_externe/OFF-2022-parchet-militar-rechizitoriu.txt
   texte_externe/complementare/{CAAT-1991,SINT-1992,ORD-2010}.txt
-Când un text lipsește, relațiile lui nu se recalculează, iar totalurile sunt citite din CSV-urile din date/ (vezi texte/README.md).
+Când un text lipsește, relațiile lui nu se recalculează, iar totalurile sunt citite din CSV-urile
+din date/ (vezi texte/README.md).
 """
 
-import functools
 import csv
+import functools
 import hashlib
+import itertools
 import math
 import pathlib
 import random
 import re
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
+from typing import NamedTuple
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEXTE = ROOT / "texte"
-# Texte cu redistribuire restrânsă (Raportul Tismăneanu, 3 traduceri CEDO CSM/IER, transcrierea M. Mioc):
-# nu sunt incluse în repository; se descarcă local din sursa oficială (vezi texte/README.md) în texte_externe/.
+# Texte cu redistribuire restrânsă (Raportul Tismăneanu, 3 traduceri CEDO CSM/IER, transcrierea
+# M. Mioc): nu sunt incluse în repository; se descarcă local din sursa oficială (vezi
+# texte/README.md) în texte_externe/.
 TEXTE_EXT = ROOT / "texte_externe"
 DATE = ROOT / "date"
 OFF2019 = "OFF-2019-parchet-militar-rechizitoriu"
 OFF2019I = "OFF-2019-parchet-militar-rechizitoriu-integral"
 OFF2022 = "OFF-2022-parchet-militar-rechizitoriu"
 COMPLEMENTARE = TEXTE_EXT / "complementare"
-# Categoriile fragmentelor comune, atribuite manual. „proza_neatribuita” = nici citat, nici document reprodus, fără sursă indicată.
+SEMN_OMISIUNE = r"[(](?:[.]{2,4}|…)[)]"  # „(...)”, în extrasul anonimizat
+
+CLASIFICARE_EXTRAS = "clasificare_pasaje_senat_rechizitoriu.csv"
+CLASIFICARE_2019I = "clasificare_pasaje_senat_rechizitoriu_2019_integral.csv"
+CLASIFICARE_2022 = "clasificare_pasaje_senat_rechizitoriu_2022.csv"
+# Categoriile fragmentelor comune, atribuite manual. „proza_neatribuita” = nici citat, nici document
+# reprodus, fără sursă indicată.
 CATEGORII = ("citat_senat", "document_tert", "sinteza_parchet", "proza_neatribuita")
+
+REPETARI = 20000
+SEED = 42
+
+# Compararea textelor (vezi text_reuse)
+LUNGIME_SIR = 7  # cuvinte identice și consecutive
+MAXIM_APARITII = 15  # un șir mai frecvent este o formulă administrativă și nu se compară
+PAS_MAXIM = LUNGIME_SIR + 4  # între două șiruri legate rămân cel mult patru cuvinte diferite
+DECALAJ_MAXIM = 3  # între distanțele măsurate în cele două documente
+LANTURI_RECENTE = 12  # la câte dintre ultimele lanțuri se încearcă legarea unui șir
+PERECHI_POZITII = {
+    ("T2_SENAT", "T3_PARCHET19"),
+    ("T2_SENAT", "T3_PARCHET22"),
+    ("T3_PARCHET19", "T3_PARCHET22"),
+}
+
+
+# Prelucrarea textelor
 
 
 @functools.lru_cache(maxsize=None)  # aceleași cuvinte revin de milioane de ori
 def norm_ascii(s: str) -> str:
+    """Textul cu litere mici și fără diacritice."""
     s = s.replace("ş", "ș").replace("Ş", "Ș").replace("ţ", "ț").replace("Ţ", "Ț")
     s = unicodedata.normalize("NFKD", s)
     s = "".join(c for c in s if not unicodedata.combining(c))
     return s.lower()
 
 
-def tokenize(s: str):
-    word_rx = re.compile(r"[A-Za-zĂÂÎȘȚăâîșțşţ0-9]+")
-    return [norm_ascii(m.group(0)) for m in word_rx.finditer(s) if norm_ascii(m.group(0))]
+def tokenize(text: str):
+    """Unitățile lexicale ale textului (cuvinte și numere), normalizate, în ordinea lor."""
+    gasite = re.findall(r"[A-Za-zĂÂÎȘȚăâîșțşţ0-9]+", text)
+    return [norm_ascii(cuvant) for cuvant in gasite if norm_ascii(cuvant)]
 
 
-def midranks(vals):
-    idx_vals = sorted(enumerate(vals), key=lambda x: x[1])
-    ranks = [0.0] * len(vals)
-    i = 0
-    while i < len(idx_vals):
-        j = i
-        while j + 1 < len(idx_vals) and idx_vals[j + 1][1] == idx_vals[i][1]:
-            j += 1
-        avg = (i + j) / 2.0 + 1.0
-        for k in range(i, j + 1):
-            ranks[idx_vals[k][0]] = avg
-        i = j + 1
-    return ranks
-
-
-def spearman(xs, ys):
-    rx, ry = midranks(xs), midranks(ys)
-    mx, my = sum(rx) / len(rx), sum(ry) / len(ry)
-    num = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
-    den = math.sqrt(sum((a - mx) ** 2 for a in rx) * sum((b - my) ** 2 for b in ry))
-    return num / den if den else 0.0
-
-
-def mann_whitney_u(vals, mask):
-    a = [v for v, m in zip(vals, mask) if m]
-    b = [v for v, m in zip(vals, mask) if not m]
-    u = 0.0
-    for x in a:
-        for y in b:
-            if x > y:
-                u += 1.0
-            elif x == y:
-                u += 0.5
-    return u, len(a) * len(b)
-
-
-def perm_test_bilateral(vals, mask, n_iter=20000, seed=42):
-    rng = random.Random(seed)
-    n1 = sum(mask)
-    a = [v for v, m in zip(vals, mask) if m]
-    b = [v for v, m in zip(vals, mask) if not m]
-    obs = abs(sum(a) / len(a) - sum(b) / len(b))
-    pool = list(vals)
-    ge = 0
-    for _ in range(n_iter):
-        rng.shuffle(pool)
-        diff = abs(sum(pool[:n1]) / n1 - sum(pool[n1:]) / (len(pool) - n1))
-        if diff >= obs - 1e-12:
-            ge += 1
-    return (ge + 1) / (n_iter + 1)
-
-
-def binom_one_sided_ge(k, n, p):
-    return sum(math.comb(n, i) * (p**i) * ((1 - p) ** (n - i)) for i in range(k, n + 1))
-
-
-def binom_two_sided(k, n, p):
-    p_obs = math.comb(n, k) * (p**k) * ((1 - p) ** (n - k))
-    return sum(
-        math.comb(n, i) * (p**i) * ((1 - p) ** (n - i))
-        for i in range(n + 1)
-        if math.comb(n, i) * (p**i) * ((1 - p) ** (n - i)) <= p_obs + 1e-12
-    )
+def aparitii(sablon, text):
+    """De câte ori se găsește expresia regulată în text."""
+    return len(re.findall(sablon, text))
 
 
 def inst_group(doc_id: str) -> str:
+    """Grupul instituțional al unui document, după începutul numelui de fișier."""
     if doc_id.startswith("PRM-1989-sri-"):
         return "T1_SRI"
     if doc_id.startswith("PRM-"):
@@ -154,505 +137,737 @@ def inst_group(doc_id: str) -> str:
     return "OTHER"
 
 
-def run_pillar2():
+def titlu(text):
     print("=" * 78)
-    print("AUDITUL SURSELOR — VERIFICARE LEXICAL ȘI ARITMETIC (SURSE NON-SRI)")
+    print(text)
     print("=" * 78)
 
-    # 1. HIP-003: 20 dec. teleconferinta (L90-106) vs. cuvantare (L107-148)
-    f20 = (TEXTE / "PRM-1989-wikisource-10-20dec.txt").read_text(encoding="utf-8").split("\n")
-    tele = norm_ascii("\n".join(f20[89:106]))
-    speech = norm_ascii("\n".join(f20[106:148]))
-    terms = {
-        "gorbaciov": r"\bgorbaciov\w*",
-        "bush": r"\bbush\b",
-        "malta": r"\bmalta\b",
-        "sua": r"\bsua\b|statele unite",
-        "panama": r"\bpanama\b",
-        "terorist*": r"\bterorist\w*",
-        "fascist*": r"\bfascist\w*",
-        "huligan*": r"\bhuligan\w*",
-    }
+
+# Funcțiile statistice
+
+
+def ranguri(valori):
+    """Rangurile valorilor, de la 1; valorile egale primesc media rangurilor lor."""
+    ordine = sorted(range(len(valori)), key=lambda i: valori[i])
+    rezultat = [0.0] * len(valori)
+    inceput = 0
+    while inceput < len(ordine):
+        sfarsit = inceput
+        while sfarsit + 1 < len(ordine) and valori[ordine[sfarsit + 1]] == valori[ordine[inceput]]:
+            sfarsit += 1
+        for k in range(inceput, sfarsit + 1):
+            rezultat[ordine[k]] = (inceput + sfarsit) / 2.0 + 1.0
+        inceput = sfarsit + 1
+    return rezultat
+
+
+def spearman(x, y):
+    """Corelația de rang; 0, dacă una dintre serii este constantă."""
+    ranguri_x, ranguri_y = ranguri(x), ranguri(y)
+    media_x = sum(ranguri_x) / len(ranguri_x)
+    media_y = sum(ranguri_y) / len(ranguri_y)
+    covariatie = sum((a - media_x) * (b - media_y) for a, b in zip(ranguri_x, ranguri_y))
+    variatie_x = sum((a - media_x) ** 2 for a in ranguri_x)
+    variatie_y = sum((b - media_y) ** 2 for b in ranguri_y)
+    numitor = math.sqrt(variatie_x * variatie_y)
+    return covariatie / numitor if numitor else 0.0
+
+
+def alese(valori, filtru):
+    """Valorile pentru care filtrul este adevărat."""
+    return [valoare for valoare, ales in zip(valori, filtru) if ales]
+
+
+def desparte(valori, filtru):
+    """Valorile grupului marcat și valorile celorlalți."""
+    return alese(valori, filtru), alese(valori, [not ales for ales in filtru])
+
+
+def mann_whitney_u(valori, filtru):
+    """Statistica U a grupului marcat și valoarea ei maximă; egalitățile contează pe jumătate."""
+    grup, rest = desparte(valori, filtru)
+    u = 0.0
+    for x, y in itertools.product(grup, rest):
+        if x > y:
+            u += 1.0
+        elif x == y:
+            u += 0.5
+    return u, len(grup) * len(rest)
+
+
+def permutare_bilaterala(valori, filtru):
+    """Valoarea p bilaterală a diferenței dintre medii, prin amestecarea valorilor între grupuri."""
+    grup, rest = desparte(valori, filtru)
+    observat = abs(sum(grup) / len(grup) - sum(rest) / len(rest))
+    generator = random.Random(SEED)
+    amestecat = list(valori)
+    n = len(grup)
+    cel_putin_la_fel = 0
+    for _ in range(REPETARI):
+        generator.shuffle(amestecat)
+        diferenta = abs(sum(amestecat[:n]) / n - sum(amestecat[n:]) / (len(amestecat) - n))
+        if diferenta >= observat - 1e-12:
+            cel_putin_la_fel += 1
+    return (cel_putin_la_fel + 1) / (REPETARI + 1)
+
+
+# 1–3. Auditul surselor
+
+TERMENI_20_DECEMBRIE = {
+    "gorbaciov": r"\bgorbaciov\w*",
+    "bush": r"\bbush\b",
+    "malta": r"\bmalta\b",
+    "sua": r"\bsua\b|statele unite",
+    "panama": r"\bpanama\b",
+    "terorist*": r"\bterorist\w*",
+    "fascist*": r"\bfascist\w*",
+    "huligan*": r"\bhuligan\w*",
+}
+MARI_PUTERI = ("gorbaciov", "bush", "malta", "sua", "panama")
+
+
+def audit_lexical_20_decembrie():
+    """1. HIP-003: aceiași termeni în teleconferință (L90-106) și în cuvântare (L107-148)."""
+    linii = (TEXTE / "PRM-1989-wikisource-10-20dec.txt").read_text(encoding="utf-8").split("\n")
+    teleconferinta = norm_ascii("\n".join(linii[89:106]))
+    cuvantare = norm_ascii("\n".join(linii[106:148]))
     print(
-        "\n[HIP-003] Audit lexical 20 decembrie 1989 (L90-106 Teleconferință vs. L107-148 Cuvântare):"
+        "\n[HIP-003] Audit lexical 20 decembrie 1989 "
+        "(L90-106 Teleconferință vs. L107-148 Cuvântare):"
     )
-    gp_t = gp_s = 0
-    for lbl, pat in terms.items():
-        ct, cs = len(re.findall(pat, tele)), len(re.findall(pat, speech))
-        if lbl in ("gorbaciov", "bush", "malta", "sua", "panama"):
-            gp_t += ct
-            gp_s += cs
-        print(f"  {lbl:12s}: Teleconferință = {ct:2d} | Cuvântare TV = {cs:2d}")
-    print(f"  TOTAL mari puteri (Gorbaciov/Bush/Malta/SUA/Panama): {gp_t} -> {gp_s}")
+    total_teleconferinta = total_cuvantare = 0
+    for termen, sablon in TERMENI_20_DECEMBRIE.items():
+        in_teleconferinta = aparitii(sablon, teleconferinta)
+        in_cuvantare = aparitii(sablon, cuvantare)
+        if termen in MARI_PUTERI:
+            total_teleconferinta += in_teleconferinta
+            total_cuvantare += in_cuvantare
+        print(
+            f"  {termen:12s}: Teleconferință = {in_teleconferinta:2d}"
+            f" | Cuvântare TV = {in_cuvantare:2d}"
+        )
+    print(
+        "  TOTAL mari puteri (Gorbaciov/Bush/Malta/SUA/Panama): "
+        f"{total_teleconferinta} -> {total_cuvantare}"
+    )
 
-    # 2. HIP-010: Aboimov / Moiseev in OFF-2019
-    off19 = norm_ascii(
-        (TEXTE / "OFF-2019-parchet-militar-rechizitoriu.txt").read_text(encoding="utf-8")
-    )
+
+def martori_sovietici():
+    """2. HIP-010: Aboimov și Moiseev în extrasul rechizitoriului din 2019."""
+    text = norm_ascii((TEXTE / f"{OFF2019}.txt").read_text(encoding="utf-8"))
     print("\n[HIP-010] Verificare martori T0 sovietici în Rechizitoriul 2019:")
     print(
-        f"  Aboimov = {len(re.findall(r'aboimov', off19))} | Moiseev (în clar) = {len(re.findall(r'moiseev', off19))}"
-        " (notă: convorbirea Moiseev–Gușă apare la L4261, cu numele anonimizat „generalul (…) – Şeful Marelui Stat Major al Armatei URSS”)"
+        f"  Aboimov = {aparitii(r'aboimov', text)}"
+        f" | Moiseev (în clar) = {aparitii(r'moiseev', text)}"
+        " (notă: convorbirea Moiseev–Gușă apare la L4261, cu numele anonimizat"
+        " „generalul (…) – Şeful Marelui Stat Major al Armatei URSS”)"
     )
 
-    # 3. HIP-011 / 007 / 020 / 029: Deterministic arithmetic verifications
+
+def verificari_aritmetice():
+    """3. HIP-011 / 007 / 020 / 029: totalurile declarate, comparate cu suma termenilor lor."""
     print("\n[HIP-011 / 007 / 020 / 029] Verificări aritmetice exacte:")
     print(
-        f"  Senat P. IV L657 (național lipit drept București): 107 + 997 = {107 + 997}; 312 + 3040 = {312 + 3040}"
+        "  Senat P. IV L657 (național lipit drept București): "
+        f"107 + 997 = {107 + 997}; 312 + 3040 = {312 + 3040}"
+    )
+    suspecti = 1146 + 727
+    print(
+        "  Senat Opinii sep. L902 (suspecți, repartiție teritorială): "
+        f"1146 + 727 = {suspecti} vs. 1425 declarat (delta = {suspecti - 1425:+d})"
     )
     print(
-        f"  Senat Opinii sep. L902 (suspecți, repartiție teritorială): 1146 + 727 = {1146 + 727} vs. 1425 declarat (delta = {1146 + 727 - 1425:+d})"
+        f"    Totalul se verifică pe statut (820 + 580 + 25 = {820 + 580 + 25}) și pe apartenență,"
+        " cu cei 20 de militari MApN din OFF-2022, p. 248"
+        f" (253 + 547 + 20 + 605 = {253 + 547 + 20 + 605})"
     )
     print(
-        f"    Totalul se verifică pe statut (820 + 580 + 25 = {820 + 580 + 25}) și pe apartenență, cu cei 20 de militari MApN din OFF-2022, p. 248 (253 + 547 + 20 + 605 = {253 + 547 + 20 + 605})"
+        f"  OFF-2019 L2553 (răniți total): 831 + 2157 = {831 + 2157} = total declarat;"
+        " „890” este numărul celor reținuți (L827–828), trecut în locul răniților"
+        f" (delta = {890 - 831:+d})"
+    )
+    victime_turda = 13 + 31
+    print(
+        f"  Senat P. VII L866 (Turda): 13 morți + 31 răniți = {victime_turda}"
+        f" vs. 34 declarat (delta = {victime_turda - 34:+d})"
     )
     print(
-        f"  OFF-2019 L2553 (răniți total): 831 + 2157 = {831 + 2157} = total declarat; „890” este numărul celor reținuți (L827–828), trecut în locul răniților (delta = {890 - 831:+d})"
+        "  Senat P. VIII L124 (altitudini CAAT, 5 benzi): "
+        f"70 + 12 + 47 + 5 + 8 = {70 + 12 + 47 + 5 + 8}% (vs. 100%)"
     )
+    obiective = citeste_csv("dataset_bucuresti_dispozitiv_1989.csv")
+    transportoare = suma(obiective, "tab_uri")
     print(
-        f"  Senat P. VII L866 (Turda): 13 morți + 31 răniți = {13 + 31} vs. 34 declarat (delta = {13 + 31 - 34:+d})"
-    )
-    print(
-        f"  Senat P. VIII L124 (altitudini CAAT, 5 benzi): 70 + 12 + 47 + 5 + 8 = {70 + 12 + 47 + 5 + 8}% (vs. 100%)"
-    )
-    with open(DATE / "dataset_bucuresti_dispozitiv_1989.csv", encoding="utf-8") as fh:
-        rows = list(csv.DictReader(fh))
-    mil_sum = sum(int(r["militari"]) for r in rows)
-    tanc_sum = sum(int(r["tancuri"]) for r in rows)
-    tab_sum = sum(int(r["tab_uri"]) for r in rows)
-    print(
-        f"  OFF-2019 București (31 obiective): mil={mil_sum} (decl. 11032), tanc={tanc_sum} (decl. 166), TAB={tab_sum} (decl. 108, delta={tab_sum - 108:+d})"
+        f"  OFF-2019 București (31 obiective): mil={suma(obiective, 'militari')} (decl. 11032),"
+        f" tanc={suma(obiective, 'tancuri')} (decl. 166),"
+        f" TAB={transportoare} (decl. 108, delta={transportoare - 108:+d})"
     )
 
 
-PERECHI_POZITII = {
-    ("T2_SENAT", "T3_PARCHET19"),
-    ("T2_SENAT", "T3_PARCHET22"),
-    ("T3_PARCHET19", "T3_PARCHET22"),
-}
+def auditul_surselor():
+    titlu("AUDITUL SURSELOR — VERIFICARE LEXICAL ȘI ARITMETIC (SURSE NON-SRI)")
+    audit_lexical_20_decembrie()
+    martori_sovietici()
+    verificari_aritmetice()
 
 
-def text_reuse(docs, perechi=None, minim=12):
-    """Secvențe comune de 7 cuvinte între grupuri instituționale, înlănțuite în pasaje de cel puțin `minim` cuvinte."""
-    N = 7
-    inv = defaultdict(list)
-    for did, d in docs.items():
-        toks = d["toks"]
-        for i in range(len(toks) - N + 1):
-            inv[tuple(toks[i : i + N])].append((did, i))
+# Compararea textelor: pasajele comune a două documente
 
-    pair_hits = defaultdict(list)
-    grp_pair_grams = defaultdict(set)
-    for g, occs in inv.items():
-        if len(occs) < 2 or len(occs) > 15:
+
+class Pasaj(NamedTuple):
+    """Un pasaj comun, cu pozițiile cuvintelor lui în cele două documente.
+
+    Documentul 1 este cel al cărui nume este primul în ordine alfabetică: Raportul Senatului, când
+    celălalt este un rechizitoriu sau un volum SRI.
+    """
+
+    inceput_2: int
+    sfarsit_2: int
+    document_1: str
+    inceput_1: int
+    sfarsit_1: int
+    cuvinte: int
+
+
+def siruri_comune(documente):
+    """Șirurile de șapte cuvinte pe care le au în comun două grupuri instituționale.
+
+    Întoarce pozițiile lor, pentru fiecare pereche de documente, și șirurile distincte, pentru
+    fiecare pereche de grupuri.
+    """
+    locurile_sirului = defaultdict(list)
+    for nume, document in documente.items():
+        cuvinte = document["toks"]
+        for i in range(len(cuvinte) - LUNGIME_SIR + 1):
+            locurile_sirului[tuple(cuvinte[i : i + LUNGIME_SIR])].append((nume, i))
+
+    pozitii = defaultdict(list)
+    siruri = defaultdict(set)
+    for sir, locuri in locurile_sirului.items():
+        if len(locuri) > MAXIM_APARITII:
             continue
-        grps = {docs[did]["grp"] for did, _ in occs}
-        if len(grps) < 2:
-            continue
-        for a in range(len(occs)):
-            d1, p1 = occs[a]
-            g1 = docs[d1]["grp"]
-            for b in range(a + 1, len(occs)):
-                d2, p2 = occs[b]
-                g2 = docs[d2]["grp"]
-                if g1 == g2:
-                    continue
-                if d1 < d2:
-                    pair_hits[(d1, d2)].append((p1, p2))
-                else:
-                    pair_hits[(d2, d1)].append((p2, p1))
-                grp_pair_grams[(min(g1, g2), max(g1, g2))].add(g)
-
-    spans = []
-    sr_spans = []  # pasajele cu rechizitoriul, cu poziții: (început, sfârșit în rechizitoriu, celălalt document, început, sfârșit, cuvinte)
-    for (d1, d2), pts in pair_hits.items():
-        pts.sort()
-        chains = []
-        for p1, p2 in pts:
-            extended = False
-            for ch in reversed(chains[-12:]):
-                lp1, lp2 = ch[-1]
-                dp1, dp2 = p1 - lp1, p2 - lp2
-                if 0 < dp1 <= N + 4 and 0 < dp2 <= N + 4 and abs(dp1 - dp2) <= 3:
-                    ch.append((p1, p2))
-                    extended = True
-                    break
-            if not extended:
-                chains.append([(p1, p2)])
-        for ch in chains:
-            s1, e1 = ch[0][0], ch[-1][0] + N
-            s2, e2 = ch[0][1], ch[-1][1] + N
-            wlen = min(e1 - s1, e2 - s2)
-            if wlen >= minim:
-                spans.append((wlen, docs[d1]["grp"], docs[d2]["grp"]))
-                if (docs[d1]["grp"], docs[d2]["grp"]) in (perechi or PERECHI_POZITII):
-                    sr_spans.append((s2, e2, d1, s1, e1, wlen))
-    return spans, grp_pair_grams, sr_spans
+        for (nume_a, i), (nume_b, j) in itertools.combinations(locuri, 2):
+            grup_a, grup_b = documente[nume_a]["grp"], documente[nume_b]["grp"]
+            if grup_a == grup_b:
+                continue
+            if nume_a < nume_b:
+                pozitii[nume_a, nume_b].append((i, j))
+            else:
+                pozitii[nume_b, nume_a].append((j, i))
+            siruri[min(grup_a, grup_b), max(grup_a, grup_b)].add(sir)
+    return pozitii, siruri
 
 
-def run_pillar3():
-    print("\n" + "=" * 78)
+def inlantuie(pozitii):
+    """Leagă în lanțuri șirurile identice aflate la distanțe apropiate în ambele documente."""
+    lanturi = []
+    for i, j in sorted(pozitii):
+        for lant in reversed(lanturi[-LANTURI_RECENTE:]):
+            pas_1, pas_2 = i - lant[-1][0], j - lant[-1][1]
+            apropiate = 0 < pas_1 <= PAS_MAXIM and 0 < pas_2 <= PAS_MAXIM
+            if apropiate and abs(pas_1 - pas_2) <= DECALAJ_MAXIM:
+                lant.append((i, j))
+                break
+        else:
+            lanturi.append([(i, j)])
+    return lanturi
+
+
+def text_reuse(documente, perechi=None, minim=12):
+    """Secvențe comune de 7 cuvinte între grupuri instituționale, înlănțuite în pasaje de cel puțin
+    `minim` cuvinte.
+
+    `documente` este un dicționar {nume: {"grp": grupul, "toks": unitățile lexicale}}. Întoarce:
+      - toate pasajele, ca (cuvinte, grupul documentului 1, grupul documentului 2);
+      - șirurile comune distincte, pe perechi de grupuri;
+      - pasajele cu poziții (Pasaj), numai pentru grupurile din `perechi`.
+    """
+    perechi = perechi or PERECHI_POZITII
+    pozitii, siruri = siruri_comune(documente)
+    toate = []
+    cu_pozitii = []
+    for (nume_1, nume_2), pozitii_comune in pozitii.items():
+        grup_1, grup_2 = documente[nume_1]["grp"], documente[nume_2]["grp"]
+        for lant in inlantuie(pozitii_comune):
+            inceput_1, sfarsit_1 = lant[0][0], lant[-1][0] + LUNGIME_SIR
+            inceput_2, sfarsit_2 = lant[0][1], lant[-1][1] + LUNGIME_SIR
+            cuvinte = min(sfarsit_1 - inceput_1, sfarsit_2 - inceput_2)
+            if cuvinte < minim:
+                continue
+            toate.append((cuvinte, grup_1, grup_2))
+            if (grup_1, grup_2) in perechi:
+                cu_pozitii.append(
+                    Pasaj(inceput_2, sfarsit_2, nume_1, inceput_1, sfarsit_1, cuvinte)
+                )
+    return toate, siruri, cu_pozitii
+
+
+def relatia(toate, siruri, grup_a, grup_b):
+    """Numărul șirurilor comune a două grupuri și lungimile pasajelor lor comune."""
+    lungimi = [cuvinte for cuvinte, *grupuri in toate if set(grupuri) == {grup_a, grup_b}]
+    return len(siruri[min(grup_a, grup_b), max(grup_a, grup_b)]), lungimi
+
+
+def comune(cuvinte_1, cuvinte_2):
+    """Pasajele comune a două texte date ca liste de unități lexicale."""
+    documente = {"a": {"grp": "A", "toks": cuvinte_1}, "b": {"grp": "B", "toks": cuvinte_2}}
+    _, _, pasaje = text_reuse(documente, {("A", "B")})
+    return pasaje
+
+
+def acoperite_1(pasaje):
+    """Pozițiile cuvintelor din documentul 1 aflate în cel puțin un pasaj."""
+    return {i for p in pasaje for i in range(p.inceput_1, p.sfarsit_1)}
+
+
+def acoperite_2(pasaje):
+    """Pozițiile cuvintelor din documentul 2 aflate în cel puțin un pasaj."""
+    return {i for p in pasaje for i in range(p.inceput_2, p.sfarsit_2)}
+
+
+def reuneste(intervale):
+    """Intervale (început, sfârșit, etichetă) care se suprapun -> fragmente distincte (început,
+    sfârșit, etichete), fără dublă numărare."""
+    fragmente = []
+    for inceput, sfarsit, eticheta in sorted(intervale):
+        if fragmente and inceput < fragmente[-1][1]:
+            fragmente[-1][1] = max(fragmente[-1][1], sfarsit)
+            fragmente[-1][2].append(eticheta)
+        else:
+            fragmente.append([inceput, sfarsit, [eticheta]])
+    return fragmente
+
+
+def fragmente_1(pasaje):
+    """Fragmentele distincte din documentul 1."""
+    return reuneste([(p.inceput_1, p.sfarsit_1, None) for p in pasaje])
+
+
+def fragmente_2(pasaje):
+    """Fragmentele distincte din documentul 2, cu locurile corespunzătoare din documentele 1."""
+    return reuneste(
+        [(p.inceput_2, p.sfarsit_2, (p.document_1, p.inceput_1, p.sfarsit_1)) for p in pasaje]
+    )
+
+
+def lungimea(fragmente):
+    """Numărul total de cuvinte al unor fragmente distincte."""
+    return sum(sfarsit - inceput for inceput, sfarsit, _ in fragmente)
+
+
+def cate_in(inceput, sfarsit, pozitii):
+    """Câte cuvinte dintre început și sfârșit se află în mulțimea de poziții."""
+    return sum(i in pozitii for i in range(inceput, sfarsit))
+
+
+# 4. HIP-027: pasajele comune ale textelor din corpus (Testul A)
+
+
+def corpus():
+    """Documentele comparate la Testul A, cu grupul instituțional și unitățile lexicale."""
+    publice = sorted(TEXTE.glob("*.txt"))
+    # OFF-2022 și volumul integral din 2019 sunt tratate separat (secțiunile 10 și 11): ca texte de
+    # sine stătătoare, ar dubla extrasul din 2019, iar totalurile de mai jos nu ar mai fi
+    # comparabile cu versiunile anterioare.
+    externe = []
+    if TEXTE_EXT.exists():
+        gasite = sorted(TEXTE_EXT.glob("*.txt"))
+        externe = [cale for cale in gasite if cale.stem not in (OFF2022, OFF2019I)]
     print(
-        "ANALIZE TRANSVERSALE: TEXTE COMUNE, ACTORI, CRONOLOGIE, MUNIȚIE, ARHIVE (WORKING PAPER v3.8)"
+        f"\n[HIP-027 · Test A] 7-gram text-reuse fingerprinting ({len(publice)} texte publice"
+        f" + {len(externe)} texte externe descărcate local):"
     )
-    print("=" * 78)
-
-    # 4. HIP-027: Exact 7-gram diagonal-chaining text-reuse fingerprinting across all 38 public .txt files
-    files = sorted(TEXTE.glob("*.txt"))
-    # OFF-2022 și volumul integral din 2019 sunt tratate separat (secțiunile 10 și 11): ca texte de sine stătătoare, ar dubla extrasul
-    # din 2019, iar totalurile de mai jos nu ar mai fi comparabile cu versiunile anterioare.
-    ext_files = (
-        [p for p in sorted(TEXTE_EXT.glob("*.txt")) if p.stem not in (OFF2022, OFF2019I)]
-        if TEXTE_EXT.exists()
-        else []
-    )
-    print(
-        f"\n[HIP-027 · Test A] 7-gram text-reuse fingerprinting ({len(files)} texte publice + {len(ext_files)} texte externe descărcate local):"
-    )
-    if not any(f.stem.startswith("OFF-2006-") for f in ext_files):
+    if not any(cale.stem.startswith("OFF-2006-") for cale in externe):
         print(
-            "  ATENȚIE: Raportul Tismăneanu (OFF-2006) lipsește din texte_externe/ -> rândul T3_TISM nu poate fi reprodus."
+            "  ATENȚIE: Raportul Tismăneanu (OFF-2006) lipsește din texte_externe/"
+            " -> rândul T3_TISM nu poate fi reprodus."
         )
-    docs = {}
-    for p in files + ext_files:
-        did = p.stem
-        docs[did] = {
-            "grp": inst_group(did),
-            "toks": tokenize(p.read_text(encoding="utf-8", errors="replace")),
+    documente = {}
+    for cale in publice + externe:
+        documente[cale.stem] = {
+            "grp": inst_group(cale.stem),
+            "toks": tokenize(cale.read_text(encoding="utf-8", errors="replace")),
         }
-    total_tokens = sum(len(d["toks"]) for d in docs.values())
-    print(f"  Total token-uri normalizate ({len(docs)} texte): {total_tokens:,}")
+    total = sum(len(document["toks"]) for document in documente.values())
+    print(f"  Total token-uri normalizate ({len(documente)} texte): {total:,}")
+    return documente
 
-    spans, grp_pair_grams, sr_spans = text_reuse(docs)
 
-    for ga, gb in [
+def test_a(documente):
+    """Relațiile dintre grupurile instituționale; întoarce pasajele comune cu extrasul din 2019."""
+    toate, siruri, pasaje = text_reuse(documente)
+    for grup_a, grup_b in (
         ("T2_SENAT", "T3_PARCHET19"),
         ("T1_SRI", "T2_SENAT"),
         ("T1_SRI", "T3_PARCHET19"),
-    ]:
-        sub = [w for w, g1, g2 in spans if {g1, g2} == {ga, gb}]
-        ng = len(grp_pair_grams[(min(ga, gb), max(ga, gb))])
+    ):
+        numar_siruri, lungimi = relatia(toate, siruri, grup_a, grup_b)
         print(
-            f"  {ga:13s} <-> {gb:13s}: 7-grame unice={ng:4d} | pasaje>=12w={len(sub):3d} | cuvinte={sum(sub):4d}"
+            f"  {grup_a:13s} <-> {grup_b:13s}: 7-grame unice={numar_siruri:4d}"
+            f" | pasaje>=12w={len(lungimi):3d} | cuvinte={sum(lungimi):4d}"
         )
 
-    tism_sub = [w for w, g1, g2 in spans if "T3_TISM" in (g1, g2)]
-    tism_set = set()
-    for (g1, g2), gs in grp_pair_grams.items():
-        if "T3_TISM" in (g1, g2):
-            tism_set |= gs
+    # Raportul Tismăneanu, față de toate celelalte grupuri
+    lungimi = [cuvinte for cuvinte, *grupuri in toate if "T3_TISM" in grupuri]
+    siruri_distincte = set()
+    for grupuri, siruri_grupuri in siruri.items():
+        if "T3_TISM" in grupuri:
+            siruri_distincte |= siruri_grupuri
     print(
-        f"  T3_TISM       <-> restul       : 7-grame unice (deduplicate)={len(tism_set):4d} | pasaje>=12w={len(tism_sub):3d} | cuvinte={sum(tism_sub):4d}"
+        "  T3_TISM       <-> restul       : "
+        f"7-grame unice (deduplicate)={len(siruri_distincte):4d}"
+        f" | pasaje>=12w={len(lungimi):3d} | cuvinte={sum(lungimi):4d}"
     )
+    return pasaje
 
-    # Conditional quasi-alphabetical probability for the 14 provincial cities:
-    # A(Alba, Arad), B(Brăila, Buzău, Brașov: 3!=6), C(Constanța, Caransebeș, Craiova: 3!=6),
-    # {H,L}(Lugoj, Hunedoara: 2!=2), R(Reșița: 1), T(Turda, Tg-Mureș, Târgoviște: 3!=6)
+
+def ordinea_oraselor():
+    """Probabilitatea ca două liste cvasi-alfabetice să așeze la fel cele 14 orașe din provincie.
+
+    Pe litere: A (Alba, Arad), B (Brăila, Buzău, Brașov: 3! = 6), C (Constanța, Caransebeș, Craiova:
+    3! = 6), H/L (Lugoj, Hunedoara: 2! = 2), R (Reșița: 1), T (Turda, Tg-Mureș, Târgoviște: 3! = 6).
+    """
     p_cond = 1.0 / (math.factorial(3) * math.factorial(3) * math.factorial(2) * math.factorial(3))
     print(
-        f"  Probabilitate condiționată pe blocuri alfabetice (4 inversiuni identice: B, C, H/L, T): 1 / 432 = {p_cond:.5f}"
+        "  Probabilitate condiționată pe blocuri alfabetice"
+        f" (4 inversiuni identice: B, C, H/L, T): 1 / 432 = {p_cond:.5f}"
     )
     print(
-        f"  (Notă metodologică: modelul nul uniform 1/14! = {1 / math.factorial(14):.2e} este RESPINS deoarece lista e cvasi-alfabetică.)"
+        f"  (Notă metodologică: modelul nul uniform 1/14! = {1 / math.factorial(14):.2e}"
+        " este RESPINS deoarece lista e cvasi-alfabetică.)"
     )
 
-    # 6. HIP-028: Onset asynchrony & winter solstice darkness test
+
+# 6. HIP-028: debutul focului în cele 14 orașe (Testul B)
+
+
+class Debut(NamedTuple):
+    """Debutul focului într-un oraș.
+
+    Ora se numără de la miezul nopții de 21 spre 22 decembrie (24,25 = 23 decembrie, 00:15).
+    """
+
+    oras: str
+    ora: float | None
+    km_bucuresti: int
+    km_timisoara: int
+    dupa_apus: bool | None
+    ora_din_sursa: bool
+
+
+DEBUTURI = [
+    # „aproximativ la orele 1200” (Senat, Partea VI, L49, L96)
+    Debut("Sibiu", 12.00, 215, 224, False, True),
+    Debut("București", 18.50, 0, 409, True, True),
+    # „După orele 19,00” (Bălan 2011, p. 89); „odată cu lăsarea întunericului” (Senat, Partea III,
+    # L351)
+    Debut("Timișoara", 19.00, 409, 0, True, True),
+    # 20:40 (Senat, Partea VII, L771–772); 18:00 de la L781 privește 23 dec.
+    Debut("Hunedoara", 20.67, 293, 126, True, True),
+    # surse divergente: OFF-2019 L1408 „în seara” 22 dec. (fără oră) vs. Senat P7 L205 23 dec.
+    # ~12:00
+    Debut("Buzău", None, 98, 444, None, False),
+    Debut("Reșița", 22.00, 343, 72, True, True),
+    Debut("Arad", 23.00, 421, 48, True, True),
+    # oră convențională; sursa indică numai noaptea de 22/23 dec.
+    Debut("Constanța", 23.50, 203, 608, True, False),
+    Debut("Târgoviște", 24.25, 75, 349, True, True),
+    Debut("Turda", 26.00, 299, 210, True, True),
+    Debut("Brașov", 26.50, 141, 326, True, True),
+    # limită superioară: „în jurul orelor 0530” (Senat, Partea VII, L730)
+    Debut("Craiova", 29.50, 183, 255, True, True),
+    Debut("Brăila", 41.00, 173, 521, True, True),
+    # oră convențională; sursa nu o consemnează
+    Debut("Caransebeș", 70.00, 324, 88, True, False),
+]
+
+
+def debutul_focului():
+    """Cronologia debutului focului și corelația ei cu distanțele; fără test de semnificație."""
     print(
         "\n[HIP-028 · Test B] Asincronia debutului focului F2 (N=14 orașe; descriptiv, fără test):"
     )
-    cities = [
-        (
-            "Sibiu",
-            12.00,
-            215,
-            224,
-            False,
-            True,
-        ),  # „aproximativ la orele 1200” (Senat, Partea VI, L49, L96)
-        ("București", 18.50, 0, 409, True, True),
-        (
-            "Timișoara",
-            19.00,
-            409,
-            0,
-            True,
-            True,
-        ),  # „După orele 19,00” (Bălan 2011, p. 89); „odată cu lăsarea întunericului” (Senat, Partea III, L351)
-        (
-            "Hunedoara",
-            20.67,
-            293,
-            126,
-            True,
-            True,
-        ),  # 20:40 (Senat, Partea VII, L771–772); 18:00 de la L781 privește 23 dec.
-        (
-            "Buzău",
-            None,
-            98,
-            444,
-            None,
-            False,
-        ),  # surse divergente: OFF-2019 L1408 „în seara” 22 dec. (fără oră) vs. Senat P7 L205 23 dec. ~12:00
-        ("Reșița", 22.00, 343, 72, True, True),
-        ("Arad", 23.00, 421, 48, True, True),
-        (
-            "Constanța",
-            23.50,
-            203,
-            608,
-            True,
-            False,
-        ),  # oră convențională; sursa indică numai noaptea de 22/23 dec.
-        ("Târgoviște", 24.25, 75, 349, True, True),
-        ("Turda", 26.00, 299, 210, True, True),
-        ("Brașov", 26.50, 141, 326, True, True),
-        (
-            "Craiova",
-            29.50,
-            183,
-            255,
-            True,
-            True,
-        ),  # limită superioară: „în jurul orelor 0530” (Senat, Partea VII, L730)
-        ("Brăila", 41.00, 173, 521, True, True),
-        ("Caransebeș", 70.00, 324, 88, True, False),  # oră convențională; sursa nu o consemnează
-    ]
-    exact = [c for c in cities if c[5]]
-    prov = [c for c in exact if c[0] != "București"]
-    rho_buc = spearman([c[1] for c in exact], [c[2] for c in exact])
-    rho_buc_prov = spearman([c[1] for c in prov], [c[2] for c in prov])
-    rho_tm = spearman([c[1] for c in exact], [c[3] for c in exact])
-    dated = [c for c in cities if c[1] is not None]
-    n_night = sum(1 for c in dated if c[4])
+    datate = [d for d in DEBUTURI if d.ora is not None]
     print(
-        f"  Orașe cu debut datat: {len(dated)} din {len(cities)} (Buzău: surse divergente, nedatat)"
+        f"  Orașe cu debut datat: {len(datate)} din {len(DEBUTURI)}"
+        " (Buzău: surse divergente, nedatat)"
     )
     print(
-        f"  Dispersie: circa {41.00 - 12.00:.0f} de ore (Sibiu 22 dec., circa 12:00 -> Brăila 23 dec. 17:00) | București–Brăila: {41.00 - 18.50:.1f} ore | peste două zile până la Caransebeș (oră neconsemnată)"
+        f"  Dispersie: circa {41.00 - 12.00:.0f} de ore"
+        " (Sibiu 22 dec., circa 12:00 -> Brăila 23 dec. 17:00)"
+        f" | București–Brăila: {41.00 - 18.50:.1f} ore"
+        " | peste două zile până la Caransebeș (oră neconsemnată)"
     )
-    cu_ora = [c for c in dated if c[0] != "Constanța"]
+    ore = [d.ora for d in datate if d.oras != "Constanța"]
     print(
-        f"  Față de alarmele TVR (20:30–21:00): înainte {sum(c[1] < 20.5 for c in cu_ora)}, în același interval {sum(20.5 <= c[1] <= 21 for c in cu_ora)}, "
-        f"după {sum(c[1] > 21 for c in cu_ora)}, fără oră {len(dated) - len(cu_ora)}"
+        "  Față de alarmele TVR (20:30–21:00): "
+        f"înainte {sum(ora < 20.5 for ora in ore)}, "
+        f"în același interval {sum(20.5 <= ora <= 21 for ora in ore)}, "
+        f"după {sum(ora > 21 for ora in ore)}, "
+        f"fără oră {len(datate) - len(ore)}"
     )
     print(
-        f"  Debut după apus: {n_night}/{len(dated)} orașe datate (DESCRIPTIV; fără test binomial — orașele nu sunt independente,"
+        f"  Debut după apus: {sum(d.dupa_apus for d in datate)}/{len(datate)} orașe datate"
+        " (DESCRIPTIV; fără test binomial — orașele nu sunt independente,"
     )
     print(
-        "    expuse simultan acelorași emisiuni TVR, iar intervalul 12:06–16:45 de după fugă e prea scurt pentru un model uniform pe 24h)"
-    )
-    print(
-        f"  Spearman ore vs. distanță București (N={len(exact)}) = {rho_buc:+.4f} | provincie (N={len(prov)}) = {rho_buc_prov:+.4f} | vs. distanță Timișoara = {rho_tm:+.4f}"
+        "    expuse simultan acelorași emisiuni TVR, iar intervalul 12:06–16:45 de după fugă e prea"
+        " scurt pentru un model uniform pe 24h)"
     )
 
-    # 7. HIP-029: Ballistic signature
+    cu_ora = [d for d in DEBUTURI if d.ora_din_sursa]
+    provincie = [d for d in cu_ora if d.oras != "București"]
+    bucuresti = spearman([d.ora for d in cu_ora], [d.km_bucuresti for d in cu_ora])
+    din_provincie = spearman([d.ora for d in provincie], [d.km_bucuresti for d in provincie])
+    timisoara = spearman([d.ora for d in cu_ora], [d.km_timisoara for d in cu_ora])
     print(
-        "\n[HIP-029 · Test C] Semnătura balistică (descriptiv; fără etalon extern pentru lupte urbane):"
+        f"  Spearman ore vs. distanță București (N={len(cu_ora)}) = {bucuresti:+.4f}"
+        f" | provincie (N={len(provincie)}) = {din_provincie:+.4f}"
+        f" | vs. distanță Timișoara = {timisoara:+.4f}"
+    )
+
+
+# 7. HIP-029: consumul de muniție raportat la victime (Testul C)
+
+
+def consumul_de_munitie():
+    """Cartușe la un mort, pe țară și în locurile pentru care sursele dau ambii termeni."""
+    print(
+        "\n[HIP-029 · Test C] Semnătura balistică"
+        " (descriptiv; fără etalon extern pentru lupte urbane):"
     )
     print(
-        f"  România, 22–30 dec.: ~12.600.000 (MApN; în OFF-2019 L2535–2541: „forţele armate ale României”, 6 zile) / 857 (OFF-2022, p. 123) = {12600000 / 857:,.0f} cartușe/mort"
+        "  România, 22–30 dec.: ~12.600.000 (MApN; în OFF-2019 L2535–2541:"
+        " „forţele armate ale României”, 6 zile) / 857 (OFF-2022, p. 123)"
+        f" = {12600000 / 857:,.0f} cartușe/mort"
         "  [numărătorul privește numai MApN, numitorul toți morții]"
     )
     otopeni = (358228 + 14944 + 79653 + 3493 + 4110 + 3788) + (8225 + 2554 + 3146)
     print(
-        f"  Otopeni:    {otopeni:,} (Regimentul 321 Mecanizat, fără 867 de cartușe de iluminare; OFF-2022, p. 205) / 48 (p. 113) = {otopeni / 48:,.0f} cartușe/mort"
+        f"  Otopeni:    {otopeni:,} (Regimentul 321 Mecanizat, fără 867 de cartușe de iluminare;"
+        f" OFF-2022, p. 205) / 48 (p. 113) = {otopeni / 48:,.0f} cartușe/mort"
     )
     print(
-        f"  Brașov, noaptea 22/23 dec., centru (CEDO §48): 270.000 MApN + 39.480 GP/civili + 1.079 trupe MI = {270000 + 39480 + 1079:,}"
-        f" cartușe / 39 morți = {310559 / 39:,.0f} | MI = {100 * 1079 / 310559:.2f}%"
+        "  Brașov, noaptea 22/23 dec., centru (CEDO §48): 270.000 MApN + 39.480 GP/civili"
+        f" + 1.079 trupe MI = {270000 + 39480 + 1079:,} cartușe"
+        f" / 39 morți = {310559 / 39:,.0f} | MI = {100 * 1079 / 310559:.2f}%"
     )
     print(
-        f"  Cluj-Napoca GP: 6 / 40.940 cartușe = {100 * 6 / 40940:.3f}% (Senat P. V L291–295) -> 0 morți post-22"
+        f"  Cluj-Napoca GP: 6 / 40.940 cartușe = {100 * 6 / 40940:.3f}% (Senat P. V L291–295)"
+        " -> 0 morți post-22"
     )
 
-    # 8. HIP-024: Negative controls (Archive burning & Vol. 10 Counterintelligence)
-    print("\n[HIP-024] Dublu control negativ (arderea arhivelor DSS & Contraspionaj Vol. 10):")
-    with open(DATE / "dataset_42_judete_1989.csv", encoding="utf-8") as fh:
-        jrows = list(csv.DictReader(fh))
-    prov = [r for r in jrows if r["judet"] not in ("Bucuresti", "Ilfov")]
-    vals40 = [int(r["morti_post22_dec"]) for r in prov]
-    mask40 = [int(r["ardere_arhive_ordin_22dec"]) == 1 for r in prov]
-    u40, umax40 = mann_whitney_u(vals40, mask40)
-    b_vals = [v for v, m in zip(vals40, mask40) if m]
-    nb_vals = [v for v, m in zip(vals40, mask40) if not m]
-    # Aceeași ordine a eșantionului ca în analyze_macro_hypotheses.py (grupul A + grupul B), pentru valori p identice
-    ordered = b_vals + nb_vals
-    omask = [True] * len(b_vals) + [False] * len(nb_vals)
-    p_mean40 = perm_test_bilateral(ordered, omask)
-    p_rank40 = perm_test_bilateral(midranks(ordered), omask)
+
+# 8. HIP-024: controalele negative
+
+NATIONALITATI = {
+    "german (RFG/RDG)": r"\bgerman\w*|\brfg\b|\brdg\b",
+    "francez": r"\bfrancez\w*",
+    "american/SUA": r"\bamerican\w*|\bsua\b",
+    "turc": r"\bturc\w*",
+    "sovietic/URSS": r"\bsovietic\w*|\burss\b",
+}
+
+
+def arderea_arhivelor():
+    """Numărul morților în județele în care arhivele au fost arse și în celelalte."""
+    capitala = ("Bucuresti", "Ilfov")
+    judete = citeste_csv("dataset_42_judete_1989.csv")
+    provincie = [r for r in judete if r["judet"] not in capitala]
+    morti = [int(r["morti_post22_dec"]) for r in provincie]
+    ardere = [int(r["ardere_arhive_ordin_22dec"]) == 1 for r in provincie]
+    u, u_maxim = mann_whitney_u(morti, ardere)
+    cu_ardere, fara_ardere = desparte(morti, ardere)
+    # Aceeași ordine a eșantionului ca în analyze_macro_hypotheses.py (grupul A + grupul B), pentru
+    # valori p identice
+    ordonate = cu_ardere + fara_ardere
+    filtru = [True] * len(cu_ardere) + [False] * len(fara_ardere)
+    p_medii = permutare_bilaterala(ordonate, filtru)
+    p_ranguri = permutare_bilaterala(ranguri(ordonate), filtru)
     print(
-        f"  Arderea arhivelor (raportată în SRI Vol. 2–3, 12–13) N=40 (8 vs 32), putere statistică redusă -> rezultat neconcludent: medie {sum(b_vals) / len(b_vals):.2f} vs {sum(nb_vals) / len(nb_vals):.2f} | U={u40:.1f}/{umax40} | p_mean={p_mean40:.4f} | p_rank={p_rank40:.4f}"
+        "  Arderea arhivelor (raportată în SRI Vol. 2–3, 12–13) N=40 (8 vs 32),"
+        " putere statistică redusă -> rezultat neconcludent: "
+        f"medie {sum(cu_ardere) / len(cu_ardere):.2f} vs {sum(fara_ardere) / len(fara_ardere):.2f}"
+        f" | U={u:.1f}/{u_maxim} | p_mean={p_medii:.4f}"
+        f" | p_rank={p_ranguri:.4f}"
     )
 
-    # N=41 control (merging Bucuresti+Ilfov as non-burning mega-unit, or checking Ilfov alone)
-    vals41 = vals40 + [
-        sum(int(r["morti_post22_dec"]) for r in jrows if r["judet"] in ("Bucuresti", "Ilfov"))
-    ]
-    mask41 = mask40 + [False]
-    p_rank41 = perm_test_bilateral(midranks(vals41), mask41)
-    print(f"  Control N=41 (+ București+Ilfov): p_rank={p_rank41:.4f}")
+    # Controlul cu N=41: Bucureștiul și Ilfovul, o singură unitate, fără arderea arhivelor
+    morti_capitala = sum(int(r["morti_post22_dec"]) for r in judete if r["judet"] in capitala)
+    p_rang = permutare_bilaterala(ranguri(morti + [morti_capitala]), ardere + [False])
+    print(f"  Control N=41 (+ București+Ilfov): p_rank={p_rang:.4f}")
 
-    # Vol. 10 counterintelligence nationality counts
-    v10 = norm_ascii((TEXTE / "PRM-1989-sri-fond-11408-vol10.txt").read_text(encoding="utf-8"))
-    nats = {
-        "german (RFG/RDG)": r"\bgerman\w*|\brfg\b|\brdg\b",
-        "francez": r"\bfrancez\w*",
-        "american/SUA": r"\bamerican\w*|\bsua\b",
-        "turc": r"\bturc\w*",
-        "sovietic/URSS": r"\bsovietic\w*|\burss\b",
-    }
+
+def nationalitati_vol10():
+    """Mențiunile cetățenilor și ale statelor străine în volumul de contraspionaj."""
+    cale = TEXTE / "PRM-1989-sri-fond-11408-vol10.txt"
+    text = norm_ascii(cale.read_text(encoding="utf-8"))
     print("  SRI Vol. 10 (Direcția a III-a Contraspionaj, 1–17 dec. 1989) mențiuni:")
-    for lbl, pat in nats.items():
-        print(f"    {lbl:15s}: {len(re.findall(pat, v10)):2d}")
-
-    return sr_spans, docs
+    for nationalitate, sablon in NATIONALITATI.items():
+        print(f"    {nationalitate:15s}: {aparitii(sablon, text):2d}")
 
 
-def token_lines(doc_id: str):
-    """Numărul liniei din fișierul sursă pentru fiecare unitate lexicală (aceeași ordine ca în tokenize)."""
-    text = (TEXTE / f"{doc_id}.txt").read_text(encoding="utf-8", errors="replace")
-    return [i for i, line in enumerate(text.split("\n"), 1) for _ in tokenize(line)]
+def analize_transversale():
+    """Punctele 4–8; întoarce pasajele comune cu extrasul din 2019 și documentele comparate."""
+    print()
+    titlu(
+        "ANALIZE TRANSVERSALE: TEXTE COMUNE, ACTORI, CRONOLOGIE, MUNIȚIE, ARHIVE"
+        " (WORKING PAPER v3.8)"
+    )
+    documente = corpus()
+    pasaje = test_a(documente)
+    ordinea_oraselor()
+    debutul_focului()
+    consumul_de_munitie()
+    print("\n[HIP-024] Dublu control negativ (arderea arhivelor DSS & Contraspionaj Vol. 10):")
+    arderea_arhivelor()
+    nationalitati_vol10()
+    return pasaje, documente
 
 
-def sr_fragments(sr_spans):
-    """Reunește pasajele care se suprapun în OFF-2019 în fragmente distincte, fără dublă numărare."""
-    frags = []
-    for s, e, sid, a, b, _ in sorted(sr_spans):
-        if frags and s < frags[-1]["e"]:
-            frags[-1]["e"] = max(frags[-1]["e"], e)
-        else:
-            frags.append({"s": s, "e": e, "senat": []})
-        frags[-1]["senat"].append((sid, a, b))
-    lines = {sid: token_lines(sid) for sid in {x[2] for x in sr_spans}}
-    off = token_lines(OFF2019)
-    out = []
-    for f in frags:
-        refs = [
-            f"{sid.removeprefix('OFF-1994-comisia-senatoriala-')}:L{lines[sid][a]}-L{lines[sid][b - 1]}"
-            for sid, a, b in f["senat"]
-        ]
-        out.append(
-            {
-                "off2019_linii": f"L{off[f['s']]}-L{off[f['e'] - 1]}",
-                "senat_parte_linii": " | ".join(refs),
-                "cuvinte": f["e"] - f["s"],
-            }
-        )
-    return out
+# Tabelele din date/ și trimiterile la linii
 
 
 def citeste_csv(nume):
-    with open(DATE / nume, encoding="utf-8", newline="") as fh:
-        return list(csv.DictReader(fh))
+    with open(DATE / nume, encoding="utf-8", newline="") as fisier:
+        return list(csv.DictReader(fisier))
+
+
+def suma(randuri, coloana="cuvinte"):
+    return sum(int(r[coloana]) for r in randuri)
 
 
 def verifica_csv(nume, randuri):
-    """Compară rândurile calculate (inclusiv antetul) cu date/<nume>; dacă fișierul lipsește, îl scrie."""
+    """Compară rândurile calculate (inclusiv antetul) cu date/<nume>; dacă fișierul lipsește, îl
+    scrie."""
     cale = DATE / nume
     if not cale.exists():
-        with open(cale, "w", encoding="utf-8", newline="") as fh:
-            csv.writer(fh, lineterminator="\n").writerows(randuri)
-    with open(cale, encoding="utf-8", newline="") as fh:
-        if list(csv.reader(fh)) != [[str(v) for v in r] for r in randuri]:
+        with open(cale, "w", encoding="utf-8", newline="") as fisier:
+            csv.writer(fisier, lineterminator="\n").writerows(randuri)
+    calculate = [list(map(str, rand)) for rand in randuri]
+    with open(cale, encoding="utf-8", newline="") as fisier:
+        if list(csv.reader(fisier)) != calculate:
             raise SystemExit(f"EROARE: {nume} nu coincide cu textele.")
     print(f"  Verificare: {nume} = text ({len(randuri) - 1} rânduri).")
 
 
-def verifica_clasificare(nume, calc):
-    """Coloanele calculate din texte trebuie să coincidă cu CSV-ul; categoria și justificarea sunt atribuite manual."""
-    rows = citeste_csv(nume)
-    if [{k: r[k] for k in calc[0]} for r in rows] != calc:
+def verifica_clasificare(nume, calculate):
+    """Coloanele calculate din texte trebuie să coincidă cu CSV-ul; categoria și justificarea sunt
+    atribuite manual."""
+    randuri = citeste_csv(nume)
+    coloane = list(calculate[0])
+    din_tabel = [{coloana: r[coloana] for coloana in coloane} for r in randuri]
+    if din_tabel != calculate:
         raise SystemExit(f"EROARE: fragmentele din {nume} nu coincid cu cele calculate din texte.")
-    if {r["categorie"] for r in rows} - set(CATEGORII):
+    if {r["categorie"] for r in randuri} - set(CATEGORII):
         raise SystemExit(f"EROARE: categorie necunoscută în {nume}.")
     print(
-        f"  Verificare: {nume} = text ({len(rows)} fragmente). Categoriile sunt atribuite manual."
+        f"  Verificare: {nume} = text ({len(randuri)} fragmente)."
+        " Categoriile sunt atribuite manual."
     )
-    return rows
+    return randuri
 
 
-def suma(rows, col="cuvinte"):
-    return sum(int(r[col]) for r in rows)
-
-
-def tipareste_categorii(rows, col22=None):
-    for cat in CATEGORII:
-        sel = [r for r in rows if r["categorie"] == cat]
-        in22 = (
-            f" | în 2022: {sum(int(r[col22]) > 0 for r in sel):3d} fragmente, {suma(sel, col22):4d} cuvinte"
-            if col22
-            else ""
+def tipareste_categorii(randuri, coloana_2022=None):
+    """Fragmentele și cuvintele fiecărei categorii; opțional, și partea regăsită în 2022."""
+    for categorie in CATEGORII:
+        alese_categorie = [r for r in randuri if r["categorie"] == categorie]
+        in_2022 = ""
+        if coloana_2022:
+            regasite = sum(int(r[coloana_2022]) > 0 for r in alese_categorie)
+            in_2022 = (
+                f" | în 2022: {regasite:3d} fragmente,"
+                f" {suma(alese_categorie, coloana_2022):4d} cuvinte"
+            )
+        print(
+            f"    {categorie:17s}: {len(alese_categorie):3d} fragmente,"
+            f" {suma(alese_categorie):4d} cuvinte{in_2022}"
         )
-        print(f"    {cat:17s}: {len(sel):3d} fragmente, {suma(sel):4d} cuvinte{in22}")
-    print(f"    {'total':17s}: {len(rows):3d} fragmente, {suma(rows):4d} cuvinte")
+    print(f"    {'total':17s}: {len(randuri):3d} fragmente, {suma(randuri):4d} cuvinte")
 
 
-def run_extras_2019(sr_spans):
-    print("\n" + "=" * 78)
-    print("CAPITOLUL 12: RECHIZITORIUL DIN 2019, EXTRASUL ANONIMIZAT (CONTROL)")
-    print("=" * 78)
+def token_lines(doc_id: str):
+    """Numărul liniei din fișierul sursă pentru fiecare unitate lexicală (aceeași ordine ca în
+    tokenize)."""
+    text = (TEXTE / f"{doc_id}.txt").read_text(encoding="utf-8", errors="replace")
+    return [i for i, linie in enumerate(text.split("\n"), 1) for _ in tokenize(linie)]
 
-    # 9. HIP-027: fragmente distincte din extras și clasificarea lor manuală
-    frags = sr_fragments(sr_spans)
-    acoperire = len({i for s, e, *_ in sr_spans for i in range(s, e)})
+
+def liniile_senatului(pasaje):
+    """Pentru fiecare parte a Raportului Senatului: linia fiecărei unități lexicale."""
+    return {parte: token_lines(parte) for parte in {p.document_1 for p in pasaje}}
+
+
+def refs_senat(locuri, linii):
+    """Locurile unui fragment în Raportul Senatului, ca „parte:Ln-Lm”."""
+    trimiteri = []
+    for parte, inceput, sfarsit in locuri:
+        nume = parte.removeprefix("OFF-1994-comisia-senatoriala-")
+        trimiteri.append(f"{nume}:L{linii[parte][inceput]}-L{linii[parte][sfarsit - 1]}")
+    return " | ".join(trimiteri)
+
+
+# 9. HIP-027: extrasul anonimizat din 2019 (control)
+
+
+def extrasul_din_2019(pasaje):
+    """Fragmente distincte din extras și clasificarea lor manuală."""
+    print()
+    titlu("CAPITOLUL 12: RECHIZITORIUL DIN 2019, EXTRASUL ANONIMIZAT (CONTROL)")
+    fragmente = fragmente_2(pasaje)
+    acoperire = len(acoperite_2(pasaje))
     print("\n[HIP-027 · extras 2019] Pasaje comune cu Raportul Senatului, fără dublă numărare:")
     print(
-        f"  Sumă pe perechi de documente: {len(sr_spans)} pasaje, {sum(x[5] for x in sr_spans)} cuvinte"
+        f"  Sumă pe perechi de documente: {len(pasaje)} pasaje,"
+        f" {sum(p.cuvinte for p in pasaje)} cuvinte"
     )
-    print(f"  În textul extrasului: {len(frags)} fragmente distincte, {acoperire} cuvinte")
-    rows = verifica_clasificare(
-        "clasificare_pasaje_senat_rechizitoriu.csv",
-        [{k: str(v) for k, v in f.items()} for f in frags],
-    )
-    if suma(rows) != acoperire:
+    print(f"  În textul extrasului: {len(fragmente)} fragmente distincte, {acoperire} cuvinte")
+
+    linii_senat = liniile_senatului(pasaje)
+    linii_extras = token_lines(OFF2019)
+    calculate = [
+        {
+            "off2019_linii": f"L{linii_extras[inceput]}-L{linii_extras[sfarsit - 1]}",
+            "senat_parte_linii": refs_senat(locuri, linii_senat),
+            "cuvinte": str(sfarsit - inceput),
+        }
+        for inceput, sfarsit, locuri in fragmente
+    ]
+    randuri = verifica_clasificare(CLASIFICARE_EXTRAS, calculate)
+    if suma(randuri) != acoperire:
         raise SystemExit("EROARE: suma categoriilor din CSV diferă de acoperirea calculată.")
-    tipareste_categorii(rows)
+    tipareste_categorii(randuri)
 
 
-# ---------------------------------------------------------------------------
 # Rechizitoriile din 5 aprilie 2019 (volumul I integral) și din 29 iulie 2022
-# ---------------------------------------------------------------------------
 
 
 def citeste_paginat(doc_id):
-    """Text cu separatoare „=== PAGINA PDF N ===”, fără ele și fără numerele de pagină tipărite: [(linie, pagină, text)]; None dacă lipsește."""
+    """Text cu separatoare „=== PAGINA PDF N ===”, fără ele și fără numerele de pagină tipărite:
+    [(linie, pagină, text)]; None dacă lipsește."""
     cale = TEXTE_EXT / f"{doc_id}.txt"
     if not cale.exists():
         return None
-    out, pagina = [], 0
+    linii = []
+    pagina = 0
     for i, linie in enumerate(cale.read_text(encoding="utf-8").split("\n"), 1):
-        m = re.fullmatch(r"=== PAGINA PDF (\d+) ===", linie.strip())
-        if m:
-            pagina = int(m.group(1))
+        separator = re.fullmatch(r"=== PAGINA PDF (\d+) ===", linie.strip())
+        if separator:
+            pagina = int(separator.group(1))
         elif linie.strip() != str(pagina):
-            out.append((i, pagina, linie))
-    return out
+            linii.append((i, pagina, linie))
+    return linii
 
 
 def unitati(linii):
     """Unitățile lexicale ale unui text paginat, cu linia și pagina fiecăreia."""
-    trip = [(tok, ln, pg) for ln, pg, text in linii for tok in tokenize(text)]
-    return [x[0] for x in trip], [x[1] for x in trip], [x[2] for x in trip]
-
-
-def refs_senat(etichete, linii):
-    return " | ".join(
-        f"{sid.removeprefix('OFF-1994-comisia-senatoriala-')}:L{linii[sid][a]}-L{linii[sid][b - 1]}"
-        for sid, a, b in etichete
-    )
-
-
-def reuneste(intervale):
-    """Intervale (început, sfârșit, etichetă) care se suprapun -> fragmente distincte (început, sfârșit, etichete)."""
-    out = []
-    for s, e, et in sorted(intervale):
-        if out and s < out[-1][1]:
-            out[-1][1] = max(out[-1][1], e)
-            out[-1][2].append(et)
-        else:
-            out.append([s, e, [et]])
-    return out
+    cuvinte, linia, pagina = [], [], []
+    for numar, pagina_liniei, text in linii:
+        for cuvant in tokenize(text):
+            cuvinte.append(cuvant)
+            linia.append(numar)
+            pagina.append(pagina_liniei)
+    return cuvinte, linia, pagina
 
 
 # Capitolele textelor, după prima linie a titlului.
@@ -709,8 +924,8 @@ CAP_2019I = [
     ("probe, drept, dispozitiv (p. 452)", 12418),
 ]
 
-# Extrasele din Sinteza Parchetelor Militare (1990–1994), puse între ghilimele în 2019: primele cuvinte normalizate și
-# ultimele cuvinte ori, dacă acestea descriu o persoană, lungimea extrasului.
+# Extrasele din Sinteza Parchetelor Militare (1990–1994), puse între ghilimele în 2019: primele
+# cuvinte normalizate și ultimele cuvinte ori, dacă acestea descriu o persoană, lungimea extrasului.
 EXTRASE_SINTEZA = [
     (
         "Sibiu",
@@ -741,535 +956,713 @@ EXTRASE_SINTEZA = [
 ]
 
 
-def pe_capitole(capitole, linii, acoperite):
-    for k, (nume, start) in enumerate(capitole):
-        stop = capitole[k + 1][1] if k + 1 < len(capitole) else 10**9
-        idx = [i for i, ln in enumerate(linii) if start <= ln < stop]
-        com = sum(i in acoperite for i in idx)
+def pe_capitole(capitole, linii, comune_cu_altul):
+    """Partea comună cu alt text, pentru fiecare capitol; `linii` dă linia fiecărui cuvânt."""
+    inceputuri = [linie for _, linie in capitole]
+    sfarsituri = inceputuri[1:] + [10**9]
+    for (capitol, inceput), sfarsit in zip(capitole, sfarsituri):
+        pozitii = [i for i, linie in enumerate(linii) if inceput <= linie < sfarsit]
+        numar = sum(i in comune_cu_altul for i in pozitii)
         print(
-            f"      {nume:34s}: {len(idx):6d} cuvinte, comune {com:6d} ({100 * com / len(idx):5.1f}%)"
+            f"      {capitol:34s}: {len(pozitii):6d} cuvinte,"
+            f" comune {numar:6d} ({100 * numar / len(pozitii):5.1f}%)"
         )
 
 
-def capitole_1_7(capitole, linii, acoperite):
+def pozitii_1_7(capitole, linii):
+    """Pozițiile cuvintelor din capitolele I–VII."""
+    inceput = next(
+        linie for capitol, linie in capitole if capitol.startswith("I ") or capitol == "I-II"
+    )
+    sfarsit = next(linie for capitol, linie in capitole if capitol.startswith("VIII"))
+    return {i for i, linie in enumerate(linii) if inceput <= linie < sfarsit}
+
+
+def capitole_1_7(capitole, linii, comune_cu_altul):
     """Textul comun din capitolele I–VII și din restul actului."""
-    a = next(ln for n, ln in capitole if n.startswith("I ") or n == "I-II")
-    b = next(ln for n, ln in capitole if n.startswith("VIII"))
-    d17 = [i for i, ln in enumerate(linii) if a <= ln < b]
-    c17, n17 = sum(i in acoperite for i in d17), len(d17)
-    crest, nrest = len(acoperite) - c17, len(linii) - n17
+    pozitii = pozitii_1_7(capitole, linii)
+    comune_1_7 = len(pozitii & comune_cu_altul)
+    comune_rest = len(comune_cu_altul) - comune_1_7
+    rest = len(linii) - len(pozitii)
     print(
-        f"      I–VII: {c17} din {n17} ({100 * c17 / n17:.1f}%), adică {100 * c17 / len(acoperite):.1f}% din textul comun | restul actului: {crest} din {nrest} ({100 * crest / nrest:.1f}%)"
+        f"      I–VII: {comune_1_7} din {len(pozitii)} ({100 * comune_1_7 / len(pozitii):.1f}%),"
+        f" adică {100 * comune_1_7 / len(comune_cu_altul):.1f}% din textul comun"
+        f" | restul actului: {comune_rest} din {rest} ({100 * comune_rest / rest:.1f}%)"
     )
 
 
-def masca_ghilimele(text):
-    """1 pentru caracterele aflate între ghilimele. Aproximare: un citat intern închide citatul care îl conține."""
-    masca, deschis = bytearray(len(text)), False
-    for i, c in enumerate(text):
-        if c in '„“”"':
-            inainte = text[i - 1] if i else " "
-            dupa = text[i + 1] if i + 1 < len(text) else " "
-            deschis = c == "„" or (inainte in " (-–—:" and dupa not in " .,;:)!?”")
-        masca[i] = deschis
-    return masca
+def regasit(numar, total):
+    """Dacă un fragment se regăsește în alt text: în întregime, deloc sau în parte."""
+    if numar == total:
+        return "da"
+    return "nu" if numar == 0 else "partial"
 
 
-# --- 10. Volumul I integral din 2019 -------------------------------------------------------------------------------------------
+# Tabelul pozițiilor pentru Figura 22
+
+ANTET_POZITII = ("document", "cuvinte_document", "comun_cu", "inceput", "sfarsit", "categorie")
 
 
-def extrase_sinteza(toks):
-    """Intervalele extraselor din Sinteza 1990–1994 în textul integral din 2019."""
-
-    def cauta(fraza, de_la=0):
-        w = fraza.split()
-        return next(i for i in range(de_la, len(toks)) if toks[i : i + len(w)] == w)
-
-    out = []
-    for nume, inceput, sfarsit in EXTRASE_SINTEZA:
-        s = cauta(inceput)
-        out.append(
-            (
-                nume,
-                s,
-                s + sfarsit
-                if isinstance(sfarsit, int)
-                else cauta(sfarsit, s) + len(sfarsit.split()),
-            )
-        )
-    return out
-
-
-def comune(toks_a, toks_b):
-    """Pasajele comune a două texte: (început, sfârșit în B, _, început, sfârșit în A, cuvinte)."""
-    _, _, sp = text_reuse(
-        {"a": {"grp": "A", "toks": toks_a}, "b": {"grp": "B", "toks": toks_b}}, {("A", "B")}
-    )
-    return sp
-
-
-def acoperite(spans, col=0):
-    return {i for x in spans for i in range(x[col], x[col + 1])}
-
-
-def pozitii_in_senat(spans, docs38, eticheta):
-    """Pozițiile pasajelor în Raportul Senatului, cu părțile așezate în ordinea lor și Opiniile separate la sfârșit."""
-    parti = {d: len(x["toks"]) for d, x in docs38.items() if x["grp"] == "T2_SENAT"}
-    tot, baza, poz = sum(parti.values()), 0, []
-    for d in sorted(parti, key=lambda x: ("opinii" in x, x)):
-        poz += [
-            ("Senat 1994", tot, eticheta, baza + s, baza + e, "")
-            for s, e, _ in reuneste([(a, b, None) for _, _, x, a, b, _ in spans if x == d])
-        ]
-        baza += parti[d]
-    n = sum(x[4] - x[3] for x in poz)
-    print(
-        f"  În Raportul Senatului, pasajele comune cu {eticheta} ocupă {n} din {tot} de cuvinte ({100 * n / tot:.2f}%)"
-    )
-    return poz
-
-
-def trimiteri_la_parchet(eticheta, spans, loc, rows=None):
-    """12. Fragmentele comune aflate în paragrafe în care Raportul Senatului trimite la materialele Parchetului."""
-    rx = re.compile(r"sintez\w* procuraturii|raport(?:ul)? procuratur\w*,?[ –-]*pag", re.I)
-    sen = {
-        sid: (TEXTE / f"{sid}.txt").read_text(encoding="utf-8", errors="replace").split("\n")
-        for sid in {x[2] for x in spans}
-    }
-    lin = {sid: token_lines(sid) for sid in sen}
-    fr = reuneste([(s, e, (sid, a)) for s, e, sid, a, *_ in spans])
-    hit = [
-        k
-        for k, (_, _, et) in enumerate(fr)
-        if any(rx.search(sen[sid][lin[sid][a] - 1]) for sid, a in et)
+def randuri_pozitii(document, lungime, comun_cu, fragmente, categorii=None):
+    """Câte un rând pentru fiecare fragment; categoria rămâne goală, dacă nu este dată."""
+    categorii = categorii or [""] * len(fragmente)
+    return [
+        (document, lungime, comun_cu, inceput, sfarsit, categorie)
+        for (inceput, sfarsit, _), categorie in zip(fragmente, categorii)
     ]
+
+
+def pozitii_in_senat(pasaje, documente, eticheta):
+    """Pozițiile pasajelor în Raportul Senatului, cu părțile așezate în ordinea lor și Opiniile
+    separate la sfârșit."""
+    parti = {
+        nume: len(document["toks"])
+        for nume, document in documente.items()
+        if document["grp"] == "T2_SENAT"
+    }
+    total = sum(parti.values())
+    randuri = []
+    comune_senat = 0
+    baza = 0  # poziția primului cuvânt al părții în întregul Raport
+    for parte in sorted(parti, key=lambda nume: ("opinii" in nume, nume)):
+        fragmente = fragmente_1([p for p in pasaje if p.document_1 == parte])
+        comune_senat += lungimea(fragmente)
+        randuri += [
+            ("Senat 1994", total, eticheta, baza + inceput, baza + sfarsit, "")
+            for inceput, sfarsit, _ in fragmente
+        ]
+        baza += parti[parte]
     print(
-        f"  Fragmente comune Senat–{eticheta} din paragrafe în care Senatul trimite la Parchet: {len(hit)}, {sum(fr[k][1] - fr[k][0] for k in hit)} cuvinte ({', '.join(loc(fr[k][0]) for k in hit)})"
+        f"  În Raportul Senatului, pasajele comune cu {eticheta} ocupă {comune_senat} din {total}"
+        f" de cuvinte ({100 * comune_senat / total:.2f}%)"
     )
-    if rows:
-        pn = [k for k in hit if rows[k]["categorie"] == "proza_neatribuita"]
+    return randuri
+
+
+def trimiteri_la_parchet(eticheta, pasaje, pagini, randuri):
+    """12. Fragmentele comune aflate în paragrafe în care Raportul Senatului trimite la materialele
+    Parchetului.
+
+    `pagini` dă pagina fiecărui cuvânt din rechizitoriu, iar `randuri`, clasificarea fragmentelor.
+    """
+    sablon = re.compile(r"sintez\w* procuraturii|raport(?:ul)? procuratur\w*,?[ –-]*pag", re.I)
+    linia = liniile_senatului(pasaje)
+    text = {
+        parte: (TEXTE / f"{parte}.txt").read_text(encoding="utf-8", errors="replace").split("\n")
+        for parte in linia
+    }
+
+    def paragraf(loc):
+        parte, inceput, _ = loc
+        return text[parte][linia[parte][inceput] - 1]
+
+    gasite = []
+    for (inceput, sfarsit, locuri), rand in zip(fragmente_2(pasaje), randuri):
+        if any(sablon.search(paragraf(loc)) for loc in locuri):
+            gasite.append((f"p. {pagini[inceput]}", sfarsit - inceput, rand))
+    print(
+        f"  Fragmente comune Senat–{eticheta} din paragrafe în care Senatul trimite la Parchet:"
+        f" {len(gasite)}, {sum(cuvinte for _, cuvinte, _ in gasite)} cuvinte"
+        f" ({', '.join(pagina for pagina, _, _ in gasite)})"
+    )
+    neatribuite = [
+        f"{pagina}, {rand['senat_parte_linii']}"
+        for pagina, _, rand in gasite
+        if rand["categorie"] == "proza_neatribuita"
+    ]
+    print(f"    din care proză neatribuită: {len(neatribuite)} ({', '.join(neatribuite)})")
+
+
+# 10. Volumul I integral din 2019
+
+
+def cauta_fraza(cuvinte, fraza, de_la=0):
+    """Prima poziție, începând cu `de_la`, la care se găsește fraza."""
+    cautate = fraza.split()
+    return next(i for i in range(de_la, len(cuvinte)) if cuvinte[i : i + len(cautate)] == cautate)
+
+
+def extrase_sinteza(cuvinte):
+    """Intervalele extraselor din Sinteza 1990–1994 în textul integral din 2019."""
+    extrase = []
+    for nume, primele_cuvinte, final in EXTRASE_SINTEZA:
+        inceput = cauta_fraza(cuvinte, primele_cuvinte)
+        if isinstance(final, int):
+            sfarsit = inceput + final
+        else:
+            sfarsit = cauta_fraza(cuvinte, final, inceput) + len(final.split())
+        extrase.append((nume, inceput, sfarsit))
+    return extrase
+
+
+def senat_2019_integral(documente, cuvinte, linia):
+    """10a. Senat–2019, cu textele și pragurile Testului A, volumul integral în locul extrasului.
+
+    Întoarce pasajele comune și pozițiile lor în Raportul Senatului."""
+    comparate = {nume: document for nume, document in documente.items() if nume != OFF2019}
+    comparate[OFF2019I] = {"grp": "T3_PARCHET19", "toks": cuvinte}
+    toate, siruri, pasaje = text_reuse(comparate, {("T2_SENAT", "T3_PARCHET19")})
+    comune_senat = acoperite_2(pasaje)
+    numar_siruri, _ = relatia(toate, siruri, "T2_SENAT", "T3_PARCHET19")
+    print("\n[HIP-027 · Senat–2019 integral]")
+    print(
+        f"  7-grame unice: {numar_siruri} | pasaje: {len(pasaje)}"
+        f" | cuvinte (sumă pe perechi): {sum(p.cuvinte for p in pasaje)}"
+    )
+    print(
+        f"  În textul din 2019: {len(fragmente_2(pasaje))} fragmente distincte,"
+        f" {len(comune_senat)} din {len(cuvinte)} cuvinte"
+        f" ({100 * len(comune_senat) / len(cuvinte):.2f}%)"
+    )
+    pozitii = pozitii_in_senat(pasaje, documente, "Rechizitoriu 2019 integral")
+    for grup in ("T1_SRI", "T3_TISM", "T2_CSJ99", "T3_CEDO"):
+        numar_siruri, lungimi = relatia(toate, siruri, grup, "T3_PARCHET19")
         print(
-            f"    din care proză neatribuită: {len(pn)} ({', '.join(loc(fr[k][0]) + ', ' + rows[k]['senat_parte_linii'] for k in pn)})"
+            f"  {grup:9s}–2019 (integral): {numar_siruri} 7-grame unice,"
+            f" {len(lungimi)} pasaje, {sum(lungimi)} cuvinte"
         )
+    print("    Capitolele din 2019, partea comună cu Raportul Senatului:")
+    pe_capitole(CAP_2019I, linia, comune_senat)
+    capitole_1_7(CAP_2019I, linia, comune_senat)
+    return pasaje, pozitii
 
 
-def run_2019_integral(docs38):
-    print("\n" + "=" * 78)
-    print("CAPITOLUL 12: RECHIZITORIUL DIN 5 APRILIE 2019, VOLUMUL I INTEGRAL (OFF-2019-I)")
-    print("=" * 78)
-    nume = "clasificare_pasaje_senat_rechizitoriu_2019_integral.csv"
+def pagini_care_citeaza_raportul(linii):
+    """Paginile din 2019 în care sunt numite Raportul sau concluziile membrilor Comisiei."""
+    sablon = re.compile(
+        r"raportul(?:ui)? comisiei senatoriale"
+        r"|(?:presedintele|seful|membru al) comisiei senatoriale"
+    )
+    pe_pagini = defaultdict(list)
+    for _, pagina, text in linii:
+        pe_pagini[pagina].append(text)
+    pagini = []
+    for pagina, texte in pe_pagini.items():
+        text = " ".join(norm_ascii(" ".join(texte)).split())
+        if sablon.search(text):
+            pagini.append(str(pagina))
+    print("  Pagini care citează Raportul sau concluziile membrilor Comisiei: " + ", ".join(pagini))
+
+
+def sinteza_citata(extrase, pagini, comune_senat):
+    """10b. Extrasele din Sinteza 1990–1994 și partea lor comună cu Raportul Senatului."""
+    print("\n[HIP-027 · Sinteza Parchetelor Militare (1990–1994), citată între ghilimele în 2019]")
+    total = total_comune = 0
+    for nume, inceput, sfarsit in extrase:
+        comune_extras = cate_in(inceput, sfarsit, comune_senat)
+        total += sfarsit - inceput
+        total_comune += comune_extras
+        print(
+            f"  {nume:26s}: p. {pagini[inceput]}–{pagini[sfarsit - 1]},"
+            f" {sfarsit - inceput:4d} cuvinte,"
+            f" din care comune cu Raportul Senatului {comune_extras}"
+        )
+    print(
+        f"  {'total':26s}: {total} cuvinte ({100 * total / len(pagini):.1f}% din volum),"
+        f" din care comune cu Raportul Senatului {total_comune}"
+    )
+
+
+def siruri_distincte(cuvinte):
+    """Șirurile distincte de șapte cuvinte ale unui text."""
+    pozitii = range(len(cuvinte) - LUNGIME_SIR + 1)
+    return {tuple(cuvinte[i : i + LUNGIME_SIR]) for i in pozitii}
+
+
+def integral_2022(cuvinte, linia, extrase, cuvinte_2022, pagini_2022):
+    """10c. Volumul integral din 2019, comparat cu textul din 2022; întoarce pasajele comune."""
+    pasaje = comune(cuvinte, cuvinte_2022)
+    reluate, in_2022 = acoperite_1(pasaje), acoperite_2(pasaje)
+    siruri = siruri_distincte(cuvinte) & siruri_distincte(cuvinte_2022)
+    print("\n[HIP-027 · 2019 integral–2022]")
+    print(
+        f"  7-grame unice: {len(siruri)} | pasaje: {len(pasaje)}"
+        f" | din 2019 reapar {len(reluate)} din {len(cuvinte)} cuvinte"
+        f" ({100 * len(reluate) / len(cuvinte):.1f}%)"
+        f" | în 2022 ocupă {len(in_2022)} din {len(cuvinte_2022)}"
+        f" ({100 * len(in_2022) / len(cuvinte_2022):.1f}%)"
+    )
+    print("    Capitolele din 2019, partea regăsită în 2022:")
+    pe_capitole(CAP_2019I, linia, reluate)
+    for nume, inceput, sfarsit in extrase:
+        atinse = [p for p in pasaje if p.inceput_1 < sfarsit and p.sfarsit_1 > inceput]
+        pe_pagini = Counter(pagini_2022[i] for i in acoperite_2(atinse))
+        lista = ", ".join(f"{pagina}: {numar}" for pagina, numar in sorted(pe_pagini.items()))
+        print(
+            f"    Sinteza, {nume:26s}: {cate_in(inceput, sfarsit, reluate)}"
+            f" din {sfarsit - inceput} cuvinte reluate" + (f" (p. {lista})" if lista else "")
+        )
+    return pasaje
+
+
+def clasificare_2019_integral(pasaje, pagini, in_extras, reluate):
+    """10d. Clasificarea manuală a fragmentelor comune Senat–2019; întoarce rândurile ei.
+
+    `in_extras` și `reluate` sunt pozițiile din volumul integral regăsite în extrasul din 2019 și în
+    textul din 2022; `reluate` este None, dacă textul din 2022 lipsește."""
+    linii_senat = liniile_senatului(pasaje)
+    calculate = []
+    for inceput, sfarsit, locuri in fragmente_2(pasaje):
+        lungime = sfarsit - inceput
+        rand = {
+            "pagina_pdf": str(pagini[inceput]),
+            "senat_parte_linii": refs_senat(locuri, linii_senat),
+            "cuvinte": str(lungime),
+            "in_extrasul_2019": regasit(cate_in(inceput, sfarsit, in_extras), lungime),
+        }
+        if reluate is not None:
+            rand["cuvinte_in_2022"] = str(cate_in(inceput, sfarsit, reluate))
+        calculate.append(rand)
+    print("\n[HIP-027 · Senat–2019 integral, pe categorii]")
+    randuri = verifica_clasificare(CLASIFICARE_2019I, calculate)
+    tipareste_categorii(randuri, "cuvinte_in_2022")
+    return randuri
+
+
+def proza_neatribuita(randuri, total):
+    """Fragmentele fără sursă indicată: paginile lor și părțile Raportului din care provin."""
+    neatribuite = [r for r in randuri if r["categorie"] == "proza_neatribuita"]
+    pagini = [int(r["pagina_pdf"]) for r in neatribuite]
+    pe_parti = defaultdict(list)
+    for r in neatribuite:
+        parte = r["senat_parte_linii"].split(":")[0]
+        pe_parti[parte].append(int(r["cuvinte"]))
+    print(
+        f"    Proza neatribuită ({100 * suma(neatribuite) / total:.1f}% din volum):"
+        f" p. {min(pagini)}–{max(pagini)}; pe părți ale Raportului: "
+        + "; ".join(
+            f"{parte} {len(lungimi)} fragmente, {sum(lungimi)} cuvinte"
+            for parte, lungimi in sorted(pe_parti.items())
+        )
+    )
+
+
+def volumul_integral_din_2019(documente):
+    """Punctul 10; întoarce liniile volumului sau None, dacă textul lipsește."""
+    print()
+    titlu("CAPITOLUL 12: RECHIZITORIUL DIN 5 APRILIE 2019, VOLUMUL I INTEGRAL (OFF-2019-I)")
     linii = citeste_paginat(OFF2019I)
     if linii is None:
         print(
-            f"\n  texte_externe/{OFF2019I}.txt lipsește: relațiile textuale nu se recalculează; categoriile sunt citite din {nume}."
+            f"\n  texte_externe/{OFF2019I}.txt lipsește: relațiile textuale nu se recalculează;"
+            f" categoriile sunt citite din {CLASIFICARE_2019I}."
         )
-        tipareste_categorii(citeste_csv(nume), "cuvinte_in_2022")
+        tipareste_categorii(citeste_csv(CLASIFICARE_2019I), "cuvinte_in_2022")
         return None
-    toks, lin, pag = unitati(linii)
+    cuvinte, linia, pagini = unitati(linii)
 
-    # 10a. Senat–2019, cu textele și pragurile Testului A, volumul integral în locul extrasului
-    baza = {k: v for k, v in docs38.items() if k != OFF2019}
-    toate, grame, sr = text_reuse(
-        {**baza, OFF2019I: {"grp": "T3_PARCHET19", "toks": toks}}, {("T2_SENAT", "T3_PARCHET19")}
-    )
-    fr = reuneste([(s, e, (sid, a, b)) for s, e, sid, a, b, _ in sr])
-    acop = acoperite(sr)
-    print("\n[HIP-027 · Senat–2019 integral]")
-    print(
-        f"  7-grame unice: {len(grame[('T2_SENAT', 'T3_PARCHET19')])} | pasaje: {len(sr)} | cuvinte (sumă pe perechi): {sum(x[5] for x in sr)}"
-    )
-    print(
-        f"  În textul din 2019: {len(fr)} fragmente distincte, {len(acop)} din {len(toks)} cuvinte ({100 * len(acop) / len(toks):.2f}%)"
-    )
-    poz_senat = pozitii_in_senat(sr, docs38, "Rechizitoriu 2019 integral")
-    for g in ("T1_SRI", "T3_TISM", "T2_CSJ99", "T3_CEDO"):
-        sub = [w for w, g1, g2 in toate if {g1, g2} == {g, "T3_PARCHET19"}]
-        print(
-            f"  {g:9s}–2019 (integral): {len(grame[(g, 'T3_PARCHET19')] or grame[('T3_PARCHET19', g)])} 7-grame unice, {len(sub)} pasaje, {sum(sub)} cuvinte"
-        )
-    print("    Capitolele din 2019, partea comună cu Raportul Senatului:")
-    pe_capitole(CAP_2019I, lin, acop)
-    capitole_1_7(CAP_2019I, lin, acop)
-    rx = re.compile(
-        r"raportul(?:ui)? comisiei senatoriale|(?:presedintele|seful|membru al) comisiei senatoriale"
-    )
-    text = defaultdict(list)
-    for _, pg, t in linii:
-        text[pg].append(t)
-    pagini = [pg for pg, t in text.items() if rx.search(" ".join(norm_ascii(" ".join(t)).split()))]
-    print(
-        f"  Pagini care citează Raportul sau concluziile membrilor Comisiei: {', '.join(map(str, pagini))}"
-    )
+    pasaje, pozitii = senat_2019_integral(documente, cuvinte, linia)
+    pagini_care_citeaza_raportul(linii)
+    extrase = extrase_sinteza(cuvinte)
+    sinteza_citata(extrase, pagini, acoperite_2(pasaje))
 
-    # 10b. Extrasele din Sinteza 1990–1994
-    sint = extrase_sinteza(toks)
-    print("\n[HIP-027 · Sinteza Parchetelor Militare (1990–1994), citată între ghilimele în 2019]")
-    for n, s, e in sint:
+    linii_2022 = citeste_paginat(OFF2022)
+    reluate = None
+    if linii_2022 is None:
         print(
-            f"  {n:26s}: p. {pag[s]}–{pag[e - 1]}, {e - s:4d} cuvinte, din care comune cu Raportul Senatului {sum(i in acop for i in range(s, e))}"
-        )
-    in_s = [i for _, s, e in sint for i in range(s, e)]
-    print(
-        f"  {'total':26s}: {len(in_s)} cuvinte ({100 * len(in_s) / len(toks):.1f}% din volum), din care comune cu Raportul Senatului {sum(i in acop for i in in_s)}"
-    )
-
-    # 10c. 2019 (integral)–2022
-    in_extras = acoperite(comune(docs38[OFF2019]["toks"], toks))
-    l22 = citeste_paginat(OFF2022)
-    if l22 is None:
-        print(
-            f"\n  texte_externe/{OFF2022}.txt lipsește: relația cu textul din 2022 nu se recalculează."
+            f"\n  texte_externe/{OFF2022}.txt lipsește:"
+            " relația cu textul din 2022 nu se recalculează."
         )
     else:
-        t22, _, p22 = unitati(l22)
-        sp = comune(toks, t22)
-        ac22, in_22 = acoperite(sp), acoperite(sp, 3)
-        print("\n[HIP-027 · 2019 integral–2022]")
-        g19, g22 = ({tuple(x[i : i + 7]) for i in range(len(x) - 6)} for x in (toks, t22))
-        print(
-            f"  7-grame unice: {len(g19 & g22)} | pasaje: {len(sp)} | din 2019 reapar {len(in_22)} din {len(toks)} cuvinte ({100 * len(in_22) / len(toks):.1f}%)"
-            f" | în 2022 ocupă {len(ac22)} din {len(t22)} ({100 * len(ac22) / len(t22):.1f}%)"
-        )
-        print("    Capitolele din 2019, partea regăsită în 2022:")
-        pe_capitole(CAP_2019I, lin, in_22)
-        for n, s, e in sint:
-            pe_pagina = defaultdict(int)
-            for i in {i for a, b, _, c, d, _ in sp if c < e and d > s for i in range(a, b)}:
-                pe_pagina[p22[i]] += 1
-            print(
-                f"    Sinteza, {n:26s}: {sum(i in in_22 for i in range(s, e))} din {e - s} cuvinte reluate"
-                + (
-                    f" (p. {', '.join(f'{k}: {v}' for k, v in sorted(pe_pagina.items()))})"
-                    if pe_pagina
-                    else ""
-                )
-            )
+        cuvinte_2022, _, pagini_2022 = unitati(linii_2022)
+        pasaje_2022 = integral_2022(cuvinte, linia, extrase, cuvinte_2022, pagini_2022)
+        reluate = acoperite_1(pasaje_2022)
 
-    # 10d. Clasificarea manuală și pozițiile pentru Figura 22
-    lsen = {sid: token_lines(sid) for sid in {x[2] for x in sr}}
-    calc = []
-    for s, e, et in fr:
-        n = sum(i in in_extras for i in range(s, e))
-        rand = {
-            "pagina_pdf": str(pag[s]),
-            "senat_parte_linii": refs_senat(et, lsen),
-            "cuvinte": str(e - s),
-            "in_extrasul_2019": "da" if n == e - s else "nu" if n == 0 else "partial",
-        }
-        if l22 is not None:
-            rand["cuvinte_in_2022"] = str(sum(i in in_22 for i in range(s, e)))
-        calc.append(rand)
-    print("\n[HIP-027 · Senat–2019 integral, pe categorii]")
-    rows = verifica_clasificare(nume, calc)
-    tipareste_categorii(rows, "cuvinte_in_2022")
-    pn = [r for r in rows if r["categorie"] == "proza_neatribuita"]
-    parti = defaultdict(lambda: [0, 0])
-    for r in pn:
-        parti[r["senat_parte_linii"].split(":")[0]][0] += 1
-        parti[r["senat_parte_linii"].split(":")[0]][1] += int(r["cuvinte"])
-    print(
-        f"    Proza neatribuită ({100 * suma(pn) / len(toks):.1f}% din volum): p. {min(int(r['pagina_pdf']) for r in pn)}–{max(int(r['pagina_pdf']) for r in pn)}; pe părți ale Raportului: "
-        + "; ".join(f"{k} {a} fragmente, {b} cuvinte" for k, (a, b) in sorted(parti.items()))
-    )
-    trimiteri_la_parchet("2019 (integral)", sr, lambda i: f"p. {pag[i]}", rows)
-    if l22 is not None:
-        poz = [
-            ("document", "cuvinte_document", "comun_cu", "inceput", "sfarsit", "categorie")
-        ] + poz_senat
-        poz += [
-            ("Rechizitoriu 2019 integral", len(toks), "Senat 1994", s, e, r["categorie"])
-            for (s, e, _), r in zip(fr, rows)
-        ]
-        poz += [
-            ("Rechizitoriu 2019 integral", len(toks), "Sinteza 1990-1994", s, e, "citat")
-            for _, s, e in sint
-        ]
-        poz += [
-            ("Rechizitoriu 2019 integral", len(toks), "Rechizitoriu 2022", s, e, "")
-            for s, e, _ in reuneste([(x[3], x[4], None) for x in sp])
-        ]
-        poz += [
-            ("Rechizitoriu 2022", len(t22), "Rechizitoriu 2019 integral", s, e, "")
-            for s, e, _ in reuneste([(x[0], x[1], None) for x in sp])
-        ]
-        verifica_csv("pozitii_text_comun_2019_integral.csv", poz)
+    in_extras = acoperite_2(comune(documente[OFF2019]["toks"], cuvinte))
+    randuri = clasificare_2019_integral(pasaje, pagini, in_extras, reluate)
+    proza_neatribuita(randuri, len(cuvinte))
+    trimiteri_la_parchet("2019 (integral)", pasaje, pagini, randuri)
+
+    if linii_2022 is not None:
+        act = ("Rechizitoriu 2019 integral", len(cuvinte))
+        act_2022 = ("Rechizitoriu 2022", len(cuvinte_2022))
+        categorii = [r["categorie"] for r in randuri]
+        citate = [(inceput, sfarsit, nume) for nume, inceput, sfarsit in extrase]
+        pozitii += randuri_pozitii(*act, "Senat 1994", fragmente_2(pasaje), categorii)
+        pozitii += randuri_pozitii(*act, "Sinteza 1990-1994", citate, ["citat"] * len(citate))
+        pozitii += randuri_pozitii(*act, "Rechizitoriu 2022", fragmente_1(pasaje_2022))
+        pozitii += randuri_pozitii(*act_2022, act[0], fragmente_2(pasaje_2022))
+        verifica_csv("pozitii_text_comun_2019_integral.csv", [ANTET_POZITII, *pozitii])
     return linii
 
 
-# --- 11. Textul din 2022 -------------------------------------------------------------------------------------------------------
+# 11. Textul din 2022
 
 
-def ponderi_text_comun(docs38, sr_spans19, lin19):
-    """Cât din fiecare text-țintă ocupă pasajele comune: cuvinte distincte / lungimea textului (Figura 22)."""
-    print("  Ponderea textului comun în textul-țintă (cuvinte distincte, fără dublă numărare):")
-    ac = acoperite(sr_spans19)
-    print(
-        f"    Senat -> extrasul din 2019: {len(ac)} din {len(lin19)} ({100 * len(ac) / len(lin19):.2f}%)"
-    )
-    pe_capitole(CAP_2019, lin19, ac)
-    capitole_1_7(CAP_2019, lin19, ac)
-    _, _, sp = text_reuse(docs38, {("T2_SENAT", "T1_SRI")})
-    poz = pozitii_in_senat(sp, docs38, "SRI")
-    for d in sorted({x[2] for x in sp}):
-        n, tot = (
-            sum(e - s for s, e, _ in reuneste([(a, b, None) for _, _, x, a, b, _ in sp if x == d])),
-            len(docs38[d]["toks"]),
-        )
-        print(
-            f"      {d.removeprefix('OFF-1994-comisia-senatoriala-'):34s}: {tot:6d} cuvinte, comune {n:6d} ({100 * n / tot:5.1f}%)"
-        )
-    return poz
-
-
-def run_2022(sr_spans19, docs38, linii_integral):
-    print("\n" + "=" * 78)
-    print("CAPITOLUL 12: RECHIZITORIUL DIN 29 IULIE 2022 (OFF-2022)")
-    print("=" * 78)
-    nume = "clasificare_pasaje_senat_rechizitoriu_2022.csv"
-    linii_2022 = citeste_paginat(OFF2022)
-    if linii_2022 is None:
-        print(
-            f"\n  texte_externe/{OFF2022}.txt lipsește: relațiile textuale nu se recalculează; categoriile sunt citite din {nume}."
-        )
-        tipareste_categorii(citeste_csv(nume))
-        return
-    toks22, lin22, pag22 = unitati(linii_2022)
-    toks19, lin19 = docs38[OFF2019]["toks"], token_lines(OFF2019)
-    d22 = {"grp": "T3_PARCHET22", "toks": toks22}
-
-    # 11a. Extrasul din 2019 (control)–2022
-    sp = comune(toks19, toks22)
-    ac22, ac19 = acoperite(sp), acoperite(sp, 3)
+def extras_2022(cuvinte_extras, linia_extras, cuvinte_2022):
+    """11a. Extrasul din 2019 (control), comparat cu textul din 2022; întoarce pasajele comune."""
+    pasaje = comune(cuvinte_extras, cuvinte_2022)
+    reluate, in_2022 = acoperite_1(pasaje), acoperite_2(pasaje)
     print("\n[HIP-027 · extras 2019–2022] Pasaje comune (≥12 cuvinte, fără dublă numărare):")
     print(
-        f"  Pasaje: {len(sp)} | din extras reapar {len(ac19)} din {len(toks19)} cuvinte ({100 * len(ac19) / len(toks19):.1f}%) | în 2022 ocupă {len(ac22)} din {len(toks22)} ({100 * len(ac22) / len(toks22):.1f}%)"
+        f"  Pasaje: {len(pasaje)} | din extras reapar {len(reluate)} din {len(cuvinte_extras)}"
+        f" cuvinte ({100 * len(reluate) / len(cuvinte_extras):.1f}%)"
+        f" | în 2022 ocupă {len(in_2022)} din {len(cuvinte_2022)}"
+        f" ({100 * len(in_2022) / len(cuvinte_2022):.1f}%)"
     )
-    text19 = (TEXTE / f"{OFF2019}.txt").read_text(encoding="utf-8")
-    print(
-        f"  Semne de omisiune (...) în extras: {len(re.findall(r'[(](?:[.]{2,4}|…)[)]', text19))}"
-    )
+    text = (TEXTE / f"{OFF2019}.txt").read_text(encoding="utf-8")
+    print(f"  Semne de omisiune (...) în extras: {aparitii(SEMN_OMISIUNE, text)}")
     print("    Capitolele din extras, partea regăsită în 2022:")
-    pe_capitole(CAP_2019, lin19, ac19)
-    poz = ponderi_text_comun(docs38, sr_spans19, lin19)
-    rows19 = citeste_csv("clasificare_pasaje_senat_rechizitoriu.csv")
-    fr19 = reuneste([(s, e, None) for s, e, *_ in sr_spans19])
-    poz += [
-        ("Rechizitoriu 2019 extras", len(toks19), "Senat 1994", s, e, r["categorie"])
-        for (s, e, _), r in zip(fr19, rows19)
-    ]
-    poz += [
-        ("Rechizitoriu 2022", len(toks22), "Rechizitoriu 2019 extras", s, e, "")
-        for s, e, _ in reuneste([(x[0], x[1], None) for x in sp])
-    ]
-    print("  Pasajele comune Senat–extras, regăsite în 2022:")
-    for cat in CATEGORII:
-        sel = [(s, e) for (s, e, _), r in zip(fr19, rows19) if r["categorie"] == cat]
-        ramase = [sum(i in ac19 for i in range(s, e)) for s, e in sel]
+    pe_capitole(CAP_2019, linia_extras, reluate)
+    return pasaje
+
+
+def ponderi_text_comun(documente, pasaje_extras, linia_extras):
+    """Cât din fiecare text-țintă ocupă pasajele comune: cuvinte distincte / lungimea textului
+    (Figura 22). Întoarce pozițiile pasajelor SRI în Raportul Senatului."""
+    print("  Ponderea textului comun în textul-țintă (cuvinte distincte, fără dublă numărare):")
+    comune_senat = acoperite_2(pasaje_extras)
+    print(
+        f"    Senat -> extrasul din 2019: {len(comune_senat)} din {len(linia_extras)}"
+        f" ({100 * len(comune_senat) / len(linia_extras):.2f}%)"
+    )
+    pe_capitole(CAP_2019, linia_extras, comune_senat)
+    capitole_1_7(CAP_2019, linia_extras, comune_senat)
+
+    _, _, pasaje_sri = text_reuse(documente, {("T2_SENAT", "T1_SRI")})
+    pozitii = pozitii_in_senat(pasaje_sri, documente, "SRI")
+    for parte in sorted({p.document_1 for p in pasaje_sri}):
+        numar = lungimea(fragmente_1([p for p in pasaje_sri if p.document_1 == parte]))
+        total = len(documente[parte]["toks"])
         print(
-            f"    {cat:17s}: {sum(k > 0 for k in ramase):2d} din {len(sel):2d} fragmente, {sum(ramase):4d} din {sum(e - s for s, e in sel):4d} cuvinte"
+            f"      {parte.removeprefix('OFF-1994-comisia-senatoriala-'):34s}: {total:6d} cuvinte,"
+            f" comune {numar:6d} ({100 * numar / total:5.1f}%)"
+        )
+    return pozitii
+
+
+def senat_extras_in_2022(fragmente, categorii, reluate):
+    """Câte dintre pasajele comune Senat–extras se regăsesc în 2022, pe categorii."""
+    print("  Pasajele comune Senat–extras, regăsite în 2022:")
+    for categorie in CATEGORII:
+        ale_categoriei = [f for f, c in zip(fragmente, categorii) if c == categorie]
+        ramase = [cate_in(inceput, sfarsit, reluate) for inceput, sfarsit, _ in ale_categoriei]
+        print(
+            f"    {categorie:17s}: {sum(numar > 0 for numar in ramase):2d}"
+            f" din {len(ale_categoriei):2d} fragmente,"
+            f" {sum(ramase):4d} din {lungimea(ale_categoriei):4d} cuvinte"
         )
 
-    # 11b. Senat–2022: aceleași texte și praguri ca în Testul A, cu OFF-2022 în locul extrasului
-    toate22, grame, sr22 = text_reuse(
-        {**{k: v for k, v in docs38.items() if k != OFF2019}, OFF2022: d22}
-    )
-    fr22 = reuneste([(s, e, (sid, a, b)) for s, e, sid, a, b, _ in sr22])
-    com22 = acoperite(sr22)
+
+def senat_2022(documente, cuvinte, linia):
+    """11b. Senat–2022: aceleași texte și praguri ca în Testul A, cu OFF-2022 în locul extrasului.
+
+    Întoarce pasajele comune."""
+    comparate = {nume: document for nume, document in documente.items() if nume != OFF2019}
+    comparate[OFF2022] = {"grp": "T3_PARCHET22", "toks": cuvinte}
+    toate, siruri, pasaje = text_reuse(comparate)
+    comune_senat = acoperite_2(pasaje)
+    numar_siruri, _ = relatia(toate, siruri, "T2_SENAT", "T3_PARCHET22")
     print("\n[HIP-027 · Senat–2022] Aceleași praguri:")
     print(
-        f"  7-grame unice: {len(grame[('T2_SENAT', 'T3_PARCHET22')])} | pasaje: {len(sr22)} | cuvinte (sumă pe perechi): {sum(x[5] for x in sr22)}"
+        f"  7-grame unice: {numar_siruri} | pasaje: {len(pasaje)}"
+        f" | cuvinte (sumă pe perechi): {sum(p.cuvinte for p in pasaje)}"
     )
     print(
-        f"  În textul din 2022: {len(fr22)} fragmente distincte, {len(com22)} din {len(toks22)} cuvinte ({100 * len(com22) / len(toks22):.2f}%)"
+        f"  În textul din 2022: {len(fragmente_2(pasaje))} fragmente distincte,"
+        f" {len(comune_senat)} din {len(cuvinte)} cuvinte"
+        f" ({100 * len(comune_senat) / len(cuvinte):.2f}%)"
     )
-    pozitii_in_senat(sr22, docs38, "Rechizitoriu 2022")
+    pozitii_in_senat(pasaje, documente, "Rechizitoriu 2022")
     print("    Capitolele din 2022, partea comună cu Raportul Senatului:")
-    pe_capitole(CAP_2022, lin22, com22)
-    capitole_1_7(CAP_2022, lin22, com22)
-    sri = [w for w, g1, g2 in toate22 if {g1, g2} == {"T1_SRI", "T3_PARCHET22"}]
+    pe_capitole(CAP_2022, linia, comune_senat)
+    capitole_1_7(CAP_2022, linia, comune_senat)
+    numar_siruri, lungimi = relatia(toate, siruri, "T1_SRI", "T3_PARCHET22")
     print(
-        f"  SRI–2022: 7-grame unice {len(grame[('T1_SRI', 'T3_PARCHET22')])} | pasaje {len(sri)} | cuvinte {sum(sri)}"
+        f"  SRI–2022: 7-grame unice {numar_siruri} | pasaje {len(lungimi)} | cuvinte {sum(lungimi)}"
     )
-    verifica_csv(
-        "pozitii_text_comun.csv",
-        [("document", "cuvinte_document", "comun_cu", "inceput", "sfarsit", "categorie")]
-        + poz
-        + [("Rechizitoriu 2022", len(toks22), "Senat 1994", s, e, "") for s, e, _ in fr22],
-    )
+    return pasaje
 
-    lsen = {sid: token_lines(sid) for sid in {x[2] for x in sr22}}
-    surse = {"in_extrasul_2019": ac22}
-    if linii_integral is not None:
-        surse["in_2019_integral"] = acoperite(comune(unitati(linii_integral)[0], toks22))
-    calc = []
-    for s, e, et in fr22:
+
+def clasificare_2022(pasaje, linia, pagini, surse):
+    """Clasificarea manuală a fragmentelor comune Senat–2022; întoarce rândurile ei.
+
+    `surse` dă, pentru fiecare coloană, pozițiile din 2022 regăsite în textul comparat."""
+    linii_senat = liniile_senatului(pasaje)
+    calculate = []
+    for inceput, sfarsit, locuri in fragmente_2(pasaje):
         rand = {
-            "pagina_pdf": str(pag22[s]),
-            "off2022_linii": f"L{lin22[s]}-L{lin22[e - 1]}",
-            "senat_parte_linii": refs_senat(et, lsen),
-            "cuvinte": str(e - s),
+            "pagina_pdf": str(pagini[inceput]),
+            "off2022_linii": f"L{linia[inceput]}-L{linia[sfarsit - 1]}",
+            "senat_parte_linii": refs_senat(locuri, linii_senat),
+            "cuvinte": str(sfarsit - inceput),
         }
-        for col, ac in surse.items():
-            com = sum(i in ac for i in range(s, e))
-            rand[col] = "da" if com == e - s else "nu" if com == 0 else "partial"
-        calc.append(rand)
-    rows = verifica_clasificare(nume, calc)
-    tipareste_categorii(rows)
-    noi = [r for r in rows if r["in_2019_integral"] == "nu"]
+        for coloana, pozitii in surse.items():
+            rand[coloana] = regasit(cate_in(inceput, sfarsit, pozitii), sfarsit - inceput)
+        calculate.append(rand)
+    randuri = verifica_clasificare(CLASIFICARE_2022, calculate)
+    tipareste_categorii(randuri)
+    noi = [r for r in randuri if r["in_2019_integral"] == "nu"]
     print(
-        f"    Absente din volumul integral din 2019: {len(noi)} fragmente, {suma(noi)} cuvinte; proză neatribuită: {sum(r['categorie'] == 'proza_neatribuita' for r in noi)}"
+        f"    Absente din volumul integral din 2019: {len(noi)} fragmente, {suma(noi)} cuvinte;"
+        " proză neatribuită: "
+        f"{sum(r['categorie'] == 'proza_neatribuita' for r in noi)}"
     )
-    trimiteri_la_parchet("2022", sr22, lambda i: f"p. {pag22[i]}", rows)
-    t22 = norm_ascii(" ".join(re.sub(r"\s+", " ", t) for _, _, t in linii_2022))
+    return randuri
+
+
+def textul_din_2022(pasaje_extras, documente, linii_integral):
+    """Punctul 11; `pasaje_extras` sunt pasajele comune Senat–extras."""
+    print()
+    titlu("CAPITOLUL 12: RECHIZITORIUL DIN 29 IULIE 2022 (OFF-2022)")
+    linii = citeste_paginat(OFF2022)
+    if linii is None:
+        print(
+            f"\n  texte_externe/{OFF2022}.txt lipsește: relațiile textuale nu se recalculează;"
+            f" categoriile sunt citite din {CLASIFICARE_2022}."
+        )
+        tipareste_categorii(citeste_csv(CLASIFICARE_2022))
+        return
+    cuvinte, linia, pagini = unitati(linii)
+    cuvinte_extras, linia_extras = documente[OFF2019]["toks"], token_lines(OFF2019)
+
+    pasaje_extras_2022 = extras_2022(cuvinte_extras, linia_extras, cuvinte)
+    pozitii = ponderi_text_comun(documente, pasaje_extras, linia_extras)
+    fragmente_extras = fragmente_2(pasaje_extras)
+    categorii = [r["categorie"] for r in citeste_csv(CLASIFICARE_EXTRAS)]
+    senat_extras_in_2022(fragmente_extras, categorii, acoperite_1(pasaje_extras_2022))
+    pasaje = senat_2022(documente, cuvinte, linia)
+
+    act = ("Rechizitoriu 2022", len(cuvinte))
+    act_extras = ("Rechizitoriu 2019 extras", len(cuvinte_extras))
+    pozitii += randuri_pozitii(*act_extras, "Senat 1994", fragmente_extras, categorii)
+    pozitii += randuri_pozitii(*act, act_extras[0], fragmente_2(pasaje_extras_2022))
+    pozitii += randuri_pozitii(*act, "Senat 1994", fragmente_2(pasaje))
+    verifica_csv("pozitii_text_comun.csv", [ANTET_POZITII, *pozitii])
+
+    surse = {"in_extrasul_2019": acoperite_2(pasaje_extras_2022)}
+    if linii_integral is not None:
+        cuvinte_integral, _, _ = unitati(linii_integral)
+        surse["in_2019_integral"] = acoperite_2(comune(cuvinte_integral, cuvinte))
+    randuri = clasificare_2022(pasaje, linia, pagini, surse)
+    trimiteri_la_parchet("2022", pasaje, pagini, randuri)
+    text = norm_ascii(" ".join(re.sub(r"\s+", " ", linie) for _, _, linie in linii))
     print(
-        f"  OFF-2022: „Comisia/Comisiei Senatoriale” = {len(re.findall(r'comisi(?:a|ei|ilor) senatorial', t22))}; „Sinteza aspectelor” = {len(re.findall(r'sinteza aspectelor', t22))}"
+        "  OFF-2022: „Comisia/Comisiei Senatoriale” = "
+        f"{aparitii(r'comisi(?:a|ei|ilor) senatorial', text)};"
+        f" „Sinteza aspectelor” = {aparitii(r'sinteza aspectelor', text)}"
     )
 
 
-# --- 12–13. Izvorul comun și sursele complementare -----------------------------------------------------------------------------
+# 12. Izvorul comun: trimiterile Raportului Senatului la materialele Parchetului
 
 
-def run_izvor_comun():
-    """12. Trimiterile Raportului Senatului la materialele Parchetului."""
-    sen = {
-        p.stem: p.read_text(encoding="utf-8", errors="replace").split("\n")
-        for p in sorted(TEXTE.glob("OFF-1994-*.txt"))
+def aparitii_in_linii(sablon, linii):
+    """De câte ori se găsește expresia regulată, linie cu linie."""
+    return sum(aparitii(sablon, linie) for linie in linii)
+
+
+def pagini_din_sinteza(linii):
+    """Paginile „Sintezei” indicate în Partea VII, fiecare cu orașul secțiunii în care apare."""
+    pagini = []
+    oras = ""
+    for linie in linii:
+        titlul_sectiunii = re.match(
+            r"\s*7\.\d+\. .*(?:municipiul|municipiile|județul) (?:şi judeţul )?(.+)", linie
+        )
+        if titlul_sectiunii:
+            oras = titlul_sectiunii.group(1).strip()
+        for pagina in re.findall(r"sinteza procuraturii,? pag\.? ?([\d\- şi]+)", linie, flags=re.I):
+            pagini.append(f"{oras} {pagina.strip()}")
+    return pagini
+
+
+def izvorul_comun():
+    """Punctul 12, pentru întregul Raport al Senatului."""
+    parti = {
+        cale.stem: cale.read_text(encoding="utf-8", errors="replace").split("\n")
+        for cale in sorted(TEXTE.glob("OFF-1994-*.txt"))
     }
-    rx_s = re.compile(r"sintez\w* procuraturii", re.I)
-    rx_r = re.compile(r"raport(?:ul)? procuratur\w*,?[ –-]*pag", re.I)
-    p7 = sen["OFF-1994-comisia-senatoriala-part7-national"]
-    n_s, n_r = (sum(len(rx.findall(t)) for v in sen.values() for t in v) for rx in (rx_s, rx_r))
+    partea_7 = parti["OFF-1994-comisia-senatoriala-part7-national"]
+    toate_liniile = list(itertools.chain.from_iterable(parti.values()))
+    sinteza = re.compile(r"sintez\w* procuraturii", re.I)
+    raportul = re.compile(r"raport(?:ul)? procuratur\w*,?[ –-]*pag", re.I)
     print(
         "\n[HIP-027 · izvor comun] Trimiteri ale Raportului Senatului la materialele Parchetului:"
     )
     print(
-        f"  „Sinteza procuraturii”: {n_s} (din care {sum(len(rx_s.findall(t)) for t in p7)} în Partea VII) | „Raportul Procuraturii, pag.”: {n_r}"
+        f"  „Sinteza procuraturii”: {aparitii_in_linii(sinteza, toate_liniile)}"
+        f" (din care {aparitii_in_linii(sinteza, partea_7)} în Partea VII)"
+        f" | „Raportul Procuraturii, pag.”: {aparitii_in_linii(raportul, toate_liniile)}"
     )
-    sect, pag_s = "", []
-    for t in p7:
-        m = re.match(r"\s*7\.\d+\. .*(?:municipiul|municipiile|județul) (?:şi judeţul )?(.+)", t)
-        sect = m.group(1).strip() if m else sect
-        pag_s += [
-            f"{sect} {x.strip()}"
-            for x in re.findall(r"sinteza procuraturii,? pag\.? ?([\d\- şi]+)", t, flags=re.I)
-        ]
     print(
-        f"  Paginile „Sintezei” indicate în Partea VII, în ordinea secțiunilor: {'; '.join(pag_s)}"
+        "  Paginile „Sintezei” indicate în Partea VII, în ordinea secțiunilor: "
+        + "; ".join(pagini_din_sinteza(partea_7))
     )
 
 
-def run_complementare(linii_integral):
-    """13. Aceleași praguri, după unificarea grafiei î/â, fiindcă unele texte păstrează ortografia cu „î”."""
+# 13. Sursele complementare
 
-    def citeste(cale):
-        out, loc = [], ""
-        for linie in cale.read_text(encoding="utf-8").split("\n"):
-            m = re.fullmatch(r"=== (.+?) ===", linie.strip())
-            if m:
-                loc = m.group(1)
-            else:
-                out += [(t, loc) for t in tokenize(re.sub("[îâÎÂ]", "a", linie))]
-        return out
+TEXTE_COMPLEMENTARE = ("CAAT-1991", "SINT-1992", "ORD-2010", "ORD-2015")
+PERECHI_COMPLEMENTARE = (
+    ("CAAT-1991", "SENAT-1994"),
+    ("SINT-1992", "SENAT-1994"),
+    ("SINT-1992", "Sinteza"),
+    ("SINT-1992", "OFF-2019-I"),
+    ("SINT-1992", "OFF-2022"),
+    ("SINT-1992", "CAAT-1991"),
+    ("SINT-1992", "ORD-2015"),
+    ("Sinteza", "SENAT-1994"),
+    ("ORD-2010", "SENAT-1994"),
+    ("ORD-2010", "Sinteza"),
+)
 
-    ids = ("CAAT-1991", "SINT-1992", "ORD-2010", "ORD-2015")
-    texte = {
-        n: citeste(COMPLEMENTARE / f"{n}.txt") for n in ids if (COMPLEMENTARE / f"{n}.txt").exists()
-    }
-    print("\n[HIP-027 · surse complementare] Pasaje de cel puțin 12 cuvinte, grafia î/â unificată:")
-    for n in ids:
-        if n not in texte:
-            print(
-                f"  texte_externe/complementare/{n}.txt lipsește: comparațiile cu acest text nu se recalculează."
-            )
 
-    def paginat(linii):
-        return [
-            (t, f"p. {pg}")
-            for _, pg, linie in linii
-            for t in tokenize(re.sub("[îâÎÂ]", "a", linie))
-        ]
-
-    texte["SENAT-1994"] = [
-        (t, f"{p.stem.removeprefix('OFF-1994-comisia-senatoriala-')} L{i}")
-        for p in sorted(TEXTE.glob("OFF-1994-*.txt"))
-        for i, linie in enumerate(p.read_text(encoding="utf-8", errors="replace").split("\n"), 1)
-        for t in tokenize(re.sub("[îâÎÂ]", "a", linie))
+def cuvinte_cu_loc(linii):
+    """Unitățile lexicale ale unor linii (loc, text), cu locul lor; grafia î/â este unificată."""
+    return [
+        (cuvant, loc) for loc, linie in linii for cuvant in tokenize(re.sub("[îâÎÂ]", "a", linie))
     ]
+
+
+def linii_complementare(cale):
+    """Liniile unui text complementar, cu locul dat de separatorul „=== … ===” dinaintea lor."""
+    linii = []
+    loc = ""
+    for linie in cale.read_text(encoding="utf-8").split("\n"):
+        separator = re.fullmatch(r"=== (.+?) ===", linie.strip())
+        if separator:
+            loc = separator.group(1)
+        else:
+            linii.append((loc, linie))
+    return linii
+
+
+def linii_senat():
+    """Liniile Raportului Senatului, cu locul „parte Ln”."""
+    linii = []
+    for cale in sorted(TEXTE.glob("OFF-1994-*.txt")):
+        parte = cale.stem.removeprefix("OFF-1994-comisia-senatoriala-")
+        text = cale.read_text(encoding="utf-8", errors="replace")
+        linii += [(f"{parte} L{i}", linie) for i, linie in enumerate(text.split("\n"), 1)]
+    return linii
+
+
+def linii_pe_pagini(linii):
+    """Liniile unui text paginat, cu locul „p. N”."""
+    return [(f"p. {pagina}", linie) for _, pagina, linie in linii]
+
+
+def texte_comparate(linii_integral):
+    """Textele punctului 13, fiecare ca listă de perechi (unitate lexicală, loc)."""
+    texte = {}
+    for nume in TEXTE_COMPLEMENTARE:
+        cale = COMPLEMENTARE / f"{nume}.txt"
+        if cale.exists():
+            texte[nume] = cuvinte_cu_loc(linii_complementare(cale))
+        else:
+            print(
+                f"  texte_externe/complementare/{nume}.txt lipsește:"
+                " comparațiile cu acest text nu se recalculează."
+            )
+    texte["SENAT-1994"] = cuvinte_cu_loc(linii_senat())
     if linii_integral is not None:
-        texte["OFF-2019-I"] = paginat(linii_integral)
-        texte["Sinteza"] = [
-            x
-            for _, s, e in extrase_sinteza(unitati(linii_integral)[0])
-            for x in texte["OFF-2019-I"][s:e]
-        ]
+        integral = cuvinte_cu_loc(linii_pe_pagini(linii_integral))
+        cuvinte, _, _ = unitati(linii_integral)
+        texte["OFF-2019-I"] = integral
+        texte["Sinteza"] = []
+        for _, inceput, sfarsit in extrase_sinteza(cuvinte):
+            texte["Sinteza"] += integral[inceput:sfarsit]
     linii_2022 = citeste_paginat(OFF2022)
     if linii_2022 is not None:
-        texte["OFF-2022"] = paginat(linii_2022)
-    poz_1992 = []
-    for a, b in (
-        ("CAAT-1991", "SENAT-1994"),
-        ("SINT-1992", "SENAT-1994"),
-        ("SINT-1992", "Sinteza"),
-        ("SINT-1992", "OFF-2019-I"),
-        ("SINT-1992", "OFF-2022"),
-        ("SINT-1992", "CAAT-1991"),
-        ("SINT-1992", "ORD-2015"),
-        ("Sinteza", "SENAT-1994"),
-        ("ORD-2010", "SENAT-1994"),
-        ("ORD-2010", "Sinteza"),
-    ):
-        if a not in texte or b not in texte:
+        texte["OFF-2022"] = cuvinte_cu_loc(linii_pe_pagini(linii_2022))
+    return texte
+
+
+def compara_complementare(nume_1, nume_2, texte):
+    """Afișează pasajele comune a două texte, grupate după loc; întoarce pasajele, cu locurile lor.
+
+    Fiecare pasaj este (locul din textul 1, locul din textul 2, cuvintele ocupate în textul 1)."""
+    text_1, text_2 = texte[nume_1], texte[nume_2]
+    pasaje = comune([cuvant for cuvant, _ in text_1], [cuvant for cuvant, _ in text_2])
+    pasaje.sort(key=lambda p: (p.inceput_1, p.sfarsit_1, p.inceput_2, p.cuvinte))
+    pe_locuri = defaultdict(list)
+    localizate = []
+    for p in pasaje:
+        loc_1, loc_2 = text_1[p.inceput_1][1], text_2[p.inceput_2][1]
+        # Raportul Senatului este grupat pe părți; celelalte texte, pe paginile textului 1
+        grup = loc_2.rsplit(" L", 1)[0] if nume_2 == "SENAT-1994" else loc_1
+        pe_locuri[grup].append(p.cuvinte)
+        localizate.append((loc_1, loc_2, p.sfarsit_1 - p.inceput_1))
+    distincte = len(acoperite_1(pasaje))
+    print(
+        f"  {nume_1}–{nume_2}: {len(pasaje)} pasaje, {sum(p.cuvinte for p in pasaje)} cuvinte;"
+        f" distincte în {nume_1}: {distincte} din {len(text_1)}"
+        f" ({100 * distincte / len(text_1):.1f}%) | "
+        + "; ".join(
+            f"{grup}: {len(lungimi)}, {sum(lungimi)}" for grup, lungimi in pe_locuri.items()
+        )
+    )
+    return localizate
+
+
+def randuri_sinteza_1992(nume_2, localizate):
+    """Rândurile tabelului pozițiilor pentru sinteza din 1992, comparată cu textul `nume_2`."""
+    randuri = []
+    for loc_1, loc_2, cuvinte in localizate:
+        document = nume_2
+        if nume_2 == "SENAT-1994":
+            parte, loc_2 = loc_2.rsplit(" ", 1)
+            document = f"{nume_2} {parte}"
+        randuri.append((document, loc_1.removeprefix("p. "), loc_2, str(cuvinte)))
+    return randuri
+
+
+def verifica_sinteza_1992(calculate):
+    """Compară pozițiile cu tabelul din date/, numai pentru documentele care au putut fi citite."""
+    documente = {rand[0] for rand in calculate}
+    din_tabel = [
+        tuple(r.values())
+        for r in citeste_csv("pozitii_text_comun_sinteza1992.csv")
+        if r["document"] in documente
+    ]
+    if sorted(din_tabel) != sorted(calculate):
+        diferente = sorted(set(din_tabel) ^ set(calculate))
+        raise SystemExit(
+            "EROARE: pozitii_text_comun_sinteza1992.csv nu coincide cu textele: " + str(diferente)
+        )
+    print(
+        f"  Verificare: pozitii_text_comun_sinteza1992.csv = text ({len(din_tabel)} rânduri:"
+        f" {', '.join(sorted(documente))})"
+    )
+
+
+def sursele_complementare(linii_integral):
+    """13. Aceleași praguri, după unificarea grafiei î/â, fiindcă unele texte păstrează ortografia
+    cu „î”."""
+    print("\n[HIP-027 · surse complementare] Pasaje de cel puțin 12 cuvinte, grafia î/â unificată:")
+    texte = texte_comparate(linii_integral)
+    pozitii_1992 = []
+    for nume_1, nume_2 in PERECHI_COMPLEMENTARE:
+        if nume_1 not in texte or nume_2 not in texte:
             continue
-        ta, tb = texte[a], texte[b]
-        sp = sorted(
-            (x[3], x[4], x[0], x[5]) for x in comune([t for t, _ in ta], [t for t, _ in tb])
-        )
-        n = len({i for x in sp for i in range(x[0], x[1])})
-        grup = defaultdict(lambda: [0, 0])
-        for s, _, s2, w in sp:
-            loc = tb[s2][1].rsplit(" L", 1)[0] if b == "SENAT-1994" else ta[s][1]
-            grup[loc][0] += 1
-            grup[loc][1] += w
-        print(
-            f"  {a}–{b}: {len(sp)} pasaje, {sum(x[3] for x in sp)} cuvinte; distincte în {a}: {n} din {len(ta)} ({100 * n / len(ta):.1f}%) | "
-            + "; ".join(f"{k}: {p}, {w}" for k, (p, w) in grup.items())
-        )
-        if a == "SINT-1992" and b != "Sinteza":
-            for s, e, s2, _ in sp:
-                doc, loc = (
-                    (f"{b} {tb[s2][1].rsplit(' ', 1)[0]}", tb[s2][1].rsplit(" ", 1)[1])
-                    if b == "SENAT-1994"
-                    else (b, tb[s2][1])
-                )
-                poz_1992.append((doc, ta[s][1].removeprefix("p. "), loc, str(e - s)))
-    if poz_1992:
-        docs = {x[0] for x in poz_1992}
-        rows = [
-            tuple(r.values())
-            for r in citeste_csv("pozitii_text_comun_sinteza1992.csv")
-            if r["document"] in docs
-        ]
-        if sorted(rows) != sorted(poz_1992):
-            raise SystemExit(
-                f"EROARE: pozitii_text_comun_sinteza1992.csv nu coincide cu textele: {sorted(set(rows) ^ set(poz_1992))}"
-            )
-        print(
-            f"  Verificare: pozitii_text_comun_sinteza1992.csv = text ({len(rows)} rânduri: {', '.join(sorted(docs))})"
-        )
+        localizate = compara_complementare(nume_1, nume_2, texte)
+        if nume_1 == "SINT-1992" and nume_2 != "Sinteza":
+            pozitii_1992 += randuri_sinteza_1992(nume_2, localizate)
+    if pozitii_1992:
+        verifica_sinteza_1992(pozitii_1992)
 
 
-# --- 14. Mențiunile actorilor --------------------------------------------------------------------------------------------------
+# 14. HIP-022: mențiunile actorilor
 
-# O singură listă de șabloane pentru toate textele. Omonimele constatate la citirea contextelor sunt excluse prin amprenta
-# perechii de cuvinte „nume prenume” sau „prenume nume” (AMPRENTE_OMONIME), ca numele persoanelor private să nu apară în script;
-# „lliescu” și „losif” sunt erori de recunoaștere optică în Raportul Senatului. Ofițerii desemnați prin funcție sunt căutați prin
-# amprenta numelui („#…”).
+# O singură listă de șabloane pentru toate textele. Omonimele constatate la citirea contextelor sunt
+# excluse prin amprenta perechii de cuvinte „nume prenume” sau „prenume nume” (AMPRENTE_OMONIME), ca
+# numele persoanelor private să nu apară în script; „lliescu” și „losif” sunt erori de recunoaștere
+# optică în Raportul Senatului. Ofițerii desemnați prin funcție sunt căutați prin amprenta numelui
+# („#…”).
 SABLOANE_ACTORI = {
     "Ion Iliescu": r"\b[il]liescu\b(?! gr\.)",
-    "Gelu Voican Voiculescu": r"\b(?:voican[ -]+voiculesc?u(?: gelu)?|voiculesc?u(?: gelu)?(?:[ -]+voican)?(?: gelu)?|voican(?: gelu)?)\b",
+    "Gelu Voican Voiculescu": (
+        r"\b(?:voican[ -]+voiculesc?u(?: gelu)?"
+        r"|voiculesc?u(?: gelu)?(?:[ -]+voican)?(?: gelu)?"
+        r"|voican(?: gelu)?)\b"
+    ),
     "gl. Iosif Rus": r"\brus [il]osi[fs]\b|\b[il]osif rus\b|\brus\b(?! [il]osi[fs]\b)",
     "gl. Nicolae Militaru": r"\bmilitaru\b",
-    "Emil (Cico) Dumitrescu": r"(?<!col\. )(?<!col\.)\bdumitrescu\b|\bcico\b(?!\)? \(?dumitrescu)(?<!dumitrescu \(cico)(?<!dumitrescu emil \(cico)",
+    "Emil (Cico) Dumitrescu": (
+        r"(?<!col\. )(?<!col\.)\bdumitrescu\b"
+        r"|\bcico\b(?!\)? \(?dumitrescu)(?<!dumitrescu \(cico)(?<!dumitrescu emil \(cico)"
+    ),
     "gl. Nicolae Eftimescu": r"\beftimescu\b",
     "Silviu Brucan": r"\bbrucan\b",
     "gl. Ion Hortopan": r"\bhortopan\b",
@@ -1277,13 +1670,18 @@ SABLOANE_ACTORI = {
     "gl. Vasile Milea": r"(?<!doamna )(?<!d-na )(?<!d-na \()(?<!d-nei )\bmilea\b",
     "gl. Iulian Vlad": r"\bvlad\b",
     "Tudor Postelnicu": r"\bpostelnicu\b",
-    "Petre Roman": r"\broman petre\b|(?<!cpt\. )(?<!lt\.col\. )(?<!ateneul )(?<!poporului )(?<!stat )\broman\b(?! petre\b)",
+    "Petre Roman": (
+        r"\broman petre\b"
+        r"|(?<!cpt\. )(?<!lt\.col\. )(?<!ateneul )(?<!poporului )(?<!stat )\broman\b(?! petre\b)"
+    ),
     "gl. Ștefan Dinu": r"\bstefan dinu\b|\bdinu stefan\b",
     "gl. Mircea Mocanu": r"\bmocanu\b",
     "gl. Ștefan Gușă": r"\bgusa\b",
     "gl. Mihai Chițac": r"\bchitac\b",
     "gl. Constantin Nuță": r"\bnuta\b",
-    "Ion Coman": r"\bion coman\b|\bcoman ioa?n\b|\bgl\. ?coman\b(?! io)|\b(?:care|lui) coman\b(?! io)",
+    "Ion Coman": (
+        r"\bion coman\b|\bcoman ioa?n\b|\bgl\. ?coman\b(?! io)|\b(?:care|lui) coman\b(?! io)"
+    ),
     "comandantul garnizoanei Sibiu": "#4b4a399941392004",
     "Emil Bobu": r"\bbobu\b",
     "șeful de stat-major al USLA": "#49562905f32a2f17",
@@ -1292,7 +1690,6 @@ SABLOANE_ACTORI = {
     "Dumitru Mazilu": r"\bmazilu\b",
     "gl. Gheorghe Voinea": r"\bvoinea\b",
 }
-
 
 AMPRENTE_OMONIME = {
     "0234303e23cb2866",
@@ -1353,127 +1750,175 @@ AMPRENTE_OMONIME = {
     "fd1bf76d5e54d95f",
 }
 
+# Coloanele din date/mentiuni_actori_rapoarte.csv, cu denumirile afișate
+COLOANE_MENTIUNI = {
+    "Senat": "senat_1994",
+    "2019, extras": "rechizitoriu_2019",
+    "2019, integral": "rechizitoriu_2019_integral",
+    "2022": "rechizitoriu_2022",
+}
 
-def este_omonim(norm, i):
-    """Verifică dacă numele de la poziția i, împreună cu cuvântul alăturat, desemnează un omonim cunoscut."""
-    dupa = re.match(r"[a-z]+ [a-z]+", norm[i : i + 60])
-    inainte = re.search(r"[a-z]+ $", norm[max(0, i - 30) : i])
-    nume = re.match(r"[a-z]*", norm[i : i + 40]).group(0)
-    perechi = ([dupa.group(0)] if dupa else []) + ([inainte.group(0) + nume] if inainte else [])
-    return any(hashlib.sha256(p.encode()).hexdigest()[:16] in AMPRENTE_OMONIME for p in perechi)
+
+def amprenta(text):
+    """Primele 16 cifre hexazecimale ale rezumatului SHA-256."""
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
+def masca_ghilimele(text):
+    """1 pentru caracterele aflate între ghilimele. Aproximare: un citat intern închide citatul care
+    îl conține."""
+    masca = bytearray(len(text))
+    deschis = False
+    for i, caracter in enumerate(text):
+        if caracter in '„“”"':
+            inainte = text[i - 1] if i else " "
+            dupa = text[i + 1] if i + 1 < len(text) else " "
+            deschis = caracter == "„" or (inainte in " (-–—:" and dupa not in " .,;:)!?”")
+        masca[i] = deschis
+    return masca
+
+
+def este_omonim(text, i):
+    """Verifică dacă numele de la poziția i, împreună cu cuvântul alăturat, desemnează un omonim
+    cunoscut."""
+    perechi = []
+    cu_urmatorul = re.match(r"[a-z]+ [a-z]+", text[i : i + 60])
+    if cu_urmatorul:
+        perechi.append(cu_urmatorul.group(0))
+    precedentul = re.search(r"[a-z]+ $", text[max(0, i - 30) : i])
+    if precedentul:
+        nume = re.match(r"[a-z]*", text[i : i + 40]).group(0)
+        perechi.append(precedentul.group(0) + nume)
+    return any(amprenta(pereche) in AMPRENTE_OMONIME for pereche in perechi)
+
+
+def pozitiile_actorului(sablon, text):
+    """Unde apare actorul în textul normalizat, după expresia regulată sau după amprenta numelui."""
+    if sablon.startswith("#"):
+        cuvinte = re.finditer(r"\b[a-z]+\b", text)
+        gasite = [m.start() for m in cuvinte if amprenta(m.group(0)) == sablon[1:]]
+    else:
+        gasite = [m.start() for m in re.finditer(sablon, text)]
+    return [i for i in gasite if not este_omonim(text, i)]
 
 
 def numara_actori(text):
-    """{actor: (mențiuni, din care între ghilimele)}; adjectivele „român” și „rus” sunt neutralizate înainte de normalizare."""
-    text = re.sub(
-        r"\brus\b",
-        "r_s",
-        re.sub(r"([Rr][Oo][Mm])[âîÂÎ]([Nn])", r"\1_\2", re.sub(r"\s+", " ", text)),
-    )
-    norm = "".join(
-        (norm_ascii(c) or " ")[0] for c in text
-    )  # aceeași lungime ca textul, pentru masca ghilimelelor
+    """{actor: (mențiuni, din care între ghilimele)}; adjectivele „român” și „rus” sunt neutralizate
+    înainte de normalizare."""
+    text = re.sub(r"\s+", " ", text)
+    text = re.sub(r"([Rr][Oo][Mm])[âîÂÎ]([Nn])", r"\1_\2", text)
+    text = re.sub(r"\brus\b", "r_s", text)
+    # aceeași lungime ca textul, pentru masca ghilimelelor
+    normalizat = "".join((norm_ascii(caracter) or " ")[0] for caracter in text)
     masca = masca_ghilimele(text)
-    out = {}
-    for nume, sablon in SABLOANE_ACTORI.items():
-        if sablon.startswith("#"):
-            poz = [
-                m.start()
-                for m in re.finditer(r"\b[a-z]+\b", norm)
-                if hashlib.sha256(m.group(0).encode()).hexdigest()[:16] == sablon[1:]
-            ]
-        else:
-            poz = [m.start() for m in re.finditer(sablon, norm)]
-        poz = [i for i in poz if not este_omonim(norm, i)]
-        out[nume] = (len(poz), sum(masca[i] for i in poz))
-    return out
+    mentiuni = {}
+    for actor, sablon in SABLOANE_ACTORI.items():
+        pozitii = pozitiile_actorului(sablon, normalizat)
+        mentiuni[actor] = (len(pozitii), sum(masca[i] for i in pozitii))
+    return mentiuni
 
 
-def run_mentiuni(linii_integral):
-    """14. Aceleași șabloane pentru Raportul Senatului, 2019 (extras și integral) și 2022."""
-    print("\n" + "=" * 78)
-    print("CAPITOLUL 13: MENȚIUNILE CELOR 26 DE ACTORI (HIP-022)")
-    print("=" * 78)
-    rows = citeste_csv("mentiuni_actori_rapoarte.csv")
-    if [r["actor"] for r in rows] != list(SABLOANE_ACTORI):
-        raise SystemExit("EROARE: lista actorilor din CSV diferă de cea din script.")
-    extras = (TEXTE / f"{OFF2019}.txt").read_text(encoding="utf-8")
-    texte = {
-        "senat_1994": " ".join(
-            p.read_text(encoding="utf-8", errors="replace")
-            for p in sorted(TEXTE.glob("OFF-1994-*.txt"))
-        ),
-        "rechizitoriu_2019": extras,
-    }
+def textele_actelor(extras, linii_integral):
+    """Textele în care sunt numărați actorii, pe coloane; cele care lipsesc nu apar."""
+    senat = [
+        cale.read_text(encoding="utf-8", errors="replace")
+        for cale in sorted(TEXTE.glob("OFF-1994-*.txt"))
+    ]
+    texte = {"senat_1994": " ".join(senat), "rechizitoriu_2019": extras}
     linii_2022 = citeste_paginat(OFF2022)
     if linii_integral is not None:
-        texte["rechizitoriu_2019_integral"] = " ".join(t for _, _, t in linii_integral)
+        texte["rechizitoriu_2019_integral"] = " ".join(linie for _, _, linie in linii_integral)
     if linii_2022 is not None:
-        texte["rechizitoriu_2022"] = " ".join(t for _, _, t in linii_2022)
+        texte["rechizitoriu_2022"] = " ".join(linie for _, _, linie in linii_2022)
+    return texte
+
+
+def verifica_mentiuni(randuri, texte):
+    """Compară coloanele din CSV cu numărătoarea din texte."""
     print()
-    for col, text in texte.items():
-        n = numara_actori(text)
-        cit = "din_care_in_citate_" + col.removeprefix("rechizitoriu_")
-        dif = [
-            (r["actor"], r[col], n[r["actor"]])
-            for r in rows
-            if int(r[col]) != n[r["actor"]][0] or (cit in r and int(r[cit]) != n[r["actor"]][1])
-        ]
-        if dif:
+    for coloana, text in texte.items():
+        numarate = numara_actori(text)
+        coloana_citate = "din_care_in_citate_" + coloana.removeprefix("rechizitoriu_")
+        diferente = []
+        for r in randuri:
+            mentiuni, in_citate = numarate[r["actor"]]
+            citate_diferite = coloana_citate in r and int(r[coloana_citate]) != in_citate
+            if int(r[coloana]) != mentiuni or citate_diferite:
+                diferente.append((r["actor"], r[coloana], numarate[r["actor"]]))
+        if diferente:
             raise SystemExit(
-                f"EROARE: coloana {col} din mentiuni_actori_rapoarte.csv diferă de numărătoare: {dif}"
+                f"EROARE: coloana {coloana} din mentiuni_actori_rapoarte.csv diferă de numărătoare:"
+                f" {diferente}"
             )
-        print(f"  Verificare: {col} = numărătoarea din text")
-    for col in ("rechizitoriu_2019_integral", "rechizitoriu_2022"):
-        if col not in texte:
-            print(f"  {col}: textul lipsește din texte_externe/; valorile sunt citite din CSV.")
-    grad = r"(?:[Gg]l\.|[Gg]eneral(?:ul|ului)?)(?:\s*(?:lt|mr|col|bg)\.?|-?\s*(?:locotenent|maior|colonel))?\s*"
-    print(
-        f"  Grad de general urmat de semnul mascării, în extras: {len(re.findall(grad + r'[(](?:[.]{2,4}|…)[)]', extras))} ocurențe"
-    )
+        print(f"  Verificare: {coloana} = numărătoarea din text")
+    for coloana in ("rechizitoriu_2019_integral", "rechizitoriu_2022"):
+        if coloana not in texte:
+            print(f"  {coloana}: textul lipsește din texte_externe/; valorile sunt citite din CSV.")
 
-    def col(c):
-        return [int(r[c]) for r in rows]
 
-    def sel(x, filtru):
-        return [a for a, k in zip(x, filtru) if k]
-
-    v = {
-        "Senat": col("senat_1994"),
-        "2019, extras": col("rechizitoriu_2019"),
-        "2019, integral": col("rechizitoriu_2019_integral"),
-        "2022": col("rechizitoriu_2022"),
+def coloane_mentiuni(randuri):
+    """Mențiunile actorilor în fiecare act; pentru rechizitorii, și cele din citate, separat."""
+    mentiuni = {
+        act: [int(r[coloana]) for r in randuri] for act, coloana in COLOANE_MENTIUNI.items()
     }
-    for an, et in (("2019_integral", "2019, integral"), ("2022", "2022")):
-        cit = col(f"din_care_in_citate_{an}")
-        v[f"{et}, în citate"], v[f"{et}, text propriu"] = cit, [a - b for a, b in zip(v[et], cit)]
-    inc, masc, abs06 = (
-        [r[c] == "da" for r in rows]
-        for c in ("inculpat", "mascat_in_2019", "absent_din_tismaneanu")
-    )
-    neinc, nemasc = [not x for x in inc], [not x for x in masc]
+    for an, act in (("2019_integral", "2019, integral"), ("2022", "2022")):
+        in_citate = [int(r[f"din_care_in_citate_{an}"]) for r in randuri]
+        mentiuni[f"{act}, în citate"] = in_citate
+        mentiuni[f"{act}, text propriu"] = [
+            total - citate for total, citate in zip(mentiuni[act], in_citate)
+        ]
+    return mentiuni
+
+
+def afiseaza_mentiuni(randuri, mentiuni):
+    """Mențiunile fiecărui actor și ponderea lui în totalul fiecărui act."""
     print("\n  Mențiuni pe actor (Senat | 2019 extras | 2019 integral | 2022):")
-    for k, r in enumerate(rows):
-        print(
-            f"    {r['actor']:30s}: "
-            + " | ".join(f"{v[e][k]:4d} ({100 * v[e][k] / sum(v[e]):4.1f}%)" for e in list(v)[:4])
-        )
+    for k, r in enumerate(randuri):
+        parti = []
+        for act in COLOANE_MENTIUNI:
+            numar, total = mentiuni[act][k], sum(mentiuni[act])
+            parti.append(f"{numar:4d} ({100 * numar / total:4.1f}%)")
+        print(f"    {r['actor']:30s}: " + " | ".join(parti))
+
+
+def afiseaza_ponderi(mentiuni, inculpati, mascati):
+    """Ponderea inculpaților, cu și fără actorii mascați în 2019."""
+    numar_mascati = sum(mascati)
     print("  Ponderi:")
-    for et, x in v.items():
-        i, t, m = sum(sel(x, inc)), sum(x), sum(sel(x, masc))
+    for act, valori in mentiuni.items():
+        total = sum(valori)
+        ale_inculpatilor = sum(alese(valori, inculpati))
+        ale_mascatilor = sum(alese(valori, mascati))
+        fara_mascati = 100 * ale_inculpatilor / (total - ale_mascatilor)
         print(
-            f"    {et:28s}: total {t:4d} | inculpați {i:3d} ({100 * i / t:4.1f}%) | inculpați, fără cei {sum(masc)} mascați {100 * i / (t - m):4.1f}% | cei {sum(masc)}: {m} ({100 * m / t:4.1f}%) | actori fără mențiuni {x.count(0)}"
+            f"    {act:28s}: total {total:4d}"
+            f" | inculpați {ale_inculpatilor:3d} ({100 * ale_inculpatilor / total:4.1f}%)"
+            f" | inculpați, fără cei {numar_mascati} mascați {fara_mascati:4.1f}%"
+            f" | cei {numar_mascati}: {ale_mascatilor} ({100 * ale_mascatilor / total:4.1f}%)"
+            f" | actori fără mențiuni {valori.count(0)}"
         )
 
-    def pondere(x):
-        return sum(sel(x, inc)) / sum(x)
-
+    ponderi = {act: sum(alese(v, inculpati)) / sum(v) for act, v in mentiuni.items()}
     print(
         "    Ponderea inculpaților față de Senat: "
-        + " | ".join(f"{e} {pondere(v[e]) / pondere(v['Senat']):.2f}x" for e in list(v)[1:4])
+        + " | ".join(
+            f"{act} {ponderi[act] / ponderi['Senat']:.2f}x"
+            for act in COLOANE_MENTIUNI
+            if act != "Senat"
+        )
     )
+
+
+def afiseaza_corelatii(mentiuni, inculpati, mascati):
+    """Corelația de rang dintre mențiunile actorilor în două acte."""
+    neinculpati = [not inculpat for inculpat in inculpati]
+    nemascati = [not mascat for mascat in mascati]
+
+    def corelatie(act_1, act_2, filtru):
+        return spearman(alese(mentiuni[act_1], filtru), alese(mentiuni[act_2], filtru))
+
     print("  Corelația de rang (Spearman):")
-    for a, b in (
+    for act_1, act_2 in (
         ("Senat", "2019, extras"),
         ("Senat", "2019, integral"),
         ("Senat", "2022"),
@@ -1482,25 +1927,58 @@ def run_mentiuni(linii_integral):
         ("Senat", "2019, integral, text propriu"),
         ("Senat", "2022, text propriu"),
     ):
-        x, y = v[a], v[b]
         print(
-            f"    {a} – {b}: N=26 {spearman(x, y):+.3f} | fără inculpați (N=23) {spearman(sel(x, neinc), sel(y, neinc)):+.3f} | fără cei 7 (N=19) {spearman(sel(x, nemasc), sel(y, nemasc)):+.3f}"
+            f"    {act_1} – {act_2}: N=26 {spearman(mentiuni[act_1], mentiuni[act_2]):+.3f}"
+            f" | fără inculpați (N=23) {corelatie(act_1, act_2, neinculpati):+.3f}"
+            f" | fără cei 7 (N=19) {corelatie(act_1, act_2, nemascati):+.3f}"
         )
     print(
         "  (Nu se aplică un test de semnificație: mențiunile aceluiași text nu sunt independente.)"
     )
+
+
+def mentiunile_actorilor(linii_integral):
+    """14. Aceleași șabloane pentru Raportul Senatului, 2019 (extras și integral) și 2022."""
+    print()
+    titlu("CAPITOLUL 13: MENȚIUNILE CELOR 26 DE ACTORI (HIP-022)")
+    randuri = citeste_csv("mentiuni_actori_rapoarte.csv")
+    if [r["actor"] for r in randuri] != list(SABLOANE_ACTORI):
+        raise SystemExit("EROARE: lista actorilor din CSV diferă de cea din script.")
+    extras = (TEXTE / f"{OFF2019}.txt").read_text(encoding="utf-8")
+    verifica_mentiuni(randuri, textele_actelor(extras, linii_integral))
+    grad = (
+        r"(?:[Gg]l\.|[Gg]eneral(?:ul|ului)?)"
+        r"(?:\s*(?:lt|mr|col|bg)\.?|-?\s*(?:locotenent|maior|colonel))?\s*"
+    )
     print(
-        f"  Cei {sum(abs06)} actori absenți din OFF-2006: "
-        + " | ".join(f"{e} {sum(sel(v[e], abs06))}" for e in list(v)[:4])
+        "  Grad de general urmat de semnul mascării, în extras: "
+        f"{aparitii(grad + SEMN_OMISIUNE, extras)} ocurențe"
+    )
+
+    mentiuni = coloane_mentiuni(randuri)
+    inculpati = [r["inculpat"] == "da" for r in randuri]
+    mascati = [r["mascat_in_2019"] == "da" for r in randuri]
+    absenti_2006 = [r["absent_din_tismaneanu"] == "da" for r in randuri]
+    afiseaza_mentiuni(randuri, mentiuni)
+    afiseaza_ponderi(mentiuni, inculpati, mascati)
+    afiseaza_corelatii(mentiuni, inculpati, mascati)
+    print(
+        f"  Cei {sum(absenti_2006)} actori absenți din OFF-2006: "
+        + " | ".join(f"{act} {sum(alese(mentiuni[act], absenti_2006))}" for act in COLOANE_MENTIUNI)
     )
 
 
+def main():
+    """Punctele 1–14, în ordinea din explicația modulului."""
+    auditul_surselor()
+    pasaje_extras, documente = analize_transversale()
+    extrasul_din_2019(pasaje_extras)
+    linii_integral = volumul_integral_din_2019(documente)
+    textul_din_2022(pasaje_extras, documente, linii_integral)
+    izvorul_comun()
+    sursele_complementare(linii_integral)
+    mentiunile_actorilor(linii_integral)
+
+
 if __name__ == "__main__":
-    run_pillar2()
-    pasaje_2019, documente = run_pillar3()
-    run_extras_2019(pasaje_2019)
-    integral_2019 = run_2019_integral(documente)
-    run_2022(pasaje_2019, documente, integral_2019)
-    run_izvor_comun()
-    run_complementare(integral_2019)
-    run_mentiuni(integral_2019)
+    main()
