@@ -32,7 +32,7 @@ from analyze_macro_hypotheses import (
     ranguri,
     spearman,
 )
-from analyze_pillar2_pillar3 import tokenize
+from analyze_pillar2_pillar3 import cu_mii, tokenize
 
 RADACINA = pathlib.Path(__file__).resolve().parent.parent
 CINCI = ["Braila", "Buzau", "Ialomita", "Galati", "Tulcea"]
@@ -144,7 +144,7 @@ def locurile_judetelor(judete):
     locul = dict(zip(judete, locuri(valori(judete.values(), "morti"))))
     cu, fara = locuri_medii(judete, locul)
     print(
-        f"  Provincia: Arad {locul['Arad']:g}, Timiș {locul['Timis']:g}; "
+        f"  Provincia: Arad {nr(locul['Arad'], 1)}, Timiș {nr(locul['Timis'], 1)}; "
         f"locul mediu {nr(cu, 1)} și {nr(fara, 1)}"
     )
 
@@ -231,7 +231,9 @@ def populatie(judete):
     for garnizoana, eticheta in ((1, "cu garnizoană"), (0, "fără")):
         grupa = [judet for judet in ordonate if judet["garnizoana"] == garnizoana]
         morti, locuitori = sum(valori(grupa, "morti")), sum(valori(grupa, "pop"))
-        print(f"  {eticheta}: {morti} / {locuitori:,} × 100.000 = {nr(1e5 * morti / locuitori)}")
+        print(
+            f"  {eticheta}: {morti} / {cu_mii(locuitori)} × 100.000 = {nr(1e5 * morti / locuitori)}"
+        )
 
     garnizoane = valori(ordonate, "garnizoana")
     ranguri_morti = ranguri(valori(ordonate, "morti"))

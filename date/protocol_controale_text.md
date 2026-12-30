@@ -30,6 +30,7 @@ Erau cunoscute: valorile la pragul de 12 cuvinte, inclusiv lipsa pasajelor comun
 ## Abateri
 - **28 decembrie 2026, C1.** La prima rulare, formulele prea frecvente erau recunoscute numai în documentul comparat, nu în întregul corpus, ca în programul principal; la 12 cuvinte rezultau 5.848 de cuvinte comune în loc de 5.836. C1 folosește acum chiar funcția programului principal, iar scriptul se oprește dacă ea și funcția proprie, folosită la C2, nu dau același rezultat. Diferențele dintre cele două rulări sunt de cel mult 0,2 puncte procentuale și nu schimbă niciun răspuns.
 - **Precizare, C1.** Cele 19 cuvinte comune cu Raportul Tismăneanu, menționate mai sus, privesc extrasul din 2019. În volumul integral sunt 23.
+- **Precizare, C2.** Descrierea variantei folosite omite o condiție a programului: distanța dintre două șiruri legate diferă de la un text la altul cu cel mult trei cuvinte (`DECALAJ_MAXIM`). Aceeași condiție se aplică variantei largi. Fără ea (`DECALAJ_MAXIM = 99`), varianta folosită ar da 5.851 de cuvinte comune cu Raportul Senatului în loc de 5.836, adică 3,65% din text în loc de 3,64%.
 
 ## Rezultatul
 Toate condițiile sunt îndeplinite: C1 (a) și (b) la fiecare prag de cel puțin 12 cuvinte; C2 în cele trei variante; C3 în toate cele 23 de eliminări și în toate cele 20.000 de liste; la C4 nu a fost găsită nicio formă apropiată. Valorile se află în `controale_text.csv`.

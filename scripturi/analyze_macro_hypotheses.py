@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
 """Analiză cantitativă transversală pe cele 41 de județe + Municipiul București (Decembrie 1989).
-Working Paper v3.8 — Decembrie 1989 · Open Data (Licență MIT).
+Decembrie 1989 · Open Data (Licență MIT).
 
 Testează statistic 4 macro-ipoteze structurale + 5 teste de robustețe/sensibilitate. Datele
-județelor sunt scrise în acest fișier; populația urbană se citește din
-date/populatie_urbana_1992.csv. Rezultatele sunt afișate; numai opțiunea --export-csv scrie un
-fișier. Testele sunt bilaterale, prin permutare (20.000 de repetări, seed = 42).
+județelor se citesc din date/dataset_42_judete_1989.csv, iar populația urbană, din
+date/populatie_urbana_1992.csv. Rezultatele sunt numai afișate. Testele sunt bilaterale, prin
+permutare (20.000 de repetări, seed = 42).
 
 Sursele datelor verificate:
   - Morți și răniți post-22 dec. pe județe: Rechizitoriul Parchetului Militar 2019
     (L2557–L2570, 853 morți / 2.157 răniți)
   - Morți pre-22 dec. pe județe: Raportul Comisiei Senatoriale 1994 (Părțile III–VII & Opinii
-    separate, 162–163 morți; notă: OFF-2019 raportează 153 morți pre-22 la nivel agregat,
-    diferență documentată metodologic)
+    separate; suma pe județe: 164 de morți; notă: OFF-2019 raportează 153 morți pre-22 la nivel
+    agregat, diferență documentată metodologic)
   - Efective teritoriale DSS la 22.12.1989: Fondul SRI 11408, Vol. 9 pag. 4 (total 5.438 cadre,
     verificat vizual)
   - Victime cadre DSS: Fondul SRI 11408, Vol. 9 pag. 5 (16 decedați, 9 răniți)
   - Harta arderii la ordin a arhivelor DSS (22 dec.): toate cele 13 volume SRI Fond 11408
-    (Vol. 2, 3, 13)
+    (Vol. 2–3, 12–13)
   - Definiția operațională `nod_militar_major = 1` (18 jud. prov.): județe cu sediu de comandament
     de Armată, Divizie, Marină Militară, Bază Aeriană majoră, Școală militară de ofițeri sau mare
     garnizoană MApN cu blindate/rachete AA. Secțiunea 5 rulează teste de sensibilitate recodificând
@@ -25,10 +25,8 @@ Sursele datelor verificate:
 
 Rulare:
     python3 scripturi/analyze_macro_hypotheses.py
-    python3 scripturi/analyze_macro_hypotheses.py --export-csv dataset_42_judete_1989.csv
 """
 
-import argparse
 import csv
 import math
 import pathlib
@@ -36,6 +34,7 @@ import random
 from collections import namedtuple
 
 RADACINA = pathlib.Path(__file__).resolve().parent.parent
+DATE_JUDETE = RADACINA / "date/dataset_42_judete_1989.csv"
 
 REPETARI = 20000
 SEED = 42
@@ -63,58 +62,31 @@ COLOANE = (
 )
 Judet = namedtuple("Judet", COLOANE)  # coloanele sunt explicate în date/DICTIONAR.md
 
-# Notă: Harghita + Covasna apar cumulat în OFF-2019 (2 morți, 8 răniți) -> alocare 1/1 în baza de
-# calcul (testată 2/0 în Sens. 5).
-PROVINCIE = [
-    Judet("Alba", "RO-AB", 97, 2, 11, 22, 0, "Transilvania", "INT", 0, 0, 0),
-    Judet("Arad", "RO-AR", 133, 0, 19, 35, 0, "Banat-Cris", "HU", 1, 1, 1),
-    Judet("Arges", "RO-AG", 147, 0, 1, 6, 0, "Muntenia-OD", "INT", 1, 0, 0),
-    Judet("Bacau", "RO-BC", 159, 0, 0, 1, 0, "Moldova", "INT", 0, 1, 0),
-    Judet("Bihor", "RO-BH", 173, 0, 1, 2, 0, "Banat-Cris", "HU", 0, 1, 0),
-    Judet("Bistrita-Nasaud", "RO-BN", 73, 0, 0, 0, 0, "Transilvania", "INT", 0, 0, 0),
-    Judet("Botosani", "RO-BT", 79, 0, 0, 0, 0, "Moldova", "URSS", 0, 0, 0),
-    Judet("Brasov", "RO-BV", 194, 0, 68, 147, 2, "Transilvania", "INT", 0, 1, 1),
-    Judet("Braila", "RO-BR", 95, 0, 35, 81, 0, "Muntenia-OD", "INT", 0, 1, 1),
-    Judet("Buzau", "RO-BZ", 86, 0, 26, 57, 0, "Muntenia-OD", "INT", 0, 1, 0),
-    Judet("Caras-Severin", "RO-CS", 130, 1, 16, 49, 0, "Banat-Cris", "YU", 0, 1, 0),
-    Judet("Calarasi", "RO-CL", 72, 0, 0, 0, 0, "Muntenia-OD", "BG", 0, 0, 0),
-    # Cluj: 0 Cluj-Napoca, 12-13 Turda
-    Judet("Cluj", "RO-CJ", 236, 26, 12, 35, 0, "Transilvania", "INT", 0, 1, 1),
-    Judet("Constanta", "RO-CT", 272, 0, 18, 69, 0, "Muntenia-OD", "BG", 0, 1, 0),
-    Judet("Covasna", "RO-CV", 72, 0, 1, 4, 0, "Transilvania", "INT", 0, 0, 0),
-    Judet("Dambovita", "RO-DB", 88, 0, 10, 30, 0, "Muntenia-OD", "INT", 0, 1, 0),
-    Judet("Dolj", "RO-DJ", 168, 0, 22, 62, 0, "Muntenia-OD", "BG", 0, 1, 0),
-    Judet("Galati", "RO-GL", 147, 0, 2, 2, 0, "Moldova", "URSS", 0, 0, 0),
-    Judet("Giurgiu", "RO-GR", 59, 0, 3, 6, 0, "Muntenia-OD", "BG", 1, 0, 0),
-    Judet("Gorj", "RO-GJ", 83, 0, 0, 0, 0, "Muntenia-OD", "INT", 0, 0, 0),
-    Judet("Harghita", "RO-HR", 85, 0, 1, 4, 1, "Transilvania", "INT", 1, 0, 0),
-    Judet("Hunedoara", "RO-HD", 165, 0, 7, 15, 0, "Transilvania", "INT", 1, 1, 0),
-    Judet("Ialomita", "RO-IL", 64, 0, 6, 18, 1, "Muntenia-OD", "INT", 1, 0, 0),
-    Judet("Iasi", "RO-IS", 162, 0, 1, 1, 0, "Moldova", "URSS", 0, 1, 0),
-    Judet("Maramures", "RO-MM", 120, 0, 0, 0, 0, "Transilvania", "URSS", 0, 0, 0),
-    Judet("Mehedinti", "RO-MH", 97, 0, 1, 0, 0, "Muntenia-OD", "YU", 1, 0, 0),
-    Judet("Mures", "RO-MS", 146, 6, 4, 3, 0, "Transilvania", "INT", 0, 1, 0),
-    Judet("Neamt", "RO-NT", 93, 0, 0, 2, 0, "Moldova", "INT", 0, 0, 0),
-    Judet("Olt", "RO-OT", 79, 0, 0, 0, 0, "Muntenia-OD", "BG", 0, 0, 0),
-    Judet("Prahova", "RO-PH", 190, 0, 0, 1, 0, "Muntenia-OD", "INT", 0, 1, 0),
-    Judet("Satu Mare", "RO-SM", 107, 0, 0, 0, 0, "Banat-Cris", "HU", 0, 0, 0),
-    Judet("Salaj", "RO-SJ", 63, 0, 0, 0, 0, "Transilvania", "INT", 1, 0, 0),
-    Judet("Sibiu", "RO-SB", 143, 6, 86, 241, 2, "Transilvania", "INT", 0, 1, 0),
-    Judet("Suceava", "RO-SV", 145, 0, 0, 0, 0, "Moldova", "URSS", 0, 0, 0),
-    Judet("Teleorman", "RO-TR", 85, 0, 0, 0, 0, "Muntenia-OD", "BG", 0, 0, 0),
-    Judet("Timis", "RO-TM", 250, 75, 19, 79, 0, "Banat-Cris", "YU", 0, 1, 0),
-    Judet("Tulcea", "RO-TL", 78, 0, 0, 0, 0, "Muntenia-OD", "URSS", 0, 0, 0),
-    Judet("Vaslui", "RO-VS", 80, 0, 0, 0, 0, "Moldova", "URSS", 0, 0, 0),
-    Judet("Valcea", "RO-VL", 84, 0, 0, 2, 0, "Muntenia-OD", "INT", 0, 0, 0),
-    Judet("Vrancea", "RO-VN", 69, 0, 3, 2, 0, "Moldova", "INT", 0, 1, 0),
-]
+CIFRE = {
+    "efective_dss_22dec",
+    "morti_pre22_dec",
+    "morti_post22_dec",
+    "raniti_post22_dec",
+    "morti_cadre_dss",
+    "ardere_arhive_ordin_22dec",
+    "nod_militar_major",
+    "inarmare_civili_buletin",
+}
 
-# În SRI Vol. 9 pag. 4, Securitatea Mun. București + S.A.I. (Ilfov) apar cumulat (570 cadre
-# teritoriale; separat 5.966 centrale).
-BUCURESTI_SI_ILFOV = [
-    Judet("Bucuresti", "RO-B", 570, 48, 409, 1079, 10, "Capitala", "INT", 0, 1, 1),
-    Judet("Ilfov", "RO-IF", 0, 0, 71, 102, 0, "Capitala", "INT", 0, 1, 1),
-]
+
+def citeste_judetele():
+    """Cele 42 de unități, în ordinea din tabel; de ordine depind permutările, deci valorile p."""
+    with open(DATE_JUDETE, encoding="utf-8", newline="") as fisier:
+        return [
+            Judet(*(int(rand[c]) if c in CIFRE else rand[c] for c in COLOANE))
+            for rand in csv.DictReader(fisier)
+        ]
+
+
+JUDETE = citeste_judetele()
+# În OFF-2019, Harghita și Covasna apar cumulat (2 morți, 8 răniți); tabelul le împarte în mod egal,
+# iar varianta 2/0 este testată în secțiunea 5.
+PROVINCIE = [judet for judet in JUDETE if judet.regiune != "Capitala"]
 
 # Capitala ca o singură unitate: F1 = 48, F2 = 409 + 71 = 480. Efectiv DSS: (a) 570 teritoriale +
 # 5.966 centrale = 6.536 (aparatul DSS prezent în București); (b) doar 570 teritoriale (comparabil
@@ -140,31 +112,6 @@ SECTIUNI_RAPORT = {
     "Mures",
     "Sibiu",
     "Timis",
-}
-
-OBSERVATII = {
-    "Alba": "Faza 1: 2 cadre de militie ucise la Cugir, 21 dec. (OFF-1994, Partea VII, L12-14)",
-    "Sibiu": (
-        "Faza 1: 4 morti in municipiul Sibiu si 2 la Cisnadie, 21 dec. (OFF-1994, Partea VI, L44)"
-    ),
-    "Timis": "Faza 1: 73 morti la Timisoara si 2 la Lugoj",
-    "Cluj": "0 morti post-22 in mun. Cluj-Napoca; 12-13 morti in Turda (armare pe buletin)",
-    "Harghita": (
-        "In OFF-2019 Harghita+Covasna apar cumulat (2 morti, 8 raniti); "
-        "alocat 1/1 (testat 2/0 in sensibilitate)"
-    ),
-    "Covasna": (
-        "In OFF-2019 Harghita+Covasna apar cumulat (2 morti, 8 raniti); "
-        "alocat 1/1 (testat 2/0 in sensibilitate)"
-    ),
-    "Bucuresti": (
-        "Efectiv teritorial DSS cumulat Mun. Bucuresti + S.A.I. (570); "
-        "separat 5.966 cadre centrale DSS (Vol. 9 pag. 3-4)"
-    ),
-    "Ilfov": (
-        "Efectiv DSS inclus in cifra cumulata Mun. Bucuresti + S.A.I. (570); "
-        "71 morti / 102 raniti in OFF-2019"
-    ),
 }
 
 
@@ -321,8 +268,12 @@ def fara(judete, nume):
 # Afișarea
 
 
+def nr(valoare, zecimale):
+    return f"{valoare:.{zecimale}f}".replace(".", ",")
+
+
 def text_p(p):
-    return "<0,0001" if p < 0.0001 else f"{p:.4f}".replace(".", ",")
+    return "<0,0001" if p < 0.0001 else nr(p, 4)
 
 
 def procent(parte, intreg):
@@ -332,26 +283,26 @@ def procent(parte, intreg):
 def text_medii(grupe):
     """Mediile celor două grupe, una lângă alta."""
     grupa, restul = grupe
-    return f"{media(grupa):.2f} vs {media(restul):.2f}"
+    return f"{nr(media(grupa), 2)} vs {nr(media(restul), 2)}"
 
 
 def text_teste(grupe):
     """Valorile p ale celor două teste: pe medii și pe ranguri."""
-    return f"p_mean={p_medii(*grupe):.4f}, p_rank={p_ranguri(*grupe):.4f}"
+    return f"p_mean={text_p(p_medii(*grupe))}, p_rank={text_p(p_ranguri(*grupe))}"
 
 
 def text_corelatii(x, y):
     """Corelațiile Pearson și Spearman, fiecare cu valoarea p."""
     r, rho = pearson(x, y), spearman(x, y)
     return (
-        f"Pearson r={r:.3f} (R²={r**2:.3f}, p_perm={text_p(p_corelatie(x, y, pearson))}), "
-        f"Spearman rho={rho:.3f} (p_perm={text_p(p_corelatie(x, y, spearman))})"
+        f"Pearson r={nr(r, 3)} (R²={nr(r**2, 3)}, p_perm={text_p(p_corelatie(x, y, pearson))}), "
+        f"Spearman rho={nr(rho, 3)} (p_perm={text_p(p_corelatie(x, y, spearman))})"
     )
 
 
 def text_corelatii_fara_p(x, y):
     r = pearson(x, y)
-    return f"Pearson r={r:.3f} (R²={r**2:.3f}), Spearman rho={spearman(x, y):.3f}"
+    return f"Pearson r={nr(r, 3)} (R²={nr(r**2, 3)}), Spearman rho={nr(spearman(x, y), 3)}"
 
 
 # 1. Totalurile
@@ -388,35 +339,35 @@ def asocieri_in_provincie():
     urss, restul = morti_pe_grupe(PROVINCIE, are_frontiera_urss)
     interior = morti([j for j in PROVINCIE if j.frontiera_1989 == "INT"])
     print(
-        f"  Frontieră URSS ({len(urss)} jud.): total={sum(urss)}, media={media(urss):.2f} "
-        f"vs. non-URSS {media(restul):.2f} ({text_teste((urss, restul))}) | "
-        f"interior {media(interior):.2f} (30.0x, p_rank={p_ranguri(urss, interior):.4f})"
+        f"  Frontieră URSS ({len(urss)} jud.): total={sum(urss)}, media={nr(media(urss), 2)} "
+        f"vs. non-URSS {nr(media(restul), 2)} ({text_teste((urss, restul))}) | "
+        f"interior {nr(media(interior), 2)} ({nr(media(interior) / media(urss), 1)}x, p_rank={text_p(p_ranguri(urss, interior))})"
     )
 
     moldova, restul = morti_pe_grupe(PROVINCIE, este_in_moldova)
     print(
-        f"  Moldova ({len(moldova)} jud.): total={sum(moldova)}, media={media(moldova):.2f} "
-        f"vs. rest {media(restul):.2f} (15.3x, {text_teste((moldova, restul))})"
+        f"  Moldova ({len(moldova)} jud.): total={sum(moldova)}, media={nr(media(moldova), 2)} "
+        f"vs. rest {nr(media(restul), 2)} ({nr(media(restul) / media(moldova), 1)}x, {text_teste((moldova, restul))})"
     )
 
     arse, restul = morti_pe_grupe(PROVINCIE, are_arhive_arse)
     print(
-        f"  Ardere arhive 22 dec. ({len(arse)} jud.): total={sum(arse)}, media={media(arse):.2f} "
-        f"vs. fără {media(restul):.2f} ({text_teste((arse, restul))})"
+        f"  Ardere arhive 22 dec. ({len(arse)} jud.): total={sum(arse)}, media={nr(media(arse), 2)} "
+        f"vs. fără {nr(media(restul), 2)} ({text_teste((arse, restul))})"
     )
 
     garnizoane, restul = morti_pe_grupe(PROVINCIE, are_garnizoana)
     pondere = procent(sum(garnizoane), sum(morti(PROVINCIE)))
     print(
-        f"  Nod militar major ({len(garnizoane)} jud.): total={sum(garnizoane)} ({pondere:.1f}%), "
-        f"media={media(garnizoane):.2f} vs. non-nod {media(restul):.2f} "
+        f"  Nod militar major ({len(garnizoane)} jud.): total={sum(garnizoane)} ({nr(pondere, 1)}%), "
+        f"media={nr(media(garnizoane), 2)} vs. non-nod {nr(media(restul), 2)} "
         f"({text_teste((garnizoane, restul))})"
     )
 
     arme, restul = morti_pe_grupe(PROVINCIE, are_arme_distribuite)
     print(
         f"  Înarmare civili buletin ({len(arme)} jud.): total={sum(arme)}, "
-        f"media={media(arme):.2f} vs. rest {media(restul):.2f} ({text_teste((arme, restul))})"
+        f"media={nr(media(arme), 2)} vs. rest {nr(media(restul), 2)} ({text_teste((arme, restul))})"
     )
 
 
@@ -431,7 +382,7 @@ def cele_doua_faze():
     log_1 = [math.log1p(numar) for numar in faza_1]
     log_2 = [math.log1p(numar) for numar in faza_2]
     print(
-        f"  Faza 1 vs. Faza 2 pe scară log(1+x): r={pearson(log_1, log_2):.3f} "
+        f"  Faza 1 vs. Faza 2 pe scară log(1+x): r={nr(pearson(log_1, log_2), 3)} "
         f"(p_perm={text_p(p_corelatie(log_1, log_2, pearson))})"
     )
     print(
@@ -442,7 +393,7 @@ def cele_doua_faze():
     total = sum(morti(fara_faza_1))
     print(
         f"  Județe cu 0 morți în F1 ({len(fara_faza_1)} jud.): {total}/{sum(faza_2)} "
-        f"({procent(total, sum(faza_2)):.1f}%) din morții F2"
+        f"({nr(procent(total, sum(faza_2)), 1)}%) din morții F2"
     )
     cu, restul = morti_pe_grupe(fara_faza_1, are_garnizoana)
     print(
@@ -479,12 +430,12 @@ def in_interiorul_garnizoanelor():
     )
     print(
         f"  Efectiv DSS vs. morți în noduri (N={len(noduri)}): "
-        f"Pearson r={pearson(cadre(noduri), morti(noduri)):.3f}, "
-        f"Spearman rho={spearman(cadre(noduri), morti(noduri)):.3f}"
+        f"Pearson r={nr(pearson(cadre(noduri), morti(noduri)), 3)}, "
+        f"Spearman rho={nr(spearman(cadre(noduri), morti(noduri)), 3)}"
     )
     faza_1, faza_2 = morti_faza_1(noduri), morti(noduri)
     print(
-        f"  F1 vs. F2 în noduri (N={len(noduri)}): Spearman rho={spearman(faza_1, faza_2):.3f}, "
+        f"  F1 vs. F2 în noduri (N={len(noduri)}): Spearman rho={nr(spearman(faza_1, faza_2), 3)}, "
         f"p_perm={text_p(p_corelatie(faza_1, faza_2, spearman))}"
     )
 
@@ -533,7 +484,7 @@ def cadre_in_afara_garnizoanelor():
     x, y = cadre(judete), morti(judete)
     print(
         f"  Efectiv DSS vs. morți în afara nodurilor (N={len(judete)}): "
-        f"Spearman rho={spearman(x, y):.3f} (p_perm={text_p(p_corelatie(x, y, spearman))})"
+        f"Spearman rho={nr(spearman(x, y), 3)} (p_perm={text_p(p_corelatie(x, y, spearman))})"
     )
 
 
@@ -547,7 +498,7 @@ def fiecare_garnizoana_recodificata():
         valori_p.append(p_ranguri(garnizoane, restul))
     print(
         "  Fiecare garnizoană recodificată, pe rând, drept 0: "
-        f"pondere {min(ponderi):.1f}–{max(ponderi):.1f}%, p_rank maxim={text_p(max(valori_p))}"
+        f"pondere {nr(min(ponderi), 1)}–{nr(max(ponderi), 1)}%, p_rank maxim={text_p(max(valori_p))}"
     )
 
 
@@ -604,7 +555,7 @@ def raport_pe_regiuni():
         total_cadre, total_morti = sum(cadre(judete)), sum(morti(judete))
         print(
             f"  {regiune:15s} ({len(judete):2d} jud.): DSS={total_cadre:4d}, "
-            f"post-22={total_morti:3d}, morți/100_DSS={procent(total_morti, total_cadre):5.2f}"
+            f"post-22={total_morti:3d}, morți/100_DSS={nr(procent(total_morti, total_cadre), 2):>5s}"
         )
 
 
@@ -620,12 +571,12 @@ def varianta(nume, judete):
     print(f"  [{nume}]")
     print(
         f"    Noduri ({len(garnizoane)} jud.): {sum(garnizoane)}/{total} "
-        f"({procent(sum(garnizoane), total):.1f}%), "
+        f"({nr(procent(sum(garnizoane), total), 1)}%), "
         f"{text_teste((garnizoane, restul))} | "
-        f"URSS p_rank={p_urss:.4f} | "
-        f"Buletin p_rank={p_arme:.4f} | "
-        f"r_DSS={pearson(cadre(judete), morti(judete)):.3f} | "
-        f"r_F1F2={pearson(morti_faza_1(judete), morti(judete)):.3f}"
+        f"URSS p_rank={text_p(p_urss)} | "
+        f"Buletin p_rank={text_p(p_arme)} | "
+        f"r_DSS={nr(pearson(cadre(judete), morti(judete)), 3)} | "
+        f"r_F1F2={nr(pearson(morti_faza_1(judete), morti(judete)), 3)}"
     )
 
 
@@ -669,7 +620,7 @@ def cu_capitala():
     total = sum(morti(judete))
     print(
         f"  Noduri militare: {sum(garnizoane)}/{total} "
-        f"({procent(sum(garnizoane), total):.1f}%), p_rank={text_p(p_ranguri(garnizoane, restul))}"
+        f"({nr(procent(sum(garnizoane), total), 1)}%), p_rank={text_p(p_ranguri(garnizoane, restul))}"
     )
     p_arme = p_ranguri(*morti_pe_grupe(judete, are_arme_distribuite))
     p_urss = p_ranguri(*morti_pe_grupe(judete, are_frontiera_urss))
@@ -744,14 +695,14 @@ def control_populatie_urbana(nume, judete, populatie):
         garnizoane_pe_cvartile.append(sum(garnizoane[i] for i in cvartila))
     print(
         f"  [{nume}, N={len(judete)}] "
-        f"garnizoană–morți rho={pearson(ranguri_morti, garnizoane):.3f}; "
-        f"populație–morți rho={r_morti_populatie:.3f}; "
-        f"parțială rho={partiala(garnizoane):.3f}, p={text_p(p)}"
+        f"garnizoană–morți rho={nr(pearson(ranguri_morti, garnizoane), 3)}; "
+        f"populație–morți rho={nr(r_morti_populatie, 3)}; "
+        f"parțială rho={nr(partiala(garnizoane), 3)}, p={text_p(p)}"
     )
     print(
         "      morți la 100.000 de locuitori din mediul urban: "
-        f"cu garnizoană majoră {morti_la_100000(cu_garnizoana(judete), populatie):.2f}, "
-        f"fără {morti_la_100000(fara_garnizoana(judete), populatie):.2f}; "
+        f"cu garnizoană majoră {nr(morti_la_100000(cu_garnizoana(judete), populatie), 2)}, "
+        f"fără {nr(morti_la_100000(fara_garnizoana(judete), populatie), 2)}; "
         f"garnizoane pe cvartile de populație: {garnizoane_pe_cvartile}"
     )
 
@@ -772,34 +723,11 @@ def controale_populatie():
         control_populatie_urbana(nume, fara(PROVINCIE, excluse), populatie)
 
 
-# Exportul datelor și rularea
-
-
-def exporta_csv(cale):
-    """Scrie datele celor 42 de unități, cu observațiile despre cifrele lor."""
-    randuri = [*PROVINCIE, *BUCURESTI_SI_ILFOV]
-    cale.parent.mkdir(parents=True, exist_ok=True)
-    with cale.open("w", newline="", encoding="utf-8") as fisier:
-        tabel = csv.writer(fisier)
-        tabel.writerow([*COLOANE, "observatii"])
-        for judet in randuri:
-            tabel.writerow([*judet, OBSERVATII.get(judet.judet, "")])
-    print(f"[OK] Exported {len(randuri)} rows to {cale}")
+# Rularea
 
 
 def main():
     """Afișează, pe rând, toate calculele Ipotezei I."""
-    optiuni = argparse.ArgumentParser()
-    optiuni.add_argument(
-        "--export-csv",
-        type=pathlib.Path,
-        default=None,
-        help="Exportă setul de date complet pe 42 de județe în format CSV.",
-    )
-    cale_export = optiuni.parse_args().export_csv
-    if cale_export:
-        exporta_csv(cale_export)
-
     totaluri_nationale()
     asocieri_in_provincie()
     cele_doua_faze()

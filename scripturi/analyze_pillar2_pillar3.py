@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Audit determinist și calcule reproductibile pentru Ipotezele III–X și Anexele A și E
-— Atlasul Decembrie 1989 (Working Paper v3.8).
+— Atlasul Decembrie 1989.
 
 Fără dependențe externe (doar biblioteca standard Python 3).
 Rulează pe fișierele publice din texte/ și date/; textele cu redistribuire restrânsă sunt citite din
@@ -40,7 +40,7 @@ Reproduce:
 Punctele 10, 11 și 13 cer texte care nu sunt redistribuite, fiindcă numesc persoane private:
   texte_externe/OFF-2019-parchet-militar-rechizitoriu-integral.txt
   texte_externe/OFF-2022-parchet-militar-rechizitoriu.txt
-  texte_externe/complementare/{CAAT-1991,SINT-1992,ORD-2010}.txt
+  texte_externe/complementare/{CAAT-1991,SINT-1992,ORD-2010,ORD-2015}.txt
 Când un text lipsește, relațiile lui nu se recalculează, iar totalurile sunt citite din CSV-urile
 din date/ (vezi texte/README.md).
 """
@@ -97,6 +97,16 @@ PERECHI_POZITII = {
 
 
 @functools.lru_cache(maxsize=None)  # aceleași cuvinte revin de milioane de ori
+def nr(valoare, zecimale, semn=""):
+    """Numărul cu virgulă zecimală; cu semn="+", semnul se scrie și la valorile pozitive."""
+    return f"{valoare:{semn}.{zecimale}f}".replace(".", ",")
+
+
+def cu_mii(valoare):
+    """Numărul întreg, cu punct la mii."""
+    return f"{valoare:,.0f}".replace(",", ".")
+
+
 def norm_ascii(s: str) -> str:
     """Textul cu litere mici și fără diacritice."""
     s = s.replace("ş", "ș").replace("Ş", "Ș").replace("ţ", "ț").replace("Ţ", "Ț")
@@ -489,7 +499,7 @@ def corpus():
             "toks": tokenize(cale.read_text(encoding="utf-8", errors="replace")),
         }
     total = sum(len(document["toks"]) for document in documente.values())
-    print(f"  Total token-uri normalizate ({len(documente)} texte): {total:,}")
+    print(f"  Total token-uri normalizate ({len(documente)} texte): {cu_mii(total)}")
     return documente
 
 
@@ -528,12 +538,13 @@ def ordinea_oraselor():
     3! = 6), H/L (Lugoj, Hunedoara: 2! = 2), R (Reșița: 1), T (Turda, Tg-Mureș, Târgoviște: 3! = 6).
     """
     p_cond = 1.0 / (math.factorial(3) * math.factorial(3) * math.factorial(2) * math.factorial(3))
+    p_uniform = f"{1 / math.factorial(14):.2e}".replace(".", ",")
     print(
         "  Probabilitate condiționată pe blocuri alfabetice"
-        f" (4 inversiuni identice: B, C, H/L, T): 1 / 432 = {p_cond:.5f}"
+        f" (4 inversiuni identice: B, C, H/L, T): 1 / 432 = {nr(p_cond, 5)}"
     )
     print(
-        f"  (Notă metodologică: modelul nul uniform 1/14! = {1 / math.factorial(14):.2e}"
+        f"  (Notă metodologică: modelul nul uniform 1/14! = {p_uniform}"
         " este RESPINS deoarece lista e cvasi-alfabetică.)"
     )
 
@@ -593,9 +604,9 @@ def debutul_focului():
         " (Buzău: surse divergente, nedatat)"
     )
     print(
-        f"  Dispersie: circa {41.00 - 12.00:.0f} de ore"
+        f"  Dispersie: circa {nr(41.00 - 12.00, 0)} de ore"
         " (Sibiu 22 dec., circa 12:00 -> Brăila 23 dec. 17:00)"
-        f" | București–Brăila: {41.00 - 18.50:.1f} ore"
+        f" | București–Brăila: {nr(41.00 - 18.50, 1)} ore"
         " | peste două zile până la Caransebeș (oră neconsemnată)"
     )
     ore = [d.ora for d in datate if d.oras != "Constanța"]
@@ -621,9 +632,9 @@ def debutul_focului():
     din_provincie = spearman([d.ora for d in provincie], [d.km_bucuresti for d in provincie])
     timisoara = spearman([d.ora for d in cu_ora], [d.km_timisoara for d in cu_ora])
     print(
-        f"  Spearman ore vs. distanță București (N={len(cu_ora)}) = {bucuresti:+.4f}"
-        f" | provincie (N={len(provincie)}) = {din_provincie:+.4f}"
-        f" | vs. distanță Timișoara = {timisoara:+.4f}"
+        f"  Spearman ore vs. distanță București (N={len(cu_ora)}) = {nr(bucuresti, 4, '+')}"
+        f" | provincie (N={len(provincie)}) = {nr(din_provincie, 4, '+')}"
+        f" | vs. distanță Timișoara = {nr(timisoara, 4, '+')}"
     )
 
 
@@ -639,21 +650,21 @@ def consumul_de_munitie():
     print(
         "  România, 22–30 dec.: ~12.600.000 (MApN; în OFF-2019 L2535–2541:"
         " „forţele armate ale României”, 6 zile) / 857 (OFF-2022, p. 123)"
-        f" = {12600000 / 857:,.0f} cartușe/mort"
+        f" = {cu_mii(12600000 / 857)} cartușe/mort"
         "  [numărătorul privește numai MApN, numitorul toți morții]"
     )
     otopeni = (358228 + 14944 + 79653 + 3493 + 4110 + 3788) + (8225 + 2554 + 3146)
     print(
-        f"  Otopeni:    {otopeni:,} (Regimentul 321 Mecanizat, fără 867 de cartușe de iluminare;"
-        f" OFF-2022, p. 205) / 48 (p. 113) = {otopeni / 48:,.0f} cartușe/mort"
+        f"  Otopeni:    {cu_mii(otopeni)} (Regimentul 321 Mecanizat, fără 867 de cartușe de iluminare;"
+        f" OFF-2022, p. 205) / 48 (p. 113) = {cu_mii(otopeni / 48)} cartușe/mort"
     )
     print(
         "  Brașov, noaptea 22/23 dec., centru (CEDO §48): 270.000 MApN + 39.480 GP/civili"
-        f" + 1.079 trupe MI = {270000 + 39480 + 1079:,} cartușe"
-        f" / 39 morți = {310559 / 39:,.0f} | MI = {100 * 1079 / 310559:.2f}%"
+        f" + 1.079 trupe MI = {cu_mii(270000 + 39480 + 1079)} cartușe"
+        f" / 39 morți = {cu_mii(310559 / 39)} | MI = {nr(100 * 1079 / 310559, 2)}%"
     )
     print(
-        f"  Cluj-Napoca GP: 6 / 40.940 cartușe = {100 * 6 / 40940:.3f}% (Senat P. V L291–295)"
+        f"  Cluj-Napoca GP: 6 / 40.940 cartușe = {nr(100 * 6 / 40940, 3)}% (Senat P. V L291–295)"
         " -> 0 morți post-22"
     )
 
@@ -687,15 +698,15 @@ def arderea_arhivelor():
     print(
         "  Arderea arhivelor (raportată în SRI Vol. 2–3, 12–13) N=40 (8 vs 32),"
         " putere statistică redusă -> rezultat neconcludent: "
-        f"medie {sum(cu_ardere) / len(cu_ardere):.2f} vs {sum(fara_ardere) / len(fara_ardere):.2f}"
-        f" | U={u:.1f}/{u_maxim} | p_mean={p_medii:.4f}"
-        f" | p_rank={p_ranguri:.4f}"
+        f"medie {nr(sum(cu_ardere) / len(cu_ardere), 2)} vs {nr(sum(fara_ardere) / len(fara_ardere), 2)}"
+        f" | U={nr(u, 1)}/{u_maxim} | p_mean={nr(p_medii, 4)}"
+        f" | p_rank={nr(p_ranguri, 4)}"
     )
 
     # Controlul cu N=41: Bucureștiul și Ilfovul, o singură unitate, fără arderea arhivelor
     morti_capitala = sum(int(r["morti_post22_dec"]) for r in judete if r["judet"] in capitala)
     p_rang = permutare_bilaterala(ranguri(morti + [morti_capitala]), ardere + [False])
-    print(f"  Control N=41 (+ București+Ilfov): p_rank={p_rang:.4f}")
+    print(f"  Control N=41 (+ București+Ilfov): p_rank={nr(p_rang, 4)}")
 
 
 def nationalitati_vol10():
@@ -710,10 +721,7 @@ def nationalitati_vol10():
 def analize_transversale():
     """Punctele 4–8; întoarce pasajele comune cu extrasul din 2019 și documentele comparate."""
     print()
-    titlu(
-        "ANALIZE TRANSVERSALE: TEXTE COMUNE, ACTORI, CRONOLOGIE, MUNIȚIE, ARHIVE"
-        " (WORKING PAPER v3.8)"
-    )
+    titlu("ANALIZE TRANSVERSALE: TEXTE COMUNE, ACTORI, CRONOLOGIE, MUNIȚIE, ARHIVE")
     documente = corpus()
     pasaje = test_a(documente)
     ordinea_oraselor()
@@ -965,7 +973,7 @@ def pe_capitole(capitole, linii, comune_cu_altul):
         numar = sum(i in comune_cu_altul for i in pozitii)
         print(
             f"      {capitol:34s}: {len(pozitii):6d} cuvinte,"
-            f" comune {numar:6d} ({100 * numar / len(pozitii):5.1f}%)"
+            f" comune {numar:6d} ({nr(100 * numar / len(pozitii), 1):>5s}%)"
         )
 
 
@@ -985,9 +993,9 @@ def capitole_1_7(capitole, linii, comune_cu_altul):
     comune_rest = len(comune_cu_altul) - comune_1_7
     rest = len(linii) - len(pozitii)
     print(
-        f"      I–VII: {comune_1_7} din {len(pozitii)} ({100 * comune_1_7 / len(pozitii):.1f}%),"
-        f" adică {100 * comune_1_7 / len(comune_cu_altul):.1f}% din textul comun"
-        f" | restul actului: {comune_rest} din {rest} ({100 * comune_rest / rest:.1f}%)"
+        f"      I–VII: {comune_1_7} din {len(pozitii)} ({nr(100 * comune_1_7 / len(pozitii), 1)}%),"
+        f" adică {nr(100 * comune_1_7 / len(comune_cu_altul), 1)}% din textul comun"
+        f" | restul actului: {comune_rest} din {rest} ({nr(100 * comune_rest / rest, 1)}%)"
     )
 
 
@@ -1034,7 +1042,7 @@ def pozitii_in_senat(pasaje, documente, eticheta):
         baza += parti[parte]
     print(
         f"  În Raportul Senatului, pasajele comune cu {eticheta} ocupă {comune_senat} din {total}"
-        f" de cuvinte ({100 * comune_senat / total:.2f}%)"
+        f" de cuvinte ({nr(100 * comune_senat / total, 2)}%)"
     )
     return randuri
 
@@ -1112,7 +1120,7 @@ def senat_2019_integral(documente, cuvinte, linia):
     print(
         f"  În textul din 2019: {len(fragmente_2(pasaje))} fragmente distincte,"
         f" {len(comune_senat)} din {len(cuvinte)} cuvinte"
-        f" ({100 * len(comune_senat) / len(cuvinte):.2f}%)"
+        f" ({nr(100 * len(comune_senat) / len(cuvinte), 2)}%)"
     )
     pozitii = pozitii_in_senat(pasaje, documente, "Rechizitoriu 2019 integral")
     for grup in ("T1_SRI", "T3_TISM", "T2_CSJ99", "T3_CEDO"):
@@ -1158,7 +1166,7 @@ def sinteza_citata(extrase, pagini, comune_senat):
             f" din care comune cu Raportul Senatului {comune_extras}"
         )
     print(
-        f"  {'total':26s}: {total} cuvinte ({100 * total / len(pagini):.1f}% din volum),"
+        f"  {'total':26s}: {total} cuvinte ({nr(100 * total / len(pagini), 1)}% din volum),"
         f" din care comune cu Raportul Senatului {total_comune}"
     )
 
@@ -1178,9 +1186,9 @@ def integral_2022(cuvinte, linia, extrase, cuvinte_2022, pagini_2022):
     print(
         f"  7-grame unice: {len(siruri)} | pasaje: {len(pasaje)}"
         f" | din 2019 reapar {len(reluate)} din {len(cuvinte)} cuvinte"
-        f" ({100 * len(reluate) / len(cuvinte):.1f}%)"
+        f" ({nr(100 * len(reluate) / len(cuvinte), 1)}%)"
         f" | în 2022 ocupă {len(in_2022)} din {len(cuvinte_2022)}"
-        f" ({100 * len(in_2022) / len(cuvinte_2022):.1f}%)"
+        f" ({nr(100 * len(in_2022) / len(cuvinte_2022), 1)}%)"
     )
     print("    Capitolele din 2019, partea regăsită în 2022:")
     pe_capitole(CAP_2019I, linia, reluate)
@@ -1228,7 +1236,7 @@ def proza_neatribuita(randuri, total):
         parte = r["senat_parte_linii"].split(":")[0]
         pe_parti[parte].append(int(r["cuvinte"]))
     print(
-        f"    Proza neatribuită ({100 * suma(neatribuite) / total:.1f}% din volum):"
+        f"    Proza neatribuită ({nr(100 * suma(neatribuite) / total, 1)}% din volum):"
         f" p. {min(pagini)}–{max(pagini)}; pe părți ale Raportului: "
         + "; ".join(
             f"{parte} {len(lungimi)} fragmente, {sum(lungimi)} cuvinte"
@@ -1296,9 +1304,9 @@ def extras_2022(cuvinte_extras, linia_extras, cuvinte_2022):
     print("\n[HIP-027 · extras 2019–2022] Pasaje comune (≥12 cuvinte, fără dublă numărare):")
     print(
         f"  Pasaje: {len(pasaje)} | din extras reapar {len(reluate)} din {len(cuvinte_extras)}"
-        f" cuvinte ({100 * len(reluate) / len(cuvinte_extras):.1f}%)"
+        f" cuvinte ({nr(100 * len(reluate) / len(cuvinte_extras), 1)}%)"
         f" | în 2022 ocupă {len(in_2022)} din {len(cuvinte_2022)}"
-        f" ({100 * len(in_2022) / len(cuvinte_2022):.1f}%)"
+        f" ({nr(100 * len(in_2022) / len(cuvinte_2022), 1)}%)"
     )
     text = (TEXTE / f"{OFF2019}.txt").read_text(encoding="utf-8")
     print(f"  Semne de omisiune (...) în extras: {aparitii(SEMN_OMISIUNE, text)}")
@@ -1314,7 +1322,7 @@ def ponderi_text_comun(documente, pasaje_extras, linia_extras):
     comune_senat = acoperite_2(pasaje_extras)
     print(
         f"    Senat -> extrasul din 2019: {len(comune_senat)} din {len(linia_extras)}"
-        f" ({100 * len(comune_senat) / len(linia_extras):.2f}%)"
+        f" ({nr(100 * len(comune_senat) / len(linia_extras), 2)}%)"
     )
     pe_capitole(CAP_2019, linia_extras, comune_senat)
     capitole_1_7(CAP_2019, linia_extras, comune_senat)
@@ -1326,7 +1334,7 @@ def ponderi_text_comun(documente, pasaje_extras, linia_extras):
         total = len(documente[parte]["toks"])
         print(
             f"      {parte.removeprefix('OFF-1994-comisia-senatoriala-'):34s}: {total:6d} cuvinte,"
-            f" comune {numar:6d} ({100 * numar / total:5.1f}%)"
+            f" comune {numar:6d} ({nr(100 * numar / total, 1):>5s}%)"
         )
     return pozitii
 
@@ -1361,7 +1369,7 @@ def senat_2022(documente, cuvinte, linia):
     print(
         f"  În textul din 2022: {len(fragmente_2(pasaje))} fragmente distincte,"
         f" {len(comune_senat)} din {len(cuvinte)} cuvinte"
-        f" ({100 * len(comune_senat) / len(cuvinte):.2f}%)"
+        f" ({nr(100 * len(comune_senat) / len(cuvinte), 2)}%)"
     )
     pozitii_in_senat(pasaje, documente, "Rechizitoriu 2022")
     print("    Capitolele din 2022, partea comună cu Raportul Senatului:")
@@ -1588,7 +1596,7 @@ def compara_complementare(nume_1, nume_2, texte):
     print(
         f"  {nume_1}–{nume_2}: {len(pasaje)} pasaje, {sum(p.cuvinte for p in pasaje)} cuvinte;"
         f" distincte în {nume_1}: {distincte} din {len(text_1)}"
-        f" ({100 * distincte / len(text_1):.1f}%) | "
+        f" ({nr(100 * distincte / len(text_1), 1)}%) | "
         + "; ".join(
             f"{grup}: {len(lungimi)}, {sum(lungimi)}" for grup, lungimi in pe_locuri.items()
         )
@@ -1877,7 +1885,7 @@ def afiseaza_mentiuni(randuri, mentiuni):
         parti = []
         for act in COLOANE_MENTIUNI:
             numar, total = mentiuni[act][k], sum(mentiuni[act])
-            parti.append(f"{numar:4d} ({100 * numar / total:4.1f}%)")
+            parti.append(f"{numar:4d} ({nr(100 * numar / total, 1):>4s}%)")
         print(f"    {r['actor']:30s}: " + " | ".join(parti))
 
 
@@ -1892,9 +1900,9 @@ def afiseaza_ponderi(mentiuni, inculpati, mascati):
         fara_mascati = 100 * ale_inculpatilor / (total - ale_mascatilor)
         print(
             f"    {act:28s}: total {total:4d}"
-            f" | inculpați {ale_inculpatilor:3d} ({100 * ale_inculpatilor / total:4.1f}%)"
-            f" | inculpați, fără cei {numar_mascati} mascați {fara_mascati:4.1f}%"
-            f" | cei {numar_mascati}: {ale_mascatilor} ({100 * ale_mascatilor / total:4.1f}%)"
+            f" | inculpați {ale_inculpatilor:3d} ({nr(100 * ale_inculpatilor / total, 1):>4s}%)"
+            f" | inculpați, fără cei {numar_mascati} mascați {nr(fara_mascati, 1):>4s}%"
+            f" | cei {numar_mascati}: {ale_mascatilor} ({nr(100 * ale_mascatilor / total, 1):>4s}%)"
             f" | actori fără mențiuni {valori.count(0)}"
         )
 
@@ -1902,7 +1910,7 @@ def afiseaza_ponderi(mentiuni, inculpati, mascati):
     print(
         "    Ponderea inculpaților față de Senat: "
         + " | ".join(
-            f"{act} {ponderi[act] / ponderi['Senat']:.2f}x"
+            f"{act} {nr(ponderi[act] / ponderi['Senat'], 2)}x"
             for act in COLOANE_MENTIUNI
             if act != "Senat"
         )
@@ -1928,9 +1936,9 @@ def afiseaza_corelatii(mentiuni, inculpati, mascati):
         ("Senat", "2022, text propriu"),
     ):
         print(
-            f"    {act_1} – {act_2}: N=26 {spearman(mentiuni[act_1], mentiuni[act_2]):+.3f}"
-            f" | fără inculpați (N=23) {corelatie(act_1, act_2, neinculpati):+.3f}"
-            f" | fără cei 7 (N=19) {corelatie(act_1, act_2, nemascati):+.3f}"
+            f"    {act_1} – {act_2}: N=26 {nr(spearman(mentiuni[act_1], mentiuni[act_2]), 3, '+')}"
+            f" | fără inculpați (N=23) {nr(corelatie(act_1, act_2, neinculpati), 3, '+')}"
+            f" | fără cei 7 (N=19) {nr(corelatie(act_1, act_2, nemascati), 3, '+')}"
         )
     print(
         "  (Nu se aplică un test de semnificație: mențiunile aceluiași text nu sunt independente.)"

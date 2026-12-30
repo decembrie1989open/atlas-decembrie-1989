@@ -265,7 +265,7 @@ Rânduri: 4066. Un rând este codul dat unui fragment prezentat fără nicio inf
 
 ## Comparația documentelor
 
-Un *pasaj comun* este un text de cel puțin 12 cuvinte aflat în două documente: programul caută șiruri identice de șapte cuvinte și le unește într-un pasaj dacă între ele diferă cel mult patru cuvinte. În fișierele acestei secțiuni care au coloana `categorie`, ea arată ce fel de text este pasajul.
+Un *pasaj comun* este un text de cel puțin 12 cuvinte aflat în două documente: programul caută șiruri identice de șapte cuvinte și le unește într-un pasaj dacă între ele diferă cel mult patru cuvinte, iar distanța dintre ele diferă de la un text la altul cu cel mult trei. În fișierele acestei secțiuni care au coloana `categorie`, ea arată ce fel de text este pasajul.
 
 ### `controale_documentare.csv`
 Rânduri: 43. Un rând este o valoare a unui control descris în `protocol_controale_documentare.md` (Ipotezele VIII și X). Date calculate. Coloanele care nu privesc un control sunt goale.

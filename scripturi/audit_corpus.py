@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Audit determinist de integritate și verificare verbatim a ancorelor de linie
-pentru repository-ul public Atlasul Decembrie 1989 (Working Paper v3.8).
+pentru repository-ul public Atlasul Decembrie 1989.
 
 Fără dependențe externe (Python 3 standard).
 
@@ -12,7 +12,8 @@ Verifică:
 2. Corespondența verbatim (normalizată NFKD, fragmente >= 12 caractere) a fiecărei
    extracții atomice EX-NN din extractii/ la liniile declarate din texte/<source_id>.txt.
 3. Corespondența verbatim a fiecărei ancore `[source_id | ... | Lx–Ly]` din ipoteze/HIP-*.md
-   la liniile declarate din texte/<source_id>.txt.
+   la liniile declarate din texte/<source_id>.txt. O ancoră fără citat este o eroare, dacă nu se
+   află în ANCORE_FARA_CITAT.
 
 Nu scrie niciun fișier. Codul de ieșire este 1 dacă un citat nu se află la locul indicat, dacă o
 sursă lipsește sau dacă o trimitere nu indică liniile.
@@ -31,8 +32,14 @@ EXTRACTII = ROOT / "extractii"
 IPOTEZE = ROOT / "ipoteze"
 
 MINIM_CARACTERE = 12  # segmentele mai scurte, după normalizare, nu se caută
-TOLERANTA_EXTRACTII = 4  # linii, înainte și după locul indicat
-TOLERANTA_IPOTEZE = 5
+TOLERANTA = 5  # linii, înainte și după locul indicat
+
+# Ancorele care nu însoțesc un citat, cu ceea ce indică: (fișa, sursa, primele și ultimele linii)
+ANCORE_FARA_CITAT = {
+    ("HIP-003", "PRM-1989-wikisource-10-20dec", (107, 148)): (
+        "numărătoarea termenilor din cuvântarea televizată, refăcută de analyze_pillar2_pillar3.py"
+    ),
+}
 
 # Surse neincluse în repository (redistribuire restrânsă): se verifică prin linkul oficial
 # (texte/README.md). Dacă au fost descărcate local în texte_externe/, citatele lor sunt verificate
@@ -116,13 +123,13 @@ def interval_linii(loc):
     return (min(numere), max(numere)) if numere else None
 
 
-def cauta_segmentele(linii, interval, citat, toleranta):
+def cauta_segmentele(linii, interval, citat):
     """Caută segmentele citatului, despărțite de punctele de omisiune, la liniile indicate.
 
     Întoarce numărul segmentelor căutate și începutul celor negăsite.
     """
-    inceput = max(1, interval[0] - toleranta)
-    sfarsit = min(len(linii), interval[1] + toleranta)
+    inceput = max(1, interval[0] - TOLERANTA)
+    sfarsit = min(len(linii), interval[1] + TOLERANTA)
     fereastra = normalizeaza(" ".join(linii[inceput - 1 : sfarsit]))
     cautate = 0
     negasite = []
@@ -166,7 +173,7 @@ def verifica_citatele(nume, sursa, loc, citate):
         if alta_sursa(citat, sursa):
             continue
         fara_trimitere = re.sub(r"\(`[^`]+`[^)]*\)\s*$", "", citat)
-        cautate, negasite = cauta_segmentele(linii, interval, fara_trimitere, TOLERANTA_EXTRACTII)
+        cautate, negasite = cauta_segmentele(linii, interval, fara_trimitere)
         if cautate > 0:
             verificate += 1
         if negasite:
@@ -211,10 +218,11 @@ def audit_extractii():
 def audit_ipoteze():
     """Caută la liniile indicate citatele fișelor de ipoteză.
 
-    Întoarce numărul ancorelor verificate, al celor verificate pe copii locale ale surselor externe,
-    al celor cu surse nedescărcate și lista erorilor.
+    Întoarce numărul ancorelor cu citat, al celor fără citat, al celor verificate pe copii locale
+    ale surselor externe, al celor cu surse nedescărcate și lista erorilor.
     """
-    verificate = 0
+    cu_citat = 0
+    fara_citat = 0
     pe_copii_locale = 0
     nedescarcate = 0
     erori = []
@@ -233,13 +241,20 @@ def audit_ipoteze():
             if interval is None:
                 erori.append(f"{cale.name}: ancoră fără linii L<n> pentru `{sursa}`")
                 continue
-            verificate += 1
+            cautate_in_total = 0
             for pasaj in re.findall(r"\"([^\"]{15,})\"", citat):
-                _, negasite = cauta_segmentele(linii, interval, pasaj, TOLERANTA_IPOTEZE)
+                cautate, negasite = cauta_segmentele(linii, interval, pasaj)
+                cautate_in_total += cautate
                 if negasite:
                     locul = f"{sursa} L{interval[0]}-L{interval[1]}"
                     erori.append(f"{cale.name} [{locul}]: citat neverificat -> {negasite}")
-    return verificate, pe_copii_locale, nedescarcate, erori
+            if cautate_in_total:
+                cu_citat += 1
+            elif (cale.name[:7], sursa, interval) in ANCORE_FARA_CITAT:
+                fara_citat += 1
+            else:
+                erori.append(f"{cale.name} [{sursa} {loc}]: ancoră fără citat")
+    return cu_citat, fara_citat, pe_copii_locale, nedescarcate, erori
 
 
 # Afișarea
@@ -258,7 +273,7 @@ def procent(parte, total):
 def raport_verificare(cuvinte_incluse):
     """Verifică extracțiile și fișele, arată totalurile și întoarce lista erorilor."""
     citate, extractii_nedescarcate, erori_extractii = audit_extractii()
-    ancore, pe_copii_locale, fise_nedescarcate, erori_fise = audit_ipoteze()
+    cu_citat, fara_citat, pe_copii_locale, fise_nedescarcate, erori_fise = audit_ipoteze()
     descarcate = sum(copie_locala(sursa).exists() for sursa in CUVINTE_EXTERNE)
 
     print("=== AUDIT DETERMINIST CORPUS PUBLIC — ATLASUL DECEMBRIE 1989 ===")
@@ -275,10 +290,11 @@ def raport_verificare(cuvinte_incluse):
         f"| Erori: {len(erori_extractii)}"
     )
     print(
-        f"Ancore verificate verbatim (ipoteze/HIP-*.md): {ancore} ancore "
+        f"Ancore verificate verbatim (ipoteze/HIP-*.md): {cu_citat} ancore cu citat "
         f"| Erori: {len(erori_fise)}"
         f" (din care {pe_copii_locale} pe copii locale ale surselor externe)"
     )
+    print(f"Ancore fără citat, declarate în program: {fara_citat}")
     print(
         "Notă: verificarea confirmă că fiecare segment citat (>=12 caractere normalizate) "
         "există în fereastra liniilor indicate (±5);"

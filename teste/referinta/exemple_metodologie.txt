@@ -22,7 +22,7 @@ EXEMPLELE DE CALCUL DIN CAPITOLUL 4
   Tulcea      0 morți  locul 5
   Locul mediu: 1,50 cu garnizoană, 4,00 fără
   Brăila cu 350 de morți: media grupului 188,00, locurile neschimbate
-  Provincia: Arad 6.5, Timiș 6.5; locul mediu 12,2 și 27,3
+  Provincia: Arad 6,5, Timiș 6,5; locul mediu 12,2 și 27,3
 
 [3] CORELAȚIA
   Galati    cadre 147 (locul 1)  morți  2 (locul 4)  diferența 3, pătratul 9
@@ -50,8 +50,8 @@ EXEMPLELE DE CALCUL DIN CAPITOLUL 4
   Grupul 2 (163,236-210,947): cu garnizoană 3 județe, 52 morți, media 17,33; fără 7 județe, 0 morți, media 0,00
   Grupul 3 (228,372-314,681): cu garnizoană 5 județe, 145 morți, media 29,00; fără 5 județe, 12 morți, media 2,40
   Grupul 4 (371,305-550,360): cu garnizoană 9 județe, 147 morți, media 16,33; fără 1 județe, 2 morți, media 2,00
-  cu garnizoană: 347 / 6,181,364 × 100.000 = 5,61
-  fără: 26 / 4,123,511 × 100.000 = 0,63
+  cu garnizoană: 347 / 6.181.364 × 100.000 = 5,61
+  fără: 26 / 4.123.511 × 100.000 = 0,63
   Corelația parțială: (0,674 - 0,410 × 0,640) / √[(1 - 0,410²) × (1 - 0,640²)] = 0,587
 
 [6] VARIANTELE DE CODIFICARE

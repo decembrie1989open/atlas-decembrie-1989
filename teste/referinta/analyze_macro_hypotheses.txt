@@ -4,33 +4,33 @@
   Județe cu 0 morți post-22 dec.: 16/40 | <=1 mort: 22/40
 
 === 2. TEST MACRO-IPOTEZA 1 (N = 40 PROVINCIE, 20.000 PERMUTĂRI) ===
-  Efectiv DSS (cadre teritoriale: ofițeri, maiștri militari și subofițeri, SRI Vol. 9, p. 4; exclude Trupele de Securitate, USLA, Dir. V) vs. Morți post-22: Pearson r=0.313 (R²=0.098, p_perm=0,0430), Spearman rho=0.411 (p_perm=0,0089)
-  Frontieră URSS (7 jud.): total=3, media=0.43 vs. non-URSS 11.21 (p_mean=0.1069, p_rank=0.0285) | interior 12.90 (30.0x, p_rank=0.0376)
-  Moldova (8 jud.): total=6, media=0.75 vs. rest 11.47 (15.3x, p_mean=0.0953, p_rank=0.0576)
-  Ardere arhive 22 dec. (8 jud.): total=38, media=4.75 vs. fără 10.47 (p_mean=0.4820, p_rank=0.5672)
-  Nod militar major (18 jud.): total=347 (93.0%), media=19.28 vs. non-nod 1.18 (p_mean=0.0001, p_rank=0.0001)
-  Înarmare civili buletin (4 jud.): total=134, media=33.50 vs. rest 6.64 (p_mean=0.0110, p_rank=0.0016)
+  Efectiv DSS (cadre teritoriale: ofițeri, maiștri militari și subofițeri, SRI Vol. 9, p. 4; exclude Trupele de Securitate, USLA, Dir. V) vs. Morți post-22: Pearson r=0,313 (R²=0,098, p_perm=0,0430), Spearman rho=0,411 (p_perm=0,0089)
+  Frontieră URSS (7 jud.): total=3, media=0,43 vs. non-URSS 11,21 (p_mean=0,1069, p_rank=0,0285) | interior 12,90 (30,1x, p_rank=0,0376)
+  Moldova (8 jud.): total=6, media=0,75 vs. rest 11,47 (15,3x, p_mean=0,0953, p_rank=0,0576)
+  Ardere arhive 22 dec. (8 jud.): total=38, media=4,75 vs. fără 10,47 (p_mean=0,4820, p_rank=0,5672)
+  Nod militar major (18 jud.): total=347 (93,0%), media=19,28 vs. non-nod 1,18 (p_mean=<0,0001, p_rank=<0,0001)
+  Înarmare civili buletin (4 jud.): total=134, media=33,50 vs. rest 6,64 (p_mean=0,0110, p_rank=0,0016)
 
 === 3. TEST MACRO-IPOTEZA 3: CELE DOUĂ REVOLUȚII DECUPLATE ===
-  Faza 1 vs. Faza 2 (N=40): Pearson r=0.141 (R²=0.020, p_perm=0,1116), Spearman rho=0.443 (p_perm=0,0043)
-  Faza 1 vs. Faza 2 pe scară log(1+x): r=0.404 (p_perm=0,0081)
+  Faza 1 vs. Faza 2 (N=40): Pearson r=0,141 (R²=0,020, p_perm=0,1116), Spearman rho=0,443 (p_perm=0,0043)
+  Faza 1 vs. Faza 2 pe scară log(1+x): r=0,404 (p_perm=0,0081)
   Interpretare: ordinea (rangurile) județelor e moderat corelată între faze; ceea ce se decuplează este magnitudinea (ex. Timiș 75->19, Cluj 26->12).
-  Județe cu 0 morți în F1 (34 jud.): 225/373 (60.3%) din morții F2
+  Județe cu 0 morți în F1 (34 jud.): 225/373 (60,3%) din morții F2
     dintre care cu garnizoană majoră 13 jud.: 210; fără 21 jud.: 15
 
 === 3b. ANALIZĂ STRATIFICATĂ ÎN INTERIORUL NODURILOR MILITARE (controlul confuziei cu nod_militar_major) ===
-  Distribuire de arme către civili în noduri (4 vs 14): media 33.50 vs 15.21, p_mean=0,1244, p_rank=0,0833
+  Distribuire de arme către civili în noduri (4 vs 14): media 33,50 vs 15,21, p_mean=0,1244, p_rank=0,0833
   Frontieră URSS în noduri (1 vs 17): p_rank=0,3927 (N=1 -> neinformativ)
   Frontieră URSS: 6/7 județe fără nod militar major -> efect confundat
-  Efectiv DSS vs. morți în noduri (N=18): Pearson r=-0.005, Spearman rho=-0.068
-  F1 vs. F2 în noduri (N=18): Spearman rho=0.194, p_perm=0,4428
+  Efectiv DSS vs. morți în noduri (N=18): Pearson r=-0,005, Spearman rho=-0,068
+  F1 vs. F2 în noduri (N=18): Spearman rho=0,194, p_perm=0,4428
   Sensibilitate: Sibiu recodificat distribuire=1 (armare parțială documentată), N=40: p_rank=<0,0001
   Sensibilitate: aceeași recodificare, numai între garnizoanele majore (N=18): p_rank=0,0101
-  Numai județele cu secțiuni dedicate în Raportul Senatului (N=14; minimum 4 morți): 4 vs 10, media 33.50 vs 21.90, p_rank=0,2533; celelalte 26: maximum 6 morți
-  Sensibilitate: Timiș cu distribuire=1: N=40 30.60 vs 6.29, p_rank=0,0005 | în noduri 30.60 vs 14.92, p_rank=0,0567
-  Sensibilitate: Timiș și Sibiu cu distribuire=1: N=40 39.83 vs 3.94, p_rank=<0,0001 | în noduri 39.83 vs 9.00, p_rank=0,0060
-  Efectiv DSS vs. morți în afara nodurilor (N=22): Spearman rho=0.041 (p_perm=0,8501)
-  Fiecare garnizoană recodificată, pe rând, drept 0: pondere 70.0–93.0%, p_rank maxim=0,0002
+  Numai județele cu secțiuni dedicate în Raportul Senatului (N=14; minimum 4 morți): 4 vs 10, media 33,50 vs 21,90, p_rank=0,2533; celelalte 26: maximum 6 morți
+  Sensibilitate: Timiș cu distribuire=1: N=40 30,60 vs 6,29, p_rank=0,0005 | în noduri 30,60 vs 14,92, p_rank=0,0567
+  Sensibilitate: Timiș și Sibiu cu distribuire=1: N=40 39,83 vs 3,94, p_rank=<0,0001 | în noduri 39,83 vs 9,00, p_rank=0,0060
+  Efectiv DSS vs. morți în afara nodurilor (N=22): Spearman rho=0,041 (p_perm=0,8501)
+  Fiecare garnizoană recodificată, pe rând, drept 0: pondere 70,0–93,0%, p_rank maxim=0,0002
 
 === 3c. TESTE PRIMARE CU CORECȚIE HOLM–BONFERRONI (o singură statistică pe ipoteză, testul pe ranguri) ===
   Noduri militare (p_rank)                      p= <0,0001 | p_Holm=  0,0007 | robust
@@ -42,37 +42,37 @@
   F1 vs. F2 (Spearman, p_perm)                  p=  0,0043 | p_Holm=  0,0217 | explorator
 
 === 4. DISPROPORȚIA REGIONALĂ PER 100 CADRE DSS ===
-  Moldova         ( 8 jud.): DSS= 934, post-22=  6, morți/100_DSS= 0.64
-  Banat-Cris      ( 5 jud.): DSS= 793, post-22= 55, morți/100_DSS= 6.94
-  Muntenia-OD     (16 jud.): DSS=1747, post-22=122, morți/100_DSS= 6.98
-  Transilvania    (11 jud.): DSS=1394, post-22=190, morți/100_DSS=13.63
+  Moldova         ( 8 jud.): DSS= 934, post-22=  6, morți/100_DSS= 0,64
+  Banat-Cris      ( 5 jud.): DSS= 793, post-22= 55, morți/100_DSS= 6,94
+  Muntenia-OD     (16 jud.): DSS=1747, post-22=122, morți/100_DSS= 6,98
+  Transilvania    (11 jud.): DSS=1394, post-22=190, morți/100_DSS=13,63
 
 === 5. TESTE DE ROBUSTEȚE ȘI SENSIBILITATE (5 SPECIFICAȚII ALTERNATIVE) ===
   [Sens. 1: Galați recodificat nod_militar=1]
-    Noduri (19 jud.): 349/373 (93.6%), p_mean=0.0000, p_rank=0.0000 | URSS p_rank=0.0285 | Buletin p_rank=0.0016 | r_DSS=0.313 | r_F1F2=0.141
+    Noduri (19 jud.): 349/373 (93,6%), p_mean=<0,0001, p_rank=<0,0001 | URSS p_rank=0,0285 | Buletin p_rank=0,0016 | r_DSS=0,313 | r_F1F2=0,141
   [Sens. 2: Galați+Alba+Tulcea+Suceava nod=1]
-    Noduri (22 jud.): 360/373 (96.5%), p_mean=0.0004, p_rank=0.0001 | URSS p_rank=0.0285 | Buletin p_rank=0.0016 | r_DSS=0.313 | r_F1F2=0.141
+    Noduri (22 jud.): 360/373 (96,5%), p_mean=0,0004, p_rank=<0,0001 | URSS p_rank=0,0285 | Buletin p_rank=0,0016 | r_DSS=0,313 | r_F1F2=0,141
   [Sens. 3: Exclus outlier Sibiu (N=39)]
-    Noduri (17 jud.): 261/287 (90.9%), p_mean=0.0000, p_rank=0.0001 | URSS p_rank=0.0358 | Buletin p_rank=0.0008 | r_DSS=0.372 | r_F1F2=0.156
+    Noduri (17 jud.): 261/287 (90,9%), p_mean=<0,0001, p_rank=<0,0001 | URSS p_rank=0,0358 | Buletin p_rank=0,0008 | r_DSS=0,372 | r_F1F2=0,156
   [Sens. 4: Excluși Sibiu și Brașov (N=38)]
-    Noduri (16 jud.): 193/219 (88.1%), p_mean=0.0000, p_rank=0.0000 | URSS p_rank=0.0427 | Buletin p_rank=0.0049 | r_DSS=0.322 | r_F1F2=0.278
+    Noduri (16 jud.): 193/219 (88,1%), p_mean=<0,0001, p_rank=<0,0001 | URSS p_rank=0,0427 | Buletin p_rank=0,0049 | r_DSS=0,322 | r_F1F2=0,278
   [Sens. 5: Harghita=2, Covasna=0]
-    Noduri (18 jud.): 347/373 (93.0%), p_mean=0.0001, p_rank=0.0001 | URSS p_rank=0.0351 | Buletin p_rank=0.0016 | r_DSS=0.314 | r_F1F2=0.141
+    Noduri (18 jud.): 347/373 (93,0%), p_mean=<0,0001, p_rank=<0,0001 | URSS p_rank=0,0351 | Buletin p_rank=0,0016 | r_DSS=0,314 | r_F1F2=0,141
 
 === 6. CONTROL N = 41: CAPITALA (BUCUREȘTI + ILFOV) CA O SINGURĂ UNITATE ===
-  [DSS Capitală = 6.536 (teritorial + central)] DSS vs. morți: Pearson r=0.974 (R²=0.949), Spearman rho=0.454
-  [DSS Capitală = 570 (doar teritorial)] DSS vs. morți: Pearson r=0.818 (R²=0.669), Spearman rho=0.454
-  F1 vs. F2: Pearson r=0.512 (R²=0.262), Spearman rho=0.500
-  Noduri militare: 827/853 (97.0%), p_rank=<0,0001
+  [DSS Capitală = 6.536 (teritorial + central)] DSS vs. morți: Pearson r=0,974 (R²=0,949), Spearman rho=0,454
+  [DSS Capitală = 570 (doar teritorial)] DSS vs. morți: Pearson r=0,818 (R²=0,669), Spearman rho=0,454
+  F1 vs. F2: Pearson r=0,512 (R²=0,262), Spearman rho=0,500
+  Noduri militare: 827/853 (97,0%), p_rank=<0,0001
   Distribuire arme civili: p_rank=0,0004 | Frontieră URSS: p_rank=0,0237
   Interpretare: Pearson pe N=41 e dominat de un singur punct (pârghie); testele pe ranguri sunt stabile.
 
 === 7. CONTROL PRIN POPULAȚIA URBANĂ (RECENSĂMÂNTUL DIN 7 IANUARIE 1992; TEST SUPLIMENTAR, ÎN AFARA FAMILIEI HOLM) ===
-  [Provincie, N=40] garnizoană–morți rho=0.674; populație–morți rho=0.410; parțială rho=0.587, p=0,0002
-      morți la 100.000 de locuitori din mediul urban: cu garnizoană majoră 5.61, fără 0.63; garnizoane pe cvartile de populație: [1, 3, 5, 9]
-  [Fără Sibiu, N=39] garnizoană–morți rho=0.661; populație–morți rho=0.402; parțială rho=0.573, p=0,0004
-      morți la 100.000 de locuitori din mediul urban: cu garnizoană majoră 4.44, fără 0.63; garnizoane pe cvartile de populație: [1, 3, 5, 8]
-  [Fără Sibiu și Brașov, N=38] garnizoană–morți rho=0.646; populație–morți rho=0.355; parțială rho=0.580, p=0,0003
-      morți la 100.000 de locuitori din mediul urban: cu garnizoană majoră 3.58, fără 0.63; garnizoane pe cvartile de populație: [1, 2, 5, 8]
-  [Fără Sibiu, Brașov și Timiș, N=37] garnizoană–morți rho=0.628; populație–morți rho=0.318; parțială rho=0.576, p=0,0009
-      morți la 100.000 de locuitori din mediul urban: cu garnizoană majoră 3.51, fără 0.63; garnizoane pe cvartile de populație: [1, 2, 5, 7]
+  [Provincie, N=40] garnizoană–morți rho=0,674; populație–morți rho=0,410; parțială rho=0,587, p=0,0002
+      morți la 100.000 de locuitori din mediul urban: cu garnizoană majoră 5,61, fără 0,63; garnizoane pe cvartile de populație: [1, 3, 5, 9]
+  [Fără Sibiu, N=39] garnizoană–morți rho=0,661; populație–morți rho=0,402; parțială rho=0,573, p=0,0004
+      morți la 100.000 de locuitori din mediul urban: cu garnizoană majoră 4,44, fără 0,63; garnizoane pe cvartile de populație: [1, 3, 5, 8]
+  [Fără Sibiu și Brașov, N=38] garnizoană–morți rho=0,646; populație–morți rho=0,355; parțială rho=0,580, p=0,0003
+      morți la 100.000 de locuitori din mediul urban: cu garnizoană majoră 3,58, fără 0,63; garnizoane pe cvartile de populație: [1, 2, 5, 8]
+  [Fără Sibiu, Brașov și Timiș, N=37] garnizoană–morți rho=0,628; populație–morți rho=0,318; parțială rho=0,576, p=0,0009
+      morți la 100.000 de locuitori din mediul urban: cu garnizoană majoră 3,51, fără 0,63; garnizoane pe cvartile de populație: [1, 2, 5, 7]

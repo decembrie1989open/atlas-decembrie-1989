@@ -28,6 +28,7 @@ Rulare (scrie în figuri/):
     python3 scripturi/generate_macro_figures.py
 """
 
+import csv
 import json
 import math
 import pathlib
@@ -37,6 +38,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GEO_PATH = ROOT / "date" / "rou_adm1.geojson"
+DATE_JUDETE = ROOT / "date" / "dataset_42_judete_1989.csv"
 OUT_DIR = ROOT / "figuri"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -270,7 +272,7 @@ def paragraf(desen, x, y, text, font, latime, interlinie):
 
 
 # ==============================================================================
-# Datele județelor (aceleași cu cele din scripturi/analyze_macro_hypotheses.py)
+# Datele județelor (date/dataset_42_judete_1989.csv)
 # ==============================================================================
 
 # Cheia este numele județului din rou_adm1.geojson.
@@ -282,50 +284,27 @@ Judet = namedtuple(
     "sigla cadre morti_faza_1 morti_faza_2 regiune frontiera arhive garnizoana buletin",
 )
 
-COUNTY_DATA = {
-    "ALBA": Judet("AB", 97, 2, 11, "Transilvania", "INT", 0, 0, 0),
-    "ARAD": Judet("AR", 133, 0, 19, "Banat-Cris", "HU", 1, 1, 1),
-    "ARGES": Judet("AG", 147, 0, 1, "Muntenia-OD", "INT", 1, 0, 0),
-    "BACAU": Judet("BC", 159, 0, 0, "Moldova", "INT", 0, 1, 0),
-    "BIHOR": Judet("BH", 173, 0, 1, "Banat-Cris", "HU", 0, 1, 0),
-    "BISTRITA-NASAUD": Judet("BN", 73, 0, 0, "Transilvania", "INT", 0, 0, 0),
-    "BOTOSANI": Judet("BT", 79, 0, 0, "Moldova", "URSS", 0, 0, 0),
-    "BRAILA": Judet("BR", 95, 0, 35, "Muntenia-OD", "INT", 0, 1, 1),
-    "BRASOV": Judet("BV", 194, 0, 68, "Transilvania", "INT", 0, 1, 1),
-    "BUCURESTI": Judet("B", 570, 48, 409, "Capitala", "INT", 0, 1, 1),
-    "BUZAU": Judet("BZ", 86, 0, 26, "Muntenia-OD", "INT", 0, 1, 0),
-    "CALARASI": Judet("CL", 72, 0, 0, "Muntenia-OD", "BG", 0, 0, 0),
-    "CARAS-SEVERIN": Judet("CS", 130, 1, 16, "Banat-Cris", "YU", 0, 1, 0),
-    "CLUJ": Judet("CJ", 236, 26, 12, "Transilvania", "INT", 0, 1, 1),
-    "CONSTANTA": Judet("CT", 272, 0, 18, "Muntenia-OD", "BG", 0, 1, 0),
-    "COVASNA": Judet("CV", 72, 0, 1, "Transilvania", "INT", 0, 0, 0),
-    "DAMBOVITA": Judet("DB", 88, 0, 10, "Muntenia-OD", "INT", 0, 1, 0),
-    "DOLJ": Judet("DJ", 168, 0, 22, "Muntenia-OD", "BG", 0, 1, 0),
-    "GALATI": Judet("GL", 147, 0, 2, "Moldova", "URSS", 0, 0, 0),
-    "GIURGIU": Judet("GR", 59, 0, 3, "Muntenia-OD", "BG", 1, 0, 0),
-    "GORJ": Judet("GJ", 83, 0, 0, "Muntenia-OD", "INT", 0, 0, 0),
-    "HARGHITA": Judet("HR", 85, 0, 1, "Transilvania", "INT", 1, 0, 0),
-    "HUNEDOARA": Judet("HD", 165, 0, 7, "Transilvania", "INT", 1, 1, 0),
-    "IALOMITA": Judet("IL", 64, 0, 6, "Muntenia-OD", "INT", 1, 0, 0),
-    "IASI": Judet("IS", 162, 0, 1, "Moldova", "URSS", 0, 1, 0),
-    "ILFOV": Judet("IF", 0, 0, 71, "Capitala", "INT", 0, 1, 1),
-    "MARAMURES": Judet("MM", 120, 0, 0, "Transilvania", "URSS", 0, 0, 0),
-    "MEHEDINTI": Judet("MH", 97, 0, 1, "Muntenia-OD", "YU", 1, 0, 0),
-    "MURES": Judet("MS", 146, 6, 4, "Transilvania", "INT", 0, 1, 0),
-    "NEAMT": Judet("NT", 93, 0, 0, "Moldova", "INT", 0, 0, 0),
-    "OLT": Judet("OT", 79, 0, 0, "Muntenia-OD", "BG", 0, 0, 0),
-    "PRAHOVA": Judet("PH", 190, 0, 0, "Muntenia-OD", "INT", 0, 1, 0),
-    "SALAJ": Judet("SJ", 63, 0, 0, "Transilvania", "INT", 1, 0, 0),
-    "SATU MARE": Judet("SM", 107, 0, 0, "Banat-Cris", "HU", 0, 0, 0),
-    "SIBIU": Judet("SB", 143, 6, 86, "Transilvania", "INT", 0, 1, 0),
-    "SUCEAVA": Judet("SV", 145, 0, 0, "Moldova", "URSS", 0, 0, 0),
-    "TELEORMAN": Judet("TR", 85, 0, 0, "Muntenia-OD", "BG", 0, 0, 0),
-    "TIMIS": Judet("TM", 250, 75, 19, "Banat-Cris", "YU", 0, 1, 0),
-    "TULCEA": Judet("TL", 78, 0, 0, "Muntenia-OD", "URSS", 0, 0, 0),
-    "VALCEA": Judet("VL", 84, 0, 0, "Muntenia-OD", "INT", 0, 0, 0),
-    "VASLUI": Judet("VS", 80, 0, 0, "Moldova", "URSS", 0, 0, 0),
-    "VRANCEA": Judet("VN", 69, 0, 3, "Moldova", "INT", 0, 1, 0),
-}
+
+def citeste_judetele():
+    """Numele județului, cu majuscule → datele lui din tabelul studiului."""
+    judete = {}
+    with open(DATE_JUDETE, encoding="utf-8", newline="") as fisier:
+        for rand in csv.DictReader(fisier):
+            judete[rand["judet"].upper()] = Judet(
+                sigla=rand["iso_code"].removeprefix("RO-"),
+                cadre=int(rand["efective_dss_22dec"]),
+                morti_faza_1=int(rand["morti_pre22_dec"]),
+                morti_faza_2=int(rand["morti_post22_dec"]),
+                regiune=rand["regiune"],
+                frontiera=rand["frontiera_1989"],
+                arhive=int(rand["ardere_arhive_ordin_22dec"]),
+                garnizoana=int(rand["nod_militar_major"]),
+                buletin=int(rand["inarmare_civili_buletin"]),
+            )
+    return judete
+
+
+COUNTY_DATA = citeste_judetele()
 
 CAPITALA = ("BUCURESTI", "ILFOV")  # neincluse în testele pe provincie
 
