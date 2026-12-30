@@ -35,11 +35,15 @@ IMAGINI = {".png", ".jpg", ".jpeg", ".webp", ".ico"}
 
 
 def lista():
-    """Numele protejate; None dacă lista locală lipsește."""
+    """Numele protejate; None dacă lista locală lipsește.
+
+    Un rând fără litere nu este un nume. O listă fără niciun nume este goală, iar apelanții o
+    resping: căutarea nu ar găsi nimic, deci ar părea reușită.
+    """
     cale = RADACINA.parent / "handoff-v3.3/nume-protejate.txt"
     if not cale.exists():
         return None
-    return [rand for rand in cale.read_text(encoding="utf8").split("\n") if rand.strip()]
+    return [rand for rand in cale.read_text(encoding="utf8").split("\n") if cuvinte(rand)]
 
 
 def cuvinte(text):
@@ -49,15 +53,24 @@ def cuvinte(text):
     return re.sub(r"[\W\d_]+", " ", fara_diacritice).split()
 
 
+def ordinile(sir):
+    """Felurile în care poate fi scris un nume: cel din listă și cele cu numele înaintea prenumelui.
+
+    Lista nu arată câte dintre cuvinte sunt prenume, deci se încearcă fiecare despărțire: „A B C”
+    este căutat și ca „B C A”, „C A B”; la ele se adaugă ordinea inversă, „C B A”.
+    """
+    return {sir[i:] + sir[:i] for i in range(len(sir))} | {sir[::-1]}
+
+
 class Cautare:
     """Caută într-un text toate numele din listă și întoarce rândurile celor găsite."""
 
     def __init__(self, nume):
-        # primul cuvânt al numelui → (toate cuvintele lui, rândul din lista ordonată)
+        # primul cuvânt → (toate cuvintele numelui, în una dintre ordini, rândul din lista ordonată)
         self.dupa_primul_cuvant = {}
         for rand, persoana in enumerate(sorted(nume), 1):
-            sir = tuple(cuvinte(persoana))
-            self.dupa_primul_cuvant.setdefault(sir[0], []).append((sir, rand))
+            for sir in ordinile(tuple(cuvinte(persoana))):
+                self.dupa_primul_cuvant.setdefault(sir[0], []).append((sir, rand))
 
     def __call__(self, text):
         # și textul brut (atribute, comentarii), și cel fără marcaje (nume despărțite de etichete)
@@ -404,6 +417,8 @@ def main(argumente):
             "Lipsește lista locală a numelor protejate (handoff-v3.3/nume-protejate.txt); "
             "verificarea nu se poate face."
         )
+    if not nume:
+        sys.exit("Lista locală a numelor protejate este goală; verificarea nu se poate face.")
     cautare = Cautare(nume)
     if argumente[:1] == ["--commituri"]:
         erori = commituri(cautare, argumente[1:])

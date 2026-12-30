@@ -49,6 +49,7 @@ CUVINTE_DE_LEGATURA = set(
 )
 MINIM_CUVINTE = 6  # frazele mai scurte nu se compară
 CUVANT_FRECVENT = 400  # un cuvânt prezent în atâtea fraze nu ajută la găsirea perechii
+TEXT_ADMIS = 20  # o valoare admisă mai lungă de atât este începutul unei fraze, nu o cifră
 MINIM_COMUNE = 0.4  # partea din cuvintele frazei care trebuie regăsită în pereche
 ACEEASI_AFIRMATIE = 0.6  # asemănarea de la care două fraze spun același lucru
 ACEEASI_FRAZA = 0.35  # asemănarea de la care o frază a site-ului urmează lucrarea
@@ -186,17 +187,21 @@ def eroare_sursa(rand):
 
 
 def admise():
-    """Diferențele voite, din teste/diferente_admise.csv: suprafața → valorile admise.
+    """Diferențele voite, din teste/diferente_admise.csv.
 
-    Fiecare are un motiv și, unde se poate, calculul sau rândurile din sursă, verificate la
-    fiecare rulare.
+    Întoarce valorile admise ale fiecărei suprafețe, perechile (suprafața, valoarea) care au o
+    dovadă și erorile. Dovada este calculul sau locul din sursă; ea este verificată la fiecare
+    rulare.
     """
     valori = defaultdict(set)
+    dovedite = set()
     erori = []
     with open(R / "teste/diferente_admise.csv", encoding="utf8") as fisier:
         randuri = list(csv.DictReader(fisier))
     for rand in randuri:
         valori[rand["suprafata"]].add(rand["valoare"])
+        if rand["calcul"] or rand["sursa"]:
+            dovedite.add((rand["suprafata"], rand["valoare"]))
         if rand["calcul"]:
             if not re.fullmatch(r"[\d\s.+*/()-]+", rand["calcul"]):
                 erori.append(f"calcul nepermis: {rand['calcul']}")
@@ -204,7 +209,50 @@ def admise():
             erori += eroare_calcul(rand)
         if rand["sursa"]:
             erori += eroare_sursa(rand)
-    return valori, erori
+    return valori, dovedite, erori
+
+
+def fara_cele_admise(diferente, valori_admise, dovedite):
+    """Mesajele diferențelor neadmise și cifrele admise fără efect.
+
+    O diferență este (suprafața, valorile, mesajul). Un rând din tabel fără nicio diferență a rămas
+    de la un text schimbat și ar admite pe viitor o greșeală. Un rând cu dovadă se păstrează și fără
+    diferență, pentru că leagă cifra din text de calculul sau de sursa ei.
+    """
+    folosite = set()
+    erori = []
+    for suprafata, valori, mesaj in diferente:
+        if set(valori) <= valori_admise[suprafata]:
+            folosite.update((suprafata, valoare) for valoare in valori)
+        else:
+            erori.append(mesaj)
+    cifrele = {
+        pereche for pereche in perechi_admise(valori_admise) if len(pereche[1]) <= TEXT_ADMIS
+    }
+    return erori + admise_fara_efect(cifrele - folosite - dovedite)
+
+
+def perechi_admise(valori_admise):
+    return {
+        (suprafata, valoare) for suprafata, valori in valori_admise.items() for valoare in valori
+    }
+
+
+def admise_fara_efect(perechi):
+    return [
+        f"diferente_admise.csv: {suprafata}, „{valoare}” nu mai acoperă nicio diferență; "
+        "rândul se elimină"
+        for suprafata, valoare in sorted(perechi)
+    ]
+
+
+def dovezi_fara_obiect(dovedite, suprafete):
+    """Rândurile cu dovadă a căror cifră nu se mai află în textul suprafeței."""
+    return [
+        f"diferente_admise.csv: {suprafata} nu mai cuprinde {valoare}; rândul se elimină"
+        for suprafata, valoare in sorted(dovedite)
+        if valoare not in numere(suprafete.get(suprafata, ""))
+    ]
 
 
 def citeaza_valoarea_veche(suprafata, rand):
@@ -239,29 +287,30 @@ def randul(text, inceput, sfarsit):
     return text[text.rfind("\n", 0, inceput) + 1 : urmatorul if urmatorul >= 0 else len(text)]
 
 
-def cifre(lucrarea, celelalte, rezultate, valori_admise):
-    """Fiecare cifră a unei suprafețe se află în lucrare, în date sau în rezultatele programelor."""
+def cifre(lucrarea, celelalte, rezultate):
+    """Cifrele unei suprafețe care nu se află în lucrare, în date sau în rezultatele programelor.
+
+    Întoarce numărul cifrelor comparate și diferențele, ca la fara_cele_admise.
+    """
     cunoscute = numere(lucrarea) | numere_din_date()
     for rezultat in rezultate:
         cunoscute |= numere(rezultat) | numere(rezultat.replace(".", ","))
     comparate = 0
-    erori = []
+    diferente = []
     for suprafata, text in celelalte.items():
         if suprafata in NEVERIFICATE:
             continue
         for gasit in NUMAR.finditer(fara_citate(text)):
             comparate += 1
             numar, inceput, sfarsit = gasit[0], gasit.start(), gasit.end()
-            if numar in cunoscute or numar in valori_admise[suprafata]:
+            if numar in cunoscute:
                 continue
             if citeaza_valoarea_veche(suprafata, randul(text, inceput, sfarsit)):
                 continue
             context = text[max(0, inceput - 60) : sfarsit + 30].replace("\n", " ")
-            erori.append(
-                f"{suprafata}: {numar} nu se află în lucrare, în date sau în rezultate: "
-                f"„…{context}…”"
-            )
-    return comparate, erori
+            mesaj = f"{suprafata}: {numar} nu se află în lucrare, în date sau în rezultate: "
+            diferente.append((suprafata, [numar], f"{mesaj}„…{context}…”"))
+    return comparate, diferente
 
 
 # Frazele care spun același lucru
@@ -352,12 +401,18 @@ def text_vechi(lucrarea, celelalte, valori_admise, erata=""):
     """Frazele site-ului care urmează lucrarea trebuie să fie identice cu ale ei.
 
     Zonele marcate sunt verificate și de genereaza_site.py. O frază admisă este recunoscută după
-    începutul ei, de cel puțin 21 de caractere.
+    începutul ei, mai lung de TEXT_ADMIS caractere; un început fără efect este semnalat.
     """
     adaugate_de_site = re.compile(r"^Anexa (?=[A-E]\.\d)|\s*\(Fig\. [^)]+\)")
     textul_actual = numai_cuvinte((lucrarea + " " + erata).replace("\n", " "))
     frazele_lucrarii = list(fraze(lucrarea))
     index = index_de_cuvinte(frazele_lucrarii)
+    nefolosite = {
+        pereche for pereche in perechi_admise(valori_admise) if len(pereche[1]) > TEXT_ADMIS
+    }
+    inceputuri = {
+        suprafata: tuple(v for s, v in nefolosite if s == suprafata) for suprafata in celelalte
+    }
     comparate = 0
     erori = []
     for suprafata, text in celelalte.items():
@@ -369,13 +424,14 @@ def text_vechi(lucrarea, celelalte, valori_admise, erata=""):
             comparate += 1
             if numai_cuvinte(adaugate_de_site.sub("", fraza)) in textul_actual:
                 continue
-            inceputuri = [valoare for valoare in valori_admise[suprafata] if len(valoare) > 20]
-            if fraza.startswith(tuple(inceputuri)):
-                continue
             asemanare, _ = fraza_cea_mai_apropiata(cuvinte, frazele_lucrarii, index)
-            if asemanare >= ACEEASI_FRAZA:
+            if asemanare < ACEEASI_FRAZA:
+                continue
+            admise_aici = [v for v in inceputuri[suprafata] if fraza.startswith(v)]
+            nefolosite -= {(suprafata, valoare) for valoare in admise_aici}
+            if not admise_aici:
                 erori.append(f"{suprafata}: „{fraza[:150]}”")
-    return comparate, erori
+    return comparate, erori + admise_fara_efect(nefolosite)
 
 
 # Datele județelor
@@ -384,7 +440,8 @@ def text_vechi(lucrarea, celelalte, valori_admise, erata=""):
 COLOANE = [
     (re.compile(r"^cadre (?:de securitate|dss)\b(?!.*(?:/|loc))", re.I), "efective_dss_22dec"),
     (re.compile(r"^morți după 22 dec(?:\.|embrie)?$", re.I), "morti_post22_dec"),
-    (re.compile(r"^răniți după 22 dec(?:\.|embrie)?$", re.I), "raniti_post22_dec"),
+    (re.compile(r"^morți faza 1\b", re.I), "morti_pre22_dec"),
+    (re.compile(r"^morți faza 2\b", re.I), "morti_post22_dec"),
 ]
 # Câmpul hărții din metodologie.html → câmpul din setul de date.
 CAMPURI_HARTA = {
@@ -412,13 +469,16 @@ def date_judete():
 
 
 def judete(suprafata, text):
-    """Valorile județelor, oriunde sunt tipărite sub un antet cunoscut, față de setul de date."""
+    """Valorile județelor, oriunde sunt tipărite sub un antet cunoscut, față de setul de date.
+
+    Întoarce numărul valorilor comparate pentru fiecare tipar din COLOANE și erorile.
+    """
     date = date_judete()
-    comparate = 0
+    comparate = Counter()
     erori = []
     for antet, *randuri in tabele(text):
         coloane = [
-            (i, camp)
+            (i, camp, tipar.pattern)
             for i, titlu in enumerate(antet)
             for tipar, camp in COLOANE
             if tipar.search(titlu)
@@ -427,10 +487,10 @@ def judete(suprafata, text):
             judet = date.get(nume_simplu(rand[0]))
             if not judet or len(rand) != len(antet):
                 continue
-            for i, camp in coloane:
+            for i, camp, tipar in coloane:
                 if not re.match(r"[\d.]+$", rand[i]):
                     continue
-                comparate += 1
+                comparate[tipar] += 1
                 if rand[i].replace(".", "") != judet[camp]:
                     erori.append(
                         f"{suprafata}: {rand[0]}, „{antet[i]}”: {rand[i]}, nu {judet[camp]}"
@@ -465,60 +525,73 @@ def harta():
 
 # Capitolele ipotezelor
 
+# „Ipoteza IV”, „Ipotezele II și III”
+IPOTEZE_NUMITE = r"\bIpotez(?:a|ei|ele|elor) ([IVX]+(?:(?:, | și )[IVX]+)*)\b"
+
 
 def capitole_din_titluri():
-    """Fișa → capitolul ei și ipoteza → capitolul ei, după titlurile lucrării."""
+    """Fișa → capitolul ei și ipoteza → capitolele ei, după titlurile lucrării, ca liste.
+
+    Ipotezele II și III au câte două: capitolul propriu și studiul de caz despre București, al cărui
+    titlu le numește.
+    """
     ale_fiselor, ale_ipotezelor = {}, {}
     for capitol, titlu in re.findall(r"(?m)^## (\d+)\. (.+)", citeste(CALE_LUCRARE)):
         for fisa in re.findall(r"HIP-\d+", titlu):
-            ale_fiselor[fisa] = capitol
-        for ipoteza in re.findall(r"^Ipoteza ([IVX]+)\.", titlu):
-            ale_ipotezelor[ipoteza] = capitol
+            ale_fiselor[fisa] = [capitol]
+        for enumerare in re.findall(IPOTEZE_NUMITE, titlu):
+            for ipoteza in re.findall(r"[IVX]+", enumerare):
+                ale_ipotezelor.setdefault(ipoteza, []).append(capitol)
     return ale_fiselor, ale_ipotezelor
 
 
 def trimiteri_din_rand(suprafata, rand, ale_fiselor, ale_ipotezelor):
-    """Trimiterile la capitole dintr-un rând: (enunțul, capitolul indicat, capitolul corect).
+    """Trimiterile la capitole dintr-un rând: (enunțul, capitolele indicate, capitolele corecte)."""
+    # în fișe: „Locul în lucrare: capitolul 11”, „Locul în lucrare (v4.6): Ipoteza I. […]; capitolul
+    # 8” sau „incadrare: "capitolul 16, […]”; primul capitol numit este al fișei
+    locul = re.match(
+        r"\W*(?:Locul în lucrare(?: \([^)]*\))?|incadrare):.*?\bcapitolul (\d+)", rand, re.I
+    )
+    if locul and suprafata.startswith(FISA):
+        fisa = suprafata.removeprefix(FISA)
+        yield f"{fisa}, capitolul {locul[1]}", [locul[1]], ale_fiselor.get(fisa, [])
 
-    Capitolul corect este None când trimiterea nu poate fi verificată.
-    """
-    # „Locul în lucrare: capitolul 11”, în fișe
-    for _, capitol in re.findall(r"Locul în lucrare: ()[^.\n]*?[Cc]apitolul (\d+)", rand):
-        corect = None
-        if suprafata.startswith(FISA):
-            corect = ale_fiselor.get(suprafata.removeprefix(FISA))
-        yield f"capitolul {capitol}", capitol, corect
-
-    # tabelul ipotezelor: numărul ipotezei în prima celulă, capitolul în alta
+    # tabelul ipotezelor: numărul ipotezei în prima celulă, capitolul sau capitolele în alta
     celule = [celula.strip() for celula in rand.strip().strip("|").split("|")]
     if len(celule) > 3 and re.fullmatch(r"[IVX]+(?:\.[ab])?", celule[0]):
-        capitole = [celula for celula in celule[1:] if re.fullmatch(r"\d{1,2}", celula)]
+        capitole = [c for c in celule[1:] if re.fullmatch(r"\d{1,2}(?: ?, ?\d{1,2})*", c)]
         if capitole:
-            corect = ale_ipotezelor[celule[0].split(".")[0]]
             enunt = f"Ipoteza {celule[0]} este trimisă la capitolul {capitole[0]}"
-            yield enunt, capitole[0], corect
+            corecte = ale_ipotezelor.get(celule[0].split(".")[0], [])
+            yield enunt, re.findall(r"\d+", capitole[0]), corecte
 
-    # „Ipoteza IV (capitolul 12)”, în text
-    for ipoteza, capitol in re.findall(
-        r"\bIpotez(?:a|ei) ([IVX]+)\b[^.;|]{0,40}?\([Cc]apitolul (\d+)", rand
+    # „Ipotezele II și III (capitolul 11)”, în fișe și în README: capitolul indicat este unul dintre
+    # cele ale fiecărei ipoteze. În lucrare și pe paginile care o reproduc, paranteza poate trimite
+    # și la alt capitol, de exemplu la descrierea sursei.
+    if suprafata == "lucrarea" or suprafata.endswith(".html"):
+        return
+    for enumerare, capitol in re.findall(
+        IPOTEZE_NUMITE + r"[^.;|]{0,40}?\([Cc]apitolul (\d+)", rand
     ):
-        corect = ale_ipotezelor[ipoteza]
-        if suprafata == "index.html":
-            corect = None
-        yield f"Ipoteza {ipoteza}, capitolul {capitol}", capitol, corect
+        for ipoteza in re.findall(r"[IVX]+", enumerare):
+            ale_ei = ale_ipotezelor.get(ipoteza, [])
+            corecte = [capitol] if capitol in ale_ei else ale_ei
+            yield f"Ipoteza {ipoteza}, capitolul {capitol}", [capitol], corecte
 
 
-def ipoteze_capitole(celelalte):
+def ipoteze_capitole(texte):
     """Capitolul indicat împreună cu o ipoteză sau cu o fișă este cel din titlurile lucrării."""
     capitole = capitole_din_titluri()
     comparate = 0
     erori = []
-    for suprafata, text in celelalte.items():
+    for suprafata, text in texte.items():
         for rand in text.split("\n"):
-            for enunt, capitol, corect in trimiteri_din_rand(suprafata, rand, *capitole):
+            for enunt, indicate, corecte in trimiteri_din_rand(suprafata, rand, *capitole):
                 comparate += 1
-                if corect is not None and capitol != corect:
-                    erori.append(f"{suprafata}: {enunt}; în lucrare, {corect}")
+                if indicate != corecte:
+                    erori.append(
+                        f"{suprafata}: {enunt}; după titluri, {', '.join(corecte) or 'niciunul'}"
+                    )
     return comparate, erori
 
 
@@ -531,11 +604,12 @@ def toate(rezultate):
     Întoarce numărul comparațiilor de fiecare fel și lista erorilor.
     """
     lucrarea, _, celelalte = suprafete()
-    valori_admise, erori = admise()
+    texte = {"lucrarea": lucrarea, **celelalte}
+    valori_admise, dovedite, erori = admise()
+    erori += dovezi_fara_obiect(dovedite, celelalte)
     comparate = {}
 
-    comparate["cifre"], gasite = cifre(lucrarea, celelalte, rezultate, valori_admise)
-    erori += gasite
+    comparate["cifre"], de_admis = cifre(lucrarea, celelalte, rezultate)
 
     comparate["afirmații paralele"] = 0
     for suprafata, text in celelalte.items():
@@ -544,54 +618,58 @@ def toate(rezultate):
         perechi, diferente = paralele(lucrarea, text)
         comparate["afirmații paralele"] += perechi
         for diferite, fraza, originalul in diferente:
-            if set(diferite) <= valori_admise[suprafata]:
-                continue
             if not citeaza_valoarea_veche(suprafata, fraza):
-                erori.append(
-                    f"{suprafata}: {', '.join(diferite)} în „{fraza[:120]}”; "
-                    f"în lucrare: „{originalul[:120]}”"
-                )
+                mesaj = f"{suprafata}: {', '.join(diferite)} în „{fraza[:120]}”; "
+                mesaj += f"în lucrare: „{originalul[:120]}”"
+                de_admis.append((suprafata, diferite, mesaj))
+    erori += fara_cele_admise(de_admis, valori_admise, dovedite)
 
-    comparate["valori pe județe"] = 0
-    for suprafata, text in {"lucrarea": lucrarea, **celelalte}.items():
-        numar, gasite = judete(suprafata, text)
-        comparate["valori pe județe"] += numar
+    pe_coloane = Counter()
+    for suprafata, text in texte.items():
+        numere_comparate, gasite = judete(suprafata, text)
+        pe_coloane += numere_comparate
         erori += gasite
+    comparate["valori pe județe"] = pe_coloane.total()
+    erori += [
+        f"nicio valoare pe județe nu are antetul „{tipar.pattern}”; controlul nu compară nimic"
+        for tipar, _ in COLOANE
+        if not pe_coloane[tipar.pattern]
+    ]
 
     comparate["județe pe hartă"], gasite = harta()
     erori += gasite
-    comparate["trimiteri ipoteză–capitol"], gasite = ipoteze_capitole(celelalte)
+    comparate["trimiteri ipoteză–capitol"], gasite = ipoteze_capitole(texte)
     return comparate, erori + gasite
 
 
 # PDF-ul
 
+# Antetul și subsolul paginilor, care pot întrerupe o frază.
+MARGINILE_PAGINII = re.compile(
+    r"(?m)^\f?(?:DOI: \S+ · CC BY .*|Pagina \d+ / \d+|DECEMBRIE 1989 · OPEN DATA"
+    r"|Working Paper v[\d.]+ · .*)$"
+)
+# Titlul unui capitol și codurile fișelor lui, tipărite separat.
+CODURI_DIN_TITLU = re.compile(r" (?=\(HIP-\d+[^()]*\)$)")
 
-def numai_litere(text):
-    """Literele și cifrele, fără spații și semne: PDF-ul le așază altfel."""
-    return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", text).lower())
 
+def sir_de_cautat(text):
+    """Textul fără spații și fără semnele pe care PDF-ul le poate așeza altfel.
 
-def lungimea_inceputului(fraza, text):
-    """Lungimea celui mai lung început al frazei care se află în text, prin înjumătățire."""
-    gasit, limita = 0, len(fraza)
-    while gasit < limita:
-        mijloc = (gasit + limita + 1) // 2
-        if fraza[:mijloc] in text:
-            gasit = mijloc
-        else:
-            limita = mijloc - 1
-    return gasit
+    Fiecare număr rămâne întreg, între „<” și „>”, cu virgula și cu minusul lui, iar sfârșitul
+    frazei își păstrează semnul: altfel, „0,5” s-ar găsi în „0,54”, iar „oraș”, în „orașe”. Cratima
+    dintre două cifre se elimină, pentru că pdftotext o pierde la capătul rândului.
+    """
+    text = unicodedata.normalize("NFKC", text).lower()
+    text = re.sub(r"(?<=\d)-\s*(?=\d)", "", text)
+    bucati = re.findall(r"−?\d+(?:[.,]\d+)*|[^\W\d_]+|[.!?]", text)
+    return "".join(f"<{bucata}>" if bucata[-1].isdigit() else bucata for bucata in bucati)
 
 
 def pdf(lucrarea, octeti):
-    """Fiecare frază a lucrării se află în PDF.
-
-    Antetele de pagină pot întrerupe o frază o singură dată, deci o frază negăsită întreagă se
-    caută în două părți.
-    """
+    """Fiecare frază a lucrării se află întreagă în PDF, inclusiv cifrele de la marginile ei."""
     extras = subprocess.run(["pdftotext", "-", "-"], input=octeti, capture_output=True, check=True)
-    tiparit = numai_litere(extras.stdout.decode("utf8"))
+    tiparit = sir_de_cautat(MARGINILE_PAGINII.sub("", extras.stdout.decode("utf8")))
     comparate = 0
     erori = []
     for fraza, _, paragraf in fraze(lucrarea):
@@ -599,11 +677,10 @@ def pdf(lucrarea, octeti):
             continue
         if "Notă de versiune" in paragraf[:40]:
             continue  # nota de versiune nu se tipărește
-        cautata = numai_litere(re.sub(r"<[^>]+>", "", fraza))
+        parti = CODURI_DIN_TITLU.split(fraza) if paragraf.startswith("#") else [fraza]
         comparate += 1
-        if cautata in tiparit:
-            continue
-        if cautata[lungimea_inceputului(cautata, tiparit) :] not in tiparit:
+        cautate = [sir_de_cautat(re.sub(r"<[^>]+>", "", parte)) for parte in parti]
+        if not all(cautata in tiparit for cautata in cautate):
             erori.append(f"„{fraza[:140]}”")
     return comparate, erori
 

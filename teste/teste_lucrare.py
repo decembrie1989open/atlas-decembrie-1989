@@ -4,12 +4,24 @@ Compară textul lucrării cu fișele ipotezelor, cu README, cu paginile site-ulu
 Modulul este încărcat de ruleaza.py; nu se rulează separat.
 """
 
+import ast
 import re
 import sys
 from pathlib import Path
 
 import cod
-from comun import ERATA, LUCRAREA, RADACINA, TEXTUL, capitole, citeste, git, test, tinte_ipoteze
+from comun import (
+    CALE_LUCRARE,
+    ERATA,
+    LUCRAREA,
+    RADACINA,
+    TEXTUL,
+    capitole,
+    citeste,
+    git,
+    test,
+    tinte_ipoteze,
+)
 
 IPOTEZE = "I II III IV V VI VII VIII IX X".split()
 PAGINILE_IPOTEZELOR = ("pilon1.html", "pilon2.html", "pilon3.html")
@@ -208,7 +220,12 @@ def precede(commit, urmatorul):
 
 @test("Protocolul și bilanțul preced codurile")
 def protocolul_precede_codurile():
-    """Ordinea se citește din istoricul Git, după commitul în care apare fiecare fișier."""
+    """Ordinea se citește din istoricul Git, după commitul în care apare fiecare fișier.
+
+    Fără istoric (de exemplu, într-o arhivă descărcată), testul este omis: nu are ce compara.
+    """
+    if not git("log", "-1", "--format=%H", "--", CALE_LUCRARE).stdout.strip():
+        return None
     erori = []
     for primul, al_doilea in ORDINEA_FISIERELOR:
         commit = commitul_adaugarii(al_doilea)
@@ -230,21 +247,77 @@ def fisiere_si_figuri(pagina):
     return perechi
 
 
+def definitiile(arbore):
+    """Numele fiecărei funcții și constante a programului → nodul care o definește."""
+    definitii = {}
+    for nod in arbore.body:
+        if isinstance(nod, ast.FunctionDef):
+            definitii[nod.name] = nod
+        elif isinstance(nod, ast.Assign):
+            for tinta in nod.targets:
+                nume = [parte.id for parte in ast.walk(tinta) if isinstance(parte, ast.Name)]
+                definitii.update(dict.fromkeys(nume, nod))
+    return definitii
+
+
+def sirurile_nodului(nod):
+    """Șirurile dintr-o funcție sau dintr-o constantă, fără explicația funcției."""
+    explicatie = None
+    if isinstance(nod, ast.FunctionDef):
+        explicatie = ast.get_docstring(nod, clean=False)
+    constante = [parte.value for parte in ast.walk(nod) if isinstance(parte, ast.Constant)]
+    return {valoare for valoare in constante if isinstance(valoare, str) and valoare != explicatie}
+
+
+def folosite_de(functie, definitii):
+    """Numele tuturor funcțiilor și constantelor de care depinde o funcție, inclusiv ea însăși."""
+    folosite = set()
+    de_vazut = [functie]
+    while de_vazut:
+        nume = de_vazut.pop()
+        if nume in definitii and nume not in folosite:
+            folosite.add(nume)
+            nod = definitii[nume]
+            de_vazut += [parte.id for parte in ast.walk(nod) if isinstance(parte, ast.Name)]
+    return folosite
+
+
+def fisierele_figurilor():
+    """Imaginea → fișierele de date citite de funcția care o desenează, direct sau prin altele.
+
+    Planșele sunt desenate de programele generate_*.py. Se compară funcția, nu programul: același
+    program desenează mai multe figuri, din date diferite.
+    """
+    fisiere = {}
+    for program in sorted((RADACINA / "scripturi").glob("generate_*.py")):
+        definitii = definitiile(ast.parse(program.read_text(encoding="utf8")))
+        siruri = {nume: "\n".join(sirurile_nodului(nod)) for nume, nod in definitii.items()}
+        for functie, nod in definitii.items():
+            if not isinstance(nod, ast.FunctionDef):
+                continue
+            for imagine in re.findall(r"[\w-]+\.png", siruri[functie]):
+                for nume in folosite_de(functie, definitii):
+                    citite = re.findall(r"[\w-]+\.csv", siruri[nume])
+                    fisiere.setdefault(imagine, set()).update(citite)
+    return fisiere
+
+
 @test("Figura citată lângă un fișier de date este desenată din acel fișier")
 def figura_este_desenata_din_fisier():
-    """Prinde un număr de figură rămas neschimbat lângă un fișier după renumerotare."""
+    """Prinde un număr de figură inexistent sau rămas neschimbat lângă un fișier."""
     imagini = {
         figura: Path(cale).name
         for figura, cale in re.findall(r"!\[Figura (\d+) — [^\]]+\]\(([^)]+)\)", LUCRAREA)
     }
-    programe = [cod.text(program) for program in sorted((RADACINA / "scripturi").glob("*.py"))]
+    fisiere = fisierele_figurilor()
     erori = []
     perechi_gasite = 0
     for pagina in sorted(RADACINA.glob("*.html")):
         for fisier, figura in fisiere_si_figuri(pagina.read_text(encoding="utf8")):
             perechi_gasite += 1
-            imagine = imagini.get(figura, "?")
-            if not any(fisier in program and imagine in program for program in programe):
+            if figura not in imagini:
+                erori.append(f"{pagina.name}: {fisier} este trimis la Figura {figura}, inexistentă")
+            elif fisier not in fisiere.get(imagini[figura], ()):
                 erori.append(
                     f"{pagina.name}: {fisier} este trimis la Figura {figura}, "
                     "desenată din alte date"
@@ -732,6 +805,16 @@ def numerele_vechi():
     return {actual.strip(): vechiul.strip() for actual, vechiul in zip(actuale, vechi)}
 
 
+def ipoteze_fara_adresa(adrese):
+    """Un capitol de ipoteză absent din constanta TINTE nu ar avea nicio adresă pe site."""
+    return [
+        f"capitolul {capitol} (Ipoteza {ipoteza}) nu are adresă în TINTE, din "
+        "scripturi/genereaza_site.py"
+        for capitol, ipoteza, _ in ipotezele_din_titluri()
+        if ipoteza not in adrese
+    ]
+
+
 def corespondenta_numerelor_vechi(vechi):
     """Capitolul 1 și Anexa D dau aceeași corespondență, cu fișele și capitolele actuale."""
     capitolul = {ipoteza: capitol for capitol, ipoteza, _ in ipotezele_din_titluri()}
@@ -936,6 +1019,7 @@ def numerele_ipotezelor():
 
     texte = texte_cu_ipoteze(readme)
     adrese = tinte_ipoteze()
+    erori += ipoteze_fara_adresa(adrese)
     verificate = []
     for fisier, text in texte.items():
         verificate += trimiteri_la_ipoteze(fisier, text, adrese)

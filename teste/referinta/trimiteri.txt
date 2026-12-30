@@ -34,6 +34,7 @@ OFF-2019-I, p. 109	1
 OFF-2019-I, p. 122	1
 OFF-2019-I, p. 129	3
 OFF-2019-I, p. 184	2
+OFF-2019-I, p. 19	1
 OFF-2019-I, p. 196	1
 OFF-2019-I, p. 203	2
 OFF-2019-I, p. 208	8
@@ -48,6 +49,7 @@ OFF-2019-I, p. 28	1
 OFF-2019-I, p. 281	2
 OFF-2019-I, p. 285	1
 OFF-2019-I, p. 352	2
+OFF-2019-I, p. 394	1
 OFF-2019-I, p. 428	2
 OFF-2019-I, p. 47	2
 OFF-2019-I, p. 6	1
@@ -86,7 +88,7 @@ OFF-2022, p. 207	1
 OFF-2022, p. 217	1
 OFF-2022, p. 22	2
 OFF-2022, p. 229	3
-OFF-2022, p. 23	3
+OFF-2022, p. 23	6
 OFF-2022, p. 231	1
 OFF-2022, p. 232	1
 OFF-2022, p. 235	1
@@ -150,7 +152,7 @@ OFF-2022, p. 83	2
 OFF-2022, p. 9	1
 OFF-2022, p. 90	1
 OFF-2022, p. 92	1
-OFF-2022, p. 95	2
+OFF-2022, p. 95	3
 OFF-2022, p. 96	1
 OFF-2022, p. 97	2
 ORD-2010, ep. 1	1
@@ -203,7 +205,7 @@ Partea IV, L775	1
 Partea IV, L781	1
 Partea IV, L784	1
 Partea IV, L800	1
-Partea IV, L809	2
+Partea IV, L809	3
 Partea IV, L903	2
 Partea IV, L995	1
 Partea IV, L997	1
@@ -251,6 +253,7 @@ Partea VII, L845	1
 Partea VII, L847	1
 Partea VII, L848	1
 Partea VII, L889	1
+Partea VII, L916	1
 Partea VII, L96	1
 Partea VIII, L117	2
 Partea VIII, L119	1

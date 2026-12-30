@@ -389,7 +389,10 @@ def autorul():
 
 @test("Niciun nume al persoanelor protejate nu apare în fișierele publice")
 def persoanele_protejate():
-    if nume_protejate.lista() is not None:
+    lista = nume_protejate.lista()
+    if lista == []:
+        return ["lista locală handoff-v3.3/nume-protejate.txt este goală; nu s-a căutat nimic"]
+    if lista is not None:
         return NUME_GASITE
     if "--fara-lista-nume" in OPTIUNI:
         return None
@@ -430,7 +433,7 @@ VERDICTE_EN = {
 # Condiția din verdictul românesc → formularea care trebuie să apară în cel englez.
 CONDITII_EN = {
     "nu este confirmată pe date independente": "not confirmed on independent data",
-    "listă de garnizoane stabilite de autor": "list drawn up by the author",
+    "liste de garnizoane stabilite de autor": "list drawn up by the author",
     "nu arată cauza": "does not show the cause",
     "recunoscute de codificatori": "recognised by the coders",
     "Turda rămâne": "Turda case remains",
@@ -446,7 +449,10 @@ CONDITII_EN = {
 
 # Formulările la care textul englez a renunțat și motivul.
 RETRASE_EN = [
-    (r"\bindependent (?:human )?coders\b(?! )", "codificatorii sunt separați, nu independenți"),
+    (
+        r"(?<!\bnot )\bindependent (?:human )?coders\b",
+        "codificatorii sunt separați, nu independenți",
+    ),
     (
         r"(?<!not )(?<!cannot )\bproves? that\b|\b(?:proved|proven) that\b",
         "un verdict nu este o dovadă",
@@ -526,6 +532,13 @@ def ipotezele_in_engleza(text):
     erori = []
     if list(romana) != list(engleza) or len(romana) != 10:
         erori.append(f"ipotezele: {list(romana)} în lucrare, {list(engleza)} în engleză")
+    # O condiție absentă din toate verdictele nu ar mai fi căutată în textul englez.
+    verdicte = "\n".join(celule[COLOANA_VERDICT] for celule in romana.values())
+    erori += [
+        f"CONDITII_EN: „{conditie}” nu se află în niciun verdict din capitolul 1"
+        for conditie in CONDITII_EN
+        if conditie not in verdicte
+    ]
     for ipoteza in romana.keys() & engleza.keys():
         erori += ipoteza_in_engleza(ipoteza, romana[ipoteza], engleza[ipoteza])
     return erori
@@ -811,7 +824,7 @@ def versiunea_din_zenodo():
 
 
 def versiunile(nume_pagini):
-    """Un număr de versiune neactualizat într-unul dintre locurile care îl afișează."""
+    """Un număr de versiune absent sau neactualizat într-unul dintre locurile care îl afișează."""
     # titlul secțiunii, nu ultimul tabel de corecturi: o versiune poate să nu aibă corecturi
     in_anexa_d = re.findall(r"(?m)^### Modificările din versiunile [\d.]+–([\d.]+)$", ERATA)
     gasite = {
@@ -821,14 +834,18 @@ def versiunile(nume_pagini):
         "lucrarea": versiunea_lucrarii(),
     }
     for nume in nume_pagini:
-        for versiune in variante_gasite(
+        in_pagina = variante_gasite(
             r'(?:brand-ver">|<title>[^<]*|og:title" content="[^"]*|</strong> — '
             r'|cite-text"[^>]*>[^<]*)Working Paper v([\d.]*\d)|PDF v([\d.]*\d)',
             citeste_text(nume),
-        ):
-            gasite[f"{nume} („{versiune}”)"] = versiune
+        )
+        for versiune in in_pagina or [None]:
+            gasite[f"{nume} („{versiune}”)" if versiune else nume] = versiune
+    erori = [f"{loc}: versiunea lipsește" for loc, versiune in gasite.items() if not versiune]
     diferite = {versiune.removesuffix(".0") for versiune in gasite.values() if versiune}
-    return [f"versiuni diferite: {gasite}"] if len(diferite) > 1 else []
+    if len(diferite) > 1:
+        erori.append(f"versiuni diferite: {gasite}")
+    return erori
 
 
 @test("Site-ul și versiunile corespund lucrării", "publicare")

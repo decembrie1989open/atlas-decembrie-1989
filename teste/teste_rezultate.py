@@ -18,7 +18,6 @@ import suprafete
 from comun import (
     ARE_TEXTE_EXTERNE,
     CALE_LUCRARE,
-    ERATA,
     ISTORIC,
     LUCRAREA,
     OPTIUNI,
@@ -76,7 +75,9 @@ def celulele(rand):
 def randuri_schimbate(script, referinta, rezultat):
     """Primele opt rânduri care diferă între referință și rezultatul de acum."""
     comparatie = difflib.unified_diff(referinta.split("\n"), rezultat.split("\n"), lineterm="", n=0)
-    schimbate = [rand for rand in comparatie if rand[:1] in "+-" and rand[:3] not in ("+++", "---")]
+    # Primele două rânduri sunt antetul comparației („---” și „+++”). Ele se omit după loc, nu după
+    # semne: un rând pierdut care începe cu „--” arată la fel.
+    schimbate = [rand for rand in list(comparatie)[2:] if rand[:1] in "+-"]
     return [f"{script}: {rand[:170]}" for rand in schimbate[:8]]
 
 
@@ -279,10 +280,11 @@ TRIMITERE = (
 
 @test("Nicio trimitere la surse nu a dispărut neobservată")
 def trimiterile_la_surse():
-    """Prinde pierderea unei surse la rescrierea unui paragraf.
+    """Prinde pierderea unei trimiteri la rescrierea unui paragraf, chiar dacă mai apare în text.
 
-    Referința cuprinde trimiterile din text, fiecare cu numărul aparițiilor; se compară numai
-    prezența lor. Cu --actualizeaza, referința este scrisă din nou.
+    Referința cuprinde trimiterile din text, fiecare cu numărul aparițiilor. Se semnalează și o
+    trimitere adăugată: cu o referință rămasă în urmă, dispariția ei ulterioară nu s-ar mai vedea.
+    Cu --actualizeaza, referința este scrisă din nou.
     """
     fisier = REFERINTA / "trimiteri.txt"
     actuale = Counter(re.findall(TRIMITERE, TEXTUL))
@@ -291,18 +293,30 @@ def trimiterile_la_surse():
         fisier.write_text("\n".join(randuri) + "\n", encoding="utf8")
 
     referinta = fisier.read_text(encoding="utf8") if fisier.exists() else ""
-    anterioare = dict(rand.split("\t") for rand in referinta.split("\n") if rand)
+    anterioare = Counter()
+    for rand in referinta.splitlines():
+        trimitere, aparitii = rand.split("\t")
+        anterioare[trimitere] = int(aparitii)
     if not anterioare:
         return ["lipsește referința; rulați o dată cu --actualizeaza"]
-    disparute = [trimitere for trimitere in anterioare if trimitere not in actuale]
-    if disparute:
-        return [f"{len(disparute)} trimiteri au dispărut: " + "; ".join(disparute[:12])]
-    return []
+    pierdute = [
+        f"trimitere pierdută: {trimitere}, {actuale[trimitere]} apariții; în referință, {n}"
+        for trimitere, n in anterioare.items()
+        if actuale[trimitere] < n
+    ]
+    adaugate = [
+        f"trimitere adăugată: {trimitere}, {n} apariții; în referință, {anterioare[trimitere]}"
+        for trimitere, n in sorted(actuale.items())
+        if n > anterioare[trimitere]
+    ]
+    return pierdute + adaugate
 
 
 NUMAR_ZECIMAL = r"(?<![\d.,])[−-]?\d*[.,]\d+(?![\d.,]*\d)"
 VALOARE_STATISTICA = r"\bp(?:_\w+)? ?= ?(0,\d+)|(?:ρ|rho|\br|kappa|alfa) ?(?:= ?)?([−-]?0,\d{2,})"
 CORELATIE_CU_P = r"(?:ρ|rho|\br) = ([−-]?0,\d+)[;,] p = (0,\d+)"
+# În ieșiri: valoarea care urmează după numele unei corelații sau al unui coeficient de acord.
+CORELATIE_NUMITA = r"(?:ρ|rho|\br|kappa|alfa)\b[^\d\n;,−-]{0,40}([−-]?\d*[.,]\d+)"
 
 
 def valoare(scris):
@@ -311,37 +325,50 @@ def valoare(scris):
 
 
 def este_calculata(scris, calculate):
-    """Dacă numărul din text este rotunjirea uneia dintre valorile calculate, fără semn."""
+    """Dacă numărul din text, cu semnul lui, este rotunjirea uneia dintre valorile calculate."""
     zecimale = len(scris.split(",")[1])
     toleranta = 0.5 * 10**-zecimale + 1e-9
-    return any(abs(abs(valoare(scris)) - abs(y)) <= toleranta for y in calculate)
+    return any(abs(valoare(scris) - calculat) <= toleranta for calculat in calculate)
 
 
-def valori_calculate():
-    """Numerele zecimale din ieșirile de referință, grupate pe rânduri."""
+def valori_calculate(tipar):
+    """Numerele găsite de un tipar în ieșirile de referință, grupate pe rânduri."""
     randuri = []
     for fisier in REFERINTA.glob("*.txt"):
         for rand in fisier.read_text(encoding="utf8").split("\n"):
-            valori = [valoare(scris) for scris in re.findall(NUMAR_ZECIMAL, rand)]
+            valori = [valoare(scris) for scris in re.findall(tipar, rand)]
             if valori:
                 randuri.append(valori)
     return randuri
 
 
+def are_semnul_opus(scris, corelatii):
+    """Dacă ieșirile dau corelația numai cu celălalt semn.
+
+    Semnul se caută la valorile numite corelații: printre toate numerele, aceeași mărime poate
+    apărea și cu semnul opus, de exemplu ca limită a unui interval.
+    """
+    opus = scris[1:] if scris[0] in "−-" else "-" + scris
+    return este_calculata(opus, corelatii) and not este_calculata(scris, corelatii)
+
+
 @test("Fiecare valoare p și fiecare corelație din text este calculată de un script")
 def valorile_statistice():
-    """Prinde o valoare scrisă greșit și o corelație pusă lângă valoarea p a altui test.
+    """Prinde o valoare sau un semn scris greșit și o corelație pusă lângă valoarea p a altui test.
 
-    Valoarea din text trebuie să fie rotunjirea uneia calculate; perechile (corelație, p) se caută
-    pe același rând al ieșirii.
+    Valoarea din text trebuie să fie rotunjirea uneia calculate, cu același semn; perechile
+    (corelație, p) se caută pe același rând al ieșirii.
     """
-    randuri = valori_calculate()
+    randuri = valori_calculate(NUMAR_ZECIMAL)
     toate = set().union(*randuri)
+    corelatii = set().union(*valori_calculate(CORELATIE_NUMITA))
     text = re.sub(r"[`*]", "", TEXTUL)
     erori = []
     for gasire in re.finditer(VALOARE_STATISTICA, text):
         if not este_calculata(gasire[1] or gasire[2], toate):
             erori.append(f"„{gasire[0]}” nu este calculat de niciun script")
+        elif gasire[2] and are_semnul_opus(gasire[2], corelatii):
+            erori.append(f"„{gasire[0]}”: în ieșiri, corelația are semnul opus")
     for gasire in re.finditer(CORELATIE_CU_P, text):
         corelatie, p = gasire.groups()
         if not any(este_calculata(corelatie, r) and este_calculata(p, r) for r in randuri):
@@ -417,7 +444,7 @@ def bilanturi_neordonate():
             minim, principal, maxim = map(int, limite)
             if not minim <= principal <= maxim:
                 erori.append(
-                    f"t1_bilant.csv, {rand['oras']}: minim > principal > maxim nu este respectat"
+                    f"t1_bilant.csv, {rand['oras']}: minim ≤ principal ≤ maxim nu este respectat"
                 )
     return erori
 
@@ -631,7 +658,10 @@ def fara_link_de_descarcare(fisiere):
 
 @test("Capitolul 3 numește fiecare set de date, cu numărul de rânduri")
 def seturile_de_date():
-    """Prinde un tabel adăugat ori schimbat fără actualizarea capitolului 3."""
+    """Prinde un tabel adăugat ori schimbat fără actualizarea capitolului 3 sau a listei din README.
+
+    Anexa D nu se compară: ea descrie versiunile anterioare, cu numărul de tabele de atunci.
+    """
     gasita = re.search(r"(?s)### Seturile de date\n(.*?)\n### ", TEXTUL)
     if not gasita:
         return ["lipsește secțiunea"]
@@ -640,9 +670,13 @@ def seturile_de_date():
     declarate, erori = seturile_din_capitolul_3(sectiune)
     erori += compara_seturile(declarate, fisiere)
     erori += fara_link_de_descarcare(declarate)
-    for text, loc in ((sectiune, "capitolul 3"), (TEXTUL + ERATA, "Anexa D")):
-        if f"{len(fisiere)} de tabele" not in text:
-            erori.append(f"{loc} nu indică {len(fisiere)} de tabele")
+    in_date = sum(not fisier.startswith("texte_mascate/") for fisier in fisiere)
+    for text, loc, formulare in (
+        (sectiune, "capitolul 3", f"{len(fisiere)} de tabele"),
+        (continut("README.md"), "README", f"{in_date} dintre cele {len(fisiere)} de tabele"),
+    ):
+        if formulare not in text:
+            erori.append(f"{loc} nu indică „{formulare}”")
     return erori
 
 
@@ -680,9 +714,9 @@ def cifrele_corpusului():
 MINIM_COMPARATE = {
     "cifre": 3000,
     "afirmații paralele": 700,
-    "valori pe județe": 35,
+    "valori pe județe": 70,
     "județe pe hartă": 42,
-    "trimiteri ipoteză–capitol": 20,
+    "trimiteri ipoteză–capitol": 45,
 }
 
 
@@ -779,6 +813,45 @@ def citatele_din_texte_nepublicate():
     if f"pentru {fara_text} dintre acestea este nevoie de texte neincluse" in TEXTUL:
         return []
     return [f"capitolul 3 nu indică {fara_text} de citate care cer texte neincluse"]
+
+
+# Numărul ancorelor din fișe
+
+
+def numarul_ancorelor(iesire):
+    """Ancorele cu citat, cele fără citat și cele spre surse externe, din ieșirea auditului."""
+    cu_citat = re.search(r"(\d+) ancore cu citat", iesire)
+    fara_citat = re.search(r"Ancore fără citat, declarate în program: (\d+)", iesire)
+    externe = re.search(r"(\d+) pe copii locale", iesire)
+    return [int(gasit[1]) if gasit else 0 for gasit in (cu_citat, fara_citat, externe)]
+
+
+@test("Numărul ancorelor este cel calculat, în toate locurile care îl afișează")
+def ancorele_din_fise():
+    """Prinde un număr de ancore rămas neschimbat după adăugarea ori scoaterea unei ancore.
+
+    Fără sursele externe, programul nu poate verifica ancorele spre ele, iar testul este omis.
+    """
+    if not ARE_TEXTE_EXTERNE:
+        return None
+    cu_citat, fara_citat, externe = numarul_ancorelor(REZULTATE["audit_corpus.py"].stdout)
+    toate = cu_citat + fara_citat
+    fisele = len(list((RADACINA / "ipoteze").glob("HIP-*.md")))
+    antetul = f"{cu_de(cu_citat)} ancore cu citat în fișele de ipoteză"
+    cautate = [
+        ("antetul lucrării", LUCRAREA, antetul),
+        ("anexe.html", continut("anexe.html"), antetul),
+        ("capitolul 3", TEXTUL, f"Fișele cuprind {cu_de(toate)} *ancore*"),
+        ("capitolul 3", TEXTUL, f"Dintre ele, {cu_citat} însoțesc un citat"),
+        ("capitolul 3", TEXTUL, f"Dintre ancorele cu citat, {externe} privesc surse neincluse"),
+        ("README", continut("README.md"), f"conțin {cu_de(toate)} ancore către surse"),
+        (
+            "metodologie.html",
+            continut("metodologie.html"),
+            f"{cu_de(toate)} ancore în cele {fisele} fișe HIP: {cu_citat} cu citat",
+        ),
+    ]
+    return [f"{loc} nu conține „{ce}”" for loc, text, ce in cautate if ce not in text]
 
 
 # Comparația modelelor, din capitolul 5

@@ -23,7 +23,6 @@ fișa HIP-016,"4,67",100*38/813,,morți la 100 de cadre
 fișa HIP-019,614,134+409+71,,"morții din localitățile cu arme distribuite, împreună cu București și Ilfov"
 fișa HIP-019,"72,0",100*614/853,,ponderea lor
 fișa HIP-019,26,40-14,,județele fără secțiune dedicată
-fișa HIP-019,"0,2533",,,valoare p tipărită în fișă și în capitolul 9
 fișa HIP-020,"89,2",100*(231-25)/231,,scăderea numărului de răniți la Televiziune
 fișa HIP-020,1.181,1079+102,,răniții din București și Ilfov
 bucuresti.html,"89,2",100*(231-25)/231,,scăderea numărului de răniți la Televiziune
@@ -86,17 +85,11 @@ fișa HIP-027,93.005,,,"cuvinte comune; calculate la extragere, nerefăcute la f
 fișa HIP-027,2.131,,,"cuvinte comune; calculate la extragere, nerefăcute la fiecare rulare"
 fișa HIP-029,464.216,478141-13925,,"cartușe de 7,62 mm, Otopeni"
 fișa HIP-029,13.925,478141-464216,,"cartușe de 14,5 mm, Otopeni"
-fișa HIP-029,"14,5",,,calibrul
 fișa HIP-029,37.273,,,"cifra din Partea VII, discutată în fișă"
 fișa HIP-029,1.166,,,"total retras, citat ca atare"
 bucuresti.html,"de morți, cel puțin, în șase incidente dintre unități proprii",,,Eticheta unei cifre din antetul paginii
 index.html,"dintre morții de după 22 decembrie din provincie, înregistrați",,,Eticheta unei cifre din antetul paginii
 index.html,"de cuvinte din 43 de surse: 33 de texte incluse, 10 indicate prin link",,,Eticheta unei cifre din antetul paginii
-metodologie.html,"194 de ancore în cele 18 fișe HIP, toate verificate automat",,,Legenda graficului cu ancorele
 metodologie.html,"Pentru prima fază, setul însumează 164 de morți",,,Nota tabelului interactiv al județelor
 metodologie.html,"Vol. 9, p. 4), fără Trupele de Securitate, USLA și Direcția a V-a",,,Nota tabelului interactiv al județelor
-pilon1.html,"Bucureștiul, studiu de caz pentru Ipotezele II și III, este examinat",,,Trimitere între pagini
-README.md,172,30+28+15+2+1+69+2+25,,numărul corecturilor din tabelele Anexei D
-anexe.html,216,30+28+15+2+1+69+2+25+3+2+2+6+31,,"totalul corecturilor din Anexa D, pe versiuni (v3.2–v4.6)"
-README.md,216,30+28+15+2+1+69+2+25+3+2+2+6+31,,"totalul corecturilor din Anexa D, pe versiuni (v3.2–v4.6)"
 index.html,Autorul a lucrat în proiecte de prelucrare automată a limbajului,,,"pe site, prezentarea nu dă numele autorului (hotărârea autorului); în lucrare, fraza începe cu numele"

@@ -804,7 +804,7 @@ def notele_tabelelor():
 @test("Textul site-ului este cel din lucrare")
 def textul_site_ului():
     lucrarea, erata, celelalte = suprafete.suprafete(figuri=False)
-    diferente_admise, _ = suprafete.admise()
+    diferente_admise, *_ = suprafete.admise()
     comparate, erori = suprafete.text_vechi(lucrarea, celelalte, diferente_admise, erata)
     if not erori:
         return []

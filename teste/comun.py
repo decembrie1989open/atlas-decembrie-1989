@@ -65,7 +65,10 @@ def capitole():
 
 
 def tinte_ipoteze():
-    """Ipoteza → adresa ei pe site, din generatorul site-ului, după numărul capitolului."""
+    """Ipoteza → adresa ei pe site, din generatorul site-ului, după numărul capitolului.
+
+    Un capitol fără adresă lipsește din rezultat; testul numerelor ipotezelor îl numește.
+    """
     adrese = cod.valoare(RADACINA / "scripturi/genereaza_site.py", "TINTE")
     titluri = re.findall(r"(?m)^## (\d+)\. Ipoteza ([IVX]+)\.", TEXTUL)
-    return {ipoteza: adrese[capitol] for capitol, ipoteza in titluri}
+    return {ipoteza: adrese[capitol] for capitol, ipoteza in titluri if capitol in adrese}
