@@ -788,6 +788,7 @@ def exporta_csv(cale):
 
 
 def main():
+    """Afișează, pe rând, toate calculele Ipotezei I."""
     optiuni = argparse.ArgumentParser()
     optiuni.add_argument(
         "--export-csv",

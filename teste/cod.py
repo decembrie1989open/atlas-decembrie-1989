@@ -23,6 +23,7 @@ def siruri(cale, functie=None):
     gasite = []
 
     def aduna(nod):
+        """Adaugă șirurile nodului; un f-string este un singur șir, cu „{…}” pentru valori."""
         if isinstance(nod, ast.Constant):
             if isinstance(nod.value, str):
                 gasite.append(nod.value)

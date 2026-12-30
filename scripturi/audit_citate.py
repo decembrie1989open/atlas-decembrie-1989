@@ -241,6 +241,7 @@ class Sursa:
     """Un text-sursă, normalizat într-un singur șir, cu linia și pagina fiecărui pasaj."""
 
     def __init__(self, cale):
+        """Citește fișierul și reține unde începe fiecare linie și pe ce pagină se află."""
         self.linii = cale.read_text(encoding="utf-8", errors="replace").split("\n")
         self.inceputuri = []  # poziția la care începe fiecare linie în textul normalizat
         self.pagini = []  # pagina sau episodul fiecărei linii

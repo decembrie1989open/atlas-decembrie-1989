@@ -493,6 +493,7 @@ def caseta_capitalei(desen):
 
 
 def legenda_hartii(desen):
+    """Clasele de culoare ale morților, conturul județelor de frontieră și semnul armelor."""
     y = 945
     txt(desen, MARGINE, y, "Morți, 22–27 dec.", sans_aldin(24), INK, anchor="lm")
     culori = [(fundal, eticheta) for _, fundal, _, eticheta in CLASE_MORTI]
@@ -1368,6 +1369,7 @@ CRONOLOGIA_AJUTORULUI = (
 
 
 def mentiunile_de_la_malta(desen, stanga, dreapta):
+    """Câte un rând pentru fiecare termen căutat; numărul mențiunilor este scris în cerc."""
     titlu = "1. Malta: mențiuni în stenograma publicată"
     txt(desen, stanga, 22, titlu, serif_aldin(26), INK)
     y = 84

@@ -1213,6 +1213,7 @@ def genereaza():
 
 
 def main():
+    """Rescrie paginile schimbate sau, cu --proba, numai le verifică."""
     try:
         vechi, noi, probleme, blocuri = genereaza()
     except ValueError as eroare:

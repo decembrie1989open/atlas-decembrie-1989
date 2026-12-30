@@ -312,6 +312,7 @@ def pdf(iesire=PDF):
 
 
 def main():
+    """Scrie sau verifică pagina engleză; cu --pdf, tipărește și varianta semnată."""
     continut = pagina(TEXT.read_text(encoding="utf8"))
     if "--proba" in sys.argv:
         corespunde = PAGINA.exists() and PAGINA.read_text(encoding="utf8") == continut

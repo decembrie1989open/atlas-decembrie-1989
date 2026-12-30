@@ -2342,6 +2342,7 @@ def scrie_amprentele():
 
 
 def main():
+    """Verifică imaginile sau le desenează numai pe cele care nu mai corespund."""
     gasite = probleme()
     if "--proba" in sys.argv:
         print("\n".join(mesaj for _, mesaj in gasite) or "Imaginile corespund figurilor.")
