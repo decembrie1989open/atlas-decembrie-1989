@@ -402,6 +402,10 @@ def _():
     if not m or (int(m[1]),int(m[2]))!=(len(ab),29): e.append('Anexa F: numărul fișelor din introducere nu este cel din tabel')
     m=re.search(r'enumerate în Anexa F\. (.*?A unsprezecea,)',S2); n=m and sum({'Două':2,'două':2,'trei':3,'una':1}.get(w.strip(','),0) for w in m[1].split())+1
     if n!=len(ab): e.append(f'partea I: motivele abandonării însumează {n}, iar Anexa F are {len(ab)} fișe')
+    # ipoteza din afara celor 29 de fișe: un singur rând, ultimul, anunțat în introducere, în partea I și în engleză
+    r=re.findall(r'(?m)^\| (`HIP-\d{3}`|—) \|(.*)$',F); en=(R/'working-paper/atlas-december-1989-short-en.md').read_text(encoding='utf8')
+    if [x for x,_ in r].count('—')!=1 or r[-1][0]!='—' or not all(s in r[-1][1] for s in ('GRU sau KGB','Nu poate fi verificată')): e.append('Anexa F: ipoteza examinată ulterior nu este pe ultimul rând, cu motivul ei')
+    if 'înscrisă pe ultimul rând' not in F or 'o ipoteză din afara celor 29 de fișe' not in S2 or 'GRU or KGB' not in en: e.append('ipoteza examinată ulterior nu este anunțată în introducerea Anexei F, în partea I și în versiunea engleză')
     # 3. tabelul tipurilor de probă față de părțile lucrării
     P={}; k=None
     for l in CORP.split('\n'):

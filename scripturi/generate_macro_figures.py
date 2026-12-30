@@ -761,8 +761,8 @@ def make_fig5():
             "fiecare cu verdict și cu probele care ar infirma-o",
             "autorul formulează întrebările și hotărăște ce ipoteze sunt reținute",
         ], "Realizare: autorul și modelele de limbaj"),
-        ("3", "Citatele", FOREST, "644 de texte între ghilimele", [
-            "488 de citate din surse, regăsite la locul indicat; 156 declarate separat",
+        ("3", "Citatele", FOREST, "648 de texte între ghilimele", [
+            "492 de citate din surse, regăsite la locul indicat; 156 declarate separat",
             "194 de ancore în fișele ipotezelor",
             "se verifică existența citatului, nu interpretarea",
         ], "Realizare: programul"),
