@@ -1,9 +1,13 @@
-"""
-Exemplele de calcul din secțiunea „Procedeele de calcul și scripturile” (capitolul 4).
+"""Exemplele de calcul din secțiunea „Procedeele de calcul și scripturile” (capitolul 4).
 Decembrie 1989 · Open Data (Licență MIT).
 
-Fiecare procedeu statistic este aplicat pe un exemplu redus, care poate fi refăcut cu creionul pe hârtie.
-Exemplele servesc explicației și nu constituie probe; rezultatele lucrării sunt calculate de celelalte scripturi.
+Fiecare procedeu statistic este aplicat pe un exemplu redus, care poate fi refăcut cu creionul pe
+hârtie. Exemplele servesc explicației și nu constituie probe; rezultatele lucrării sunt calculate de
+celelalte scripturi.
+
+Datele se citesc din date/dataset_42_judete_1989.csv, date/populatie_urbana_1992.csv,
+date/teste_v4/t3_coduri.csv și din două documente aflate în texte/. Rezultatele sunt afișate;
+niciun fișier nu este scris.
 
 Rulare:
     python3 scripturi/exemple_metodologie.py
@@ -16,26 +20,37 @@ import pathlib
 import re
 
 from analyze_macro_hypotheses import (
+    citeste_populatia,
+    corelatie_partiala,
     holm,
-    mann_whitney_p,
+    media,
+    p_corelatie,
+    p_medii,
+    p_ranguri,
     pearson,
-    perm_corr_p,
-    perm_test_diff,
-    rank_arr,
+    procent,
+    ranguri,
     spearman,
 )
 from analyze_pillar2_pillar3 import tokenize
 
 RADACINA = pathlib.Path(__file__).resolve().parent.parent
 CINCI = ["Braila", "Buzau", "Ialomita", "Galati", "Tulcea"]
+IMPARTIRI = 20001  # cele 20.000 de împărțiri aleatorii și împărțirea reală
+
+
+# Datele
 
 
 def citeste():
-    with open(RADACINA / "date/populatie_urbana_1992.csv", encoding="utf-8") as f:
-        pop = {r["iso_code"]: int(r["populatie_urbana_1992"]) for r in csv.DictReader(f)}
-    with open(RADACINA / "date/dataset_42_judete_1989.csv", encoding="utf-8") as f:
-        return {
-            r["judet"]: {
+    """Cele 40 de județe din provincie, după nume, cu coloanele folosite în exemple."""
+    populatie = citeste_populatia()
+    judete = {}
+    with open(RADACINA / "date/dataset_42_judete_1989.csv", encoding="utf-8") as fisier:
+        for r in csv.DictReader(fisier):
+            if r["judet"] in ("Bucuresti", "Ilfov"):
+                continue
+            judete[r["judet"]] = {
                 "garnizoana": int(r["nod_militar_major"]),
                 "faza1": int(r["morti_pre22_dec"]),
                 "morti": int(r["morti_post22_dec"]),
@@ -43,233 +58,296 @@ def citeste():
                 "arme": int(r["inarmare_civili_buletin"]),
                 "arhive": int(r["ardere_arhive_ordin_22dec"]),
                 "urss": int(r["frontiera_1989"] == "URSS"),
-                "pop": pop[r["iso_code"]],
+                "pop": populatie[r["iso_code"]],
             }
-            for r in csv.DictReader(f)
-            if r["judet"] not in ("Bucuresti", "Ilfov")
-        }
+    return judete
 
 
-def media(v):
-    return sum(v) / len(v)
+def valori(judete, camp):
+    return [judet[camp] for judet in judete]
 
 
-def nr(x, zecimale=2):
-    return f"{x:,.{zecimale}f}".replace(",", " ").replace(".", ",").replace(" ", ".")
+def morti_pe_grupe(judete, camp):
+    """Morții din județele care au caracteristica și morții din celelalte."""
+    cu = [judet["morti"] for judet in judete if judet[camp]]
+    fara = [judet["morti"] for judet in judete if not judet[camp]]
+    return cu, fara
 
 
-def locuri(valori):
+def cu_garnizoana(judete):
+    return [judet for judet in judete if judet["garnizoana"]]
+
+
+def nr(valoare, zecimale=2):
+    """Numărul în notația românească: virgulă pentru zecimale, punct pentru mii."""
+    text = f"{valoare:,.{zecimale}f}"
+    return text.replace(",", " ").replace(".", ",").replace(" ", ".")
+
+
+def locuri(numere):
     """Locul în ordine descrescătoare; valorile egale primesc media locurilor."""
-    return rank_arr([-v for v in valori])
+    return ranguri([-numar for numar in numere])
 
 
-def permutare(d):
+# Procedeele, în ordinea din capitolul 4
+
+
+def permutare(judete):
+    """Toate împărțirile celor cinci județe în două grupe și locul împărțirii reale între ele."""
     print("\n[1] TESTUL PRIN PERMUTARE")
-    m = {j: d[j]["morti"] for j in CINCI}
-    reala = {j for j in CINCI if d[j]["garnizoana"]}
-    randuri = []
+    reala = {nume for nume in CINCI if judete[nume]["garnizoana"]}
+    impartiri = []
     for pereche in itertools.combinations(CINCI, len(reala)):
-        a, b = media([m[j] for j in pereche]), media([m[j] for j in CINCI if j not in pereche])
-        randuri.append((abs(a - b), a, b, pereche))
-    obs = next(r[0] for r in randuri if set(r[3]) == reala)
-    for dif, a, b, pereche in sorted(randuri, reverse=True):
+        media_perechii = media([judete[nume]["morti"] for nume in pereche])
+        media_celorlalte = media([judete[nume]["morti"] for nume in CINCI if nume not in pereche])
+        diferenta = abs(media_perechii - media_celorlalte)
+        impartiri.append((diferenta, media_perechii, media_celorlalte, pereche))
+
+    for diferenta, media_perechii, media_celorlalte, pereche in sorted(impartiri, reverse=True):
+        semn = "  <- împărțirea reală" if set(pereche) == reala else ""
         print(
-            f"  {' + '.join(pereche):22s} {nr(a):>6s} {nr(b):>6s}  diferența {nr(dif):>6s}{'  <- împărțirea reală' if set(pereche) == reala else ''}"
+            f"  {' + '.join(pereche):22s} {nr(media_perechii):>6s} {nr(media_celorlalte):>6s}  "
+            f"diferența {nr(diferenta):>6s}{semn}"
         )
-    k = sum(r[0] >= obs - 1e-12 for r in randuri)
-    print(f"  p = {k} / {len(randuri)} = {nr(k / len(randuri))}")
-    g, f = ([x["morti"] for x in d.values() if x["garnizoana"] == v] for v in (1, 0))
-    p = perm_test_diff(g, f)
+    observat = next(impartire[0] for impartire in impartiri if set(impartire[3]) == reala)
+    cel_putin_la_fel = sum(impartire[0] >= observat - 1e-12 for impartire in impartiri)
+    print(f"  p = {cel_putin_la_fel} / {len(impartiri)} = {nr(cel_putin_la_fel / len(impartiri))}")
+
+    cu, fara = morti_pe_grupe(judete.values(), "garnizoana")
+    p = p_medii(cu, fara)
     print(
-        f"  Toate județele: {len(g)} din {len(d)}, {math.comb(len(d), len(g)):,} de împărțiri; medii {nr(media(g))} și {nr(media(f))}, "
-        f"diferența {nr(media(g) - media(f))}; p = ({round(p * 20001) - 1} + 1) / 20.001 = {nr(p, 4)}"
+        f"  Toate județele: {len(cu)} din {len(judete)}, "
+        f"{math.comb(len(judete), len(cu)):,} de împărțiri; "
+        f"medii {nr(media(cu))} și {nr(media(fara))}, diferența {nr(media(cu) - media(fara))}; "
+        f"p = ({round(p * IMPARTIRI) - 1} + 1) / 20.001 = {nr(p, 4)}"
     )
 
 
-def ranguri(d):
+def locuri_medii(judete, locul):
+    """Media locurilor pentru județele cu garnizoană majoră și pentru celelalte."""
+    cu = [locul[nume] for nume in locul if judete[nume]["garnizoana"]]
+    fara = [locul[nume] for nume in locul if not judete[nume]["garnizoana"]]
+    return media(cu), media(fara)
+
+
+def locurile_judetelor(judete):
+    """Înlocuirea numărului de morți cu locul județului și efectul ei asupra unei valori extreme."""
     print("\n[2] RANGURILE")
-    for j, r in zip(CINCI, locuri([d[j]["morti"] for j in CINCI])):
-        print(f"  {j:9s} {d[j]['morti']:3d} morți  locul {r:g}")
-    r = dict(zip(CINCI, locuri([d[j]["morti"] for j in CINCI])))
+    locul = dict(zip(CINCI, locuri([judete[nume]["morti"] for nume in CINCI])))
+    for nume in CINCI:
+        print(f"  {nume:9s} {judete[nume]['morti']:3d} morți  locul {locul[nume]:g}")
+    cu, fara = locuri_medii(judete, locul)
+    print(f"  Locul mediu: {nr(cu)} cu garnizoană, {nr(fara)} fără")
+    media_ipotetica = (350 + judete["Buzau"]["morti"]) / 2
+    print(f"  Brăila cu 350 de morți: media grupului {nr(media_ipotetica)}, locurile neschimbate")
+
+    locul = dict(zip(judete, locuri(valori(judete.values(), "morti"))))
+    cu, fara = locuri_medii(judete, locul)
     print(
-        f"  Locul mediu: {nr(media([r[j] for j in CINCI if d[j]['garnizoana']]))} cu garnizoană, {nr(media([r[j] for j in CINCI if not d[j]['garnizoana']]))} fără"
-    )
-    print(
-        f"  Brăila cu 350 de morți: media grupului {nr((350 + d['Buzau']['morti']) / 2)}, locurile neschimbate"
-    )
-    t = dict(zip(d, locuri([x["morti"] for x in d.values()])))
-    print(
-        f"  Provincia: Arad {t['Arad']:g}, Timiș {t['Timis']:g}; locul mediu {nr(media([t[j] for j in d if d[j]['garnizoana']]), 1)} și {nr(media([t[j] for j in d if not d[j]['garnizoana']]), 1)}"
+        f"  Provincia: Arad {locul['Arad']:g}, Timiș {locul['Timis']:g}; "
+        f"locul mediu {nr(cu, 1)} și {nr(fara, 1)}"
     )
 
 
-def corelatie(d):
+def corelatie(judete):
+    """Corelația de rang, cu formula din text și cu funcția scriptului; efectul unui caz atipic."""
     print("\n[3] CORELAȚIA")
-    c, m = [d[j]["cadre"] for j in CINCI], [d[j]["morti"] for j in CINCI]
+    cele_cinci = [judete[nume] for nume in CINCI]
+    cadre, morti = valori(cele_cinci, "cadre"), valori(cele_cinci, "morti")
     suma = 0
-    for j, a, b in sorted(zip(CINCI, locuri(c), locuri(m)), key=lambda x: x[1]):
-        suma += (a - b) ** 2
+    perechi = zip(CINCI, locuri(cadre), locuri(morti))
+    for nume, loc_cadre, loc_morti in sorted(perechi, key=lambda pereche: pereche[1]):
+        patrat = (loc_cadre - loc_morti) ** 2
+        suma += patrat
         print(
-            f"  {j:9s} cadre {d[j]['cadre']:3d} (locul {a:g})  morți {d[j]['morti']:2d} (locul {b:g})  diferența {abs(a - b):g}, pătratul {(a - b) ** 2:g}"
+            f"  {nume:9s} cadre {judete[nume]['cadre']:3d} (locul {loc_cadre:g})  "
+            f"morți {judete[nume]['morti']:2d} (locul {loc_morti:g})  "
+            f"diferența {abs(loc_cadre - loc_morti):g}, pătratul {patrat:g}"
         )
     n = len(CINCI)
+    rho = 1 - 6 * suma / (n * (n * n - 1))
     print(
-        f"  ρ = 1 - 6 × {suma:g} / ({n} × ({n}² - 1)) = {nr(1 - 6 * suma / (n * (n * n - 1)))}  (scriptul: {nr(spearman(c, m))})"
+        f"  ρ = 1 - 6 × {suma:g} / ({n} × ({n}² - 1)) = {nr(rho)}  "
+        f"(scriptul: {nr(spearman(cadre, morti))})"
     )
-    fara = [j for j in CINCI if j != "Galati"]
+
+    fara_galati = [judete[nume] for nume in CINCI if nume != "Galati"]
+    x, y = valori(fara_galati, "cadre"), valori(fara_galati, "morti")
     print(
-        f"  r = {nr(pearson(c, m))}; fără Galați, r = {nr(pearson([d[j]['cadre'] for j in fara], [d[j]['morti'] for j in fara]))}, "
-        f"ρ = {nr(spearman([d[j]['cadre'] for j in fara], [d[j]['morti'] for j in fara]))}"
+        f"  r = {nr(pearson(cadre, morti))}; "
+        f"fără Galați, r = {nr(pearson(x, y))}, ρ = {nr(spearman(x, y))}"
     )
-    for et, v in (
-        ("provincie", list(d.values())),
-        ("garnizoane majore", [x for x in d.values() if x["garnizoana"]]),
+    provincia = list(judete.values())
+    for eticheta, grupa in (
+        ("provincie", provincia),
+        ("garnizoane majore", cu_garnizoana(provincia)),
     ):
-        x, y = [i["cadre"] for i in v], [i["morti"] for i in v]
+        x, y = valori(grupa, "cadre"), valori(grupa, "morti")
         print(
-            f"  {et}, N = {len(v)}: r = {nr(pearson(x, y), 3)}, ρ = {nr(spearman(x, y), 3)}, p = {nr(perm_corr_p(x, y, spearman), 4)}"
+            f"  {eticheta}, N = {len(grupa)}: r = {nr(pearson(x, y), 3)}, "
+            f"ρ = {nr(spearman(x, y), 3)}, p = {nr(p_corelatie(x, y, spearman), 4)}"
         )
 
 
-def teste_multiple(d):
+def teste_multiple(judete):
+    """Cele șapte teste principale, ordonate după p, cu factorul și valoarea corectată."""
     print("\n[4] CORECȚIA HOLM-BONFERRONI")
     print(f"  0,95^7 = {nr(0.95**7, 3)}; 1 - 0,95^7 = {nr(1 - 0.95**7, 3)}")
-    v = list(d.values())
-
-    def rang(camp, randuri):
-        return mann_whitney_p(
-            [x["morti"] for x in randuri if x[camp]], [x["morti"] for x in randuri if not x[camp]]
-        )
-
-    p = {
-        "Garnizoane majore": rang("garnizoana", v),
-        "Arme la civili": rang("arme", v),
-        "Arme la civili, între garnizoane": rang("arme", [x for x in v if x["garnizoana"]]),
-        "Fazele 1 și 2": perm_corr_p([x["faza1"] for x in v], [x["morti"] for x in v], spearman),
-        "Cadre de Securitate": perm_corr_p(
-            [x["cadre"] for x in v], [x["morti"] for x in v], spearman
-        ),
-        "Frontiera cu URSS": rang("urss", v),
-        "Distrugerea arhivelor": rang("arhive", v),
+    provincia = list(judete.values())
+    garnizoane = cu_garnizoana(provincia)
+    morti = valori(provincia, "morti")
+    valori_p = {
+        "Garnizoane majore": p_ranguri(*morti_pe_grupe(provincia, "garnizoana")),
+        "Arme la civili": p_ranguri(*morti_pe_grupe(provincia, "arme")),
+        "Arme la civili, între garnizoane": p_ranguri(*morti_pe_grupe(garnizoane, "arme")),
+        "Fazele 1 și 2": p_corelatie(valori(provincia, "faza1"), morti, spearman),
+        "Cadre de Securitate": p_corelatie(valori(provincia, "cadre"), morti, spearman),
+        "Frontiera cu URSS": p_ranguri(*morti_pe_grupe(provincia, "urss")),
+        "Distrugerea arhivelor": p_ranguri(*morti_pe_grupe(provincia, "arhive")),
     }
-    corectat = holm(p)
-    for i, (k, x) in enumerate(sorted(p.items(), key=lambda t: t[1])):
+    corectate = holm(valori_p)
+    for i, test in enumerate(sorted(valori_p, key=valori_p.get)):
+        p, factor = valori_p[test], len(valori_p) - i
+        fata_de_prag = "sub" if corectate[test] < 0.05 else "peste"
         print(
-            f"  {k:34s} {nr(x, 4)} × {len(p) - i} = {nr(x * (len(p) - i), 4)}  corectat {nr(corectat[k], 4)}  {'sub' if corectat[k] < 0.05 else 'peste'} 0,05"
+            f"  {test:34s} {nr(p, 4)} × {factor} = {nr(p * factor, 4)}  "
+            f"corectat {nr(corectate[test], 4)}  {fata_de_prag} 0,05"
         )
 
 
-def populatie(d):
+def populatie(judete):
+    """Comparația în grupe de zece județe cu populații apropiate, rata și corelația parțială."""
     print("\n[5] CONTROLUL PRIN POPULAȚIA URBANĂ")
-    o = sorted(d.values(), key=lambda x: x["pop"])
-    for q in range(4):
-        g = o[q * 10 : q * 10 + 10]
-        parti = [[x["morti"] for x in g if x["garnizoana"] == v] for v in (1, 0)]
-        print(
-            f"  Grupul {q + 1} ({g[0]['pop']:,}-{g[-1]['pop']:,}): "
-            + "; ".join(
-                f"{e} {len(a)} județe, {sum(a)} morți, media {nr(media(a))}"
-                for e, a in zip(("cu garnizoană", "fără"), parti)
+    ordonate = sorted(judete.values(), key=lambda judet: judet["pop"])
+    for i in range(4):
+        grupa = ordonate[i * 10 : i * 10 + 10]
+        parti = []
+        for eticheta, morti in zip(("cu garnizoană", "fără"), morti_pe_grupe(grupa, "garnizoana")):
+            parti.append(
+                f"{eticheta} {len(morti)} județe, {sum(morti)} morți, media {nr(media(morti))}"
             )
-        )
-    for v, e in ((1, "cu garnizoană"), (0, "fără")):
-        m, u = (sum(x[c] for x in o if x["garnizoana"] == v) for c in ("morti", "pop"))
-        print(f"  {e}: {m} / {u:,} × 100.000 = {nr(1e5 * m / u)}")
-    g, rm, rp = (
-        [x["garnizoana"] for x in o],
-        rank_arr([x["morti"] for x in o]),
-        rank_arr([x["pop"] for x in o]),
-    )
-    gm, pm, gp = pearson(g, rm), pearson(rp, rm), pearson(g, rp)
+        print(f"  Grupul {i + 1} ({grupa[0]['pop']:,}-{grupa[-1]['pop']:,}): {'; '.join(parti)}")
+
+    for garnizoana, eticheta in ((1, "cu garnizoană"), (0, "fără")):
+        grupa = [judet for judet in ordonate if judet["garnizoana"] == garnizoana]
+        morti, locuitori = sum(valori(grupa, "morti")), sum(valori(grupa, "pop"))
+        print(f"  {eticheta}: {morti} / {locuitori:,} × 100.000 = {nr(1e5 * morti / locuitori)}")
+
+    garnizoane = valori(ordonate, "garnizoana")
+    ranguri_morti = ranguri(valori(ordonate, "morti"))
+    ranguri_populatie = ranguri(valori(ordonate, "pop"))
+    garnizoane_morti = pearson(garnizoane, ranguri_morti)
+    populatie_morti = pearson(ranguri_populatie, ranguri_morti)
+    garnizoane_populatie = pearson(garnizoane, ranguri_populatie)
+    partiala = corelatie_partiala(garnizoane_morti, populatie_morti, garnizoane_populatie)
     print(
-        f"  Corelația parțială: ({nr(gm, 3)} - {nr(pm, 3)} × {nr(gp, 3)}) / √[(1 - {nr(pm, 3)}²) × (1 - {nr(gp, 3)}²)] = {nr((gm - pm * gp) / math.sqrt((1 - pm**2) * (1 - gp**2)), 3)}"
+        f"  Corelația parțială: ({nr(garnizoane_morti, 3)} - "
+        f"{nr(populatie_morti, 3)} × {nr(garnizoane_populatie, 3)}) / "
+        f"√[(1 - {nr(populatie_morti, 3)}²) × (1 - {nr(garnizoane_populatie, 3)}²)] = "
+        f"{nr(partiala, 3)}"
     )
 
 
-def variante(d):
+def variante(judete):
+    """Ponderea județelor cu garnizoane majore în totalul morților, în patru variante."""
     print("\n[6] VARIANTELE DE CODIFICARE")
-    g, t = (
-        sum(x["morti"] for x in d.values() if x["garnizoana"]),
-        sum(x["morti"] for x in d.values()),
-    )
-    s, b, gl = d["Sibiu"]["morti"], d["Brasov"]["morti"], d["Galati"]["morti"]
-    for e, a, c in (
-        ("Codificarea de bază", g, t),
-        ("Cu Galațiul inclus", g + gl, t),
-        ("Fără Sibiu", g - s, t - s),
-        ("Fără Sibiu și Brașov", g - s - b, t - s - b),
+    cu, fara = morti_pe_grupe(judete.values(), "garnizoana")
+    garnizoane, total = sum(cu), sum(cu) + sum(fara)
+    sibiu, brasov = judete["Sibiu"]["morti"], judete["Brasov"]["morti"]
+    galati = judete["Galati"]["morti"]
+    for eticheta, parte, intreg in (
+        ("Codificarea de bază", garnizoane, total),
+        ("Cu Galațiul inclus", garnizoane + galati, total),
+        ("Fără Sibiu", garnizoane - sibiu, total - sibiu),
+        ("Fără Sibiu și Brașov", garnizoane - sibiu - brasov, total - sibiu - brasov),
     ):
-        print(f"  {e:22s} {a} / {c} = {nr(100 * a / c, 1)}%")
-    print(f"  Sibiu + Brașov: {s + b} / {t} = {nr(100 * (s + b) / t, 1)}%")
+        print(f"  {eticheta:22s} {parte} / {intreg} = {nr(procent(parte, intreg), 1)}%")
+    pondere = procent(sibiu + brasov, total)
+    print(f"  Sibiu + Brașov: {sibiu + brasov} / {total} = {nr(pondere, 1)}%")
 
 
-def neconcludent(d):
+def neconcludent(judete):
+    """Un test cu prea puține cazuri: aruncarea monedei și distrugerea arhivelor."""
     print("\n[7] REZULTATUL NECONCLUDENT")
     for n in (3, 6):
         print(f"  {n} aruncări cu același rezultat: 2 / {2**n} = {nr(2 / 2**n, 3)}")
-    a, b = ([x["morti"] for x in d.values() if x["arhive"] == v] for v in (1, 0))
+    cu, fara = morti_pe_grupe(judete.values(), "arhive")
     print(
-        f"  Arhive: {sum(a)} / {len(a)} = {nr(media(a))}; {sum(b)} / {len(b)} = {nr(media(b))}; diferența {nr(media(b) - media(a))}; "
-        f"p_mean = {nr(perm_test_diff(a, b), 4)}, p_rank = {nr(mann_whitney_p(a, b), 4)}"
+        f"  Arhive: {sum(cu)} / {len(cu)} = {nr(media(cu))}; "
+        f"{sum(fara)} / {len(fara)} = {nr(media(fara))}; "
+        f"diferența {nr(media(fara) - media(cu))}; "
+        f"p_mean = {nr(p_medii(cu, fara), 4)}, p_rank = {nr(p_ranguri(cu, fara), 4)}"
     )
+
+
+def cuvintele_randurilor(fisier, primul, ultimul):
+    """Cuvintele aflate între două rânduri ale unui document, inclusiv."""
+    text = (RADACINA / "texte" / fisier).read_text(encoding="utf-8")
+    return tokenize(" ".join(text.split("\n")[primul - 1 : ultimul]))
+
+
+def cel_mai_lung_pasaj(cuvinte, alt_text):
+    """Cel mai lung șir de cuvinte consecutive care se află și în celălalt text."""
+    comune = []
+    for lungime in range(1, len(cuvinte) + 1):
+        for i in range(len(cuvinte) - lungime + 1):
+            pasaj = cuvinte[i : i + lungime]
+            if re.search(r"\b" + " ".join(pasaj) + r"\b", " ".join(alt_text)):
+                comune.append(pasaj)
+    return max(comune, key=len)
 
 
 def texte():
+    """Secvențele de șapte cuvinte ale unui pasaj comun și ordinile posibile ale orașelor."""
     print("\n[8] COMPARAREA TEXTELOR")
-
-    def linii(fisier, a, b):
-        return tokenize(
-            " ".join(
-                (RADACINA / "texte" / fisier).read_text(encoding="utf-8").split("\n")[a - 1 : b]
-            )
-        )
-
-    x = linii("OFF-2019-parchet-militar-rechizitoriu.txt", 754, 755)
-    y = linii("OFF-1994-comisia-senatoriala-part4-bucuresti.txt", 189, 189)
-    lung = max(
-        (
-            x[i : i + n]
-            for n in range(1, len(x) + 1)
-            for i in range(len(x) - n + 1)
-            if re.search(r"\b" + " ".join(x[i : i + n]) + r"\b", " ".join(y))
-        ),
-        key=len,
-    )
+    rechizitoriu = cuvintele_randurilor("OFF-2019-parchet-militar-rechizitoriu.txt", 754, 755)
+    raport = cuvintele_randurilor("OFF-1994-comisia-senatoriala-part4-bucuresti.txt", 189, 189)
+    pasaj = cel_mai_lung_pasaj(rechizitoriu, raport)
+    secvente = len(pasaj) - 6
     print(
-        f"  Pasaj comun: {' '.join(lung)} ({len(lung)} cuvinte, {len(lung)} - 7 + 1 = {len(lung) - 6} secvențe)"
+        f"  Pasaj comun: {' '.join(pasaj)} "
+        f"({len(pasaj)} cuvinte, {len(pasaj)} - 7 + 1 = {secvente} secvențe)"
     )
-    for i in range(len(lung) - 6):
-        print(f"    {i + 1}-{i + 7}: {' '.join(lung[i : i + 7])}")
-    print(
-        "  Ordinile a trei orașe: "
-        + "; ".join(
-            ", ".join(o) for o in itertools.permutations(("Turda", "Târgu-Mureș", "Târgoviște"))
-        )
-    )
+    for i in range(secvente):
+        print(f"    {i + 1}-{i + 7}: {' '.join(pasaj[i : i + 7])}")
+    ordini = itertools.permutations(("Turda", "Târgu-Mureș", "Târgoviște"))
+    print("  Ordinile a trei orașe: " + "; ".join(", ".join(ordine) for ordine in ordini))
     print(f"  3! × 3! × 2! × 3! = {6 * 6 * 2 * 6}; 1 / 432 = {nr(1 / 432, 4)}")
 
 
 def acord():
+    """Kappa pentru cele două codificări ale deceselor; testul Fisher pe șase întâlniri fictive."""
     print("\n[9] ACORDUL ÎNTRE CODIFICATORI ȘI TESTUL EXACT FISHER")
-    with open(RADACINA / "date" / "teste_v4" / "t3_coduri.csv", encoding="utf-8") as f:
-        r = [l.strip().split(",") for l in f][1:]
-    a, b, n = [x[1] for x in r], [x[2] for x in r], len(r)
-    po, pe = sum(x == y for x, y in zip(a, b)) / n, 0
-    for c in sorted(set(a) | set(b), key=lambda c: (-a.count(c), c)):
-        q = a.count(c) * b.count(c) / n**2
-        pe += q
-        print(f"  {c:32s} {a.count(c):3d} {b.count(c):3d}   {nr(q, 3)}")
-    print(
-        f"  Acord observat {nr(po, 3)}; așteptat {nr(pe, 3)}; kappa = {nr((po - pe) / (1 - pe), 3)}"
-    )
-    m = len(list(itertools.combinations(range(6), 3)))
-    print(f"  Fisher, șase întâlniri: 2 / {m} = {nr(2 / m)}")
+    with open(RADACINA / "date" / "teste_v4" / "t3_coduri.csv", encoding="utf-8") as fisier:
+        cazuri = list(csv.DictReader(fisier))
+    prima = [caz["cod_1"] for caz in cazuri]
+    a_doua = [caz["cod_2"] for caz in cazuri]
+    n = len(cazuri)
+    observat = sum(x == y for x, y in zip(prima, a_doua)) / n
+    asteptat = 0
+    for cod in sorted(set(prima) | set(a_doua), key=lambda cod: (-prima.count(cod), cod)):
+        din_intamplare = prima.count(cod) * a_doua.count(cod) / n**2
+        asteptat += din_intamplare
+        print(f"  {cod:32s} {prima.count(cod):3d} {a_doua.count(cod):3d}   {nr(din_intamplare, 3)}")
+    kappa = (observat - asteptat) / (1 - asteptat)
+    print(f"  Acord observat {nr(observat, 3)}; așteptat {nr(asteptat, 3)}; kappa = {nr(kappa, 3)}")
+    alegeri = math.comb(6, 3)
+    print(f"  Fisher, șase întâlniri: 2 / {alegeri} = {nr(2 / alegeri)}")
+
+
+def main():
+    judete = citeste()
+    print("EXEMPLELE DE CALCUL DIN CAPITOLUL 4")
+    permutare(judete)
+    locurile_judetelor(judete)
+    corelatie(judete)
+    teste_multiple(judete)
+    populatie(judete)
+    variante(judete)
+    neconcludent(judete)
+    texte()
+    acord()
 
 
 if __name__ == "__main__":
-    d = citeste()
-    print("EXEMPLELE DE CALCUL DIN CAPITOLUL 4")
-    for f in (permutare, ranguri, corelatie, teste_multiple, populatie, variante, neconcludent):
-        f(d)
-    texte()
-    acord()
+    main()
