@@ -77,7 +77,13 @@ figure{margin:26px 0}figure img{width:100%;height:auto;display:block;border:1px 
 @media print{body{font:10.3pt/1.5 "Noto Serif",Georgia,serif;background:#fff}.top,.toc{display:none}.head{padding:0 0 10pt;max-width:none}h1{font-size:21pt}.head p{font:8.8pt/1.5 Lato,sans-serif}.grid{display:block;padding:12pt 0 0;max-width:none}main{max-width:none}
 h2{font-size:15pt;margin:20pt 0 7pt;padding-top:9pt}h3{font-size:11.8pt;margin:13pt 0 4pt}h2,h3{break-after:avoid}p{margin-bottom:7pt;orphans:3;widows:3}figure,tr,.abstract{break-inside:avoid}figure{margin:11pt 0}figure img{max-height:150mm;object-fit:contain;border:0}figcaption{font:8.6pt/1.4 Lato,sans-serif}.tab{overflow:visible;margin:9pt 0}table{font:8.7pt/1.4 Lato,sans-serif}th,td{padding:4pt 6pt}li{margin-bottom:3.5pt}#references~ul,#sources-cited~ul{font-size:8.8pt;line-height:1.42}a{color:inherit;text-decoration:none}}
 '''
-def pagina(md):
+def fara_nume(md):
+    """Pagina de pe site nu numește autorul (hotărârea lui); textul și PDF-ul rămân semnate."""
+    m=re.search(r'(?m)^\*\*Author:\*\* (.+?) *\n\n\*\*About the author:\*\* \1 ',md)
+    if not m: raise ValueError('antetul versiunii engleze nu are autorul urmat de prezentarea lui')
+    return md.replace(m[0],'The author ',1)
+def pagina(md,semnata=False):
+    autor=re.search(r'(?m)^\*\*Author:\*\* (.+?) *$',md)[1] if semnata else 'December 1989 · Open Data'; md=md if semnata else fara_nume(md)
     titlu,cap,c,C=corp(md); simplu=re.sub(r'<[^>]+>','',titlu); rez=re.sub(r'<[^>]+>','',re.search(r'(?s)class=abstract.*?<p>(.*?)</p>',c)[1]).replace('ABSTRACT. ',''); f="fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&amp;display=swap"
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -86,7 +92,7 @@ def pagina(md):
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{simplu}</title>
 <meta name="description" content="{html.escape(html.unescape(rez))}"/>
-<meta name="author" content="Bogdan Cioc"/>
+<meta name="author" content="{autor}"/>
 <link href="https://{f}" rel="stylesheet"/>
 <style>{STIL}</style>
 </head>
@@ -104,10 +110,14 @@ def pagina(md):
 </body>
 </html>
 '''
-def pdf():
+def pdf(iesire=PDF):
+    """PDF-ul se tipărește din varianta semnată, scrisă temporar lângă pagină, pentru ca imaginile să fie găsite."""
     ex=sorted(Path.home().glob('.cache/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell'))
     if not ex: raise SystemExit('Chromium nu a fost găsit; PDF-ul nu a fost scris')
-    with tempfile.TemporaryDirectory() as d: subprocess.run([str(ex[-1]),'--no-pdf-header-footer',f'--user-data-dir={d}','--virtual-time-budget=9000',f'--print-to-pdf={PDF}',PAGINA.as_uri()],check=True,capture_output=True,timeout=90)
+    s=PAGINA.with_name('semnata.tmp.html'); s.write_text(pagina(TEXT.read_text(encoding='utf8'),True),encoding='utf8')
+    try:
+        with tempfile.TemporaryDirectory() as d: subprocess.run([str(ex[-1]),'--no-pdf-header-footer',f'--user-data-dir={d}','--virtual-time-budget=9000',f'--print-to-pdf={iesire}',s.as_uri()],check=True,capture_output=True,timeout=90)
+    finally: s.unlink()
 if __name__=='__main__':
     h=pagina(TEXT.read_text(encoding='utf8'))
     if '--proba' in sys.argv:

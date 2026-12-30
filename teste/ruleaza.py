@@ -428,22 +428,23 @@ def _():
     a,b=(re.search(p,x) for p,x in ((r'ca sursele să fi omis (\d+) întâlniri fără foc',CORP),(r'Dacă sursele ar fi omis (\d+) întâlniri fără foc',S1)))
     if not(a and b and a[1]==b[1]): e.append('exemplul Ipotezei III: numărul omisiunilor diferă de cel din capitolul 10')
     return e
-@test('Autorul este același în lucrare, în engleză, în metadate și în licență, iar paginile în română nu îl numesc')
+@test('Autorul este același în lucrare, în engleză, în metadate și în licență, iar paginile site-ului nu îl numesc')
 def _():
     m=re.search(r'(?m)^\*\*Autor:\*\* (\S+) (\S+) *$',T)
     if not m: return ['antetul lucrării nu numește autorul']
     p,f=m.groups(); n=f'{p} {f}'; i=f'{f}, {p}'; C=lambda x:(R/x).read_text(encoding='utf8'); e=[]
     for x,s in (('working-paper/atlas-december-1989-short-en.md',f'**Author:** {n}\n'),('README.md',f'**Autor:** {n}  \n'),('LICENSE',f'„{n}, '),('LICENSE',f'Copyright (c) 2026 {n} ')):
         if s not in C(x): e.append(f'{x} nu conține „{s.strip()}”')
-    for x in sorted([*R.glob('*.html'),*R.glob('en/*.html')]):   # paginile în română poartă numele proiectului (hotărârea autorului); versiunea engleză este lucrarea însăși, semnată
+    for x in sorted([*R.glob('*.html'),*R.glob('en/*.html')]):   # paginile, inclusiv cea engleză, poartă numele proiectului (hotărârea autorului); lucrarea și PDF-urile sunt semnate
         t=x.read_text(encoding='utf8'); a=re.findall(r'<meta name="author" content="([^"]*)"',t)
-        if x.parent==R and re.search(rf'{p}\s+{f}|{f},\s+{p}',t): e.append(f'{x.name}: pagina conține numele autorului')
-        if a!=[n if x.parent!=R else 'Decembrie 1989 · Open Data']: e.append(f'{x.relative_to(R)}: autorul din metadate este {a}')
+        if re.search(rf'{p}\s+{f}|{f},\s+{p}',t): e.append(f'{x.relative_to(R)}: pagina conține numele autorului')
+        if a!=['Decembrie 1989 · Open Data' if x.parent==R else 'December 1989 · Open Data']: e.append(f'{x.relative_to(R)}: autorul din metadate este {a}')
     z=[c['name'] for c in json.loads(C('.zenodo.json'))['creators']]; c=re.findall(r'family-names: (\S+)\n +given-names: (\S+)',C('CITATION.cff'))
     if z!=[i]: e.append(f'.zenodo.json: {z}')
     if c!=[(f,p)]*2: e.append(f'CITATION.cff: {c}')
     for x,s in ((LP,f'**Autor:** {n}  \n**Despre autor:** {n} '),('working-paper/atlas-december-1989-short-en.md',f'**Author:** {n}\n\n**About the author:** {n} ')):
         if s not in (T if x==LP else C(x)): e.append(f'{x}: prezentarea autorului nu urmează după numele lui')
+    if '<p>The author has worked ' not in C('en/index.html').split('</header>')[0]: e.append('en/index.html: prezentarea autorului nu se află în antetul paginii')
     if not re.search(rf'<p class="hero-autor"><!-- [^>]*-->\s*Autorul ',C('index.html').split('id="planse"')[0]): e.append('index.html: prezentarea autorului nu se află în antetul paginii')
     return e
 @test('Ofițerii desemnați prin funcție sunt anunțați lângă Figura 23, în lucrare și pe planșă')
