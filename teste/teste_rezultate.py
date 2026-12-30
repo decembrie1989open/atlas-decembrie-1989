@@ -1,593 +1,963 @@
-"""Testele rezultatelor: cifrele, citatele și datele."""
+"""Testele rezultatelor: cifrele, citatele și datele.
 
-from collections import Counter
+Rezultatele scripturilor, rulate de rulari.py, se compară cu fișierele din teste/referinta/, iar
+cifrele, citatele și datele descrise în lucrare, cu aceste rezultate și cu fișierele din date/.
+Modulul este încărcat de ruleaza.py. Opțiunile care îl privesc:
+  --actualizeaza   scrie rezultatele și trimiterile de acum în teste/referinta/, ca referință nouă
+  --fara-externe   admite lipsa textelor nepublicate din texte_externe/
+"""
+
 import csv
 import difflib
 import re
+from collections import Counter
+from functools import cache
 
 import cod
 import suprafete
 from comun import (
-    OPTIUNI,
-    TEXTUL,
-    ERATA,
     ARE_TEXTE_EXTERNE,
-    ISTORIC,
     CALE_LUCRARE,
+    ERATA,
+    ISTORIC,
+    LUCRAREA,
+    OPTIUNI,
     RADACINA,
     REFERINTA,
-    LUCRAREA,
+    TEXTUL,
     citeste,
     git,
     numar,
     test,
 )
-from rulari import DE_AUDIT, CITATE_FARA_EXTERNE, REZULTATE, REZULTATE_PROBE, CU_REFERINTA
+from rulari import CITATE_FARA_EXTERNE, CU_REFERINTA, DE_AUDIT, REZULTATE, REZULTATE_PROBE
+
+# Singurul script cu referință care nu poate fi rulat fără texte_externe/
+CERE_TEXTE_EXTERNE = "analyze_pillar2_pillar3.py"
+
+
+def continut(cale):
+    """Textul unui fișier din repository."""
+    return (RADACINA / cale).read_text(encoding="utf8")
+
+
+def lipsa_nedeclarata():
+    """Dacă texte_externe/ lipsește, iar testele nu au fost rulate cu --fara-externe."""
+    return not ARE_TEXTE_EXTERNE and "--fara-externe" not in OPTIUNI
+
+
+def tabele(prefix=""):
+    """Numele fiecărui tabel CSV publicat → calea lui.
+
+    Numele sunt scrise față de directorul date/. Prefixul se pune înaintea celor din
+    texte_mascate/, pe care dicționarul și capitolul 3 le scriu diferit.
+    """
+    date = RADACINA / "date"
+    gasite = {str(cale.relative_to(date)): cale for cale in date.rglob("*.csv")}
+    for cale in (RADACINA / "texte_mascate").glob("*.csv"):
+        gasite[f"{prefix}texte_mascate/{cale.name}"] = cale
+    return gasite
+
+
+def randuri_brute(cale):
+    """Rândurile unui tabel CSV, ca liste, împreună cu antetul."""
+    with open(cale, encoding="utf8") as fisier:
+        return list(csv.reader(fisier))
+
+
+def celulele(rand):
+    """Celulele unui rând dintr-un tabel scris în Markdown."""
+    return [celula.strip() for celula in rand.strip("|").split("|")]
+
+
+# Rezultatele scripturilor
+
+
+def randuri_schimbate(script, referinta, rezultat):
+    """Primele opt rânduri care diferă între referință și rezultatul de acum."""
+    comparatie = difflib.unified_diff(referinta.split("\n"), rezultat.split("\n"), lineterm="", n=0)
+    schimbate = [rand for rand in comparatie if rand[:1] in "+-" and rand[:3] not in ("+++", "---")]
+    return [f"{script}: {rand[:170]}" for rand in schimbate[:8]]
+
+
+def compara_cu_referinta(script):
+    """Prinde o rulare nereușită și un rezultat care s-a schimbat față de referință.
+
+    Cu --actualizeaza, rezultatul de acum devine întâi referință. O referință care lipsește se
+    compară ca un text gol.
+    """
+    rulare = REZULTATE[script]
+    if rulare.returncode:
+        return [f"{script}: ieșire {rulare.returncode}: {rulare.stderr.strip()[-200:]}"]
+    fisier = REFERINTA / (script[:-3] + ".txt")
+    if "--actualizeaza" in OPTIUNI:
+        fisier.write_text(rulare.stdout, encoding="utf8")
+    referinta = fisier.read_text(encoding="utf8") if fisier.exists() else ""
+    return randuri_schimbate(script, referinta, rulare.stdout)
 
 
 @test("Rezultatele scripturilor sunt cele de referință")
-def _():
-    e = []
-    for s in CU_REFERINTA:
-        if s == "analyze_pillar2_pillar3.py" and not ARE_TEXTE_EXTERNE:
-            if "--fara-externe" not in OPTIUNI:
-                e.append(
-                    s
-                    + ": lipsește texte_externe/ (vezi texte/README.md) sau rulați cu --fara-externe"
-                )
-            continue
-        p = REFERINTA / (s[:-3] + ".txt")
-        o = REZULTATE[s]
-        if o.returncode:
-            e.append(f"{s}: ieșire {o.returncode}: {o.stderr.strip()[-200:]}")
-            continue
-        if "--actualizeaza" in OPTIUNI:
-            p.write_text(o.stdout, encoding="utf8")
-        d = [
-            l
-            for l in difflib.unified_diff(
-                (p.read_text(encoding="utf8") if p.exists() else "").split("\n"),
-                o.stdout.split("\n"),
-                lineterm="",
-                n=0,
+def rezultatele_de_referinta():
+    """Prinde un rezultat schimbat de o modificare a scripturilor sau a datelor."""
+    erori = []
+    for script in CU_REFERINTA:
+        if ARE_TEXTE_EXTERNE or script != CERE_TEXTE_EXTERNE:
+            erori += compara_cu_referinta(script)
+        elif lipsa_nedeclarata():
+            erori.append(
+                f"{script}: lipsește texte_externe/ (vezi texte/README.md) "
+                "sau rulați cu --fara-externe"
             )
-            if l[:1] in "+-" and l[:3] not in ("+++", "---")
-        ]
-        e += [f"{s}: {l[:170]}" for l in d[:8]]
-    return e
+    return erori
 
 
 @test("Citatele se află în surse, la locul indicat")
-def _():
-    e = [
-        f"{s}: " + " ".join(REZULTATE[s].stdout.split("\n")[-3:])[:300]
-        for s in DE_AUDIT
-        if REZULTATE[s].returncode
-    ]
-    if not ARE_TEXTE_EXTERNE and "--fara-externe" not in OPTIUNI:
-        e.append("texte_externe/ lipsește: o parte dintre citate nu a fost verificată")
-    return e
+def citatele_in_surse():
+    """Programele de audit se încheie cu eroare dacă un citat nu se află la locul indicat."""
+    erori = []
+    for script in DE_AUDIT:
+        rulare = REZULTATE[script]
+        if rulare.returncode:
+            sfarsitul = " ".join(rulare.stdout.split("\n")[-3:])
+            erori.append(f"{script}: {sfarsitul[:300]}")
+    if lipsa_nedeclarata():
+        erori.append("texte_externe/ lipsește: o parte dintre citate nu a fost verificată")
+    return erori
+
+
+# Cifrele din text. Fiecare funcție calculează din date valorile și întoarce formulările pe care
+# lucrarea trebuie să le conțină, fiecare cu numele mărimii.
+
+
+def procent(parte, intreg):
+    return numar(100 * parte / intreg, 1)
+
+
+def cifre_decese_bucuresti():
+    """Împrejurările deceselor din București, potrivit ordonanței din 2015."""
+    decese = Counter()
+    for rand in citeste("date/decese_ordonanta_2015_agregat.csv"):
+        if rand["zona"] == "București":
+            decese[rand["imprejurare"]] += int(rand["decese"])
+    total = sum(decese.values())
+
+    def cu_pondere(imprejurare):
+        return f"{decese[imprejurare]} ({procent(decese[imprejurare], total)}%)"
+
+    propriu = cu_pondere("foc_propriu_documentat")
+    militar = cu_pondere("foc_militar_asupra_civililor")
+    neidentificat = cu_pondere("autor_neidentificat")
+    return {
+        f"Dintre cele {total} de decese din București": "totalul deceselor din București",
+        f"{propriu} pot fi atribuite focului între unități proprii": "focul propriu",
+        f"{militar}, focului militarilor": "focul asupra civililor",
+        f"pentru {neidentificat}": "decesele fără autor",
+    }
+
+
+def morti_dupa_22(judete):
+    return sum(int(judet["morti_post22_dec"]) for judet in judete)
+
+
+def cifra_garnizoanelor(judete):
+    """Ponderea județelor cu garnizoane majore între morții din provincie."""
+    provincie = [r for r in judete if not r["judet"].startswith(("Bucure", "Ilfov"))]
+    total = morti_dupa_22(provincie)
+    garnizoane = morti_dupa_22([r for r in provincie if r["nod_militar_major"] == "1"])
+    return {f"{procent(garnizoane, total)}% ({garnizoane} din {total})": "ponderea garnizoanelor"}
+
+
+def cifra_acordului_t3():
+    """Acordul dintre cele două codificări ale deceselor (kappa Cohen)."""
+    cazuri = citeste("date/teste_v4/t3_coduri.csv")
+    prima = [r["cod_1"] for r in cazuri]
+    a_doua = [r["cod_2"] for r in cazuri]
+    identice = sum(x == y for x, y in zip(prima, a_doua))
+    coduri = set(prima) | set(a_doua)
+    asteptat = sum(prima.count(c) * a_doua.count(c) for c in coduri) / len(cazuri) ** 2
+    kappa = numar((identice / len(cazuri) - asteptat) / (1 - asteptat), 3)
+    return {f"coincid în {identice} de cazuri (kappa Cohen {kappa}": "acordul T3"}
+
+
+def cifre_t1_t2():
+    """Rezultatele principale ale testelor T1 și T2, citite din ieșirea scriptului."""
+    iesire = REZULTATE["teste_v4.py"].stdout
+    t1 = re.search(r"PRINCIPAL: N = (\d+); rho = -([\d,]+); p = ([\d,]+)", iesire)
+    t2 = re.search(
+        r"verificare: da → foc (\d+), fără foc (\d+); nu → foc (\d+), fără foc (\d+)", iesire
+    )
+    if not (t1 and t2):
+        return {"(rezultatele T1 și T2)": "teste_v4.py nu a dat rezultate"}
+    return {
+        f"cuprinde {t1[1]} orașe": "T1, orașele",
+        f"(ρ = −{t1[2]}; p = {t1[3]})": "T1, corelația",
+        f"| Verificarea era posibilă | {t2[1]} | {t2[2]} |": "T2, primul rând",
+        f"| Verificarea nu era posibilă | {t2[3]} | {t2[4]} |": "T2, al doilea rând",
+    }
 
 
 @test("Cifrele din text se regăsesc în date")
-def _():
-    C = Counter()
-    for r in citeste("date/decese_ordonanta_2015_agregat.csv"):
-        if r["zona"] == "București":
-            C[r["imprejurare"]] += int(r["decese"])
-    n = sum(C.values())
-    fp, fm, an = (
-        C[k]
-        for k in ("foc_propriu_documentat", "foc_militar_asupra_civililor", "autor_neidentificat")
-    )
-    J = [r for r in citeste("date/dataset_42_judete_1989.csv")]
-    P = [r for r in J if not r["judet"].startswith(("Bucure", "Ilfov"))]
-    m = sum(int(r["morti_post22_dec"]) for r in P)
-    g = sum(int(r["morti_post22_dec"]) for r in P if r["nod_militar_major"] == "1")
-    K = citeste("date/teste_v4/t3_coduri.csv")
-    a = [r["cod_1"] for r in K]
-    b = [r["cod_2"] for r in K]
-    ac = sum(x == y for x, y in zip(a, b))
-    pe = sum(a.count(c) * b.count(c) for c in set(a) | set(b)) / len(K) ** 2
-    A = {
-        f"Dintre cele {n} de decese din București": "totalul deceselor din București",
-        f"{fp} ({numar(100 * fp / n, 1)}%) pot fi atribuite focului între unități proprii": "focul propriu",
-        f"{fm} ({numar(100 * fm / n, 1)}%), focului militarilor": "focul asupra civililor",
-        f"pentru {an} ({numar(100 * an / n, 1)}%)": "decesele fără autor",
-        f"{numar(100 * g / m, 1)}% ({g} din {m})": "ponderea garnizoanelor",
-        f"coincid în {ac} de cazuri (kappa Cohen {numar((ac / len(K) - pe) / (1 - pe), 3)}": "acordul T3",
-        f"{sum(int(r['morti_post22_dec']) for r in J)} de morți": "totalul din setul de date",
+def cifrele_din_text():
+    """Prinde o cifră schimbată numai în text ori numai în date."""
+    judete = citeste("date/dataset_42_judete_1989.csv")
+    asteptate = {
+        **cifre_decese_bucuresti(),
+        **cifra_garnizoanelor(judete),
+        **cifra_acordului_t3(),
+        f"{morti_dupa_22(judete)} de morți": "totalul din setul de date",
+        **cifre_t1_t2(),
     }
-    o = REZULTATE["teste_v4.py"].stdout
-    x = re.search(r"PRINCIPAL: N = (\d+); rho = -([\d,]+); p = ([\d,]+)", o)
-    y = re.search(r"verificare: da → foc (\d+), fără foc (\d+); nu → foc (\d+), fără foc (\d+)", o)
-    if x and y:
-        A |= {
-            f"cuprinde {x[1]} orașe": "T1, orașele",
-            f"(ρ = −{x[2]}; p = {x[3]})": "T1, corelația",
-            f"| Verificarea era posibilă | {y[1]} | {y[2]} |": "T2, primul rând",
-            f"| Verificarea nu era posibilă | {y[3]} | {y[4]} |": "T2, al doilea rând",
-        }
-    else:
-        A["(rezultatele T1 și T2)"] = "teste_v4.py nu a dat rezultate"
     return [
-        f"{v}: textul nu conține „{k}”, valoarea calculată din date"
-        for k, v in A.items()
-        if k not in TEXTUL
+        f"{marime}: textul nu conține „{formulare}”, valoarea calculată din date"
+        for formulare, marime in asteptate.items()
+        if formulare not in TEXTUL
     ]
+
+
+# Afirmațiile retrase
+
+
+def citeaza_valoarea_veche(text, gasire):
+    """Dacă rândul în care s-a găsit tiparul prezintă formularea ca aparținând altei versiuni."""
+    inceput = text.rfind("\n", 0, gasire.start()) + 1
+    sfarsit = (text + "\n").find("\n", gasire.end())
+    return ISTORIC.search(text[inceput:sfarsit])
+
+
+def reaparitii(retrasa, texte):
+    """Locurile în care se află din nou o afirmație retrasă.
+
+    În fișe se admite citarea valorii vechi ca atare; în lucrare, nu.
+    """
+    erori = []
+    for nume, text in texte.items():
+        for gasire in re.finditer(retrasa["tipar"], text):
+            if nume == CALE_LUCRARE or not citeaza_valoarea_veche(text, gasire):
+                erori.append(f"{retrasa['id']} în {nume}: „{gasire[0][:80]}” ({retrasa['motiv']})")
+    return erori
+
+
+@cache
+def lucrarea_din_versiunea(versiune):
+    """Textul lucrării dintr-o versiune publicată; gol, dacă versiunea lipsește din git."""
+    return git("show", f"{versiune}:{CALE_LUCRARE}").stdout
+
+
+def tipar_fara_efect(retrasa):
+    """Prinde un tipar care nu se află nici în versiunea greșită: el nu ar prinde eroarea."""
+    versiune = retrasa["versiune"]
+    text = lucrarea_din_versiunea(versiune)
+    if not text:
+        return [f"{retrasa['id']}: versiunea {versiune} nu este disponibilă (git fetch --tags)"]
+    if not re.search(retrasa["tipar"], text):
+        return [
+            f"{retrasa['id']}: tiparul nu se găsește nici în {versiune}, "
+            "deci testul nu ar prinde eroarea"
+        ]
+    return []
 
 
 @test("Afirmațiile retrase nu reapar")
-def _():
-    e = []
-    F = {
-        CALE_LUCRARE: TEXTUL,
-        **{
-            str(p.relative_to(RADACINA)): p.read_text(encoding="utf8")
-            for p in (RADACINA / "ipoteze").glob("*.md")
-        },
-    }
-    V = {}
-    for r in citeste("teste/afirmatii_retrase.csv"):
-        t = re.compile(r["tipar"])
-        e += [
-            f"{r['id']} în {f}: „{x[0][:80]}” ({r['motiv']})"
-            for f, s in F.items()
-            for x in t.finditer(s)
-            if f == CALE_LUCRARE
-            or not ISTORIC.search(
-                s[s.rfind("\n", 0, x.start()) + 1 : (s + "\n").find("\n", x.end())]
-            )
-        ]
-        v = r["versiune"]
-        if v not in V:
-            V[v] = git("show", f"{v}:{CALE_LUCRARE}").stdout
-        if not V[v]:
-            e.append(f"{r['id']}: versiunea {v} nu este disponibilă (git fetch --tags)")
-        elif not t.search(V[v]):
-            e.append(
-                f"{r['id']}: tiparul nu se găsește nici în {v}, deci testul nu ar prinde eroarea"
-            )
-    return e
+def afirmatiile_retrase():
+    """Prinde revenirea unei greșeli corectate, în lucrare și în fișele ipotezelor."""
+    texte = {CALE_LUCRARE: TEXTUL}
+    for fisa in (RADACINA / "ipoteze").glob("*.md"):
+        texte[str(fisa.relative_to(RADACINA))] = fisa.read_text(encoding="utf8")
+    erori = []
+    for retrasa in citeste("teste/afirmatii_retrase.csv"):
+        erori += reaparitii(retrasa, texte) + tipar_fara_efect(retrasa)
+    return erori
+
+
+# Trimiterile și valorile statistice din text
+
+TRIMITERE = (
+    r"(?:OFF|ORD|SINT|STEN|MI|CAAT|DOS|PRM)-\d{4}[\w-]*,? (?:p|ep)\. \d+"
+    r"|OFF-\d{4} L\d+|Partea [IVX]+, L\d+|Vol\. \d+, L\d+"
+)
 
 
 @test("Nicio trimitere la surse nu a dispărut neobservată")
-def _():
-    p = REFERINTA / "trimiteri.txt"
-    N = Counter(
-        re.findall(
-            r"(?:OFF|ORD|SINT|STEN|MI|CAAT|DOS|PRM)-\d{4}[\w-]*,? (?:p|ep)\. \d+|OFF-\d{4} L\d+|Partea [IVX]+, L\d+|Vol\. \d+, L\d+",
-            TEXTUL,
-        )
-    )
+def trimiterile_la_surse():
+    """Prinde pierderea unei surse la rescrierea unui paragraf.
+
+    Referința cuprinde trimiterile din text, fiecare cu numărul aparițiilor; se compară numai
+    prezența lor. Cu --actualizeaza, referința este scrisă din nou.
+    """
+    fisier = REFERINTA / "trimiteri.txt"
+    actuale = Counter(re.findall(TRIMITERE, TEXTUL))
     if "--actualizeaza" in OPTIUNI:
-        p.write_text("\n".join(f"{k}\t{v}" for k, v in sorted(N.items())) + "\n", encoding="utf8")
-    V = (
-        dict(l.split("\t") for l in p.read_text(encoding="utf8").split("\n") if l)
-        if p.exists()
-        else {}
-    )
-    x = [k for k in V if k not in N]
-    return (
-        ([f"{len(x)} trimiteri au dispărut: " + "; ".join(x[:12])] if x else [])
-        if V
-        else ["lipsește referința; rulați o dată cu --actualizeaza"]
-    )
+        randuri = [f"{trimitere}\t{aparitii}" for trimitere, aparitii in sorted(actuale.items())]
+        fisier.write_text("\n".join(randuri) + "\n", encoding="utf8")
+
+    referinta = fisier.read_text(encoding="utf8") if fisier.exists() else ""
+    anterioare = dict(rand.split("\t") for rand in referinta.split("\n") if rand)
+    if not anterioare:
+        return ["lipsește referința; rulați o dată cu --actualizeaza"]
+    disparute = [trimitere for trimitere in anterioare if trimitere not in actuale]
+    if disparute:
+        return [f"{len(disparute)} trimiteri au dispărut: " + "; ".join(disparute[:12])]
+    return []
+
+
+NUMAR_ZECIMAL = r"(?<![\d.,])[−-]?\d*[.,]\d+(?![\d.,]*\d)"
+VALOARE_STATISTICA = r"\bp(?:_\w+)? ?= ?(0,\d+)|(?:ρ|rho|\br|kappa|alfa) ?(?:= ?)?([−-]?0,\d{2,})"
+CORELATIE_CU_P = r"(?:ρ|rho|\br) = ([−-]?0,\d+)[;,] p = (0,\d+)"
+
+
+def valoare(scris):
+    """Numărul scris cu virgulă sau cu punct, cu minus tipografic sau cu cratimă."""
+    return float(scris.replace("−", "-").replace(",", "."))
+
+
+def este_calculata(scris, calculate):
+    """Dacă numărul din text este rotunjirea uneia dintre valorile calculate, fără semn."""
+    zecimale = len(scris.split(",")[1])
+    toleranta = 0.5 * 10**-zecimale + 1e-9
+    return any(abs(abs(valoare(scris)) - abs(y)) <= toleranta for y in calculate)
+
+
+def valori_calculate():
+    """Numerele zecimale din ieșirile de referință, grupate pe rânduri."""
+    randuri = []
+    for fisier in REFERINTA.glob("*.txt"):
+        for rand in fisier.read_text(encoding="utf8").split("\n"):
+            valori = [valoare(scris) for scris in re.findall(NUMAR_ZECIMAL, rand)]
+            if valori:
+                randuri.append(valori)
+    return randuri
 
 
 @test("Fiecare valoare p și fiecare corelație din text este calculată de un script")
-def _():
-    # valoarea din text trebuie să fie rotunjirea uneia calculate; perechile (corelație, p) se caută pe același rând al ieșirii
-    N = r"(?<![\d.,])[−-]?\d*[.,]\d+(?![\d.,]*\d)"
-    f = lambda x: float(x.replace("−", "-").replace(",", "."))
-    O = [
-        [f(x) for x in re.findall(N, l)]
-        for p in REFERINTA.glob("*.txt")
-        for l in p.read_text(encoding="utf8").split("\n")
-    ]
-    O = [l for l in O if l]
-    tot = {x for l in O for x in l}
+def valorile_statistice():
+    """Prinde o valoare scrisă greșit și o corelație pusă lângă valoarea p a altui test.
 
-    def este(x, L):
-        z = len(x.split(",")[1])
-        return any(abs(abs(f(x)) - abs(y)) <= 0.5 * 10**-z + 1e-9 for y in L)
-
-    T = re.sub(r"[`*]", "", TEXTUL)
-    e = [
-        f"„{m[0]}” nu este calculat de niciun script"
-        for m in re.finditer(
-            r"\bp(?:_\w+)? ?= ?(0,\d+)|(?:ρ|rho|\br|kappa|alfa) ?(?:= ?)?([−-]?0,\d{2,})", T
-        )
-        if not este(m[1] or m[2], tot)
-    ]
-    return e + [
-        f"„{m[0]}”: cele două valori nu apar împreună în nicio ieșire"
-        for m in re.finditer(r"(?:ρ|rho|\br) = ([−-]?0,\d+)[;,] p = (0,\d+)", T)
-        if not any(este(m[1], l) and este(m[2], l) for l in O)
-    ]
+    Valoarea din text trebuie să fie rotunjirea uneia calculate; perechile (corelație, p) se caută
+    pe același rând al ieșirii.
+    """
+    randuri = valori_calculate()
+    toate = set().union(*randuri)
+    text = re.sub(r"[`*]", "", TEXTUL)
+    erori = []
+    for gasire in re.finditer(VALOARE_STATISTICA, text):
+        if not este_calculata(gasire[1] or gasire[2], toate):
+            erori.append(f"„{gasire[0]}” nu este calculat de niciun script")
+    for gasire in re.finditer(CORELATIE_CU_P, text):
+        corelatie, p = gasire.groups()
+        if not any(este_calculata(corelatie, r) and este_calculata(p, r) for r in randuri):
+            erori.append(f"„{gasire[0]}”: cele două valori nu apar împreună în nicio ieșire")
+    return erori
 
 
 @test("Funcțiile statistice dau valorile de control")
-def _():
+def functiile_statistice():
+    """Opțiunea --proba a unui script se încheie cu eroare dacă o funcție dă alt rezultat."""
     return [
-        f"{k} --proba: {(x.stderr or x.stdout).strip()[-200:]}"
-        for k, x in REZULTATE_PROBE.items()
-        if x.returncode
+        f"{script} --proba: {(rulare.stderr or rulare.stdout).strip()[-200:]}"
+        for script, rulare in REZULTATE_PROBE.items()
+        if rulare.returncode
+    ]
+
+
+# Datele: forma și valorile permise
+
+
+def numar_intreg(celula):
+    return celula.isdigit()
+
+
+def una_dintre(*valori):
+    """Condiția ca o celulă să cuprindă una dintre valorile date."""
+
+    def permisa(celula):
+        return celula in valori
+
+    return permisa
+
+
+def valori_nepermise(fisier, permisa, *coloane):
+    """Celulele care nu îndeplinesc condiția. Primul rând de date este rândul 2 al fișierului."""
+    return [
+        f"{fisier}, rândul {i}: {coloana} = „{rand[coloana]}”"
+        for i, rand in enumerate(citeste("date/" + fisier), 2)
+        for coloana in coloane
+        if not permisa(rand[coloana])
+    ]
+
+
+def randuri_repetate(fisier, *coloane):
+    """Prinde același caz introdus de două ori; coloanele date îl identifică."""
+    chei = Counter()
+    for rand in citeste("date/" + fisier):
+        chei[tuple(rand[coloana] for coloana in coloane)] += 1
+    return [f"{fisier}: rând repetat {cheie}" for cheie, aparitii in chei.items() if aparitii > 1]
+
+
+def controleaza_judetele():
+    """Prinde un județ repetat ori lipsă și o celulă în care nu se află numărul așteptat."""
+    fisier = "dataset_42_judete_1989.csv"
+    erori = [
+        *randuri_repetate(fisier, "judet"),
+        *randuri_repetate(fisier, "iso_code"),
+        *valori_nepermise(fisier, numar_intreg, "morti_pre22_dec", "morti_post22_dec"),
+        *valori_nepermise(fisier, una_dintre("0", "1"), "nod_militar_major"),
+    ]
+    judete = len(citeste("date/" + fisier))
+    if judete != 42:
+        erori.append(f"{fisier}: {judete} rânduri, nu 42")
+    return erori
+
+
+def bilanturi_neordonate():
+    """Prinde un bilanț principal aflat în afara intervalului dintre minim și maxim."""
+    erori = []
+    for rand in citeste("date/teste_v4/t1_bilant.csv"):
+        limite = rand["minim"], rand["principal"], rand["maxim"]
+        if all(numar_intreg(limita) for limita in limite):
+            minim, principal, maxim = map(int, limite)
+            if not minim <= principal <= maxim:
+                erori.append(
+                    f"t1_bilant.csv, {rand['oras']}: minim > principal > maxim nu este respectat"
+                )
+    return erori
+
+
+def orase_fara_bilant():
+    """Prinde un oraș codificat, dar absent din tabelul bilanțurilor (ori scris altfel)."""
+    codificate = {rand["oras"] for rand in citeste("date/teste_v4/t1_coduri.csv")}
+    cu_bilant = {rand["oras"] for rand in citeste("date/teste_v4/t1_bilant.csv")}
+    return [f"t1_coduri.csv: {oras} nu are bilanț" for oras in sorted(codificate - cu_bilant)]
+
+
+def controleaza_t1():
+    """Codurile orașelor și bilanțurile cu care sunt comparate."""
+    fisier = "teste_v4/t1_coduri.csv"
+    return [
+        *randuri_repetate(fisier, "codificator", "oras"),
+        *valori_nepermise(fisier, una_dintre("0", "1", "2", "NC"), "c1", "c2", "c3", "c4"),
+        *valori_nepermise(fisier, una_dintre("da", "nu"), "recunoscut"),
+        *randuri_repetate("teste_v4/t1_bilant.csv", "oras"),
+        *bilanturi_neordonate(),
+        *orase_fara_bilant(),
+    ]
+
+
+def controleaza_t2():
+    """Codurile episoadelor; NC este admis numai la verificare și la alarmă."""
+    fisier = "teste_v4/t2_episoade.csv"
+    cu_nc = ("verificare_a", "verificare_b", "alarma")
+    fara_nc = ("foc", "discutabil", "scurt", "indiciu")
+    return [
+        *randuri_repetate(fisier, "id"),
+        *valori_nepermise(fisier, una_dintre("da", "nu", "NC"), *cu_nc),
+        *valori_nepermise(fisier, una_dintre("da", "nu"), *fara_nc),
     ]
 
 
 @test("Datele au forma și valorile permise")
-def _():
-    e = []
-    D = lambda f: citeste("date/" + f)
-
-    def camp(f, ok, *c):
-        e.extend(
-            f"{f}, rândul {i}: {k} = „{r[k]}”"
-            for i, r in enumerate(D(f), 2)
-            for k in c
-            if not ok(r[k])
-        )
-
-    def unic(f, *c):
-        e.extend(
-            f"{f}: rând repetat {k}"
-            for k, n in Counter(tuple(r[x] for x in c) for r in D(f)).items()
-            if n > 1
-        )
-
-    intreg = lambda x: x.isdigit()
-    din = lambda *v: lambda x: x in v
-    J = "dataset_42_judete_1989.csv"
-    unic(J, "judet")
-    unic(J, "iso_code")
-    camp(J, intreg, "morti_pre22_dec", "morti_post22_dec")
-    camp(J, din("0", "1"), "nod_militar_major")
-    if len(D(J)) != 42:
-        e.append(f"{J}: {len(D(J))} rânduri, nu 42")
-    unic("teste_v4/t1_coduri.csv", "codificator", "oras")
-    camp("teste_v4/t1_coduri.csv", din("0", "1", "2", "NC"), "c1", "c2", "c3", "c4")
-    camp("teste_v4/t1_coduri.csv", din("da", "nu"), "recunoscut")
-    unic("teste_v4/t1_bilant.csv", "oras")
-    e += [
-        f"t1_bilant.csv, {r['oras']}: minim > principal > maxim nu este respectat"
-        for r in D("teste_v4/t1_bilant.csv")
-        if r["principal"].isdigit()
-        and r["minim"].isdigit()
-        and r["maxim"].isdigit()
-        and not int(r["minim"]) <= int(r["principal"]) <= int(r["maxim"])
+def forma_datelor():
+    """Prinde greșelile de introducere: un cod inexistent, un rând repetat, o limită inversată."""
+    return [
+        *controleaza_judetele(),
+        *controleaza_t1(),
+        *controleaza_t2(),
+        *randuri_repetate("teste_v4/t3_coduri.csv", "caz"),
+        *valori_nepermise("decese_ordonanta_2015_agregat.csv", numar_intreg, "decese"),
+        *randuri_repetate("decese_timisoara_post22.csv", "id"),
     ]
-    e += [
-        f"t1_coduri.csv: {o} nu are bilanț"
-        for o in sorted(
-            {r["oras"] for r in D("teste_v4/t1_coduri.csv")}
-            - {r["oras"] for r in D("teste_v4/t1_bilant.csv")}
-        )
-    ]
-    unic("teste_v4/t2_episoade.csv", "id")
-    camp(
-        "teste_v4/t2_episoade.csv", din("da", "nu", "NC"), "verificare_a", "verificare_b", "alarma"
-    )
-    camp("teste_v4/t2_episoade.csv", din("da", "nu"), "foc", "discutabil", "scurt", "indiciu")
-    unic("teste_v4/t3_coduri.csv", "caz")
-    camp("decese_ordonanta_2015_agregat.csv", intreg, "decese")
-    unic("decese_timisoara_post22.csv", "id")
-    return e
+
+
+# Fragmentele din experimente
+
+
+def compara_cu_fragmentele(nume, publicate):
+    """Prinde un fragment codificat, dar nepublicat (ori invers), și un oraș sau o condiție greșită.
+
+    Fișierul strat.csv nu are coloana orașului, deci la el se compară numai codurile fragmentelor.
+    """
+    randuri = citeste(f"date/experimente_v4/{nume}.csv")
+    nepereche = set(publicate) ^ {rand["id"] for rand in randuri}
+    erori = []
+    if nepereche:
+        erori.append(f"{nume}.csv: {len(nepereche)} coduri fără pereche în fragmente.csv")
+    diferite = []
+    for rand in randuri:
+        fragment = publicate.get(rand["id"])
+        if fragment and "oras" in rand:
+            if (rand["oras"], rand["conditie"]) != (fragment["oras"], fragment["conditie"]):
+                diferite.append(
+                    f"{nume}.csv, {rand['id']}: alt oraș sau altă condiție decât în fragmente.csv"
+                )
+    return erori + diferite[:5]
+
+
+def fara_semne(text):
+    """Textul fără punctuație, pentru comparația care nu depinde de tipografie."""
+    return re.sub(r"\W+", " ", text)
+
+
+def exemplul_este_publicat(publicate):
+    """Dacă fragmentul reprodus în capitolul 5 se află între cele publicate."""
+    exemplu = re.search(r"avea următorul conținut:\n\n> (.+)", TEXTUL)
+    if not exemplu:
+        return False
+    cautat = fara_semne(exemplu[1])
+    return any(fara_semne(fragment["text"]) == cautat for fragment in publicate.values())
 
 
 @test("Fragmentele publicate sunt cele codificate")
-def _():
-    D = {r["id"]: r for r in citeste("texte_mascate/fragmente.csv")}
-    e = []
-    for f in ("strat", "e1", "e2"):
-        L = citeste(f"date/experimente_v4/{f}.csv")
-        e += (
-            [f"{f}.csv: {len(set(D) ^ {r['id'] for r in L})} coduri fără pereche în fragmente.csv"]
-            if set(D) != {r["id"] for r in L}
-            else []
-        )
-        e += [
-            f"{f}.csv, {r['id']}: alt oraș sau altă condiție decât în fragmente.csv"
-            for r in L
-            if "oras" in r
-            and r["id"] in D
-            and (r["oras"], r["conditie"]) != (D[r["id"]]["oras"], D[r["id"]]["conditie"])
-        ][:5]
-    q = re.search(r"avea următorul conținut:\n\n> (.+)", TEXTUL)
-    n = lambda s: re.sub(r"\W+", " ", s)
-    return e + (
-        []
-        if q and any(n(q[1]) == n(r["text"]) for r in D.values())
-        else ["exemplul din capitolul 5 nu este un fragment publicat"]
-    )
+def fragmentele_publicate():
+    """Prinde o nepotrivire între textele publicate și codurile obținute pe ele."""
+    publicate = {rand["id"]: rand for rand in citeste("texte_mascate/fragmente.csv")}
+    erori = []
+    for nume in ("strat", "e1", "e2"):
+        erori += compara_cu_fragmentele(nume, publicate)
+    if not exemplul_este_publicat(publicate):
+        erori.append("exemplul din capitolul 5 nu este un fragment publicat")
+    return erori
+
+
+# Descrierea datelor: dicționarul și capitolul 3
+
+
+def coduri_explicate(descriere, anterioare):
+    """Codurile explicate la o coloană, direct ori prin trimitere la o coloană anterioară."""
+    trimitere = re.match(r"aceleași ca la `(\w+)`", descriere)
+    if trimitere:
+        return anterioare.get(trimitere[1], set())
+    return set(re.findall(r"`([^`]+)` = ", descriere))
+
+
+def controleaza_coloana(loc, descriere, coduri, celule):
+    """Prinde celulele goale, codurile și valorile pe care descrierea coloanei nu le prevede."""
+    erori = []
+    if "" in celule and "gol" not in re.split(r"; | sau ", descriere):
+        erori.append(f"{loc}: are celule goale, neexplicate")
+    completate = sorted(celule - {""})
+    if coduri:
+        erori += [f"{loc}: codul „{c}” nu este explicat" for c in completate if c not in coduri]
+    elif descriere.startswith("număr întreg"):
+        erori += [
+            f"{loc}: „{c}” nu este număr întreg"
+            for c in completate
+            if not re.fullmatch(r"-?\d+", c)
+        ]
+    elif not descriere.startswith("text"):
+        erori.append(f"{loc}: felul valorilor nu este indicat")
+    return erori
+
+
+def controleaza_descrierea(fisier, sectiune, tabel):
+    """Compară secțiunea din dicționar cu fișierul: numărul de rânduri, coloanele și valorile."""
+    antet, randuri = tabel[0], tabel[1:]
+    descrise = re.findall(r"^\| `([^`]+)` \| (.+?) \| (.+) \|$", sectiune, re.M)
+    gasit = re.search(r"^Rânduri: (\d+)\.", sectiune, re.M)
+    declarate = gasit[1] if gasit else None
+    erori = []
+    if declarate is None or int(declarate) != len(randuri):
+        erori.append(f"{fisier}: {len(randuri)} rânduri, dicționarul indică {declarate}")
+    coloane = [coloana for coloana, _, _ in descrise]
+    if coloane != antet:
+        erori.append(f"{fisier}: coloanele {antet}, în dicționar {coloane}")
+        return erori
+    coduri = {}
+    for i, (coloana, _, descriere) in enumerate(descrise):
+        coduri[coloana] = coduri_explicate(descriere, coduri)
+        celule = {rand[i] for rand in randuri}
+        erori += controleaza_coloana(f"{fisier}, {coloana}", descriere, coduri[coloana], celule)
+    return erori
 
 
 @test("Dicționarul explică fiecare fișier, coloană și cod din date")
-def _():
-    e = []
-    S = {
-        m[1]: m[2]
-        for m in re.finditer(
-            r"^### `([^`]+)`\n(.*?)(?=^##|\Z)",
-            (RADACINA / "date/DICTIONAR.md").read_text(encoding="utf8"),
-            re.M | re.S,
-        )
-    }
-    F = {str(p.relative_to(RADACINA / "date")) for p in (RADACINA / "date").rglob("*.csv")} | {
-        f"../texte_mascate/{p.name}" for p in (RADACINA / "texte_mascate").glob("*.csv")
-    }
-    e += [f"{f}: lipsește din dicționar" for f in sorted(F - set(S))] + [
-        f"{f}: este în dicționar, dar nu în date" for f in sorted(set(S) - F)
+def dictionarul_datelor():
+    """Prinde un fișier, o coloană sau un cod schimbat fără explicația lui."""
+    gasite = re.findall(
+        r"^### `([^`]+)`\n(.*?)(?=^##|\Z)", continut("date/DICTIONAR.md"), re.M | re.S
+    )
+    sectiuni = dict(gasite)
+    fisiere = tabele(prefix="../")
+    erori = [f"{fisier}: lipsește din dicționar" for fisier in sorted(set(fisiere) - set(sectiuni))]
+    erori += [
+        f"{fisier}: este în dicționar, dar nu în date"
+        for fisier in sorted(set(sectiuni) - set(fisiere))
     ]
-    for f in sorted(F & set(S)):
-        with open(RADACINA / "date" / f, encoding="utf8") as h:
-            L = list(csv.reader(h))
-        C = re.findall(r"^\| `([^`]+)` \| (.+?) \| (.+) \|$", S[f], re.M)
-        n = re.search(r"^Rânduri: (\d+)\.", S[f], re.M)
-        V = {}
-        if not n or int(n[1]) != len(L) - 1:
-            e.append(f"{f}: {len(L) - 1} rânduri, dicționarul indică {n and n[1]}")
-        if [c for c, _, _ in C] != L[0]:
-            e.append(f"{f}: coloanele {L[0]}, în dicționar {[c for c, _, _ in C]}")
-            continue
-        for k, (c, _, v) in enumerate(C):
-            x = {r[k] for r in L[1:]}
-            m = re.match(r"aceleași ca la `(\w+)`", v)
-            V[c] = V.get(m[1], set()) if m else set(re.findall(r"`([^`]+)` = ", v))
-            gol = "gol" in re.split(r"; | sau ", v)
-            if "" in x - ({""} if gol else set()):
-                e.append(f"{f}, {c}: are celule goale, neexplicate")
-            if V[c]:
-                e += [f"{f}, {c}: codul „{y}” nu este explicat" for y in sorted(x - V[c] - {""})]
-            elif v.startswith("număr întreg"):
-                e += [
-                    f"{f}, {c}: „{y}” nu este număr întreg"
-                    for y in sorted(x - {""})
-                    if not re.fullmatch(r"-?\d+", y)
-                ]
-            elif not v.startswith("text"):
-                e.append(f"{f}, {c}: felul valorilor nu este indicat")
-    return e
+    for fisier in sorted(set(fisiere) & set(sectiuni)):
+        erori += controleaza_descrierea(fisier, sectiuni[fisier], randuri_brute(fisiere[fisier]))
+    return erori
+
+
+def seturile_din_capitolul_3(sectiune):
+    """Fișierul → numărul de rânduri indicat în tabelul din capitolul 3, și erorile tabelului.
+
+    Un rând al tabelului poate numi mai multe fișiere; prinde un fișier fără număr sau invers.
+    """
+    declarate = {}
+    erori = []
+    for rand in re.findall(r"(?m)^\| \*\*.*$", sectiune):
+        celule = celulele(rand)
+        fisiere = re.findall(r"`([^`]+)`", celule[1])
+        numere = [int(scris.replace(".", "")) for scris in celule[2].split(";")]
+        if len(fisiere) != len(numere):
+            erori.append(f"{celule[0]}: {len(fisiere)} fișiere, {len(numere)} numere")
+        declarate.update(zip(fisiere, numere))
+    return declarate, erori
+
+
+def compara_seturile(declarate, fisiere):
+    """Prinde un tabel nenumit, unul inexistent și un număr de rânduri rămas în urmă."""
+    erori = [
+        f"{fisier}: nu este numit în capitolul 3"
+        for fisier in sorted(set(fisiere) - set(declarate))
+    ]
+    erori += [
+        f"{fisier}: este numit, dar nu există" for fisier in sorted(set(declarate) - set(fisiere))
+    ]
+    for fisier in sorted(set(fisiere) & set(declarate)):
+        randuri = len(randuri_brute(fisiere[fisier])) - 1
+        if randuri != declarate[fisier]:
+            erori.append(f"{fisier}: {randuri} rânduri, capitolul 3 indică {declarate[fisier]}")
+    return erori
+
+
+def fara_link_de_descarcare(fisiere):
+    """Tabelele pe care pagina metodologiei le numește fără să le ofere cititorului."""
+    pagina = continut("metodologie.html")
+    return [
+        f"metodologie.html: {fisier} nu are link de descărcare"
+        for fisier in sorted(fisiere)
+        if not re.search(rf'href="(?:date/)?{re.escape(fisier)}" download', pagina)
+    ]
 
 
 @test("Capitolul 3 numește fiecare set de date, cu numărul de rânduri")
-def _():
-    s = re.search(r"(?s)### Seturile de date\n(.*?)\n### ", TEXTUL)
-    e = []
-    V = {}
-    if not s:
+def seturile_de_date():
+    """Prinde un tabel adăugat ori schimbat fără actualizarea capitolului 3."""
+    gasita = re.search(r"(?s)### Seturile de date\n(.*?)\n### ", TEXTUL)
+    if not gasita:
         return ["lipsește secțiunea"]
-    for l in re.findall(r"(?m)^\| \*\*.*$", s[1]):
-        c = [x.strip() for x in l.strip("|").split("|")]
-        f = re.findall(r"`([^`]+)`", c[1])
-        n = [int(x.replace(".", "")) for x in c[2].split(";")]
-        if len(f) != len(n):
-            e.append(f"{c[0]}: {len(f)} fișiere, {len(n)} numere")
-        V.update(zip(f, n))
-    F = {str(p.relative_to(RADACINA / "date")): p for p in (RADACINA / "date").rglob("*.csv")} | {
-        f"texte_mascate/{p.name}": p for p in (RADACINA / "texte_mascate").glob("*.csv")
-    }
-    e += [f"{f}: nu este numit în capitolul 3" for f in sorted(set(F) - set(V))] + [
-        f"{f}: este numit, dar nu există" for f in sorted(set(V) - set(F))
-    ]
-    for f in sorted(set(F) & set(V)):
-        with open(F[f], encoding="utf8") as h:
-            n = sum(1 for _ in csv.reader(h)) - 1
-        if n != V[f]:
-            e.append(f"{f}: {n} rânduri, capitolul 3 indică {V[f]}")
-    M = (RADACINA / "metodologie.html").read_text(encoding="utf8")
-    e += [
-        f"metodologie.html: {f} nu are link de descărcare"
-        for f in sorted(V)
-        if not re.search(rf'href="(?:date/)?{re.escape(f)}" download', M)
-    ]
-    for t, u in ((s[1], "capitolul 3"), (TEXTUL + ERATA, "Anexa D")):
-        if f"{len(F)} de tabele" not in t:
-            e.append(f"{u} nu indică {len(F)} de tabele")
-    return e
+    sectiune = gasita[1]
+    fisiere = tabele()
+    declarate, erori = seturile_din_capitolul_3(sectiune)
+    erori += compara_seturile(declarate, fisiere)
+    erori += fara_link_de_descarcare(declarate)
+    for text, loc in ((sectiune, "capitolul 3"), (TEXTUL + ERATA, "Anexa D")):
+        if f"{len(fisiere)} de tabele" not in text:
+            erori.append(f"{loc} nu indică {len(fisiere)} de tabele")
+    return erori
+
+
+# Aceeași cifră, peste tot
+
+NUMARUL_SURSELOR = r"(?:Lista celor|[Cc]orpus\w*[^.\n]{0,25}?|analizate) (\d+) de surse"
+CUVINTE_IN_CORPUS = r"\b1[.,]4\d\d[.,]\d{3}\b"  # orice număr de ordinul totalului
 
 
 @test("Cifrele corpusului sunt aceleași peste tot")
-def _():
-    F = {
-        CALE_LUCRARE: TEXTUL,
-        **{
-            f: (RADACINA / f).read_text(encoding="utf8")
-            for f in ("README.md", ".zenodo.json", "index.html", "metodologie.html")
-        },
-    }
-    e = []
-    x = re.search(
+def cifrele_corpusului():
+    """Prinde un număr de surse sau de cuvinte rămas dintr-o versiune anterioară."""
+    total = re.search(
         r"Total corpus: (\d+) surse, ([\d.]+) cuvinte", REZULTATE["audit_corpus.py"].stdout
     )
-    if not x:
+    if not total:
         return ["audit_corpus.py nu a dat totalul corpusului"]
-    for f, s in F.items():
-        s = re.sub(r"<[^>]+>|[*`]", "", s)
-        e += [
-            f"{f}: „{v} de surse”, nu {x[1]}"
-            for v in set(
-                re.findall(r"(?:Lista celor|[Cc]orpus\w*[^.\n]{0,25}?|analizate) (\d+) de surse", s)
-            )
-            if v != x[1]
-        ]
-        e += [
-            f"{f}: {v} cuvinte în corpus, nu {x[2]}"
-            for v in {v.replace(",", ".") for v in re.findall(r"\b1[.,]4\d\d[.,]\d{3}\b", s)}
-            if v != x[2]
-        ]  # orice număr de ordinul totalului
-    return e
+    surse, cuvinte = total.groups()
+    texte = {CALE_LUCRARE: TEXTUL}
+    for fisier in ("README.md", ".zenodo.json", "index.html", "metodologie.html"):
+        texte[fisier] = continut(fisier)
+    erori = []
+    for fisier, text in texte.items():
+        text = re.sub(r"<[^>]+>|[*`]", "", text)
+        for scris in set(re.findall(NUMARUL_SURSELOR, text)):
+            if scris != surse:
+                erori.append(f"{fisier}: „{scris} de surse”, nu {surse}")
+        for scris in {v.replace(",", ".") for v in re.findall(CUVINTE_IN_CORPUS, text)}:
+            if scris != cuvinte:
+                erori.append(f"{fisier}: {scris} cuvinte în corpus, nu {cuvinte}")
+    return erori
+
+
+# Sub aceste valori, comparația nu mai citește ceea ce trebuie.
+MINIM_COMPARATE = {
+    "cifre": 3000,
+    "afirmații paralele": 700,
+    "valori pe județe": 35,
+    "județe pe hartă": 42,
+    "trimiteri ipoteză–capitol": 20,
+}
 
 
 @test("Lucrarea, fișele, site-ul, README, metadatele și datele spun același lucru")
-def _():
-    N, e = suprafete.toate(
-        [r.stdout for r in REZULTATE.values()]
-        + (
-            []
-            if ARE_TEXTE_EXTERNE
-            else [(REFERINTA / "analyze_pillar2_pillar3.txt").read_text(encoding="utf8")]
-        )
-    )  # fără texte_externe/, acest script nu poate fi rulat; se citește referința
-    mic = {
-        "cifre": 3000,
-        "afirmații paralele": 700,
-        "valori pe județe": 35,
-        "județe pe hartă": 42,
-        "trimiteri ipoteză–capitol": 20,
-    }  # sub aceste valori, comparația nu mai citește ceea ce trebuie
-    return e + [
-        f"numai {N[k]} {k} comparate; se așteptau cel puțin {v}" for k, v in mic.items() if N[k] < v
+def suprafetele():
+    """Comparația făcută de suprafete.py; prinde și o comparație rămasă fără obiect."""
+    iesiri = [rulare.stdout for rulare in REZULTATE.values()]
+    if not ARE_TEXTE_EXTERNE:
+        # Scriptul care le cere nu poate fi rulat; se citește rezultatul de referință.
+        referinta = REFERINTA / "analyze_pillar2_pillar3.txt"
+        iesiri.append(referinta.read_text(encoding="utf8"))
+    comparate, erori = suprafete.toate(iesiri)
+    return erori + [
+        f"numai {comparate[fel]} {fel} comparate; se așteptau cel puțin {minim}"
+        for fel, minim in MINIM_COMPARATE.items()
+        if comparate[fel] < minim
     ]
+
+
+# Controlul citatelor
+
+
+def numaratoare(iesire, rand):
+    """Cifrele unui rând din tabelul scriptului audit_citate.py.
+
+    Coloanele: citate, confirmate, repetate, declarate, fără text, fără loc, alt loc, negăsite.
+    """
+    return [int(n) for n in re.search(rf"(?m)^{rand} +([\d ]+)$", iesire)[1].split()]
+
+
+def cu_punct(n):
+    """Numărul cu punct la mii, ca în lucrare."""
+    return f"{n:,}".replace(",", ".")
+
+
+def cu_de(n):
+    """Numărul urmat de „de”, dacă limba îl cere: „601 citate”, dar „474 de citate”."""
+    return cu_punct(n) + (" de" if n % 100 == 0 or n % 100 > 19 else "")
+
+
+def formulari_despre_citate(iesire):
+    """Locul, textul lui și formularea pe care trebuie să o conțină."""
+    citate, confirmate, repetate, declarate = numaratoare(iesire, "total")[:4]
+    in_lucrare = cu_punct(numaratoare(iesire, "lucrare")[0])
+    pe_site = cu_punct(numaratoare(iesire, "pagini HTML")[0])
+    detalii = re.search(r"(\d+) numai după transcrierea.*?; (\d+) sub 12 caractere", iesire)
+    dupa_transcriere, scurte = detalii.groups()
+    din_surse = confirmate + repetate
+    capitolul = ("capitolul 3", TEXTUL)
+    figura = ("Figura 1", cod.siruri(RADACINA / "scripturi/generate_macro_figures.py"))
+    return [
+        (
+            *capitolul,
+            f"{cu_de(citate)} ocurențe ({in_lucrare} în lucrare și {pe_site} pe site), "
+            f"{cu_punct(din_surse)} reproduc surse",
+        ),
+        (*capitolul, f"Celelalte {cu_punct(declarate)} sunt titluri"),
+        (*capitolul, f"mai scurte de 12 caractere, {scurte} la număr"),
+        (*capitolul, f"În {dupa_transcriere} de cazuri, comparația"),
+        ("antetul lucrării", LUCRAREA, f"{cu_de(din_surse)} citate în lucrare și pe site"),
+        ("anexe.html", continut("anexe.html"), f"{cu_de(din_surse)} citate în lucrare și pe site"),
+        (
+            "README",
+            continut("README.md"),
+            f"{cu_de(citate)} texte între ghilimele, dintre care {cu_punct(din_surse)} sunt citate",
+        ),
+        (*figura, f"{cu_de(citate)} texte între ghilimele"),
+        (
+            *figura,
+            f"{cu_de(din_surse)} citate din surse, regăsite la locul indicat; "
+            f"{cu_punct(declarate)} declarate separat",
+        ),
+    ]
+
+
+def independenta_de_externe(formulare):
+    """Dacă formularea cuprinde numai cifre care se pot calcula fără texte_externe/."""
+    return formulare.startswith("Celelalte") or formulare.endswith("între ghilimele")
 
 
 @test("Cifrele controlului de citate din capitolul 3 sunt cele calculate", "publicare")
-def _():
-    o = REZULTATE["audit_citate.py"].stdout
-    R3 = lambda n: [int(x) for x in re.search(rf"(?m)^{n} +([\d ]+)$", o)[1].split()]
-    l, w, t = R3("lucrare"), R3("pagini HTML"), R3("total")
-    s = lambda x: f"{x:,}".replace(",", ".")
-    sc = re.search(r"(\d+) numai după transcrierea.*?; (\d+) sub 12 caractere", o)
-    C = lambda f: (RADACINA / f).read_text(encoding="utf8")
-    n, r, x = s(t[0]), s(t[1] + t[2]), s(t[3])
-    de = (
-        lambda k: "de " if k % 100 == 0 or k % 100 > 19 else ""
-    )  # „601 citate”, dar „474 de citate”
-    L = [
-        (
-            "capitolul 3",
-            TEXTUL,
-            f"{n} {de(t[0])}ocurențe ({s(l[0])} în lucrare și {s(w[0])} pe site), {r} reproduc surse",
-        ),
-        ("capitolul 3", TEXTUL, f"Celelalte {x} sunt titluri"),
-        ("capitolul 3", TEXTUL, f"mai scurte de 12 caractere, {sc[2]} la număr"),
-        ("capitolul 3", TEXTUL, f"În {sc[1]} de cazuri, comparația"),
-        ("antetul lucrării", LUCRAREA, f"{r} {de(t[1] + t[2])}citate în lucrare și pe site"),
-        ("anexe.html", C("anexe.html"), f"{r} {de(t[1] + t[2])}citate în lucrare și pe site"),
-        (
-            "README",
-            C("README.md"),
-            f"{n} {de(t[0])}texte între ghilimele, dintre care {r} sunt citate",
-        ),
-        (
-            "Figura 1",
-            cod.siruri(RADACINA / "scripturi/generate_macro_figures.py"),
-            f"{n} {de(t[0])}texte între ghilimele",
-        ),
-        (
-            "Figura 1",
-            cod.siruri(RADACINA / "scripturi/generate_macro_figures.py"),
-            f"{r} {de(t[1] + t[2])}citate din surse, regăsite la locul indicat; {x} declarate separat",
-        ),
+def cifrele_controlului_de_citate():
+    """Prinde o cifră despre citate rămasă în urmă după adăugarea ori scoaterea unui citat."""
+    return [
+        f"{loc} nu conține „{formulare}”"
+        for loc, text, formulare in formulari_despre_citate(REZULTATE["audit_citate.py"].stdout)
+        if (ARE_TEXTE_EXTERNE or independenta_de_externe(formulare)) and formulare not in text
     ]
-    if not ARE_TEXTE_EXTERNE:
-        # celelalte cifre se pot calcula numai cu texte_externe/
-        L = [x for x in L if x[2].startswith("Celelalte") or x[2].endswith("între ghilimele")]
-    return [f"{a} nu conține „{f}”" for a, b, f in L if f not in b]
 
 
 @test("Numărul citatelor care cer texte nepublicate este cel calculat")
-def _():
-    n = [int(x) for x in re.search(r"(?m)^total +([\d ]+)$", CITATE_FARA_EXTERNE)[1].split()][4]
-    return (
-        []
-        if f"pentru {n} dintre acestea este nevoie de texte neincluse" in TEXTUL
-        else [f"capitolul 3 nu indică {n} de citate care cer texte neincluse"]
+def citatele_din_texte_nepublicate():
+    fara_text = numaratoare(CITATE_FARA_EXTERNE, "total")[4]
+    if f"pentru {fara_text} dintre acestea este nevoie de texte neincluse" in TEXTUL:
+        return []
+    return [f"capitolul 3 nu indică {fara_text} de citate care cer texte neincluse"]
+
+
+# Comparația modelelor, din capitolul 5
+
+NUMERALE = {7: "Șapte", 8: "Opt", 9: "Nouă", 10: "Zece"}
+EFECTE_E2 = ("TESTUL PRINCIPAL 1", "TESTUL PRINCIPAL 2", "numar_mic − numar_mare")
+
+
+def cu_minus(text):
+    """Textul cu semnul minus tipografic în locul cratimei."""
+    return text.replace("-", "−")
+
+
+def de_la_experimentul(iesire, experiment, model):
+    """Ieșirea începând cu experimentul cerut al unui model.
+
+    Fiecare model are propria serie E1–E4, deschisă de titlul experimentului E1.
+    """
+    seria = iesire.index(f"E1. Cât de orb este codificatorul? ({model})")
+    return iesire[iesire.index(f"{experiment}. ", seria) :]
+
+
+def valori_e1(iesire, model):
+    """Răspunsurile cu orașul identificat corect."""
+    gasit = re.search(
+        r"corect: ([\d,]+%) .*?95% \[([\d,]+)%; ([\d,]+%)\]",
+        de_la_experimentul(iesire, "E1", model),
     )
+    return f"{gasit[1]}; interval de 95%: {gasit[2]}–{gasit[3]}"
+
+
+def valori_e2(iesire, model, efect):
+    """Efectul unei informații adăugate asupra codului."""
+    gasit = re.search(
+        re.escape(efect) + r".*?diferența = ([-\d,]+);.*?90% \[([-\d,]+); ([-\d,]+)\]",
+        de_la_experimentul(iesire, "E2", model),
+    )
+    return cu_minus(f"{gasit[1]}; interval de 90%: de la {gasit[2]} la {gasit[3]}")
+
+
+def valori_e3(iesire, model):
+    """Acordul dintre două codificări ale aceluiași model."""
+    gasit = re.search(model + r", fara și fara_2: .*?acord ([\d,]+%); kappa .*?= ([\d,]+)", iesire)
+    return f"Acord de {gasit[1]}; kappa {gasit[2]}"
+
+
+def valori_e4(iesire, model):
+    """Testul T1, repetat pe orașele cu destule fragmente codificate."""
+    gasit = re.search(
+        r"T1b: N = (\d+); rho = ([-\d,]+); p = ([\d,]+)", de_la_experimentul(iesire, "E4", model)
+    )
+    return cu_minus(f"{NUMERALE[int(gasit[1])]} orașe; ρ = {gasit[2]}; p = {gasit[3]}")
+
+
+def compara_tabelul(iesire, randuri):
+    """Prinde o celulă a tabelului care diferă de valoarea calculată, pentru fiecare model."""
+    erori = []
+    for coloana, model in ((1, "claude"), (2, "gemini")):
+        calculate = [
+            valori_e1(iesire, model),
+            *(valori_e2(iesire, model, efect) for efect in EFECTE_E2),
+            valori_e3(iesire, model),
+            valori_e4(iesire, model),
+        ]
+        for rand, calculat in zip(randuri, calculate):
+            if rand[coloana] != calculat:
+                erori.append(f"{rand[0]}, {model}: „{rand[coloana]}”, calculat „{calculat}”")
+    return erori
+
+
+def compara_concordanta(iesire):
+    """Prinde o cifră greșită din paragraful despre concordanța codurilor celor două modele."""
+    gasit = re.search(
+        r"COMPARAȚIA MODELELOR pe (\d+) .*?\n"
+        r".*?același răspuns (\d+), dintre care NC la ambele (\d+); "
+        r"cod la ambele (\d+), dintre care identic (\d+) și opus (\d+); NC numai la unul (\d+)\n"
+        r".*?comune: ([\d,]+%)",
+        iesire,
+    )
+    fragmente, acelasi, nc_la_ambele, cod_la_ambele, identic, opus, nc_la_unul, orasul = (
+        gasit.groups()
+    )
+    formulari = (
+        f"pentru {acelasi} dintre cele {fragmente} fragmente",
+        f"coincidențe, {nc_la_ambele}, constau",
+        f"un cod pentru {cod_la_ambele} de fragmente, iar pentru {identic} dintre ele",
+        f"În {nc_la_unul} de cazuri, numai unul",
+        f"orașul în {orasul} dintre răspunsuri",
+    )
+    erori = [f"textul nu conține „{f}”" for f in formulari if f not in TEXTUL]
+    if opus != "0":
+        erori.append("există coduri opuse")
+    return erori
 
 
 @test("Comparația Claude–Gemini din capitolul 5 este cea calculată")
-def _():
-    o = REZULTATE["experimente_v4.py"].stdout
-    e = []
-    L = [
-        [c.strip() for c in l.strip("|").split("|")]
-        for l in TEXTUL.splitlines()
-        if re.match(r"\| E[1-4], ", l)
-    ]
-    if len(L) != 6:
-        return [f"tabelul are {len(L)} rânduri, nu 6"]
-    CIF = {7: "Șapte", 8: "Opt", 9: "Nouă", 10: "Zece"}
-    m2 = lambda x: x.replace("-", "−")
-    for k, m in ((1, "claude"), (2, "gemini")):
-        s = {
-            x: o[o.index(f"{x}. ", o.index(f"E1. Cât de orb este codificatorul? ({m})")) :]
-            for x in ("E1", "E2", "E4")
-        }
-        a = re.search(r"corect: ([\d,]+%) .*?95% \[([\d,]+)%; ([\d,]+%)\]", s["E1"])
-        V = [f"{a[1]}; interval de 95%: {a[2]}–{a[3]}"]
-        for u in ("TESTUL PRINCIPAL 1", "TESTUL PRINCIPAL 2", "numar_mic − numar_mare"):
-            a = re.search(
-                re.escape(u) + r".*?diferența = ([-\d,]+);.*?90% \[([-\d,]+); ([-\d,]+)\]", s["E2"]
-            )
-            V.append(m2(f"{a[1]}; interval de 90%: de la {a[2]} la {a[3]}"))
-        a = re.search(m + r", fara și fara_2: .*?acord ([\d,]+%); kappa .*?= ([\d,]+)", o)
-        V.append(f"Acord de {a[1]}; kappa {a[2]}")
-        a = re.search(r"T1b: N = (\d+); rho = ([-\d,]+); p = ([\d,]+)", s["E4"])
-        V.append(m2(f"{CIF[int(a[1])]} orașe; ρ = {a[2]}; p = {a[3]}"))
-        e += [f"{r[0]}, {m}: „{r[k]}”, calculat „{v}”" for r, v in zip(L, V) if r[k] != v]
-    x = re.search(
-        r"COMPARAȚIA MODELELOR pe (\d+) .*?\n.*?același răspuns (\d+), dintre care NC la ambele (\d+); cod la ambele (\d+), dintre care identic (\d+) și opus (\d+); NC numai la unul (\d+)\n.*?comune: ([\d,]+%)",
-        o,
-    )
-    e += [
-        f"textul nu conține „{f}”"
-        for f in (
-            f"pentru {x[2]} dintre cele {x[1]} fragmente",
-            f"coincidențe, {x[3]}, constau",
-            f"un cod pentru {x[4]} de fragmente, iar pentru {x[5]} dintre ele",
-            f"În {x[7]} de cazuri, numai unul",
-            f"orașul în {x[8]} dintre răspunsuri",
-        )
-        if f not in TEXTUL
-    ] + (["există coduri opuse"] if x[6] != "0" else [])
-    return e
+def comparatia_modelelor():
+    """Prinde o cifră a tabelului sau a paragrafului care diferă de ieșirea scriptului."""
+    iesire = REZULTATE["experimente_v4.py"].stdout
+    randuri = [celulele(rand) for rand in TEXTUL.splitlines() if re.match(r"\| E[1-4], ", rand)]
+    if len(randuri) != 6:
+        return [f"tabelul are {len(randuri)} rânduri, nu 6"]
+    return compara_tabelul(iesire, randuri) + compara_concordanta(iesire)
+
+
+# Sursele complementare
+
+OFICIALE = "Documente oficiale"
+NEOFICIALE = "Surse neoficiale"
+
+
+def coduri_pe_categorii(text, loc):
+    """Codurile din fiecare tabel, după titlul care îl precedă, și rândurile fără categorie."""
+    coduri = {OFICIALE: [], NEOFICIALE: []}
+    erori = []
+    categorie = None
+    for rand in text.splitlines():
+        titlu = re.match(rf"(?:### |\*\*)({OFICIALE}|{NEOFICIALE})\b", rand)
+        if titlu:
+            categorie = titlu[1]
+        if not rand.startswith("| ") or rand.startswith("| Formă"):
+            continue
+        if categorie:
+            coduri[categorie].append(re.sub(r"[`*]", "", rand.split("|")[1]).strip())
+        else:
+            erori.append(f"{loc}: rând fără categorie: {rand[:60]}")
+    return coduri, erori
+
+
+def coduri_din_anexa_c():
+    anexa = LUCRAREA[LUCRAREA.rindex("### Surse complementare") :]
+    return coduri_pe_categorii(anexa[: anexa.index("### Bibliografie")], "Anexa C")
+
+
+def coduri_din_atribuire():
+    text = continut("date/ATRIBUIRE_SI_SURSE.md")
+    sectiune = text[text.index("## Surse complementare") + 3 :]
+    return coduri_pe_categorii(re.split(r"\n## ", sectiune)[0], "ATRIBUIRE")
+
+
+def coduri_din_anexe_html():
+    """Codurile din primele două tabele ale secțiunii: întâi oficialele, apoi neoficialele."""
+    pagina = continut("anexe.html")
+    sectiune = pagina[pagina.index('id="surse-complementare"') :]
+    coduri = []
+    for tabel in re.findall(r"(?s)<table.*?</table>", sectiune)[:2]:
+        celule = re.findall(r"<tr><td>(.*?)</td>", tabel)
+        coduri.append([re.sub(r"<[^>]+>", "", celula).strip() for celula in celule])
+    return coduri
+
+
+def neoficiale_in_verdicte(neoficiale):
+    """Prinde o sursă neoficială citată în capitolul 1 sau în caseta unui verdict.
+
+    Capitolul 3 spune că nicio probă principală și niciun verdict nu se sprijină pe o sursă
+    neoficială.
+    """
+    capitolul_1 = LUCRAREA[LUCRAREA.index("\n## 1. ") : LUCRAREA.index("\n## 2. ")]
+    casete = "\n".join(rand for rand in LUCRAREA.splitlines() if rand.startswith(">"))
+    erori = []
+    for forma_de_citare in neoficiale:
+        sursa = re.sub(r", p\. N$", "", forma_de_citare)
+        for loc, text in (("capitolul 1", capitolul_1), ("caseta unui verdict", casete)):
+            if sursa in text or sursa.split()[0] in text:
+                erori.append(f"{sursa}: citată în {loc}, deși este sursă neoficială")
+    return erori
 
 
 @test("Sursele complementare sunt separate în oficiale și neoficiale, la fel peste tot")
-def _():
-    e = []
-    O = "Documente oficiale"
-    N = "Surse neoficiale"
-
-    def liste(t, unde):
-        """Codurile din fiecare tabel, după titlul care îl precedă."""
-        o = {O: [], N: []}
-        k = None
-        for l in t.splitlines():
-            m = re.match(r"(?:### |\*\*)(" + O + "|" + N + r")\b", l)
-            k = m[1] if m else k
-            if l.startswith("| ") and not l.startswith("| Formă"):
-                o[k].append(re.sub(r"[`*]", "", l.split("|")[1]).strip()) if k else e.append(
-                    f"{unde}: rând fără categorie: {l[:60]}"
-                )
-        return o
-
-    c = LUCRAREA[LUCRAREA.rindex("### Surse complementare") :]
-    L = liste(c[: c.index("### Bibliografie")], "Anexa C")
-    a = (RADACINA / "date/ATRIBUIRE_SI_SURSE.md").read_text(encoding="utf8")
-    a = re.split(r"\n## ", a[a.index("## Surse complementare") + 3 :])[0]
-    A = liste(a, "ATRIBUIRE")
-    e += [
-        f"{k}: Anexa C și ATRIBUIRE diferă: {sorted(set(L[k]) ^ set(A[k]))}"
-        for k in L
-        if sorted(L[k]) != sorted(A[k])
-    ] + [f"{k}: listă goală" for k in L if not L[k]]
-    s = (RADACINA / "anexe.html").read_text(encoding="utf8")
-    s = re.findall(r"(?s)<table.*?</table>", s[s.index('id="surse-complementare"') :])[:2]
-    S = [
-        [re.sub(r"<[^>]+>", "", x).strip() for x in re.findall(r"<tr><td>(.*?)</td>", x)] for x in s
-    ]
-    if S != [L[O], L[N]]:
-        e.append("anexe.html: cele două tabele nu sunt cele din Anexa C")
-    # capitolul 3 spune că nicio probă principală și niciun verdict nu se sprijină pe o sursă neoficială
-    cap1 = LUCRAREA[LUCRAREA.index("\n## 1. ") : LUCRAREA.index("\n## 2. ")]
-    casete = "\n".join(l for l in LUCRAREA.splitlines() if l.startswith(">"))
-    for x in L[N]:
-        n = re.sub(r", p\. N$", "", x)
-        e += [
-            f"{n}: citată în {u}, deși este sursă neoficială"
-            for u, z in (("capitolul 1", cap1), ("caseta unui verdict", casete))
-            if n in z or n.split()[0] in z
-        ]
-    return e
+def sursele_complementare():
+    """Prinde o sursă trecută în altă categorie ori lipsă dintr-unul dintre cele trei locuri."""
+    anexa, erori_anexa = coduri_din_anexa_c()
+    atribuire, erori_atribuire = coduri_din_atribuire()
+    erori = erori_anexa + erori_atribuire
+    for categorie in anexa:
+        if sorted(anexa[categorie]) != sorted(atribuire[categorie]):
+            diferite = sorted(set(anexa[categorie]) ^ set(atribuire[categorie]))
+            erori.append(f"{categorie}: Anexa C și ATRIBUIRE diferă: {diferite}")
+    erori += [f"{categorie}: listă goală" for categorie in anexa if not anexa[categorie]]
+    if coduri_din_anexe_html() != [anexa[OFICIALE], anexa[NEOFICIALE]]:
+        erori.append("anexe.html: cele două tabele nu sunt cele din Anexa C")
+    return erori + neoficiale_in_verdicte(anexa[NEOFICIALE])
