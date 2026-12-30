@@ -6,11 +6,14 @@
 Filigranul publicației (caractere mai înalte de 25 pt) și numerele de pagină sunt eliminate. Limitele capitolelor din
 analyze_pillar2_pillar3.py se raportează la liniile textului obținut astfel. Textul conține date personale și nu se redistribuie.
 """
+
 import html
 import re
 import sys
 
-CUVANT = re.compile(r'<word xMin="([\d.-]+)" yMin="([\d.-]+)" xMax="([\d.-]+)" yMax="([\d.-]+)">(.*?)</word>')
+CUVANT = re.compile(
+    r'<word xMin="([\d.-]+)" yMin="([\d.-]+)" xMax="([\d.-]+)" yMax="([\d.-]+)">(.*?)</word>'
+)
 
 
 def main(sursa, destinatie):

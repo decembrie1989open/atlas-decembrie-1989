@@ -34,15 +34,43 @@ ROOT = Path(__file__).resolve().parent.parent
 if "--radacina" in sys.argv:
     ROOT = Path(sys.argv[sys.argv.index("--radacina") + 1]).resolve()
 LUCRARE = "working-paper/atlas-decembrie-1989-working-paper-v3.md"
-PAGINI = ("index.html", "concluzii.html", "pilon1.html", "pilon2.html", "pilon3.html", "bucuresti.html", "metodologie.html", "ghid.html", "anexe.html")
+PAGINI = (
+    "index.html",
+    "concluzii.html",
+    "pilon1.html",
+    "pilon2.html",
+    "pilon3.html",
+    "bucuresti.html",
+    "metodologie.html",
+    "ghid.html",
+    "anexe.html",
+)
 MINIM, TOL_LINII, TOL_PAGINI = 12, 5, 1
 
-SENAT = {r: f"OFF-1994-comisia-senatoriala-{p}" for r, p in {
-    "I": "part1", "II": "part2-media", "III": "part3-timisoara", "IV": "part4-bucuresti", "V": "part5-cluj",
-    "VI": "part6-sibiu", "VII": "part7-national", "VIII": "part8-extern"}.items()}
+SENAT = {
+    r: f"OFF-1994-comisia-senatoriala-{p}"
+    for r, p in {
+        "I": "part1",
+        "II": "part2-media",
+        "III": "part3-timisoara",
+        "IV": "part4-bucuresti",
+        "V": "part5-cluj",
+        "VI": "part6-sibiu",
+        "VII": "part7-national",
+        "VIII": "part8-extern",
+    }.items()
+}
 OPINII = "OFF-1994-comisia-senatoriala-opinii-separate"
-OFF19, OFF19I, OFF22 = "OFF-2019-parchet-militar-rechizitoriu", "OFF-2019-parchet-militar-rechizitoriu-integral", "OFF-2022-parchet-militar-rechizitoriu"
-AS21, SANDRU, AGACHE = "DOS-2011-cedo-asociatia-21-decembrie", "DOS-2009-cedo-sandru-timisoara", "DOS-2009-cedo-agache-tg-secuiesc"
+OFF19, OFF19I, OFF22 = (
+    "OFF-2019-parchet-militar-rechizitoriu",
+    "OFF-2019-parchet-militar-rechizitoriu-integral",
+    "OFF-2022-parchet-militar-rechizitoriu",
+)
+AS21, SANDRU, AGACHE = (
+    "DOS-2011-cedo-asociatia-21-decembrie",
+    "DOS-2009-cedo-sandru-timisoara",
+    "DOS-2009-cedo-agache-tg-secuiesc",
+)
 
 # Transcrieri făcute de autor după scanări: confirmă numai concordanța cu transcrierea, nu cu documentul.
 TRANSCRIERI = {"CAAT-1991", "SINT-1992", "ICTM-1990", "DOSAR", "SINTEZA-1994"}
@@ -52,36 +80,66 @@ FARA_PAGINI = {"STEN-1989"}
 
 # Cum este numită fiecare sursă în text.
 NUME = [
-    (r"OFF-2019-I\b", OFF19I), (r"OFF-2019\b(?!-)", OFF19), (r"OFF-2022\b(?!-)", OFF22), (r"OFF-2006\b(?!-)", "OFF-2006-comisia-tismaneanu-raport"),
-    (r"ORD-2010", "ORD-2010"), (r"ORD-2015", "ORD-2015"), (r"SINT-1992", "SINT-1992"), (r"ÎCCJ-2024", "ICCJ-2024"), (r"CAAT-1991", "CAAT-1991"),
-    (r"ICTM-1990", "ICTM-1990"), (r"STEN-1989", "STEN-1989"), (r"Dosar, ", "DOSAR"), (r"Bălan\b", "BALAN-2011"),
+    (r"OFF-2019-I\b", OFF19I),
+    (r"OFF-2019\b(?!-)", OFF19),
+    (r"OFF-2022\b(?!-)", OFF22),
+    (r"OFF-2006\b(?!-)", "OFF-2006-comisia-tismaneanu-raport"),
+    (r"ORD-2010", "ORD-2010"),
+    (r"ORD-2015", "ORD-2015"),
+    (r"SINT-1992", "SINT-1992"),
+    (r"ÎCCJ-2024", "ICCJ-2024"),
+    (r"CAAT-1991", "CAAT-1991"),
+    (r"ICTM-1990", "ICTM-1990"),
+    (r"STEN-1989", "STEN-1989"),
+    (r"Dosar, ", "DOSAR"),
+    (r"Bălan\b", "BALAN-2011"),
     (r"ARH-1998\b(?!-)", "ARH-1998-cwihp-bulletin10-end-cold-war"),
-    (r"Opini\w+ separat\w*", OPINII), (r"\bSinteza(?: Parchetelor)?\b(?! acțiunilor)", "SINTEZA-1994"),
-    (r"Șandru", SANDRU), (r"„21 Decembrie 1989”", AS21), (r"Agache", AGACHE), (r"Lăpușan", "DOS-2011-cedo-lapusan-cluj"),
-    (r"Mirea\b", "DOS-2016-cedo-ecaterina-mirea"), (r"Apostol\b", "DOS-2016-cedo-elena-apostol"),
-    (r"CPEx", "PRM-1989-cpex-17dec"), (r"nr\. 9/1999|DOS-1999\b(?!-)", "DOS-1999-csj-sentinta9-timisoara"),
+    (r"Opini\w+ separat\w*", OPINII),
+    (r"\bSinteza(?: Parchetelor)?\b(?! acțiunilor)", "SINTEZA-1994"),
+    (r"Șandru", SANDRU),
+    (r"„21 Decembrie 1989”", AS21),
+    (r"Agache", AGACHE),
+    (r"Lăpușan", "DOS-2011-cedo-lapusan-cluj"),
+    (r"Mirea\b", "DOS-2016-cedo-ecaterina-mirea"),
+    (r"Apostol\b", "DOS-2016-cedo-elena-apostol"),
+    (r"CPEx", "PRM-1989-cpex-17dec"),
+    (r"nr\. 9/1999|DOS-1999\b(?!-)", "DOS-1999-csj-sentinta9-timisoara"),
 ]
-PDF = {"rechizitoriu_revolutie.pdf": OFF22, "rechizitoriu_Revolutia_1989.pdf": OFF19I, "ICCJ_Revolutie.pdf": "ICCJ-2024",
-       "Raport_Parchet_Militar_-_crime_Revolutie_-_1992_Luju.pdf": "SINT-1992", "Victimele-Revolutiei.pdf": "BALAN-2011",
-       "ordonanta_clasare_14_10_2015.pdf": "ORD-2015"}
+PDF = {
+    "rechizitoriu_revolutie.pdf": OFF22,
+    "rechizitoriu_Revolutia_1989.pdf": OFF19I,
+    "ICCJ_Revolutie.pdf": "ICCJ-2024",
+    "Raport_Parchet_Militar_-_crime_Revolutie_-_1992_Luju.pdf": "SINT-1992",
+    "Victimele-Revolutiei.pdf": "BALAN-2011",
+    "ordonanta_clasare_14_10_2015.pdf": "ORD-2015",
+}
 
-BLOCURI = ("p|li|ul|ol|tr|table|thead|tbody|h[1-6]|div|section|article|header|footer|main|nav|figure|figcaption|details|summary|"
-           "blockquote|dl|dt|dd|svg|text|button|aside|caption")
+BLOCURI = (
+    "p|li|ul|ol|tr|table|thead|tbody|h[1-6]|div|section|article|header|footer|main|nav|figure|figcaption|details|summary|"
+    "blockquote|dl|dt|dd|svg|text|button|aside|caption"
+)
 INTERVAL = r"(\d+)(?:\s?[–-]\s?L?(\d+))?"
-RX = re.compile("|".join(
-    [f"(?P<s{i}>{rx})" for i, (rx, _) in enumerate(NUME)]
-    + [r"(?P<id>\b(?:OFF|ARH|DOS|PRM)-\d{4}-[A-Za-z0-9-]*[A-Za-z0-9])",
-       r"(?P<parte>\b(?:Partea|Părții|Părțile|P\.) (?:a )?(?P<rom>VIII|VII|VI|V|IV|III|II|I)\b(?:-a)?)",
-       r"(?P<vol>\bVol\. ?(?P<nrvol>1[0-3]|[1-9])\b)",
-       rf"(?P<L>\bL ?{INTERVAL})",
-       rf"(?P<p>\bp\. ?{INTERVAL}(?P<rest>(?:(?:, | și ){INTERVAL}(?![\d.:]| (?:de|decembrie|ianuarie|morți|răniți)\b))*))",
-       rf"(?P<par>§ ?{INTERVAL})",
-       rf"(?P<ep>\bep\. ?{INTERVAL}(?P<repi>(?:, \d+)*))",
-       r"(?P<link>⟦(?P<nl>\d+)⟧)"]))
+RX = re.compile(
+    "|".join(
+        [f"(?P<s{i}>{rx})" for i, (rx, _) in enumerate(NUME)]
+        + [
+            r"(?P<id>\b(?:OFF|ARH|DOS|PRM)-\d{4}-[A-Za-z0-9-]*[A-Za-z0-9])",
+            r"(?P<parte>\b(?:Partea|Părții|Părțile|P\.) (?:a )?(?P<rom>VIII|VII|VI|V|IV|III|II|I)\b(?:-a)?)",
+            r"(?P<vol>\bVol\. ?(?P<nrvol>1[0-3]|[1-9])\b)",
+            rf"(?P<L>\bL ?{INTERVAL})",
+            rf"(?P<p>\bp\. ?{INTERVAL}(?P<rest>(?:(?:, | și ){INTERVAL}(?![\d.:]| (?:de|decembrie|ianuarie|morți|răniți)\b))*))",
+            rf"(?P<par>§ ?{INTERVAL})",
+            rf"(?P<ep>\bep\. ?{INTERVAL}(?P<repi>(?:, \d+)*))",
+            r"(?P<link>⟦(?P<nl>\d+)⟧)",
+        ]
+    )
+)
 
 
 def norm(s):
-    return "".join(c for c in unicodedata.normalize("NFKD", s.lower()) if c.isascii() and c.isalnum())
+    return "".join(
+        c for c in unicodedata.normalize("NFKD", s.lower()) if c.isascii() and c.isalnum()
+    )
 
 
 def segmente(citat):
@@ -90,6 +148,7 @@ def segmente(citat):
 
 
 # --- Textele-sursă ---------------------------------------------------------------------------------------------------------
+
 
 class Sursa:
     def __init__(self, cale):
@@ -131,7 +190,10 @@ class Sursa:
             if x not in self.paragraf:
                 return False
             urm = min((n for n in self.paragraf if n > y), default=None)
-            return a >= self.paragraf[x] - TOL_LINII and b <= (self.paragraf[urm] if urm else len(self.linii)) + TOL_LINII
+            return (
+                a >= self.paragraf[x] - TOL_LINII
+                and b <= (self.paragraf[urm] if urm else len(self.linii)) + TOL_LINII
+            )
         tol = 0 if fel == "ep" else TOL_PAGINI
         pa, pb = self.pagina[a - 1], self.pagina[b - 1]
         return pa is not None and pa >= x - tol and pb <= y + tol
@@ -143,7 +205,11 @@ class Sursa:
 
 def incarca_surse():
     surse = {}
-    for d in ("texte",) if "--fara-externe" in sys.argv else ("texte", "texte_externe", "texte_externe/complementare"):   # opțiunea arată ce poate verifica un cititor care are numai repository-ul
+    for d in (
+        ("texte",)
+        if "--fara-externe" in sys.argv
+        else ("texte", "texte_externe", "texte_externe/complementare")
+    ):  # opțiunea arată ce poate verifica un cititor care are numai repository-ul
         for p in sorted((ROOT / d).glob("*.txt")):
             surse[p.stem] = Sursa(p)
     return surse
@@ -151,10 +217,11 @@ def incarca_surse():
 
 # --- Documentele verificate --------------------------------------------------------------------------------------------------
 
+
 def blocuri_md(t):
     """[(linia, text, linkuri)] pentru fiecare rând din Markdown (un rând este un paragraf sau un rând de tabel)."""
     i, j = t.index("\n## Anexa D"), t.index("\n## Anexa E")
-    t = t[:i] + "\n" * t.count("\n", i, j) + t[j:]   # erata lipsește, dar numerele liniilor rămân
+    t = t[:i] + "\n" * t.count("\n", i, j) + t[j:]  # erata lipsește, dar numerele liniilor rămân
     out = []
     for nr, rand in enumerate(t.split("\n"), 1):
         linkuri = []
@@ -162,6 +229,7 @@ def blocuri_md(t):
         def link(m):
             linkuri.append(m[2])
             return f"{m[1]}⟦{len(linkuri) - 1}⟧"
+
         rand = re.sub(r"\[((?:[^\[\]]|\[[^\]]*\])*)\]\(([^)\s]+)\)", link, rand)
         rand = re.sub(r"[*`]", "", re.sub(r"!(?=\S)", "", rand))
         if rand.strip():
@@ -171,15 +239,22 @@ def blocuri_md(t):
 
 def blocuri_html(t):
     """Aceeași structură pentru textul vizibil al unei pagini HTML; tabelele de erată sunt excluse."""
+
     def gol(m):
         return "\n" * m[0].count("\n")
-    for rx in (r"<!--.*?-->", r"<(script|style|head|noscript)\b.*?</\1>", r"<tbody id=\"errata.*?</tbody>"):
+
+    for rx in (
+        r"<!--.*?-->",
+        r"<(script|style|head|noscript)\b.*?</\1>",
+        r"<tbody id=\"errata.*?</tbody>",
+    ):
         t = re.sub(rx, gol, t, flags=re.S)
     linkuri_toate, out = [], []
 
     def link(m):
         linkuri_toate.append(html.unescape(m[1]))
         return f"{m[2]}⟦{len(linkuri_toate) - 1}⟧"
+
     t = re.sub(r"<a\b[^>]*?href=\"([^\"]*)\"[^>]*>(.*?)</a>", link, t, flags=re.S)
     t = re.sub(rf"</?(?:{BLOCURI})\b[^>]*>", "\x00", t)
     t = re.sub(r"</t[dh]>", " | ", t)
@@ -188,7 +263,9 @@ def blocuri_html(t):
     for b in t.split("\x00"):
         text = re.sub(r"\s+", " ", b).strip()
         if text:
-            out.append((nr + len(b[:len(b) - len(b.lstrip())].split("\n")) - 1, text, linkuri_toate))
+            out.append(
+                (nr + len(b[: len(b) - len(b.lstrip())].split("\n")) - 1, text, linkuri_toate)
+            )
         nr += b.count("\n")
     return out
 
@@ -215,10 +292,12 @@ def intervale(m, grup, rest=None):
     """Intervalele unei trimiteri: „p. 163, 251–252” → [(163, 163), (251, 252)]."""
     coada = m[rest] or "" if rest else ""
     out = []
-    for x in re.findall(INTERVAL, m[grup][:len(m[grup]) - len(coada)])[:1] + re.findall(INTERVAL, coada):
+    for x in re.findall(INTERVAL, m[grup][: len(m[grup]) - len(coada)])[:1] + re.findall(
+        INTERVAL, coada
+    ):
         a, b = int(x[0]), int(x[1] or x[0])
         if b < a:  # forma prescurtată: 1043–47
-            b = int(str(a)[:len(str(a)) - len(str(b))] + str(b))
+            b = int(str(a)[: len(str(a)) - len(str(b))] + str(b))
         out.append((a, b))
     return out
 
@@ -233,7 +312,11 @@ def tip_loc(sid):
         return {"L", "§"}
     if sid.startswith("PRM-1989-sri"):
         return {"L", "p"}
-    if sid in (OFF22, OFF19I) or sid in TRANSCRIERI or sid in ("ORD-2015", "BALAN-2011", "ICCJ-2024"):
+    if (
+        sid in (OFF22, OFF19I)
+        or sid in TRANSCRIERI
+        or sid in ("ORD-2015", "BALAN-2011", "ICCJ-2024")
+    ):
         return {"p"}
     return {"L"}
 
@@ -253,7 +336,14 @@ def trimiteri(blocuri, toate_id):
             elif m["parte"]:
                 sid = SENAT[m["rom"]]
             elif m["vol"]:
-                sid = next((s for s in toate_id if re.fullmatch(rf"PRM-1989-sri-fond-11408-vol{m['nrvol']}(?:-.*)?", s)), None)
+                sid = next(
+                    (
+                        s
+                        for s in toate_id
+                        if re.fullmatch(rf"PRM-1989-sri-fond-11408-vol{m['nrvol']}(?:-.*)?", s)
+                    ),
+                    None,
+                )
             if sid:
                 for t in tip_loc(sid):
                     numita[t] = sid
@@ -270,10 +360,23 @@ def trimiteri(blocuri, toate_id):
                     nou = Trimitere(m.start(), PDF[y[1]], [("p", int(y[2]), int(y[2]))], True)
                 else:
                     continue
-                ant = out[-1] if out and not out[-1].exact and not re.search(r"[;()⟧]", text[out[-1].poz:m.start()]) else None
-                if ant and ant.locuri[0][0] == nou.locuri[0][0]:  # textul linkului: „L160–192”, „p. 25”
+                ant = (
+                    out[-1]
+                    if out
+                    and not out[-1].exact
+                    and not re.search(r"[;()⟧]", text[out[-1].poz : m.start()])
+                    else None
+                )
+                if (
+                    ant and ant.locuri[0][0] == nou.locuri[0][0]
+                ):  # textul linkului: „L160–192”, „p. 25”
                     fel_l, a, b = nou.locuri[0]
-                    if fel_l == "L" and ant.locuri[0][1:] != (a, b) or fel_l == "p" and not any(p1 <= a <= p2 for _, p1, p2 in ant.locuri):
+                    if (
+                        fel_l == "L"
+                        and ant.locuri[0][1:] != (a, b)
+                        or fel_l == "p"
+                        and not any(p1 <= a <= p2 for _, p1, p2 in ant.locuri)
+                    ):
                         nepotriviri.append((nr, f"{ant.locuri} ≠ {href.rsplit('/', 1)[-1]}"))
                     if fel_l == "p":
                         nou.locuri = ant.locuri
@@ -281,7 +384,16 @@ def trimiteri(blocuri, toate_id):
                 out.append(nou)
                 numita[nou.locuri[0][0]] = nou.sursa
                 continue
-            fel, loc = next((f, intervale(m, g, r)) for f, g, r in (("L", "L", None), ("p", "p", "rest"), ("§", "par", None), ("ep", "ep", "repi")) if m[g])
+            fel, loc = next(
+                (f, intervale(m, g, r))
+                for f, g, r in (
+                    ("L", "L", None),
+                    ("p", "p", "rest"),
+                    ("§", "par", None),
+                    ("ep", "ep", "repi"),
+                )
+                if m[g]
+            )
             if fel in numita:
                 out.append(Trimitere(m.start(), numita[fel], [(fel, a, b) for a, b in loc]))
         rezultat.append(out)
@@ -292,22 +404,49 @@ def propozitie(text, a, b):
     """Limitele propoziției care conține citatul; rândurile de tabel se iau întregi."""
     if text.lstrip().startswith("|") or " | " in text:
         return 0, len(text)
-    limite = [0] + [m.end() for m in re.finditer(r"(?<![ (][A-Za-z])(?<!\b[Aa]rt)(?<!\bgl)(?<!\bnr)[.!?]”?\)?\s+(?=[A-ZĂÂÎȘȚ„*])", text)] + [len(text)]
+    limite = (
+        [0]
+        + [
+            m.end()
+            for m in re.finditer(
+                r"(?<![ (][A-Za-z])(?<!\b[Aa]rt)(?<!\bgl)(?<!\bnr)[.!?]”?\)?\s+(?=[A-ZĂÂÎȘȚ„*])",
+                text,
+            )
+        ]
+        + [len(text)]
+    )
     return max(x for x in limite if x <= a), min(x for x in limite if x >= b)
 
 
 # --- Verificarea ----------------------------------------------------------------------------------------------------------------
+
 
 def controleaza(segs, trimise, surse):
     """(confirmat, sursa, locul, surse lipsă): toate segmentele trebuie să se afle la locurile indicate."""
     sursa, loc, gasite = None, None, 0
     for seg in segs:
         for t in trimise:
-            ap = next(((a, b) for a, b in surse[t.sursa].aparitii(seg) if any(surse[t.sursa].in_loc(a, b, x) for x in t.locuri)), None) if t.sursa in surse else None
+            ap = (
+                next(
+                    (
+                        (a, b)
+                        for a, b in surse[t.sursa].aparitii(seg)
+                        if any(surse[t.sursa].in_loc(a, b, x) for x in t.locuri)
+                    ),
+                    None,
+                )
+                if t.sursa in surse
+                else None
+            )
             if ap:
                 sursa, loc, gasite = t.sursa, surse[t.sursa].descrie(*ap), gasite + 1
                 break
-    return bool(segs) and gasite == len(segs), sursa, loc, sorted({t.sursa for t in trimise if t.sursa not in surse})
+    return (
+        bool(segs) and gasite == len(segs),
+        sursa,
+        loc,
+        sorted({t.sursa for t in trimise if t.sursa not in surse}),
+    )
 
 
 def cauta(segs, surse, intai=()):
@@ -339,9 +478,16 @@ def verifica_document(nume, blocuri, surse, exceptii):
         if deschis:
             nepotriviri.append((nr, "ghilimele deschise și neînchise"))
         for a, b in poz:
-            citat = re.sub(r"⟦\d+⟧", "", text[a + 1:b - 1])
+            citat = re.sub(r"⟦\d+⟧", "", text[a + 1 : b - 1])
             segs = [norm(s) for s in segmente(citat)]
-            r = {"doc": nume, "linie": nr, "citat": citat, "scurt": all(len(s) < MINIM for s in segs), "sursa": None, "loc": None}
+            r = {
+                "doc": nume,
+                "linie": nr,
+                "citat": citat,
+                "scurt": all(len(s) < MINIM for s in segs),
+                "sursa": None,
+                "loc": None,
+            }
             rez.append(r)
             if not r["scurt"]:
                 segs = [s for s in segs if len(s) >= MINIM]
@@ -349,17 +495,28 @@ def verifica_document(nume, blocuri, surse, exceptii):
             declarat = next((e for e in exc if not e["forma_in_sursa"]), None)
             p1, p2 = propozitie(text, a, b)
             afara = [t for t in tr if not a <= t.poz < b]
-            vecine = [t for t in afara if p1 <= t.poz < p2] or [t for t in afara if t.poz >= b][:1] + [t for t in afara if t.poz < a][-1:]
-            par = re.match(r"[\s,;.⟦⟧\d]*(\([^()]*(?:\([^()]*\)[^()]*)*\))", text[b:])  # paranteza lipită de citat are întâietate
-            vecine = [t for t in afara if par and b + par.start(1) <= t.poz < b + par.end(1)] or vecine
-            r["indicat"] = "; ".join(f"{t.sursa} {', '.join(f'{f} {x}' + (f'–{y}' if y != x else '') for f, x, y in t.locuri)}" for t in vecine)
+            vecine = [t for t in afara if p1 <= t.poz < p2] or [t for t in afara if t.poz >= b][
+                :1
+            ] + [t for t in afara if t.poz < a][-1:]
+            par = re.match(
+                r"[\s,;.⟦⟧\d]*(\([^()]*(?:\([^()]*\)[^()]*)*\))", text[b:]
+            )  # paranteza lipită de citat are întâietate
+            vecine = [
+                t for t in afara if par and b + par.start(1) <= t.poz < b + par.end(1)
+            ] or vecine
+            r["indicat"] = "; ".join(
+                f"{t.sursa} {', '.join(f'{f} {x}' + (f'–{y}' if y != x else '') for f, x, y in t.locuri)}"
+                for t in vecine
+            )
             if declarat:
                 declarat["folosita"] = True
                 r.update(stare="exceptie", motiv=declarat["categorie"])
                 continue
             ok, sid, loc, lipsa = controleaza(segs, vecine, surse)
             for e in exc if not ok else ():
-                ok, sid, loc, lipsa_e = controleaza([norm(s) for s in segmente(e["forma_in_sursa"])], vecine, surse)
+                ok, sid, loc, lipsa_e = controleaza(
+                    [norm(s) for s in segmente(e["forma_in_sursa"])], vecine, surse
+                )
                 lipsa = lipsa or lipsa_e
                 if ok or lipsa:
                     e["folosita"] = True
@@ -374,10 +531,28 @@ def verifica_document(nume, blocuri, surse, exceptii):
                 r["stare"] = "fara_loc" if not vecine else "alt_loc" if r["gasit"] else "negasit"
     return rez, nepotriviri
 
+
 EXTERNE = [
-    "OFF-2006-comisia-tismaneanu-raport", OFF19I, OFF22, AS21, SANDRU, AGACHE, "PRM-1989-teleconferinta-17dec", "ARH-1989-cwihp-edossier5-romania",
-    "ARH-1989-nsarchive-malta-summit", "ARH-1989-uk-fcdo-british-eyes", "ARH-1998-cwihp-bulletin10-end-cold-war", "ORD-2010", "ORD-2015", "SINT-1992",
-    "BALAN-2011", "ICCJ-2024", "CAAT-1991", "ICTM-1990", "SINTEZA-1994", "STEN-1989",
+    "OFF-2006-comisia-tismaneanu-raport",
+    OFF19I,
+    OFF22,
+    AS21,
+    SANDRU,
+    AGACHE,
+    "PRM-1989-teleconferinta-17dec",
+    "ARH-1989-cwihp-edossier5-romania",
+    "ARH-1989-nsarchive-malta-summit",
+    "ARH-1989-uk-fcdo-british-eyes",
+    "ARH-1998-cwihp-bulletin10-end-cold-war",
+    "ORD-2010",
+    "ORD-2015",
+    "SINT-1992",
+    "BALAN-2011",
+    "ICCJ-2024",
+    "CAAT-1991",
+    "ICTM-1990",
+    "SINTEZA-1994",
+    "STEN-1989",
 ]
 
 
@@ -395,46 +570,100 @@ def main():
     # Un citat fără trimitere în paragraf este acceptat numai dacă textul lui este confirmat la altă apariție.
     controlate = [(norm(r["citat"]), r) for r in rez if r["stare"] in ("confirmat", "indisponibil")]
     for r in rez:
-        if r["stare"] == "fara_loc" and (c := next((c for n, c in controlate if norm(r["citat"]) in n and (not r["scurt"] or norm(r["citat"]) == n)), None)):
-            r.update(stare="repetat" if c["stare"] == "confirmat" else "indisponibil", sursa=c["sursa"], loc=c["loc"])
+        if r["stare"] == "fara_loc" and (
+            c := next(
+                (
+                    c
+                    for n, c in controlate
+                    if norm(r["citat"]) in n and (not r["scurt"] or norm(r["citat"]) == n)
+                ),
+                None,
+            )
+        ):
+            r.update(
+                stare="repetat" if c["stare"] == "confirmat" else "indisponibil",
+                sursa=c["sursa"],
+                loc=c["loc"],
+            )
 
     print("=== CONTROLUL CITATELOR DIN LUCRARE ȘI DIN PAGINILE HTML ===")
     lipsa = [s for s in EXTERNE if s not in surse]
-    print(f"Texte-sursă disponibile: {len(surse)}" + (f"; lipsesc local {len(lipsa)}" if lipsa else ""))
+    print(
+        f"Texte-sursă disponibile: {len(surse)}"
+        + (f"; lipsesc local {len(lipsa)}" if lipsa else "")
+    )
     stari = ("confirmat", "repetat", "exceptie", "indisponibil", "fara_loc", "alt_loc", "negasit")
-    etichete = ("confirmate", "repetate", "declarate", "fără text", "fără loc", "alt loc", "negăsite")
+    etichete = (
+        "confirmate",
+        "repetate",
+        "declarate",
+        "fără text",
+        "fără loc",
+        "alt loc",
+        "negăsite",
+    )
     print(f"\n{'document':18s}{'citate':>8s}" + "".join(f"{e:>12s}" for e in etichete))
     for nume in [*documente, "pagini HTML", "total"]:
-        c = Counter(r["stare"] for r in rez if nume in (r["doc"], "total") or nume == "pagini HTML" and r["doc"] != "lucrare")
+        c = Counter(
+            r["stare"]
+            for r in rez
+            if nume in (r["doc"], "total") or nume == "pagini HTML" and r["doc"] != "lucrare"
+        )
         print(f"{nume:18s}{sum(c.values()):8d}" + "".join(f"{c[s]:12d}" for s in stari))
     conf = [r for r in rez if r["stare"] in ("confirmat", "repetat")]
-    print(f"\nDintre cele {len(conf)} confirmate sau repetate: {sum(r['sursa'] in TRANSCRIERI for r in conf)} numai după transcrierea de lucru a unei scanări; "
-          f"{sum(r['scurt'] for r in conf)} sub {MINIM} caractere; {sum('varianta' in r for r in conf)} prin forma din sursă declarată în listă.")
-    print("Declarate în date/citate_exceptii.csv: " + "; ".join(f"{k}: {v}" for k, v in sorted(Counter(r["motiv"] for r in rez if r["stare"] == "exceptie").items())))
+    print(
+        f"\nDintre cele {len(conf)} confirmate sau repetate: {sum(r['sursa'] in TRANSCRIERI for r in conf)} numai după transcrierea de lucru a unei scanări; "
+        f"{sum(r['scurt'] for r in conf)} sub {MINIM} caractere; {sum('varianta' in r for r in conf)} prin forma din sursă declarată în listă."
+    )
+    print(
+        "Declarate în date/citate_exceptii.csv: "
+        + "; ".join(
+            f"{k}: {v}"
+            for k, v in sorted(Counter(r["motiv"] for r in rez if r["stare"] == "exceptie").items())
+        )
+    )
     fara_text = [r for r in rez if r["stare"] == "indisponibil"]
     if fara_text:
         n = Counter(s for r in fara_text for s in r["sursa"].split(", "))
-        print(f"Necontrolate: {len(fara_text)} citate, deoarece textul-sursă nu se află în texte_externe/ (vezi texte/README.md). Pe surse, un citat putând "
-              "trimite la mai multe: " + "; ".join(f"{k}: {v}" for k, v in n.most_common()))
+        print(
+            f"Necontrolate: {len(fara_text)} citate, deoarece textul-sursă nu se află în texte_externe/ (vezi texte/README.md). Pe surse, un citat putând "
+            "trimite la mai multe: " + "; ".join(f"{k}: {v}" for k, v in n.most_common())
+        )
 
     if "--detalii" in sys.argv:
         for r in rez:
-            print(f"  {r['doc']}:{r['linie']} [{r['stare']}{', ' + r['motiv'] if 'motiv' in r else ''}] „{r['citat'][:70]}” {r['sursa'] or ''} {r['loc'] or ''}")
+            print(
+                f"  {r['doc']}:{r['linie']} [{r['stare']}{', ' + r['motiv'] if 'motiv' in r else ''}] „{r['citat'][:70]}” {r['sursa'] or ''} {r['loc'] or ''}"
+            )
 
     probleme = [r for r in rez if r["stare"] in ("negasit", "alt_loc", "fara_loc")]
     nefolosite = [e for x in exceptii.values() for e in x if not e["folosita"]]
     for r in probleme:
-        fel = {"negasit": "NEGĂSIT", "alt_loc": "ÎN AFARA LOCULUI INDICAT", "fara_loc": "FĂRĂ TRIMITERE"}[r["stare"]]
-        print(f"  [{fel}] {r['doc']}:{r['linie']} „{r['citat'][:110]}” | indicat: {r['indicat'] or '—'}"
-              + (" | găsit: " + "; ".join(f"{s} {l}" for s, l in r["gasit"]) if r.get("gasit") else ""))
+        fel = {
+            "negasit": "NEGĂSIT",
+            "alt_loc": "ÎN AFARA LOCULUI INDICAT",
+            "fara_loc": "FĂRĂ TRIMITERE",
+        }[r["stare"]]
+        print(
+            f"  [{fel}] {r['doc']}:{r['linie']} „{r['citat'][:110]}” | indicat: {r['indicat'] or '—'}"
+            + (
+                " | găsit: " + "; ".join(f"{s} {l}" for s, l in r["gasit"])
+                if r.get("gasit")
+                else ""
+            )
+        )
     for d, nr, x in linkuri:
         print(f"  [LINK] {d}:{nr} {x}")
     for e in nefolosite:
         print(f"  [EXCEPȚIE NEFOLOSITĂ] „{e['text'][:90]}”")
     if probleme or linkuri or nefolosite:
-        print(f"\n[EROARE] {len(probleme)} citate, {len(linkuri)} linkuri, {len(nefolosite)} excepții nefolosite.")
+        print(
+            f"\n[EROARE] {len(probleme)} citate, {len(linkuri)} linkuri, {len(nefolosite)} excepții nefolosite."
+        )
         sys.exit(1)
-    print("\n[OK] Fiecare citat controlat se află în sursa și la locul indicate. Interpretarea, contextul omis și exactitatea transcrierilor nu sunt verificate.")
+    print(
+        "\n[OK] Fiecare citat controlat se află în sursa și la locul indicate. Interpretarea, contextul omis și exactitatea transcrierilor nu sunt verificate."
+    )
 
 
 if __name__ == "__main__":

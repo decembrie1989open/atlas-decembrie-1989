@@ -193,38 +193,63 @@ def audit_ipoteze(cache: dict):
 def main():
     txt_files = sorted(TEXTE_DIR.glob("*.txt"))
     total_words = sum(
-        len(p.read_text(encoding="utf-8", errors="replace").split())
-        for p in txt_files
+        len(p.read_text(encoding="utf-8", errors="replace").split()) for p in txt_files
     )
     cache = {}
     ex_cnt, ex_ext, ex_err = audit_extractii(cache)
     hip_cnt, hip_ext, hip_err = audit_ipoteze(cache)
 
     print("=== AUDIT DETERMINIST CORPUS PUBLIC — ATLASUL DECEMBRIE 1989 ===")
-    print(f"Surse incluse în repository (texte/*.txt): {len(txt_files)} fișiere ({total_words:,} cuvinte)".replace(",", "."))
+    print(
+        f"Surse incluse în repository (texte/*.txt): {len(txt_files)} fișiere ({total_words:,} cuvinte)".replace(
+            ",", "."
+        )
+    )
     n_local = sum(1 for s in EXTERNAL_ONLY_SOURCES if (TEXTE_EXT_DIR / f"{s}.txt").exists())
-    print(f"Surse neincluse (link oficial, redistribuire restrânsă): {len(EXTERNAL_ONLY_SOURCES)} surse | descărcate local în texte_externe/: {n_local}")
+    print(
+        f"Surse neincluse (link oficial, redistribuire restrânsă): {len(EXTERNAL_ONLY_SOURCES)} surse | descărcate local în texte_externe/: {n_local}"
+    )
     print(f"Extracții verificate verbatim (extractii/): {ex_cnt} blocuri | Erori: {len(ex_err)}")
-    print(f"Ancore verificate verbatim (ipoteze/HIP-*.md): {hip_cnt} ancore | Erori: {len(hip_err)}"
-          f" (din care {len(local_ext_checked)} pe copii locale ale surselor externe)")
-    print("Notă: verificarea confirmă că fiecare segment citat (>=12 caractere normalizate) există în fereastra liniilor indicate (±5);")
+    print(
+        f"Ancore verificate verbatim (ipoteze/HIP-*.md): {hip_cnt} ancore | Erori: {len(hip_err)}"
+        f" (din care {len(local_ext_checked)} pe copii locale ale surselor externe)"
+    )
+    print(
+        "Notă: verificarea confirmă că fiecare segment citat (>=12 caractere normalizate) există în fereastra liniilor indicate (±5);"
+    )
     print("      nu verifică interpretarea, contextul omis sau erorile OCR ale textului-sursă.")
     if ex_ext or hip_ext:
         print(f"Note externe neincluse (verificabile prin link oficial): {ex_ext + hip_ext}")
 
     all_errors = ex_err + hip_err
-    cuv_sri = sum(len(p.read_text(encoding="utf-8", errors="replace").split())
-                  for p in txt_files if p.stem.startswith("PRM-1989-sri-"))
+    cuv_sri = sum(
+        len(p.read_text(encoding="utf-8", errors="replace").split())
+        for p in txt_files
+        if p.stem.startswith("PRM-1989-sri-")
+    )
     cuv_ext = sum(CUVINTE_EXTERNE.values())
     total = total_words + cuv_ext
-    print(f"\nTotal corpus: {len(txt_files) + len(CUVINTE_EXTERNE)} surse, {total:,} cuvinte"
-          f" = {len(txt_files)} incluse ({total_words:,}) + {len(CUVINTE_EXTERNE)} externe ({cuv_ext:,})".replace(",", ".").replace("surse.", "surse,"))
-    print(f"Fondul SRI 11408: {cuv_sri:,} cuvinte".replace(",", ".")
-          + f" ({100 * cuv_sri / total:.1f}%); în afara lui: {100 * (total - cuv_sri) / total:.1f}%".replace(".", ","))
+    print(
+        f"\nTotal corpus: {len(txt_files) + len(CUVINTE_EXTERNE)} surse, {total:,} cuvinte"
+        f" = {len(txt_files)} incluse ({total_words:,}) + {len(CUVINTE_EXTERNE)} externe ({cuv_ext:,})".replace(
+            ",", "."
+        ).replace("surse.", "surse,")
+    )
+    print(
+        f"Fondul SRI 11408: {cuv_sri:,} cuvinte".replace(",", ".")
+        + f" ({100 * cuv_sri / total:.1f}%); în afara lui: {100 * (total - cuv_sri) / total:.1f}%".replace(
+            ".", ","
+        )
+    )
     for sid, n in CUVINTE_EXTERNE.items():
         p = TEXTE_EXT_DIR / f"{sid}.txt"
-        if p.exists() and (real := len(p.read_text(encoding="utf-8", errors="replace").split())) != n:
-            print(f"Notă: copia locală {sid} are {real} cuvinte, față de {n} în copia de lucru a studiului.")
+        if (
+            p.exists()
+            and (real := len(p.read_text(encoding="utf-8", errors="replace").split())) != n
+        ):
+            print(
+                f"Notă: copia locală {sid} are {real} cuvinte, față de {n} în copia de lucru a studiului."
+            )
 
     if all_errors:
         print("\n--- ERORI DETECTATE ---")
@@ -232,7 +257,9 @@ def main():
             print("  [FAIL]", e)
         sys.exit(1)
 
-    print("\n[OK] Toate sursele oficiale și citatele ancorate verbatim au fost verificate cu 0 erori.")
+    print(
+        "\n[OK] Toate sursele oficiale și citatele ancorate verbatim au fost verificate cu 0 erori."
+    )
     sys.exit(0)
 
 

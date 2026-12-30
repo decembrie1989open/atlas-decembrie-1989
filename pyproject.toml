@@ -1,0 +1,4 @@
+# Numai forma codului: python3 -m ruff format scripturi teste
+[tool.ruff]
+line-length = 100
+target-version = "py312"

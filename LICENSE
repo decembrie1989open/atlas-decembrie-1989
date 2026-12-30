@@ -26,7 +26,7 @@ Acest depozit conține patru categorii de materiale, cu regimuri juridice diferi
 
 2. COD SURSĂ — MIT License
 
-   Se aplică: `scripturi/`, `teste/` (inclusiv rezultatele de referință), `assets/site.js`,
+   Se aplică: `scripturi/`, `teste/` (inclusiv rezultatele de referință), `pyproject.toml`, `assets/site.js`,
    `.githooks/`, `.github/`, `.gitattributes`, `.gitignore`, `.nojekyll` și codul JavaScript
    scris direct în paginile site-ului.
 

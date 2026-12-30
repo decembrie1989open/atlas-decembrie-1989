@@ -39,56 +39,82 @@ FONT_DISPLAY = "/usr/share/fonts/truetype/noto/NotoSerifDisplay-Bold.ttf"
 FONT_SERIF_B = "/usr/share/fonts/truetype/noto/NotoSerif-Bold.ttf"
 FONT_SERIF_R = "/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf"
 FONT_SERIF_I = "/usr/share/fonts/truetype/noto/NotoSerif-Italic.ttf"
-FONT_SANS_B  = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
-FONT_SANS_R  = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
-FONT_SANS_I  = "/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf"
-FONT_MONO_B  = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
-FONT_MONO_R  = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+FONT_SANS_B = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+FONT_SANS_R = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+FONT_SANS_I = "/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf"
+FONT_MONO_B = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+FONT_MONO_R = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 
 # Harmonized Archival Editorial Palette (matches index.html CSS custom properties)
-PAPER       = "#FAF9F6"
-STONE       = "#F2EFE9"
-STONE_DEEP  = "#E6E0D6"
-WHITE       = "#FFFFFF"
-RULE        = "#D8D2C7"
+PAPER = "#FAF9F6"
+STONE = "#F2EFE9"
+STONE_DEEP = "#E6E0D6"
+WHITE = "#FFFFFF"
+RULE = "#D8D2C7"
 RULE_STRONG = "#B5ADA0"
-GRID        = "#E8E3DA"
-INK         = "#16181D"
-INK2        = "#3A3F4B"
-MUTED       = "#646A78"
+GRID = "#E8E3DA"
+INK = "#16181D"
+INK2 = "#3A3F4B"
+MUTED = "#646A78"
 
-BURG        = "#8B1E24"
-BURG_MID    = "#B5484B"
-BURG_SOFT   = "#F5E9EA"
-OXFORD      = "#1D3557"
-OXFORD_MID  = "#4A6B8A"
+BURG = "#8B1E24"
+BURG_MID = "#B5484B"
+BURG_SOFT = "#F5E9EA"
+OXFORD = "#1D3557"
+OXFORD_MID = "#4A6B8A"
 OXFORD_SOFT = "#ECF0F5"
-FOREST      = "#245B43"
-FOREST_MID  = "#4E826A"
+FOREST = "#245B43"
+FOREST_MID = "#4E826A"
 FOREST_SOFT = "#E9F1ED"
-OCHRE       = "#9C6718"
-OCHRE_SOFT  = "#F6F0E2"
-PETROL      = "#1B5E6E"
+OCHRE = "#9C6718"
+OCHRE_SOFT = "#F6F0E2"
+PETROL = "#1B5E6E"
 PETROL_SOFT = "#E7F1F3"
-VIOLET      = "#5C4D7D"
-WARM_BAR    = "#C4BDB0"
+VIOLET = "#5C4D7D"
+WARM_BAR = "#C4BDB0"
 
 S = 2  # 2x Lanczos supersampling for razor-sharp vectors and typography
 M = 24  # Outer horizontal margin
 
 
-def FD(size): return ImageFont.truetype(FONT_DISPLAY, int(round(size * S)))
-def FSB(size): return ImageFont.truetype(FONT_SERIF_B, int(round(size * S)))
-def FSR(size): return ImageFont.truetype(FONT_SERIF_R, int(round(size * S)))
-def FSI(size): return ImageFont.truetype(FONT_SERIF_I, int(round(size * S)))
-def FB(size): return ImageFont.truetype(FONT_SANS_B, int(round(size * S)))
-def FR(size): return ImageFont.truetype(FONT_SANS_R, int(round(size * S)))
-def FI(size): return ImageFont.truetype(FONT_SANS_I, int(round(size * S)))
-def FMB(size): return ImageFont.truetype(FONT_MONO_B, int(round(size * S)))
-def FMR(size): return ImageFont.truetype(FONT_MONO_R, int(round(size * S)))
+def FD(size):
+    return ImageFont.truetype(FONT_DISPLAY, int(round(size * S)))
 
 
-def sc(v): return int(round(v * S))
+def FSB(size):
+    return ImageFont.truetype(FONT_SERIF_B, int(round(size * S)))
+
+
+def FSR(size):
+    return ImageFont.truetype(FONT_SERIF_R, int(round(size * S)))
+
+
+def FSI(size):
+    return ImageFont.truetype(FONT_SERIF_I, int(round(size * S)))
+
+
+def FB(size):
+    return ImageFont.truetype(FONT_SANS_B, int(round(size * S)))
+
+
+def FR(size):
+    return ImageFont.truetype(FONT_SANS_R, int(round(size * S)))
+
+
+def FI(size):
+    return ImageFont.truetype(FONT_SANS_I, int(round(size * S)))
+
+
+def FMB(size):
+    return ImageFont.truetype(FONT_MONO_B, int(round(size * S)))
+
+
+def FMR(size):
+    return ImageFont.truetype(FONT_MONO_R, int(round(size * S)))
+
+
+def sc(v):
+    return int(round(v * S))
 
 
 def line(d, x0, y0, x1, y1, color=RULE, width=1.0):
@@ -106,7 +132,12 @@ def rect(d, x0, y0, x1, y1, fill=None, outline=None, width=1.0, radius=0):
 
 def circle(d, cx, cy, r, fill=None, outline=None, width=1.0):
     w = max(1, sc(width)) if outline else 0
-    d.ellipse([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S], fill=fill, outline=outline, width=w)
+    d.ellipse(
+        [(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S],
+        fill=fill,
+        outline=outline,
+        width=w,
+    )
 
 
 def text_wh(d, txt, font):
@@ -176,8 +207,14 @@ def draw_dashed_poly(d, pts_xy, color, width=2.8, dash=11, gap=7):
         while dist < seg:
             d2 = min(dist + dash, seg)
             d.line(
-                [(x0 + ux * dist) * S, (y0 + uy * dist) * S, (x0 + ux * d2) * S, (y0 + uy * d2) * S],
-                fill=color, width=w,
+                [
+                    (x0 + ux * dist) * S,
+                    (y0 + uy * dist) * S,
+                    (x0 + ux * d2) * S,
+                    (y0 + uy * d2) * S,
+                ],
+                fill=color,
+                width=w,
             )
             dist += dash + gap
 
@@ -196,7 +233,9 @@ def finish_canvas(img, out_path):
     w, h = img.size
     final = img.resize((w // S, h // S), Image.Resampling.LANCZOS)
     final.save(out_path, dpi=(300, 300), optimize=True)
-    print(f"[OK] {out_path.name} ({final.size[0]}x{final.size[1]}, {out_path.stat().st_size // 1024} KB)")
+    print(
+        f"[OK] {out_path.name} ({final.size[0]}x{final.size[1]}, {out_path.stat().st_size // 1024} KB)"
+    )
 
 
 def draw_switch_glyph(d, cx, cy, state):
@@ -206,18 +245,39 @@ def draw_switch_glyph(d, cx, cy, state):
     if state == "Da":
         circle(d, cx, cy, r, fill=FOREST)
         # subtle crisp white check mark inside
-        d.line([(cx - 4.5) * S, (cy + 0.5) * S, (cx - 1.2) * S, (cy + 4.0) * S], fill=WHITE, width=sc(2.3))
-        d.line([(cx - 1.5) * S, (cy + 3.8) * S, (cx + 4.8) * S, (cy - 3.6) * S], fill=WHITE, width=sc(2.3))
+        d.line(
+            [(cx - 4.5) * S, (cy + 0.5) * S, (cx - 1.2) * S, (cy + 4.0) * S],
+            fill=WHITE,
+            width=sc(2.3),
+        )
+        d.line(
+            [(cx - 1.5) * S, (cy + 3.8) * S, (cx + 4.8) * S, (cy - 3.6) * S],
+            fill=WHITE,
+            width=sc(2.3),
+        )
     elif state == "Nu":
         circle(d, cx, cy, r, fill=BURG_SOFT, outline=BURG, width=2.0)
-        d.line([(cx - 4.2) * S, (cy - 4.2) * S, (cx + 4.2) * S, (cy + 4.2) * S], fill=BURG, width=sc(2.3))
-        d.line([(cx + 4.2) * S, (cy - 4.2) * S, (cx - 4.2) * S, (cy + 4.2) * S], fill=BURG, width=sc(2.3))
+        d.line(
+            [(cx - 4.2) * S, (cy - 4.2) * S, (cx + 4.2) * S, (cy + 4.2) * S],
+            fill=BURG,
+            width=sc(2.3),
+        )
+        d.line(
+            [(cx + 4.2) * S, (cy - 4.2) * S, (cx - 4.2) * S, (cy + 4.2) * S],
+            fill=BURG,
+            width=sc(2.3),
+        )
     elif state == "Neconsemnat":
         circle(d, cx, cy, r, fill=WHITE, outline=INK2, width=2.0)
         d.line([(cx - 4.5) * S, cy * S, (cx + 4.5) * S, cy * S], fill=INK2, width=sc(2.3))
     else:
         circle(d, cx, cy, r, fill=OCHRE_SOFT, outline=OCHRE, width=2.0)
-        d.pieslice([(cx - r + 1.5) * S, (cy - r + 1.5) * S, (cx + r - 1.5) * S, (cy + r - 1.5) * S], start=90, end=270, fill=OCHRE)
+        d.pieslice(
+            [(cx - r + 1.5) * S, (cy - r + 1.5) * S, (cx + r - 1.5) * S, (cy + r - 1.5) * S],
+            start=90,
+            end=270,
+            fill=OCHRE,
+        )
 
 
 # ==============================================================================
@@ -225,48 +285,48 @@ def draw_switch_glyph(d, cx, cy, state):
 # ==============================================================================
 # shapeName -> (iso_short, dss, pre22, post22, region, border, burn, hub, buletin)
 COUNTY_DATA = {
-    "ALBA":            ("AB",  97,  2, 11, "Transilvania", "INT",  0, 0, 0),
-    "ARAD":            ("AR", 133,  0, 19, "Banat-Cris",   "HU",   1, 1, 1),
-    "ARGES":           ("AG", 147,  0,  1, "Muntenia-OD",  "INT",  1, 0, 0),
-    "BACAU":           ("BC", 159,  0,  0, "Moldova",      "INT",  0, 1, 0),
-    "BIHOR":           ("BH", 173,  0,  1, "Banat-Cris",   "HU",   0, 1, 0),
-    "BISTRITA-NASAUD": ("BN",  73,  0,  0, "Transilvania", "INT",  0, 0, 0),
-    "BOTOSANI":        ("BT",  79,  0,  0, "Moldova",      "URSS", 0, 0, 0),
-    "BRAILA":          ("BR",  95,  0, 35, "Muntenia-OD",  "INT",  0, 1, 1),
-    "BRASOV":          ("BV", 194,  0, 68, "Transilvania", "INT",  0, 1, 1),
-    "BUCURESTI":       ("B",  570, 48,409, "Capitala",     "INT",  0, 1, 1),
-    "BUZAU":           ("BZ",  86,  0, 26, "Muntenia-OD",  "INT",  0, 1, 0),
-    "CALARASI":        ("CL",  72,  0,  0, "Muntenia-OD",  "BG",   0, 0, 0),
-    "CARAS-SEVERIN":   ("CS", 130,  1, 16, "Banat-Cris",   "YU",   0, 1, 0),
-    "CLUJ":            ("CJ", 236, 26, 12, "Transilvania", "INT",  0, 1, 1),
-    "CONSTANTA":       ("CT", 272,  0, 18, "Muntenia-OD",  "BG",   0, 1, 0),
-    "COVASNA":         ("CV",  72,  0,  1, "Transilvania", "INT",  0, 0, 0),
-    "DAMBOVITA":       ("DB",  88,  0, 10, "Muntenia-OD",  "INT",  0, 1, 0),
-    "DOLJ":            ("DJ", 168,  0, 22, "Muntenia-OD",  "BG",   0, 1, 0),
-    "GALATI":          ("GL", 147,  0,  2, "Moldova",      "URSS", 0, 0, 0),
-    "GIURGIU":         ("GR",  59,  0,  3, "Muntenia-OD",  "BG",   1, 0, 0),
-    "GORJ":            ("GJ",  83,  0,  0, "Muntenia-OD",  "INT",  0, 0, 0),
-    "HARGHITA":        ("HR",  85,  0,  1, "Transilvania", "INT",  1, 0, 0),
-    "HUNEDOARA":       ("HD", 165,  0,  7, "Transilvania", "INT",  1, 1, 0),
-    "IALOMITA":        ("IL",  64,  0,  6, "Muntenia-OD",  "INT",  1, 0, 0),
-    "IASI":            ("IS", 162,  0,  1, "Moldova",      "URSS", 0, 1, 0),
-    "ILFOV":           ("IF",   0,  0, 71, "Capitala",     "INT",  0, 1, 1),
-    "MARAMURES":       ("MM", 120,  0,  0, "Transilvania", "URSS", 0, 0, 0),
-    "MEHEDINTI":       ("MH",  97,  0,  1, "Muntenia-OD",  "YU",   1, 0, 0),
-    "MURES":           ("MS", 146,  6,  4, "Transilvania", "INT",  0, 1, 0),
-    "NEAMT":           ("NT",  93,  0,  0, "Moldova",      "INT",  0, 0, 0),
-    "OLT":             ("OT",  79,  0,  0, "Muntenia-OD",  "BG",   0, 0, 0),
-    "PRAHOVA":         ("PH", 190,  0,  0, "Muntenia-OD",  "INT",  0, 1, 0),
-    "SALAJ":           ("SJ",  63,  0,  0, "Transilvania", "INT",  1, 0, 0),
-    "SATU MARE":       ("SM", 107,  0,  0, "Banat-Cris",   "HU",   0, 0, 0),
-    "SIBIU":           ("SB", 143,  6, 86, "Transilvania", "INT",  0, 1, 0),
-    "SUCEAVA":         ("SV", 145,  0,  0, "Moldova",      "URSS", 0, 0, 0),
-    "TELEORMAN":       ("TR",  85,  0,  0, "Muntenia-OD",  "BG",   0, 0, 0),
-    "TIMIS":           ("TM", 250, 75, 19, "Banat-Cris",   "YU",   0, 1, 0),
-    "TULCEA":          ("TL",  78,  0,  0, "Muntenia-OD",  "URSS", 0, 0, 0),
-    "VALCEA":          ("VL",  84,  0,  0, "Muntenia-OD",  "INT",  0, 0, 0),
-    "VASLUI":          ("VS",  80,  0,  0, "Moldova",      "URSS", 0, 0, 0),
-    "VRANCEA":         ("VN",  69,  0,  3, "Moldova",      "INT",  0, 1, 0),
+    "ALBA": ("AB", 97, 2, 11, "Transilvania", "INT", 0, 0, 0),
+    "ARAD": ("AR", 133, 0, 19, "Banat-Cris", "HU", 1, 1, 1),
+    "ARGES": ("AG", 147, 0, 1, "Muntenia-OD", "INT", 1, 0, 0),
+    "BACAU": ("BC", 159, 0, 0, "Moldova", "INT", 0, 1, 0),
+    "BIHOR": ("BH", 173, 0, 1, "Banat-Cris", "HU", 0, 1, 0),
+    "BISTRITA-NASAUD": ("BN", 73, 0, 0, "Transilvania", "INT", 0, 0, 0),
+    "BOTOSANI": ("BT", 79, 0, 0, "Moldova", "URSS", 0, 0, 0),
+    "BRAILA": ("BR", 95, 0, 35, "Muntenia-OD", "INT", 0, 1, 1),
+    "BRASOV": ("BV", 194, 0, 68, "Transilvania", "INT", 0, 1, 1),
+    "BUCURESTI": ("B", 570, 48, 409, "Capitala", "INT", 0, 1, 1),
+    "BUZAU": ("BZ", 86, 0, 26, "Muntenia-OD", "INT", 0, 1, 0),
+    "CALARASI": ("CL", 72, 0, 0, "Muntenia-OD", "BG", 0, 0, 0),
+    "CARAS-SEVERIN": ("CS", 130, 1, 16, "Banat-Cris", "YU", 0, 1, 0),
+    "CLUJ": ("CJ", 236, 26, 12, "Transilvania", "INT", 0, 1, 1),
+    "CONSTANTA": ("CT", 272, 0, 18, "Muntenia-OD", "BG", 0, 1, 0),
+    "COVASNA": ("CV", 72, 0, 1, "Transilvania", "INT", 0, 0, 0),
+    "DAMBOVITA": ("DB", 88, 0, 10, "Muntenia-OD", "INT", 0, 1, 0),
+    "DOLJ": ("DJ", 168, 0, 22, "Muntenia-OD", "BG", 0, 1, 0),
+    "GALATI": ("GL", 147, 0, 2, "Moldova", "URSS", 0, 0, 0),
+    "GIURGIU": ("GR", 59, 0, 3, "Muntenia-OD", "BG", 1, 0, 0),
+    "GORJ": ("GJ", 83, 0, 0, "Muntenia-OD", "INT", 0, 0, 0),
+    "HARGHITA": ("HR", 85, 0, 1, "Transilvania", "INT", 1, 0, 0),
+    "HUNEDOARA": ("HD", 165, 0, 7, "Transilvania", "INT", 1, 1, 0),
+    "IALOMITA": ("IL", 64, 0, 6, "Muntenia-OD", "INT", 1, 0, 0),
+    "IASI": ("IS", 162, 0, 1, "Moldova", "URSS", 0, 1, 0),
+    "ILFOV": ("IF", 0, 0, 71, "Capitala", "INT", 0, 1, 1),
+    "MARAMURES": ("MM", 120, 0, 0, "Transilvania", "URSS", 0, 0, 0),
+    "MEHEDINTI": ("MH", 97, 0, 1, "Muntenia-OD", "YU", 1, 0, 0),
+    "MURES": ("MS", 146, 6, 4, "Transilvania", "INT", 0, 1, 0),
+    "NEAMT": ("NT", 93, 0, 0, "Moldova", "INT", 0, 0, 0),
+    "OLT": ("OT", 79, 0, 0, "Muntenia-OD", "BG", 0, 0, 0),
+    "PRAHOVA": ("PH", 190, 0, 0, "Muntenia-OD", "INT", 0, 1, 0),
+    "SALAJ": ("SJ", 63, 0, 0, "Transilvania", "INT", 1, 0, 0),
+    "SATU MARE": ("SM", 107, 0, 0, "Banat-Cris", "HU", 0, 0, 0),
+    "SIBIU": ("SB", 143, 6, 86, "Transilvania", "INT", 0, 1, 0),
+    "SUCEAVA": ("SV", 145, 0, 0, "Moldova", "URSS", 0, 0, 0),
+    "TELEORMAN": ("TR", 85, 0, 0, "Muntenia-OD", "BG", 0, 0, 0),
+    "TIMIS": ("TM", 250, 75, 19, "Banat-Cris", "YU", 0, 1, 0),
+    "TULCEA": ("TL", 78, 0, 0, "Muntenia-OD", "URSS", 0, 0, 0),
+    "VALCEA": ("VL", 84, 0, 0, "Muntenia-OD", "INT", 0, 0, 0),
+    "VASLUI": ("VS", 80, 0, 0, "Moldova", "URSS", 0, 0, 0),
+    "VRANCEA": ("VN", 69, 0, 3, "Moldova", "INT", 0, 1, 0),
 }
 
 
@@ -331,7 +391,9 @@ def make_fig1():
     txt(d, sea_x, sea_y + 16, "Neagră", FSI(24), OXFORD_MID, anchor="mm")
     txt(d, *proj(28.55, 47.05), "URSS", FB(24), PETROL, anchor="mm")
 
-    features = sorted(geo["features"], key=lambda f: 1 if f["properties"]["shapeName"] == "BUCURESTI" else 0)
+    features = sorted(
+        geo["features"], key=lambda f: 1 if f["properties"]["shapeName"] == "BUCURESTI" else 0
+    )
     centroids, ussr_rings = {}, []
     for feat in features:
         name = feat["properties"]["shapeName"]
@@ -343,8 +405,12 @@ def make_fig1():
         for poly in polys:
             outer = [proj(lon, lat) for lon, lat in poly[0]]
             pts = [(x * S, y * S) for x, y in outer]
-            d.polygon(pts, fill=fill_c, outline=PAPER if name == "BUCURESTI" else WHITE,
-                      width=sc(2.0 if name == "BUCURESTI" else 1.3))
+            d.polygon(
+                pts,
+                fill=fill_c,
+                outline=PAPER if name == "BUCURESTI" else WHITE,
+                width=sc(2.0 if name == "BUCURESTI" else 1.3),
+            )
             if border == "URSS":
                 ussr_rings.append(pts)
             ar, cx, cy = poly_area_centroid(outer)
@@ -357,9 +423,18 @@ def make_fig1():
         d.line(pts + [pts[0]], fill=PETROL, width=sc(2.6), joint="curve")
 
     offsets = {
-        "GIURGIU": (2, 14), "DAMBOVITA": (-2, 8), "PRAHOVA": (4, -4), "IALOMITA": (14, 0),
-        "GALATI": (0, 4), "TULCEA": (-22, 10), "MEHEDINTI": (14, 0), "BOTOSANI": (-6, 8),
-        "CALARASI": (0, 4), "CLUJ": (-4, 2), "VRANCEA": (4, 2), "IASI": (4, 2),
+        "GIURGIU": (2, 14),
+        "DAMBOVITA": (-2, 8),
+        "PRAHOVA": (4, -4),
+        "IALOMITA": (14, 0),
+        "GALATI": (0, 4),
+        "TULCEA": (-22, 10),
+        "MEHEDINTI": (14, 0),
+        "BOTOSANI": (-6, 8),
+        "CALARASI": (0, 4),
+        "CLUJ": (-4, 2),
+        "VRANCEA": (4, 2),
+        "IASI": (4, 2),
     }
     one_line = ("IALOMITA", "CALARASI", "GIURGIU")
     for name, (cx, cy, iso, post, txt_c, bul) in centroids.items():
@@ -387,14 +462,28 @@ def make_fig1():
     ly = 945
     txt(d, M, ly, "Morți, 22–27 dec.", FB(24), INK, anchor="lm")
     lx = M + 222
-    for bg, lbl in [("#EFECE4", "0"), ("#E6C9BA", "1–4"), ("#CE8D7F", "5–15"),
-                    ("#A84748", "16–35"), ("#6E151B", "36–86"), ("#4A0D13", "480")]:
+    for bg, lbl in [
+        ("#EFECE4", "0"),
+        ("#E6C9BA", "1–4"),
+        ("#CE8D7F", "5–15"),
+        ("#A84748", "16–35"),
+        ("#6E151B", "36–86"),
+        ("#4A0D13", "480"),
+    ]:
         rect(d, lx, ly - 13, lx + 34, ly + 13, fill=bg, outline=RULE_STRONG, width=0.8)
         txt(d, lx + 43, ly, lbl, FR(24), INK, anchor="lm")
         lx += 43 + text_wh(d, lbl, FR(24))[0] + 28
     rect(d, M + 1, ly + 25, M + 34, ly + 49, outline=PETROL, width=2.6)
     txt(d, M + 46, ly + 38, "județ la frontiera cu URSS", FR(24), INK2, anchor="lm")
-    txt(d, M + 420, ly + 38, "* arme distribuite civililor, potrivit surselor (4 județe din provincie)", FR(24), INK2, anchor="lm")
+    txt(
+        d,
+        M + 420,
+        ly + 38,
+        "* arme distribuite civililor, potrivit surselor (4 județe din provincie)",
+        FR(24),
+        INK2,
+        anchor="lm",
+    )
 
     # Panoul din dreapta: cadre de Securitate și morți, pe județe
     vx = 1186
@@ -411,8 +500,14 @@ def make_fig1():
 
     def bars(y, name, dss_n, dead_n, col):
         hub = COUNTY_DATA[name][7]
-        label = {"IASI": "Iași", "BACAU": "Bacău", "ARGES": "Argeș", "BRASOV": "Brașov",
-                 "BRAILA": "Brăila", "BUZAU": "Buzău"}.get(name, name.capitalize())
+        label = {
+            "IASI": "Iași",
+            "BACAU": "Bacău",
+            "ARGES": "Argeș",
+            "BRASOV": "Brașov",
+            "BRAILA": "Brăila",
+            "BUZAU": "Buzău",
+        }.get(name, name.capitalize())
         txt(d, rx0, y + 21, label + ("°" if hub else ""), FB(24), INK, anchor="lm")
         w1 = dss_n / 200.0 * max_bw
         rect(d, bar_x, y, bar_x + w1, y + 19, fill=WARM_BAR)
@@ -441,8 +536,10 @@ def make_fig1():
     txt(d, rx0, y + 22, "Corelația cadre–morți", FB(24), INK, anchor="lm")
     txt(d, rx1 - 160, y + 22, "r", FSI(25), INK, anchor="rm")
     txt(d, rx1, y + 22, "ρ", FSI(25), INK, anchor="rm")
-    for lbl, r_, rho, col in [("provincie (40 de județe)", "0,313", "0,411", INK),
-                              ("garnizoane majore (18)", "−0,005", "−0,068", BURG)]:
+    for lbl, r_, rho, col in [
+        ("provincie (40 de județe)", "0,313", "0,411", INK),
+        ("garnizoane majore (18)", "−0,005", "−0,068", BURG),
+    ]:
         y += 37
         line(d, rx0, y + 3, rx1, y + 3, color=RULE, width=1.0)
         txt(d, rx0, y + 22, lbl, FR(24), INK, anchor="lm")
@@ -469,9 +566,18 @@ def make_fig2():
     txt(d, ax0 + 20, y0 + 94, "Focuri cu autori neidentificați", FI(24), INK2)
     y = y0 + 142
     for head, body in [
-        ("Turda, 22/23 dec.", "Militari împușcați în cap, din exteriorul unității (VII, L846–853); versiune contestată de parchetele militare."),
-        ("Reșița", "Foc dintr-un autoturism ARO aflat în fruntea unei coloane de ambulanțe; un militar ucis (VII, L815)."),
-        ("Arad", "Foc dintr-o Dacia fără număr de circulație; un subofițer de miliție ucis (VII, L129)."),
+        (
+            "Turda, 22/23 dec.",
+            "Militari împușcați în cap, din exteriorul unității (VII, L846–853); versiune contestată de parchetele militare.",
+        ),
+        (
+            "Reșița",
+            "Foc dintr-un autoturism ARO aflat în fruntea unei coloane de ambulanțe; un militar ucis (VII, L815).",
+        ),
+        (
+            "Arad",
+            "Foc dintr-o Dacia fără număr de circulație; un subofițer de miliție ucis (VII, L129).",
+        ),
     ]:
         line(d, ax0 + 20, y - 14, ax1 - 20, y - 14, color=RULE_STRONG)
         txt(d, ax0 + 20, y, head, FSB(25), OCHRE)
@@ -486,14 +592,22 @@ def make_fig2():
     txt(d, bx0 + 20, y0 + 94, "Unitățile nu își pot verifica reciproc identitatea", FI(24), INK2)
     y = y0 + 142
     for head, body in [
-        ("Legături neorganizate sau întrerupte",
-         "Brașov: frecvența și parolele radio nu fuseseră stabilite. Rețele ale Securității, întrerupte din 22 dec. potrivit unor surse care nu concordă; legăturile guvernamentale cu județele, din 23 dec. (VII, L134)."),
-        ("Alarme neverificate",
-         "Ținte radar în majoritate simulate, după rechizitorii și Raportul Senatului; origine nestabilită. Alarme transmise prin stația de amplificare (Brăila) sau prin telefon (Coșereni)."),
-        ("Deplasări neanunțate",
-         "Eforie Sud: subunitate trimisă la un obiectiv deja păzit; un ofițer ucis (VII, L678–679). Sediul MApN: trei formațiuni chemate în ajutor, supuse focului apărătorilor."),
-        ("Controlul rețelelor",
-         "Rechizitoriile îl atribuie exclusiv MApN din 22 dec.; probele citate confirmă afirmația numai în parte."),
+        (
+            "Legături neorganizate sau întrerupte",
+            "Brașov: frecvența și parolele radio nu fuseseră stabilite. Rețele ale Securității, întrerupte din 22 dec. potrivit unor surse care nu concordă; legăturile guvernamentale cu județele, din 23 dec. (VII, L134).",
+        ),
+        (
+            "Alarme neverificate",
+            "Ținte radar în majoritate simulate, după rechizitorii și Raportul Senatului; origine nestabilită. Alarme transmise prin stația de amplificare (Brăila) sau prin telefon (Coșereni).",
+        ),
+        (
+            "Deplasări neanunțate",
+            "Eforie Sud: subunitate trimisă la un obiectiv deja păzit; un ofițer ucis (VII, L678–679). Sediul MApN: trei formațiuni chemate în ajutor, supuse focului apărătorilor.",
+        ),
+        (
+            "Controlul rețelelor",
+            "Rechizitoriile îl atribuie exclusiv MApN din 22 dec.; probele citate confirmă afirmația numai în parte.",
+        ),
     ]:
         line(d, bx0 + 20, y - 14, bx1 - 20, y - 14, color=RULE_STRONG)
         txt(d, bx0 + 20, y, head, FSB(24), OXFORD)
@@ -504,19 +618,35 @@ def make_fig2():
     # Rezultatele
     cx0, cx1 = 1290, W - M
     split = 388
-    for (top, bot, soft, col, kick, head, rows) in [
-        (y0, split - 10, BURG_SOFT, BURG, "VERIFICARE ABSENTĂ SAU EȘUATĂ (C4)", "Violență amplificată", [
-            ("județul Sibiu", "86 de morți"),
-            ("județul Brașov", "68 de morți"),
-            ("județul Brăila", "35 de morți"),
-            ("Otopeni, apărători neinformați", "48 de morți"),
-        ]),
-        (split + 10, y1, FOREST_SOFT, FOREST, "VERIFICARE CONSEMNATĂ (C4)", "Escaladare evitată", [
-            ("județul Prahova, parțial", "niciun mort"),
-            ("Cluj-Napoca, parțial", "niciun mort"),
-            ("județul Galați, parțial", "2 morți"),
-            ("Boteni, recunoaștere directă", "niciun mort"),
-        ]),
+    for top, bot, soft, col, kick, head, rows in [
+        (
+            y0,
+            split - 10,
+            BURG_SOFT,
+            BURG,
+            "VERIFICARE ABSENTĂ SAU EȘUATĂ (C4)",
+            "Violență amplificată",
+            [
+                ("județul Sibiu", "86 de morți"),
+                ("județul Brașov", "68 de morți"),
+                ("județul Brăila", "35 de morți"),
+                ("Otopeni, apărători neinformați", "48 de morți"),
+            ],
+        ),
+        (
+            split + 10,
+            y1,
+            FOREST_SOFT,
+            FOREST,
+            "VERIFICARE CONSEMNATĂ (C4)",
+            "Escaladare evitată",
+            [
+                ("județul Prahova, parțial", "niciun mort"),
+                ("Cluj-Napoca, parțial", "niciun mort"),
+                ("județul Galați, parțial", "2 morți"),
+                ("Boteni, recunoaștere directă", "niciun mort"),
+            ],
+        ),
     ]:
         rect(d, cx0, top, cx1, bot, fill=soft, outline=RULE)
         rect(d, cx0, top, cx1, top + 6, fill=col)
@@ -528,10 +658,33 @@ def make_fig2():
             txt(d, cx0 + 20, y + 29, a, FB(24), INK, anchor="lm")
             txt(d, cx1 - 20, y + 29, b, FB(24), col, anchor="rm")
             y += 58
-        draw_arrow(d, bx1 + 8, (top + bot) / 2, cx0 - 6, (top + bot) / 2, color=col, width=4.0, head_len=18, head_w=11)
+        draw_arrow(
+            d,
+            bx1 + 8,
+            (top + bot) / 2,
+            cx0 - 6,
+            (top + bot) / 2,
+            color=col,
+            width=4.0,
+            head_len=18,
+            head_w=11,
+        )
 
-    txt(d, M, 768, "Trecerea de la semnalul radar la lupta terestră este etapa cel mai puțin documentată; ponderea mecanismului în ansamblul deceselor nu este cunoscută.", FR(22), INK2, anchor="lm")
-    source_line(d, W, H, "Raportul Senatului, 1994 (Partea VII, VIII) · rechizitoriile din 2019 și 2022 · ORD-2010, ep. 67 · CAAT-1991 · SRI, Vol. 2 și 7. Pentru județe: totalul morților după 22 decembrie.")
+    txt(
+        d,
+        M,
+        768,
+        "Trecerea de la semnalul radar la lupta terestră este etapa cel mai puțin documentată; ponderea mecanismului în ansamblul deceselor nu este cunoscută.",
+        FR(22),
+        INK2,
+        anchor="lm",
+    )
+    source_line(
+        d,
+        W,
+        H,
+        "Raportul Senatului, 1994 (Partea VII, VIII) · rechizitoriile din 2019 și 2022 · ORD-2010, ep. 67 · CAAT-1991 · SRI, Vol. 2 și 7. Pentru județe: totalul morților după 22 decembrie.",
+    )
     finish_canvas(img, OUT_DIR / "fig2_graf_motor_bistratificat_hip017.png")
 
 
@@ -549,8 +702,11 @@ def make_fig3():
     gx0, gy0, gx1, gy1 = M + 62, 122, vx - 36, 900
     max_x, max_y = 82.0, 94.0
 
-    def sx(v): return gx0 + (v / max_x) * (gx1 - gx0)
-    def sy(v): return gy1 - (v / max_y) * (gy1 - gy0)
+    def sx(v):
+        return gx0 + (v / max_x) * (gx1 - gx0)
+
+    def sy(v):
+        return gy1 - (v / max_y) * (gy1 - gy0)
 
     for xv in range(0, 81, 20):
         line(d, sx(xv), gy0, sx(xv), gy1, color=GRID, width=1.2)
@@ -569,7 +725,14 @@ def make_fig3():
     my = sum(p[1] for p in pts_40) / len(pts_40)
     slope = sum((p[0] - mx) * (p[1] - my) for p in pts_40) / sum((p[0] - mx) ** 2 for p in pts_40)
     intercept = my - slope * mx
-    draw_dashed_poly(d, [(sx(0), sy(intercept)), (sx(80), sy(intercept + slope * 80))], OXFORD, width=2.6, dash=10, gap=7)
+    draw_dashed_poly(
+        d,
+        [(sx(0), sy(intercept)), (sx(80), sy(intercept + slope * 80))],
+        OXFORD,
+        width=2.6,
+        dash=10,
+        gap=7,
+    )
 
     # Cele două rezultate statistice, în zona liberă a graficului
     tx = sx(33)
@@ -577,7 +740,9 @@ def make_fig3():
     rect(d, tx, sy(82), tx + 6, sy(47), fill=OXFORD)
     txt(d, tx + 24, sy(77.8), "Amploare: r = 0,141 (p = 0,11)", FB(24), OXFORD, anchor="lm")
     txt(d, tx + 24, sy(72.6), "Ordine: ρ = 0,443 (p = 0,0043)", FB(24), OXFORD, anchor="lm")
-    txt(d, tx + 24, sy(67.6), "între 18 garnizoane: ρ = 0,194 (p = 0,44)", FR(22), INK2, anchor="lm")
+    txt(
+        d, tx + 24, sy(67.6), "între 18 garnizoane: ρ = 0,194 (p = 0,44)", FR(22), INK2, anchor="lm"
+    )
     line(d, tx + 24, sy(63.6), gx1 - 20, sy(63.6), color=RULE)
     txt(d, tx + 24, sy(59.4), "34 de județe fără morți în Faza 1:", FR(24), INK, anchor="lm")
     txt(d, tx + 24, sy(54.2), "225 din 373 de morți (60,3%)", FB(24), BURG, anchor="lm")
@@ -625,7 +790,8 @@ def make_fig3():
 
     dx0, dx1 = rx0 + 178, rx1 - 150
 
-    def dx_pos(v): return dx0 + (v / 90.0) * (dx1 - dx0)
+    def dx_pos(v):
+        return dx0 + (v / 90.0) * (dx1 - dx0)
 
     ax_y = 900
     for tv in (0, 20, 40, 60, 80):
@@ -660,7 +826,17 @@ def make_fig3():
         txt(d, dx0 - 22, my_, lbl, FSB(24), INK, anchor="rm")
         x1, x2 = dx_pos(v1), dx_pos(v2)
         if abs(x2 - x1) > 24:
-            draw_arrow(d, x1, my_, x2 + (12 if x2 < x1 else -12), my_, color=col, width=4.2, head_len=15, head_w=9)
+            draw_arrow(
+                d,
+                x1,
+                my_,
+                x2 + (12 if x2 < x1 else -12),
+                my_,
+                color=col,
+                width=4.2,
+                head_len=15,
+                head_w=9,
+            )
         else:
             line(d, x1, my_, x2, my_, color=col, width=4.0)
         circle(d, x1, my_, 9, fill=OXFORD, outline=PAPER, width=1.8)
@@ -690,8 +866,11 @@ def make_fig4():
     txt(d, 282, hy + 47, "Securitate", FB(21), INK, anchor="mm")
     txt(d, bar_x0, hy + 21, "Morți după", FB(21), INK, anchor="lm")
     txt(d, bar_x0, hy + 47, "22 decembrie", FB(21), INK, anchor="lm")
-    for x, a, b in zip(col_xs, ("C1", "C2", "C3", "C4"),
-                       ("comandă unică", "civili neînarmați", "evidența cadrelor", "verificare reciprocă")):
+    for x, a, b in zip(
+        col_xs,
+        ("C1", "C2", "C3", "C4"),
+        ("comandă unică", "civili neînarmați", "evidența cadrelor", "verificare reciprocă"),
+    ):
         txt(d, x, hy + 21, a, FB(22), INK, anchor="mm")
         txt(d, x, hy + 47, b, FR(21), INK2, anchor="mm")
     line(d, M, hy + 68, W - M, hy + 68, color=INK, width=1.2)
@@ -699,16 +878,79 @@ def make_fig4():
     DA, NU, PA, NC = "Da", "Nu", "Parțial", "Neconsemnat"
     rows = [
         ("PAIR", "Perechea A · la 20 km distanță"),
-        ("Brăila", "95", 35, False, (NU, "trei comandamente"), (NU, "arme, pe baza buletinului"), (NU, "parțial din 24 dec., după SRI"), (NU, "deplasări neanunțate")),
-        ("Galați", "147", 2, True, (PA, "conflict cu consiliul local"), (NC, ""), (DA, "prezenți zilnic"), (PA, "informații verificate")),
+        (
+            "Brăila",
+            "95",
+            35,
+            False,
+            (NU, "trei comandamente"),
+            (NU, "arme, pe baza buletinului"),
+            (NU, "parțial din 24 dec., după SRI"),
+            (NU, "deplasări neanunțate"),
+        ),
+        (
+            "Galați",
+            "147",
+            2,
+            True,
+            (PA, "conflict cu consiliul local"),
+            (NC, ""),
+            (DA, "prezenți zilnic"),
+            (PA, "informații verificate"),
+        ),
         ("PAIR", "Perechea B · ambele cu garnizoane majore"),
-        ("Brașov", "194", 68, False, (PA, "numai formal"), (NU, "595 înarmați de o unitate"), (PA, "circa 40 de absenți"), (NU, "fără frecvențe și parole")),
-        ("Prahova", "190", 0, True, (PA, "ordine printr-un singur canal"), (NC, "civili înarmați semnalați"), (DA, "prezenți la 23 dec., ora 8:00"), (PA, "contact direct, în parte")),
+        (
+            "Brașov",
+            "194",
+            68,
+            False,
+            (PA, "numai formal"),
+            (NU, "595 înarmați de o unitate"),
+            (PA, "circa 40 de absenți"),
+            (NU, "fără frecvențe și parole"),
+        ),
+        (
+            "Prahova",
+            "190",
+            0,
+            True,
+            (PA, "ordine printr-un singur canal"),
+            (NC, "civili înarmați semnalați"),
+            (DA, "prezenți la 23 dec., ora 8:00"),
+            (PA, "contact direct, în parte"),
+        ),
         ("PAIR", "Perechea C · la 30 km distanță, în același județ"),
-        ("Turda", "(jud. Cluj)", 13, False, (PA, "pichete și pază comune"), (NU, "arme, pe baza buletinului"), (PA, "12 ofițeri, sub protecție"), (PA, "nu, după parchetele militare")),
-        ("Cluj-Napoca", "236", 0, True, (DA, "Armata a 4-a"), (PA, "strânse din 24 dec."), (PA, "da din 23 dec."), (PA, "telefon, patrule")),
+        (
+            "Turda",
+            "(jud. Cluj)",
+            13,
+            False,
+            (PA, "pichete și pază comune"),
+            (NU, "arme, pe baza buletinului"),
+            (PA, "12 ofițeri, sub protecție"),
+            (PA, "nu, după parchetele militare"),
+        ),
+        (
+            "Cluj-Napoca",
+            "236",
+            0,
+            True,
+            (DA, "Armata a 4-a"),
+            (PA, "strânse din 24 dec."),
+            (PA, "da din 23 dec."),
+            (PA, "telefon, patrule"),
+        ),
         ("PAIR", "Termen de control"),
-        ("Sibiu", "143", 86, False, (NU, "fără coordonare"), (PA, "arme la întreprinderi"), (NU, "ieșiți din sedii"), (NU, "dispozitiv neavertizat")),
+        (
+            "Sibiu",
+            "143",
+            86,
+            False,
+            (NU, "fără coordonare"),
+            (PA, "arme la întreprinderi"),
+            (NU, "ieșiți din sedii"),
+            (NU, "dispozitiv neavertizat"),
+        ),
     ]
     cy = hy + 72
     rh = 74
@@ -728,7 +970,15 @@ def make_fig4():
         bw = max(4, dead / 90.0 * bar_max)
         bcol = FOREST if calm else BURG
         rect(d, bar_x0, mid - 13, bar_x0 + bw, mid + 13, fill=bcol)
-        txt(d, bar_x0 + bw + 10, mid, "12–13" if city == "Turda" else str(dead), FB(24), bcol, anchor="lm")
+        txt(
+            d,
+            bar_x0 + bw + 10,
+            mid,
+            "12–13" if city == "Turda" else str(dead),
+            FB(24),
+            bcol,
+            anchor="lm",
+        )
         for x, (state, sub) in zip(col_xs, conds):
             scol = {DA: FOREST, NU: BURG, PA: OCHRE, NC: INK2}[state]
             w = text_wh(d, state, FB(23))[0]
@@ -739,8 +989,24 @@ def make_fig4():
             if sub:
                 txt(d, x, mid + 18, sub, FR(21), INK2, anchor="mm")
         cy += rh + 1
-    txt(d, M, cy + 22, "Cluj-Napoca: 236 de cadre în întregul județ Cluj, care include Turda. Codificare realizată de autor, după cunoașterea bilanțurilor.", FR(21), INK2, anchor="lm")
-    txt(d, M, cy + 52, "„Neconsemnat”: sursele nu descriu condiția; nu înseamnă că ea a lipsit. Temeiul fiecărei codificări: Anexa A.2.", FR(21), INK2, anchor="lm")
+    txt(
+        d,
+        M,
+        cy + 22,
+        "Cluj-Napoca: 236 de cadre în întregul județ Cluj, care include Turda. Codificare realizată de autor, după cunoașterea bilanțurilor.",
+        FR(21),
+        INK2,
+        anchor="lm",
+    )
+    txt(
+        d,
+        M,
+        cy + 52,
+        "„Neconsemnat”: sursele nu descriu condiția; nu înseamnă că ea a lipsit. Temeiul fiecărei codificări: Anexa A.2.",
+        FR(21),
+        INK2,
+        anchor="lm",
+    )
     finish_canvas(img, OUT_DIR / "fig4_anatomia_pacii_perechi_oglinda_hip019.png")
 
 
@@ -751,36 +1017,78 @@ def make_fig5():
     W, H = 1860, 836  # 836 px = 78 mm, înălțimea maximă din PDF
     img, d = canvas(W, H)
     stages = [
-        ("1", "Corpusul", OXFORD, "43 de surse", [
-            "1.400.902 cuvinte, 77,9% în afara Fondului SRI",
-            "33 de texte incluse în repository și 10 surse externe, indicate prin link",
-            "patru straturi după data redactării, T0–T3",
-        ], "Realizare: autorul și programul OCR"),
-        ("2", "Ipotezele", VIOLET, "29 de fișe de lucru, zece ipoteze", [
-            "propuse de modelul de limbaj în cursul lecturii corpusului",
-            "selectate de autor după patru criterii",
-            "fiecare are tipul probei și criteriul de infirmare",
-        ], "Realizare: autorul și modelul de limbaj"),
-        ("3", "Protocolul și codificarea", FOREST, "testele T1–T3, experimentele E1–E4", [
-            "populația, regula, testul și pragul, scrise înaintea codificării",
-            "texte mascate; orașul este recunoscut în 24,2% dintre răspunsuri",
-            "testele pe județe nu au un protocol prealabil",
-        ], "Realizare: autorul și modelul de limbaj"),
-        ("4", "Verificarea, după tipul probei", BURG, "trei tipuri de probă", [
-            "statistică (I–III): șapte teste principale",
-            "deterministă (IV–VII): căutare, recalculare, compararea textelor",
-            "documentară (VIII–X): documentul care ar atesta afirmația, căutat în corpus",
-        ], "Realizare: programul și lectura documentelor"),
-        ("5", "Verdictul", OXFORD, "zece verdicte", [
-            "explicațiile concurente și contraprobele sunt examinate împreună cu probele",
-            "limitele sunt indicate la fiecare ipoteză",
-            "asocierea nu este prezentată drept cauză",
-        ], "Realizare: autorul"),
-        ("6", "Controlul și evaluarea", OCHRE, "648 de texte între ghilimele", [
-            "492 de citate din surse, regăsite la locul indicat; 156 declarate separat",
-            "teste de regresie la fiecare modificare",
-            "neefectuate: codificarea de către persoane, evaluarea de către un istoric",
-        ], "Realizare: programul"),
+        (
+            "1",
+            "Corpusul",
+            OXFORD,
+            "43 de surse",
+            [
+                "1.400.902 cuvinte, 77,9% în afara Fondului SRI",
+                "33 de texte incluse în repository și 10 surse externe, indicate prin link",
+                "patru straturi după data redactării, T0–T3",
+            ],
+            "Realizare: autorul și programul OCR",
+        ),
+        (
+            "2",
+            "Ipotezele",
+            VIOLET,
+            "29 de fișe de lucru, zece ipoteze",
+            [
+                "propuse de modelul de limbaj în cursul lecturii corpusului",
+                "selectate de autor după patru criterii",
+                "fiecare are tipul probei și criteriul de infirmare",
+            ],
+            "Realizare: autorul și modelul de limbaj",
+        ),
+        (
+            "3",
+            "Protocolul și codificarea",
+            FOREST,
+            "testele T1–T3, experimentele E1–E4",
+            [
+                "populația, regula, testul și pragul, scrise înaintea codificării",
+                "texte mascate; orașul este recunoscut în 24,2% dintre răspunsuri",
+                "testele pe județe nu au un protocol prealabil",
+            ],
+            "Realizare: autorul și modelul de limbaj",
+        ),
+        (
+            "4",
+            "Verificarea, după tipul probei",
+            BURG,
+            "trei tipuri de probă",
+            [
+                "statistică (I–III): șapte teste principale",
+                "deterministă (IV–VII): căutare, recalculare, compararea textelor",
+                "documentară (VIII–X): documentul care ar atesta afirmația, căutat în corpus",
+            ],
+            "Realizare: programul și lectura documentelor",
+        ),
+        (
+            "5",
+            "Verdictul",
+            OXFORD,
+            "zece verdicte",
+            [
+                "explicațiile concurente și contraprobele sunt examinate împreună cu probele",
+                "limitele sunt indicate la fiecare ipoteză",
+                "asocierea nu este prezentată drept cauză",
+            ],
+            "Realizare: autorul",
+        ),
+        (
+            "6",
+            "Controlul și evaluarea",
+            OCHRE,
+            "648 de texte între ghilimele",
+            [
+                "492 de citate din surse, regăsite la locul indicat; 156 declarate separat",
+                "teste de regresie la fiecare modificare",
+                "neefectuate: codificarea de către persoane, evaluarea de către un istoric",
+            ],
+            "Realizare: programul",
+        ),
     ]
     gap, vgap = 30, 26
     cw = (W - 2 * M - 2 * gap) / 3.0
@@ -804,7 +1112,17 @@ def make_fig5():
         assert d.textlength(who, font=FB(21)) / S <= cw - 40, who
         txt(d, x0 + 20, y1 - 23, who, FB(21), col, anchor="lm")
         if c < 2:
-            draw_arrow(d, x1 + 2, y0 + 52, x1 + gap - 1, y0 + 52, color=INK, width=3.4, head_len=14, head_w=9)
+            draw_arrow(
+                d,
+                x1 + 2,
+                y0 + 52,
+                x1 + gap - 1,
+                y0 + 52,
+                color=INK,
+                width=3.4,
+                head_len=14,
+                head_w=9,
+            )
     finish_canvas(img, OUT_DIR / "fig5_metodologie_pipeline.png")
 
 
@@ -835,7 +1153,15 @@ def make_fig6():
         if note:
             txt(d, lx0 + 236, y + 43, note, FR(22), INK2, anchor="lm")
         y += 86
-    txt(d, lx0, y + 20, "Concluzia depinde de caracterul complet al stenogramei.", FR(21), INK2, anchor="lm")
+    txt(
+        d,
+        lx0,
+        y + 20,
+        "Concluzia depinde de caracterul complet al stenogramei.",
+        FR(21),
+        INK2,
+        anchor="lm",
+    )
 
     # 2. Intrări și estimări
     txt(d, rx0, 22, "2. Cetățeni sovietici: intrări înregistrate și estimări", FSB(26), INK)
@@ -845,7 +1171,13 @@ def make_fig6():
     for lbl, sub, val, vtxt, col in [
         ("Intrări, decembrie 1988", "Senat, Partea I, L288", 30879, "30.879", PETROL),
         ("Intrări, decembrie 1989", "Senat, Partea I, L288", 67530, "67.530", PETROL),
-        ("„Posibili combatanți”", "estimare, Senat, Partea III, L37", 20000, "10.000–20.000", OCHRE),
+        (
+            "„Posibili combatanți”",
+            "estimare, Senat, Partea III, L37",
+            20000,
+            "10.000–20.000",
+            OCHRE,
+        ),
         ("„Agenți”", "estimare, Opinii separate, L1391", 40000, "circa 40.000", OCHRE),
     ]:
         line(d, rx0, y, rx1, y, color=RULE)
@@ -875,7 +1207,16 @@ def make_fig6():
         rect(d, lx0, y + 34, lx1, y + 66, fill=STONE_DEEP)
         rect(d, lx0, y + 34, lx0 + bw_all * part / whole, y + 66, fill=PETROL)
         y += 96
-    draw_wrapped(d, lx0, y + 6, "p = 0,0285; după corecție 0,0856, nesemnificativ. Șase dintre cele șapte județe nu au garnizoană majoră; cei doi factori nu pot fi separați.", FR(22), bw_all, INK2, line_h=30)
+    draw_wrapped(
+        d,
+        lx0,
+        y + 6,
+        "p = 0,0285; după corecție 0,0856, nesemnificativ. Șase dintre cele șapte județe nu au garnizoană majoră; cei doi factori nu pot fi separați.",
+        FR(22),
+        bw_all,
+        INK2,
+        line_h=30,
+    )
 
     # 4. Cronologia ajutorului
     y = hy + 20
@@ -883,11 +1224,36 @@ def make_fig6():
     y += 54
     sxp = rx0 + 172
     ev = [
-        ("20 dec.", "Moscova", OXFORD, "Șevardnadze: evenimentele se pot judeca numai după știrile agențiilor de presă, mai ales occidentale."),
-        ("22 dec., 18:40", "Moscova", OXFORD, "La frontieră „nu se concentrează nici un fel de trupe”; „sprijin în orice domeniu” (cronologia MApN)."),
-        ("23 dec., 10:30", "București", BURG, "Televiziunea: „s-a luat legătura cu Ambasada Sovietică, care ne-a promis ajutor militar imediat”."),
-        ("23 dec., prânz", "București", BURG, "Întrebare către gen. Moiseev; răspuns: „numai între cele două guverne” (cronologia MApN; martor, 2017)."),
-        ("24 dec.", "Moscova", OXFORD, "Aboimov: intervenția nu este avută în vedere nici teoretic. Gorbaciov: Frontul consideră necesar, pentru completarea stocului de muniții, „un ajutor din afara ţării”."),
+        (
+            "20 dec.",
+            "Moscova",
+            OXFORD,
+            "Șevardnadze: evenimentele se pot judeca numai după știrile agențiilor de presă, mai ales occidentale.",
+        ),
+        (
+            "22 dec., 18:40",
+            "Moscova",
+            OXFORD,
+            "La frontieră „nu se concentrează nici un fel de trupe”; „sprijin în orice domeniu” (cronologia MApN).",
+        ),
+        (
+            "23 dec., 10:30",
+            "București",
+            BURG,
+            "Televiziunea: „s-a luat legătura cu Ambasada Sovietică, care ne-a promis ajutor militar imediat”.",
+        ),
+        (
+            "23 dec., prânz",
+            "București",
+            BURG,
+            "Întrebare către gen. Moiseev; răspuns: „numai între cele două guverne” (cronologia MApN; martor, 2017).",
+        ),
+        (
+            "24 dec.",
+            "Moscova",
+            OXFORD,
+            "Aboimov: intervenția nu este avută în vedere nici teoretic. Gorbaciov: Frontul consideră necesar, pentru completarea stocului de muniții, „un ajutor din afara ţării”.",
+        ),
     ]
     step = 67
     line(d, sxp, y + 14, sxp, y + 14 + 4 * step, color=RULE_STRONG, width=2.4)
@@ -897,7 +1263,12 @@ def make_fig6():
         circle(d, sxp, y + 14, 9, fill=col, outline=PAPER, width=2.0)
         draw_wrapped(d, sxp + 24, y + 4, body, FR(22), rx1 - sxp - 24, INK2, line_h=29)
         y += step
-    source_line(d, W, H, "ARH-1989-nsarchive, L1589–1592 · Raportul Senatului și Opinii separate (L1047–1049, L1107–1108), 1994 · ARH-1998, L532–541, L948–968 · rechizitoriile din 2019 (L4230–4234) și 2022 (p. 270).")
+    source_line(
+        d,
+        W,
+        H,
+        "ARH-1989-nsarchive, L1589–1592 · Raportul Senatului și Opinii separate (L1047–1049, L1107–1108), 1994 · ARH-1998, L532–541, L948–968 · rechizitoriile din 2019 (L4230–4234) și 2022 (p. 270).",
+    )
     finish_canvas(img, OUT_DIR / "fig6_audit_pista_sovietica_v2.png")
 
 
@@ -938,11 +1309,31 @@ def make_fig7():
     txt(d, rx0, 22, "2. Neconcordanțe în textele oficiale", FSB(26), INK)
     y = 74
     for src, formula, note in [
-        ("Opinii separate, L927", "495 + 1.275 = 1.770", "Răniții din București sunt trecuți 127, nu 1.275."),
-        ("Senat, Partea IV, L781", "49 declarați, 51 enumerați", "Morții de la Otopeni: enumerarea depășește totalul declarat."),
-        ("Senat, Partea IV, L657", "107 + 997 = 1.104", "Total național, datat „După 22 decembrie 1989” în capitolul despre București."),
-        ("Rechizitoriul din 2019, L2553", "831 + 2.157 = 2.988", "În text, 890 (numărul celor reținuți) în loc de 831 de răniți."),
-        ("Rechizitoriul din 2019, L2552, L4639", "853 și 862", "Morți după 22 decembrie: două totaluri; suma pe județe este 853."),
+        (
+            "Opinii separate, L927",
+            "495 + 1.275 = 1.770",
+            "Răniții din București sunt trecuți 127, nu 1.275.",
+        ),
+        (
+            "Senat, Partea IV, L781",
+            "49 declarați, 51 enumerați",
+            "Morții de la Otopeni: enumerarea depășește totalul declarat.",
+        ),
+        (
+            "Senat, Partea IV, L657",
+            "107 + 997 = 1.104",
+            "Total național, datat „După 22 decembrie 1989” în capitolul despre București.",
+        ),
+        (
+            "Rechizitoriul din 2019, L2553",
+            "831 + 2.157 = 2.988",
+            "În text, 890 (numărul celor reținuți) în loc de 831 de răniți.",
+        ),
+        (
+            "Rechizitoriul din 2019, L2552, L4639",
+            "853 și 862",
+            "Morți după 22 decembrie: două totaluri; suma pe județe este 853.",
+        ),
     ]:
         line(d, rx0, y, rx1, y, color=RULE)
         txt(d, rx0, y + 19, src, FB(23), INK, anchor="lm")
@@ -951,20 +1342,44 @@ def make_fig7():
         y += 63
 
     # 3. Soluțiile de neurmărire, pe axa timpului
-    txt(d, M, hy + 18, "3. Cinci anchete examinate de CEDO: soluțiile de închidere și infirmarea lor", FSB(26), INK)
+    txt(
+        d,
+        M,
+        hy + 18,
+        "3. Cinci anchete examinate de CEDO: soluțiile de închidere și infirmarea lor",
+        FSB(26),
+        INK,
+    )
     tx0, tx1 = M + 250, W - M - 330
     ay = hy + 94
 
-    def X(yr): return tx0 + (yr - 1990.0) / 26.5 * (tx1 - tx0)
+    def X(yr):
+        return tx0 + (yr - 1990.0) / 26.5 * (tx1 - tx0)
 
     rows_y0, step = ay + 8, 51
     by1 = rows_y0 + 5 * step
     rect(d, X(1990), ay - 32, X(2004), by1, fill=BURG_SOFT)
-    txt(d, (X(1990) + X(2004)) / 2, ay - 17, "procurori militari, subordonați ierarhic (CEDO)", FR(21), BURG, anchor="mm")
+    txt(
+        d,
+        (X(1990) + X(2004)) / 2,
+        ay - 17,
+        "procurori militari, subordonați ierarhic (CEDO)",
+        FR(21),
+        BURG,
+        anchor="mm",
+    )
     line(d, tx0, by1, tx1, by1, color=INK, width=1.8)
     for yr in (1990, 1995, 2000, 2004, 2010, 2015):
         line(d, X(yr), ay, X(yr), by1 + 7, color=RULE_STRONG if yr != 2004 else BURG, width=1.2)
-        txt(d, X(yr), by1 + 12, str(yr), FB(21) if yr == 2004 else FR(21), BURG if yr == 2004 else INK2, anchor="mt")
+        txt(
+            d,
+            X(yr),
+            by1 + 12,
+            str(yr),
+            FB(21) if yr == 2004 else FR(21),
+            BURG if yr == 2004 else INK2,
+            anchor="mt",
+        )
 
     data = [
         ("Cluj-Napoca", [1992.79], 1997.73, "infirmată în 1997"),
@@ -982,9 +1397,14 @@ def make_fig7():
             circle(d, X(closed[0]), yy, 10, fill=BURG, outline=WHITE, width=2.0)
             circle(d, X(reopened), yy, 10, fill=WHITE, outline=FOREST, width=4.0)
         else:
-            draw_dashed_poly(d, [(X(1992.85), yy), (X(1997.85), yy)], OCHRE, width=6.0, dash=12, gap=7)
+            draw_dashed_poly(
+                d, [(X(1992.85), yy), (X(1997.85), yy)], OCHRE, width=6.0, dash=12, gap=7
+            )
         if city == "București":
-            for yr, inf in ((2010.80, 2011.29), (2015.79, 2016.26)):   # 18.10.2010, 15.04.2011; 14.10.2015, 5.04.2016
+            for yr, inf in (
+                (2010.80, 2011.29),
+                (2015.79, 2016.26),
+            ):  # 18.10.2010, 15.04.2011; 14.10.2015, 5.04.2016
                 circle(d, X(inf), yy, 10, fill=WHITE, outline=FOREST, width=4.0)
                 circle(d, X(yr), yy, 10, fill=BURG, outline=WHITE, width=2.0)
         txt(d, W - M, yy, note, FR(21), INK2, anchor="rm")
@@ -996,7 +1416,15 @@ def make_fig7():
     txt(d, M + 288, ky, "infirmare sau redeschidere", FR(21), INK2, anchor="lm")
     draw_dashed_poly(d, [(M + 580, ky), (M + 630, ky)], OCHRE, width=6.0, dash=12, gap=7)
     txt(d, M + 642, ky, "inactivitate, la procurorii civili", FR(21), INK2, anchor="lm")
-    txt(d, W - M, ky, "Surse: hotărârile CEDO, 2009–2016 · rechizitoriul din 2022, p. 325–331.", FR(20), MUTED, anchor="rm")
+    txt(
+        d,
+        W - M,
+        ky,
+        "Surse: hotărârile CEDO, 2009–2016 · rechizitoriul din 2022, p. 325–331.",
+        FR(20),
+        MUTED,
+        anchor="rm",
+    )
     finish_canvas(img, OUT_DIR / "fig7_audit_matematic_si_cedo_v2.png")
 
 
@@ -1021,9 +1449,14 @@ def make_fig8():
     txt(d, cx + hw, y + 24, "Cuvântarea TV, 19:00", FB(22), BURG, anchor="lm")
     y += 52
     for term, vl, vr, col in [
-        ("Gorbaciov", 6, 0, OXFORD), ("Bush", 3, 0, OXFORD), ("Malta", 3, 0, OXFORD),
-        ("SUA", 3, 0, OXFORD), ("Panama", 2, 0, OXFORD),
-        ("huligan*", 1, 1, INK2), ("fascist*", 0, 3, BURG), ("terorist*", 0, 6, BURG),
+        ("Gorbaciov", 6, 0, OXFORD),
+        ("Bush", 3, 0, OXFORD),
+        ("Malta", 3, 0, OXFORD),
+        ("SUA", 3, 0, OXFORD),
+        ("Panama", 2, 0, OXFORD),
+        ("huligan*", 1, 1, INK2),
+        ("fascist*", 0, 3, BURG),
+        ("terorist*", 0, 6, BURG),
     ]:
         if term == "huligan*":
             line(d, lx0, y + 4, lx1, y + 4, color=RULE_STRONG)
@@ -1036,10 +1469,25 @@ def make_fig8():
             if v:
                 xs = sorted((base, base + sgn * bw))
                 rect(d, xs[0], mid - 17, xs[1], mid + 17, fill=c)
-            txt(d, base + sgn * (bw + 10), mid, str(v), FB(24) if v else FR(24), c if v else MUTED,
-                anchor="lm" if sgn > 0 else "rm")
+            txt(
+                d,
+                base + sgn * (bw + 10),
+                mid,
+                str(v),
+                FB(24) if v else FR(24),
+                c if v else MUTED,
+                anchor="lm" if sgn > 0 else "rm",
+            )
         y += 64
-    txt(d, lx0, y + 30, "Primele cinci nume însumează 17 mențiuni, respectiv 0.", FR(22), INK2, anchor="lm")
+    txt(
+        d,
+        lx0,
+        y + 30,
+        "Primele cinci nume însumează 17 mențiuni, respectiv 0.",
+        FR(22),
+        INK2,
+        anchor="lm",
+    )
     txt(d, lx0, y + 60, "* orice formă a cuvântului", FR(22), INK2, anchor="lm")
 
     # B. Atestările anterioare
@@ -1048,14 +1496,56 @@ def make_fig8():
     sxp = rx0 + 204
     y0, step = 84, 90
     chain = [
-        ("30 august", "", PETROL, "Plan pentru o aplicație tactică", "„subunităţi de cercetare-diversiune şi terorişti”"),
-        ("5 și 16 dec.", "", PETROL, "Securitatea, trei documente", "„acţiuni de atentat, teroriste”; „grupări terorist-diversioniste”"),
-        ("17 dec., 15:15", "", OXFORD, "Marele Stat Major", "truse din „completele de luptă antiteroristă”"),
-        ("17 dec., seara", "notă ulterioară", PETROL, "IJMI Dâmbovița", "atac „diversionist-terorist”; notă întocmită după 22 decembrie"),
-        ("18 dec., 06:15", "", OXFORD, "Gen. Ștefan Gușă", "„elemente străine, specializate în acțiuni de diversiune și terorism”"),
-        ("18–19 dec.", "dată dedusă", OXFORD, "Ordin atribuit gen. Mihai Chițac", "„pentru a nu se permite formarea grupurilor de teroriști”"),
+        (
+            "30 august",
+            "",
+            PETROL,
+            "Plan pentru o aplicație tactică",
+            "„subunităţi de cercetare-diversiune şi terorişti”",
+        ),
+        (
+            "5 și 16 dec.",
+            "",
+            PETROL,
+            "Securitatea, trei documente",
+            "„acţiuni de atentat, teroriste”; „grupări terorist-diversioniste”",
+        ),
+        (
+            "17 dec., 15:15",
+            "",
+            OXFORD,
+            "Marele Stat Major",
+            "truse din „completele de luptă antiteroristă”",
+        ),
+        (
+            "17 dec., seara",
+            "notă ulterioară",
+            PETROL,
+            "IJMI Dâmbovița",
+            "atac „diversionist-terorist”; notă întocmită după 22 decembrie",
+        ),
+        (
+            "18 dec., 06:15",
+            "",
+            OXFORD,
+            "Gen. Ștefan Gușă",
+            "„elemente străine, specializate în acțiuni de diversiune și terorism”",
+        ),
+        (
+            "18–19 dec.",
+            "dată dedusă",
+            OXFORD,
+            "Ordin atribuit gen. Mihai Chițac",
+            "„pentru a nu se permite formarea grupurilor de teroriști”",
+        ),
         ("19 dec., 12–13", "", OXFORD, "Gen. Ilie Ceaușescu, la Timișoara", "„elemente teroriste”"),
-        ("20 dec., 19:00", "", BURG, "Nicolae Ceaușescu, cuvântarea televizată", "termenul apare de șase ori"),
+        (
+            "20 dec., 19:00",
+            "",
+            BURG,
+            "Nicolae Ceaușescu, cuvântarea televizată",
+            "termenul apare de șase ori",
+        ),
     ]
     line(d, sxp, y0 + 14, sxp, y0 + 14 + 7 * step, color=RULE_STRONG, width=2.4)
     for i, (dt, extra, col, who, quote) in enumerate(chain):
@@ -1069,7 +1559,12 @@ def make_fig8():
         circle(d, sxp, ny + 14, 10, fill=col, outline=PAPER, width=2.4)
         txt(d, sxp + 26, ny + 14, who, FSB(23), INK, anchor="lm")
         txt(d, sxp + 26, ny + 45, quote, FR(22), INK2, anchor="lm")
-    source_line(d, W, H, "PRM-1989-wikisource, L90–148 · OFF-2022, p. 258 · Partea III, L121 · Opinii separate, L533, L605 · SRI, Vol. 3, f. 347, 352; Vol. 9, f. 123; Vol. 12, f. 45 · Sentința CSJ nr. 9/1999, L535–542.")
+    source_line(
+        d,
+        W,
+        H,
+        "PRM-1989-wikisource, L90–148 · OFF-2022, p. 258 · Partea III, L121 · Opinii separate, L533, L605 · SRI, Vol. 3, f. 347, 352; Vol. 9, f. 123; Vol. 12, f. 45 · Sentința CSJ nr. 9/1999, L535–542.",
+    )
     finish_canvas(img, OUT_DIR / "fig8_audit_nlp_terorist_20dec_v2.png")
 
 
@@ -1110,8 +1605,14 @@ def make_fig9():
     gx0, gx1, gy0, gy1 = rx0, rx1, 100, 360
     line(d, gx0, gy1, gx1, gy1, color=INK, width=1.8)
     slot = (gx1 - gx0) / 4.0
-    for i, (lbl, val, col) in enumerate([("22–23 dec.", 231, BURG), ("24 dec.", 25, BURG),
-                                         ("25 dec.", 6, OXFORD), ("26 dec.", 5, OXFORD)]):
+    for i, (lbl, val, col) in enumerate(
+        [
+            ("22–23 dec.", 231, BURG),
+            ("24 dec.", 25, BURG),
+            ("25 dec.", 6, OXFORD),
+            ("26 dec.", 5, OXFORD),
+        ]
+    ):
         xc = gx0 + (i + 0.5) * slot
         top = gy1 - val / 231.0 * (gy1 - gy0)
         rect(d, xc - 52, top, xc + 52, gy1, fill=col)
@@ -1123,11 +1624,24 @@ def make_fig9():
     txt(d, mx + 14, 212, "soților Ceaușescu", FR(22), INK2, anchor="lm")
 
     # 3. Incidentele între unități proprii
-    txt(d, M, hy + 18, "3. Șase incidente între unități proprii: cel puțin 74 din cei 480 de morți (15,4%). Termen de comparație: Boteni", FSB(26), INK)
+    txt(
+        d,
+        M,
+        hy + 18,
+        "3. Șase incidente între unități proprii: cel puțin 74 din cei 480 de morți (15,4%). Termen de comparație: Boteni",
+        FSB(26),
+        INK,
+    )
     ev = [
         ("22 dec., 23:30", "Sediul MApN", "7", "subunitate a Regimentului de Gardă", BURG),
         ("22 dec., circa 23:45", "Sediul MApN", "4", "parașutiști din Buzău", BURG),
-        ("23 dec., circa 01:00", "Sediul MApN", "5", "studenți ai Academiei Tehnice Militare", BURG),
+        (
+            "23 dec., circa 01:00",
+            "Sediul MApN",
+            "5",
+            "studenți ai Academiei Tehnice Militare",
+            BURG,
+        ),
         ("23 dec., circa 04:00", "Televiziune", "3", "companie neanunțată, UM 02658", BURG),
         ("23 dec., 06:30", "Otopeni", "48", "trupe de Securitate; recunoaștere necomunicată", BURG),
         ("23/24 dec.", "Sediul MApN", "7", "echipaje USLA", BURG),
@@ -1147,7 +1661,12 @@ def make_fig9():
         nw = text_wh(d, n, FD(50))[0]
         txt(d, x + nw + 16, y0 + 142, "morți", FR(22), col, anchor="lm")
         draw_wrapped(d, x + 4, y0 + 180, who, FR(22), cw - 24, INK2, line_h=27)
-    source_line(d, W, H, "OFF-2019, L2766–2840 · Raportul Senatului, Partea IV, L660–680, L692–698, L769–784, L809, L858–861 · OFF-2022, p. 113, 117–118, 154–155.")
+    source_line(
+        d,
+        W,
+        H,
+        "OFF-2019, L2766–2840 · Raportul Senatului, Partea IV, L660–680, L692–698, L769–784, L809, L858–861 · OFF-2022, p. 113, 117–118, 154–155.",
+    )
     finish_canvas(img, OUT_DIR / "fig9_anatomia_bucurestiului_480_hip020.png")
 
 
