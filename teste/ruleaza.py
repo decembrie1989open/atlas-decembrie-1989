@@ -422,7 +422,8 @@ def _():
     if TF!=['Corpusul','Ipotezele','Protocolul și codificarea','Verificarea, după tipul probei','Verdictul','Controlul și evaluarea'] or f'"{len(toate)} de fișe de lucru, zece ipoteze"' not in F3: e.append(f'Figura 3: etapele sunt {TF}')
     # 4. exemplul Ipotezei III, din date
     E=citeste('date/teste_v4/t2_episoade.csv'); C=[r for r in E if r['verificare_a']==r['verificare_b'] and r['verificare_a'] in('da','nu')]; f=lambda v:(sum(r['foc']=='da' for r in C if r['verificare_a']==v),sum(r['verificare_a']==v for r in C))
-    for x in (f'fără foc: {len(E)}.',f'codificarea a {len(C)} dintre ele','în %d din %d de întâlniri; atunci când nu era posibilă, în %d din %d.'%(*f('da'),*f('nu'))):
+    foc=sum(r['foc']=='da' for r in E)
+    for x in (f'{len(E)} întâlniri: {foc} cu foc și {len(E)-foc} fără foc',f'La {len(C)} de întâlniri, ambele au dat același răspuns','în %d din %d de întâlniri când verificarea era posibilă și în %d din %d când nu era'%(*f('da'),*f('nu'))):
         if x not in S1: e.append(f'exemplul Ipotezei III: „{x}” nu se află în secțiune')
     return e
 @test('Autorul este același în lucrare, în engleză, în metadate și în licență, iar paginile în română nu îl numesc')
@@ -449,6 +450,11 @@ def _():
     m=re.search(r'!\[Figura 23 [^\n]+\n\n([^\n]*desemnați prin funcție[^\n]*)',CORP); e=[] if m else ['Figura 23: lipsește nota despre ofițerii desemnați prin funcție']
     if m: e+=[f'nota de la Figura 23 nu îl indică pe {x}' for x in F if x not in m[1]]+([] if len(F)==3 and ' trei ofițeri' in m[1] else [f'nota de la Figura 23: în script sunt {len(F)} ofițeri desemnați prin funcție'])
     return e+([] if 'desemnat prin funcție' in (R/'scripturi/generate_pillar3_figures.py').read_text(encoding='utf8') else ['planșa 23 nu precizează desemnarea prin funcție'])
+@test('Etapele verificării statistice: schema are șase etape în două faze, în lucrare și pe site')
+def _():   # cifrele exemplului sunt verificate la secțiunile de la începutul părții I
+    s=re.search(r'(?ms)^\| Etapa \| Conținutul \| Aplicarea la Ipoteza III \|\n.*?\n\n',CORP); k=re.search(r'(?s)<div class="table-card etape">.*?</table>',(R/'metodologie.html').read_text(encoding='utf8'))
+    e=[] if s and re.findall(r'(?m)^\| (?:(\d)\. |\*\*(\w+))',s[0])==[('','Protocolul'),*((str(n),'') for n in range(1,5)),('','Codificarea'),('5',''),('6','')] else ['etapele nu sunt 1–4 în protocol și 5–6 după el']
+    return e+([] if k and len(re.findall(r'class="et-nr"',k[0]))==6 else ['metodologie.html: schema etapelor lipsește sau nu are șase etape'])
 @test('Ipotezele sunt numerotate în ordinea capitolelor, cu același cod HIP peste tot')
 def _():
     e=[]; R_='I II III IV V VI VII VIII IX X'.split(); L=re.findall(r'(?m)^## (\d+)\. Ipoteza ([IVX]+)\. .*?\((`HIP[^)]*)\)$',CORP); cap={r:c for c,r,_ in L}; hip={h:r for _,r,x in L for h in re.findall(r'HIP-\d+',x)}

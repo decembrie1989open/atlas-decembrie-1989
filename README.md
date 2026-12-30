@@ -5,7 +5,7 @@
 **Autor:** Bogdan Cioc  
 **Working Paper v4.6 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
-- **Lucrarea (PDF, 141 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
+- **Lucrarea (PDF, 142 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
 - **Versiunea scurtă în engleză / Short English version:** [pagina](https://decembrie1989open.github.io/atlas-decembrie-1989/en/) · [PDF](working-paper/atlas-december-1989-short-en.pdf) · [Markdown](working-paper/atlas-december-1989-short-en.md). Prezintă metoda și trei aplicații; lucrarea în română este textul de referință.
 - **Site interactiv:** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)
 - **DOI (toate versiunile):** [10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)

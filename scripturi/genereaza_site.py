@@ -83,6 +83,8 @@ def tabel(b,titlu):
         c=celule(r)
         if len(c)>1 and not any(c[1:]): return f'<tr class="rand-grup"><td colspan="{len(a)}">{linie(c[0])}</td></tr>'
         return '<tr>'+''.join((f'<th scope="row">{linie(x)}</th>' if k==0 and b.cap in RAND_TH else f'<td{" class=%snum%s"%(chr(34),chr(34)) if num[k] else ""}>{linie(x)}</td>') for k,x in enumerate(c))+'</tr>'
+    if b.cap=='P1' and a[0]=='Etapa':   # etapele verificării statistice: același tabel, desenat ca schemă
+        r=rand; rand=lambda l:re.sub(r'<th scope="row">(\d\.) ',r'<th scope="row"><span class="et-nr">\1</span> ',r(l)); return (f'<div class="table-card etape"><table class="data-grid" aria-label="Etapele verificării statistice">\n<thead><tr>'+''.join(f'<th scope="col" style="cursor:default;">{linie(x)}</th>' for x in a)+'</tr></thead>\n<tbody>\n'+'\n'.join(map(rand,b.src[2:]))+'\n</tbody></table></div>')
     return (f'<div class="table-card"><div class="table-scroll full" tabindex="0" role="region" aria-label="{html.escape(titlu)}"><table class="data-grid">\n<thead><tr>'
       +''.join(f'<th scope="col"{" class=%snum%s"%(chr(34),chr(34)) if n else ""} style="cursor:default;">{linie(x)}</th>' for x,n in zip(a,num))+'</tr></thead>\n<tbody>\n'+'\n'.join(map(rand,b.src[2:]))+'\n</tbody></table></div></div>')
 RAND_TH={'1','2','4','7','19','20','B','F','P1'}

@@ -1535,3 +1535,31 @@ main .ledger-band.in-text { padding: 4px 0 22px; border-bottom: 0; }
 main .pagina .tldr-head h2, main .pagina .toc-band h2 { font-size: clamp(26px, 2.5vw, 38px); line-height: 1.1; }
 .pagina-text .car-minis { gap: 6px; }
 .pagina-text .car-mini { flex-basis: 66px; min-width: 66px; font-size: 11px; }
+
+/* Etapele verificării statistice: un tabel desenat ca schemă, în două faze */
+main .etape { --faza: var(--oxford); margin: 14px 0 26px !important; border: 1px solid var(--rule-strong); }
+.etape table.data-grid { counter-reset: etapa; font-size: 14.5px; line-height: 1.5; table-layout: fixed; }
+.etape thead th { position: static !important; }
+.etape thead th:first-child { width: 27%; padding-left: 18px !important; }
+.etape tbody tr:hover { background: none; }
+.etape tr.rand-grup td { padding: 9px 18px; border: 0; background: var(--oxford); color: var(--white); font-size: 13.5px; letter-spacing: 0.02em; }
+.etape tr.rand-grup ~ tr.rand-grup td { background: var(--burgundy); }
+.etape tbody th[scope="row"] { position: relative; padding: 16px 14px 16px 66px; vertical-align: top; font-size: 15px; line-height: 1.35; }
+.etape tbody tr:not(.rand-grup) td { padding: 16px 18px 16px 12px; vertical-align: top; }
+.etape tbody tr:not(.rand-grup) td:last-child { background: var(--stone); }
+.et-nr { font-size: 0; }
+.et-nr::before { counter-increment: etapa; content: counter(etapa); position: absolute; left: 18px; top: 11px; z-index: 1; width: 32px; height: 32px; border-radius: 50%; background: var(--oxford); color: var(--white); font-size: 15px; font-weight: 700; line-height: 32px; text-align: center; }
+.etape tbody th[scope="row"]::after { content: ""; position: absolute; left: 33px; top: 0; bottom: 0; width: 2px; background: var(--rule-strong); }
+.etape tr.rand-grup + tr th[scope="row"]::after { top: 12px; }
+.etape tr:last-child th[scope="row"]::after { bottom: auto; height: 14px; }
+.etape tr.rand-grup ~ tr.rand-grup ~ tr .et-nr::before { background: var(--burgundy); }
+@media (min-width: 1121px) { main .pagina .m-card > .table-card.etape { grid-column: 1 / -1; } }
+@media (max-width: 720px) {
+  .etape table.data-grid, .etape tbody, .etape tr, .etape td, .etape tbody th { display: block; width: auto; }
+  .etape thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .etape tbody tr:not(.rand-grup) { position: relative; border-top: 1px solid var(--rule); }
+  .etape tbody th[scope="row"] { position: static; padding: 16px 16px 4px 62px; border: 0; }
+  .etape tbody tr:not(.rand-grup) td { padding: 0 16px 12px 62px; border: 0; }
+  .etape tbody tr:not(.rand-grup) td:last-child { margin: 0 16px 16px 62px; padding: 9px 12px; }
+  .etape tbody tr:not(.rand-grup) td:last-child::before { content: "Ipoteza III"; display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
+}
