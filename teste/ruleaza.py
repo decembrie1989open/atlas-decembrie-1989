@@ -425,6 +425,8 @@ def _():
     foc=sum(r['foc']=='da' for r in E)
     for x in (f'{len(E)} întâlniri: {foc} cu foc și {len(E)-foc} fără foc',f'La {len(C)} de întâlniri, ambele au dat același răspuns','în %d din %d de întâlniri când verificarea era posibilă și în %d din %d când nu era'%(*f('da'),*f('nu'))):
         if x not in S1: e.append(f'exemplul Ipotezei III: „{x}” nu se află în secțiune')
+    a,b=(re.search(p,x) for p,x in ((r'ca sursele să fi omis (\d+) întâlniri fără foc',CORP),(r'Dacă sursele ar fi omis (\d+) întâlniri fără foc',S1)))
+    if not(a and b and a[1]==b[1]): e.append('exemplul Ipotezei III: numărul omisiunilor diferă de cel din capitolul 10')
     return e
 @test('Autorul este același în lucrare, în engleză, în metadate și în licență, iar paginile în română nu îl numesc')
 def _():
@@ -452,7 +454,7 @@ def _():
     return e+([] if 'desemnat prin funcție' in (R/'scripturi/generate_pillar3_figures.py').read_text(encoding='utf8') else ['planșa 23 nu precizează desemnarea prin funcție'])
 @test('Etapele verificării statistice: schema are șase etape în două faze, în lucrare și pe site')
 def _():   # cifrele exemplului sunt verificate la secțiunile de la începutul părții I
-    s=re.search(r'(?ms)^\| Etapa \| Conținutul \| Aplicarea la Ipoteza III \|\n.*?\n\n',CORP); k=re.search(r'(?s)<div class="table-card etape">.*?</table>',(R/'metodologie.html').read_text(encoding='utf8'))
+    s=re.search(r'(?ms)^\| Etapa \| Conținutul \| Aplicarea la Ipoteza III \| Exemplu \|\n.*?\n\n',CORP); k=re.search(r'(?s)<div class="table-card etape">.*?</table>',(R/'metodologie.html').read_text(encoding='utf8'))
     e=[] if s and re.findall(r'(?m)^\| (?:(\d)\. |\*\*(\w+))',s[0])==[('','Protocolul'),*((str(n),'') for n in range(1,5)),('','Codificarea'),('5',''),('6','')] else ['etapele nu sunt 1–4 în protocol și 5–6 după el']
     return e+([] if k and len(re.findall(r'class="et-nr"',k[0]))==6 else ['metodologie.html: schema etapelor lipsește sau nu are șase etape'])
 @test('Ipotezele sunt numerotate în ordinea capitolelor, cu același cod HIP peste tot')
