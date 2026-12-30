@@ -49,6 +49,11 @@ def text(cale):
     return Path(cale).read_text(encoding="utf8") + "\n" + siruri(cale)
 
 
+def explicatie(cale):
+    """Explicația de la începutul programului."""
+    return ast.get_docstring(_arbore(cale)) or ""
+
+
 def valoare(cale, nume):
     """Valoarea unei constante a programului, scrisă literal la nivelul modulului."""
     for nod in _arbore(cale).body:
