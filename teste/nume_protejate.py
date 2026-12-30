@@ -1,62 +1,96 @@
 #!/usr/bin/env python3
-"""Caută numele persoanelor protejate în tot ce ar deveni public. Lista rămâne locală; mesajele nu redau numele.
-python3 -B teste/nume_protejate.py --commituri <argumente git rev-list>   verifică fiecare commit trimis, inclusiv textele șterse între timp
-python3 -B teste/nume_protejate.py --referinta <nume> <obiect>            numele ramurii sau al etichetei și mesajul etichetei"""
+"""Caută numele persoanelor protejate în tot ce ar deveni public.
 
-import csv, hashlib, html, re, zlib, subprocess, sys, unicodedata
+Lista numelor rămâne locală, în handoff-v3.3/nume-protejate.txt, lângă directorul repository-ului.
+Mesajele nu redau numele, ci numai rândul lor din lista ordonată alfabetic. Fișierele care nu pot
+fi citite în întregime se raportează ca neverificate. Codul de ieșire este 0 numai dacă nu s-a
+găsit nimic.
+
+  python3 -B teste/nume_protejate.py
+      verifică fișierele din director
+  python3 -B teste/nume_protejate.py --commituri <argumente git rev-list>
+      verifică fiecare commit trimis, inclusiv textele șterse între timp
+  python3 -B teste/nume_protejate.py --referinta <nume> <obiect>
+      verifică numele ramurii sau al etichetei și mesajul etichetei
+"""
+
+import csv
+import hashlib
+import html
+import re
+import subprocess
+import sys
+import unicodedata
+import zlib
 from pathlib import Path
 
-R = Path(__file__).resolve().parent.parent
+RADACINA = Path(__file__).resolve().parent.parent
+ERORI_AFISATE = 20
+SEPARATOR = " \n "  # între textele alăturate pentru căutare
+
 IMAGINI = {".png", ".jpg", ".jpeg", ".webp", ".ico"}
 
 
+# Căutarea numelor
+
+
 def lista():
-    p = R.parent / "handoff-v3.3/nume-protejate.txt"
-    return (
-        [l for l in p.read_text(encoding="utf8").split("\n") if l.strip()] if p.exists() else None
-    )
+    """Numele protejate; None dacă lista locală lipsește."""
+    cale = RADACINA.parent / "handoff-v3.3/nume-protejate.txt"
+    if not cale.exists():
+        return None
+    return [rand for rand in cale.read_text(encoding="utf8").split("\n") if rand.strip()]
 
 
-def cuvinte(x):
-    x = "".join(
-        c
-        for c in unicodedata.normalize("NFKD", html.unescape(x).casefold())
-        if not unicodedata.combining(c)
-    )
-    return re.sub(r"[\W\d_]+", " ", x).split()
+def cuvinte(text):
+    """Cuvintele textului, cu litere mici și fără diacritice; cifrele și semnele le despart."""
+    descompus = unicodedata.normalize("NFKD", html.unescape(text).casefold())
+    fara_diacritice = "".join(c for c in descompus if not unicodedata.combining(c))
+    return re.sub(r"[\W\d_]+", " ", fara_diacritice).split()
 
 
 class Cautare:
-    def __init__(s, nume):
-        s.d = {}
-        for i, x in enumerate(sorted(nume), 1):
-            c = tuple(cuvinte(x))
-            s.d.setdefault(c[0], []).append((c, i))
+    """Caută într-un text toate numele din listă și întoarce rândurile celor găsite."""
 
-    def __call__(s, text):
+    def __init__(self, nume):
+        # primul cuvânt al numelui → (toate cuvintele lui, rândul din lista ordonată)
+        self.dupa_primul_cuvant = {}
+        for rand, persoana in enumerate(sorted(nume), 1):
+            sir = tuple(cuvinte(persoana))
+            self.dupa_primul_cuvant.setdefault(sir[0], []).append((sir, rand))
+
+    def __call__(self, text):
         # și textul brut (atribute, comentarii), și cel fără marcaje (nume despărțite de etichete)
-        return sorted(
-            {
-                i
-                for t in {text, re.sub(r"<[^>]*>", " ", text)}
-                for w in [cuvinte(t)]
-                for k, a in enumerate(w)
-                for c, i in s.d.get(a, ())
-                if tuple(w[k : k + len(c)]) == c
-            }
-        )
+        gasite = set()
+        for varianta in {text, re.sub(r"<[^>]*>", " ", text)}:
+            gasite |= self.randuri_gasite(cuvinte(varianta))
+        return sorted(gasite)
+
+    def randuri_gasite(self, cuvintele_textului):
+        """Rândurile numelor ale căror cuvinte apar în text unul după altul."""
+        gasite = set()
+        for i, cuvant in enumerate(cuvintele_textului):
+            for sir, rand in self.dupa_primul_cuvant.get(cuvant, ()):
+                if tuple(cuvintele_textului[i : i + len(sir)]) == sir:
+                    gasite.add(rand)
+        return gasite
 
 
-def toate_codarile(b):
-    return " \n ".join(
-        [
-            b.decode("utf8", "replace"),
-            b.decode("latin-1"),
-            b.decode("iso8859-2", "replace"),
-            *(b[k:].decode(c, "replace") for c in ("utf-16-le", "utf-16-be") for k in (0, 1)),
-        ]
-    )
+def toate_codarile(octeti):
+    """Textul octeților în fiecare codare posibilă, pentru datele care nu o declară."""
+    variante = [
+        octeti.decode("utf8", "replace"),
+        octeti.decode("latin-1"),
+        octeti.decode("iso8859-2", "replace"),
+    ]
+    for codare in ("utf-16-le", "utf-16-be"):
+        for inceput in (0, 1):  # textul poate începe și la un octet impar
+            variante.append(octeti[inceput:].decode(codare, "replace"))
+    return SEPARATOR.join(variante)
 
+
+# Imaginile. Cele publicate nu au voie să conțină metadate sau date adăugate; ce nu poate fi citit
+# complet se respinge.
 
 PNG_ADMISE = {
     b"IHDR",
@@ -72,238 +106,314 @@ PNG_ADMISE = {
     b"bKGD",
 }
 
+# Marcajele JPEG
+JPEG_SFARSIT = 0xD9
+JPEG_COMENTARIU = 0xFE
+JPEG_PARCURGERE = 0xDA
+JPEG_APLICATII = range(0xE0, 0xF0)  # segmentele în care programele scriu metadate
+# În datele comprimate, 0xFF urmat de una dintre aceste valori nu începe un segment.
+JPEG_FARA_SEGMENT = (0, *range(0xD0, 0xD8))
+# Segmentele de aplicație fără metadate: (marcajul, lungimea, începutul)
+JPEG_ADMISE = ((0xE0, 16, b"JFIF\0"), (0xEE, 14, b"Adobe"))
 
-def imagine(b):
-    """Imaginile publicate nu au voie să conțină metadate sau date adăugate; ce nu poate fi citit complet se respinge."""
-    if b[:4] == b"\x89PNG":
-        i = 8
-        t = b""
-        while t != b"IEND":
-            if i + 12 > len(b):
-                raise ValueError("PNG incomplet")
-            n = int.from_bytes(b[i : i + 4], "big")
-            t = b[i + 4 : i + 8]
-            i += 12 + n
-            if t not in PNG_ADMISE:
-                raise ValueError(f"imagine cu metadate: blocul {t.decode('latin-1')}")
-        if i != len(b):
-            raise ValueError("date după sfârșitul imaginii")
-    elif b[:3] == b"\xff\xd8\xff":
-        i = 2
-        while True:
-            if i + 2 > len(b) or b[i] != 0xFF:
-                raise ValueError("JPEG incomplet")
-            m, n = b[i + 1], int.from_bytes(b[i + 2 : i + 4], "big")
-            if m == 0xD9:
-                break
-            if (
-                m == 0xFE
-                or 0xE0 <= m <= 0xEF
-                and (m, n, b[i + 4 : i + 9]) not in ((0xE0, 16, b"JFIF\0"), (0xEE, 14, b"Adobe"))
-            ):
-                raise ValueError(f"imagine cu metadate: segmentul {m:#x}")
-            i += 2 + n
-            if (
-                m == 0xDA
-            ):  # datele comprimate, până la următorul marcaj; după fiecare parcurgere urmează alte segmente
-                while i + 1 < len(b) and not (
-                    b[i] == 0xFF and b[i + 1] not in (0, *range(0xD0, 0xD8))
-                ):
-                    i += 1
-        if b[i + 2 :].strip(b"\0\r\n"):
-            raise ValueError("date după sfârșitul imaginii")
+
+def imagine(octeti):
+    """Respinge, prin ValueError, metadatele, datele adăugate și alte formate decât PNG și JPEG."""
+    if octeti[:4] == b"\x89PNG":
+        imagine_png(octeti)
+    elif octeti[:3] == b"\xff\xd8\xff":
+        imagine_jpeg(octeti)
     else:
         raise ValueError("format de imagine neverificabil")
 
 
-def siruri(b):
-    """Șirurile PDF, decodate: hexazecimale sau literale, cu secvențe de evitare, în UTF-16 sau pe un octet."""
-    E = {b"n": b"\n", b"r": b"\r", b"t": b"\t", b"b": b"\b", b"f": b"\f"}
-    r = [
-        bytes.fromhex((h + b"0" * (len(h) % 2)).decode())
-        for h in (re.sub(rb"\s", b"", x) for x in re.findall(rb"<([0-9A-Fa-f\s]+)>", b))
-    ]
-    r += [
-        re.sub(
-            rb"\\([0-7]{1,3}|\r?\n|.)",
-            lambda m: bytes([int(m[1], 8) & 255])
-            if m[1][:1].isdigit()
-            else E.get(m[1], b"" if m[1].strip() == b"" else m[1]),
-            x,
-            flags=re.S,
-        )
-        for x in re.findall(rb"\(((?:\\.|[^\\()]|\((?:\\.|[^\\()])*\))*)\)", b, re.S)
-    ]
-    return " \n ".join(
-        x[2:].decode("utf-16-be", "replace") if x[:2] == b"\xfe\xff" else toate_codarile(x)
-        for x in r
-    )
+def imagine_png(octeti):
+    """Parcurge blocurile: lungimea (4 octeți), tipul (4), datele și suma de control (4)."""
+    pozitie = 8
+    tip = b""
+    while tip != b"IEND":
+        if pozitie + 12 > len(octeti):
+            raise ValueError("PNG incomplet")
+        lungime = int.from_bytes(octeti[pozitie : pozitie + 4], "big")
+        tip = octeti[pozitie + 4 : pozitie + 8]
+        pozitie += 12 + lungime
+        if tip not in PNG_ADMISE:
+            raise ValueError(f"imagine cu metadate: blocul {tip.decode('latin-1')}")
+    if pozitie != len(octeti):
+        raise ValueError("date după sfârșitul imaginii")
 
 
-def obiecte_pdf(b):
-    """Tot ce conține PDF-ul în afara pixelilor: obiectele, fluxurile decomprimate, imaginile JPEG. Ce nu poate fi citit se respinge."""
-    r = []
-    o = []
-    u = 0
-    for m in re.finditer(rb"stream\r?\n(.*?)endstream", b, re.S):
-        cap = b[max(u, b.rfind(b" obj", 0, m.start())) : m.start()]
-        o.append(b[u : m.start()])
-        u = m.end()
-        f = re.findall(rb"/(\w+Decode)\b", cap)
-        if not f and b"/Filter" not in cap:
-            r.append(m[1])
+def imagine_jpeg(octeti):
+    """Parcurge segmentele: 0xFF, marcajul, lungimea (2 octeți) și datele."""
+    pozitie = 2
+    while True:
+        if pozitie + 2 > len(octeti) or octeti[pozitie] != 0xFF:
+            raise ValueError("JPEG incomplet")
+        marcaj = octeti[pozitie + 1]
+        lungime = int.from_bytes(octeti[pozitie + 2 : pozitie + 4], "big")
+        if marcaj == JPEG_SFARSIT:
+            break
+        segment = (marcaj, lungime, octeti[pozitie + 4 : pozitie + 9])
+        de_aplicatie = marcaj in JPEG_APLICATII and segment not in JPEG_ADMISE
+        if marcaj == JPEG_COMENTARIU or de_aplicatie:
+            raise ValueError(f"imagine cu metadate: segmentul {marcaj:#x}")
+        pozitie += 2 + lungime
+        if marcaj == JPEG_PARCURGERE:
+            pozitie = sfarsitul_parcurgerii(octeti, pozitie)
+    if octeti[pozitie + 2 :].strip(b"\0\r\n"):
+        raise ValueError("date după sfârșitul imaginii")
+
+
+def sfarsitul_parcurgerii(octeti, pozitie):
+    """Poziția primului marcaj de după datele comprimate; după el pot urma alte segmente."""
+    while pozitie + 1 < len(octeti):
+        if octeti[pozitie] == 0xFF and octeti[pozitie + 1] not in JPEG_FARA_SEGMENT:
+            break
+        pozitie += 1
+    return pozitie
+
+
+# PDF-urile
+
+EVITARI_PDF = {b"n": b"\n", b"r": b"\r", b"t": b"\t", b"b": b"\b", b"f": b"\f"}
+
+
+def fara_evitare(gasit):
+    """Octetul scris printr-o secvență de evitare: cod octal, literă sau rând continuat."""
+    secventa = gasit[1]
+    if secventa[:1].isdigit():
+        return bytes([int(secventa, 8) & 255])
+    if secventa.strip() == b"":
+        return b""
+    return EVITARI_PDF.get(secventa, secventa)
+
+
+def sir_decodat(sir):
+    """Textul unui șir PDF: UTF-16, dacă începe cu marca acestei codări; altfel, în orice codare."""
+    if sir[:2] == b"\xfe\xff":
+        return sir[2:].decode("utf-16-be", "replace")
+    return toate_codarile(sir)
+
+
+def siruri(octeti):
+    """Șirurile PDF, decodate: hexazecimale sau literale, cu secvențe de evitare."""
+    gasite = []
+    for hexazecimal in re.findall(rb"<([0-9A-Fa-f\s]+)>", octeti):
+        cifre = re.sub(rb"\s", b"", hexazecimal)
+        cifre += b"0" * (len(cifre) % 2)  # ultima cifră poate lipsi dacă este zero
+        gasite.append(bytes.fromhex(cifre.decode()))
+    literale = re.findall(rb"\(((?:\\.|[^\\()]|\((?:\\.|[^\\()])*\))*)\)", octeti, re.S)
+    for literal in literale:
+        gasite.append(re.sub(rb"\\([0-7]{1,3}|\r?\n|.)", fara_evitare, literal, flags=re.S))
+    return SEPARATOR.join(sir_decodat(sir) for sir in gasite)
+
+
+def flux_decomprimat(antet, continut):
+    """Conținutul unui flux comprimat; None pentru imagini, din care nu rămân decât pixeli."""
+    filtre = re.findall(rb"/(\w+Decode)\b", antet)
+    if filtre == [b"DCTDecode"]:
+        imagine(continut.rstrip(b"\r\n"))
+        return None
+    if filtre != [b"FlateDecode"]:
+        raise ValueError("PDF cu un flux care nu poate fi citit")
+    decompresor = zlib.decompressobj()
+    try:
+        decomprimat = decompresor.decompress(continut)
+    except zlib.error:
+        decomprimat = None
+    if decomprimat is None or not decompresor.eof:
+        raise ValueError("PDF cu un obiect care nu poate fi citit")
+    if re.search(rb"/Subtype\s*/Image\b", antet):
+        return None
+    return decomprimat
+
+
+def obiecte_pdf(octeti):
+    """Tot ce conține PDF-ul în afara pixelilor: obiectele, fluxurile decomprimate, imaginile JPEG.
+
+    Ce nu poate fi citit se respinge, prin ValueError.
+    """
+    obiecte, fluxuri = [], []
+    sfarsitul_precedent = 0
+    for flux in re.finditer(rb"stream\r?\n(.*?)endstream", octeti, re.S):
+        inceputul_obiectului = octeti.rfind(b" obj", 0, flux.start())
+        antet = octeti[max(sfarsitul_precedent, inceputul_obiectului) : flux.start()]
+        obiecte.append(octeti[sfarsitul_precedent : flux.start()])
+        sfarsitul_precedent = flux.end()
+        if not re.search(rb"/\w+Decode\b", antet) and b"/Filter" not in antet:
+            fluxuri.append(flux[1])
             continue
-        if f == [b"DCTDecode"]:
-            imagine(m[1].rstrip(b"\r\n"))
+        decomprimat = flux_decomprimat(antet, flux[1])
+        if decomprimat is None:
             continue
-        if f != [b"FlateDecode"]:
-            raise ValueError("PDF cu un flux care nu poate fi citit")
-        z = zlib.decompressobj()
-        try:
-            d = z.decompress(m[1])
-        except zlib.error:
-            d = None
-        if d is None or not z.eof:
-            raise ValueError("PDF cu un obiect care nu poate fi citit")
-        if re.search(rb"/Subtype\s*/Image\b", cap):
-            continue  # pixeli
-        (o if b"/ObjStm" in cap else r).append(d)
-    o = b"\n".join(o + [b[u:]])
-    if re.search(rb"/EmbeddedFile|/Filespec|/Encrypt\b", o):
+        if b"/ObjStm" in antet:  # flux care conține obiecte
+            obiecte.append(decomprimat)
+        else:
+            fluxuri.append(decomprimat)
+
+    obiecte = b"\n".join(obiecte + [octeti[sfarsitul_precedent:]])
+    if re.search(rb"/EmbeddedFile|/Filespec|/Encrypt\b", obiecte):
         raise ValueError("PDF cu fișiere atașate sau criptat")
-    return (
-        toate_codarile(o)
-        + " \n "
-        + siruri(o)
-        + " \n "
-        + " \n ".join(x.decode(c, "replace") for x in r for c in ("utf8", "latin-1"))
-    )
+    texte = [toate_codarile(obiecte), siruri(obiecte)]
+    for flux in fluxuri:
+        texte += [flux.decode("utf8", "replace"), flux.decode("latin-1", "replace")]
+    return SEPARATOR.join(texte)
 
 
-def text(nume, octeti):
-    x = Path(nume).suffix.lower()
-    if octeti[:5] == b"%PDF-" or x == ".pdf":
-        brut = obiecte_pdf(octeti)
-        for p in (["pdftotext", "-", "-"], ["pdfinfo", "-"], ["pdfinfo", "-meta", "-"]):
-            r = subprocess.run(p, input=octeti, capture_output=True)
-            if r.returncode:
-                raise ValueError("PDF care nu poate fi citit")
-            brut += " \n " + r.stdout.decode("utf8", "replace")
-        return brut
-    if x in IMAGINI:
+def text_pdf(octeti):
+    """Conținutul brut al PDF-ului, textul paginilor și metadatele."""
+    texte = [obiecte_pdf(octeti)]
+    for comanda in (["pdftotext", "-", "-"], ["pdfinfo", "-"], ["pdfinfo", "-meta", "-"]):
+        rulare = subprocess.run(comanda, input=octeti, capture_output=True)
+        if rulare.returncode:
+            raise ValueError("PDF care nu poate fi citit")
+        texte.append(rulare.stdout.decode("utf8", "replace"))
+    return SEPARATOR.join(texte)
+
+
+# Verificarea unui fișier
+
+
+def text(cale, octeti):
+    """Textul în care se caută numele; ValueError dacă fișierul nu poate fi citit în întregime."""
+    extensie = Path(cale).suffix.lower()
+    if octeti[:5] == b"%PDF-" or extensie == ".pdf":
+        return text_pdf(octeti)
+    if extensie in IMAGINI:
         imagine(octeti)
         return ""
     return octeti.decode("utf8")
 
 
 def admise():
-    return {
-        r["fisier"]: r["sha256"]
-        for r in csv.DictReader(open(R / "teste/texte_cu_nume.csv", encoding="utf8"))
-    }
+    """Calea → suma de control a documentelor oficiale deja publicate, care conțin nume."""
+    with open(RADACINA / "teste/texte_cu_nume.csv", encoding="utf8") as fisier:
+        return {rand["fisier"]: rand["sha256"] for rand in csv.DictReader(fisier)}
 
 
-def verifica(c, nume, octeti, A, unde=""):
-    # excepția este legată de conținutul exact: orice modificare a unui document declarat îl aduce din nou la verificare
-    if A.get(nume) == hashlib.sha256(octeti).hexdigest():
+def hash_scurt(cale):
+    """Codul afișat în locul unei căi care conține ea însăși un nume."""
+    return hashlib.sha256(cale.encode()).hexdigest()[:8]
+
+
+def verifica(cautare, cale, octeti, sume_admise, loc=""):
+    """Mesajele despre numele găsite în calea și în conținutul unui fișier."""
+    # excepția este legată de conținutul exact: orice modificare a unui document declarat îl aduce
+    # din nou la verificare
+    if sume_admise.get(cale) == hashlib.sha256(octeti).hexdigest():
         return []
     try:
-        g = c(nume + " \n " + text(nume, octeti))
-    except (ValueError, OSError) as x:
-        return [
-            f"{unde}{hash_scurt(nume) if c(nume) else nume}: nu poate fi verificat ({x if type(x) is ValueError else type(x).__name__})"
-        ]
-    n = f"fișierul cu codul {hash_scurt(nume)}" if c(nume) else nume
-    return [f"{unde}{n}: un nume din lista protejată (rândul {i})" for i in g]
+        gasite = cautare(cale + SEPARATOR + text(cale, octeti))
+    except (ValueError, OSError) as eroare:
+        afisat = hash_scurt(cale) if cautare(cale) else cale
+        # din erorile de decodare și de citire se redă numai felul lor
+        motiv = eroare if type(eroare) is ValueError else type(eroare).__name__
+        return [f"{loc}{afisat}: nu poate fi verificat ({motiv})"]
+    afisat = f"fișierul cu codul {hash_scurt(cale)}" if cautare(cale) else cale
+    return [f"{loc}{afisat}: un nume din lista protejată (rândul {rand})" for rand in gasite]
 
 
-def hash_scurt(x):
-    return hashlib.sha256(x.encode()).hexdigest()[:8]
+# Ce se verifică: directorul, commiturile, referința
 
 
-def director(c):
-    # documentele oficiale deja publicate conțin nume; ele sunt declarate prin suma de control
-    A = admise()
-    F = [(str(f.relative_to(R)), f) for f in sorted(R.rglob("*")) if f.is_file()]
-    return [
-        x
-        for q, f in F
-        if q.split("/")[0] not in (".git", "texte_externe") and "__pycache__" not in q
-        for x in verifica(c, q, f.read_bytes(), A)
+def director(cautare):
+    """Verifică fișierele din director, în afara celor care nu se publică."""
+    sume_admise = admise()
+    erori = []
+    for fisier in sorted(RADACINA.rglob("*")):
+        cale = str(fisier.relative_to(RADACINA))
+        nepublicat = cale.split("/")[0] in (".git", "texte_externe") or "__pycache__" in cale
+        if fisier.is_file() and not nepublicat:
+            erori += verifica(cautare, cale, fisier.read_bytes(), sume_admise)
+    return erori
+
+
+def git(*argumente):
+    return subprocess.run(["git", *argumente], capture_output=True, check=True).stdout
+
+
+def textul_commitului(commit):
+    """Mesajul, autorul și cel care a făcut commitul: obiectul brut și forma convertită de git."""
+    brut = toate_codarile(git("cat-file", "commit", commit))
+    formatul = "--format=%an%n%ae%n%cn%n%ce%n%B"
+    convertit = git("show", "-s", "--encoding=UTF-8", formatul, commit)
+    return brut + SEPARATOR + convertit.decode("utf8", "replace")
+
+
+def fisierele_commitului(commit):
+    """Perechile (obiect, cale) ale fișierelor adăugate sau modificate, față de fiecare părinte."""
+    diferente = git(
+        "diff-tree",
+        "-r",
+        "-m",
+        "--root",
+        "-z",
+        "--no-commit-id",
+        "--no-renames",
+        "--diff-filter=d",
+        commit,
+    )
+    campuri = diferente.decode("utf8", "surrogateescape").split("\0")
+    fisiere = []
+    for descriere, cale in zip(campuri[::2], campuri[1::2]):
+        _, mod, _, obiect, _ = descriere.split()
+        if mod != "160000":  # un submodul nu are conținut în acest repository
+            fisiere.append((obiect, cale))
+    return fisiere
+
+
+def commituri(cautare, argumente):
+    """Verifică fiecare commit: mesajul, autorul și fișierele, întregi, așa cum erau atunci."""
+    sume_admise = admise()
+    verificate = set()
+    erori = []
+    for commit in git("rev-list", *argumente).decode().split():
+        loc = f"commitul {commit[:8]}: "
+        for rand in cautare(textul_commitului(commit)):
+            erori.append(f"{loc}un nume din lista protejată în mesaj sau la autor (rândul {rand})")
+        for obiect, cale in fisierele_commitului(commit):
+            if (obiect, cale) not in verificate:
+                verificate.add((obiect, cale))
+                octeti = git("cat-file", "blob", obiect)
+                erori += verifica(cautare, cale, octeti, sume_admise, loc)
+    return erori
+
+
+def referinta(cautare, nume, obiect):
+    """Verifică numele referinței și mesajele etichetelor, până la commitul spre care duc."""
+    erori = [
+        f"numele referinței conține un nume din lista protejată (rândul {rand})"
+        for rand in cautare(nume)
     ]
-
-
-def git(*a):
-    return subprocess.run(["git", *a], capture_output=True, check=True).stdout
-
-
-def commituri(c, arg):
-    e = []
-    A = admise()
-    vazut = set()
-    for h in git("rev-list", *arg).decode().split():
-        u = f"commitul {h[:8]}: "
-        e += [
-            f"{u}un nume din lista protejată în mesaj sau la autor (rândul {i})"
-            for i in c(
-                toate_codarile(git("cat-file", "commit", h))
-                + " \n "
-                + git(
-                    "show", "-s", "--encoding=UTF-8", "--format=%an%n%ae%n%cn%n%ce%n%B", h
-                ).decode("utf8", "replace")
-            )
+    while git("cat-file", "-t", obiect).strip() == b"tag":
+        eticheta = git("cat-file", "tag", obiect)
+        erori += [
+            f"eticheta {obiect[:8]}: un nume din lista protejată (rândul {rand})"
+            for rand in cautare(toate_codarile(eticheta))
         ]
-        # fiecare fișier adăugat sau modificat, întreg, așa cum era în acel commit
-        P = (
-            git(
-                "diff-tree",
-                "-r",
-                "-m",
-                "--root",
-                "-z",
-                "--no-commit-id",
-                "--no-renames",
-                "--diff-filter=d",
-                h,
-            )
-            .decode("utf8", "surrogateescape")
-            .split("\0")
+        # primul rând al etichetei este „object <codul obiectului>”
+        obiect = eticheta.split(b"\n", 1)[0].split()[1].decode()
+    return erori
+
+
+def main(argumente):
+    """Afișează primele erori și întoarce True dacă există vreuna."""
+    nume = lista()
+    if nume is None:
+        sys.exit(
+            "Lipsește lista locală a numelor protejate (handoff-v3.3/nume-protejate.txt); "
+            "verificarea nu se poate face."
         )
-        for meta, q in zip(P[::2], P[1::2]):
-            mod, b = meta.split()[1], meta.split()[3]
-            if (b, q) in vazut or mod == "160000":
-                continue
-            vazut.add((b, q))
-            e += verifica(c, q, git("cat-file", "blob", b), A, u)
-    return e
-
-
-def referinta(c, ref, obj):
-    e = [f"numele referinței conține un nume din lista protejată (rândul {i})" for i in c(ref)]
-    while git("cat-file", "-t", obj).strip() == b"tag":
-        o = git("cat-file", "tag", obj)
-        e += [
-            f"eticheta {obj[:8]}: un nume din lista protejată (rândul {i})"
-            for i in c(toate_codarile(o))
-        ]
-        obj = o.split(b"\n", 1)[0].split()[1].decode()
-    return e
+    cautare = Cautare(nume)
+    if argumente[:1] == ["--commituri"]:
+        erori = commituri(cautare, argumente[1:])
+    elif argumente[:1] == ["--referinta"]:
+        erori = referinta(cautare, *argumente[1:3])
+    else:
+        erori = director(cautare)
+    print("\n".join(erori[:ERORI_AFISATE]))
+    return bool(erori)
 
 
 if __name__ == "__main__":
-    n = lista()
-    if n is None:
-        sys.exit(
-            "Lipsește lista locală a numelor protejate (handoff-v3.3/nume-protejate.txt); verificarea nu se poate face."
-        )
-    a = sys.argv[1:]
-    c = Cautare(n)
-    e = (
-        commituri(c, a[1:])
-        if a[:1] == ["--commituri"]
-        else referinta(c, *a[1:3])
-        if a[:1] == ["--referinta"]
-        else director(c)
-    )
-    print("\n".join(e[:20]))
-    sys.exit(bool(e))
+    sys.exit(main(sys.argv[1:]))

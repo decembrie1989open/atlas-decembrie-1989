@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Testele de regresie ale studiului: verifică dacă o modificare a stricat ceva ce era stabilit.
+
   python3 -B teste/ruleaza.py                 înaintea fiecărui commit
-  python3 -B teste/ruleaza.py --publicare     și înaintea publicării (adaugă textul site-ului, PDF-ul și versiunile)
-  python3 -B teste/ruleaza.py --actualizeaza  acceptă noile rezultate și trimiteri ca referință; numai după verificare
-  --fara-externe   omite ceea ce cere textele nepublicate în repository (texte_externe/)
+  python3 -B teste/ruleaza.py --publicare     și înaintea publicării (adaugă textul site-ului,
+                                              PDF-ul și versiunile)
+  python3 -B teste/ruleaza.py --actualizeaza  acceptă noile rezultate și trimiteri ca referință;
+                                              numai după verificare
+  --fara-externe      omite ceea ce cere textele nepublicate în repository (texte_externe/)
   --fara-lista-nume   numai pe GitHub: lista numelor protejate nu este publică
-Testele constată schimbarea, nu adevărul: o cifră greșită, dar neschimbată, trece."""
+
+Testele constată schimbarea, nu adevărul: o cifră greșită, dar neschimbată, trece.
+"""
 
 import sys
 from pathlib import Path
@@ -18,6 +23,7 @@ import teste_rezultate  # noqa: E402, F401
 import teste_lucrare  # noqa: E402, F401
 import teste_site  # noqa: E402, F401
 import teste_publicare  # noqa: E402, F401
+import teste_cod  # noqa: E402, F401
 
 ERORI_AFISATE = 15
 
