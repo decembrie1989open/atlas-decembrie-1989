@@ -270,7 +270,7 @@ def g8():
 # ---------- concluziile ----------
 ENUNT={'II':'Patru condiții locale explică parțial diferențele dintre orașe','I':'În date, decesele sunt asociate cu garnizoanele majore','III':'Lipsa legăturilor și alarmele au amplificat incidentele','VIII':'Documentele din corpus nu conțin o decizie prealabilă de intervenție sovietică','VII':'Bilanțurile oficiale conțin neconcordanțe',
  'VI':'Cuvântul terorist lipsește din stenograma publicată','IV':'Raportul și rechizitoriile au pasaje comune','V':'Rechizitoriile numesc mai ales inculpații','IX':'Documentele datează primele focuri la ore diferite','X':'Documentele descriu un foc în mare măsură necontrolat'}
-CONDITII={'III':('mecanism','Mecanism plauzibil, descris de documente; originea semnalelor radar nestabilită',''),'VIII':('susținută','Susținută în limitele corpusului','în limitele corpusului'),'VI':('susținută','condiționată de vol. XII','condiționată de vol. XII')}
+CONDITII={'I':('asociere','nu este confirmată pe date independente','neconfirmată pe date independente'),'III':('mecanism','Mecanism plauzibil, descris de documente; originea semnalelor radar nestabilită',''),'VIII':('susținută','Susținută în limitele corpusului','în limitele corpusului'),'VI':('susținută','condiționată de vol. XII','condiționată de vol. XII')}
 def tabelul_ipotezelor():
     T={}
     for l in cap(1).split('\n'):
