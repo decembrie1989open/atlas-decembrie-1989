@@ -6,703 +6,893 @@
   - Figura 28 -> fig13_semnatura_balistica_hip029.png  (HIP-029, Ipoteza X)
   - Figura 41 -> fig14_orbire_cibernetica_hip023.png   (HIP-023, Anexa E.8)
 
-Numărul și legenda figurii sunt tipărite de lucrare sub imagine și nu apar în imagine.
+Rulare: python3 -B scripturi/generate_pillar3_figures.py (cere biblioteca Pillow). Imaginile se
+scriu în figuri/.
+
+Figura 22 citește date/pozitii_text_comun.csv și date/pozitii_text_comun_2019_integral.csv, iar
+Figura 23, date/mentiuni_actori_rapoarte.csv. Celelalte valori sunt scrise în program.
 Toate valorile sunt cele din working-paper/atlas-decembrie-1989-working-paper-v3.md.
-Coordonatele sunt logice (1440 x 650); textul nu coboară sub MIN_PX la această lățime.
+
+Numărul și legenda figurii sunt tipărite de lucrare sub imagine și nu apar în imagine.
+Coordonatele sunt logice (1440 x 650); textul nu coboară sub TEXT_MINIM la această lățime.
 (Celelalte 9 planșe -> scripturi/generate_macro_figures.py)
 """
 
 import csv
 import pathlib
+
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT_PUB = ROOT / "figuri"
-OUT_PUB.mkdir(parents=True, exist_ok=True)
+RADACINA = pathlib.Path(__file__).resolve().parent.parent
+DIRECTOR_FIGURI = RADACINA / "figuri"
 
-FONT_SERIF_B = "/usr/share/fonts/truetype/noto/NotoSerif-Bold.ttf"
-FONT_SANS_B = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
-FONT_SANS_R = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
-FONT_SANS_I = "/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf"
-FONT_MONO_B = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+FONT_SERIF_GRAS = "/usr/share/fonts/truetype/noto/NotoSerif-Bold.ttf"
+FONT_GRAS = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+FONT_NORMAL = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+FONT_CURSIV = "/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf"
+FONT_MONO_GRAS = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 
-PAPER = "#FAF9F6"
-STONE = "#F2EFE9"
-STONE_DEEP = "#E6E0D6"
-WHITE = "#FFFFFF"
-RULE = "#D8D2C7"
-RULE_STRONG = "#B5ADA0"
-INK = "#16181D"
-INK2 = "#3A3F4B"
-MUTED = "#646A78"
+HARTIE = "#FAF9F6"
+PIATRA = "#F2EFE9"
+PIATRA_INCHISA = "#E6E0D6"
+ALB = "#FFFFFF"
+LINIE = "#D8D2C7"
+LINIE_INCHISA = "#B5ADA0"
+CERNEALA = "#16181D"
+CERNEALA_DESCHISA = "#3A3F4B"
+ESTOMPAT = "#646A78"
 
-BURG = "#8B1E24"
-BURG_SOFT = "#F5E9EA"
-OXFORD = "#1D3557"
-OXFORD_SOFT = "#ECF0F5"
-FOREST = "#245B43"
-FOREST_SOFT = "#E9F1ED"
-OCHRE = "#9C6718"
-OCHRE_SOFT = "#F6F0E2"
+VISINIU = "#8B1E24"
+VISINIU_DESCHIS = "#F5E9EA"
+BLEUMARIN = "#1D3557"
+BLEUMARIN_DESCHIS = "#ECF0F5"
+VERDE = "#245B43"
+VERDE_DESCHIS = "#E9F1ED"
+OCRU = "#9C6718"
+OCRU_DESCHIS = "#F6F0E2"
 PETROL = "#1B5E6E"
-PETROL_SOFT = "#E7F1F3"
-NIGHT_BG = "#EAECEF"
-WARM_BAR = "#B8B0A2"
+PETROL_DESCHIS = "#E7F1F3"
+NOAPTE = "#EAECEF"
+BEJ = "#B8B0A2"
 
-S = 3  # factor de desenare
+SCARA = 3  # factor de desenare
 EXPORT = 1.5  # factor de export: 1440 -> 2160 px
-W, H = 1440, 650
-M = 40
-MIN_PX = 16
+LATIME, INALTIME = 1440, 650
+MARGINE = 40
+DREAPTA = LATIME - MARGINE
+TEXT_MINIM = 16
 
 
-def _font(path, sz):
-    if sz < MIN_PX:
-        raise ValueError(f"text sub {MIN_PX} px: {sz}")
-    return ImageFont.truetype(path, int(round(sz * S)))
+# Fonturile și numerele
 
 
-def FSB(sz):
-    return _font(FONT_SERIF_B, sz)
+def incarca_font(cale, marime):
+    """Fontul la mărimea logică dată; un text sub mărimea minimă oprește programul."""
+    if marime < TEXT_MINIM:
+        raise ValueError(f"text sub {TEXT_MINIM} px: {marime}")
+    return ImageFont.truetype(cale, int(round(marime * SCARA)))
 
 
-def FB(sz):
-    return _font(FONT_SANS_B, sz)
+def serif_gras(marime):
+    return incarca_font(FONT_SERIF_GRAS, marime)
 
 
-def FR(sz):
-    return _font(FONT_SANS_R, sz)
+def gras(marime):
+    return incarca_font(FONT_GRAS, marime)
 
 
-def FI(sz):
-    return _font(FONT_SANS_I, sz)
+def normal(marime):
+    return incarca_font(FONT_NORMAL, marime)
 
 
-def FMB(sz):
-    return _font(FONT_MONO_B, sz)
+def cursiv(marime):
+    return incarca_font(FONT_CURSIV, marime)
 
 
-def sc(v):
-    return int(round(v * S))
+def mono_gras(marime):
+    return incarca_font(FONT_MONO_GRAS, marime)
 
 
-def ro(n, dec=None):
+def numar(valoare, zecimale=None):
     """Număr în format românesc: 12.600 sau 4,75."""
-    s = f"{n:,}" if dec is None else f"{n:,.{dec}f}"
-    return s.replace(",", "_").replace(".", ",").replace("_", ".")
+    text = f"{valoare:,}" if zecimale is None else f"{valoare:,.{zecimale}f}"
+    return text.replace(",", "_").replace(".", ",").replace("_", ".")
 
 
-def canvas():
-    im = Image.new("RGB", (W * S, H * S), PAPER)
-    return im, ImageDraw.Draw(im)
+def procentaj(parte, intreg):
+    return numar(100 * parte / intreg, 1) + "%"
 
 
-def line(d, x0, y0, x1, y1, color=RULE, width=1.0):
-    d.line([x0 * S, y0 * S, x1 * S, y1 * S], fill=color, width=max(1, sc(width)))
+def culoare_text(culoare):
+    """Culoarea textului care însoțește o bară; bejul, prea deschis, este înlocuit cu cerneală."""
+    return CERNEALA_DESCHISA if culoare == BEJ else culoare
 
 
-def dashed(d, x0, y0, x1, y1, color=RULE_STRONG, width=1.6, dash=8, gap=5):
+# Desenarea, în coordonate logice
+
+
+def grosime(valoare):
+    """Grosimea unei linii sau raza unui colț, în pixelii imaginii de lucru."""
+    return int(round(valoare * SCARA))
+
+
+def plansa_noua():
+    imagine = Image.new("RGB", (LATIME * SCARA, INALTIME * SCARA), HARTIE)
+    return imagine, ImageDraw.Draw(imagine)
+
+
+def linie(desen, x0, y0, x1, y1, culoare=LINIE, latime=1.0):
+    capete = [x0 * SCARA, y0 * SCARA, x1 * SCARA, y1 * SCARA]
+    desen.line(capete, fill=culoare, width=max(1, grosime(latime)))
+
+
+def directie(x0, y0, x1, y1):
+    """Lungimea unui segment orizontal sau vertical și direcția lui, pe cele două axe."""
+    lungime = max(abs(x1 - x0), abs(y1 - y0))
+    return lungime, (x1 - x0) / lungime, (y1 - y0) / lungime
+
+
+def linie_intrerupta(desen, x0, y0, x1, y1, culoare=LINIE_INCHISA, latime=1.6, plin=8, gol=5):
     """Linie întreruptă, orizontală sau verticală."""
-    n = max(abs(x1 - x0), abs(y1 - y0))
-    ux, uy = (x1 - x0) / n, (y1 - y0) / n
-    t = 0
-    while t < n:
-        e = min(t + dash, n)
-        line(d, x0 + ux * t, y0 + uy * t, x0 + ux * e, y0 + uy * e, color, width)
-        t += dash + gap
+    lungime, dx, dy = directie(x0, y0, x1, y1)
+    inceput = 0
+    while inceput < lungime:
+        sfarsit = min(inceput + plin, lungime)
+        linie(
+            desen,
+            x0 + dx * inceput,
+            y0 + dy * inceput,
+            x0 + dx * sfarsit,
+            y0 + dy * sfarsit,
+            culoare,
+            latime,
+        )
+        inceput += plin + gol
 
 
-def rect(d, x0, y0, x1, y1, fill=None, outline=None, width=1.0, radius=0):
-    box = [x0 * S, y0 * S, x1 * S, y1 * S]
-    w = max(1, sc(width)) if outline else 0
-    if radius > 0:
-        d.rounded_rectangle(box, radius=sc(radius), fill=fill, outline=outline, width=w)
+def dreptunghi(desen, x0, y0, x1, y1, umplere=None, contur=None, latime=1.0, raza=0):
+    """Dreptunghi plin, cu contur sau amândouă; cu `raza`, are colțurile rotunjite."""
+    cadru = [x0 * SCARA, y0 * SCARA, x1 * SCARA, y1 * SCARA]
+    grosime_contur = max(1, grosime(latime)) if contur else 0
+    if raza > 0:
+        desen.rounded_rectangle(
+            cadru, radius=grosime(raza), fill=umplere, outline=contur, width=grosime_contur
+        )
     else:
-        d.rectangle(box, fill=fill, outline=outline, width=w)
+        desen.rectangle(cadru, fill=umplere, outline=contur, width=grosime_contur)
 
 
-def tw(d, s, font):
-    return d.textlength(s, font=font) / S
+def latime_text(desen, text, font):
+    return desen.textlength(text, font=font) / SCARA
 
 
-def txt(d, x, y, s, font, fill=INK, anchor="la", maxw=None):
+def scrie(desen, x, y, text, font, culoare=CERNEALA, ancora="la", latime=None):
     """Scrie textul; semnalează eroare dacă depășește lățimea disponibilă."""
-    if maxw is not None and tw(d, s, font) > maxw:
-        raise ValueError(f"text prea lat ({tw(d, s, font):.0f} > {maxw}): {s}")
-    d.text((x * S, y * S), s, font=font, fill=fill, anchor=anchor)
+    if latime is not None and latime_text(desen, text, font) > latime:
+        ocupat = latime_text(desen, text, font)
+        raise ValueError(f"text prea lat ({ocupat:.0f} > {latime}): {text}")
+    desen.text((x * SCARA, y * SCARA), text, font=font, fill=culoare, anchor=ancora)
 
 
-def arrow(d, x0, y0, x1, y1, color, width=3.0, dash=False):
+def scrie_randuri(desen, x, y, pas, randuri, latime):
+    """Scrie rânduri de text unul sub altul; un rând este (text, font, culoare)."""
+    for i, (text, font, culoare) in enumerate(randuri):
+        scrie(desen, x, y + i * pas, text, font, culoare, latime=latime)
+
+
+def titlu_panou(desen, x, y, text, latime=None, marime=20):
+    scrie(desen, x, y, text, serif_gras(marime), BLEUMARIN, latime=latime)
+
+
+def semn_legenda(desen, x, eticheta, umplere, contur=None):
+    """Pătratul colorat și eticheta lui, sub titlul panoului; întoarce lățimea etichetei."""
+    dreptunghi(desen, x, 54, x + 18, 70, umplere, contur, latime=1.0)
+    scrie(desen, x + 25, 62, eticheta, gras(17), contur or culoare_text(umplere), ancora="lm")
+    return latime_text(desen, eticheta, gras(17))
+
+
+def sageata(desen, x0, y0, x1, y1, culoare, latime=3.0):
     """Săgeată orizontală sau verticală."""
-    n = max(abs(x1 - x0), abs(y1 - y0))
-    ux, uy = (x1 - x0) / n, (y1 - y0) / n
-    bx, by = x1 - 12 * ux, y1 - 12 * uy
-    (dashed if dash else line)(d, x0, y0, bx, by, color, width)
-    d.polygon(
-        [
-            (x1 * S, y1 * S),
-            ((bx - 7 * uy) * S, (by - 7 * ux) * S),
-            ((bx + 7 * uy) * S, (by + 7 * ux) * S),
-        ],
-        fill=color,
-    )
+    _, dx, dy = directie(x0, y0, x1, y1)
+    baza_x, baza_y = x1 - 12 * dx, y1 - 12 * dy
+    linie(desen, x0, y0, baza_x, baza_y, culoare, latime)
+    varf = [
+        (x1 * SCARA, y1 * SCARA),
+        ((baza_x - 7 * dy) * SCARA, (baza_y - 7 * dx) * SCARA),
+        ((baza_x + 7 * dy) * SCARA, (baza_y + 7 * dx) * SCARA),
+    ]
+    desen.polygon(varf, fill=culoare)
 
 
-def dot(d, x, y, r, fill, outline=WHITE, width=1.4):
-    d.ellipse(
-        [(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S],
-        fill=fill,
-        outline=outline,
-        width=sc(width),
-    )
+def punct(desen, x, y, raza, umplere, contur=ALB, latime=1.4):
+    cadru = [(x - raza) * SCARA, (y - raza) * SCARA, (x + raza) * SCARA, (y + raza) * SCARA]
+    desen.ellipse(cadru, fill=umplere, outline=contur, width=grosime(latime))
 
 
-def save_plate(im, name):
-    final = im.resize((int(W * EXPORT), int(H * EXPORT)), Image.Resampling.LANCZOS)
-    p1 = OUT_PUB / name
-    final.save(p1, dpi=(300, 300), optimize=True)
-    print(f"Saved {name}: {final.size} ({p1.stat().st_size:,} bytes)")
+def salveaza(imagine, nume):
+    """Micșorează imaginea de lucru la mărimea de export și o scrie în figuri/."""
+    marime = (int(LATIME * EXPORT), int(INALTIME * EXPORT))
+    rezultat = imagine.resize(marime, Image.Resampling.LANCZOS)
+    cale = DIRECTOR_FIGURI / nume
+    rezultat.save(cale, dpi=(300, 300), optimize=True)
+    print(f"Saved {nume}: {rezultat.size} ({cale.stat().st_size:,} bytes)")
 
 
-# ==============================================================================
+def citeste_csv(nume):
+    with open(RADACINA / "date" / nume, encoding="utf-8", newline="") as fisier:
+        return list(csv.DictReader(fisier))
+
+
 # Figura 22 (HIP-027, Ipoteza IV): textele comune dintre documentele oficiale
-# ==============================================================================
-# Limitele capitolelor I–VII în volumul integral din 2019, în unități lexicale (CAP_2019I din analyze_pillar2_pillar3.py)
-CAP_I, CAP_VIII = 921, 42730
-SINTEZA_SOFT = "#A9C7B8"
+
+# Numele documentelor, ca în fișierele cu pozițiile textului comun
+SENAT = "Senat 1994"
+PARCHET_2019 = "Rechizitoriu 2019 integral"
+PARCHET_2022 = "Rechizitoriu 2022"
+SINTEZA = "Sinteza 1990-1994"
+NOTE_SRI = "SRI"
+
+# Limitele capitolelor I–VII în volumul integral din 2019, în unități lexicale (CAP_2019I din
+# analyze_pillar2_pillar3.py)
+INCEPUT_CAP_I, INCEPUT_CAP_VIII = 921, 42730
+
+SINTEZA_DESCHIS = "#A9C7B8"
+PETROL_MEDIU = "#8FB3BC"
+CULORI_CATEGORII = {
+    "proza_neatribuita": VISINIU,
+    "document_tert": OCRU,
+    "citat_senat": BLEUMARIN,
+    "sinteza_parchet": VERDE,
+}
+NUME_CATEGORII = [
+    ("proza_neatribuita", "proză neatribuită"),
+    ("citat_senat", "citate atribuite"),
+    ("document_tert", "documente terțe"),
+    ("sinteza_parchet", "sintezele Parchetului"),
+]
+
+# Panoul A ocupă stânga planșei; panourile B și C, dreapta
+DESPARTIRE_22 = 952
+STANGA_A, DREAPTA_A = MARGINE, 924
+LATIME_A = DREAPTA_A - STANGA_A
+JUMATATEA_A = STANGA_A + LATIME_A / 2 + 6
+
+# Orașul scris înaintea locului său alfabetic, orașul pe care îl precedă, numărul ordinilor posibile
+ABATERI_ALFABETICE = [
+    ("Buzău", "înainte de Brașov", "3!"),
+    ("Constanța", "înainte de Caransebeș", "3!"),
+    ("Lugoj", "înainte de Hunedoara", "2!"),
+    ("Turda", "înainte de Târgu-Mureș", "3!"),
+]
 
 
-def make_fig8_hip027():
-    im, d = canvas()
-    split_x = 952
-    line(d, split_x, 24, split_x, H - 24, RULE, 1.2)
+def pasaje(pozitii, document, sursa):
+    """Pasajele unui document care se găsesc și în sursa dată."""
+    return [r for r in pozitii if r["document"] == document and r["comun_cu"] == sursa]
 
-    # A. Textul comun, în ambele sensuri: fiecare bară este documentul întreg, cu pasajele la locul lor
-    lx, rx1 = M, 924
-    bw = rx1 - lx
-    poz = []
-    for f in ("pozitii_text_comun.csv", "pozitii_text_comun_2019_integral.csv"):
-        with open(ROOT / "date" / f, encoding="utf-8", newline="") as fh:
-            poz += list(csv.DictReader(fh))
 
-    def randuri(doc, cu):
-        return [r for r in poz if r["document"] == doc and r["comun_cu"] == cu]
-
-    def suma(doc, cu, cat=None):
-        return sum(
-            int(r["sfarsit"]) - int(r["inceput"])
-            for r in randuri(doc, cu)
-            if cat in (None, r["categorie"])
-        )
-
-    def total(doc):
-        return next(int(r["cuvinte_document"]) for r in poz if r["document"] == doc)
-
-    def proc(n, t):
-        return ro(100 * n / t, 1) + "%"
-
-    def bara(y0, y1, doc, straturi):
-        rect(d, lx, y0, rx1, y1, fill=STONE_DEEP)
-        k = bw / total(doc)
-        for cu, culori in straturi:
-            for r in randuri(doc, cu):
-                a, b = lx + int(r["inceput"]) * k, lx + int(r["sfarsit"]) * k
-                rect(
-                    d,
-                    a,
-                    y0,
-                    max(b, a + 1 / S),
-                    y1,
-                    fill=culori if isinstance(culori, str) else culori[r["categorie"]],
-                )
-
-    def antet(y, titlu, doc):
-        txt(d, lx, y, titlu, FB(19), INK)
-        txt(
-            d,
-            rx1,
-            y + 1,
-            f"{ro(total(doc))} {'cuvinte' if 0 < total(doc) % 100 < 20 else 'de cuvinte'} = 100%",
-            FR(17),
-            INK2,
-            anchor="ra",
-        )
-
-    def pondere(x, y, doc, cu, text, col, latime):
-        n = suma(doc, cu)
-        s_ = proc(n, total(doc))
-        txt(d, x, y, s_, FSB(25), col)
-        dx = tw(d, s_, FSB(25)) + 10
-        txt(d, x + dx, y + 9, text.format(ro(n)), FR(17), col, maxw=latime - dx)
-
-    txt(d, lx, 16, "A. Partea comună cu celelalte documente", FSB(20), OXFORD, maxw=bw)
-    SEN, P19, P22, SIN = (
-        "Senat 1994",
-        "Rechizitoriu 2019 integral",
-        "Rechizitoriu 2022",
-        "Sinteza 1990-1994",
-    )
-    x2 = lx + bw / 2 + 6
-
-    antet(52, "Raportul Comisiei Senatoriale (1994)", SEN)
-    bara(78, 108, SEN, [("SRI", OXFORD), (P19, BURG)])
-    pondere(lx, 112, SEN, "SRI", "provine din notele SRI: {} de cuvinte", OXFORD, bw / 2 - 10)
-    pondere(x2, 112, SEN, P19, "se regăsește în rechizitoriul din 2019: {}", BURG, bw / 2 - 10)
-
-    antet(166, "Rechizitoriul din 2019 (volumul I integral)", P19)
-    cat = {
-        "proza_neatribuita": BURG,
-        "document_tert": OCHRE,
-        "citat_senat": OXFORD,
-        "sinteza_parchet": FOREST,
-    }
-    bara(192, 234, P19, [(SIN, SINTEZA_SOFT), (SEN, cat)])
-    k19 = bw / total(P19)
-    a, b = lx + CAP_I * k19, lx + CAP_VIII * k19
-    c17 = sum(
+def cuvinte(pasaje_comune, categorie=None):
+    """Numărul cuvintelor din pasaje, în total sau numai dintr-o categorie."""
+    return sum(
         int(r["sfarsit"]) - int(r["inceput"])
-        for r in randuri(P19, SEN)
-        if int(r["inceput"]) < CAP_VIII
+        for r in pasaje_comune
+        if categorie in (None, r["categorie"])
     )
-    crest = suma(P19, SEN) - c17
-    for x0, x1, t in [
-        (a, b, f"cap. I–VII: {proc(c17, CAP_VIII - CAP_I)}"),
-        (
-            b + 5,
-            rx1,
-            f"evenimentele de după 22 decembrie, probele, dispozitivul: {proc(crest, total(P19) - (CAP_VIII - CAP_I))}",
-        ),
-    ]:
-        line(d, x0, 242, x1, 242, INK2, 1.4)
-        line(d, x0, 237, x0, 242, INK2, 1.4)
-        line(d, x1, 237, x1, 242, INK2, 1.4)
-        txt(d, (x0 + x1) / 2, 246, t, FR(17), INK2, anchor="ma", maxw=x1 - x0)
-    pondere(lx, 270, P19, SEN, "comun cu Raportul: {} de cuvinte, din care:", BURG, bw / 2 + 40)
-    rect(d, x2 + 62, 279, x2 + 77, 294, fill=SINTEZA_SOFT)
-    pondere(x2 + 83, 270, P19, SIN, "citat din Sinteza*: {} cuvinte", FOREST, bw / 2 - 90)
-    x = lx
-    for c, t in [
-        ("proza_neatribuita", "proză neatribuită"),
-        ("citat_senat", "citate atribuite"),
-        ("document_tert", "documente terțe"),
-        ("sinteza_parchet", "sintezele Parchetului"),
-    ]:
-        rect(d, x, 313, x + 15, 328, fill=cat[c])
-        s_ = f"{t}: {ro(suma(P19, SEN, c))}"
-        txt(d, x + 21, 310, s_, FR(17), INK2)
-        x += 21 + tw(d, s_, FR(17)) + 22
 
-    antet(362, "Rechizitoriul din 2022 (volumul public)", P22)
-    bara(388, 430, P22, [(P19, "#8FB3BC"), (SEN, BURG)])
+
+def cuvinte_document(pozitii, document):
+    return next(int(r["cuvinte_document"]) for r in pozitii if r["document"] == document)
+
+
+def titlu_bara(desen, y, titlu, total):
+    """Titlul documentului și numărul cuvintelor lui, care reprezintă bara întreagă."""
+    unitate = "cuvinte" if 0 < total % 100 < 20 else "de cuvinte"
+    scrie(desen, STANGA_A, y, titlu, gras(19), CERNEALA)
+    scrie(
+        desen,
+        DREAPTA_A,
+        y + 1,
+        f"{numar(total)} {unitate} = 100%",
+        normal(17),
+        CERNEALA_DESCHISA,
+        ancora="ra",
+    )
+
+
+def bara_document(desen, sus, jos, total, straturi):
+    """Bara este documentul întreg, cu pasajele comune la locul lor.
+
+    Un strat este (pasaje, culoare) sau (pasaje, culorile categoriilor); stratul următor îl acoperă
+    pe cel dinainte.
+    """
+    dreptunghi(desen, STANGA_A, sus, DREAPTA_A, jos, umplere=PIATRA_INCHISA)
+    latime_cuvant = LATIME_A / total
+    for pasaje_comune, culori in straturi:
+        for pasaj in pasaje_comune:
+            inceput = STANGA_A + int(pasaj["inceput"]) * latime_cuvant
+            sfarsit = STANGA_A + int(pasaj["sfarsit"]) * latime_cuvant
+            sfarsit_vizibil = max(sfarsit, inceput + 1 / SCARA)
+            culoare = culori if isinstance(culori, str) else culori[pasaj["categorie"]]
+            dreptunghi(desen, inceput, sus, sfarsit_vizibil, jos, umplere=culoare)
+
+
+def pondere(desen, x, y, comune, total, text, culoare, latime):
+    """Scrie procentul părții comune și, după el, textul, în care intră numărul de cuvinte."""
+    procent = procentaj(comune, total)
+    scrie(desen, x, y, procent, serif_gras(25), culoare)
+    deplasare = latime_text(desen, procent, serif_gras(25)) + 10
+    scrie(
+        desen,
+        x + deplasare,
+        y + 9,
+        text.format(numar(comune)),
+        normal(17),
+        culoare,
+        latime=latime - deplasare,
+    )
+
+
+def bara_senat(desen, pozitii):
+    """Raportul Senatului: ce provine din notele SRI și ce reapare în rechizitoriul din 2019."""
+    total = cuvinte_document(pozitii, SENAT)
+    din_sri = pasaje(pozitii, SENAT, NOTE_SRI)
+    in_2019 = pasaje(pozitii, SENAT, PARCHET_2019)
+    latime = LATIME_A / 2 - 10
+    titlu_bara(desen, 52, "Raportul Comisiei Senatoriale (1994)", total)
+    bara_document(desen, 78, 108, total, [(din_sri, BLEUMARIN), (in_2019, VISINIU)])
     pondere(
-        lx,
+        desen,
+        STANGA_A,
+        112,
+        cuvinte(din_sri),
+        total,
+        "provine din notele SRI: {} de cuvinte",
+        BLEUMARIN,
+        latime,
+    )
+    pondere(
+        desen,
+        JUMATATEA_A,
+        112,
+        cuvinte(in_2019),
+        total,
+        "se regăsește în rechizitoriul din 2019: {}",
+        VISINIU,
+        latime,
+    )
+
+
+def capitole_2019(desen, total, din_senat):
+    """Partea comună cu Raportul, separat pentru capitolele I–VII și pentru restul volumului."""
+    latime_cuvant = LATIME_A / total
+    inceput = STANGA_A + INCEPUT_CAP_I * latime_cuvant
+    sfarsit = STANGA_A + INCEPUT_CAP_VIII * latime_cuvant
+    lungime = INCEPUT_CAP_VIII - INCEPUT_CAP_I
+    comune = cuvinte([r for r in din_senat if int(r["inceput"]) < INCEPUT_CAP_VIII])
+    comune_rest = cuvinte(din_senat) - comune
+    procent = procentaj(comune, lungime)
+    procent_rest = procentaj(comune_rest, total - lungime)
+    text_rest = f"evenimentele de după 22 decembrie, probele, dispozitivul: {procent_rest}"
+    for x0, x1, text in [
+        (inceput, sfarsit, f"cap. I–VII: {procent}"),
+        (sfarsit + 5, DREAPTA_A, text_rest),
+    ]:
+        linie(desen, x0, 242, x1, 242, CERNEALA_DESCHISA, 1.4)
+        linie(desen, x0, 237, x0, 242, CERNEALA_DESCHISA, 1.4)
+        linie(desen, x1, 237, x1, 242, CERNEALA_DESCHISA, 1.4)
+        mijloc = (x0 + x1) / 2
+        scrie(desen, mijloc, 246, text, normal(17), CERNEALA_DESCHISA, ancora="ma", latime=x1 - x0)
+
+
+def categorii_2019(desen, din_senat):
+    """Categoriile textului comun cu Raportul, cu numărul de cuvinte al fiecăreia."""
+    x = STANGA_A
+    for categorie, nume in NUME_CATEGORII:
+        text = f"{nume}: {numar(cuvinte(din_senat, categorie))}"
+        dreptunghi(desen, x, 313, x + 15, 328, umplere=CULORI_CATEGORII[categorie])
+        scrie(desen, x + 21, 310, text, normal(17), CERNEALA_DESCHISA)
+        x += 21 + latime_text(desen, text, normal(17)) + 22
+
+
+def bara_2019(desen, pozitii):
+    """Rechizitoriul din 2019: ce are în comun cu Raportul Senatului și cu Sinteza."""
+    total = cuvinte_document(pozitii, PARCHET_2019)
+    din_senat = pasaje(pozitii, PARCHET_2019, SENAT)
+    din_sinteza = pasaje(pozitii, PARCHET_2019, SINTEZA)
+    titlu_bara(desen, 166, "Rechizitoriul din 2019 (volumul I integral)", total)
+    straturi = [(din_sinteza, SINTEZA_DESCHIS), (din_senat, CULORI_CATEGORII)]
+    bara_document(desen, 192, 234, total, straturi)
+    capitole_2019(desen, total, din_senat)
+    pondere(
+        desen,
+        STANGA_A,
+        270,
+        cuvinte(din_senat),
+        total,
+        "comun cu Raportul: {} de cuvinte, din care:",
+        VISINIU,
+        LATIME_A / 2 + 40,
+    )
+    dreptunghi(desen, JUMATATEA_A + 62, 279, JUMATATEA_A + 77, 294, umplere=SINTEZA_DESCHIS)
+    pondere(
+        desen,
+        JUMATATEA_A + 83,
+        270,
+        cuvinte(din_sinteza),
+        total,
+        "citat din Sinteza*: {} cuvinte",
+        VERDE,
+        LATIME_A / 2 - 90,
+    )
+    categorii_2019(desen, din_senat)
+
+
+def bara_2022(desen, pozitii):
+    """Rechizitoriul din 2022: ce are în comun cu cel din 2019 și cu Raportul Senatului."""
+    total = cuvinte_document(pozitii, PARCHET_2022)
+    din_2019 = pasaje(pozitii, PARCHET_2022, PARCHET_2019)
+    din_senat = pasaje(pozitii, PARCHET_2022, SENAT)
+    reapare = procentaj(
+        cuvinte(pasaje(pozitii, PARCHET_2019, PARCHET_2022)),
+        cuvinte_document(pozitii, PARCHET_2019),
+    )
+    titlu_bara(desen, 362, "Rechizitoriul din 2022 (volumul public)", total)
+    bara_document(desen, 388, 430, total, [(din_2019, PETROL_MEDIU), (din_senat, VISINIU)])
+    pondere(
+        desen,
+        STANGA_A,
         434,
-        P22,
-        P19,
-        "comun cu rechizitoriul din 2019: {} de cuvinte; din acesta reapar "
-        + proc(suma(P19, P22), total(P19)),
+        cuvinte(din_2019),
+        total,
+        "comun cu rechizitoriul din 2019: {} de cuvinte; din acesta reapar " + reapare,
         PETROL,
-        bw,
+        LATIME_A,
     )
     pondere(
-        lx,
+        desen,
+        STANGA_A,
         468,
-        P22,
-        SEN,
+        cuvinte(din_senat),
+        total,
         "comun cu Raportul Senatului: {} de cuvinte, niciun citat atribuit",
-        BURG,
-        bw,
+        VISINIU,
+        LATIME_A,
     )
 
-    rect(d, lx, 520, rx1, 622, fill=OCHRE_SOFT, outline=OCHRE, width=1.2, radius=5)
-    for j, (t, f, c) in enumerate(
-        [
-            (
-                "Izvor comun dovedit: Sinteza, pentru 215 cuvinte. Pentru rest, direcția preluării este incertă.",
-                FB(17),
-                OCHRE,
-            ),
-            (
-                "*Sinteza Parchetelor Militare (1990–1994), folosită și de Comisia Senatorială.",
-                FR(17),
-                INK2,
-            ),
-            (
-                "Pasaje de cel puțin 12 cuvinte, fără dublă numărare. Între SRI și rechizitorii: niciunul.",
-                FR(17),
-                INK2,
-            ),
-        ]
-    ):
-        txt(d, lx + 16, 531 + j * 28, t, f, c, maxw=bw - 32)
 
-    # B. Raportul Tismăneanu
-    rx = split_x + 28
-    rw = W - M - rx
-    txt(d, rx, 16, "B. Raportul Tismăneanu (2006)", FSB(20), OXFORD)
-    rect(d, rx, 58, W - M, 172, fill=STONE, outline=RULE_STRONG, width=1.5, radius=6)
-    txt(d, rx + 40, 115, "1", FSB(56), BURG, anchor="mm")
-    for j, (t, f, c) in enumerate(
-        [
-            ("pasaj comun cu restul corpusului", FB(18), BURG),
-            ("19 cuvinte: definiția genocidului", FR(17), INK2),
-            ("din Codul penal", FR(17), INK2),
-        ]
-    ):
-        txt(d, rx + 80, 80 + j * 26, t, f, c, maxw=rw - 90)
-
-    # C. Ordinea orașelor
-    txt(d, rx, 204, "C. Abateri comune de la ordinea", FSB(20), OXFORD, maxw=rw)
-    txt(d, rx, 231, "alfabetică: Senat și rechizitorii", FSB(20), OXFORD, maxw=rw)
-    rows = [
-        ("Buzău", "înainte de Brașov", "3!"),
-        ("Constanța", "înainte de Caransebeș", "3!"),
-        ("Lugoj", "înainte de Hunedoara", "2!"),
-        ("Turda", "înainte de Târgu-Mureș", "3!"),
+def nota_izvoare(desen):
+    """Izvorul comun dovedit și regula după care se numără pasajele."""
+    dreptunghi(desen, STANGA_A, 520, DREAPTA_A, 622, OCRU_DESCHIS, OCRU, latime=1.2, raza=5)
+    izvor = (
+        "Izvor comun dovedit: Sinteza, pentru 215 cuvinte. "
+        "Pentru rest, direcția preluării este incertă."
+    )
+    sinteza = "*Sinteza Parchetelor Militare (1990–1994), folosită și de Comisia Senatorială."
+    regula = (
+        "Pasaje de cel puțin 12 cuvinte, fără dublă numărare. Între SRI și rechizitorii: niciunul."
+    )
+    randuri = [
+        (izvor, gras(17), OCRU),
+        (sinteza, normal(17), CERNEALA_DESCHISA),
+        (regula, normal(17), CERNEALA_DESCHISA),
     ]
+    scrie_randuri(desen, STANGA_A + 16, 531, 28, randuri, LATIME_A - 32)
+
+
+def panou_tismaneanu(desen, stanga):
+    """Panoul B: pasajul comun dintre Raportul Tismăneanu și restul corpusului."""
+    titlu_panou(desen, stanga, 16, "B. Raportul Tismăneanu (2006)")
+    dreptunghi(desen, stanga, 58, DREAPTA, 172, PIATRA, LINIE_INCHISA, latime=1.5, raza=6)
+    scrie(desen, stanga + 40, 115, "1", serif_gras(56), VISINIU, ancora="mm")
+    randuri = [
+        ("pasaj comun cu restul corpusului", gras(18), VISINIU),
+        ("19 cuvinte: definiția genocidului", normal(17), CERNEALA_DESCHISA),
+        ("din Codul penal", normal(17), CERNEALA_DESCHISA),
+    ]
+    scrie_randuri(desen, stanga + 80, 80, 26, randuri, DREAPTA - stanga - 90)
+
+
+def tabel_abateri(desen, stanga):
+    """Cele patru abateri; ultima are două rânduri de text și o casetă mai înaltă."""
     y = 280
-    for i, (a, b, perm) in enumerate(rows):
-        h = 66 if i == 3 else 48
-        rect(d, rx, y, W - M, y + h, fill=WHITE, outline=RULE_STRONG, width=1.0, radius=4)
-        txt(d, rx + 16, y + 24, a, FB(18), BURG, anchor="lm")
-        txt(d, rx + 118, y + 24, b, FR(18), INK, anchor="lm", maxw=230)
-        if i == 3:
-            txt(d, rx + 118, y + 47, "și de Târgoviște", FR(18), INK, anchor="lm")
-        txt(d, W - M - 18, y + h / 2, perm, FMB(19), OXFORD, anchor="rm")
-        y += h + 9
-    rect(d, rx, 540, W - M, 612, fill=OXFORD_SOFT, outline=OXFORD, width=1.4, radius=5)
-    txt(
-        d,
-        rx + rw / 2,
-        563,
-        "1 / (3! × 3! × 2! × 3!) = 1/432",
-        FMB(18),
-        OXFORD,
-        anchor="mm",
-        maxw=rw - 16,
-    )
-    txt(
-        d,
-        rx + rw / 2,
-        591,
-        "probabilitate orientativă: 0,0023",
-        FR(17),
-        INK2,
-        anchor="mm",
-        maxw=rw - 16,
-    )
-
-    save_plate(im, "fig10_arbore_copiere_hip027.png")
+    for oras, precede, ordini in ABATERI_ALFABETICE:
+        este_ultima = oras == "Turda"
+        inaltime = 66 if este_ultima else 48
+        dreptunghi(desen, stanga, y, DREAPTA, y + inaltime, ALB, LINIE_INCHISA, latime=1.0, raza=4)
+        scrie(desen, stanga + 16, y + 24, oras, gras(18), VISINIU, ancora="lm")
+        scrie(desen, stanga + 118, y + 24, precede, normal(18), CERNEALA, ancora="lm", latime=230)
+        if este_ultima:
+            scrie(desen, stanga + 118, y + 47, "și de Târgoviște", normal(18), CERNEALA, "lm")
+        scrie(desen, DREAPTA - 18, y + inaltime / 2, ordini, mono_gras(19), BLEUMARIN, "rm")
+        y += inaltime + 9
 
 
-# ==============================================================================
+def panou_ordinea_oraselor(desen, stanga):
+    """Panoul C: abaterile comune de la ordinea alfabetică și probabilitatea lor."""
+    latime = DREAPTA - stanga
+    titlu_panou(desen, stanga, 204, "C. Abateri comune de la ordinea", latime)
+    titlu_panou(desen, stanga, 231, "alfabetică: Senat și rechizitorii", latime)
+    tabel_abateri(desen, stanga)
+    dreptunghi(desen, stanga, 540, DREAPTA, 612, BLEUMARIN_DESCHIS, BLEUMARIN, latime=1.4, raza=5)
+    formula = "1 / (3! × 3! × 2! × 3!) = 1/432"
+    concluzie = "probabilitate orientativă: 0,0023"
+    mijloc = stanga + latime / 2
+    scrie(desen, mijloc, 563, formula, mono_gras(18), BLEUMARIN, "mm", latime - 16)
+    scrie(desen, mijloc, 591, concluzie, normal(17), CERNEALA_DESCHISA, "mm", latime - 16)
+
+
+def figura_22():
+    """Textele comune: panoul A în ambele sensuri, B Raportul Tismăneanu, C ordinea orașelor."""
+    imagine, desen = plansa_noua()
+    linie(desen, DESPARTIRE_22, 24, DESPARTIRE_22, INALTIME - 24, LINIE, 1.2)
+    pozitii = citeste_csv("pozitii_text_comun.csv")
+    pozitii += citeste_csv("pozitii_text_comun_2019_integral.csv")
+
+    titlu_panou(desen, STANGA_A, 16, "A. Partea comună cu celelalte documente", LATIME_A)
+    bara_senat(desen, pozitii)
+    bara_2019(desen, pozitii)
+    bara_2022(desen, pozitii)
+    nota_izvoare(desen)
+
+    panou_tismaneanu(desen, DESPARTIRE_22 + 28)
+    panou_ordinea_oraselor(desen, DESPARTIRE_22 + 28)
+    salveaza(imagine, "fig10_arbore_copiere_hip027.png")
+
+
 # Figura 23 (HIP-022, Ipoteza V): mențiunile nominale ale actorilor
-# ==============================================================================
-def make_fig9_hip022():
-    im, d = canvas()
-    split_x = 1000
-    line(d, split_x, 24, split_x, H - 24, RULE, 1.2)
 
-    # A. Zece dintre cei 26 de actori
-    lx = M
-    txt(d, lx, 16, "A. Ponderea din mențiuni, pentru zece dintre cei 26 de actori", FSB(20), OXFORD)
-    for x, lab, fl, oc, tc in [
-        (lx, "Senat 1994", OXFORD, None, OXFORD),
-        (lx + 140, "Parchet 2019", WARM_BAR, None, INK2),
-        (lx + 300, "Parchet 2022", BURG, None, BURG),
-        (lx + 460, "inculpat", BURG_SOFT, BURG, BURG),
-    ]:
-        rect(d, x, 54, x + 18, 70, fill=fl, outline=oc, width=1.0)
-        txt(d, x + 25, 62, lab, FB(17), tc, anchor="lm")
-    txt(d, split_x - 22, 45, "Raportul", FB(16), MUTED, anchor="ra")
-    txt(d, split_x - 22, 63, "Tismăneanu", FB(16), MUTED, anchor="ra")
+DESPARTIRE_23 = 1000
+SERII = [  # coloana din tabel, eticheta, culoarea
+    ("senat_1994", "Senat 1994", BLEUMARIN),
+    ("rechizitoriu_2019_integral", "Parchet 2019", BEJ),
+    ("rechizitoriu_2022", "Parchet 2022", VISINIU),
+]
+ACTORI = [
+    "Ion Iliescu",
+    "Gelu Voican Voiculescu",
+    "gl. Iosif Rus",
+    "gl. Nicolae Militaru",
+    "gl. Victor Stănculescu",
+    "gl. Nicolae Eftimescu",
+    "gl. Vasile Milea",
+    "gl. Ștefan Gușă",
+    "comandantul garnizoanei Sibiu",
+    "gl. Constantin Nuță",
+]
+NUMAR_ACTORI = 26
+PROCENT_MAXIM = 30.0  # procentul la care bara are lungimea întreagă
+LUNGIME_MAXIMA = 530
+INALTIME_ACTOR = 54
+STANGA_BARE_23 = MARGINE + 222
 
-    with open(ROOT / "date" / "mentiuni_actori_rapoarte.csv", encoding="utf-8", newline="") as fh:
-        rows = list(csv.DictReader(fh))
-    serii = [
-        ("senat_1994", OXFORD, OXFORD),
-        ("rechizitoriu_2019_integral", WARM_BAR, INK2),
-        ("rechizitoriu_2022", BURG, BURG),
-    ]
-    tot = {c: sum(int(r[c]) for r in rows) for c, _, _ in serii}
-    actori = [
-        "Ion Iliescu",
-        "Gelu Voican Voiculescu",
-        "gl. Iosif Rus",
-        "gl. Nicolae Militaru",
-        "gl. Victor Stănculescu",
-        "gl. Nicolae Eftimescu",
-        "gl. Vasile Milea",
-        "gl. Ștefan Gușă",
-        "comandantul garnizoanei Sibiu",
-        "gl. Constantin Nuță",
-    ]
-    data = [next(r for r in rows if r["actor"] == a) for a in actori]
-    bx0 = lx + 222
-    bmax = 530
-    max_pct = 30.0
-    y0, row_h = 86, 54
-    for r in data:
-        ind, absent = r["inculpat"] == "da", r["absent_din_tismaneanu"] == "da"
-        name = r["actor"].replace("comandantul", "cmdt.")
-        if ind:
-            rect(d, lx - 8, y0, split_x - 14, y0 + row_h - 3, fill=BURG_SOFT)
-        txt(
-            d,
-            lx,
-            y0 + 25,
-            name,
-            FB(17.5) if ind else FR(17.5),
-            BURG if ind else INK,
-            anchor="lm",
-            maxw=214,
-        )
-        for k, (c, col, tc) in enumerate(serii):
-            pct = 100.0 * int(r[c]) / tot[c]
-            by = y0 + 2 + k * 16
-            w = max(2, bmax * pct / max_pct)
-            rect(d, bx0, by, bx0 + w, by + 13, fill=col)
-            txt(d, bx0 + w + 6, by + 6.5, f"{ro(pct, 1)}%", FB(16), tc, anchor="lm")
-        if r["actor"].startswith("comandantul"):
-            txt(
-                d,
-                bx0 + 110,
-                y0 + 25,
-                "ofițer de rang mediu, desemnat prin funcție",
-                FR(16.5),
-                MUTED,
-                anchor="lm",
-            )
-        txt(
-            d,
-            split_x - 22,
-            y0 + 25,
-            "absent" if absent else "menționat",
-            FR(16.5),
-            MUTED if absent else FOREST,
-            anchor="rm",
-        )
-        y0 += row_h
-        if not ind:
-            line(d, lx, y0 - 1.5, split_x - 22, y0 - 1.5, RULE, 0.8)
-    line(d, bx0, 86, bx0, y0 - 2, RULE_STRONG, 1.2)
 
-    # B. Ponderea celor trei inculpați
-    rx = split_x + 26
-    rw = W - M - rx
-    txt(d, rx, 16, "B. Cei trei inculpați, împreună", FSB(20), OXFORD, maxw=rw)
+def mentiuni_pe_document(actori):
+    """Numărul mențiunilor actorilor dați, în fiecare dintre cele trei documente."""
+    totaluri = {}
+    for coloana, _, _ in SERII:
+        totaluri[coloana] = sum(int(r[coloana]) for r in actori)
+    return totaluri
+
+
+def legenda_23(desen):
+    """Culorile documentelor și capul coloanei despre Raportul Tismăneanu."""
+    for deplasare, (_, eticheta, culoare) in zip((0, 140, 300), SERII):
+        semn_legenda(desen, MARGINE + deplasare, eticheta, culoare)
+    semn_legenda(desen, MARGINE + 460, "inculpat", VISINIU_DESCHIS, VISINIU)
+    scrie(desen, DESPARTIRE_23 - 22, 45, "Raportul", gras(16), ESTOMPAT, ancora="ra")
+    scrie(desen, DESPARTIRE_23 - 22, 63, "Tismăneanu", gras(16), ESTOMPAT, ancora="ra")
+
+
+def bare_actor(desen, sus, actor, totaluri):
+    """Ponderea actorului din mențiunile fiecăruia dintre cele trei documente."""
+    for i, (coloana, _, culoare) in enumerate(SERII):
+        procent = 100.0 * int(actor[coloana]) / totaluri[coloana]
+        y = sus + 2 + i * 16
+        capat = STANGA_BARE_23 + max(2, LUNGIME_MAXIMA * procent / PROCENT_MAXIM)
+        dreptunghi(desen, STANGA_BARE_23, y, capat, y + 13, umplere=culoare)
+        text = f"{numar(procent, 1)}%"
+        scrie(desen, capat + 6, y + 6.5, text, gras(16), culoare_text(culoare), ancora="lm")
+
+
+def rand_actor(desen, sus, actor, totaluri):
+    """Un actor: numele, cele trei bare și prezența în Raportul Tismăneanu."""
+    inculpat = actor["inculpat"] == "da"
+    absent = actor["absent_din_tismaneanu"] == "da"
+    nume = actor["actor"].replace("comandantul", "cmdt.")
+    dreapta = DESPARTIRE_23 - 22
+    if inculpat:
+        jos = sus + INALTIME_ACTOR - 3
+        dreptunghi(desen, MARGINE - 8, sus, DESPARTIRE_23 - 14, jos, umplere=VISINIU_DESCHIS)
+    font_nume = gras(17.5) if inculpat else normal(17.5)
+    culoare_nume = VISINIU if inculpat else CERNEALA
+    scrie(desen, MARGINE, sus + 25, nume, font_nume, culoare_nume, ancora="lm", latime=214)
+    bare_actor(desen, sus, actor, totaluri)
+    if actor["actor"].startswith("comandantul"):
+        nota = "ofițer de rang mediu, desemnat prin funcție"
+        scrie(desen, STANGA_BARE_23 + 110, sus + 25, nota, normal(16.5), ESTOMPAT, ancora="lm")
+    prezenta = "absent" if absent else "menționat"
+    culoare_prezenta = ESTOMPAT if absent else VERDE
+    scrie(desen, dreapta, sus + 25, prezenta, normal(16.5), culoare_prezenta, ancora="rm")
+    if not inculpat:
+        jos = sus + INALTIME_ACTOR - 1.5
+        linie(desen, MARGINE, jos, dreapta, jos, LINIE, 0.8)
+
+
+def panou_actori(desen, mentiuni, totaluri):
+    """Panoul A: ponderea din mențiuni, pentru zece actori."""
+    titlu = "A. Ponderea din mențiuni, pentru zece dintre cei 26 de actori"
+    titlu_panou(desen, MARGINE, 16, titlu)
+    legenda_23(desen)
+    y = 86
+    for nume in ACTORI:
+        actor = next(r for r in mentiuni if r["actor"] == nume)
+        rand_actor(desen, y, actor, totaluri)
+        y += INALTIME_ACTOR
+    linie(desen, STANGA_BARE_23, 86, STANGA_BARE_23, y - 2, LINIE_INCHISA, 1.2)
+
+
+def panou_inculpati(desen, stanga, mentiuni, totaluri):
+    """Panoul B: ponderea celor trei inculpați, luați împreună."""
+    latime = DREAPTA - stanga
+    titlu_panou(desen, stanga, 16, "B. Cei trei inculpați, împreună", latime)
+    ale_inculpatilor = mentiuni_pe_document([r for r in mentiuni if r["inculpat"] == "da"])
+    procente = {
+        coloana: 100.0 * ale_inculpatilor[coloana] / total for coloana, total in totaluri.items()
+    }
     y = 58
-    inc = {c: 100.0 * sum(int(r[c]) for r in rows if r["inculpat"] == "da") / tot[c] for c in tot}
-    for lab, (c, col, tc) in zip(("Senat 1994", "Parchet 2019", "Parchet 2022"), serii):
-        pct = inc[c]
-        txt(d, rx, y + 17, lab, FB(17), tc, anchor="lm")
-        w = 170 * pct / max(inc.values())
-        rect(d, rx + 118, y, rx + 118 + w, y + 34, fill=col)
-        txt(
-            d,
-            rx + 118 + w + 8,
+    for coloana, eticheta, culoare in SERII:
+        procent = procente[coloana]
+        culoare_eticheta = culoare_text(culoare)
+        lungime = 170 * procent / max(procente.values())
+        capat = stanga + 118 + lungime
+        scrie(desen, stanga, y + 17, eticheta, gras(17), culoare_eticheta, ancora="lm")
+        dreptunghi(desen, stanga + 118, y, capat, y + 34, umplere=culoare)
+        scrie(
+            desen,
+            capat + 8,
             y + 17,
-            f"{ro(pct, 1)}%",
-            FB(20),
-            tc,
-            anchor="lm",
-            maxw=rw - 118 - w - 8,
+            f"{numar(procent, 1)}%",
+            gras(20),
+            culoare_eticheta,
+            ancora="lm",
+            latime=latime - 118 - lungime - 8,
         )
         y += 44
 
-    # C. Corelația de rang
-    line(d, rx, 206, W - M, 206, RULE, 1.2)
-    txt(d, rx, 218, "C. Corelația de rang cu Senatul", FSB(20), OXFORD, maxw=rw)
-    cw = (rw - 14) / 2
-    for i, (lab, val, col, bg) in enumerate(
-        [("2019", "+0,399", INK2, STONE), ("2022", "+0,435", BURG, BURG_SOFT)]
-    ):
-        cx = rx + i * (cw + 14)
-        rect(d, cx, 258, cx + cw, 340, fill=bg, outline=col, width=1.3, radius=6)
-        txt(d, cx + cw / 2, 278, f"Parchet {lab}", FB(17), col, anchor="mm")
-        txt(d, cx + cw / 2, 312, f"ρ = {val}", FMB(20), col, anchor="mm", maxw=cw - 10)
-    txt(d, rx, 352, "26 de actori; în extrasul din 2019: +0,089", FR(17), INK2, maxw=rw)
 
-    # D. Actori fără mențiuni nominale
-    line(d, rx, 392, W - M, 392, RULE, 1.2)
-    txt(d, rx, 404, "D. Actori mascați sau absenți", FSB(20), OXFORD, maxw=rw)
+def panou_corelatie(desen, stanga):
+    """Panoul C: corelația de rang dintre mențiunile din Senat și cele din rechizitorii."""
+    latime = DREAPTA - stanga
+    linie(desen, stanga, 206, DREAPTA, 206, LINIE, 1.2)
+    titlu_panou(desen, stanga, 218, "C. Corelația de rang cu Senatul", latime)
+    latime_caseta = (latime - 14) / 2
+    for i, (an, rho, culoare, fundal) in enumerate(
+        [
+            ("2019", "+0,399", CERNEALA_DESCHISA, PIATRA),
+            ("2022", "+0,435", VISINIU, VISINIU_DESCHIS),
+        ]
+    ):
+        x = stanga + i * (latime_caseta + 14)
+        mijloc = x + latime_caseta / 2
+        dreptunghi(desen, x, 258, x + latime_caseta, 340, fundal, culoare, latime=1.3, raza=6)
+        scrie(desen, mijloc, 278, f"Parchet {an}", gras(17), culoare, ancora="mm")
+        scrie(desen, mijloc, 312, f"ρ = {rho}", mono_gras(20), culoare, "mm", latime_caseta - 10)
+    nota = "26 de actori; în extrasul din 2019: +0,089"
+    scrie(desen, stanga, 352, nota, normal(17), CERNEALA_DESCHISA, latime=latime)
+
+
+def panou_absenti(desen, stanga):
+    """Panoul D: câți dintre cei 26 de actori nu au mențiuni nominale; câte un pătrat de actor."""
+    latime = DREAPTA - stanga
+    linie(desen, stanga, 392, DREAPTA, 392, LINIE, 1.2)
+    titlu_panou(desen, stanga, 404, "D. Actori mascați sau absenți", latime)
+    pas = latime / NUMAR_ACTORI
     y = 444
-    for n, lab, col in [
-        (7, "mascați în extrasul din 2019", INK2),
-        (16, "absenți din Raportul Tismăneanu", OCHRE),
+    for lipsesc, eticheta, culoare in [
+        (7, "mascați în extrasul din 2019", CERNEALA_DESCHISA),
+        (16, "absenți din Raportul Tismăneanu", OCRU),
     ]:
-        txt(d, rx, y, f"{n} din 26", FB(20), col)
-        txt(d, rx + 96, y + 3, lab, FR(16.5), INK2, maxw=rw - 94)
-        for i in range(26):
-            x = rx + i * (rw / 26)
-            rect(
-                d,
-                x,
-                y + 34,
-                x + rw / 26 - 3,
-                y + 54,
-                fill=col if i < n else WHITE,
-                outline=col,
-                width=1.0,
-            )
+        scrie(desen, stanga, y, f"{lipsesc} din 26", gras(20), culoare)
+        scrie(
+            desen, stanga + 96, y + 3, eticheta, normal(16.5), CERNEALA_DESCHISA, latime=latime - 94
+        )
+        for i in range(NUMAR_ACTORI):
+            x = stanga + i * pas
+            umplere = culoare if i < lipsesc else ALB
+            dreptunghi(desen, x, y + 34, x + pas - 3, y + 54, umplere, culoare, 1.0)
         y += 86
 
-    save_plate(im, "fig11_selectie_biologica_hip022.png")
+
+def figura_23():
+    """Mențiunile nominale: A zece actori, B inculpații, C corelația de rang, D absenții."""
+    imagine, desen = plansa_noua()
+    linie(desen, DESPARTIRE_23, 24, DESPARTIRE_23, INALTIME - 24, LINIE, 1.2)
+    mentiuni = citeste_csv("mentiuni_actori_rapoarte.csv")
+    totaluri = mentiuni_pe_document(mentiuni)
+
+    panou_actori(desen, mentiuni, totaluri)
+    stanga = DESPARTIRE_23 + 26
+    panou_inculpati(desen, stanga, mentiuni, totaluri)
+    panou_corelatie(desen, stanga)
+    panou_absenti(desen, stanga)
+    salveaza(imagine, "fig11_selectie_biologica_hip022.png")
 
 
-# ==============================================================================
 # Figura 27 (HIP-028, Ipoteza IX): ora primului foc terestru
-# ==============================================================================
-def make_fig10_hip028():
-    im, d = canvas()
-    px0, px1 = 232, W - M
-    py0, py1 = 50, 596
-    h_min, h_max = 11.2, 45.5
 
-    def hx(h):
-        return px0 + (px1 - px0) * (h - h_min) / (h_max - h_min)
+# Orele se numără de la 0:00, 22 decembrie: 24,25 înseamnă 00:15, la 23 decembrie
+PRIMA_ORA, ULTIMA_ORA = 11.2, 45.5
+APUS_22, RASARIT_23, APUS_23 = 16.75, 31.83, 40.75
+PLECAREA_LUI_CEAUSESCU = 12.1
+INCEPUT_ALARME, SFARSIT_ALARME = 20.5, 21.0
+ORA_BRAILA_2022 = 43.83
+SFARSIT_BUZAU = 36.0
 
-    nights = ((hx(16.75), hx(31.83)), (hx(40.75), px1))
+STANGA_AXA, DREAPTA_AXA = 232, DREAPTA
+SUS_AXA, JOS_AXA = 50, 596
+PAS_ORASE = 36.4
+PRIMUL_ORAS = SUS_AXA + 53
+RAZA_PUNCT = 8
+CULOARE_ALARME = "#EBCFD1"
 
-    # Legenda culorilor
-    x = M
-    for lab, col, hollow in [
-        ("ziua", OCHRE, False),
-        ("după apus, înaintea alarmelor TVR", OXFORD, False),
+# Orașul, distanța față de București, ora, nota, culoarea
+ORASE = [
+    ("Sibiu", "215 km", 12.00, "circa 12:00, foc asupra mulțimii", OCRU),
+    ("București", "0 km", 18.50, "18:30, Piața Palatului", BLEUMARIN),
+    ("Timișoara", "409 km", 19.00, "după 19:00, Piața Operei", BLEUMARIN),
+    (
+        "Hunedoara",
+        "293 km",
+        20.67,
+        "20:40, ținte aeriene raportate și atacuri asupra cazărmilor (Senat)",
+        PETROL,
+    ),
+    ("Reșița", "343 km", 22.00, "22:00, foc asupra unităților militare (Senat)", VISINIU),
+    ("Arad", "421 km", 23.00, "23:00, cartuș de avertisment; există versiuni concurente", VISINIU),
+    ("Constanța", "203 km", None, "oră neconsemnată; tir naval și antiaerian", ESTOMPAT),
+    ("Târgoviște", "75 km", 24.25, "00:15, UM 01417", VISINIU),
+    ("Turda", "299 km", 26.00, "02:00, UM 01291", VISINIU),
+    ("Brașov", "141 km", 26.50, "02:30, foc asupra unei Dacii 1300", VISINIU),
+    (
+        "Craiova",
+        "183 km",
+        29.50,
+        "cel târziu 05:30, foc asupra unităților militare (Senat)",
+        VISINIU,
+    ),
+    ("Brăila", "173 km", 41.00, "17:00 (Senat) sau 19:50 (rechizitoriul din 2022)", VISINIU),
+    ("Buzău", "98 km", None, "nedatat, surse divergente", ESTOMPAT),
+    ("Caransebeș", "324 km", None, "noaptea 24/25 dec., la peste două zile după Sibiu", VISINIU),
+]
+
+
+def abscisa(ora):
+    """Poziția orizontală a unei ore."""
+    lungime = DREAPTA_AXA - STANGA_AXA
+    return STANGA_AXA + lungime * (ora - PRIMA_ORA) / (ULTIMA_ORA - PRIMA_ORA)
+
+
+NOPTI = ((abscisa(APUS_22), abscisa(RASARIT_23)), (abscisa(APUS_23), DREAPTA_AXA))
+
+
+def legenda_27(desen):
+    """Culorile punctelor; punctul gol este ora din rechizitoriul din 2022."""
+    x = MARGINE
+    for eticheta, culoare, gol in [
+        ("ziua", OCRU, False),
+        ("după apus, înaintea alarmelor TVR", BLEUMARIN, False),
         ("în intervalul alarmelor", PETROL, False),
-        ("după alarmele TVR", BURG, False),
-        ("ora din rechizitoriul din 2022", BURG, True),
+        ("după alarmele TVR", VISINIU, False),
+        ("ora din rechizitoriul din 2022", VISINIU, True),
     ]:
-        dot(d, x + 8, 26, 7.5, PAPER if hollow else col, col, 2.2)
-        txt(d, x + 22, 26, lab, FR(17), INK2, anchor="lm")
-        x += 22 + tw(d, lab, FR(17)) + 34
+        punct(desen, x + 8, 26, 7.5, HARTIE if gol else culoare, culoare, 2.2)
+        scrie(desen, x + 22, 26, eticheta, normal(17), CERNEALA_DESCHISA, ancora="lm")
+        x += 22 + latime_text(desen, eticheta, normal(17)) + 34
 
-    for a, b in nights:
-        rect(d, a, py0, b, py1, fill=NIGHT_BG)
-    for xm, lab, col in [
-        (hx(14.1), "22 dec., ziua", OCHRE),
-        (
-            (nights[0][0] + nights[0][1]) / 2,
-            "noaptea 22/23 dec. (apus convențional: 16:45)",
-            OXFORD,
-        ),
-        (hx(36.3), "23 dec., ziua", OCHRE),
-        ((nights[1][0] + nights[1][1]) / 2, "23 dec., seara", OXFORD),
+
+def zile_si_nopti(desen):
+    """Fundalul nopților și numele intervalelor."""
+    for inceput, sfarsit in NOPTI:
+        dreptunghi(desen, inceput, SUS_AXA, sfarsit, JOS_AXA, umplere=NOAPTE)
+    mijloc_prima, mijloc_a_doua = [(inceput + sfarsit) / 2 for inceput, sfarsit in NOPTI]
+    for x, eticheta, culoare in [
+        (abscisa(14.1), "22 dec., ziua", OCRU),
+        (mijloc_prima, "noaptea 22/23 dec. (apus convențional: 16:45)", BLEUMARIN),
+        (abscisa(36.3), "23 dec., ziua", OCRU),
+        (mijloc_a_doua, "23 dec., seara", BLEUMARIN),
     ]:
-        txt(d, xm, py0 + 15, lab, FB(17), col, anchor="mm")
+        scrie(desen, x, SUS_AXA + 15, eticheta, gras(17), culoare, ancora="mm")
 
-    # (oraș, distanța față de București, ora, notă, culoare)
-    cities = [
-        ("Sibiu", "215 km", 12.00, "circa 12:00, foc asupra mulțimii", OCHRE),
-        ("București", "0 km", 18.50, "18:30, Piața Palatului", OXFORD),
-        ("Timișoara", "409 km", 19.00, "după 19:00, Piața Operei", OXFORD),
-        (
-            "Hunedoara",
-            "293 km",
-            20.67,
-            "20:40, ținte aeriene raportate și atacuri asupra cazărmilor (Senat)",
-            PETROL,
-        ),
-        ("Reșița", "343 km", 22.00, "22:00, foc asupra unităților militare (Senat)", BURG),
-        ("Arad", "421 km", 23.00, "23:00, cartuș de avertisment; există versiuni concurente", BURG),
-        ("Constanța", "203 km", None, "oră neconsemnată; tir naval și antiaerian", MUTED),
-        ("Târgoviște", "75 km", 24.25, "00:15, UM 01417", BURG),
-        ("Turda", "299 km", 26.00, "02:00, UM 01291", BURG),
-        ("Brașov", "141 km", 26.50, "02:30, foc asupra unei Dacii 1300", BURG),
-        (
-            "Craiova",
-            "183 km",
-            29.50,
-            "cel târziu 05:30, foc asupra unităților militare (Senat)",
-            BURG,
-        ),
-        ("Brăila", "173 km", 41.00, "17:00 (Senat) sau 19:50 (rechizitoriul din 2022)", BURG),
-        ("Buzău", "98 km", None, "nedatat, surse divergente", MUTED),
-        ("Caransebeș", "324 km", None, "noaptea 24/25 dec., la peste două zile după Sibiu", BURG),
-    ]
-    step = 36.4
-    ry0 = py0 + 53
-    for i in range(len(cities)):
-        line(d, px0, ry0 + i * step, px1, ry0 + i * step, RULE, 0.8)
 
-    rect(d, hx(20.5), py0 + 30, hx(21.0), py1, fill="#EBCFD1")
-    dashed(d, hx(12.1), py0 + 30, hx(12.1), py1, MUTED, 1.4)
+def nota_opaca(desen, x, y, text, font, culoare, ancora="lm"):
+    """Text pe fond opac, ca liniile de reper să nu treacă prin litere."""
+    latime = latime_text(desen, text, font)
+    stanga = (x if ancora == "lm" else x - latime) - 4
+    dreapta = stanga + latime + 8
+    dreptunghi(desen, stanga, y - 11, dreapta, y + 11, umplere=HARTIE)
+    for inceput, sfarsit in NOPTI:
+        x0, x1 = max(stanga, inceput), min(dreapta, sfarsit)
+        if x0 < x1:
+            dreptunghi(desen, x0, y - 11, x1, y + 11, umplere=NOAPTE)
+    if dreapta > DREAPTA_AXA + 1:
+        raise ValueError(f"notă ieșită din grafic: {text}")
+    scrie(desen, x, y, text, font, culoare, ancora=ancora)
 
-    def nota(x, y, s, font, fill, anchor="lm"):
-        """Text pe fond opac, ca liniile de reper să nu treacă prin litere."""
-        w = tw(d, s, font)
-        a = (x if anchor == "lm" else x - w) - 4
-        b = a + w + 8
-        rect(d, a, y - 11, b, y + 11, fill=PAPER)
-        for n0, n1 in nights:
-            if max(a, n0) < min(b, n1):
-                rect(d, max(a, n0), y - 11, min(b, n1), y + 11, fill=NIGHT_BG)
-        if b > px1 + 1:
-            raise ValueError(f"notă ieșită din grafic: {s}")
-        txt(d, x, y, s, font, fill, anchor=anchor)
 
-    r = 8
-    for i, (name, dist, hr, note, col) in enumerate(cities):
-        ry = ry0 + i * step
-        txt(d, M, ry, name, FB(18), MUTED if name == "Buzău" else INK, anchor="lm")
-        txt(d, px0 - 14, ry, dist, FR(16.5), MUTED, anchor="rm")
-        if name == "Constanța":
-            # noaptea de 22/23 dec., de la apus la răsărit; sursa nu indică ora (Senat, Partea VII, L657–679)
-            rect(
-                d,
-                hx(16.75),
-                ry - 7,
-                hx(31.83),
-                ry + 7,
-                fill=STONE,
-                outline=RULE_STRONG,
-                width=1.4,
-                radius=4,
+def caseta_hasurata(desen, x0, x1, y):
+    """Interval nesigur: casetă cu linii oblice, tăiate la marginile ei."""
+    dreptunghi(desen, x0, y - 8, x1, y + 8, umplere=PIATRA)
+    x = x0 - 16
+    while x < x1:
+        inceput = max(0.0, (x0 - x) / 16.0)
+        sfarsit = min(1.0, (x1 - x) / 16.0)
+        if inceput < sfarsit:
+            linie(
+                desen,
+                x + 16 * inceput,
+                y + 8 - 16 * inceput,
+                x + 16 * sfarsit,
+                y + 8 - 16 * sfarsit,
+                LINIE_INCHISA,
+                1.2,
             )
-            nota(hx(31.83) + 10, ry, note, FR(17), INK2)
-        elif name == "Buzău":
-            # seara de 22 dec. (OFF-2019 L1408) – 23 dec., circa 12:00 (Senat, Partea VII, L205)
-            x0b, x1b = hx(16.75), hx(36.0)
-            rect(d, x0b, ry - 8, x1b, ry + 8, fill=STONE)
-            xs = x0b - 16
-            while xs < x1b:
-                t0 = max(0.0, (x0b - xs) / 16.0)
-                t1 = min(1.0, (x1b - xs) / 16.0)
-                if t0 < t1:
-                    line(
-                        d,
-                        xs + 16 * t0,
-                        ry + 8 - 16 * t0,
-                        xs + 16 * t1,
-                        ry + 8 - 16 * t1,
-                        RULE_STRONG,
-                        1.2,
-                    )
-                xs += 9
-            rect(d, x0b, ry - 8, x1b, ry + 8, outline=RULE_STRONG, width=1.4)
-            nota(x1b + 10, ry, note, FI(17), MUTED)
-        elif name == "Caransebeș":
-            nota(px1 - 34, ry, note, FR(17), INK2, anchor="rm")
-            arrow(d, px1 - 28, ry, px1 - 2, ry, col, 3.0)
-        elif name == "Brăila":
-            nota(hx(hr) - 14, ry, note, FR(17), INK2, anchor="rm")
-            dot(d, hx(hr), ry, r, col)
-            dot(d, hx(43.83), ry, r, NIGHT_BG, col, 2.4)
-        else:
-            nota(
-                max(hx(hr) + 14, hx(21.0) + 6) if name == "Hunedoara" else hx(hr) + 14,
-                ry,
-                note,
-                FR(17),
-                INK2,
-            )
-            dot(d, hx(hr), ry, r, col)
+        x += 9
+    dreptunghi(desen, x0, y - 8, x1, y + 8, contur=LINIE_INCHISA, latime=1.4)
 
-    nota(hx(21.0) + 8, ry0, "valul de alarme TVR (circa 20:30–21:00)", FB(17), BURG)
-    nota(hx(12.1) + 8, ry0 + 13 * step, "plecarea lui N. Ceaușescu (12:06)", FI(16.5), MUTED)
 
-    line(d, px0, py1, px1, py1, INK, 1.6)
-    for h, lab in [
+def primul_foc(desen, y, oras, ora, nota, culoare):
+    """Marcajul primului foc dintr-un oraș: un punct, un interval sau o săgeată, după surse."""
+    font_nota = normal(17)
+    if oras == "Constanța":
+        # noaptea de 22/23 dec., de la apus la răsărit; sursa nu indică ora (Senat, Partea VII,
+        # L657–679)
+        x0, x1 = abscisa(APUS_22), abscisa(RASARIT_23)
+        dreptunghi(desen, x0, y - 7, x1, y + 7, PIATRA, LINIE_INCHISA, latime=1.4, raza=4)
+        nota_opaca(desen, x1 + 10, y, nota, font_nota, CERNEALA_DESCHISA)
+    elif oras == "Buzău":
+        # seara de 22 dec. (OFF-2019 L1408) – 23 dec., circa 12:00 (Senat, Partea VII, L205)
+        x0, x1 = abscisa(APUS_22), abscisa(SFARSIT_BUZAU)
+        caseta_hasurata(desen, x0, x1, y)
+        nota_opaca(desen, x1 + 10, y, nota, cursiv(17), ESTOMPAT)
+    elif oras == "Caransebeș":
+        nota_opaca(desen, DREAPTA_AXA - 34, y, nota, font_nota, CERNEALA_DESCHISA, ancora="rm")
+        sageata(desen, DREAPTA_AXA - 28, y, DREAPTA_AXA - 2, y, culoare, 3.0)
+    elif oras == "Brăila":
+        nota_opaca(desen, abscisa(ora) - 14, y, nota, font_nota, CERNEALA_DESCHISA, ancora="rm")
+        punct(desen, abscisa(ora), y, RAZA_PUNCT, culoare)
+        punct(desen, abscisa(ORA_BRAILA_2022), y, RAZA_PUNCT, NOAPTE, culoare, 2.4)
+    else:
+        x = abscisa(ora) + 14
+        if oras == "Hunedoara":  # nota începe după banda alarmelor
+            x = max(x, abscisa(SFARSIT_ALARME) + 6)
+        nota_opaca(desen, x, y, nota, font_nota, CERNEALA_DESCHISA)
+        punct(desen, abscisa(ora), y, RAZA_PUNCT, culoare)
+
+
+def repere_27(desen):
+    """Notele celor două repere: alarmele difuzate de TVR și plecarea lui N. Ceaușescu."""
+    nota_opaca(
+        desen,
+        abscisa(SFARSIT_ALARME) + 8,
+        PRIMUL_ORAS,
+        "valul de alarme TVR (circa 20:30–21:00)",
+        gras(17),
+        VISINIU,
+    )
+    nota_opaca(
+        desen,
+        abscisa(PLECAREA_LUI_CEAUSESCU) + 8,
+        PRIMUL_ORAS + 13 * PAS_ORASE,
+        "plecarea lui N. Ceaușescu (12:06)",
+        cursiv(16.5),
+        ESTOMPAT,
+    )
+
+
+def axa_orelor(desen):
+    """Axa orizontală, cu câte o diviziune la patru ore."""
+    linie(desen, STANGA_AXA, JOS_AXA, DREAPTA_AXA, JOS_AXA, CERNEALA, 1.6)
+    for ora, eticheta in [
         (12, "12:00"),
         (16, "16:00"),
         (20, "20:00"),
@@ -713,252 +903,318 @@ def make_fig10_hip028():
         (40, "16:00"),
         (44, "20:00"),
     ]:
-        line(d, hx(h), py1, hx(h), py1 + 7, INK, 1.4)
-        txt(d, hx(h), py1 + 20, lab, FR(17), INK2, anchor="mm")
+        x = abscisa(ora)
+        linie(desen, x, JOS_AXA, x, JOS_AXA + 7, CERNEALA, 1.4)
+        scrie(desen, x, JOS_AXA + 20, eticheta, normal(17), CERNEALA_DESCHISA, ancora="mm")
 
-    save_plate(im, "fig12_asincronie_intuneric_hip028.png")
+
+def figura_27():
+    """Ora primului foc terestru în paisprezece orașe, pe o axă de la 22 la 23 decembrie."""
+    imagine, desen = plansa_noua()
+    legenda_27(desen)
+    zile_si_nopti(desen)
+    for i in range(len(ORASE)):
+        y = PRIMUL_ORAS + i * PAS_ORASE
+        linie(desen, STANGA_AXA, y, DREAPTA_AXA, y, LINIE, 0.8)
+
+    inceput, sfarsit = abscisa(INCEPUT_ALARME), abscisa(SFARSIT_ALARME)
+    dreptunghi(desen, inceput, SUS_AXA + 30, sfarsit, JOS_AXA, umplere=CULOARE_ALARME)
+    plecarea = abscisa(PLECAREA_LUI_CEAUSESCU)
+    linie_intrerupta(desen, plecarea, SUS_AXA + 30, plecarea, JOS_AXA, ESTOMPAT, 1.4)
+
+    for i, (oras, distanta, ora, nota, culoare) in enumerate(ORASE):
+        y = PRIMUL_ORAS + i * PAS_ORASE
+        culoare_nume = ESTOMPAT if oras == "Buzău" else CERNEALA
+        scrie(desen, MARGINE, y, oras, gras(18), culoare_nume, ancora="lm")
+        scrie(desen, STANGA_AXA - 14, y, distanta, normal(16.5), ESTOMPAT, ancora="rm")
+        primul_foc(desen, y, oras, ora, nota, culoare)
+    repere_27(desen)
+    axa_orelor(desen)
+    salveaza(imagine, "fig12_asincronie_intuneric_hip028.png")
 
 
-# ==============================================================================
 # Figura 28 (HIP-029, Ipoteza X): muniția raportată la numărul morților
 # Imaginea este tipărită mai îngust decât celelalte, deci textul este mai mare.
-# ==============================================================================
-def make_fig11_hip029():
-    im, d = canvas()
 
-    # A. Cartușe la un deces
-    txt(d, M, 14, "A. Cartușe la un deces", FSB(25), OXFORD)
-    bx0 = 372
-    bmax = 560
+DESPARTIRE_28 = 720
+TITLU_28 = 25
+STANGA_BARE_28 = 372
+CEL_MAI_MARE_RAPORT = 14702
+CARTUSE_LA_UN_DECES = [  # locul, precizarea, raportul, calculul, culoarea
+    (
+        "România",
+        "22–30 decembrie; trase de MApN",
+        CEL_MAI_MARE_RAPORT,
+        "circa 12.600.000 de cartușe / 857 de morți",
+        VISINIU,
+    ),
+    ("Otopeni", "cartușele unui singur regiment", 9961, "478.141 de cartușe / 48 de morți", OCRU),
+    (
+        "Brașov, centru",
+        "noaptea 22/23 decembrie",
+        7963,
+        "310.559 de cartușe / 39 de morți",
+        BLEUMARIN,
+    ),
+]
+PONDERE_MAPN = 0.869
+EXPERTIZE = [  # numărul, muniția, precizarea, culoarea
+    (3, "muniție din dotarea armatei", "5,45 mm și 7,62 mm", BLEUMARIN),
+    (2, "muniție de vânătoare", "netrasă", BEJ),
+    (1, "glonț de 9 mm", "neatribuit", VISINIU),
+]
+
+
+def panou_cartuse(desen):
+    """Panoul A: câte cartușe s-au tras pentru fiecare deces, în trei locuri."""
+    titlu_panou(desen, MARGINE, 14, "A. Cartușe la un deces", marime=TITLU_28)
     y = 66
-    for loc, sub, val, calc, col in [
-        (
-            "România",
-            "22–30 decembrie; trase de MApN",
-            14702,
-            "circa 12.600.000 de cartușe / 857 de morți",
-            BURG,
-        ),
-        (
-            "Otopeni",
-            "cartușele unui singur regiment",
-            9961,
-            "478.141 de cartușe / 48 de morți",
-            OCHRE,
-        ),
-        (
-            "Brașov, centru",
-            "noaptea 22/23 decembrie",
-            7963,
-            "310.559 de cartușe / 39 de morți",
-            OXFORD,
-        ),
-    ]:
-        txt(d, M, y + 16, loc, FB(23), INK, anchor="lm")
-        txt(d, M, y + 43, sub, FR(20.5), INK2, anchor="lm", maxw=bx0 - M - 12)
-        w = bmax * val / 14702
-        rect(d, bx0, y, bx0 + w, y + 58, fill=col, radius=3)
-        txt(d, bx0 + w - 16, y + 29, ro(val), FB(28), WHITE, anchor="rm")
-        txt(d, bx0 + w + 16, y + 29, calc, FR(22), INK, anchor="lm", maxw=W - M - bx0 - w - 16)
+    for loc, precizare, raport, calcul, culoare in CARTUSE_LA_UN_DECES:
+        capat = STANGA_BARE_28 + 560 * raport / CEL_MAI_MARE_RAPORT
+        scrie(desen, MARGINE, y + 16, loc, gras(23), CERNEALA, ancora="lm")
+        scrie(
+            desen,
+            MARGINE,
+            y + 43,
+            precizare,
+            normal(20.5),
+            CERNEALA_DESCHISA,
+            ancora="lm",
+            latime=STANGA_BARE_28 - MARGINE - 12,
+        )
+        dreptunghi(desen, STANGA_BARE_28, y, capat, y + 58, umplere=culoare, raza=3)
+        scrie(desen, capat - 16, y + 29, numar(raport), gras(28), ALB, ancora="rm")
+        ramas = DREAPTA - capat - 16
+        scrie(desen, capat + 16, y + 29, calcul, normal(22), CERNEALA, ancora="lm", latime=ramas)
         y += 78
 
-    line(d, M, 316, W - M, 316, RULE, 1.4)
-    split_x = 720
-    line(d, split_x, 334, split_x, H - 24, RULE, 1.4)
 
-    # B. Brașov, pe categorii de trăgători; suspecții
-    rx1 = split_x - 30
-    txt(d, M, 330, "B. Brașov: cartușe, pe categorii de trăgători", FSB(25), OXFORD)
-    bw = rx1 - M
-    w1 = bw * 0.869
-    rect(d, M, 380, M + w1, 432, fill=OXFORD)
-    rect(d, M + w1, 380, rx1, 432, fill=WARM_BAR)
-    txt(d, M + w1 / 2, 406, "militarii MApN: 86,9%", FB(24), WHITE, anchor="mm")
-    txt(d, rx1, 442, "celelalte categorii", FR(21), INK2, anchor="ra")
+def panou_tragatori(desen, dreapta):
+    """Panoul B: cartușele trase la Brașov, pe categorii de trăgători."""
+    titlu = "B. Brașov: cartușe, pe categorii de trăgători"
+    titlu_panou(desen, MARGINE, 330, titlu, marime=TITLU_28)
+    latime_mapn = (dreapta - MARGINE) * PONDERE_MAPN
+    capat, mijloc = MARGINE + latime_mapn, MARGINE + latime_mapn / 2
+    dreptunghi(desen, MARGINE, 380, capat, 432, umplere=BLEUMARIN)
+    dreptunghi(desen, capat, 380, dreapta, 432, umplere=BEJ)
+    scrie(desen, mijloc, 406, "militarii MApN: 86,9%", gras(24), ALB, ancora="mm")
+    scrie(desen, dreapta, 442, "celelalte categorii", normal(21), CERNEALA_DESCHISA, ancora="ra")
 
-    txt(d, M, 488, "C. Suspecții de terorism", FSB(25), OXFORD)
-    rect(d, M, 536, rx1, 616, fill=FOREST_SOFT, outline=FOREST, width=1.6, radius=6)
-    txt(d, M + 20, 576, "1.425", FB(36), FOREST, anchor="lm")
-    txt(
-        d,
-        M + 136,
+
+def panou_suspecti(desen, dreapta):
+    """Panoul C: suspecții de terorism, potrivit rechizitoriilor."""
+    titlu_panou(desen, MARGINE, 488, "C. Suspecții de terorism", marime=TITLU_28)
+    dreptunghi(desen, MARGINE, 536, dreapta, 616, VERDE_DESCHIS, VERDE, latime=1.6, raza=6)
+    scrie(desen, MARGINE + 20, 576, "1.425", gras(36), VERDE, ancora="lm")
+    scrie(
+        desen,
+        MARGINE + 136,
         562,
         "de suspecți, niciun caz probat",
-        FB(22),
-        FOREST,
-        anchor="lm",
-        maxw=bw - 146,
+        gras(22),
+        VERDE,
+        ancora="lm",
+        latime=dreapta - MARGINE - 146,
     )
-    txt(d, M + 136, 591, "potrivit rechizitoriilor", FR(21), INK2, anchor="lm")
+    sursa = "potrivit rechizitoriilor"
+    scrie(desen, MARGINE + 136, 591, sursa, normal(21), CERNEALA_DESCHISA, ancora="lm")
 
-    # D. Expertizele criminalistice cunoscute
-    rx = split_x + 30
-    txt(d, rx, 330, "D. Șase expertize criminalistice, 1990–1991", FSB(25), OXFORD, maxw=W - M - rx)
+
+def panou_expertize(desen, stanga):
+    """Panoul D: expertizele criminalistice cunoscute; câte un dreptunghi de expertiză."""
+    latime = DREAPTA - stanga
+    titlu = "D. Șase expertize criminalistice, 1990–1991"
+    titlu_panou(desen, stanga, 330, titlu, latime, TITLU_28)
     y = 380
-    for n, l1, l2, col in [
-        (3, "muniție din dotarea armatei", "5,45 mm și 7,62 mm", OXFORD),
-        (2, "muniție de vânătoare", "netrasă", WARM_BAR),
-        (1, "glonț de 9 mm", "neatribuit", BURG),
-    ]:
-        for i in range(3):
-            if i < n:
-                rect(d, rx + i * 50, y + 6, rx + i * 50 + 42, y + 48, fill=col, radius=4)
-        txt(d, rx + 176, y + 27, str(n), FB(34), INK2 if col == WARM_BAR else col, anchor="lm")
-        txt(d, rx + 216, y + 14, l1, FB(22), INK, anchor="lm", maxw=W - M - rx - 216)
-        txt(d, rx + 216, y + 42, l2, FR(21), INK2, anchor="lm")
+    for expertize, munitie, precizare, culoare in EXPERTIZE:
+        for i in range(expertize):
+            x = stanga + i * 50
+            dreptunghi(desen, x, y + 6, x + 42, y + 48, umplere=culoare, raza=4)
+        culoare_numar = culoare_text(culoare)
+        x = stanga + 216
+        scrie(desen, stanga + 176, y + 27, str(expertize), gras(34), culoare_numar, ancora="lm")
+        scrie(desen, x, y + 14, munitie, gras(22), CERNEALA, ancora="lm", latime=latime - 216)
+        scrie(desen, x, y + 42, precizare, normal(21), CERNEALA_DESCHISA, ancora="lm")
         y += 68
-    txt(
-        d,
-        rx,
-        603,
-        "Niciun obiect examinat nu este legat de o victimă.",
-        FR(21),
-        INK2,
-        anchor="lm",
-        maxw=W - M - rx,
-    )
-
-    save_plate(im, "fig13_semnatura_balistica_hip029.png")
+    nota = "Niciun obiect examinat nu este legat de o victimă."
+    scrie(desen, stanga, 603, nota, normal(21), CERNEALA_DESCHISA, ancora="lm", latime=latime)
 
 
-# ==============================================================================
+def figura_28():
+    """Muniția: A cartușe la un deces, B trăgătorii, C suspecții, D expertizele."""
+    imagine, desen = plansa_noua()
+    panou_cartuse(desen)
+    linie(desen, MARGINE, 316, DREAPTA, 316, LINIE, 1.4)
+    linie(desen, DESPARTIRE_28, 334, DESPARTIRE_28, INALTIME - 24, LINIE, 1.4)
+    panou_tragatori(desen, DESPARTIRE_28 - 30)
+    panou_suspecti(desen, DESPARTIRE_28 - 30)
+    panou_expertize(desen, DESPARTIRE_28 + 30)
+    salveaza(imagine, "fig13_semnatura_balistica_hip029.png")
+
+
 # Figura 41 (HIP-023, Anexa E.8): producția de energie raportată și cea reală
-# ==============================================================================
-def make_fig12_hip023():
-    im, d = canvas()
-    split_x = 850
-    line(d, split_x, 24, split_x, H - 24, RULE, 1.2)
 
-    # A. Producția de energie, 4 decembrie
-    txt(d, M, 16, "A. Producția de energie la 4 decembrie 1989 (MW)", FSB(20), OXFORD)
-    x = M
-    for lab, col, tc in [
-        ("programat", WARM_BAR, INK2),
-        ("raportat", BURG, BURG),
-        ("real, potrivit unei note a Securității", OXFORD, OXFORD),
-    ]:
-        rect(d, x, 54, x + 18, 70, fill=col)
-        txt(d, x + 25, 62, lab, FB(17), tc, anchor="lm")
-        x += 25 + tw(d, lab, FB(17)) + 30
+DESPARTIRE_41 = 850
+DREAPTA_PRODUCTIE = DESPARTIRE_41 - 30
+STANGA_BARE_41 = 222
+CEA_MAI_MARE_PRODUCTIE = 8686
+INALTIME_BARA_41, PAS_BARE_41 = 24, 27
 
-    bx0 = 222
-    scale = (split_x - 30 - bx0 - 70) / 8686
-    groups = [
-        (
-            "Valori medii",
-            [
-                (("Cărbune",), [(4250, WARM_BAR), (3610, BURG), (2830, OXFORD)]),
-                (("Patru", "hidrocentrale"), [(None, BURG), (550, OXFORD)]),
-            ],
-        ),
-        (
-            "La ora 06:30",
-            [
-                (("Cărbune",), [(3659, BURG), (3053, OXFORD)]),
-                (("Hidrocentrale",), [(1132, BURG), (1996, OXFORD)]),
-                (("Producție totală",), [(8489, BURG), (8686, OXFORD)]),
-            ],
-        ),
+# Pentru fiecare grup: titlul și rândurile; un rând este (eticheta, barele), iar o bară este
+# (valoarea sau None, dacă nu a fost raportată; culoarea)
+PRODUCTIE = [
+    (
+        "Valori medii",
+        [
+            (("Cărbune",), [(4250, BEJ), (3610, VISINIU), (2830, BLEUMARIN)]),
+            (("Patru", "hidrocentrale"), [(None, VISINIU), (550, BLEUMARIN)]),
+        ],
+    ),
+    (
+        "La ora 06:30",
+        [
+            (("Cărbune",), [(3659, VISINIU), (3053, BLEUMARIN)]),
+            (("Hidrocentrale",), [(1132, VISINIU), (1996, BLEUMARIN)]),
+            (("Producție totală",), [(8489, VISINIU), (CEA_MAI_MARE_PRODUCTIE, BLEUMARIN)]),
+        ],
+    ),
+]
+
+# Ziua, (cărbune raportat, real), (hidrocentrale raportat, real)
+DIFERENTE = [
+    (4, (3659, 3053), (1132, 1996)),
+    (5, (3511, 3351), (808, 1986)),
+    (6, (3456, 3194), (1065, 1740)),
+    (7, (3794, 3620), (1154, 1677)),
+    (8, (3240, 3234), (1618, 1704)),
+]
+CEA_MAI_MARE_SCADERE, CEA_MAI_MARE_CRESTERE = 1178, 606
+
+
+def legenda_41(desen, x, semne):
+    for eticheta, culoare in semne:
+        x += 25 + semn_legenda(desen, x, eticheta, culoare) + 30
+
+
+def bara_productie(desen, y, valoare, culoare):
+    """O bară a producției, cu valoarea scrisă după ea; fără valoare, „neraportat”."""
+    if valoare is None:
+        lungime, text = 3, "neraportat"
+    else:
+        scara = (DREAPTA_PRODUCTIE - STANGA_BARE_41 - 70) / CEA_MAI_MARE_PRODUCTIE
+        lungime, text = valoare * scara, numar(valoare)
+    capat = STANGA_BARE_41 + lungime
+    mijloc = y + INALTIME_BARA_41 / 2
+    dreptunghi(desen, STANGA_BARE_41, y, capat, y + INALTIME_BARA_41, umplere=culoare)
+    scrie(desen, capat + 9, mijloc, text, gras(18), culoare_text(culoare), ancora="lm")
+
+
+def eticheta_productie(desen, mijloc, randuri):
+    """Eticheta unui rând de bare, pe unul sau două rânduri, centrată pe verticală."""
+    latime = STANGA_BARE_41 - MARGINE - 8
+    for i, text in enumerate(randuri):
+        y = mijloc + (i - (len(randuri) - 1) / 2) * 21
+        scrie(desen, MARGINE, y, text, normal(18), CERNEALA, ancora="lm", latime=latime)
+
+
+def panou_productie(desen):
+    """Panoul A: producția programată, raportată și reală, la 4 decembrie."""
+    titlu_panou(desen, MARGINE, 16, "A. Producția de energie la 4 decembrie 1989 (MW)")
+    semne = [
+        ("programat", BEJ),
+        ("raportat", VISINIU),
+        ("real, potrivit unei note a Securității", BLEUMARIN),
     ]
+    legenda_41(desen, MARGINE, semne)
     y = 88
-    bh, pitch = 24, 27
-    for title, rows in groups:
-        txt(d, M, y, title, FB(18.5), PETROL)
-        line(d, M + tw(d, title, FB(18.5)) + 14, y + 12, split_x - 30, y + 12, RULE, 1.2)
+    for titlu, randuri in PRODUCTIE:
+        dupa_titlu = MARGINE + latime_text(desen, titlu, gras(18.5)) + 14
+        scrie(desen, MARGINE, y, titlu, gras(18.5), PETROL)
+        linie(desen, dupa_titlu, y + 12, DREAPTA_PRODUCTIE, y + 12, LINIE, 1.2)
         y += 33
-        for labs, bars in rows:
-            mid = y + (len(bars) * pitch - 3) / 2
-            for j, l in enumerate(labs):
-                txt(
-                    d,
-                    M,
-                    mid + (j - (len(labs) - 1) / 2) * 21,
-                    l,
-                    FR(18),
-                    INK,
-                    anchor="lm",
-                    maxw=bx0 - M - 8,
-                )
-            for val, col in bars:
-                tc = INK2 if col == WARM_BAR else col
-                if val is None:
-                    rect(d, bx0, y, bx0 + 3, y + bh, fill=col)
-                    txt(d, bx0 + 12, y + bh / 2, "neraportat", FB(18), tc, anchor="lm")
-                else:
-                    rect(d, bx0, y, bx0 + val * scale, y + bh, fill=col)
-                    txt(d, bx0 + val * scale + 9, y + bh / 2, ro(val), FB(18), tc, anchor="lm")
-                y += pitch
+        for eticheta, bare in randuri:
+            eticheta_productie(desen, y + (len(bare) * PAS_BARE_41 - 3) / 2, eticheta)
+            for valoare, culoare in bare:
+                bara_productie(desen, y, valoare, culoare)
+                y += PAS_BARE_41
             y += 16
         y += 10
 
-    rect(d, M, 566, split_x - 30, 616, fill=PETROL_SOFT, outline=PETROL, width=1.3, radius=5)
-    txt(
-        d,
-        (M + split_x - 30) / 2,
+    dreptunghi(
+        desen, MARGINE, 566, DREAPTA_PRODUCTIE, 616, PETROL_DESCHIS, PETROL, latime=1.3, raza=5
+    )
+    scrie(
+        desen,
+        (MARGINE + DREAPTA_PRODUCTIE) / 2,
         591,
         "Rezerva lacurilor, estimată: circa 70 de zile, apoi 50 (12–13 decembrie)",
-        FB(18),
+        gras(18),
         PETROL,
-        anchor="mm",
-        maxw=split_x - 90,
+        ancora="mm",
+        latime=DESPARTIRE_41 - 90,
     )
 
-    # B. Diferența raportat - real, 4–8 decembrie (Anexa E.8)
-    rx = split_x + 28
-    rw = W - M - rx
-    txt(d, rx, 16, "B. Raportat minus real, 4–8 decembrie (MW)", FSB(20), OXFORD, maxw=rw)
-    x = rx
-    for lab, col in [("cărbune", BURG), ("hidrocentrale", PETROL)]:
-        rect(d, x, 54, x + 18, 70, fill=col)
-        txt(d, x + 25, 62, lab, FB(17), col, anchor="lm")
-        x += 25 + tw(d, lab, FB(17)) + 30
-    serie = [  # zi, (cărbune raportat, real), (hidrocentrale raportat, real)
-        (4, (3659, 3053), (1132, 1996)),
-        (5, (3511, 3351), (808, 1986)),
-        (6, (3456, 3194), (1065, 1740)),
-        (7, (3794, 3620), (1154, 1677)),
-        (8, (3240, 3234), (1618, 1704)),
-    ]
-    lab_w, val_w = 74, 74
-    sc_b = (rw - lab_w - 2 * val_w) / (1178 + 606)
-    x0 = rx + lab_w + val_w + 1178 * sc_b
-    line(d, x0, 92, x0, 548, INK2, 1.6)
+
+def bara_diferenta(desen, y, zero, diferenta, scara, culoare):
+    """O diferență, la dreapta liniei de zero dacă s-a raportat mai mult decât s-a produs."""
+    stanga, dreapta = sorted((zero, zero + diferenta * scara))
+    dreptunghi(desen, stanga, y, max(dreapta, stanga + 2), y + 30, umplere=culoare)
+    if diferenta > 0:
+        x, semn, ancora = dreapta + 8, "+", "lm"
+    else:
+        x, semn, ancora = stanga - 8, "−", "rm"
+    scrie(desen, x, y + 15, semn + numar(abs(diferenta)), gras(18), culoare, ancora=ancora)
+
+
+def panou_diferente(desen, stanga):
+    """Panoul B: diferența dintre raportat și real, 4–8 decembrie (Anexa E.8)."""
+    latime = DREAPTA - stanga
+    titlu_panou(desen, stanga, 16, "B. Raportat minus real, 4–8 decembrie (MW)", latime)
+    legenda_41(desen, stanga, [("cărbune", VISINIU), ("hidrocentrale", PETROL)])
+
+    latime_zi, latime_valoare = 74, 74
+    latime_bare = latime - latime_zi - 2 * latime_valoare
+    scara = latime_bare / (CEA_MAI_MARE_SCADERE + CEA_MAI_MARE_CRESTERE)
+    zero = stanga + latime_zi + latime_valoare + CEA_MAI_MARE_SCADERE * scara
+    linie(desen, zero, 92, zero, 548, CERNEALA_DESCHISA, 1.6)
     y = 100
-    for zi, carb, hidro in serie:
-        txt(d, rx, y + 33, f"{zi} dec.", FB(18), INK, anchor="lm")
-        for k, ((rap, real), col) in enumerate([(carb, BURG), (hidro, PETROL)]):
-            dif, yy = rap - real, y + k * 34
-            xa, xb = sorted((x0, x0 + dif * sc_b))
-            rect(d, xa, yy, max(xb, xa + 2), yy + 30, fill=col)
-            et = ("+" if dif > 0 else "−") + ro(abs(dif))
-            txt(
-                d,
-                (xb + 8) if dif > 0 else (xa - 8),
-                yy + 15,
-                et,
-                FB(18),
-                col,
-                anchor="lm" if dif > 0 else "rm",
-            )
+    for zi, (carbune_raportat, carbune_real), (hidro_raportat, hidro_real) in DIFERENTE:
+        scrie(desen, stanga, y + 33, f"{zi} dec.", gras(18), CERNEALA, ancora="lm")
+        bara_diferenta(desen, y, zero, carbune_raportat - carbune_real, scara, VISINIU)
+        bara_diferenta(desen, y + 34, zero, hidro_raportat - hidro_real, scara, PETROL)
         y += 90
-    rect(d, rx, 566, W - M, 616, fill=STONE, outline=RULE_STRONG, width=1.2, radius=5)
-    txt(
-        d,
-        rx + rw / 2,
+
+    dreptunghi(desen, stanga, 566, DREAPTA, 616, PIATRA, LINIE_INCHISA, latime=1.2, raza=5)
+    scrie(
+        desen,
+        stanga + latime / 2,
         591,
         "Cărbune: supraraportare; hidrocentrale: subraportare",
-        FB(18),
-        INK2,
-        anchor="mm",
-        maxw=rw - 16,
+        gras(18),
+        CERNEALA_DESCHISA,
+        ancora="mm",
+        latime=latime - 16,
     )
 
-    save_plate(im, "fig14_orbire_cibernetica_hip023.png")
+
+def figura_41():
+    """Producția de energie: A la 4 decembrie, B diferența raportat minus real, 4–8 decembrie."""
+    imagine, desen = plansa_noua()
+    linie(desen, DESPARTIRE_41, 24, DESPARTIRE_41, INALTIME - 24, LINIE, 1.2)
+    panou_productie(desen)
+    panou_diferente(desen, DESPARTIRE_41 + 28)
+    salveaza(imagine, "fig14_orbire_cibernetica_hip023.png")
+
+
+def main():
+    """Desenează cele cinci planșe."""
+    DIRECTOR_FIGURI.mkdir(parents=True, exist_ok=True)
+    figura_22()
+    figura_23()
+    figura_27()
+    figura_28()
+    figura_41()
 
 
 if __name__ == "__main__":
-    make_fig8_hip027()
-    make_fig9_hip022()
-    make_fig10_hip028()
-    make_fig11_hip029()
-    make_fig12_hip023()
+    main()

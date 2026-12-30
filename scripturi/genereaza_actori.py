@@ -1,83 +1,86 @@
 #!/usr/bin/env python3
 """Generează actori.html din tabelele locale ale actorilor și ale relațiilor.
 
-Rulare: python3 -B scripturi/genereaza_actori.py [directorul cu date]
-Implicit, datele se citesc din ../handoff-v3.3/actori (local, nepublicat).
+Rulare: python3 -B scripturi/genereaza_actori.py [directorul cu date] [--momente]
+Implicit, datele se citesc din ../handoff-v3.3/actori (local, nepublicat). Cu --momente, programul
+afișează și componența instituțiilor la cele patru momente.
+
+Citește, din directorul cu date: actori.json (actorii și instituțiile), relatii.csv (relațiile),
+portrete.tsv și portrete-rezervate.tsv (fotografiile).
+Scrie: actori.html, img-actori/*.jpg și .gitattributes. Cere biblioteca Pillow.
 
 Reguli aplicate aici:
-- intră în pagină numai relațiile cu afisare=da; celelalte nu lasă nicio urmă, nici măcar un număr lipsă
-  (identificatorii relațiilor nu se scriu în pagină);
-- în citate, numele persoanelor fără fișă de actor se înlocuiesc cu o descriere între paranteze drepte;
-- fotografiile libere (portrete.tsv) au licență Creative Commons, sunt opere ale guvernului SUA sau sunt
-  declarate în domeniul public pe Wikimedia Commons (fotografii românești publicate în 1990, cu autor necunoscut);
-- imaginile din portrete-rezervate.tsv nu intră sub CC BY 4.0; creditul arată sursa, regimul drepturilor și temeiul
-  identificării. „sursa”: reproducerea este permisă cu menționarea sursei. „rezervate”: acordul titularului se cere
-  ulterior (hotărârea autorului, 27.12.2026), iar imaginea se retrage la cererea lui și lipsește din arhiva versiunii
-  (.gitattributes, scris aici). „refuzate” și „neconfirmate” (identificare nesigură): imaginea nu se publică;
+- intră în pagină numai relațiile cu afisare=da; celelalte nu lasă nicio urmă, nici măcar un număr
+  lipsă (identificatorii relațiilor nu se scriu în pagină);
+- în citate, numele persoanelor fără fișă de actor se înlocuiesc cu o descriere între paranteze
+  drepte;
+- fotografiile libere (portrete.tsv) au licență Creative Commons, sunt opere ale guvernului SUA sau
+  sunt declarate în domeniul public pe Wikimedia Commons (fotografii românești publicate în 1990, cu
+  autor necunoscut);
+- imaginile din portrete-rezervate.tsv nu intră sub CC BY 4.0; creditul arată sursa, regimul
+  drepturilor și temeiul identificării. „sursa”: reproducerea este permisă cu menționarea sursei.
+  „rezervate”: acordul titularului se cere ulterior (hotărârea autorului, 27.12.2026), iar imaginea
+  se retrage la cererea lui și lipsește din arhiva versiunii (.gitattributes, scris aici).
+  „refuzate” și „neconfirmate” (identificare nesigură): imaginea nu se publică;
 - nimeni nu este identificat după chip, ci numai după legendă, titlu sau prezentare verbală;
 - meniul și subsolul se preiau din bucuresti.html, ca pagina să rămână la fel cu restul site-ului.
 """
 
-import csv, json, re, sys
-
-sys.dont_write_bytecode = True
-import navigare
+import csv
+import json
+import re
+import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from html import escape
 from pathlib import Path
 
-RAD = Path(__file__).resolve().parent.parent
-ARG = [x for x in sys.argv[1:] if not x.startswith("--")]
-DATE = Path(ARG[0]) if ARG else RAD.parent / "handoff-v3.3" / "actori"
-CIORNA = False
-e = lambda s: escape(str(s), quote=True)
+from PIL import Image
 
-# ---------- date ----------
-J = json.loads((DATE / "actori.json").read_text(encoding="utf8"))
-ACT = {a["id"]: a for a in J["actori"]}
-INS = {i["id"]: i for i in J["institutii"]}
-with open(DATE / "relatii.csv", encoding="utf8") as f:
-    TOATE = list(csv.DictReader(f))
-REL = [r for r in TOATE if r["afisare"] == "da"]
-RID = {r["id"]: r for r in REL}
-CHEI = ["1989-12-21", "1989-12-22 seara", "1989-12-24", "1989-12-28"]
-MOM = [
+sys.dont_write_bytecode = True  # înaintea modulului de mai jos, ca să nu rămână fișiere .pyc
+import navigare
+
+RADACINA = Path(__file__).resolve().parent.parent
+ARGUMENTE = [x for x in sys.argv[1:] if not x.startswith("--")]
+DATE = Path(ARGUMENTE[0]) if ARGUMENTE else RADACINA.parent / "handoff-v3.3" / "actori"
+DIRECTOR_FOTOGRAFII = RADACINA / "img-actori"
+CIORNA = False
+
+
+# Datele, citite o singură dată și folosite de toate funcțiile
+
+
+def citeste_tabel(nume, separator=","):
+    with open(DATE / nume, encoding="utf8") as fisier:
+        return list(csv.DictReader(fisier, delimiter=separator))
+
+
+ACTORI_SI_INSTITUTII = json.loads((DATE / "actori.json").read_text(encoding="utf8"))
+ACTORI = {actor["id"]: actor for actor in ACTORI_SI_INSTITUTII["actori"]}
+INSTITUTII = {institutie["id"]: institutie for institutie in ACTORI_SI_INSTITUTII["institutii"]}
+TOATE_RELATIILE = citeste_tabel("relatii.csv")
+RELATII = [r for r in TOATE_RELATIILE if r["afisare"] == "da"]  # numai acestea intră în pagină
+RELATII_DUPA_ID = {r["id"]: r for r in RELATII}
+RELATII_PE_TIP = Counter(r["tip"] for r in RELATII)
+RELATII_PE_BAZA = Counter(r["baza"] for r in RELATII)
+
+# Cele patru momente: cheia din actori.json, data și ora, numele din pagină
+CHEI_MOMENTE = ["1989-12-21", "1989-12-22 seara", "1989-12-24", "1989-12-28"]
+MOMENTE = [
     datetime(1989, 12, 21, 12),
     datetime(1989, 12, 22, 22),
     datetime(1989, 12, 24, 12),
     datetime(1989, 12, 28, 23, 59),
 ]
-MOM_T = [
+NUME_MOMENTE = [
     ("21 decembrie", "ora 12"),
     ("22 decembrie, seara", "ora 22"),
     ("24 decembrie", "ora 12"),
     ("28 decembrie", "sfârșitul zilei"),
 ]
+INCEPUTUL_PERIOADEI = datetime(1989, 12, 16)  # ține locul momentului dinaintea celui dintâi
 
-
-def moment(s, sfarsit):
-    if not s:
-        return datetime(9000, 1, 1) if sfarsit else datetime(1, 1, 1)
-    if "T" in s:
-        return datetime.fromisoformat(s)
-    p = [int(x) for x in s.split("-")]
-    if not sfarsit:
-        return datetime(*(p + [1, 1])[:3])
-    if len(p) == 3:
-        return datetime(*p, 23, 59)
-    a, l = (p[0] + 1, 1) if len(p) == 1 else (p[0] + p[1] // 12, p[1] % 12 + 1)
-    return datetime(a, l, 1) - timedelta(minutes=1)
-
-
-def activ(r, t):
-    # O funcție începută înainte de 22.12 și încheiată „la 22.12”, fără oră, este încetată la ora 22: așa o tratează
-    # actori.json (instituție desființată sau fără titular) și codificarea taberei „regim” (funcție încetată în acea zi).
-    if r["pana_la"] == "1989-12-22" and r["de_la"] < "1989-12-22" and t >= MOM[1]:
-        return False
-    return moment(r["de_la"], False) <= t < moment(r["pana_la"], True)
-
-
+# Tipul relației și numele lui din pagină
 TIPURI = [
     ("functie", "Funcții și subordonări"),
     ("atribuire", "Afilieri atribuite"),
@@ -91,13 +94,14 @@ BAZE = [
     "opinie fără sursă",
 ]
 TINTE = ["grup", "gru", "kgb", "sovietic", "dss"]
-TINTE_N = {
+NUME_TINTE = {
     "grup": "Grupul format înainte de 1989",
     "gru": "GRU",
     "kgb": "KGB",
     "sovietic": "Servicii sovietice, neprecizate",
     "dss": "Securitate (DSS), colaborare",
 }
+# Poziția la 22 decembrie, ora 22: cheia, numele, explicația
 TABERE = [
     ("regim", "Conducerea regimului", "funcție încetată în acea zi"),
     ("mapn", "Ministerul Apărării", "comandă militară, chiar dacă persoana este și pe lista CFSN"),
@@ -109,23 +113,32 @@ TABERE = [
     ("cfsn", "CFSN", "membru al Consiliului, fără comandă militară"),
     ("legatura", "Fără funcție", "fără funcție în vreo structură în acel moment"),
 ]
-TAB_N = {k: n for k, n, _ in TABERE}
+NUME_TABERE = {cheie: nume_tabara for cheie, nume_tabara, _ in TABERE}
 
-# ---------- texte scurte pentru schemă ----------
-INST_S = {
+# Textele scurte ale schemei; momentul se numără de la 0
+
+NUME_SCURTE = {
     "cc-pcr": "Conducerea PCR și a statului",
     "dir-operatii": "Direcția Operații",
     "caat": "Apărarea Antiaeriană a Teritoriului",
     "usla": "USLA",
     "um-0110": "UM 0110",
 }
-NUME_S = {
+# Formele numelui, de la cea mai lungă la cea mai scurtă: codul paginii o alege pe prima care încape
+VARIANTE_NUME = {
     "stanculescu": ["Victor Stănculescu", "V. A. Stănculescu"],
     "voican": ["Gelu Voican Voiculescu", "G. Voican Voiculescu", "G. V. Voiculescu"],
     "dumitrescu": ["Emil Dumitrescu", "E. Dumitrescu"],
     "radu-nicolae": ["Radu Nicolae"],
 }
-ROL = {
+NUME_DE_FAMILIE = {
+    "ceausescu-n": "N. Ceaușescu",
+    "ceausescu-e": "E. Ceaușescu",
+    "voican": "Voiculescu",
+    "radu-nicolae": "Radu Nicolae",
+}
+# Rolul scris sub nume, după relația din care rezultă
+ROLURI = {
     "r001": "comandant suprem",
     "r002": "conduce partidul și statul",
     "r003": "prerogative de conducere",
@@ -157,7 +170,8 @@ ROL = {
     "r009": "președinte",
     "r038": "șef",
 }
-SCURT = {
+# Formele mai scurte ale unui rol sau ale unei stări, pentru casetele înguste
+ROLURI_SCURTE = {
     "conduce partidul și statul": ["partid și stat"],
     "prerogative de conducere": ["prerogative"],
     "conduce grupa operativă": ["grupa operativă"],
@@ -190,7 +204,11 @@ SCURT = {
         "d. în 2002",
     ],
 }
-ROL_LA = {("gusa", "mstm", 2): "șef, numai titular"}
+# Rolul care diferă la un singur moment: (actorul, instituția, momentul)
+ROLURI_LA_MOMENT = {("gusa", "mstm", 2): "șef, numai titular"}
+# Când cea mai recentă relație este una dintre acestea, rolul se ia de la prima relație din tabel
+ROL_DE_LA_PRIMA_RELATIE = ("r020", "r036")
+# Instituția în care apare o persoană cu mai multe funcții este prima din această listă
 PRIORITATE = [
     "guvern",
     "mapn",
@@ -217,7 +235,7 @@ PRIORITATE = [
     "cms",
     "um-0110",
 ]
-NOTA_CARD = {
+NOTE_CASETE = {
     ("cms", 1): "anunțat; componență neatestată",
     ("cms", 2): "anunțat; componență neatestată",
     ("cms", 3): "anunțat; componență neatestată",
@@ -233,14 +251,14 @@ NOTA_CARD = {
     ("tvr-cmd", 3): "șef: un general în rezervă, fără fișă",
 }
 # Starea celor fără funcție, acolo unde biografia dă data: (actor, primul moment)
-STARE = {
+STARI = {
     "milea": {1: "decedat la 22.12.1989"},
     "ionita": {0: "decedat înainte de 1989"},
     "ceausescu-n": {1: "reținut la 22.12.1989", 3: "executat la 25.12.1989"},
     "ceausescu-e": {1: "reținută la 22.12.1989", 3: "executată la 25.12.1989"},
 }
 
-# ---------- citate: persoanele fără fișă de actor ----------
+# Înlocuirile din citate: persoanele fără fișă de actor
 INLOCUIRI = [
     (r"^gl\. \(r\) Nicolae \S+?(, impus)", r"[un general în rezervă]\1"),
     (r"(Ion Iliescu, )[^,]+, [^,]+(, Ion Ioni)", r"\1[alte două persoane]\2"),
@@ -254,43 +272,11 @@ INLOCUIRI = [
     (r"(generali ca: )[^,]+(, Militaru)", r"\1[un alt general]\2"),
     (r"(persoane precum )[^,]+(, Silviu Brucan)", r"\1[o altă persoană]\2"),
 ]
-SCHIMBATE = []
+CITATE_INLOCUITE = []  # completată de citat()
 
-
-def citat(r):
-    q = re.sub(r"\s+", " ", r["citat"]).strip()
-    for tipar, nou in INLOCUIRI:
-        q2 = re.sub(tipar, nou, q)
-        if q2 != q:
-            SCHIMBATE.append((r["id"], r["sursa"]))
-        q = q2
-    return q
-
-
-def nota_rel(r):
-    n = (
-        r["nota"]
-        .replace(" (rândul următor)", "")
-        .replace(", vezi biografia", ", la biografie")
-        .replace("vezi biografia", "la biografie")
-    )
-    return "" if re.search(r"\bv0\b", n) else n
-
-
-def nota_actor(a):
-    n = a["nota"]
-    if n.startswith("A nu se confunda"):
-        return ""
-    return re.sub(
-        r"numai pentru cpt\. \S+, din același dosar",
-        "numai pentru un alt inculpat din același dosar",
-        n,
-    )
-
-
-# ---------- surse și legături ----------
-GH = "https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/"
-FIS = {
+# Sursele care au un link
+ADRESA_TEXTE = "https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/texte/"
+FISIERE_TEXTE = {
     "OFF-1994, partea 3": "OFF-1994-comisia-senatoriala-part3-timisoara.txt",
     "OFF-1994, partea 4": "OFF-1994-comisia-senatoriala-part4-bucuresti.txt",
     "OFF-1994, partea 7": "OFF-1994-comisia-senatoriala-part7-national.txt",
@@ -300,541 +286,887 @@ FIS = {
     "Stenograma CPEx, 17.12.1989": "PRM-1989-cpex-17dec.txt",
     "Stenograma de la CC, 22.12.1989": "PRM-1989-cc-cfsn-22dec.txt",
 }
-PDF = {
+ADRESE_PDF = {
     "OFF-2022": "https://old.mpublic.ro/sites/default/files/PDF/rechizitoriu_revolutie.pdf",
     "OFF-2019-I": "https://luju.ro/static/files/2021/martie/26/rechizitoriu_Revolutia_1989.pdf",
 }
 
-
-def leg(url, text, clasa="src-ext"):
-    return (
-        f'<a class="{clasa}" href="{e(url)}" target="_blank" rel="noopener">{e(text)} &#8599;</a>'
-    )
-
-
-def sursa(s):
-    m = re.match(r"(OFF-2022|OFF-2019-I), p\. (\d+)", s)
-    if m:
-        return leg(f"{PDF[m[1]]}#page={m[2]}", s)
-    m = re.match(r"(.*), L(\d+)$", s)
-    if m and m[1] in FIS:
-        return leg(f"{GH}{FIS[m[1]]}#L{m[2]}", s, "src-ref")
-    m = re.match(r"(.*?) \((https://[^)]+)\)$", s)
-    if m:
-        return leg(m[2], m[1])
-    return e(s)
-
-
-def zi(s):
-    if not s:
-        return ""
-    d, _, h = s.partition("T")
-    p = d.split("-")
-    t = f"{int(p[2])}.{p[1]}.{p[0]}" if len(p) == 3 else ".".join(reversed(p))
-    return t + (f", ora {h}" if h else "")
-
-
-def perioada(r):
-    a, b = zi(r["de_la"]), zi(r["pana_la"])
-    if not a and not b:
-        return "nedatată în sursă"
-    if a and a == b:
-        t = a
-    elif r["tip"] == "atribuire" and a and not b:
-        t = a
-    else:
-        t = f"{a or 'început nedat'} – {b or 'sfârșit nedat'}"
-    return t + {"contradictorie": " (sursele se contrazic)", "aproximativ": " (aproximativ)"}.get(
-        r["precizie_data"], ""
-    )
-
-
-def cine(r):
-    c = r["cine_afirma"]
-    return ("un " + c) if re.match(r"(militar|membru)\b", c) else c
-
-
-def nume(i):
-    return ACT[i]["nume"] if i in ACT else INS[i]["nume"]
-
-
-def catre(i, text=None):
-    if i in ACT:
-        return f'<a href="#actor-{i}" data-deschide="actor-{i}">{e(text or nume(i))}</a>'
-    return f'<a href="#structura-{i}" data-deschide="structura-{i}">{e(text or nume(i))}</a>'
-
-
-# ---------- fotografii ----------
-FOTO = {}
+# Fotografiile
+LICENTE_LIBERE = ("CC ", "Domeniu public (guvernul SUA)", "Domeniu public (declarat")
+MARIME_FOTOGRAFIE = (240, 300)
+FOTOGRAFII = {}  # completate, ca și mulțimile următoare, de pregateste_fotografiile()
 FARA_ACORD = set()  # există o imagine, dar titularul a refuzat reproducerea ei
 NECONFIRMATE = set()  # există o imagine, dar sursa nu arată sigur că este a persoanei
 DREPTURI = {
-    "rezervate": "Drepturile aparțin titularului; imaginea nu intră sub licența CC BY 4.0 și se retrage la cererea lui.",
-    "sursa": "Sursa permite reproducerea cu menționarea ei; imaginea nu intră sub licența CC BY 4.0.",
+    "rezervate": (
+        "Drepturile aparțin titularului; imaginea nu intră sub licența CC BY 4.0 și se retrage la "
+        "cererea lui."
+    ),
+    "sursa": (
+        "Sursa permite reproducerea cu menționarea ei; imaginea nu intră sub licența CC BY 4.0."
+    ),
 }
 
+# Singurul actor cu o atribuire întemeiată pe un document anterior datei de 22 decembrie
+ACTORUL_CU_DOCUMENT = "stanculescu"
+# Parte a unor conflicte, dar fără fișă și fără loc în schemă
+GRUPUL_DE_OFITERI = "ofiteri-mapn"
 
-def fotografii():
-    from PIL import Image
 
-    dest = RAD / "img-actori"
-    dest.mkdir(exist_ok=True)
-    dupa_nume = {a["nume"]: a["id"] for a in J["actori"]}
-    with open(DATE / "portrete.tsv", encoding="utf8") as f:
-        randuri = list(csv.DictReader(f, delimiter="\t"))
-    for p in randuri:
-        if (
-            p["statut"] != "liber"
-            or not p["licenta"].startswith(
-                ("CC ", "Domeniu public (guvernul SUA)", "Domeniu public (declarat")
-            )
-            or p["actor"] not in dupa_nume
-        ):
-            continue
-        i = dupa_nume[p["actor"]]
-        img = Image.open(DATE / p["fisier_local"]).convert("RGB").resize((240, 300), Image.LANCZOS)
-        img.info.clear()  # fără comentariile și metadatele fișierului original
-        img.save(dest / f"{i}.jpg", quality=84, optimize=True)
-        aut = p["autor"]
-        if "VRTS" in p["licenta"]:
-            aut = "autor necunoscut, colecția MApN"
-        elif re.match(r"(necunoscut|anonim)", aut):
-            aut = "autor necunoscut"
-        d = p["data_foto"].split(" (")[0]
-        an = re.match(r"\d{4}", d)
-        FOTO[i] = {
-            "src": f"img-actori/{i}.jpg",
-            "autor": aut,
-            "an": an[0] if an else "",
-            "data": "data necunoscută" if not an else "fotografie din " + zi(d),
-            "lic": re.sub(r" \(.*\)", "", p["licenta"]),
-            "lic_url": p["url_licenta"],
-            "pag": p["url_pagina"],
-            "titlu": p["titlu_fisier"],
-        }
-    with open(DATE / "portrete-rezervate.tsv", encoding="utf8") as f:
-        rezervate = list(csv.DictReader(f, delimiter="\t"))
-    for p in rezervate:
-        if p["actor"] not in dupa_nume:
-            raise SystemExit(f"portrete-rezervate.tsv: actor necunoscut, {p['actor']}")
-        i = dupa_nume[p["actor"]]  # o imagine aleasă aici o înlocuiește pe cea liberă
-        if p["drepturi"] == "neconfirmate":
-            if i not in FOTO:
-                NECONFIRMATE.add(i)
-            continue
-        if p["drepturi"] == "refuzate":
-            if i not in FOTO:
-                FARA_ACORD.add(i)
-            continue
-        img = Image.open(DATE / p["fisier_local"]).convert("RGB")
-        if p["decupaj"]:
-            img = img.crop(tuple(int(x) for x in p["decupaj"].split(",")))
-        if abs(img.width / img.height - 0.8) > 0.03:
-            raise SystemExit(f"{p['actor']}: decupajul nu are raportul 4:5")
-        img = img.resize((240, 300), Image.LANCZOS)
-        img.info.clear()
-        img.save(dest / f"{i}.jpg", quality=84, optimize=True)
-        d = p["data_foto"]
-        FOTO[i] = {
-            "src": f"img-actori/{i}.jpg",
-            "autor": p["autor"],
-            "an": d[:4],
-            "data": "imagine din " + zi(d) + (" (după evenimente)" if int(d[:4]) > 1990 else "")
-            if d
-            else "data necunoscută",
-            "pag": p["url_pagina"],
-            "titlu": p["titlu"],
-            "sursa": p["sursa"],
-            "ident": p["identificare"],
-            "drepturi": DREPTURI[p["drepturi"]],
-        }
-    for f in dest.glob("*.jpg"):
-        if f.stem not in FOTO:
-            f.unlink()
-    # arhiva unei versiuni (Zenodo) nu mai poate fi modificată, deci nu cuprinde imaginile care se pot retrage la cerere
-    (RAD / ".gitattributes").write_text(
-        "# Imagini cu drepturi rezervate: rămân pe site, dar nu intră în arhivele versiunilor. Scris de scripturi/genereaza_actori.py\n"
-        + "".join(
-            f"img-actori/{i}.jpg export-ignore\n"
-            for i in sorted(FOTO)
-            if FOTO[i].get("drepturi") == DREPTURI["rezervate"]
-        ),
-        encoding="utf8",
+# Datele calendaristice
+
+
+def moment(data, sfarsit):
+    """Data din tabel, ca moment exact.
+
+    O dată fără oră, fără zi sau fără lună este un interval: `sfarsit` alege ultima lui clipă în
+    locul celei dintâi. O dată lipsă vine înaintea sau după toate celelalte.
+    """
+    if not data:
+        return datetime(9000, 1, 1) if sfarsit else datetime(1, 1, 1)
+    if "T" in data:
+        return datetime.fromisoformat(data)
+    parti = [int(x) for x in data.split("-")]
+    if not sfarsit:
+        return datetime(*(parti + [1, 1])[:3])
+    if len(parti) == 3:
+        return datetime(*parti, 23, 59)
+    if len(parti) == 1:
+        an_urmator, luna_urmatoare = parti[0] + 1, 1
+    else:
+        an_urmator, luna_urmatoare = parti[0] + parti[1] // 12, parti[1] % 12 + 1
+    return datetime(an_urmator, luna_urmatoare, 1) - timedelta(minutes=1)
+
+
+def este_activa(relatie, clipa):
+    """Dacă funcția sau subordonarea este în vigoare la momentul dat."""
+    # O funcție începută înainte de 22.12 și încheiată „la 22.12”, fără oră, este încetată la ora
+    # 22: așa o tratează actori.json (instituție desființată sau fără titular) și codificarea
+    # taberei „regim” (funcție încetată în acea zi).
+    incheiata_la_22 = relatie["pana_la"] == "1989-12-22" and relatie["de_la"] < "1989-12-22"
+    if incheiata_la_22 and clipa >= MOMENTE[1]:
+        return False
+    return moment(relatie["de_la"], False) <= clipa < moment(relatie["pana_la"], True)
+
+
+def vechime(relatie):
+    """Cheia de ordonare a relațiilor: începutul, apoi identificatorul."""
+    return moment(relatie["de_la"], False), relatie["id"]
+
+
+def zi(data):
+    """Data scrisă în pagină: 22.12.1989, ora 12:06."""
+    if not data:
+        return ""
+    calendar, _, ora = data.partition("T")
+    parti = calendar.split("-")
+    if len(parti) == 3:
+        text = f"{int(parti[2])}.{parti[1]}.{parti[0]}"
+    else:
+        text = ".".join(reversed(parti))
+    return text + (f", ora {ora}" if ora else "")
+
+
+def perioada(relatie):
+    """Perioada unei relații, cu precizarea că este aproximativă ori contradictorie."""
+    inceput, sfarsit = zi(relatie["de_la"]), zi(relatie["pana_la"])
+    if not inceput and not sfarsit:
+        return "nedatată în sursă"
+    fara_sfarsit = relatie["tip"] == "atribuire" and not sfarsit
+    if inceput and (inceput == sfarsit or fara_sfarsit):
+        text = inceput
+    else:
+        text = f"{inceput or 'început nedat'} – {sfarsit or 'sfârșit nedat'}"
+    precizari = {
+        "contradictorie": " (sursele se contrazic)",
+        "aproximativ": " (aproximativ)",
+    }
+    return text + precizari.get(relatie["precizie_data"], "")
+
+
+# Textele: citate, note, numere, nume
+
+
+def text_html(text):
+    return escape(str(text), quote=True)
+
+
+def citat(relatie):
+    """Citatul relației, cu numele persoanelor fără fișă înlocuite de o descriere."""
+    text = re.sub(r"\s+", " ", relatie["citat"]).strip()
+    for tipar, inlocuire in INLOCUIRI:
+        text_nou = re.sub(tipar, inlocuire, text)
+        if text_nou != text:
+            CITATE_INLOCUITE.append((relatie["id"], relatie["sursa"]))
+        text = text_nou
+    return text
+
+
+def nota_relatiei(relatie):
+    """Nota din tabel, fără trimiterile de lucru; notele care trimit la v0 nu se publică."""
+    nota = (
+        relatie["nota"]
+        .replace(" (rândul următor)", "")
+        .replace(", vezi biografia", ", la biografie")
+        .replace("vezi biografia", "la biografie")
+    )
+    return "" if re.search(r"\bv0\b", nota) else nota
+
+
+def nota_actorului(actor):
+    """Nota despre datele incerte, fără numele unui inculpat care nu are fișă."""
+    nota = actor["nota"]
+    if nota.startswith("A nu se confunda"):
+        return ""
+    return re.sub(
+        r"numai pentru cpt\. \S+, din același dosar",
+        "numai pentru un alt inculpat din același dosar",
+        nota,
     )
 
 
-fotografii()
+def cate(numar, singular, plural):
+    """Numărul și substantivul lui: „1 relație”, „12 relații”, „20 de relații”."""
+    if numar == 1:
+        return f"{numar} {singular}"
+    if numar == 0 or 0 < numar % 100 < 20:
+        return f"{numar} {plural}"
+    return f"{numar} de {plural}"
 
 
-def credit(i):
-    p = FOTO[i]
-    if "drepturi" in p:
-        return (
-            f'Imagine: {e(p["autor"])}; {e(p["data"])}. <a href="{e(p["pag"])}" target="_blank" rel="noopener">{e(p["titlu"])}</a>, {e(p["sursa"])}. '
-            f"Identificare: {e(p['ident'])}. {p['drepturi']} Decupaj și redimensionare."
-        )
-    return (
-        f'Fotografie: {e(p["autor"])}; {e(p["data"])}. <a href="{e(p["pag"])}" target="_blank" rel="noopener">{e(p["titlu"])}</a>, Wikimedia Commons, '
-        f'<a href="{e(p["lic_url"])}" target="_blank" rel="noopener license">{e(p["lic"])}</a>. Decupaj și redimensionare.'
-    )
+def insiruire(elemente):
+    """Elementele, cu virgulă între ele și cu „și” înaintea ultimului."""
+    if len(elemente) > 1:
+        return ", ".join(elemente[:-1]) + " și " + elemente[-1]
+    return "".join(elemente)
 
 
-def initiale(i):
-    if i == "voican":
+def cine(relatie):
+    """Autorul afirmației; calitatea fără nume primește articol: „un militar…”."""
+    autor = relatie["cine_afirma"]
+    return ("un " + autor) if re.match(r"(militar|membru)\b", autor) else autor
+
+
+def nume(identificator):
+    """Numele unui actor sau al unei instituții."""
+    if identificator in ACTORI:
+        return ACTORI[identificator]["nume"]
+    return INSTITUTII[identificator]["nume"]
+
+
+def initiale(id_actor):
+    if id_actor == "voican":
         return "GV"
-    p = [x for x in re.sub(r"\(.*?\)", "", ACT[i]["nume"]).split()]
-    return p[0][0] + p[-1][0]
+    cuvinte = re.sub(r"\(.*?\)", "", ACTORI[id_actor]["nume"]).split()
+    return cuvinte[0][0] + cuvinte[-1][0]
 
 
-def avatar(i):
-    c = ACT[i]["tabara_22dec"]
-    if i in FOTO:
-        return f'<span class="av t-{c}"><img src="{FOTO[i]["src"]}" alt="" width="40" height="50" loading="lazy"/></span>'
-    return f'<span class="av t-{c}" aria-hidden="true">{initiale(i)}</span>'
+def variante_nume(id_actor):
+    """Formele numelui, de la cea întreagă la numele de familie."""
+    intreg = ACTORI[id_actor]["nume"]
+    cuvinte = intreg.split()
+    variante = VARIANTE_NUME.get(id_actor)
+    if not variante:
+        initiala = "Șt." if cuvinte[0].startswith("Șt") else cuvinte[0][0] + "."
+        variante = [intreg, initiala + " " + " ".join(cuvinte[1:])]
+    familie = NUME_DE_FAMILIE.get(id_actor, cuvinte[-1])
+    return list(dict.fromkeys(variante + [familie]))
 
 
-# ---------- HTML pentru relații ----------
+# Linkurile
+
+
+def link_extern(adresa, text, clasa="src-ext"):
+    return (
+        f'<a class="{clasa}" href="{text_html(adresa)}" target="_blank" rel="noopener">'
+        f"{text_html(text)} &#8599;</a>"
+    )
+
+
+def sursa(trimitere):
+    """Trimiterea, cu link la pagina din PDF, la rândul din text sau la pagina de internet."""
+    pdf = re.match(r"(OFF-2022|OFF-2019-I), p\. (\d+)", trimitere)
+    if pdf:
+        return link_extern(f"{ADRESE_PDF[pdf[1]]}#page={pdf[2]}", trimitere)
+    rand_text = re.match(r"(.*), L(\d+)$", trimitere)
+    if rand_text and rand_text[1] in FISIERE_TEXTE:
+        adresa = f"{ADRESA_TEXTE}{FISIERE_TEXTE[rand_text[1]]}#L{rand_text[2]}"
+        return link_extern(adresa, trimitere, "src-ref")
+    internet = re.match(r"(.*?) \((https://[^)]+)\)$", trimitere)
+    if internet:
+        return link_extern(internet[2], internet[1])
+    return text_html(trimitere)
+
+
+def catre(identificator, text=None):
+    """Link către fișa unui actor sau a unei instituții."""
+    fel = "actor" if identificator in ACTORI else "structura"
+    fisa = f"{fel}-{identificator}"
+    return f'<a href="#{fisa}" data-deschide="{fisa}">{text_html(text or nume(identificator))}</a>'
+
+
+# Fotografiile
+
+
+def este_libera(rand_tabel):
+    """Dacă fotografia are una dintre licențele libere admise."""
+    return rand_tabel["statut"] == "liber" and rand_tabel["licenta"].startswith(LICENTE_LIBERE)
+
+
+def autorul_fotografiei(rand_tabel):
+    """Autorul scris în credit; „necunoscut” și „anonim” primesc aceeași formă."""
+    if "VRTS" in rand_tabel["licenta"]:
+        return "autor necunoscut, colecția MApN"
+    if re.match(r"(necunoscut|anonim)", rand_tabel["autor"]):
+        return "autor necunoscut"
+    return rand_tabel["autor"]
+
+
+def deschide_imaginea(rand_tabel):
+    return Image.open(DATE / rand_tabel["fisier_local"]).convert("RGB")
+
+
+def salveaza_imaginea(imagine, id_actor):
+    imagine = imagine.resize(MARIME_FOTOGRAFIE, Image.LANCZOS)
+    imagine.info.clear()  # fără comentariile și metadatele fișierului original
+    imagine.save(DIRECTOR_FOTOGRAFII / f"{id_actor}.jpg", quality=84, optimize=True)
+
+
+def fotografie_libera(rand_tabel, id_actor):
+    """Datele de care are nevoie creditul unei fotografii libere."""
+    data = rand_tabel["data_foto"].split(" (")[0]
+    an = re.match(r"\d{4}", data)
+    return {
+        "src": f"img-actori/{id_actor}.jpg",
+        "autor": autorul_fotografiei(rand_tabel),
+        "an": an[0] if an else "",
+        "data": "fotografie din " + zi(data) if an else "data necunoscută",
+        "lic": re.sub(r" \(.*\)", "", rand_tabel["licenta"]),
+        "lic_url": rand_tabel["url_licenta"],
+        "pag": rand_tabel["url_pagina"],
+        "titlu": rand_tabel["titlu_fisier"],
+    }
+
+
+def decupata(imagine, rand_tabel):
+    """Imaginea decupată după tabel; raportul laturilor trebuie să fie 4:5."""
+    if rand_tabel["decupaj"]:
+        imagine = imagine.crop(tuple(int(x) for x in rand_tabel["decupaj"].split(",")))
+    if abs(imagine.width / imagine.height - 0.8) > 0.03:
+        raise SystemExit(f"{rand_tabel['actor']}: decupajul nu are raportul 4:5")
+    return imagine
+
+
+def fotografie_rezervata(rand_tabel, id_actor):
+    """Datele de care are nevoie creditul unei imagini care nu intră sub CC BY 4.0."""
+    data = rand_tabel["data_foto"]
+    text_data = "data necunoscută"
+    if data:
+        dupa_evenimente = " (după evenimente)" if int(data[:4]) > 1990 else ""
+        text_data = "imagine din " + zi(data) + dupa_evenimente
+    return {
+        "src": f"img-actori/{id_actor}.jpg",
+        "autor": rand_tabel["autor"],
+        "an": data[:4],
+        "data": text_data,
+        "pag": rand_tabel["url_pagina"],
+        "titlu": rand_tabel["titlu"],
+        "sursa": rand_tabel["sursa"],
+        "ident": rand_tabel["identificare"],
+        "drepturi": DREPTURI[rand_tabel["drepturi"]],
+    }
+
+
+def adauga_fotografiile_libere(id_dupa_nume):
+    """Adaugă fotografiile cu licență admisă ale persoanelor care au fișă."""
+    for rand_tabel in citeste_tabel("portrete.tsv", "\t"):
+        if este_libera(rand_tabel) and rand_tabel["actor"] in id_dupa_nume:
+            id_actor = id_dupa_nume[rand_tabel["actor"]]
+            salveaza_imaginea(deschide_imaginea(rand_tabel), id_actor)
+            FOTOGRAFII[id_actor] = fotografie_libera(rand_tabel, id_actor)
+
+
+def adauga_fotografiile_rezervate(id_dupa_nume):
+    """Adaugă imaginile cu alt regim; cele refuzate ori neconfirmate nu se publică.
+
+    O imagine aleasă aici o înlocuiește pe cea liberă. Refuzul sau îndoiala se rețin numai când
+    actorul nu are altă imagine.
+    """
+    for rand_tabel in citeste_tabel("portrete-rezervate.tsv", "\t"):
+        if rand_tabel["actor"] not in id_dupa_nume:
+            raise SystemExit(f"portrete-rezervate.tsv: actor necunoscut, {rand_tabel['actor']}")
+        id_actor = id_dupa_nume[rand_tabel["actor"]]
+        if rand_tabel["drepturi"] == "neconfirmate":
+            if id_actor not in FOTOGRAFII:
+                NECONFIRMATE.add(id_actor)
+        elif rand_tabel["drepturi"] == "refuzate":
+            if id_actor not in FOTOGRAFII:
+                FARA_ACORD.add(id_actor)
+        else:
+            salveaza_imaginea(decupata(deschide_imaginea(rand_tabel), rand_tabel), id_actor)
+            FOTOGRAFII[id_actor] = fotografie_rezervata(rand_tabel, id_actor)
+
+
+def scrie_gitattributes():
+    """Scoate din arhivele versiunilor imaginile cu drepturi rezervate.
+
+    Arhiva unei versiuni (Zenodo) nu mai poate fi modificată, deci nu cuprinde imaginile care se pot
+    retrage la cerere.
+    """
+    text = (
+        "# Imagini cu drepturi rezervate: rămân pe site, dar nu intră în arhivele versiunilor. "
+        "Scris de scripturi/genereaza_actori.py\n"
+    )
+    for id_actor in sorted(FOTOGRAFII):
+        if FOTOGRAFII[id_actor].get("drepturi") == DREPTURI["rezervate"]:
+            text += f"img-actori/{id_actor}.jpg export-ignore\n"
+    (RADACINA / ".gitattributes").write_text(text, encoding="utf8")
+
+
+def pregateste_fotografiile():
+    """Scrie imaginile publicabile și le șterge pe cele care nu se mai publică."""
+    DIRECTOR_FOTOGRAFII.mkdir(exist_ok=True)
+    id_dupa_nume = {actor["nume"]: actor["id"] for actor in ACTORI.values()}
+    adauga_fotografiile_libere(id_dupa_nume)
+    adauga_fotografiile_rezervate(id_dupa_nume)
+    for fisier in DIRECTOR_FOTOGRAFII.glob("*.jpg"):
+        if fisier.stem not in FOTOGRAFII:
+            fisier.unlink()
+    scrie_gitattributes()
+
+
+def credit(id_actor):
+    """Creditul fotografiei: autorul, data, sursa și licența ori regimul drepturilor."""
+    foto = FOTOGRAFII[id_actor]
+    autor, data = text_html(foto["autor"]), text_html(foto["data"])
+    pagina_sursei = (
+        f'<a href="{text_html(foto["pag"])}" target="_blank" rel="noopener">'
+        f"{text_html(foto['titlu'])}</a>"
+    )
+    if "drepturi" in foto:
+        return (
+            f"Imagine: {autor}; {data}. {pagina_sursei}, {text_html(foto['sursa'])}. "
+            f"Identificare: {text_html(foto['ident'])}. {foto['drepturi']} "
+            "Decupaj și redimensionare."
+        )
+    licenta = (
+        f'<a href="{text_html(foto["lic_url"])}" target="_blank" rel="noopener license">'
+        f"{text_html(foto['lic'])}</a>"
+    )
+    return (
+        f"Fotografie: {autor}; {data}. {pagina_sursei}, Wikimedia Commons, {licenta}. "
+        "Decupaj și redimensionare."
+    )
+
+
+def avatar(id_actor):
+    """Portretul mic din listă sau, în lipsa lui, inițialele."""
+    tabara = ACTORI[id_actor]["tabara_22dec"]
+    if id_actor in FOTOGRAFII:
+        return (
+            f'<span class="av t-{tabara}"><img src="{FOTOGRAFII[id_actor]["src"]}" alt="" '
+            'width="40" height="50" loading="lazy"/></span>'
+        )
+    return f'<span class="av t-{tabara}" aria-hidden="true">{initiale(id_actor)}</span>'
+
+
+# Relațiile, în fișe
+
+
 def rand(titlu, continut):
     return f"<div><dt>{titlu}</dt><dd>{continut}</dd></div>"
 
 
-def relatie(r, din):
-    q = citat(r)
-    tip = r["tip"]
-    c = e(cine(r))
-    ct = c.replace(", după ", ", care invocă ")
-    if tip == "functie":
-        titlu = f"<b>{e(nume(r['tinta_id']) if din == r['actor_id'] else nume(r['actor_id']))}</b>: {e(r['relatie'])}"
-        clasa = "fn"
-        sub = f"{e(perioada(r))}"
-    elif tip == "atribuire":
-        titlu = f"După {ct} ({r['an_afirmatie']}): {e(r['relatie'])}"
-        clasa = "at"
-        sub = ""
-    else:
-        if din == r["actor_id"]:
-            fata = f"față de <b>{e(nume(r['tinta_id']))}</b>"
-        elif r["actor_id"] in ACT:
-            fata = f"din partea lui <b>{e(nume(r['actor_id']))}</b>"
-        else:
-            fata = "din partea unor ofițeri din conducerea MApN"
-        titlu = f"{fata[0].upper()}{fata[1:]}, după {ct} ({r['an_afirmatie']}): {e(r['relatie'])}"
-        clasa = "cf"
-        sub = e(perioada(r))
-    et = f'<span class="et">{e(r["baza"])}</span>' + (
-        '<span class="et et-k">contraprobă</span>' if r["contraproba"] else ""
-    )
-    d = [
-        rand("Cine afirmă", c),
-        rand("Anul sursei", r["an_afirmatie"]),
-        rand("Baza", e(r["baza"])),
-        rand("Sursa", sursa(r["sursa"])),
-        rand("Citat", f"<q>{e(q)}</q>"),
-        rand("Contraprobă", e(r["contraproba"]) if r["contraproba"] else "Nu a fost găsită."),
+def autor_si_an(relatie):
+    """Autorul afirmației, în interiorul unui titlu care începe el însuși cu „după”."""
+    autor = text_html(cine(relatie)).replace(", după ", ", care invocă ")
+    return f"{autor} ({relatie['an_afirmatie']})"
+
+
+def partea_conflictului(relatie, id_fisa):
+    """Cealaltă parte a conflictului, văzută din fișa în care se scrie."""
+    if id_fisa == relatie["actor_id"]:
+        return f"Față de <b>{text_html(nume(relatie['tinta_id']))}</b>"
+    if relatie["actor_id"] in ACTORI:
+        return f"Din partea lui <b>{text_html(nume(relatie['actor_id']))}</b>"
+    return "Din partea unor ofițeri din conducerea MApN"
+
+
+def titlul_relatiei(relatie, id_fisa):
+    """Titlul relației, văzut din fișa actorului sau a instituției în care se scrie."""
+    continut = text_html(relatie["relatie"])
+    if relatie["tip"] == "functie":
+        din_fisa_actorului = id_fisa == relatie["actor_id"]
+        cealalta_parte = relatie["tinta_id"] if din_fisa_actorului else relatie["actor_id"]
+        return f"<b>{text_html(nume(cealalta_parte))}</b>: {continut}"
+    if relatie["tip"] == "atribuire":
+        return f"După {autor_si_an(relatie)}: {continut}"
+    return f"{partea_conflictului(relatie, id_fisa)}, după {autor_si_an(relatie)}: {continut}"
+
+
+def dependente(relatie):
+    """Afirmațiile de care relația nu este independentă; cele neafișate nu se numesc."""
+    identificatori = relatie["sursa_independenta_de"].replace(" ", "").split(";")
+    afisate = [RELATII_DUPA_ID[x] for x in identificatori if x in RELATII_DUPA_ID]
+    return list(dict.fromkeys(f"{cine(r)} ({r['an_afirmatie']})" for r in afisate))
+
+
+def detaliile_relatiei(relatie):
+    """Rândurile care apar la deschiderea relației: autorul, sursa, citatul, contraproba."""
+    nume_perioada = {"atribuire": "Perioada invocată", "functie": "Perioada"}
+    randuri = [
+        rand("Cine afirmă", text_html(cine(relatie))),
+        rand("Anul sursei", relatie["an_afirmatie"]),
+        rand("Baza", text_html(relatie["baza"])),
+        rand("Sursa", sursa(relatie["sursa"])),
+        rand("Citat", f"<q>{text_html(citat(relatie))}</q>"),
+        rand("Contraprobă", text_html(relatie["contraproba"] or "Nu a fost găsită.")),
+        rand(nume_perioada.get(relatie["tip"], "Data"), text_html(perioada(relatie))),
     ]
-    if tip == "atribuire":
-        d.append(rand("Perioada invocată", e(perioada(r))))
-    elif tip == "functie":
-        d.append(rand("Perioada", e(perioada(r))))
-    else:
-        d.append(rand("Data", e(perioada(r))))
-    dep = [RID[x] for x in r["sursa_independenta_de"].replace(" ", "").split(";") if x in RID]
-    if dep:
-        t = list(dict.fromkeys(f"{cine(x)} ({x['an_afirmatie']})" for x in dep))
-        d.append(rand("Nu este independentă de", e("; ".join(t))))
-    if nota_rel(r):
-        d.append(rand("Precizare", e(nota_rel(r))))
+    afirmatii = dependente(relatie)
+    if afirmatii:
+        randuri.append(rand("Nu este independentă de", text_html("; ".join(afirmatii))))
+    nota = nota_relatiei(relatie)
+    if nota:
+        randuri.append(rand("Precizare", text_html(nota)))
+    return "".join(randuri)
+
+
+def relatie_cu_titlu(relatie, titlu):
+    """O relație: titlul, perioada și baza ei, apoi detaliile, care se deschid la cerere."""
+    clasa = {"functie": "fn", "atribuire": "at"}.get(relatie["tip"], "cf")
+    data = ""
+    if relatie["tip"] != "atribuire":  # perioada invocată de o atribuire apare numai în detalii
+        data = f'<span class="rel-d">{text_html(perioada(relatie))}</span>'
+    etichete = f'<span class="et">{text_html(relatie["baza"])}</span>'
+    if relatie["contraproba"]:
+        etichete += '<span class="et et-k">contraprobă</span>'
     return (
-        f'<details class="rel {clasa}"><summary><span class="rel-t">{titlu}</span>'
-        + (f'<span class="rel-d">{sub}</span>' if sub else "")
-        + f'<span class="ets">{et}</span></summary><dl>{"".join(d)}</dl></details>'
+        f'<details class="rel {clasa}"><summary><span class="rel-t">{titlu}</span>{data}'
+        f'<span class="ets">{etichete}</span></summary>'
+        f"<dl>{detaliile_relatiei(relatie)}</dl></details>"
     )
 
 
-def cate(n, unu, multe):
+def relatii_in_fisa(relatii, id_fisa):
+    return "".join(relatie_cu_titlu(r, titlul_relatiei(r, id_fisa)) for r in relatii)
+
+
+def subordonare(relatie):
+    """Relația dintre două instituții, cu amândouă în titlu."""
+    subordonata = text_html(nume(relatie["actor_id"]))
+    superioara = text_html(nume(relatie["tinta_id"]))
+    titlu = f"<b>{subordonata}</b> → <b>{superioara}</b>: {text_html(relatie['relatie'])}"
+    return relatie_cu_titlu(relatie, titlu)
+
+
+# Fișa unui actor
+
+
+def motivul_lipsei(id_actor):
+    """De ce fișa nu are fotografie."""
+    if id_actor in FARA_ACORD:
+        return "Titularul drepturilor nu a permis reproducerea fotografiei găsite."
+    if id_actor in NECONFIRMATE:
+        return (
+            "Sursa fotografiei găsite nu arată cu certitudine cine este în imagine; fotografia va "
+            "fi adăugată numai după confirmare."
+        )
+    return "Nu a fost găsită nicio imagine publică însoțită de numele acestei persoane."
+
+
+def fotografia_fisei(id_actor):
+    """Fotografia și creditul ei sau, în lipsă, inițialele și motivul."""
+    actor = ACTORI[id_actor]
+    if id_actor not in FOTOGRAFII:
+        return (
+            f'<div class="foto fara"><span class="av av-m t-{actor["tabara_22dec"]}" '
+            f'aria-hidden="true">{initiale(id_actor)}</span>'
+            f"<span>{motivul_lipsei(id_actor)}</span></div>"
+        )
+    foto = FOTOGRAFII[id_actor]
+    fel = "Portret pictat" if "pictat" in foto["autor"] else "Fotografie"
+    an = ", " + foto["an"] if foto["an"] else ""
     return (
-        f"{n} {unu}"
-        if n == 1
-        else f"{n} {multe}"
-        if n == 0 or 0 < n % 100 < 20
-        else f"{n} de {multe}"
+        f'<figure class="foto"><img src="{foto["src"]}" width="240" height="300" loading="lazy" '
+        f'alt="{fel}: {text_html(actor["nume"])}{an}"/>'
+        f"<figcaption>{credit(id_actor)}</figcaption></figure>"
     )
 
 
-ale = lambda i: [r for r in REL if i in (r["actor_id"], r["tinta_id"])]
-
-
-def fisa(i):
-    a = ACT[i]
-    f = sorted(
-        (r for r in REL if r["actor_id"] == i and r["tip"] == "functie"),
-        key=lambda r: (moment(r["de_la"], False), r["id"]),
-    )
-    at = [r for r in REL if r["actor_id"] == i and r["tip"] == "atribuire"]
-    cf = [r for r in REL if i in (r["actor_id"], r["tinta_id"]) and r["tip"] == "conflict"]
-    foto = (
-        (
-            f'<figure class="foto"><img src="{FOTO[i]["src"]}" width="240" height="300" loading="lazy" alt="{"Portret pictat" if "pictat" in FOTO[i]["autor"] else "Fotografie"}: {e(a["nume"])}{", " + FOTO[i]["an"] if FOTO[i]["an"] else ""}"/>'
-            f"<figcaption>{credit(i)}</figcaption></figure>"
-        )
-        if i in FOTO
-        else f'<div class="foto fara"><span class="av av-m t-{a["tabara_22dec"]}" aria-hidden="true">{initiale(i)}</span><span>{"Titularul drepturilor nu a permis reproducerea fotografiei găsite." if i in FARA_ACORD else "Sursa fotografiei găsite nu arată cu certitudine cine este în imagine; fotografia va fi adăugată numai după confirmare." if i in NECONFIRMATE else "Nu a fost găsită nicio imagine publică însoțită de numele acestei persoane."}</span></div>'
-    )
-    web = "".join(
-        f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s["titlu"])}</a>, consultat la {zi(s["consultat"])}</li>'
-        if s["tip"] == "web"
-        else f"<li>{sursa(s['ref'])}</li>"
-        for s in a["surse"]
-    )
-    stud = a.get("studii_urss") or "neconsemnate în sursele consultate"
-    ident = (
-        rand("Ani", e(a["ani"]))
-        + rand("Funcția în decembrie 1989", e(a["functie_1989"]))
-        + rand(
-            "Poziția la 22 decembrie, ora 22",
-            f'<span class="pct t-{a["tabara_22dec"]}"></span>{e(TAB_N[a["tabara_22dec"]])}',
-        )
-        + rand("Studii în URSS", e(stud))
-        + rand("Situația judiciară", e(a["situatie_judiciara"]))
-    )
-    na = nota_actor(a)
-    if na:
-        ident += rand("Date incerte", e(na))
-    unica = (
-        '<p class="mic">Cariera de dinainte de 1989 are, în afara corpusului, cel mult o sursă; fișa cere completare.</p>'
-        if a["o_singura_sursa_biografica"]
-        else ""
-    )
-    h = [
-        f'<div class="fisa"><div class="fisa-id">{foto}<dl class="ident">{ident}</dl>'
-        f'<details class="bio"><summary>Biografie</summary><p>{e(a["bio"])}</p>{unica}<p class="mic">Surse:</p><ul class="mic">{web}</ul></details></div><div class="fisa-rel">'
+def identitatea(actor):
+    """Anii, funcția, poziția la 22 decembrie, studiile și situația judiciară."""
+    tabara = actor["tabara_22dec"]
+    studii = actor.get("studii_urss") or "neconsemnate în sursele consultate"
+    pozitia = f'<span class="pct t-{tabara}"></span>{text_html(NUME_TABERE[tabara])}'
+    randuri = [
+        rand("Ani", text_html(actor["ani"])),
+        rand("Funcția în decembrie 1989", text_html(actor["functie_1989"])),
+        rand("Poziția la 22 decembrie, ora 22", pozitia),
+        rand("Studii în URSS", text_html(studii)),
+        rand("Situația judiciară", text_html(actor["situatie_judiciara"])),
     ]
-    h.append(
-        f"<h4>Funcții <span>{len(f)}</span></h4>"
-        + (
-            "".join(relatie(r, i) for r in f)
-            or '<p class="mic">Nicio funcție codificată în structurile din schemă.</p>'
-        )
-    )
-    h.append(f"<h4>Afilieri atribuite <span>{len(at)}</span></h4>")
-    if at:
-        h.append(
-            '<p class="avert">Afirmații ale unor persoane sau instituții, nu fapte stabilite.</p>'
-        )
-        for t in TINTE:
-            x = [r for r in at if r["tinta_id"] == t]
-            if x:
-                h.append(
-                    f"<h5>{e(TINTE_N[t])}: {cate(len(x), 'afirmație', 'afirmații')}</h5>"
-                    + "".join(relatie(r, i) for r in x)
-                )
-    else:
-        h.append('<p class="mic">Nu este afișată nicio atribuire.</p>')
-    h.append(
-        f"<h4>Conflicte <span>{len(cf)}</span></h4>"
-        + ("".join(relatie(r, i) for r in cf) or '<p class="mic">Niciun conflict codificat.</p>')
-    )
-    return "".join(h) + "</div></div>"
+    nota = nota_actorului(actor)
+    if nota:
+        randuri.append(rand("Date incerte", text_html(nota)))
+    return "".join(randuri)
 
 
-def actor_html(i):
-    a = ACT[i]
+def sursa_biografiei(sursa_actor):
+    """O sursă a biografiei: pagină de internet, cu data consultării, sau loc din corpus."""
+    if sursa_actor["tip"] != "web":
+        return f"<li>{sursa(sursa_actor['ref'])}</li>"
     return (
-        f'<details class="actor" id="actor-{i}"><summary>{avatar(i)}<span class="ac-n"><strong>{e(a["nume"])}</strong> <span>{e(a["ani"])}</span></span>'
-        f'<span class="ac-f">{e(a["functie_1989"])}</span><span class="ac-r">{cate(len(ale(i)), "relație", "relații")}</span></summary>{fisa(i)}</details>'
+        f'<li><a href="{text_html(sursa_actor["url"])}" target="_blank" rel="noopener">'
+        f"{text_html(sursa_actor['titlu'])}</a>, consultat la {zi(sursa_actor['consultat'])}</li>"
     )
 
 
-# ---------- structura la cele patru momente ----------
-ABATERI = []
-
-
-def rol(a, inst, m, rs):
-    if (a, inst, m) in ROL_LA:
-        return ROL_LA[a, inst, m]
-    r = max(rs, key=lambda r: (moment(r["de_la"], False), r["id"]))
-    if r["id"] in ("r020", "r036"):
-        r = min(rs, key=lambda r: r["id"])
-    return ROL.get(r["id"], "membru" if r["relatie"].startswith("membru") else r["relatie"])
-
-
-S_INST = {}
-AFARA = [[], [], [], []]
-MEM = [defaultdict(lambda: defaultdict(list)) for _ in MOM]
-for m, t in enumerate(MOM):
-    for r in REL:
-        if r["tip"] == "functie" and r["actor_id"] in ACT and activ(r, t):
-            MEM[m][r["tinta_id"]][r["actor_id"]].append(r)
-PRINC = [{a: next((i for i in PRIORITATE if a in MEM[m][i]), None) for a in ACT} for m in range(4)]
-for i, x in INS.items():
-    if x["tip"] != "institutie":
-        continue
-    S_INST[i] = {"n": INST_S.get(i, x["nume"]), "m": []}
-    for m, k in enumerate(CHEI):
-        v = x["momente"][k]
-        viz = v["stare"] not in ("neînființată", "desființată")
-        mem = []
-        for a, rs in MEM[m][i].items():
-            mem.append(
-                {"a": a, "r": rol(a, i, m, rs), "p": PRINC[m][a] == i, "c": a in v["conducator"]}
-            )
-        if mem and not viz:
-            ABATERI.append(f"{i} {k}: are membri activi, dar starea este „{v['stare']}”")
-        for c in v["conducator"]:
-            if c not in MEM[m][i]:
-                ABATERI.append(f"{i} {k}: conducătorul {c} nu are relație activă")
-        ordine = list(ACT)
-        mem.sort(key=lambda z: (not z["c"], not z["p"], ordine.index(z["a"])))
-        sub = []
-        for s in v["subordonare"]:
-            cu = any(
-                r["tip"] == "functie"
-                and r["actor_id"] == i
-                and r["tinta_id"] == s
-                and activ(r, MOM[m])
-                for r in REL
-            )
-            sub.append({"la": s, "c": cu})
-        extra = {
-            r["tinta_id"]
-            for r in REL
-            if r["tip"] == "functie" and r["actor_id"] == i and activ(r, MOM[m])
-        } - set(v["subordonare"])
-        for s in extra:
-            ABATERI.append(f"{i} {k}: relație activă către {s}, absentă din actori.json")
-        S_INST[i]["m"].append(
-            {"v": viz, "st": v["stare"], "nota": NOTA_CARD.get((i, m), ""), "sub": sub, "mem": mem}
+def biografia(actor):
+    """Biografia și sursele ei, într-un element care se deschide la cerere."""
+    o_singura_sursa = ""
+    if actor["o_singura_sursa_biografica"]:
+        o_singura_sursa = (
+            '<p class="mic">Cariera de dinainte de 1989 are, în afara corpusului, cel mult o '
+            "sursă; fișa cere completare.</p>"
         )
-for m in range(4):
-    AFARA[m] = [
-        a for t, _, _ in TABERE for a in ACT if PRINC[m][a] is None and ACT[a]["tabara_22dec"] == t
-    ]
-
-
-def stare(a, m):
-    s = STARE.get(a, {})
-    k = [x for x in s if x <= m]
-    return s[max(k)] if k else ACT[a]["ani"]
-
-
-ATR = [
-    {"a": a, "t": t, "n": n}
-    for (a, t), n in Counter(
-        (r["actor_id"], r["tinta_id"]) for r in REL if r["tip"] == "atribuire"
-    ).items()
-]
-CON = []
-for m, t in enumerate(MOM):
-    prag = MOM[m - 1] if m else datetime(1989, 12, 16)
-    x = {}
-    for r in REL:
-        if (
-            r["tip"] == "conflict"
-            and moment(r["de_la"], False) <= t
-            and r["actor_id"] != "ofiteri-mapn"
-        ):
-            k = (r["actor_id"], r["tinta_id"])
-            x[k] = x.get(k, False) or moment(r["de_la"], True) > prag
-    CON.append([{"a": a, "b": b, "nou": n} for (a, b), n in x.items()])
-FAMILIE = {
-    "ceausescu-n": "N. Ceaușescu",
-    "ceausescu-e": "E. Ceaușescu",
-    "voican": "Voiculescu",
-    "radu-nicolae": "Radu Nicolae",
-}
-
-
-def variante(i):
-    n = ACT[i]["nume"]
-    p = n.split()
-    return list(
-        dict.fromkeys(
-            (
-                NUME_S.get(i)
-                or [n, ("Șt." if p[0].startswith("Șt") else p[0][0] + ".") + " " + " ".join(p[1:])]
-            )
-            + [FAMILIE.get(i, p[-1])]
-        )
+    surse = "".join(sursa_biografiei(x) for x in actor["surse"])
+    return (
+        '<details class="bio"><summary>Biografie</summary>'
+        f"<p>{text_html(actor['bio'])}</p>{o_singura_sursa}"
+        f'<p class="mic">Surse:</p><ul class="mic">{surse}</ul></details>'
     )
 
 
-DATE_JS = {
-    "mom": [f"{a}, {b}" for a, b in MOM_T],
-    "inst": S_INST,
-    "tinte": [[t, TINTE_N[t]] for t in TINTE],
-    "act": {
-        i: {
-            "n": variante(i),
-            "c": ACT[i]["tabara_22dec"],
-            "i": initiale(i),
-            "f": FOTO[i]["src"] if i in FOTO else "",
-            "s": [stare(i, m) for m in range(4)],
+def functiile_din_fisa(id_actor):
+    """Funcțiile actorului, în ordinea începutului lor."""
+    functii = [r for r in RELATII if r["actor_id"] == id_actor and r["tip"] == "functie"]
+    functii.sort(key=vechime)
+    continut = relatii_in_fisa(functii, id_actor)
+    if not continut:
+        continut = '<p class="mic">Nicio funcție codificată în structurile din schemă.</p>'
+    return f"<h4>Funcții <span>{len(functii)}</span></h4>{continut}"
+
+
+def atribuirile_din_fisa(id_actor):
+    """Afilierile atribuite, grupate după organizația căreia i se atribuie actorul."""
+    atribuiri = [r for r in RELATII if r["actor_id"] == id_actor and r["tip"] == "atribuire"]
+    text = f"<h4>Afilieri atribuite <span>{len(atribuiri)}</span></h4>"
+    if not atribuiri:
+        return text + '<p class="mic">Nu este afișată nicio atribuire.</p>'
+    text += '<p class="avert">Afirmații ale unor persoane sau instituții, nu fapte stabilite.</p>'
+    for tinta in TINTE:
+        despre_tinta = [r for r in atribuiri if r["tinta_id"] == tinta]
+        if despre_tinta:
+            numar = cate(len(despre_tinta), "afirmație", "afirmații")
+            text += f"<h5>{text_html(NUME_TINTE[tinta])}: {numar}</h5>"
+            text += relatii_in_fisa(despre_tinta, id_actor)
+    return text
+
+
+def ale_actorului(id_actor):
+    """Relațiile în care actorul este una dintre părți."""
+    return [r for r in RELATII if id_actor in (r["actor_id"], r["tinta_id"])]
+
+
+def conflictele_din_fisa(id_actor):
+    """Conflictele în care actorul este una dintre părți."""
+    conflicte = [r for r in ale_actorului(id_actor) if r["tip"] == "conflict"]
+    continut = relatii_in_fisa(conflicte, id_actor)
+    if not continut:
+        continut = '<p class="mic">Niciun conflict codificat.</p>'
+    return f"<h4>Conflicte <span>{len(conflicte)}</span></h4>{continut}"
+
+
+def fisa(id_actor):
+    """Fișa: în stânga, identitatea și biografia; în dreapta, relațiile."""
+    actor = ACTORI[id_actor]
+    return (
+        f'<div class="fisa"><div class="fisa-id">{fotografia_fisei(id_actor)}'
+        f'<dl class="ident">{identitatea(actor)}</dl>{biografia(actor)}</div>'
+        f'<div class="fisa-rel">{functiile_din_fisa(id_actor)}{atribuirile_din_fisa(id_actor)}'
+        f"{conflictele_din_fisa(id_actor)}</div></div>"
+    )
+
+
+def actor_in_lista(id_actor):
+    """Rândul actorului din listă; fișa apare la deschiderea lui."""
+    actor = ACTORI[id_actor]
+    numar = cate(len(ale_actorului(id_actor)), "relație", "relații")
+    return (
+        f'<details class="actor" id="actor-{id_actor}"><summary>{avatar(id_actor)}'
+        f'<span class="ac-n"><strong>{text_html(actor["nume"])}</strong> '
+        f"<span>{text_html(actor['ani'])}</span></span>"
+        f'<span class="ac-f">{text_html(actor["functie_1989"])}</span>'
+        f'<span class="ac-r">{numar}</span></summary>{fisa(id_actor)}</details>'
+    )
+
+
+# Schema la cele patru momente
+
+
+def membrii_activi():
+    """Pentru fiecare moment: instituția, actorii ei și funcțiile lor active atunci."""
+    membri = []
+    for clipa in MOMENTE:
+        la_moment = defaultdict(lambda: defaultdict(list))
+        for r in RELATII:
+            if r["tip"] == "functie" and r["actor_id"] in ACTORI and este_activa(r, clipa):
+                la_moment[r["tinta_id"]][r["actor_id"]].append(r)
+        membri.append(la_moment)
+    return membri
+
+
+def institutia_principala(id_actor, la_moment):
+    """Instituția în care actorul apare ca persoană, nu ca a doua funcție; None, dacă nu are."""
+    for id_institutie in PRIORITATE:
+        if id_actor in la_moment[id_institutie]:
+            return id_institutie
+    return None
+
+
+def institutiile_principale(membri):
+    """Pentru fiecare moment, instituția principală a fiecărui actor."""
+    principale = []
+    for la_moment in membri:
+        principale.append({i: institutia_principala(i, la_moment) for i in ACTORI})
+    return principale
+
+
+def rol(id_actor, id_institutie, m, functii):
+    """Rolul scris sub numele actorului, după cea mai recentă funcție din instituție."""
+    if (id_actor, id_institutie, m) in ROLURI_LA_MOMENT:
+        return ROLURI_LA_MOMENT[id_actor, id_institutie, m]
+    functie = max(functii, key=vechime)
+    if functie["id"] in ROL_DE_LA_PRIMA_RELATIE:
+        functie = min(functii, key=lambda r: r["id"])
+    if functie["id"] in ROLURI:
+        return ROLURI[functie["id"]]
+    return "membru" if functie["relatie"].startswith("membru") else functie["relatie"]
+
+
+def superiorii_activi(id_institutie, m):
+    """Instituțiile cărora, după relatii.csv, instituția le este subordonată la momentul dat."""
+    return {
+        r["tinta_id"]
+        for r in RELATII
+        if r["tip"] == "functie" and r["actor_id"] == id_institutie and este_activa(r, MOMENTE[m])
+    }
+
+
+def exista(stare):
+    return stare["stare"] not in ("neînființată", "desființată")
+
+
+def caseta(id_institutie, m, la_moment, principale):
+    """O instituție la un moment, cu cheile scurte pe care le citește codul paginii.
+
+    v: apare în schemă; st: starea; nota: precizarea; sub: instituțiile superioare (la) și dacă
+    subordonarea are un citat (c); mem: actorii (a), cu rolul (r), dacă instituția este locul lor
+    principal (p) și dacă o conduc (c).
+    """
+    stare = INSTITUTII[id_institutie]["momente"][CHEI_MOMENTE[m]]
+    actori = [
+        {
+            "a": id_actor,
+            "r": rol(id_actor, id_institutie, m, functii),
+            "p": principale[id_actor] == id_institutie,
+            "c": id_actor in stare["conducator"],
         }
-        for i in ACT
-    },
-    "afara": AFARA,
-    "scurt": SCURT,
-    "atr": ATR,
-    "con": CON,
-}
+        for id_actor, functii in la_moment[id_institutie].items()
+    ]
+    ordinea = list(ACTORI)
+    actori.sort(key=lambda x: (not x["c"], not x["p"], ordinea.index(x["a"])))
+    cu_citat = superiorii_activi(id_institutie, m)
+    return {
+        "v": exista(stare),
+        "st": stare["stare"],
+        "nota": NOTE_CASETE.get((id_institutie, m), ""),
+        "sub": [{"la": superior, "c": superior in cu_citat} for superior in stare["subordonare"]],
+        "mem": actori,
+    }
 
 
-# ---------- structuri (static) ----------
-def structura(i):
-    x = INS[i]
-    h = []
-    if x["tip"] == "institutie":
-        tr = []
-        for m, k in enumerate(CHEI):
-            v = x["momente"][k]
-            mm = S_INST[i]["m"][m]["mem"]
-            pers = "; ".join(f"{catre(z['a'])}, {e(z['r'])}" for z in mm) or "–"
-            sub = ", ".join(e(INS[s]["nume"]) for s in v["subordonare"]) or "–"
-            tr.append(
-                f'<tr><th scope="row">{MOM_T[m][0]}</th><td data-t="Starea">{e(v["stare"])}</td><td data-t="Subordonată față de">{sub}</td><td data-t="Persoane din tabel">{pers}</td><td data-t="Precizare">{e(v["nota"]) or "–"}</td></tr>'
-            )
-        h.append(
-            f'<table class="mini"><thead><tr><th>Moment</th><th>Starea</th><th>Subordonată față de</th><th>Persoane din tabel</th><th>Precizare</th></tr></thead><tbody>{"".join(tr)}</tbody></table>'
-        )
-        rs = [
-            r
-            for r in REL
-            if r["tip"] == "functie"
-            and r["actor_id"] in INS
-            and i in (r["actor_id"], r["tinta_id"])
-        ]
-        if rs:
-            h.append("<h5>Subordonări, cu sursa lor</h5>" + "".join(relatie_inst(r, i) for r in rs))
-        cf = [r for r in REL if r["tip"] == "conflict" and r["tinta_id"] == i]
-        if cf:
-            h.append("<h5>Conflicte</h5>" + "".join(relatie(r, i) for r in cf))
-    if i in TINTE:
-        n = Counter(r["actor_id"] for r in REL if r["tip"] == "atribuire" and r["tinta_id"] == i)
-        if x["tip"] == "institutie":
-            h.append("<h5>Colaborare atribuită</h5>")
-        elif x["nota"]:
-            h.append(f'<p class="mic">{e(x["nota"])}</p>')
-        h.append(
-            '<p class="avert">Afirmații ale unor persoane sau instituții, nu fapte stabilite. Sursa fiecăreia se află în fișa actorului.</p><ul class="lt">'
-            + "".join(
-                f"<li>{catre(a)}: {cate(k, 'afirmație', 'afirmații')}</li>"
-                for a, k in n.most_common()
-            )
-            + "</ul>"
-        )
-    return f'<details class="actor str" id="structura-{i}"><summary><span class="ac-n"><strong>{e(x["nume"])}</strong></span></summary><div class="fisa">{"".join(h)}</div></details>'
+def ale_schemei():
+    """Instituțiile propriu-zise, fără țintele atribuirilor."""
+    return [i for i in INSTITUTII if INSTITUTII[i]["tip"] == "institutie"]
 
 
-def relatie_inst(r, i):
-    t = relatie(r, r["actor_id"])
-    a, b = nume(r["actor_id"]), nume(r["tinta_id"])
-    return t.replace(
-        f"<b>{e(b)}</b>: {e(r['relatie'])}", f"<b>{e(a)}</b> → <b>{e(b)}</b>: {e(r['relatie'])}", 1
+def schema_institutiilor(membri, principale):
+    """Numele (n) și casetele celor patru momente (m), pentru fiecare instituție."""
+    schema = {}
+    for id_institutie in ale_schemei():
+        casete = [caseta(id_institutie, m, membri[m], principale[m]) for m in range(len(MOMENTE))]
+        numele = NUME_SCURTE.get(id_institutie, nume(id_institutie))
+        schema[id_institutie] = {"n": numele, "m": casete}
+    return schema
+
+
+def nepotriviri(membri):
+    """Deosebirile dintre relatii.csv și actori.json, pentru fiecare instituție și moment."""
+    gasite = []
+    for id_institutie in ale_schemei():
+        for m, cheie in enumerate(CHEI_MOMENTE):
+            stare = INSTITUTII[id_institutie]["momente"][cheie]
+            activi = membri[m][id_institutie]
+            loc = f"{id_institutie} {cheie}"
+            if activi and not exista(stare):
+                gasite.append(f"{loc}: are membri activi, dar starea este „{stare['stare']}”")
+            for conducator in stare["conducator"]:
+                if conducator not in activi:
+                    gasite.append(f"{loc}: conducătorul {conducator} nu are relație activă")
+            for superior in superiorii_activi(id_institutie, m) - set(stare["subordonare"]):
+                gasite.append(f"{loc}: relație activă către {superior}, absentă din actori.json")
+    return gasite
+
+
+def fara_functie(principale):
+    """Pentru fiecare moment, actorii fără nicio instituție, în ordinea taberelor."""
+    ordonati = []
+    for tabara in NUME_TABERE:
+        ordonati += [i for i in ACTORI if ACTORI[i]["tabara_22dec"] == tabara]
+    pe_momente = []
+    for la_moment in principale:
+        pe_momente.append([i for i in ordonati if la_moment[i] is None])
+    return pe_momente
+
+
+def stare_fara_functie(id_actor, m):
+    """Textul de sub numele unui actor fără funcție: ultima stare cunoscută sau anii de viață."""
+    stari = STARI.get(id_actor, {})
+    incepute = [inceput for inceput in stari if inceput <= m]
+    return stari[max(incepute)] if incepute else ACTORI[id_actor]["ani"]
+
+
+def atribuiri_pe_perechi():
+    """Numărul atribuirilor (n) dintre un actor (a) și o țintă (t)."""
+    perechi = Counter((r["actor_id"], r["tinta_id"]) for r in RELATII if r["tip"] == "atribuire")
+    return [{"a": id_actor, "t": tinta, "n": n} for (id_actor, tinta), n in perechi.items()]
+
+
+def conflicte_pe_momente():
+    """Conflictele începute până la fiecare moment (de la a către b).
+
+    Un conflict este nou dacă a început după momentul precedent.
+    """
+    pe_momente = []
+    for m, clipa in enumerate(MOMENTE):
+        momentul_precedent = MOMENTE[m - 1] if m else INCEPUTUL_PERIOADEI
+        perechi = {}
+        for r in RELATII:
+            if r["tip"] != "conflict" or r["actor_id"] == GRUPUL_DE_OFITERI:
+                continue
+            if moment(r["de_la"], False) <= clipa:
+                pereche = (r["actor_id"], r["tinta_id"])
+                este_nou = moment(r["de_la"], True) > momentul_precedent
+                perechi[pereche] = perechi.get(pereche, False) or este_nou
+        pe_momente.append([{"a": a, "b": b, "nou": nou} for (a, b), nou in perechi.items()])
+    return pe_momente
+
+
+def datele_schemei(schema, afara, atribuiri):
+    """Datele citite de codul paginii."""
+    actori = {}
+    for id_actor, actor in ACTORI.items():
+        actori[id_actor] = {
+            "n": variante_nume(id_actor),
+            "c": actor["tabara_22dec"],
+            "i": initiale(id_actor),
+            "f": FOTOGRAFII[id_actor]["src"] if id_actor in FOTOGRAFII else "",
+            "s": [stare_fara_functie(id_actor, m) for m in range(len(MOMENTE))],
+        }
+    return {
+        "mom": [f"{ziua}, {ora}" for ziua, ora in NUME_MOMENTE],
+        "inst": schema,
+        "tinte": [[tinta, NUME_TINTE[tinta]] for tinta in TINTE],
+        "act": actori,
+        "afara": afara,
+        "scurt": ROLURI_SCURTE,
+        "atr": atribuiri,
+        "con": conflicte_pe_momente(),
+    }
+
+
+# Fișa unei instituții sau a unei ținte a atribuirilor
+
+
+def rand_moment(id_institutie, m, caseta_moment):
+    """Instituția la un moment: starea, subordonarea, persoanele, precizarea."""
+    stare = INSTITUTII[id_institutie]["momente"][CHEI_MOMENTE[m]]
+    persoane = "; ".join(f"{catre(x['a'])}, {text_html(x['r'])}" for x in caseta_moment["mem"])
+    superiori = ", ".join(text_html(INSTITUTII[x]["nume"]) for x in stare["subordonare"])
+    return (
+        f'<tr><th scope="row">{NUME_MOMENTE[m][0]}</th>'
+        f'<td data-t="Starea">{text_html(stare["stare"])}</td>'
+        f'<td data-t="Subordonată față de">{superiori or "–"}</td>'
+        f'<td data-t="Persoane din tabel">{persoane or "–"}</td>'
+        f'<td data-t="Precizare">{text_html(stare["nota"]) or "–"}</td></tr>'
     )
 
 
-# ---------- tabele de sinteză ----------
-TIT = [
+def institutia_pe_momente(id_institutie, casete):
+    """Tabelul momentelor, subordonările cu sursa lor și conflictele care privesc instituția."""
+    randuri = "".join(rand_moment(id_institutie, m, x) for m, x in enumerate(casete))
+    text = (
+        '<table class="mini"><thead><tr><th>Moment</th><th>Starea</th>'
+        "<th>Subordonată față de</th><th>Persoane din tabel</th><th>Precizare</th></tr></thead>"
+        f"<tbody>{randuri}</tbody></table>"
+    )
+    subordonari = [
+        r
+        for r in RELATII
+        if r["tip"] == "functie"
+        and r["actor_id"] in INSTITUTII
+        and id_institutie in (r["actor_id"], r["tinta_id"])
+    ]
+    if subordonari:
+        text += "<h5>Subordonări, cu sursa lor</h5>"
+        text += "".join(subordonare(r) for r in subordonari)
+    conflicte = [r for r in RELATII if r["tip"] == "conflict" and r["tinta_id"] == id_institutie]
+    if conflicte:
+        text += "<h5>Conflicte</h5>" + relatii_in_fisa(conflicte, id_institutie)
+    return text
+
+
+def atribuirile_tintei(id_tinta):
+    """Actorii cărora li se atribuie afilierea, cu numărul afirmațiilor despre fiecare."""
+    tinta = INSTITUTII[id_tinta]
+    introducere = ""
+    if tinta["tip"] == "institutie":
+        introducere = "<h5>Colaborare atribuită</h5>"
+    elif tinta["nota"]:
+        introducere = f'<p class="mic">{text_html(tinta["nota"])}</p>'
+    pe_actor = Counter(
+        r["actor_id"] for r in RELATII if r["tip"] == "atribuire" and r["tinta_id"] == id_tinta
+    )
+    actori = "".join(
+        f"<li>{catre(id_actor)}: {cate(numar, 'afirmație', 'afirmații')}</li>"
+        for id_actor, numar in pe_actor.most_common()
+    )
+    return (
+        f'{introducere}<p class="avert">Afirmații ale unor persoane sau instituții, nu fapte '
+        "stabilite. Sursa fiecăreia se află în fișa actorului.</p>"
+        f'<ul class="lt">{actori}</ul>'
+    )
+
+
+def fisa_institutiei(id_institutie, schema):
+    """Fișa unei instituții ori a unei ținte; Securitatea este și una, și alta."""
+    continut = ""
+    if id_institutie in schema:
+        continut += institutia_pe_momente(id_institutie, schema[id_institutie]["m"])
+    if id_institutie in TINTE:
+        continut += atribuirile_tintei(id_institutie)
+    return (
+        f'<details class="actor str" id="structura-{id_institutie}"><summary><span class="ac-n">'
+        f"<strong>{text_html(nume(id_institutie))}</strong></span></summary>"
+        f'<div class="fisa">{continut}</div></details>'
+    )
+
+
+# Tabelele de sinteză
+
+TITULARI = [
     ("Apărare", "mapn"),
     ("Stat Major", "mstm"),
     ("Guvern", "guvern"),
@@ -844,62 +1176,61 @@ TIT = [
 ]
 
 
-def titular(i, m):
-    v = INS[i]["momente"][CHEI[m]]
-    if i == "guvern" and m == 0:
-        return "Dăscălescu"
-    if v["stare"] in ("neînființată", "demis", "neconstituit"):
-        return e(v["stare"].replace("neînființată", "neînființat"))
-    c = v["conducator"][:1] if i == "dss" else v["conducator"]
-    return ", ".join(catre(a, ACT[a]["nume"].split()[-1]) for a in c) or "neprecizat"
+def titularul(id_institutie, m):
+    """Conducătorul instituției la un moment sau, în lipsa lui, starea ei."""
+    stare = INSTITUTII[id_institutie]["momente"][CHEI_MOMENTE[m]]
+    if id_institutie == "guvern" and m == 0:
+        return "Dăscălescu"  # nu are fișă de actor
+    if stare["stare"] in ("neînființată", "demis", "neconstituit"):
+        return text_html(stare["stare"].replace("neînființată", "neînființat"))
+    conducatori = stare["conducator"]
+    if id_institutie == "dss":
+        conducatori = conducatori[:1]
+    linkuri = [catre(id_actor, nume(id_actor).split()[-1]) for id_actor in conducatori]
+    return ", ".join(linkuri) or "neprecizat"
 
 
-tab_tit = (
-    '<table class="titulari"><caption>Titularii la cele patru momente</caption><thead><tr><th scope="col"></th>'
-    + "".join(
-        f'<th scope="col" data-m="{m}">{x.split(",")[0].replace("decembrie", "dec.")}</th>'
-        for m, (x, _) in enumerate(MOM_T)
+def tabelul_titularilor():
+    """Titularii principalelor instituții la cele patru momente."""
+    coloane = ""
+    for m, (ziua, _) in enumerate(NUME_MOMENTE):
+        titlu = ziua.split(",")[0].replace("decembrie", "dec.")
+        coloane += f'<th scope="col" data-m="{m}">{titlu}</th>'
+    randuri = ""
+    for eticheta, id_institutie in TITULARI:
+        randuri += f'<tr><th scope="row">{eticheta}</th>'
+        for m in range(len(MOMENTE)):
+            randuri += f'<td data-m="{m}">{titularul(id_institutie, m)}</td>'
+        randuri += "</tr>"
+    return (
+        '<table class="titulari"><caption>Titularii la cele patru momente</caption><thead><tr>'
+        f'<th scope="col"></th>{coloane}</tr></thead><tbody>{randuri}</tbody></table>'
     )
-    + "</tr></thead><tbody>"
-    + "".join(
-        f'<tr><th scope="row">{n}</th>'
-        + "".join(f'<td data-m="{m}">{titular(i, m)}</td>' for m in range(4))
-        + "</tr>"
-        for n, i in TIT
-    )
-    + "</tbody></table>"
-)
-C = Counter((r["tip"], r["baza"]) for r in REL)
-CT = Counter(r["tip"] for r in REL)
-CB = Counter(r["baza"] for r in REL)
-tab_met = (
-    '<div class="table-card"><table class="data-grid proc-table met"><thead><tr><th scope="col">Baza afirmației</th>'
-    + "".join(f'<th scope="col">{n}</th>' for _, n in TIPURI)
-    + '<th scope="col">Total</th></tr></thead><tbody>'
-    + "".join(
-        f'<tr><th scope="row">{b[0].upper() + b[1:]}</th>'
-        + "".join(f"<td>{C[t, b]}</td>" for t, _ in TIPURI)
-        + f"<td>{CB[b]}</td></tr>"
-        for b in BAZE
-    )
-    + '<tr class="tot"><th scope="row">Total</th>'
-    + "".join(f"<td>{CT[t]}</td>" for t, _ in TIPURI)
-    + f"<td>{len(REL)}</td></tr></tbody></table></div>"
-)
-at_doc = [
-    r
-    for r in REL
-    if r["tip"] == "atribuire" and r["baza"] == "document din epocă" and r["anterior_22dec"] == "da"
-]
-at_k = sum(1 for r in REL if r["tip"] == "atribuire" and r["contraproba"])
-at_dep = sum(1 for r in REL if r["tip"] == "atribuire" and r["sursa_independenta_de"])
-assert len(at_doc) == 1 and at_doc[0]["actor_id"] == "stanculescu", at_doc
-assert set(CB) <= set(BAZE)
-tarziu = [r for r in REL if r["tip"] == "conflict" and moment(r["de_la"], False) > MOM[3]]
-assert len(tarziu) == 1
 
-# ---------- stil și cod pentru pagină ----------
-css = r"""/* Pagina actorilor: schema, panoul și lista (numai pe această pagină) */
+
+def tabelul_bazelor():
+    """Numărul relațiilor, după baza afirmației și după tip."""
+    pe_tip_si_baza = Counter((r["tip"], r["baza"]) for r in RELATII)
+    coloane = "".join(f'<th scope="col">{eticheta}</th>' for _, eticheta in TIPURI)
+    randuri = ""
+    for baza in BAZE:
+        numere = "".join(f"<td>{pe_tip_si_baza[tip, baza]}</td>" for tip, _ in TIPURI)
+        randuri += (
+            f'<tr><th scope="row">{baza[0].upper() + baza[1:]}</th>{numere}'
+            f"<td>{RELATII_PE_BAZA[baza]}</td></tr>"
+        )
+    totaluri = "".join(f"<td>{RELATII_PE_TIP[tip]}</td>" for tip, _ in TIPURI)
+    return (
+        '<div class="table-card"><table class="data-grid proc-table met"><thead><tr>'
+        f'<th scope="col">Baza afirmației</th>{coloane}<th scope="col">Total</th></tr></thead>'
+        f'<tbody>{randuri}<tr class="tot"><th scope="row">Total</th>{totaluri}'
+        f"<td>{len(RELATII)}</td></tr></tbody></table></div>"
+    )
+
+
+# Stilul și codul paginii
+
+STIL = r"""/* Pagina actorilor: schema, panoul și lista (numai pe această pagină) */
 #main { --cf: #8B1E24; --at: #1B5E6E; --t-regim: #8B1E24; --t-mapn: #245B43; --t-dss_mi: #1D3557; --t-cfsn: #9A6318; --t-legatura: #666C7A; }
 .t-regim { --t: var(--t-regim); } .t-mapn { --t: var(--t-mapn); } .t-dss_mi { --t: var(--t-dss_mi); } .t-cfsn { --t: var(--t-cfsn); } .t-legatura { --t: var(--t-legatura); }
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
@@ -1047,7 +1378,7 @@ html:not(.js) .comenzi, html:not(.js) .legenda, html:not(.js) .graf { display: n
 @media (prefers-reduced-motion: reduce) { #graf .mv, .mu { transition: none; } #graf .muchii > g { animation: none; } html { scroll-behavior: auto; } }
 @media print { .comenzi, .panou, .note-graf { display: none; } .scena { display: block; } }
 """
-js = r"""/* Schema actorilor: SVG calculat din datele paginii, fără biblioteci externe */
+COD = r"""/* Schema actorilor: SVG calculat din datele paginii, fără biblioteci externe */
 document.documentElement.classList.add('js');
 (() => {
   const D = JSON.parse(document.getElementById('date-actori').textContent);
@@ -1331,91 +1662,41 @@ document.documentElement.classList.add('js');
 })();
 """
 
-# ---------- pagina ----------
-model = (RAD / "bucuresti.html").read_text(encoding="utf8")
-nav = re.search(r'<nav class="topbar".*?</nav>', model, re.S)[0]
-nav = nav.replace(' class="active" aria-current="page"', "")
-nav = nav.replace(
-    '<a href="actori.html">', '<a href="actori.html" class="active" aria-current="page">'
-)
-assert "actori.html" in nav
-footer = re.search(r"<footer>.*?</footer>", model, re.S)[0]
-fonturi = re.search(
-    r'<link rel="preconnect".*?<link rel="stylesheet" href="assets/site.css"/>', model, re.S
-)[0]
-versiune = re.search(r"Working Paper v[\d.]+", model)[0]
-
-lista = "".join(
-    f'<section class="tabara" aria-labelledby="tab-{k}"><h3 id="tab-{k}"><span class="pct t-{k}"></span>{e(n)} <small>{e(d)}</small></h3>'
-    + "".join(actor_html(i) for i in ACT if ACT[i]["tabara_22dec"] == k)
-    + "</section>"
-    for k, n, d in TABERE
-)
-struct = "".join(structura(i) for i in INS if INS[i]["tip"] == "institutie")
-tinte = "".join(structura(i) for i in INS if INS[i]["tip"] == "tinta_atribuire")
+# Pagina
 
 
-def insiruire(L):
-    return ", ".join(L[:-1]) + " și " + L[-1] if len(L) > 1 else "".join(L)
-
-
-_r = [ACT[i]["nume"] for i in ACT if i in FARA_ACORD]
-_n = [
-    ACT[i]["nume"] for i in ACT if i not in FOTO and i not in FARA_ACORD and i not in NECONFIRMATE
-]
-_c = [ACT[i]["nume"] for i in ACT if i in NECONFIRMATE]
-fara_foto = (
-    (
-        f"Pentru {e(insiruire(_r))} se afișează inițialele, deoarece titularii drepturilor nu au permis reproducerea fotografiilor găsite. "
-        if _r
-        else ""
+def partile_comune():
+    """Fonturile, meniul, subsolul și versiunea lucrării, preluate din bucuresti.html."""
+    model = (RADACINA / "bucuresti.html").read_text(encoding="utf8")
+    meniu = re.search(r'<nav class="topbar".*?</nav>', model, re.S)[0]
+    meniu = meniu.replace(' class="active" aria-current="page"', "")
+    meniu = meniu.replace(
+        '<a href="actori.html">', '<a href="actori.html" class="active" aria-current="page">'
     )
-    + (
-        f"Pentru {e(insiruire(_c))} se afișează inițialele, deoarece sursa fotografiei găsite nu arată cu certitudine cine este în imagine. "
-        if _c
-        else ""
-    )
-    + (
-        f"Pentru {e(insiruire(_n))} nu a fost găsită nicio imagine publică însoțită de nume."
-        if _n
-        else ""
-    )
-)
-credite = "".join(
-    f"<li><strong>{e(ACT[i]['nume'])}.</strong> {credit(i)}</li>" for i in ACT if i in FOTO
-)
-legenda = "".join(f'<li><span class="pct t-{k}"></span>{e(n)}</li>' for k, n, _ in TABERE)
-descriere = f"Funcțiile, subordonările, afilierile atribuite și conflictele a {len(ACT)} de actori ai Revoluției din decembrie 1989, la patru momente, cu sursa și baza fiecărei relații și, unde a fost găsită, cu contraproba."
+    assert "actori.html" in meniu
+    subsol = re.search(r"<footer>.*?</footer>", model, re.S)[0]
+    fonturi = re.search(
+        r'<link rel="preconnect".*?<link rel="stylesheet" href="assets/site.css"/>', model, re.S
+    )[0]
+    versiune = re.search(r"Working Paper v[\d.]+", model)[0]
+    return fonturi, meniu, subsol, versiune
 
-html = f'''<!DOCTYPE html>
-<html lang="ro">
-<head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Actorii și relațiile dintre ei · {versiune}</title>
-<meta name="description" content="{e(descriere)}"/>
-{'<meta name="robots" content="noindex"/>' if CIORNA else ""}
-<meta name="author" content="Decembrie 1989 · Open Data"/>
-{fonturi}
-<style>
-{css}</style>
-</head>
-<body>
-<div id="progress-bar"></div>
 
-{nav}
-
-<main id="main">
-<header class="page-hero ox">
+def antetul():
+    """Titlul paginii, prezentarea schemei și avertismentul despre atribuiri."""
+    ciorna = " · ciornă nepublicată" if CIORNA else ""
+    cu_atribuire = {r["actor_id"] for r in RELATII if r["tip"] == "atribuire"}
+    atribuiri = cate(RELATII_PE_TIP["atribuire"], "", "atribuiri")
+    return f"""<header class="page-hero ox">
   <div class="page-hero-inner">
-    <div class="breadcrumb"><a href="index.html">Atlas Decembrie 1989</a><span>/</span><span>Actorii{" · ciornă nepublicată" if CIORNA else ""}</span></div>
+    <div class="breadcrumb"><a href="index.html">Atlas Decembrie 1989</a><span>/</span><span>Actorii{ciorna}</span></div>
     <h1 class="serif">Actorii și relațiile dintre ei</h1>
     <p class="page-lead">
-      Schema prezintă conducerea și subordonarea instituțiilor statului la patru momente din decembrie 1989. Separat, sunt afișate, la cerere, afilierile pe care martori, procurori sau autori de opinii le-au atribuit unora dintre cei {len(ACT)} de actori ({len({r["actor_id"] for r in REL if r["tip"] == "atribuire"})} au cel puțin o atribuire) și conflictele consemnate între actori. Cele trei categorii de relații au valori probatorii diferite și sunt prezentate distinct.
+      Schema prezintă conducerea și subordonarea instituțiilor statului la patru momente din decembrie 1989. Separat, sunt afișate, la cerere, afilierile pe care martori, procurori sau autori de opinii le-au atribuit unora dintre cei {len(ACTORI)} de actori ({len(cu_atribuire)} au cel puțin o atribuire) și conflictele consemnate între actori. Cele trei categorii de relații au valori probatorii diferite și sunt prezentate distinct.
     </p>
     <div class="hip-tldr" style="max-width:none;">
       <span class="hip-tldr-head">Valoarea probatorie a atribuirilor</span>
-      <p>O afiliere atribuită nu este un fapt stabilit. Pentru fiecare sunt indicate autorul afirmației, anul, temeiul și, dacă există, contraproba. Din cele {cate(CT["atribuire"], "", "atribuiri")} afișate, una singură invocă un document identificat, anterior datei de 22 decembrie 1989: angajamentul de colaborare cu Securitatea din 1953, despre care rechizitoriul din 2019 arată că a fost semnat de Victor Atanasie Stănculescu și că este atașat dosarului, fără să îl reproducă. Persoanele inculpate beneficiază de prezumția de nevinovăție.</p>
+      <p>O afiliere atribuită nu este un fapt stabilit. Pentru fiecare sunt indicate autorul afirmației, anul, temeiul și, dacă există, contraproba. Din cele {atribuiri} afișate, una singură invocă un document identificat, anterior datei de 22 decembrie 1989: angajamentul de colaborare cu Securitatea din 1953, despre care rechizitoriul din 2019 arată că a fost semnat de Victor Atanasie Stănculescu și că este atașat dosarului, fără să îl reproducă. Persoanele inculpate beneficiază de prezumția de nevinovăție.</p>
     </div>
     <div class="jump-pills">
       <a class="jump-pill" href="#schema">Schema</a>
@@ -1424,9 +1705,28 @@ html = f'''<!DOCTYPE html>
       <a class="jump-pill" href="#metoda">Metoda și limitele</a>
     </div>
   </div>
-</header>
+</header>"""
 
-<section id="schema" class="band">
+
+def alegerea_momentului():
+    """Butoanele celor patru momente; primul este ales la deschiderea paginii."""
+    butoane = ""
+    for m, (ziua, ora) in enumerate(NUME_MOMENTE):
+        ales = " checked" if m == 0 else ""
+        butoane += (
+            f'<label><input type="radio" name="moment" value="{m}"{ales}/>'
+            f"<span><b>{ziua}</b> {ora}</span></label>"
+        )
+    return butoane
+
+
+def sectiunea_schemei():
+    """Comenzile, legenda, locul schemei și panoul în care se deschid fișele."""
+    legenda = "".join(
+        f'<li><span class="pct t-{tabara}"></span>{text_html(eticheta)}</li>'
+        for tabara, eticheta in NUME_TABERE.items()
+    )
+    return f"""<section id="schema" class="band">
   <div class="band-header">
     <div><div class="kicker">Funcții · atribuiri · conflicte</div><h2 class="serif">Schema la patru momente</h2></div>
     <a class="band-link" href="#lista">Aceleași date, ca listă &#8595;</a>
@@ -1434,7 +1734,7 @@ html = f'''<!DOCTYPE html>
   <noscript><p class="avert">Schema necesită JavaScript. Informațiile ei se află integral în <a href="#lista">lista actorilor</a> și în <a href="#structuri">lista instituțiilor</a>, accesibile fără JavaScript.</p></noscript>
   <div class="comenzi" id="comenzi">
     <fieldset class="momente"><legend>Momentul</legend>
-      {"".join(f'<label><input type="radio" name="moment" value="{m}"{" checked" if m == 0 else ""}/><span><b>{a}</b> {b}</span></label>' for m, (a, b) in enumerate(MOM_T))}
+      {alegerea_momentului()}
     </fieldset>
     <fieldset class="straturi"><legend>Straturile</legend>
       <label><input type="checkbox" name="strat" value="functii" checked/><svg width="30" height="10" aria-hidden="true"><path class="mu sub" d="M1 5H29"/></svg>Funcții și subordonări</label>
@@ -1454,34 +1754,126 @@ html = f'''<!DOCTYPE html>
       </div>
     </div>
     <aside class="panou" id="panou" aria-label="Fișa elementului ales">
-      <div id="panou-gol"><h3 class="serif">Fișa actorului sau a instituției</h3><p>Fișa se deschide prin selectarea unui element al schemei și cuprinde funcția din 1989, biografia, situația judiciară și toate relațiile afișate, fiecare cu sursa, citatul și, unde a fost găsită, contraproba.</p>{tab_tit}<p class="mic">La Securitate, Iulian Vlad este trecut ca titular prin deducție: nu este cunoscut un act prin care să fi fost înlocuit până la 31 decembrie; după un martor, Gheorghe Logofătu a preluat conducerea unităților după 22 decembrie. După Comisia senatorială, din 24 decembrie Ștefan Gușă nu și-a mai exercitat de fapt funcția. Data numirii lui Nicolae Militaru diferă de la o sursă la alta.</p></div>
+      <div id="panou-gol"><h3 class="serif">Fișa actorului sau a instituției</h3><p>Fișa se deschide prin selectarea unui element al schemei și cuprinde funcția din 1989, biografia, situația judiciară și toate relațiile afișate, fiecare cu sursa, citatul și, unde a fost găsită, contraproba.</p>{tabelul_titularilor()}<p class="mic">La Securitate, Iulian Vlad este trecut ca titular prin deducție: nu este cunoscut un act prin care să fi fost înlocuit până la 31 decembrie; după un martor, Gheorghe Logofătu a preluat conducerea unităților după 22 decembrie. După Comisia senatorială, din 24 decembrie Ștefan Gușă nu și-a mai exercitat de fapt funcția. Data numirii lui Nicolae Militaru diferă de la o sursă la alta.</p></div>
       <div id="panou-fisa" hidden></div>
     </aside>
   </div>
-</section>
+</section>"""
 
-<section id="lista" class="band alt">
-  <div class="band-header"><div><div class="kicker">{len(ACT)} de actori</div><h2 class="serif">Lista actorilor</h2></div></div>
+
+def sectiunea_listei():
+    """Lista actorilor, grupată după poziția de la 22 decembrie, ora 22."""
+    lista = ""
+    for tabara, eticheta, explicatie in TABERE:
+        actori = [i for i in ACTORI if ACTORI[i]["tabara_22dec"] == tabara]
+        lista += (
+            f'<section class="tabara" aria-labelledby="tab-{tabara}"><h3 id="tab-{tabara}">'
+            f'<span class="pct t-{tabara}"></span>{text_html(eticheta)} '
+            f"<small>{text_html(explicatie)}</small></h3>"
+        )
+        lista += "".join(actor_in_lista(i) for i in actori) + "</section>"
+    return f"""<section id="lista" class="band alt">
+  <div class="band-header"><div><div class="kicker">{len(ACTORI)} de actori</div><h2 class="serif">Lista actorilor</h2></div></div>
   <p class="intro">Lista conține aceleași informații ca schema și poate fi parcursă din tastatură. Gruparea urmează poziția instituțională de la 22 decembrie 1989, ora 22, nu opiniile sau loialitatea persoanelor.</p>
   {lista}
-</section>
+</section>"""
 
-<section id="structuri" class="band">
+
+def sectiunea_institutiilor(schema):
+    """Fișele instituțiilor și ale țintelor atribuirilor."""
+    institutii = "".join(fisa_institutiei(i, schema) for i in ale_schemei())
+    tinte = "".join(
+        fisa_institutiei(i, schema) for i in INSTITUTII if INSTITUTII[i]["tip"] == "tinta_atribuire"
+    )
+    return f"""<section id="structuri" class="band">
   <div class="band-header"><div><div class="kicker">Instituții și ținte ale atribuirilor</div><h2 class="serif">Instituțiile la cele patru momente</h2></div></div>
-  {struct}
+  {institutii}
   <h3 class="sub-h serif">Țintele atribuirilor</h3>
   {tinte}
-</section>
+</section>"""
 
-<section id="metoda" class="band alt">
+
+def explicatia_lipsei(actori, motiv):
+    """Fraza despre actorii care nu au fotografie dintr-un anumit motiv; vidă, dacă nu există."""
+    if not actori:
+        return ""
+    numele_lor = insiruire([ACTORI[i]["nume"] for i in actori])
+    return f"Pentru {text_html(numele_lor)} {motiv}"
+
+
+def actorii_fara_fotografie():
+    """De ce unii actori sunt reprezentați prin inițiale."""
+    fara_imagine = [
+        i for i in ACTORI if i not in FOTOGRAFII and i not in FARA_ACORD and i not in NECONFIRMATE
+    ]
+    return (
+        explicatia_lipsei(
+            [i for i in ACTORI if i in FARA_ACORD],
+            "se afișează inițialele, deoarece titularii drepturilor nu au permis reproducerea "
+            "fotografiilor găsite. ",
+        )
+        + explicatia_lipsei(
+            [i for i in ACTORI if i in NECONFIRMATE],
+            "se afișează inițialele, deoarece sursa fotografiei găsite nu arată cu certitudine "
+            "cine este în imagine. ",
+        )
+        + explicatia_lipsei(
+            fara_imagine, "nu a fost găsită nicio imagine publică însoțită de nume."
+        )
+    )
+
+
+def creditele_fotografiilor():
+    """Regimul drepturilor, regula identificării și creditul fiecărei fotografii."""
+    total = cate(len(FOTOGRAFII), "fotografie", "fotografii")
+    regimuri = Counter(foto.get("drepturi") for foto in FOTOGRAFII.values())
+    fara_regim = regimuri[None]  # imaginile libere nu au câmpul „drepturi”
+    libere = cate(fara_regim, "imagine are", "imagini au")
+    celelalte = len(FOTOGRAFII) - fara_regim
+    cu_mentionarea_sursei = cate(regimuri[DREPTURI["sursa"]], "provine", "provin")
+    rezervate = regimuri[DREPTURI["rezervate"]]
+    probabila = ""
+    if any("probabilă" in foto.get("ident", "") for foto in FOTOGRAFII.values()):
+        probabila = "; unde identificarea este doar probabilă, creditul o spune"
+    credite = "".join(
+        f"<li><strong>{text_html(ACTORI[i]['nume'])}.</strong> {credit(i)}</li>"
+        for i in ACTORI
+        if i in FOTOGRAFII
+    )
+    return (
+        '<details class="actor cred"><summary><span class="ac-n">'
+        "<strong>Creditele fotografiilor</strong></span>"
+        f'<span class="ac-r">{total}</span></summary><div class="fisa"><p class="mic">'
+        "Toate imaginile au fost decupate și redimensionate; fețele nu au fost modificate. "
+        f"{libere} licență liberă sau se află în domeniul public. "
+        f"Celelalte {celelalte} nu intră sub licența CC BY 4.0: {cu_mentionarea_sursei} din surse "
+        f"care permit reproducerea cu menționarea lor, iar {rezervate} au drepturi rezervate și se "
+        "retrag la cererea titularului, la adresa decembrie1989.open@gmail.com. "
+        "Nimeni nu a fost identificat după chip, ci numai după textul care însoțește imaginea "
+        "(legendă, titlu, descrierea, numele ori metadatele fișierului, nume scris pe imagine) sau "
+        f"după prezentarea verbală{probabila}. {actorii_fara_fotografie()}</p>"
+        f'<ul class="mic">{credite}</ul></div></details>'
+    )
+
+
+def sectiunea_metodei():
+    """Sursele relațiilor, regulile de afișare, limitele schemei și creditele fotografiilor."""
+    relatii = cate(len(RELATII), "relație", "relații")
+    functii = cate(RELATII_PE_TIP["functie"], "", "funcții și subordonări")
+    atribuiri = cate(RELATII_PE_TIP["atribuire"], "", "atribuiri")
+    conflicte = cate(RELATII_PE_TIP["conflict"], "", "conflicte")
+    lista_atribuirilor = [r for r in RELATII if r["tip"] == "atribuire"]
+    cu_contraproba = sum(1 for r in lista_atribuirilor if r["contraproba"])
+    dependente_de_alta = sum(1 for r in lista_atribuirilor if r["sursa_independenta_de"])
+    return f"""<section id="metoda" class="band alt">
   <div class="band-header"><div><div class="kicker">Metodă și limite</div><h2 class="serif">Sursele relațiilor și limitele schemei</h2></div></div>
   <div class="met-g">
     <div>
       <p>Relațiile provin din corpusul studiului: rechizitoriile din 2019 și din 2022, Raportul Comisiei senatoriale și opiniile separate, Monitorul Oficial, decretele CFSN și stenogramele din 17 și 22 decembrie 1989. Presa și Wikipedia sunt folosite numai pentru biografii și pentru situația judiciară. Fiecare citat a fost căutat în text, la locul indicat.</p>
-      <p>Pagina afișează <strong>{cate(len(REL), "relație", "relații")}</strong>: {cate(CT["functie"], "", "funcții și subordonări")}, {cate(CT["atribuire"], "", "atribuiri")} și {cate(CT["conflict"], "", "conflicte")}. {at_k} dintre atribuiri au o contraprobă, iar {at_dep} repetă altă afirmație sau se sprijină pe ea. Nu sunt afișate atribuirile care privesc o persoană în viață, ori fără dată cunoscută a decesului, și care au o singură sursă, fără document.</p>
+      <p>Pagina afișează <strong>{relatii}</strong>: {functii}, {atribuiri} și {conflicte}. {cu_contraproba} dintre atribuiri au o contraprobă, iar {dependente_de_alta} repetă altă afirmație sau se sprijină pe ea. Nu sunt afișate atribuirile care privesc o persoană în viață, ori fără dată cunoscută a decesului, și care au o singură sursă, fără document.</p>
       <p>Au fost incluse persoane publice numite în corpus, cu funcție de decizie între 17 și 30 decembrie 1989 sau indicate de cel puțin trei persoane ca participante la grupul format înainte de 1989. Lista nu este exhaustivă: prim-ministrul Constantin Dăscălescu și generalul în rezervă numit la 22 decembrie comandant militar al Televiziunii nu au fișă. Al doilea este desemnat prin funcție, deoarece nu conducea o instituție centrală. Martorii apar cu inițiale și calitate, ca în rechizitoriu; în citate, numele persoanelor fără fișă sunt înlocuite cu o descriere între paranteze drepte, iar omisiunile sunt marcate cu […].</p>
     </div>
-    <div>{tab_met}</div>
+    <div>{tabelul_bazelor()}</div>
   </div>
   <h3 class="sub-h serif">Limitele schemei</h3>
   <ul class="limite">
@@ -1491,54 +1883,158 @@ html = f'''<!DOCTYPE html>
     <li>Cele patru momente nu redau schimbările dintre ele, iar unele date diferă de la o sursă la alta; diferențele sunt consemnate în fișe.</li>
     <li>Subordonarea formală nu arată cine a hotărât de fapt și nici dacă un ordin a fost executat.</li>
   </ul>
-  <details class="actor cred"><summary><span class="ac-n"><strong>Creditele fotografiilor</strong></span><span class="ac-r">{cate(len(FOTO), "fotografie", "fotografii")}</span></summary><div class="fisa"><p class="mic">Toate imaginile au fost decupate și redimensionate; fețele nu au fost modificate. {cate(sum("drepturi" not in p for p in FOTO.values()), "imagine are", "imagini au")} licență liberă sau se află în domeniul public. Celelalte {sum("drepturi" in p for p in FOTO.values())} nu intră sub licența CC BY 4.0: {cate(sum(p.get("drepturi") == DREPTURI["sursa"] for p in FOTO.values()), "provine", "provin")} din surse care permit reproducerea cu menționarea lor, iar {sum(p.get("drepturi") == DREPTURI["rezervate"] for p in FOTO.values())} au drepturi rezervate și se retrag la cererea titularului, la adresa decembrie1989.open@gmail.com. Nimeni nu a fost identificat după chip, ci numai după textul care însoțește imaginea (legendă, titlu, descrierea, numele ori metadatele fișierului, nume scris pe imagine) sau după prezentarea verbală{"; unde identificarea este doar probabilă, creditul o spune" if any("probabilă" in p.get("ident", "") for p in FOTO.values()) else ""}. {fara_foto}</p><ul class="mic">{credite}</ul></div></details>
-</section>
+  {creditele_fotografiilor()}
+</section>"""
+
+
+def pagina(schema, afara, atribuiri):
+    """Pagina întreagă."""
+    fonturi, meniu, subsol, versiune = partile_comune()
+    descriere = (
+        f"Funcțiile, subordonările, afilierile atribuite și conflictele a {len(ACTORI)} de actori "
+        "ai Revoluției din decembrie 1989, la patru momente, cu sursa și baza fiecărei relații și, "
+        "unde a fost găsită, cu contraproba."
+    )
+    robots = '<meta name="robots" content="noindex"/>' if CIORNA else ""
+    date_schema = json.dumps(
+        datele_schemei(schema, afara, atribuiri), ensure_ascii=False, separators=(",", ":")
+    )
+    date_schema = date_schema.replace("</", "<\\/")  # „</” ar putea încheia elementul script
+    return f'''<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Actorii și relațiile dintre ei · {versiune}</title>
+<meta name="description" content="{text_html(descriere)}"/>
+{robots}
+<meta name="author" content="Decembrie 1989 · Open Data"/>
+{fonturi}
+<style>
+{STIL}</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+
+{meniu}
+
+<main id="main">
+{antetul()}
+
+{sectiunea_schemei()}
+
+{sectiunea_listei()}
+
+{sectiunea_institutiilor(schema)}
+
+{sectiunea_metodei()}
 </main>
 
 {navigare.pager("actori.html")}
 
-{footer}
+{subsol}
 
 <script src="assets/site.js"></script>
-<script type="application/json" id="date-actori">{json.dumps(DATE_JS, ensure_ascii=False, separators=(",", ":")).replace("</", "<" + chr(92) + "/")}</script>
+<script type="application/json" id="date-actori">{date_schema}</script>
 <script>
-{js}</script>
+{COD}</script>
 </body>
 </html>
 '''
 
-# ---------- verificarea regulii de afișare ----------
-ascunse = [r for r in TOATE if r["afisare"] != "da"]
-per = {(r["actor_id"], r["tinta_id"]) for r in REL if r["tip"] == "atribuire"}
-for r in ascunse:
-    assert (r["actor_id"], r["tinta_id"]) not in {(x["a"], x["t"]) for x in ATR} or (
-        r["actor_id"],
-        r["tinta_id"],
-    ) in per
-    fel = [x for x in REL if x["citat"] == r["citat"] or x["relatie"] == r["relatie"]]
-    for camp in ("citat", "relatie", "nota", "contraproba"):
-        t = r[camp]
-        if t and not any(x[camp] == t for x in REL):
-            assert e(t) not in html, ("relație neafișabilă în pagină", camp)
-    sect = html.split(f'id="actor-{r["actor_id"]}"')[1].split('<details class="actor"')[0]
-    assert e(r["citat"][:60]) not in sect
-assert not re.search(r"\br\d{3}\b", html), "identificator de relație în pagină"
-(RAD / "actori.html").write_text(html, encoding="utf8")
-print(
-    f"actori.html: {len(html.encode()) // 1024} KB; actori {len(ACT)}; relații afișate {len(REL)} {dict(CT)}; fotografii {len(FOTO)}"
-)
-print("Baze:", dict(CB))
-print("Citate cu nume înlocuite:", "; ".join(sorted({f"{a} ({b})" for a, b in SCHIMBATE})))
-if "--momente" in sys.argv:
-    for m in range(4):
-        print("\n" + CHEI[m])
-        print("  fără funcție:", ", ".join(AFARA[m]))
-        for i, x in S_INST.items():
-            if x["m"][m]["v"]:
-                print(
-                    f"  {i} [{x['m'][m]['st']}] sub {[(z['la'], z['c']) for z in x['m'][m]['sub']]}:",
-                    "; ".join(
-                        ("" if z["p"] else "~") + z["a"] + " = " + z["r"] for z in x["m"][m]["mem"]
-                    ),
-                )
-print("Nepotriviri între relatii.csv și actori.json:", "; ".join(ABATERI) or "niciuna")
+
+# Verificările
+
+
+def verifica_afirmatiile_fixe():
+    """Oprește programul dacă tabelele contrazic propozițiile scrise de mână în pagină.
+
+    Acestea spun că o singură atribuire invocă un document identificat, anterior datei de 22
+    decembrie 1989, și că un singur conflict este ulterior ultimului moment.
+    """
+    cu_document = [
+        r
+        for r in RELATII
+        if r["tip"] == "atribuire"
+        and r["baza"] == "document din epocă"
+        and r["anterior_22dec"] == "da"
+    ]
+    assert len(cu_document) == 1 and cu_document[0]["actor_id"] == ACTORUL_CU_DOCUMENT, cu_document
+    assert set(RELATII_PE_BAZA) <= set(BAZE)
+    tarzii = [
+        r for r in RELATII if r["tip"] == "conflict" and moment(r["de_la"], False) > MOMENTE[3]
+    ]
+    assert len(tarzii) == 1
+
+
+def verifica_relatiile_ascunse(html, atribuiri):
+    """Oprește programul dacă pagina cuprinde ceva dintr-o relație care nu se afișează."""
+    perechi_scrise = {(x["a"], x["t"]) for x in atribuiri}
+    perechi_afisate = {(r["actor_id"], r["tinta_id"]) for r in RELATII if r["tip"] == "atribuire"}
+    for ascunsa in TOATE_RELATIILE:
+        if ascunsa["afisare"] == "da":
+            continue
+        pereche = (ascunsa["actor_id"], ascunsa["tinta_id"])
+        assert pereche not in perechi_scrise or pereche in perechi_afisate
+        for camp in ("citat", "relatie", "nota", "contraproba"):
+            text = ascunsa[camp]
+            # același text poate aparține și unei relații care se afișează
+            if text and not any(r[camp] == text for r in RELATII):
+                assert text_html(text) not in html, ("relație neafișabilă în pagină", camp)
+        dupa_inceput = html.split(f'id="actor-{ascunsa["actor_id"]}"')[1]
+        fisa_actorului = dupa_inceput.split('<details class="actor"')[0]
+        assert text_html(ascunsa["citat"][:60]) not in fisa_actorului
+    assert not re.search(r"\br\d{3}\b", html), "identificator de relație în pagină"
+
+
+# Afișarea
+
+
+def afiseaza_momentele(schema, afara):
+    """Componența instituțiilor la fiecare moment; „~” marchează a doua funcție a unei persoane."""
+    for m, cheie in enumerate(CHEI_MOMENTE):
+        print("\n" + cheie)
+        print("  fără funcție:", ", ".join(afara[m]))
+        for id_institutie, institutie in schema.items():
+            la_moment = institutie["m"][m]
+            if la_moment["v"]:
+                superiori = [(x["la"], x["c"]) for x in la_moment["sub"]]
+                actori = [
+                    ("" if x["p"] else "~") + x["a"] + " = " + x["r"] for x in la_moment["mem"]
+                ]
+                print(f"  {id_institutie} [{la_moment['st']}] sub {superiori}:", "; ".join(actori))
+
+
+def main():
+    """Scrie fotografiile și pagina; pagina se scrie numai după ce trece verificările."""
+    pregateste_fotografiile()
+    membri = membrii_activi()
+    principale = institutiile_principale(membri)
+    schema = schema_institutiilor(membri, principale)
+    afara = fara_functie(principale)
+    atribuiri = atribuiri_pe_perechi()
+
+    verifica_afirmatiile_fixe()
+    html = pagina(schema, afara, atribuiri)
+    verifica_relatiile_ascunse(html, atribuiri)
+    (RADACINA / "actori.html").write_text(html, encoding="utf8")
+
+    print(
+        f"actori.html: {len(html.encode()) // 1024} KB; actori {len(ACTORI)}; "
+        f"relații afișate {len(RELATII)} {dict(RELATII_PE_TIP)}; fotografii {len(FOTOGRAFII)}"
+    )
+    print("Baze:", dict(RELATII_PE_BAZA))
+    inlocuite = {
+        f"{identificator} ({sursa_citatului})"
+        for identificator, sursa_citatului in CITATE_INLOCUITE
+    }
+    print("Citate cu nume înlocuite:", "; ".join(sorted(inlocuite)))
+    if "--momente" in sys.argv:
+        afiseaza_momentele(schema, afara)
+    print(
+        "Nepotriviri între relatii.csv și actori.json:", "; ".join(nepotriviri(membri)) or "niciuna"
+    )
+
+
+if __name__ == "__main__":
+    main()
