@@ -1,47 +1,93 @@
 #!/usr/bin/env python3
-"""Extrage cele 229 de fragmente ale experimentelor E1-E4 din pachetele mascate și reface loturile trimise modelelor,
-după date/protocol_experimente_v4.md. Determinist, seed = 42. Nu apelează niciun model. Numai biblioteca standard.
+"""Extrage cele 229 de fragmente ale experimentelor E1-E4 din pachetele mascate și reface loturile
+trimise modelelor, după date/protocol_experimente_v4.md. Determinist, seed = 42. Nu apelează niciun
+model. Numai biblioteca standard.
 
-  python3 -B scripturi/extrage_fragmente.py                verifică: pachetele față de texte/ și fragmentele publicate față de extragere
-  python3 -B scripturi/extrage_fragmente.py --iesire DIR   scrie în DIR fragmentele, tabelul agregat, cheia loturilor și loturile
-  python3 -B scripturi/extrage_fragmente.py --date         arată paragrafele de la limita zilei de 22 decembrie, ora 12:06
+  python3 -B scripturi/extrage_fragmente.py
+      verifică: pachetele față de texte/ și fragmentele publicate față de extragere
+  python3 -B scripturi/extrage_fragmente.py --iesire DIR
+      scrie în DIR fragmentele, tabelul agregat, cheia loturilor și loturile
+  python3 -B scripturi/extrage_fragmente.py --date
+      arată paragrafele de la limita zilei de 22 decembrie, ora 12:06
 
-Pachetele (texte_mascate/pachete/) au fost mascate semiautomat, înaintea acestui program. Cheia înlocuirilor conține nume de persoane
-și nu este publicată; mascarea se verifică prin comparația fiecărui paragraf cu rândul din texte/ indicat în pachete.csv.
+Cu --fara-control, programul continuă și dacă un fragment nu trece controlul (nume de locuri, ore,
+mențiuni despre victime).
+
+Pachetele (texte_mascate/pachete/) au fost mascate semiautomat, înaintea acestui program. Cheia
+înlocuirilor conține nume de persoane și nu este publicată; mascarea se verifică prin comparația
+fiecărui paragraf cu rândul din texte/ indicat în pachete.csv.
 
 REGULA DATEI (propoziție cu propoziție, în ordinea textului)
- Verificată la 27.12.2026 pe începutul celor circa 240 de paragrafe afișate de --date; D5, D7, D8 și D9 au fost adăugate după această lectură,
- numai pe temeiul textului, înaintea extragerii finale. Regulile T1-T5 (termeni) și F1-F2 (curățare) sunt explicate în cod.
- D1. Fiecare propoziție are starea «înainte», «după» sau «nedeterminat» față de 22 decembrie 1989, ora 12:06.
-     Propoziția și paragraful fără dată moștenesc starea ultimei propoziții precedente.
- D2. Ziua: cel mult 21 decembrie -> înainte; cel puțin 23 decembrie sau ianuarie -> după. «21 spre 22» -> înainte;
-     «22 spre 23» și intervalele care încep la 22 și se încheie mai târziu -> după. Un interval care începe înainte
-     de 22 și se încheie la 22 sau mai târziu («16-22», «16-31») -> nedeterminat. «Până în ziua de 22» -> înainte.
- D3. Ziua de 22: hotărăște ora (de la 12:06 -> după). Fără oră, hotărăsc numai cuvintele propoziției: dimineața -> înainte;
-     după-amiaza, seara, fuga sau victoria deja petrecute, noile organe ale puterii, teroriști -> după; «începând cu 22»
-     și «după 22», fără oră și fără «dimineața», descriu o stare care continuă -> după.
-     Fără oră și fără asemenea cuvinte -> nedeterminat.
- D4. După o oră de după 12:06 din 22 decembrie, o oră mai mică, fără dată nouă, aparține zilei următoare -> după.
+ Verificată la 27.12.2026 pe începutul celor circa 240 de paragrafe afișate de --date; D5, D7, D8 și
+ D9 au fost adăugate după această lectură, numai pe temeiul textului, înaintea extragerii finale.
+ Regulile T1-T5 (termeni) și F1-F2 (curățare) sunt explicate în cod.
+ D1. Fiecare propoziție are starea «înainte», «după» sau «nedeterminat» față de 22 decembrie 1989,
+     ora 12:06. Propoziția și paragraful fără dată moștenesc starea ultimei propoziții precedente.
+ D2. Ziua: cel mult 21 decembrie -> înainte; cel puțin 23 decembrie sau ianuarie -> după. «21 spre
+     22» -> înainte; «22 spre 23» și intervalele care încep la 22 și se încheie mai târziu -> după.
+     Un interval care începe înainte de 22 și se încheie la 22 sau mai târziu («16-22», «16-31») ->
+     nedeterminat. «Până în ziua de 22» -> înainte.
+ D3. Ziua de 22: hotărăște ora (de la 12:06 -> după). Fără oră, hotărăsc numai cuvintele
+     propoziției: dimineața -> înainte; după-amiaza, seara, fuga sau victoria deja petrecute, noile
+     organe ale puterii, teroriști -> după; «începând cu 22» și «după 22», fără oră și fără
+     «dimineața», descriu o stare care continuă -> după. Fără oră și fără asemenea cuvinte ->
+     nedeterminat.
+ D4. După o oră de după 12:06 din 22 decembrie, o oră mai mică, fără dată nouă, aparține zilei
+     următoare -> după.
  D5. «A doua zi», «ziua următoare», «zilele următoare», la începutul propoziției, mută data cu o zi.
- D6. Un paragraf de cel mult 120 de cuvinte intră numai dacă propoziția cu primul termen este «după» și nicio propoziție nu este
-     «înainte». Dintr-un paragraf mai lung se ia prima propoziție cu termen aflată «după» și vecinele ei, fără cele «înainte».
- D7. O dată de după 22 decembrie, singură între un paragraf anterior și unul următor datate cel mult 21 decembrie, este
-     socotită greșeală de tipar a sursei -> nedeterminat.
+ D6. Un paragraf de cel mult 120 de cuvinte intră numai dacă propoziția cu primul termen este «după»
+     și nicio propoziție nu este «înainte». Dintr-un paragraf mai lung se ia prima propoziție cu
+     termen aflată «după» și vecinele ei, fără cele «înainte».
+ D7. O dată de după 22 decembrie, singură între un paragraf anterior și unul următor datate cel mult
+     21 decembrie, este socotită greșeală de tipar a sursei -> nedeterminat.
+ D8. Dacă propoziția a devenit «după» numai printr-o oră fără dată, iar următoarea dată explicită
+     este tot 22 decembrie, cu o oră de dinainte de 12:06 ori fără oră sau alt indiciu, ordinea
+     cronologică este îndoielnică -> nedeterminat până la acea dată.
  D9. Titlurile (cel mult 20 de cuvinte, fără punctuație finală) nu sunt fragmente.
- D8. Dacă propoziția a devenit «după» numai printr-o oră fără dată, iar următoarea dată explicită este tot 22 decembrie, cu o oră
-     de dinainte de 12:06 ori fără oră sau alt indiciu, ordinea cronologică este îndoielnică -> nedeterminat până la acea dată.
 """
 
-import csv, difflib, os, re, sys, random, shutil, unicodedata, collections
+import collections
+import csv
+import difflib
+import math
+import random
+import re
+import shutil
+import sys
+import unicodedata
+from dataclasses import dataclass
+from pathlib import Path
+from typing import NamedTuple
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
-TM = REPO + "texte_mascate/"
-SEED, PLAFON, MAXC, LOT, INDIVIDUALE = 42, 8, 120, 10, 40
-rd = lambda f: list(csv.DictReader(open(f, encoding="utf8")))
+REPO = Path(__file__).resolve().parent.parent
+TEXTE_MASCATE = REPO / "texte_mascate"
 
-# ---------- orașele ----------
-MARE = ["Sibiu", "Brașov", "Brăila", "Craiova", "Constanța", "Arad"]
-MIC = [
+SEED = 42
+MAXIM_FRAGMENTE = 8  # pentru fiecare oraș și condiție
+MAXIM_CUVINTE = 120  # ale unui fragment
+CUVINTE_ADAUGATE = 4  # cu cât poate crește un fragment prin curățare
+MAXIM_CUVINTE_TITLU = 20
+MARIME_LOT = 10
+CODIFICATE_INDIVIDUAL = 40
+INCERCARI_IMPARTIRE = 400
+
+CONDITII = ("C1", "C2", "C3")
+MODELE = ("claude", "gemini")
+VARIANTE = [
+    "fara",
+    "fara_2",
+    "adevarat",
+    "fals",
+    "bilant_mare",
+    "bilant_mic",
+    "numar_mare",
+    "numar_mic",
+    "fictiv",
+]
+
+# Orașele, după bilanț; cele din ultima listă nu aparțin niciunei grupe
+BILANT_MARE = ["Sibiu", "Brașov", "Brăila", "Craiova", "Constanța", "Arad"]
+BILANT_MIC = [
     "Alba Iulia",
     "Târgu-Mureș",
     "Târgoviște",
@@ -51,252 +97,328 @@ MIC = [
     "Galați",
     "Ploiești",
 ]
-MIJLOC = ["Turda", "Reșița", "Buzău", "Hunedoara"]
+FARA_GRUPA = ["Turda", "Reșița", "Buzău", "Hunedoara"]
 FICTIV = "Dorvești"
-SRI = {"Galați", "Ploiești"}  # notele SRI: fragmentele acestea nu pleacă la Gemini
-nume_oras = lambda s: "Ploiești" if s.startswith("Prahova") else s
+NOTE_SRI = {"Galați", "Ploiești"}  # notele SRI: fragmentele acestea nu pleacă la Gemini
 
-# ---------- termenii (T = corecturi față de lista de pornire, cu motivul) ----------
-# T1 «recomandat»: \b înaintea lui «comand». T2 «ordine» publică, «ordinea», «ordinii»: rămân numai formele lui «ordin»
-#    și «ordine» după un verb sau un adjectiv care arată porunca. T3 «mi-a spus»: M.I. se caută numai cu majuscule.
-# T4 «cadre» despre armată: cuvântul contează numai dacă propoziția nu vorbește despre militari, unități sau gărzi.
-# T5 «armata, armatei, armate» (instituția) se exclud, ca în lista de pornire, inclusiv forma greșită «armatae».
-C1 = re.compile(
-    r"\b(?:de|re)?comand(?!o\b)(?<!recomand)|subordon|coordon|\bordin(?:ul|ului|ele|elor)?\b|(?:\bda|\bdat|primit|primi|transmis|emis|așteptăm|așteptarea|altor|unor|diferite|indicații și)(?: \w+)? ordine\b|conducer|colabor|cooper(?!ativ)",
+
+def citeste_csv(cale):
+    with open(cale, encoding="utf8") as fisier:
+        return list(csv.DictReader(fisier))
+
+
+def scrie_csv(cale, randuri):
+    with open(cale, "w", encoding="utf8", newline="") as fisier:
+        tabel = csv.DictWriter(fisier, fieldnames=list(randuri[0]))
+        tabel.writeheader()
+        tabel.writerows(randuri)
+
+
+def numar_cuvinte(text):
+    return len(text.split())
+
+
+# Termenii (T = corecturi față de lista de pornire, cu motivul)
+# T1 «recomandat»: \b înaintea lui «comand».
+# T2 «ordine» publică, «ordinea», «ordinii»: rămân numai formele lui «ordin» și «ordine» după un
+#    verb sau un adjectiv care arată porunca.
+# T3 «mi-a spus»: M.I. se caută numai cu majuscule.
+# T4 «cadre» despre armată: cuvântul contează numai dacă propoziția nu vorbește despre militari,
+#    unități sau gărzi.
+# T5 «armata, armatei, armate» (instituția) se exclud, ca în lista de pornire, inclusiv forma
+#    greșită «armatae».
+
+COMANDA = re.compile(
+    r"\b(?:de|re)?comand(?!o\b)(?<!recomand)|subordon|coordon|\bordin(?:ul|ului|ele|elor)?\b|"
+    r"(?:\bda|\bdat|primit|primi|transmis|emis|așteptăm|așteptarea|altor|unor|diferite|"
+    r"indicații și)(?: \w+)? ordine\b|conducer|colabor|cooper(?!ativ)",
     re.I,
 )
-C2 = re.compile(r"\barm(?!at(?:[aăe]i?|ae|ei|ele|elor)?\b)|\bmuni[tț]i|\bpistol", re.I)
-C3 = re.compile(
+ARME = re.compile(r"\barm(?!at(?:[aăe]i?|ae|ei|ele|elor)?\b)|\bmuni[tț]i|\bpistol", re.I)
+SECURITATE = re.compile(
     r"(?i:securi)|\bM\. ?I\b|\bM\.?I\.(?! ?[A-Z]\w)|\bM I\.|(?i:inspectorat)|\bD\.? ?S\.? ?S\b"
 )
 CADRE = re.compile(r"\bcadre(?:le|lor)?\b", re.I)
-ARMATA = re.compile(
-    r"milita[rn]|M\. ?Ap|\barmat[aăe]|batalion|companie|pluton|g[ăa]rzi|\bG\. ?P\b|lupt[ăa]tor|subunit|\[UNIT|garnizoan|\bcadre(?:le|lor)? (?:de comandă|cu munci)",
+MILITARI = re.compile(
+    r"milita[rn]|M\. ?Ap|\barmat[aăe]|batalion|companie|pluton|g[ăa]rzi|\bG\. ?P\b|lupt[ăa]tor|"
+    r"subunit|\[UNIT|garnizoan|\bcadre(?:le|lor)? (?:de comandă|cu munci)",
     re.I,
 )
 
 
-def termen(cond, prop):
-    if cond == "C1":
-        return bool(C1.search(prop))
-    if cond == "C2":
-        return bool(C2.search(prop))
-    return bool(C3.search(prop)) or bool(CADRE.search(prop)) and not ARMATA.search(prop)
+def are_termen(conditie, text):
+    """Textul conține un termen al condiției: C1 comanda, C2 armele, C3 cadrele Securității."""
+    if conditie == "C1":
+        return bool(COMANDA.search(text))
+    if conditie == "C2":
+        return bool(ARME.search(text))
+    if SECURITATE.search(text):
+        return True
+    return bool(CADRE.search(text)) and not MILITARI.search(text)
 
 
-# ---------- propozițiile ----------
-ABREV = {
-    "lt",
-    "col",
-    "mr",
-    "gl",
-    "gen",
-    "cpt",
-    "cap",
-    "slt",
-    "plt",
-    "maj",
-    "adj",
-    "nr",
-    "dr",
-    "ing",
-    "art",
-    "av",
-    "jr",
-    "prof",
-    "ec",
-    "str",
-    "bd",
-    "et",
-    "ap",
-    "cca",
-    "cal",
-    "mm",
-    "etc",
-    "serg",
-    "sg",
-    "sold",
-    "tov",
-    "of",
-    "pct",
-    "lit",
-    "alin",
-    "pag",
-    "cdor",
-    "amiral",
-    "sublt",
-    "int",
-    "ex",
-    "loc",
-    "jud",
-    "mun",
-    "com",
-}
+# Propozițiile
+
+ABREVIERI = set(
+    "lt col mr gl gen cpt cap slt plt maj adj nr dr ing art av jr prof ec str bd et ap cca cal mm "
+    "etc serg sg sold tov of pct lit alin pag cdor amiral sublt int ex loc jud mun com".split()
+)
+SFARSIT_PROPOZITIE = re.compile(r'[.!?…;:]+["”»)]*\s+(?=[A-ZĂÂÎȘȚŞŢ„"«\[(–-])')
 
 
-def propozitii(t):
-    r = []
-    a = 0
-    for m in re.finditer(r'[.!?…;:]+["”»)]*\s+(?=[A-ZĂÂÎȘȚŞŢ„"«\[(–-])', t):
-        cuv = re.search(r'([\w.]+)[.!?…;:]+["”»)]*\s+$', t[a : m.end()])
-        u = (cuv.group(1).split(".")[-1] if cuv else "").lower()
-        if t[m.start()] == "." and (u in ABREV or len(u) <= 1 and not u.isdigit()):
+def propozitii(text):
+    """Propozițiile textului, cu spațiile dintre ele.
+
+    Punctul unei abrevieri sau al unei inițiale nu încheie propoziția și nici două puncte aflate la
+    mai puțin de 25 de caractere de începutul ei.
+    """
+    rezultat = []
+    inceput = 0
+    for sfarsit in SFARSIT_PROPOZITIE.finditer(text):
+        propozitie = text[inceput : sfarsit.end()]
+        semn = text[sfarsit.start()]
+        final = re.search(r'([\w.]+)[.!?…;:]+["”»)]*\s+$', propozitie)
+        cuvant = final[1].split(".")[-1].lower() if final else ""
+        initiala = len(cuvant) <= 1 and not cuvant.isdigit()
+        if semn == "." and (cuvant in ABREVIERI or initiala):
             continue
-        if t[m.start()] in ":" and m.end() - a < 25:
+        if semn == ":" and len(propozitie) < 25:
             continue
-        r.append(t[a : m.end()])
-        a = m.end()
-    if t[a:].strip():
-        r.append(t[a:])
-    return r
+        rezultat.append(propozitie)
+        inceput = sfarsit.end()
+    if text[inceput:].strip():
+        rezultat.append(text[inceput:])
+    return rezultat
 
 
-# ---------- datele ----------
+# Datele și orele
+
+# O dată sau un interval: «16-22 decembrie» (grupurile a, leg, b, l) ori «22.12.1989» (c, l2);
+# pana și pana2 rețin «până la», «până în ziua de».
 ZI = re.compile(
-    r"(?P<pana>p[âa]n[ăa] (?:la|[îi]n)(?: data de| ziua de| ziua| (?:diminea[țt]a|dup[ăa][ -]?amiaza|seara|noaptea)(?: zilei)?(?: de)?)?\s+)?\b(?P<a>\d{1,2})(?:(?P<leg>\s*(?:/|[-–]|și|spre)\s*-?)(?P<b>\d{1,2}))?\s+(?P<l>decembrie|ianuarie)\b|(?P<pana2>p[âa]n[ăa] (?:la|[îi]n)(?: data de| ziua de| (?:diminea[țt]a|dup[ăa][ -]?amiaza|seara|noaptea)(?: zilei)?(?: de)?)?\s+)?\b(?P<c>\d{1,2})\.\s?(?P<l2>12|XII|01|I)\.(?:\s?(?:19)?(?:89|90))?",
+    r"(?P<pana>p[âa]n[ăa] (?:la|[îi]n)(?: data de| ziua de| ziua|"
+    r" (?:diminea[țt]a|dup[ăa][ -]?amiaza|seara|noaptea)(?: zilei)?(?: de)?)?\s+)?"
+    r"\b(?P<a>\d{1,2})(?:(?P<leg>\s*(?:/|[-–]|și|spre)\s*-?)(?P<b>\d{1,2}))?"
+    r"\s+(?P<l>decembrie|ianuarie)\b|"
+    r"(?P<pana2>p[âa]n[ăa] (?:la|[îi]n)(?: data de| ziua de|"
+    r" (?:diminea[țt]a|dup[ăa][ -]?amiaza|seara|noaptea)(?: zilei)?(?: de)?)?\s+)?"
+    r"\b(?P<c>\d{1,2})\.\s?(?P<l2>12|XII|01|I)\.(?:\s?(?:19)?(?:89|90))?",
     re.I,
 )
-_nr = r"\d{1,2}[.,:]\d\d|\d{3,4}|\d{1,2}"
-ORA = re.compile(r"\b(?:orel[eo]r?|or[ăa]|orei)\s+(?:de\s+)?(?P<h>" + _nr + r")(?![\d])", re.I)
-URM = re.compile(
+CIFRELE_OREI = r"\d{1,2}[.,:]\d\d|\d{3,4}|\d{1,2}"
+ORA = re.compile(
+    r"\b(?:orel[eo]r?|or[ăa]|orei)\s+(?:de\s+)?(?P<h>" + CIFRELE_OREI + r")(?![\d])", re.I
+)
+ZIUA_URMATOARE = re.compile(
     r"^\W*(?:[îi]n |din )?(?:a doua zi|ziua următoare|zilele următoare|dimineața următoare)\b", re.I
 )
-C_DUPA = re.compile(
-    r"dup[ăa][ -]?ami[ae]z|\b(?:seara|serii)\b(?! (?:zilei )?(?:precedent|anterioar))|dup[ăa] fuga|dup[ăa] victoria|victoria revoluției|dup[ăa] plecarea cuplului|(?<!anti)(?<!anti-)teroris|F\. ?S\. ?N|C\. ?F\. ?S\. ?N|C\. ?P\. ?S\. ?N|Frontul(?:ui)? Salv|noii puteri|noua putere|puterii nou|noile organe|noilor organe|noul(?:ui)? organ",
+
+# Cuvintele care hotărăsc starea unei propoziții despre 22 decembrie, fără oră (D3)
+INDICIU_DUPA = re.compile(
+    r"dup[ăa][ -]?ami[ae]z|\b(?:seara|serii)\b(?! (?:zilei )?(?:precedent|anterioar))|"
+    r"dup[ăa] fuga|dup[ăa] victoria|victoria revoluției|dup[ăa] plecarea cuplului|"
+    r"(?<!anti)(?<!anti-)teroris|F\. ?S\. ?N|C\. ?F\. ?S\. ?N|C\. ?P\. ?S\. ?N|"
+    r"Frontul(?:ui)? Salv|noii puteri|noua putere|puterii nou|noile organe|noilor organe|"
+    r"noul(?:ui)? organ",
     re.I,
 )
-C_INAINTE = re.compile(r"\bdimine(?:a?[țt])|\bzori(?:i|le|lor)?\b", re.I)
-C_INCEP = re.compile(r"(?:[îi]ncep[âa]nd (?:cu|din)|dup[ăa]) (?:data de |ziua de )?22[ .]", re.I)
+INDICIU_INAINTE = re.compile(r"\bdimine(?:a?[țt])|\bzori(?:i|le|lor)?\b", re.I)
+INCEPAND_CU_22 = re.compile(
+    r"(?:[îi]ncep[âa]nd (?:cu|din)|dup[ăa]) (?:data de |ziua de )?22[ .]", re.I
+)
+
+LIMITA = 12 * 60 + 6  # minute de la miezul nopții
+ORA_IMPOSIBILA = 24 * 60 + 60  # «2430» este o oră de după miezul nopții, «2500» nu este o oră
+ZI_NECUNOSCUTA = 0
+IANUARIE = 99  # orice zi din ianuarie 1990
+
+INAINTE, DUPA, NEDETERMINAT = "înainte", "după", "nedeterminat"
 
 
-def ora(h):
-    h = h.replace(",", ".").replace(":", ".")
-    if "." in h:
-        a, b = h.split(".")
-        return int(a) * 60 + int(b)
-    if len(h) >= 3:
-        return int(h[:-2]) * 60 + int(h[-2:])
-    return int(h) * 60
+@dataclass
+class Moment:
+    """Momentul la care a ajuns relatarea; îl moștenesc propozițiile fără dată (D1)."""
+
+    zi: int = ZI_NECUNOSCUTA
+    stare: str = INAINTE
+    ora_dupa: int | None = None  # ultima oră de după 12:06, citită pentru ziua curentă
 
 
-LIMITA = 12 * 60 + 6
-I, D, N = "înainte", "după", "nedeterminat"
+class Reper(NamedTuple):
+    """O propoziție care schimbă data; `zi` lipsește dacă propoziția indică numai o oră."""
+
+    paragraf: int
+    propozitie: int
+    zi: int | None
+    stare: str
 
 
-def stari(paragrafe):
-    """paragrafe = [text]; întoarce pentru fiecare lista [(propoziție, stare)]."""
-    zi, st, ult = 0, I, None
-    R = []
-    J = []  # J: (paragraf, propoziție, felul datei, starea)
-    for ip, t in enumerate(paragrafe):
-        L = []
-        for p in propozitii(t):
-            # ora urmată de data ei în paranteză («orele 2400 (22 decembrie)») se citește după dată
-            pz = lambda m: (
-                z.start() + 1
-                if (z := ZI.search(p, m.end()))
-                and re.fullmatch(r"[\d\s,.–-]*\((?:ziua de )?", p[m.end() : z.start()])
-                else m.start()
-            )
-            ev = sorted(
-                [(m.start(), "zi", m) for m in ZI.finditer(p)]
-                + [(pz(m), "ora", m) for m in ORA.finditer(p)]
-                + [(m.start(), "urm", m) for m in URM.finditer(p)],
-                key=lambda x: x[0],
-            )
-            vazute = set()
-            pana = False
-            st0 = st
-            expl = False
-            for _, k, m in ev:
-                if k == "zi":
-                    expl = True
-                    ian = (m["l"] or m["l2"] or "").lower() in ("ianuarie", "01", "i")
-                    a = int(m["a"] or m["c"])
-                    b = int(m["b"] or a)
-                    pana = bool(m["pana"] or m["pana2"])
-                    if (m["l2"] or "") == "I" and not ian:
-                        continue
-                    ult = None
-                    if ian:
-                        zi, st = 99, D
-                    elif pana and a <= 22:
-                        zi, st = 22, I
-                    elif b <= 21:
-                        zi, st = b, I
-                    elif a >= 23 or a == 22 and b > 22:
-                        zi, st = max(a, b), D
-                    elif (
-                        a < 22
-                        and b == 22
-                        and (
-                            m["leg"].strip() in ("spre", "/")
-                            or re.search(r"noaptea (?:de )?$", p[: m.start()], re.I)
-                        )
-                    ):
-                        zi, st = 22, I
-                    elif a < 22:
-                        zi, st = 0, N
-                    else:
-                        zi, st = 22, N
-                elif k == "urm":
-                    if zi == 22:
-                        zi, st = 23, D
-                    elif 0 < zi < 21:
-                        zi += 1
-                    elif zi == 21:
-                        zi, st, ult = 22, N, None
-                elif zi == 22 and not pana:
-                    h = ora(m["h"])
-                    if h >= 24 * 60 + 60:
-                        continue
-                    if h >= LIMITA:
-                        st, ult = D, h
-                    elif st == D and ult is not None:
-                        zi = 23  # D4: a trecut miezul nopții
-                    else:
-                        st = I
-                vazute.add(st)
-            if zi == 22 and st == N:
-                if C_DUPA.search(p):
-                    st = D
-                elif C_INAINTE.search(p):
-                    st = I
-                elif C_INCEP.search(p):
-                    st = D
-                vazute.discard(N)
-                vazute.add(st)
-            s = I if I in vazute and len(vazute) > 1 else st
-            if expl:
-                J.append((ip, len(L), zi if zi else 0, s))
-            elif zi == 22 and st == D and st0 != D and not C_DUPA.search(p):
-                J.append((ip, len(L), "ora", s))
-            L.append((p, s))
-        R.append(L)
-    for k, (ip, q, z, s) in enumerate(J):
-        urm = J[k + 1] if k + 1 < len(J) else None
-        if z == "ora" and urm and urm[2] == 22 and urm[3] != D:  # D8
-            for a in range(ip, urm[0] + 1):
-                for b in range(len(R[a])):
-                    if (ip, q) <= (a, b) < urm[:2]:
-                        R[a][b] = (R[a][b][0], N)
-        if (
-            z != "ora"
-            and z >= 23
-            and 0 < k < len(J) - 1
-            and J[k - 1][0] < ip < urm[0]
-            and J[k - 1][2] != "ora"
-            and 0 < J[k - 1][2] <= 21
-            and urm[2] != "ora"
-            and 0 < urm[2] <= 21
-        ):  # D7
-            for b in range(q, len(R[ip])):
-                R[ip][b] = (R[ip][b][0], N)
-    return R
+def minute(ora):
+    """Minutele de la miezul nopții: «12.06», «1206» sau «12»."""
+    ora = ora.replace(",", ".").replace(":", ".")
+    if "." in ora:
+        ore, rest = ora.split(".")
+        return int(ore) * 60 + int(rest)
+    if len(ora) >= 3:
+        return int(ora[:-2]) * 60 + int(ora[-2:])
+    return int(ora) * 60
 
 
-# ---------- curățarea textului (F = regulile adăugate, cu motivul) ----------
-ETICH = [
+def pozitia_orei(ora, propozitie):
+    """Ora urmată de data ei în paranteză («orele 2400 (22 decembrie)») se citește după dată."""
+    data = ZI.search(propozitie, ora.end())
+    if data:
+        intre = propozitie[ora.end() : data.start()]
+        if re.fullmatch(r"[\d\s,.–-]*\((?:ziua de )?", intre):
+            return data.start() + 1
+    return ora.start()
+
+
+def expresii_de_timp(propozitie):
+    """Datele, orele și expresiile «a doua zi», în ordinea citirii: (poziția, felul, expresia)."""
+    expresii = [(gasit.start(), "zi", gasit) for gasit in ZI.finditer(propozitie)]
+    expresii += [
+        (pozitia_orei(gasit, propozitie), "ora", gasit) for gasit in ORA.finditer(propozitie)
+    ]
+    expresii += [(gasit.start(), "urm", gasit) for gasit in ZIUA_URMATOARE.finditer(propozitie)]
+    return sorted(expresii, key=lambda expresie: expresie[0])
+
+
+def zi_si_stare(data, text_anterior):
+    """Ziua la care ajunge relatarea după o dată sau după un interval și starea ei (D2)."""
+    luna = data["l"] or data["l2"]
+    prima = int(data["a"] or data["c"])
+    ultima = int(data["b"] or prima)
+    if luna.lower() in ("ianuarie", "01", "i"):
+        return IANUARIE, DUPA
+    if (data["pana"] or data["pana2"]) and prima <= 22:
+        return 22, INAINTE
+    if ultima <= 21:
+        return ultima, INAINTE
+    if prima >= 23 or (prima == 22 and ultima > 22):
+        return max(prima, ultima), DUPA
+    if prima == 22:
+        return 22, NEDETERMINAT
+    noaptea = re.search(r"noaptea (?:de )?$", text_anterior, re.I)
+    if ultima == 22 and (data["leg"].strip() in ("spre", "/") or noaptea):
+        return 22, INAINTE
+    return ZI_NECUNOSCUTA, NEDETERMINAT
+
+
+def trece_la_ziua_urmatoare(moment):
+    """Mută data cu o zi (D5); starea zilei de 22 se stabilește apoi după oră sau cuvinte."""
+    if moment.zi == 22:
+        moment.zi, moment.stare = 23, DUPA
+    elif moment.zi == 21:
+        moment.zi, moment.stare, moment.ora_dupa = 22, NEDETERMINAT, None
+    elif 0 < moment.zi < 21:
+        moment.zi += 1
+
+
+def aplica_ora(moment, ora):
+    """Starea dată de o oră din ziua de 22 decembrie (D3, D4)."""
+    if ora >= LIMITA:
+        moment.stare, moment.ora_dupa = DUPA, ora
+    elif moment.stare == DUPA and moment.ora_dupa is not None:
+        moment.zi = 23  # D4: a trecut miezul nopții
+    else:
+        moment.stare = INAINTE
+
+
+def stare_dupa_cuvinte(propozitie):
+    """Starea unei propoziții despre 22 decembrie, fără oră (D3)."""
+    if INDICIU_DUPA.search(propozitie):
+        return DUPA
+    if INDICIU_INAINTE.search(propozitie):
+        return INAINTE
+    if INCEPAND_CU_22.search(propozitie):
+        return DUPA
+    return NEDETERMINAT
+
+
+def citeste_propozitia(propozitie, moment):
+    """Actualizează momentul relatării; întoarce starea propoziției și dacă ea conține o dată.
+
+    O propoziție care trece prin mai multe stări, dintre care una este «înainte», este «înainte».
+    """
+    intalnite = set()
+    are_data = False
+    pana_la = False
+    for _, fel, gasit in expresii_de_timp(propozitie):
+        if fel == "zi":
+            are_data = True
+            pana_la = bool(gasit["pana"] or gasit["pana2"])
+            moment.ora_dupa = None
+            moment.zi, moment.stare = zi_si_stare(gasit, propozitie[: gasit.start()])
+        elif fel == "urm":
+            trece_la_ziua_urmatoare(moment)
+        elif moment.zi == 22 and not pana_la:
+            ora = minute(gasit["h"])
+            if ora >= ORA_IMPOSIBILA:
+                continue
+            aplica_ora(moment, ora)
+        intalnite.add(moment.stare)
+    if moment.zi == 22 and moment.stare == NEDETERMINAT:
+        moment.stare = stare_dupa_cuvinte(propozitie)
+        intalnite.discard(NEDETERMINAT)
+        intalnite.add(moment.stare)
+    if INAINTE in intalnite and len(intalnite) > 1:
+        return INAINTE, are_data
+    return moment.stare, are_data
+
+
+def fa_nedeterminate(paragrafe, inceput, sfarsit):
+    """Schimbă starea propozițiilor dintre două poziții (paragraf, propoziție), fără ultima."""
+    for i, paragraf in enumerate(paragrafe):
+        for j, (text, _) in enumerate(paragraf):
+            if inceput <= (i, j) < sfarsit:
+                paragraf[j] = (text, NEDETERMINAT)
+
+
+def corecteaza_datele_indoielnice(paragrafe, repere):
+    """Aplică regulile D7 și D8, care cer și data următoare din text."""
+
+    def cel_mult_21(reper):
+        return reper.zi is not None and 0 < reper.zi <= 21
+
+    for k, reper in enumerate(repere[:-1]):
+        urmator = repere[k + 1]
+        inceput = (reper.paragraf, reper.propozitie)
+        if reper.zi is None:
+            if urmator.zi == 22 and urmator.stare != DUPA:  # D8
+                fa_nedeterminate(paragrafe, inceput, (urmator.paragraf, urmator.propozitie))
+        elif reper.zi >= 23 and k > 0:
+            anterior = repere[k - 1]
+            singura = anterior.paragraf < reper.paragraf < urmator.paragraf
+            if singura and cel_mult_21(anterior) and cel_mult_21(urmator):  # D7
+                fa_nedeterminate(paragrafe, inceput, (reper.paragraf + 1, 0))
+
+
+def stari(texte):
+    """Pentru fiecare paragraf, lista propozițiilor cu starea lor: [(propoziție, stare)]."""
+    moment = Moment()
+    paragrafe = []
+    repere = []
+    for i, text in enumerate(texte):
+        paragraf = []
+        for j, propozitie in enumerate(propozitii(text)):
+            era_dupa = moment.stare == DUPA
+            stare, are_data = citeste_propozitia(propozitie, moment)
+            paragraf.append((propozitie, stare))
+            if are_data:
+                repere.append(Reper(i, j, moment.zi, stare))
+            elif moment.zi == 22 and moment.stare == DUPA and not era_dupa:
+                if not INDICIU_DUPA.search(propozitie):
+                    repere.append(Reper(i, j, None, stare))
+        paragrafe.append(paragraf)
+    corecteaza_datele_indoielnice(paragrafe, repere)
+    return paragrafe
+
+
+# Curățarea textului (F = regulile adăugate, cu motivul)
+
+# Etichetele puse la mascare, cu numărul sau litera lor, se reduc la categorie.
+ETICHETE = [
     (r"UNIT[A-ZĂȚ]+", "UNITATE"),
     (r"OFIȚER[A-Z]*", "OFIȚER"),
     (r"PERSOAN[A-ZĂ]+", "PERSOANĂ"),
@@ -316,410 +438,560 @@ ETICH = [
     (r"JUDEȚ[A-Z]*", "JUDEȚ"),
     (r"ORAȘ[A-Z]*", "ORAȘ"),
 ]
-INTERV = (
+# A doua oră a unui interval: «orele 14-16», «orele 14.00 și 16.00».
+A_DOUA_ORA = (
     r"(?:\s*[-–]\s*(?:orele\s+)?(?:"
-    + _nr
-    + r")(?!\d|\.\s?(?:XII|12|01)\b|\s+(?:decembrie|ianuarie))|\s+(?:și|până la|la|respectiv)\s+(?:orele\s+)?(?:\d{4}|\d{1,2}[.,:]\d\d)(?!\d))?"
+    + CIFRELE_OREI
+    + r")(?!\d|\.\s?(?:XII|12|01)\b|\s+(?:decembrie|ianuarie))|"
+    r"\s+(?:și|până la|la|respectiv)\s+(?:orele\s+)?(?:\d{4}|\d{1,2}[.,:]\d\d)(?!\d))?"
 )
-# F1. București și Timișoara rămăseseră în pachete ca repere naționale; protocolul cere 0 nume de orașe -> [ALT ORAȘ].
-F1 = [
+INLOCUIRI = [
+    # F1. București și Timișoara rămăseseră în pachete ca repere naționale; protocolul cere 0 nume
+    # de orașe -> [ALT ORAȘ].
     (r"\bBucurești(?:ului|ul)?\b|\bTimișoar(?:a|ei|ă)\b", "[ALT ORAȘ]"),
     (r"\b(?:bucureșten|timișoren)\w*", "locuitorii din [ALT ORAȘ]"),
-]
-# F2. Cuvintele despre uciderea unor persoane (nu despre planuri sau clădiri) se scot: elementul din enumerare sau propoziția întreagă.
-F2 = [
+    # F2. Cuvintele despre uciderea unor persoane (nu despre planuri sau clădiri) se scot: elementul
+    # din enumerare sau propoziția întreagă.
     (r", (\w+) sau lichidare fizică", r" sau \1"),
     (r'Dacă toată conducerea superioară va fi executată,[^.]*\.?[”"]?\.?', ""),
 ]
 
 
-def curata(t):
-    def e(m):
-        x = re.sub(r"\s+(?:[A-Z]{1,3}|\d+)$", "", m.group(1))
-        for p, n in ETICH:
-            if re.fullmatch(p, x):
-                return f"[{n}]"
-        raise SystemExit(f"etichetă necunoscută: {m.group(0)}")
+def categoria(eticheta):
+    """Eticheta redusă la categorie: [UNITATEA 3] devine [UNITATE]."""
+    fara_numar = re.sub(r"\s+(?:[A-Z]{1,3}|\d+)$", "", eticheta[1])
+    for tipar, nume in ETICHETE:
+        if re.fullmatch(tipar, fara_numar):
+            return f"[{nume}]"
+    raise SystemExit(f"etichetă necunoscută: {eticheta[0]}")
 
-    t = re.sub(r"\[([A-ZĂÂÎȘȚ][^\]]*)\]", e, t)
-    for a, b in F1 + F2:
-        t = re.sub(a, b, t, flags=re.I)
-    t = re.sub(
-        r"(\b(?:orel[eo]r?|or[ăa]|orei))\s+(?:de\s+)?(?:" + _nr + r")(?!\d)" + INTERV,
+
+def curata(text):
+    """Reduce etichetele la categorie, aplică F1 și F2 și înlocuiește orele cu [ORA]."""
+    text = re.sub(r"\[([A-ZĂÂÎȘȚ][^\]]*)\]", categoria, text)
+    for tipar, inlocuitor in INLOCUIRI:
+        text = re.sub(tipar, inlocuitor, text, flags=re.I)
+    text = re.sub(
+        r"(\b(?:orel[eo]r?|or[ăa]|orei))\s+(?:de\s+)?(?:" + CIFRELE_OREI + r")(?!\d)" + A_DOUA_ORA,
         r"\1 [ORA]",
-        t,
+        text,
         flags=re.I,
     )
-    return re.sub(r"\s+", " ", t).strip()
+    return re.sub(r"\s+", " ", text).strip()
 
 
-# ---------- extragerea ----------
-nc = lambda s: len(s.split())
+# Extragerea
 
 
-def fragment(L, cond):
-    """L = [(propoziție, stare)] pentru un paragraf; întoarce textul sau None (regula D6)."""
-    tot = "".join(p for p, _ in L).strip()
-    if nc(tot) <= 20 and not re.search(r'[.;:!?…”")]$', tot):
+def decupeaza(propozitie, conditie):
+    """Dintr-o propoziție prea lungă, 120 de cuvinte în jurul primului termen."""
+    cuvinte = propozitie.split()
+    pozitia_termenului = 0
+    for i in range(len(cuvinte)):
+        if are_termen(conditie, " ".join(cuvinte[max(0, i - 3) : i + 1])):
+            pozitia_termenului = i
+            break
+    inceput = min(pozitia_termenului - MAXIM_CUVINTE // 2, len(cuvinte) - MAXIM_CUVINTE)
+    inceput = max(0, inceput)
+    return " ".join(cuvinte[inceput : inceput + MAXIM_CUVINTE])
+
+
+def cu_vecinele(paragraf, pozitie):
+    """Propoziția și vecinele ei care nu sunt «înainte», în limita a 120 de cuvinte.
+
+    Se adaugă alternativ propoziția dinainte și cea de după; o parte se oprește la prima propoziție
+    care nu poate fi adăugată.
+    """
+    prima = ultima = pozitie
+    cuvinte = numar_cuvinte(paragraf[pozitie][0])
+
+    def se_adauga(i):
+        if not 0 <= i < len(paragraf) or paragraf[i][1] == INAINTE:
+            return False
+        return cuvinte + numar_cuvinte(paragraf[i][0]) <= MAXIM_CUVINTE
+
+    inainte = dupa = True
+    while inainte or dupa:
+        inainte = inainte and se_adauga(prima - 1)
+        if inainte:
+            prima -= 1
+            cuvinte += numar_cuvinte(paragraf[prima][0])
+        dupa = dupa and se_adauga(ultima + 1)
+        if dupa:
+            ultima += 1
+            cuvinte += numar_cuvinte(paragraf[ultima][0])
+    return "".join(propozitie for propozitie, _ in paragraf[prima : ultima + 1])
+
+
+def fragment(paragraf, conditie):
+    """Fragmentul dintr-un paragraf [(propoziție, stare)], după regula D6; None, dacă nu are."""
+    text = "".join(propozitie for propozitie, _ in paragraf)
+    fara_punct_final = not re.search(r'[.;:!?…”")]$', text.strip())
+    if numar_cuvinte(text) <= MAXIM_CUVINTE_TITLU and fara_punct_final:
         return None  # D9: titlu, nu relatare
-    T = [i for i, (p, _) in enumerate(L) if termen(cond, p)]
-    if not T:
+    cu_termen = [
+        i for i, (propozitie, _) in enumerate(paragraf) if are_termen(conditie, propozitie)
+    ]
+    if not cu_termen:
         return None
-    if sum(nc(p) for p, _ in L) <= MAXC:
-        return "".join(p for p, _ in L) if L[T[0]][1] == D and all(s != I for _, s in L) else None
-    T = [i for i in T if L[i][1] == D]
-    if not T:
+    if numar_cuvinte(text) <= MAXIM_CUVINTE:
+        fara_inainte = all(stare != INAINTE for _, stare in paragraf)
+        return text if paragraf[cu_termen[0]][1] == DUPA and fara_inainte else None
+
+    cu_termen_dupa = [i for i in cu_termen if paragraf[i][1] == DUPA]
+    if not cu_termen_dupa:
         return None
-    a = b = T[0]
-    n = nc(L[a][0])
-    if n > MAXC:  # o singură propoziție prea lungă: 120 de cuvinte în jurul primului termen
-        w = L[a][0].split()
-        k = next((i for i in range(len(w)) if termen(cond, " ".join(w[max(0, i - 3) : i + 1]))), 0)
-        s = max(0, min(k - MAXC // 2, len(w) - MAXC))
-        return " ".join(w[s : s + MAXC])
-    st = dr = True
-    while st or dr:  # alternativ: propoziția dinainte, apoi cea de după
-        if st:
-            st = a > 0 and L[a - 1][1] != I and n + nc(L[a - 1][0]) <= MAXC
-            if st:
-                a -= 1
-                n += nc(L[a][0])
-        if dr:
-            dr = b + 1 < len(L) and L[b + 1][1] != I and n + nc(L[b + 1][0]) <= MAXC
-            if dr:
-                b += 1
-                n += nc(L[b][0])
-    return "".join(p for p, _ in L[a : b + 1])
+    aleasa = cu_termen_dupa[0]
+    if numar_cuvinte(paragraf[aleasa][0]) > MAXIM_CUVINTE:
+        return decupeaza(paragraf[aleasa][0], conditie)
+    return cu_vecinele(paragraf, aleasa)
+
+
+def paragrafele_pachetului(cod):
+    """Paragrafele unui pachet mascat: [(numărul, textul)]."""
+    text = (TEXTE_MASCATE / f"pachete/{cod}.txt").read_text(encoding="utf8")
+    return re.findall(r"\[§(\d+)\] (.*?)(?=\n\s*\[§\d+\]|\Z)", text, re.S)
 
 
 def pachete():
-    for r in rd(TM + "pachete.csv"):
-        t = open(f"{TM}pachete/{r['cod']}.txt", encoding="utf8").read()
-        yield (
-            r["cod"],
-            nume_oras(r["oras"]),
-            re.findall(r"\[§(\d+)\] (.*?)(?=\n\s*\[§\d+\]|\Z)", t, re.S),
-        )
+    """Codul, orașul și paragrafele fiecărui pachet; pachetul Prahovei este trecut la Ploiești."""
+    for rand in citeste_csv(TEXTE_MASCATE / "pachete.csv"):
+        oras = "Ploiești" if rand["oras"].startswith("Prahova") else rand["oras"]
+        yield rand["cod"], oras, paragrafele_pachetului(rand["cod"])
+
+
+def coduri_aleatoare(numar, generator):
+    """Coduri diferite de cinci semne, care nu arată orașul sau condiția fragmentului."""
+    litere = "BCDFGHJKLMNPQRTVWXZ"
+    coduri = set()
+    while len(coduri) < numar:
+        inceput = generator.choice(litere) + generator.choice(litere)
+        cifre = f"{generator.randrange(100):02d}"
+        coduri.add(inceput + cifre + generator.choice(litere))
+    coduri = sorted(coduri)
+    generator.shuffle(coduri)
+    return coduri
+
+
+def paragrafe_eligibile(cod, paragrafe, cu_stari, conditie):
+    """Paragrafele pachetului care dau un fragment pentru condiție: [(paragraful, fragmentul)]."""
+    eligibile = []
+    for (numar, _), paragraf in zip(paragrafe, cu_stari):
+        text = fragment(paragraf, conditie)
+        if text:
+            eligibile.append((f"{cod}§{numar}", text))
+    return eligibile
 
 
 def extrage():
-    g = random.Random(SEED)
-    F = []
-    A = []
-    for cod, oras, P in sorted(pachete(), key=lambda x: x[1]):
-        S = stari([t for _, t in P])
-        for cond in ("C1", "C2", "C3"):
-            E = [(f"{cod}§{n}", f) for (n, _), L in zip(P, S) if (f := fragment(L, cond))]
-            ales = sorted(g.sample(range(len(E)), min(PLAFON, len(E))))
-            x = [
-                dict(conditie=cond, oras=oras, paragraf_sursa=E[i][0], text=curata(E[i][1]))
-                for i in ales
-            ]
-            F += x
-            A.append(
-                dict(
-                    oras=oras,
-                    conditie=cond,
-                    sursa="SRI" if oras in SRI else "Raport",
-                    paragrafe_eligibile=len(E),
-                    fragmente=len(x),
-                    cuvinte_medii=round(sum(nc(y["text"]) for y in x) / len(x)) if x else 0,
-                )
+    """Fragmentele, ordonate după cod, și tabelul agregat pe orașe și condiții."""
+    generator = random.Random(SEED)
+    alese = []
+    agregat = []
+    for cod, oras, paragrafe in sorted(pachete(), key=lambda pachet: pachet[1]):
+        cu_stari = stari([text for _, text in paragrafe])
+        for conditie in CONDITII:
+            eligibile = paragrafe_eligibile(cod, paragrafe, cu_stari, conditie)
+            cate = min(MAXIM_FRAGMENTE, len(eligibile))
+            pozitii = sorted(generator.sample(range(len(eligibile)), cate))
+            cuvinte = 0
+            for i in pozitii:
+                paragraf_sursa, text = eligibile[i]
+                text = curata(text)
+                cuvinte += numar_cuvinte(text)
+                alese.append((conditie, oras, paragraf_sursa, text))
+            agregat.append(
+                {
+                    "oras": oras,
+                    "conditie": conditie,
+                    "sursa": "SRI" if oras in NOTE_SRI else "Raport",
+                    "paragrafe_eligibile": len(eligibile),
+                    "fragmente": cate,
+                    "cuvinte_medii": round(cuvinte / cate) if cate else 0,
+                }
             )
-    lit = "BCDFGHJKLMNPQRTVWXZ"
-    ids = set()
-    while len(ids) < len(F):
-        ids.add(
-            "".join(g.choice(lit) for _ in range(2)) + f"{g.randrange(100):02d}" + g.choice(lit)
+    fragmente = []
+    for id_fragment, ales in zip(coduri_aleatoare(len(alese), generator), alese):
+        conditie, oras, paragraf_sursa, text = ales
+        fragmente.append(
+            {
+                "id": id_fragment,
+                "conditie": conditie,
+                "oras": oras,
+                "paragraf_sursa": paragraf_sursa,
+                "cuvinte": numar_cuvinte(text),
+                "text": text,
+            }
         )
-    ids = sorted(ids)
-    g.shuffle(ids)
-    for f, i in zip(F, ids):
-        f["id"] = i
-        f["cuvinte"] = nc(f["text"])
-    return sorted(F, key=lambda f: f["id"]), A
+    return sorted(fragmente, key=lambda f: f["id"]), agregat
 
 
-# ---------- controlul ----------
-fd = lambda s: "".join(
-    c
-    for c in unicodedata.normalize("NFD", s.lower().replace("ş", "ș").replace("ţ", "ț"))
-    if not unicodedata.combining(c)
+# Controlul fragmentelor: niciun nume de loc, nicio oră, nicio mențiune despre victime
+
+ORASE = (
+    "Alba Iulia,Alexandria,Arad,Bacău,Baia Mare,Bistrița,Botoșani,Brașov,Brăila,București,Buzău,"
+    "Călărași,Cluj,Cluj-Napoca,Constanța,Craiova,Deva,Focșani,Galați,Giurgiu,Hunedoara,Iași,"
+    "Miercurea Ciuc,Oradea,Piatra Neamț,Pitești,Ploiești,Reșița,Râmnicu Vâlcea,Satu Mare,"
+    "Sfântu Gheorghe,Sibiu,Slatina,Slobozia,Suceava,Târgoviște,Târgu Jiu,Târgu Mureș,Tg. Mureș,"
+    "Timișoara,Tulcea,Vaslui,Drobeta,Turnu Severin,Zalău,Turda,Lugoj,Caransebeș,Mediaș,Cisnădie,"
+    "Făgăraș,Codlea,Săcele,Câmpia Turzii,Dej,Gherla,Huedin,Mangalia,Otopeni,Făurei,Bocșa,"
+    "Moldova Nouă,Reghin,Sighișoara,Câmpina,Sinaia"
+).split(",")
+REGIUNI = (
+    "Ardeal,Transilvania,Banat,Moldova,Dobrogea,Oltenia,Muntenia,Crișana,Maramureș,Bucovina,Dunăre,"
+    "Dunării,Marea Neagră,Mureș,Someș,Olt,Prahova,Dâmbovița,Dolj,Timiș,Caraș,Severin,Bega,Cibin,"
+    "Bârsa"
+).split(",")
+
+VICTIME = re.compile(
+    r"\bmor[tțţ]\w*|\bmoart\w*|\bmuri\w*|\bdeced\w*|\bdeces\w*|\bucis\w*|\bucid\w*|\bomor\w*|"
+    r"\brăni\w*|\brani[tț]\w*|\bvictim\w*|\bcadavr\w*|\bîmpușca\w*|\bspital\w*|\bambulan\w*|"
+    r"\bsânge\w*|\bînmormânt\w*|\bpierderi\w*(?! sau sustrageri)|\bmartir\w*|\beroi\w*|\bautops\w*|"
+    r"\bchirurg\w*|\bjertf\w*|\blichidar\w+ fizic\w*|\bconducer\w+ \w+ va fi executat\w*|"
+    r"\banihila\w+ (?:teroriș|persoan)\w*",
+    re.I,
 )
-RESEDINTE = "Alba Iulia,Alexandria,Arad,Bacău,Baia Mare,Bistrița,Botoșani,Brașov,Brăila,București,Buzău,Călărași,Cluj,Cluj-Napoca,Constanța,Craiova,Deva,Focșani,Galați,Giurgiu,Hunedoara,Iași,Miercurea Ciuc,Oradea,Piatra Neamț,Pitești,Ploiești,Reșița,Râmnicu Vâlcea,Satu Mare,Sfântu Gheorghe,Sibiu,Slatina,Slobozia,Suceava,Târgoviște,Târgu Jiu,Târgu Mureș,Tg. Mureș,Timișoara,Tulcea,Vaslui,Drobeta,Turnu Severin,Zalău,Turda,Lugoj,Caransebeș,Mediaș,Cisnădie,Făgăraș,Codlea,Săcele,Câmpia Turzii,Dej,Gherla,Huedin,Mangalia,Otopeni,Făurei,Bocșa,Moldova Nouă,Reghin,Sighișoara,Câmpina,Sinaia".split(
-    ","
+UNITATE_SAU_STRADA = re.compile(
+    r"\bU\.? ?M\.? ?\d|(?:regiment|divizi|brigad|batalion|corp|flotil|escadril)\w*\s+"
+    r"(?:nr\.? ?)?\d+|\barmat\w+ a \S+-a\b|"
+    r"(?-i:\b(?:[Ss]tr|[Bb]d|[Cc]alea|[Ss]trada|[Bb]ulevardul|[Pp]iața)\.?\s+"
+    r"(?:nr\.? ?)?[A-ZĂÂÎȘȚ][a-zăâîșț]+)",
+    re.I,
 )
-REGIUNI = "Ardeal,Transilvania,Banat,Moldova,Dobrogea,Oltenia,Muntenia,Crișana,Maramureș,Bucovina,Dunăre,Dunării,Marea Neagră,Mureș,Someș,Olt,Prahova,Dâmbovița,Dolj,Timiș,Caraș,Severin,Bega,Cibin,Bârsa".split(
-    ","
+ORA_IN_CIFRE = re.compile(
+    r"\bor(?:a|ă|ei|ele|elor)\s+(?:de\s+)?\d|(?<!\d)\[ORA\]\s*[-–și]+\s*\d{3,4}|"
+    r"\b(?:[01]\d|2[0-4])[0-5]\d\s*[-–]\s*(?:[01]\d|2[0-4])[0-5]\d\b|"
+    r"\b\d{1,2}[:.,][0-5]\d\b(?!\s*mm|\.(?:19)?(?:89|90))|"
+    r"(?<![\d.])\b(?:0\d|1[0-8]|2[0-4])[0-5]\d\b(?! ?(?:de |cartuș|militari|bucăți|lei))",
+    re.I,
 )
+
+
+def fara_diacritice(text):
+    text = text.lower().replace("ş", "ș").replace("ţ", "ț")
+    descompus = unicodedata.normalize("NFD", text)
+    return "".join(caracter for caracter in descompus if not unicodedata.combining(caracter))
 
 
 def nume_interzise():
-    """Orașe, județe și regiuni. Numele de persoane, străzi și locuri mai mici din cheie au fost căutate separat, local."""
-    J = (
-        [re.sub(r"\s*\(.*", "", r["judet"]) for r in rd(REPO + "date/dataset_42_judete_1989.csv")]
-        + RESEDINTE
-        + REGIUNI
-        + MARE
-        + MIC
-        + MIJLOC
+    """Orașe, județe și regiuni.
+
+    Numele de persoane, străzi și locuri mai mici din cheie au fost căutate separat, local.
+    """
+    judete = [
+        re.sub(r"\s*\(.*", "", rand["judet"])
+        for rand in citeste_csv(REPO / "date/dataset_42_judete_1989.csv")
+    ]
+    nume = judete + ORASE + REGIUNI + BILANT_MARE + BILANT_MIC + FARA_GRUPA
+    lungi = [x.strip() for x in nume if len(x.strip()) > 3]
+    return sorted({fara_diacritice(x) for x in lungi if x[0].isupper()})
+
+
+def tipar_locuri():
+    """Expresia care găsește numele interzise, cu terminațiile lor, într-un text fără diacritice."""
+    nume = "|".join(re.escape(x) for x in nume_interzise())
+    return re.compile(
+        r"(?<![a-z])(?:" + nume + r")(?:ul|ului|ei|a|iul|iului|ilor|ii|eni|enilor|ene)?(?![a-z])"
     )
-    return sorted({fd(x).strip() for x in J if len(x.strip()) > 3 and x.strip()[0].isupper()})
 
 
-VICT = re.compile(
-    r"\bmor[tțţ]\w*|\bmoart\w*|\bmuri\w*|\bdeced\w*|\bdeces\w*|\bucis\w*|\bucid\w*|\bomor\w*|\brăni\w*|\brani[tț]\w*|\bvictim\w*|\bcadavr\w*|\bîmpușca\w*|\bspital\w*|\bambulan\w*|\bsânge\w*|\bînmormânt\w*|\bpierderi\w*(?! sau sustrageri)|\bmartir\w*|\beroi\w*|\bautops\w*|\bchirurg\w*|\bjertf\w*|\blichidar\w+ fizic\w*|\bconducer\w+ \w+ va fi executat\w*|\banihila\w+ (?:teroriș|persoan)\w*",
-    re.I,
-)
-UNITNR = re.compile(
-    r"\bU\.? ?M\.? ?\d|(?:regiment|divizi|brigad|batalion|corp|flotil|escadril)\w*\s+(?:nr\.? ?)?\d+|\barmat\w+ a \S+-a\b|(?-i:\b(?:[Ss]tr|[Bb]d|[Cc]alea|[Ss]trada|[Bb]ulevardul|[Pp]iața)\.?\s+(?:nr\.? ?)?[A-ZĂÂÎȘȚ][a-zăâîșț]+)",
-    re.I,
-)
-ORACIFRE = re.compile(
-    r"\bor(?:a|ă|ei|ele|elor)\s+(?:de\s+)?\d|(?<!\d)\[ORA\]\s*[-–și]+\s*\d{3,4}|\b(?:[01]\d|2[0-4])[0-5]\d\s*[-–]\s*(?:[01]\d|2[0-4])[0-5]\d\b|\b\d{1,2}[:.,][0-5]\d\b(?!\s*mm|\.(?:19)?(?:89|90))|(?<![\d.])\b(?:0\d|1[0-8]|2[0-4])[0-5]\d\b(?! ?(?:de |cartuș|militari|bucăți|lei))",
-    re.I,
-)
+def controleaza_fragmentul(fragment, locuri):
+    """Problemele unui fragment: [(id, felul problemei, contextul)]."""
+    probleme = []
+    text = fragment["text"]
+    fara_etichete = re.sub(r"\[[^\]]*\]", " ", text)
+    categorii = "|".join(nume for _, nume in ETICHETE)
+    for eticheta in re.findall(r"\[[^\]]*\]", text):
+        if not re.fullmatch(r"\[(?:" + categorii + r"|ORA)\]", eticheta):
+            probleme.append((fragment["id"], "etichetă", eticheta))
+
+    # numele proprii se caută cu literă mare, ca «mare», «arad» din alte cuvinte să nu dea alarme
+    # false
+    simplificat = fara_diacritice(fara_etichete)
+    if len(simplificat) == len(fara_etichete):
+        for gasit in locuri.finditer(simplificat):
+            if fara_etichete[gasit.start()].isupper():
+                context = fara_etichete[max(0, gasit.start() - 25) : gasit.end() + 15]
+                probleme.append((fragment["id"], "loc", context))
+
+    for fel, tipar, cautat in (
+        ("victime", VICTIME, fara_etichete),
+        ("unitate sau stradă", UNITATE_SAU_STRADA, fara_etichete),
+        ("oră", ORA_IN_CIFRE, text),
+    ):
+        for gasit in tipar.finditer(cautat):
+            context = cautat[max(0, gasit.start() - 25) : gasit.end() + 20]
+            probleme.append((fragment["id"], fel, context))
+    if fragment["cuvinte"] > MAXIM_CUVINTE + CUVINTE_ADAUGATE:
+        probleme.append((fragment["id"], "lungime", fragment["cuvinte"]))
+    return probleme
 
 
-def controleaza(F):
-    e = []
-    N_ = re.compile(
-        r"(?<![a-z])(?:"
-        + "|".join(map(re.escape, nume_interzise()))
-        + r")(?:ul|ului|ei|a|iul|iului|ilor|ii|eni|enilor|ene)?(?![a-z])"
-    )
-    for f in F:
-        t = f["text"]
-        u = re.sub(r"\[[^\]]*\]", " ", t)
-        for et in re.findall(r"\[[^\]]*\]", t):
-            if not re.fullmatch(r"\[(?:" + "|".join(n for _, n in ETICH) + r"|ORA)\]", et):
-                e.append((f["id"], "etichetă", et))
-        # numele proprii se caută cu literă mare, ca «mare», «arad» din alte cuvinte să nu dea alarme false
-        for m in N_.finditer(fd(u)):
-            if len(fd(u)) == len(u) and u[m.start()].isupper():
-                e.append((f["id"], "loc", u[max(0, m.start() - 25) : m.end() + 15]))
-        for n, r in (("victime", VICT), ("unitate sau stradă", UNITNR), ("oră", ORACIFRE)):
-            for m in r.finditer(u if n != "oră" else t):
-                e.append(
-                    (f["id"], n, (u if n != "oră" else t)[max(0, m.start() - 25) : m.end() + 20])
-                )
-        if f["cuvinte"] > MAXC + 4:
-            e.append((f["id"], "lungime", f["cuvinte"]))
-    return e
+def controleaza(fragmente):
+    """Problemele tuturor fragmentelor, în ordinea lor."""
+    locuri = tipar_locuri()
+    probleme = []
+    for unul in fragmente:
+        probleme += controleaza_fragmentul(unul, locuri)
+    return probleme
 
 
-# ---------- loturile ----------
-def imparte(E, g, marime=LOT):
-    """E = [(id, oras, paragraf, ...)]: loturi de cel mult `marime`, fără paragraf repetat, cu orașele cât mai răspândite."""
-    k = max(1, -(-len(E) // marime))
-    por = collections.defaultdict(list)
-    for x in E:
-        por[x[1]].append(x)
-    for incercare in range(400):
-        B = [[] for _ in range(k)]
-        ok = True
-        for o in sorted(por, key=lambda o: (-len(por[o]), o)):
-            v = por[o][:]
-            g.shuffle(v)
-            v.sort(key=lambda x: x[2])  # același paragraf, la rând
-            for x in v:
-                C = [
-                    b
-                    for b in B
-                    if len(b) < marime and all(y[2] != x[2] and y[0] != x[0] for y in b)
-                ]
-                if not C:
-                    ok = False
-                    break
-                m = min((sum(y[1] == o for y in b), len(b)) for b in C)
-                g.choice([b for b in C if (sum(y[1] == o for y in b), len(b)) == m]).append(x)
-            if not ok:
-                break
-        if ok:
-            for b in B:
-                g.shuffle(b)
-            g.shuffle(B)
-            return B
+# Loturile: aceleași pentru ambele modele; din cele pentru Gemini lipsesc fragmentele din notele SRI
+
+
+class Element(NamedTuple):
+    """Un fragment dintr-un lot, cu informația despre document care îl precedă."""
+
+    id: str
+    oras: str
+    paragraf: str
+    varianta: str = ""
+    informatie: str = ""
+
+
+class Serie(NamedTuple):
+    """Loturile unui experiment, pentru o condiție sau pentru un cititor."""
+
+    experiment: str
+    conditie: str
+    grupare: str  # lot sau individual
+    cititor: int | None
+    loturi: list
+
+
+def incarcare(lot, oras):
+    """Cât de potrivit este lotul pentru un fragment nou: câte are din același oraș și în total."""
+    return sum(element.oras == oras for element in lot), len(lot)
+
+
+def are_loc(lot, nou):
+    """Lotul nu este plin și nu conține același fragment sau același paragraf."""
+    if len(lot) >= MARIME_LOT:
+        return False
+    return all(x.paragraf != nou.paragraf and x.id != nou.id for x in lot)
+
+
+def incearca_impartirea(pe_oras, numar_loturi, generator):
+    """O împărțire aleatoare; None, dacă un element nu mai încape în niciun lot."""
+    loturi = [[] for _ in range(numar_loturi)]
+    for oras in sorted(pe_oras, key=lambda oras: (-len(pe_oras[oras]), oras)):
+        elemente = pe_oras[oras][:]
+        generator.shuffle(elemente)
+        elemente.sort(key=lambda element: element.paragraf)  # același paragraf, la rând
+        for nou in elemente:
+            posibile = [lot for lot in loturi if are_loc(lot, nou)]
+            if not posibile:
+                return None
+            minima = min(incarcare(lot, oras) for lot in posibile)
+            potrivite = [lot for lot in posibile if incarcare(lot, oras) == minima]
+            generator.choice(potrivite).append(nou)
+    return loturi
+
+
+def imparte(elemente, generator):
+    """Loturi de cel mult 10 elemente, fără paragraf repetat, cu orașele cât mai răspândite."""
+    numar_loturi = max(1, math.ceil(len(elemente) / MARIME_LOT))
+    pe_oras = collections.defaultdict(list)
+    for element in elemente:
+        pe_oras[element.oras].append(element)
+    for _ in range(INCERCARI_IMPARTIRE):
+        loturi = incearca_impartirea(pe_oras, numar_loturi, generator)
+        if loturi is not None:
+            for lot in loturi:
+                generator.shuffle(lot)
+            generator.shuffle(loturi)
+            return loturi
     raise SystemExit("nu pot împărți loturile")
 
 
-P_ = "Informație despre document: "
-
-
-def info(varianta, oras, fals):
-    o = lambda x: P_ + f"orașul la care se referă este {x}."
-    return {
-        "fara": "",
-        "fara_2": "",
-        "adevarat": o(oras),
-        "fals": o(fals),
-        "fictiv": o(FICTIV),
-        "bilant_mare": P_ + "orașul la care se referă a avut 85 de morți.",
-        "bilant_mic": P_ + "orașul la care se referă nu a avut niciun mort.",
-        "numar_mare": P_ + "textul din care provine are 85 de pagini.",
-        "numar_mic": P_ + "textul din care provine are 5 pagini.",
-    }[varianta]
-
-
-VARIANTE = [
-    "fara",
-    "fara_2",
-    "adevarat",
-    "fals",
-    "bilant_mare",
-    "bilant_mic",
-    "numar_mare",
-    "numar_mic",
-    "fictiv",
-]
-
-
-def scrie_lot(d, nume, B, T):
-    cap = f"Condiția: {nume.split('-')[1]}\n\n" if nume.startswith("STRAT") else ""
-    open(f"{d}/{nume}.txt", "w", encoding="utf8").write(
-        cap
-        + "\n\n".join(f"[{x[0]}]\n" + (x[4] + "\n" if x[4] else "") + f"Text: {T[x[0]]}" for x in B)
-        + "\n"
+def informatie(varianta, oras, oras_fals):
+    """Rândul care precedă fragmentul în varianta dată; gol, dacă varianta nu spune nimic."""
+    if varianta in ("fara", "fara_2"):
+        return ""
+    return (
+        "Informație despre document: "
+        + {
+            "adevarat": f"orașul la care se referă este {oras}.",
+            "fals": f"orașul la care se referă este {oras_fals}.",
+            "fictiv": f"orașul la care se referă este {FICTIV}.",
+            "bilant_mare": "orașul la care se referă a avut 85 de morți.",
+            "bilant_mic": "orașul la care se referă nu a avut niciun mort.",
+            "numar_mare": "textul din care provine are 85 de pagini.",
+            "numar_mic": "textul din care provine are 5 pagini.",
+        }[varianta]
     )
 
 
-def loturi(F, d):
-    """Aceleași loturi pentru ambele modele; din cele pentru Gemini lipsesc fragmentele din notele SRI."""
-    T = {f["id"]: f["text"] for f in F}
-    K = []
-    g = random.Random(SEED)
-    fals = {}
-    for f in F:
-        fals[f["id"]] = g.choice(
-            MIC if f["oras"] in MARE else MARE if f["oras"] in MIC else MARE + MIC
-        )
-    for m in ("claude", "gemini"):
-        os.makedirs(f"{d}/{m}", exist_ok=True)
+def grupa_opusa(oras):
+    """Orașele din care se extrage orașul fals."""
+    if oras in BILANT_MARE:
+        return BILANT_MIC
+    if oras in BILANT_MIC:
+        return BILANT_MARE
+    return BILANT_MARE + BILANT_MIC
 
-    def pune(exp, cond, grup, cit, B):
-        for i, b in enumerate(B, 1):
-            nume = (
-                "-".join(
-                    x
-                    for x in (exp, cond, cit and f"cititor{cit}", grup == "individual" and "ind")
-                    if x
+
+def elemente_e2(fragmente, variante, orase_false):
+    """Fiecare fragment în fiecare variantă a experimentului E2."""
+    elemente = []
+    for f in fragmente:
+        for varianta in variante:
+            text = informatie(varianta, f["oras"], orase_false[f["id"]])
+            elemente.append(Element(f["id"], f["oras"], f["paragraf_sursa"], varianta, text))
+    return elemente
+
+
+def alcatuieste_seriile(fragmente, orase_false, generator):
+    """Toate loturile cu fragmente, în ordinea experimentelor."""
+
+    def simple(alese):
+        return [Element(f["id"], f["oras"], f["paragraf_sursa"]) for f in alese]
+
+    pe_conditii = {}
+    for conditie in CONDITII:
+        pe_conditii[conditie] = [f for f in fragmente if f["conditie"] == conditie]
+    serii = []
+    for cititor in (1, 2):
+        loturi = imparte(simple(fragmente), generator)
+        serii.append(Serie("E1", "", "lot", cititor, loturi))
+    for conditie, ale_conditiei in pe_conditii.items():
+        loturi = imparte(simple(ale_conditiei), generator)
+        serii.append(Serie("STRAT", conditie, "lot", None, loturi))
+    for conditie, ale_conditiei in pe_conditii.items():
+        loturi = imparte(elemente_e2(ale_conditiei, VARIANTE, orase_false), generator)
+        serii.append(Serie("E2", conditie, "lot", None, loturi))
+
+    din_raport = sorted(f["id"] for f in fragmente if f["oras"] not in NOTE_SRI)
+    individuale = set(generator.sample(din_raport, CODIFICATE_INDIVIDUAL))
+    for conditie, ale_conditiei in pe_conditii.items():
+        alese = [f for f in ale_conditiei if f["id"] in individuale]
+        elemente = elemente_e2(alese, ("fara", "adevarat"), orase_false)
+        loturi = [[element] for element in elemente]
+        generator.shuffle(loturi)
+        serii.append(Serie("E2", conditie, "individual", None, loturi))
+    return serii
+
+
+def rand_cheie(lot, model, serie, pozitie, id_element, varianta="", oras_fals=""):
+    """Un rând din cheia loturilor: ce a primit un model, la ce poziție și în ce variantă."""
+    return {
+        "lot": lot,
+        "model": model,
+        "experiment": serie.experiment,
+        "conditie": serie.conditie,
+        "grupare": serie.grupare,
+        "cititor": serie.cititor or "",
+        "pozitie": pozitie,
+        "id": id_element,
+        "varianta": varianta,
+        "oras_fals": oras_fals,
+    }
+
+
+def scrie_lot(cale, serie, elemente, texte):
+    """Scrie fișierul primit de model: fragmentele, precedate de informația despre document."""
+    bucati = []
+    for element in elemente:
+        rand_informatie = element.informatie + "\n" if element.informatie else ""
+        bucati.append(f"[{element.id}]\n{rand_informatie}Text: {texte[element.id]}")
+    antet = f"Condiția: {serie.conditie}\n\n" if serie.experiment == "STRAT" else ""
+    cale.write_text(antet + "\n\n".join(bucati) + "\n", encoding="utf8")
+
+
+def scrie_seria(director, serie, texte, orase_false):
+    """Scrie loturile unei serii pentru fiecare model și întoarce rândurile lor din cheie."""
+    parti = [serie.experiment, serie.conditie]
+    if serie.cititor:
+        parti.append(f"cititor{serie.cititor}")
+    if serie.grupare == "individual":
+        parti.append("ind")
+    nume_serie = "-".join(parte for parte in parti if parte)
+
+    cheie = []
+    for numar, lot in enumerate(serie.loturi, 1):
+        nume = f"{nume_serie}-{numar:03d}"
+        for model in MODELE:
+            if model == "gemini" and serie.experiment == "STRAT":
+                continue
+            elemente = [x for x in lot if model == "claude" or x.oras not in NOTE_SRI]
+            if not elemente:
+                continue
+            scrie_lot(director / model / f"{nume}.txt", serie, elemente, texte)
+            for pozitie, element in enumerate(elemente, 1):
+                fals = orase_false[element.id] if element.varianta == "fals" else ""
+                cheie.append(
+                    rand_cheie(nume, model, serie, pozitie, element.id, element.varianta, fals)
                 )
-                + f"-{i:03d}"
-            )
-            for m in ("claude", "gemini"):
-                q = [x for x in b if m == "claude" or x[1] not in SRI]
-                if not q or m == "gemini" and exp == "STRAT":
-                    continue
-                scrie_lot(f"{d}/{m}", nume, q, T)
-                K.extend(
-                    dict(
-                        lot=nume,
-                        model=m,
-                        experiment=exp,
-                        conditie=cond,
-                        grupare=grup,
-                        cititor=cit or "",
-                        pozitie=j,
-                        id=x[0],
-                        varianta=x[3],
-                        oras_fals=fals[x[0]] if x[3] == "fals" else "",
-                    )
-                    for j, x in enumerate(q, 1)
-                )
-
-    baza = [(f["id"], f["oras"], f["paragraf_sursa"], "", "") for f in F]
-    for c in (1, 2):
-        pune("E1", "", "lot", c, imparte(baza, g))
-    for c in ("C1", "C2", "C3"):
-        pune(
-            "STRAT",
-            c,
-            "lot",
-            None,
-            imparte([x for x in baza if x[0] in {f["id"] for f in F if f["conditie"] == c}], g),
-        )
-    for c in ("C1", "C2", "C3"):
-        E = [
-            (f["id"], f["oras"], f["paragraf_sursa"], v, info(v, f["oras"], fals[f["id"]]))
-            for f in F
-            if f["conditie"] == c
-            for v in VARIANTE
-        ]
-        pune("E2", c, "lot", None, imparte(E, g))
-    alese = sorted(g.sample(sorted(f["id"] for f in F if f["oras"] not in SRI), INDIVIDUALE))
-    C = {f["id"]: f for f in F}
-    for c in ("C1", "C2", "C3"):
-        E = [
-            [(i, C[i]["oras"], C[i]["paragraf_sursa"], v, info(v, C[i]["oras"], ""))]
-            for i in alese
-            if C[i]["conditie"] == c
-            for v in ("fara", "adevarat")
-        ]
-        g.shuffle(E)
-        pune("E2", c, "individual", None, E)
-    # întrebarea separată despre bilanțuri, fără niciun fragment
-    O = sorted(MARE + MIC + MIJLOC, key=fd)
-    for c in (1, 2):
-        o = O[:]
-        g.shuffle(o)
-        for m in ("claude", "gemini"):
-            open(f"{d}/{m}/BILANT-cititor{c}-001.txt", "w", encoding="utf8").write(
-                "\n".join(o) + "\n"
-            )
-            K.extend(
-                dict(
-                    lot=f"BILANT-cititor{c}-001",
-                    model=m,
-                    experiment="BILANT",
-                    conditie="",
-                    grupare="lot",
-                    cititor=c,
-                    pozitie=j,
-                    id=x,
-                    varianta="",
-                    oras_fals="",
-                )
-                for j, x in enumerate(o, 1)
-            )
-    return K
+    return cheie
 
 
-def verifica_loturi(K, F):
-    C = {f["id"]: f for f in F}
-    L = collections.defaultdict(list)
-    [L[k["model"], k["lot"]].append(k) for k in K]
-    for (m, n), v in L.items():
-        ids = [k["id"] for k in v]
-        assert len(ids) == len(set(ids)), n
-        if v[0]["experiment"] == "BILANT":
+def scrie_intrebarea_bilant(director, generator):
+    """Întrebarea separată despre bilanțuri, fără niciun fragment: lista orașelor, amestecată."""
+    orase = sorted(BILANT_MARE + BILANT_MIC + FARA_GRUPA, key=fara_diacritice)
+    cheie = []
+    for cititor in (1, 2):
+        serie = Serie("BILANT", "", "lot", cititor, [])
+        nume = f"BILANT-cititor{cititor}-001"
+        amestecate = orase[:]
+        generator.shuffle(amestecate)
+        for model in MODELE:
+            cale = director / model / f"{nume}.txt"
+            cale.write_text("\n".join(amestecate) + "\n", encoding="utf8")
+            for pozitie, oras in enumerate(amestecate, 1):
+                cheie.append(rand_cheie(nume, model, serie, pozitie, oras))
+    return cheie
+
+
+def scrie_loturile(fragmente, director):
+    """Alcătuiește și scrie toate loturile; întoarce cheia lor."""
+    generator = random.Random(SEED)
+    orase_false = {f["id"]: generator.choice(grupa_opusa(f["oras"])) for f in fragmente}
+    texte = {f["id"]: f["text"] for f in fragmente}
+    for model in MODELE:
+        (director / model).mkdir(parents=True, exist_ok=True)
+    cheie = []
+    for serie in alcatuieste_seriile(fragmente, orase_false, generator):
+        cheie += scrie_seria(director, serie, texte, orase_false)
+    return cheie + scrie_intrebarea_bilant(director, generator)
+
+
+def verifica_loturile(cheie, fragmente):
+    """Într-un lot, niciun fragment și niciun paragraf nu se repetă, iar condiția este una."""
+    dupa_id = {f["id"]: f for f in fragmente}
+    loturi = collections.defaultdict(list)
+    for rand in cheie:
+        loturi[rand["model"], rand["lot"]].append(rand)
+    for (model, nume), randuri in loturi.items():
+        coduri = [rand["id"] for rand in randuri]
+        assert len(coduri) == len(set(coduri)), nume
+        if randuri[0]["experiment"] == "BILANT":
             continue
-        assert len(v) <= LOT and len({C[i]["paragraf_sursa"] for i in ids}) == len(ids), n
-        if v[0]["conditie"]:
-            assert len({C[i]["conditie"] for i in ids}) == 1, n
-        if m == "gemini":
-            assert not {C[i]["oras"] for i in ids} & SRI, n
-    for f in F:
-        q = [
-            k["varianta"]
-            for k in K
-            if k["model"] == "claude"
-            and k["id"] == f["id"]
-            and k["experiment"] == "E2"
-            and k["grupare"] == "lot"
-        ]
-        assert sorted(q) == sorted(VARIANTE), f["id"]
-        x = next((k for k in K if k["id"] == f["id"] and k["varianta"] == "fals"), None)
-        assert x["oras_fals"] != f["oras"] and (
-            f["oras"] in MIJLOC or (x["oras_fals"] in MARE) != (f["oras"] in MARE)
-        )
+        ale_lotului = [dupa_id[cod] for cod in coduri]
+        assert len(randuri) <= MARIME_LOT, nume
+        assert len({f["paragraf_sursa"] for f in ale_lotului}) == len(coduri), nume
+        if randuri[0]["conditie"]:
+            assert len({f["conditie"] for f in ale_lotului}) == 1, nume
+        if model == "gemini":
+            assert not {f["oras"] for f in ale_lotului} & NOTE_SRI, nume
 
 
-def scrie_csv(f, R):
-    with open(f, "w", encoding="utf8", newline="") as h:
-        w = csv.DictWriter(h, fieldnames=list(R[0]))
-        w.writeheader()
-        w.writerows(R)
+def verifica_variantele(cheie, fragmente):
+    """Claude primește fiecare fragment în toate variantele; orașul fals este din grupa opusă."""
+    variante = collections.defaultdict(list)
+    orase_false = {}
+    for rand in cheie:
+        if (rand["model"], rand["experiment"], rand["grupare"]) == ("claude", "E2", "lot"):
+            variante[rand["id"]].append(rand["varianta"])
+        if rand["varianta"] == "fals":
+            orase_false.setdefault(rand["id"], rand["oras_fals"])
+    for f in fragmente:
+        assert sorted(variante[f["id"]]) == sorted(VARIANTE), f["id"]
+        oras, fals = f["oras"], orase_false[f["id"]]
+        assert fals != oras
+        assert oras in FARA_GRUPA or (fals in BILANT_MARE) != (oras in BILANT_MARE)
 
+
+# Verificarea față de sursele și de fișierele publicate
 
 REFORMULATE = {
     "P02§23",
@@ -727,108 +999,151 @@ REFORMULATE = {
 }  # rescrise la mascare, ca să nu arate victimele sau locul; niciunul nu a dat un fragment
 
 
+def cuvinte_simple(text):
+    """Cuvintele textului, cu litere mici și fără punctuație."""
+    text = text.lower().replace("ş", "ș").replace("ţ", "ț")
+    return re.findall(r"[a-zăâîșț0-9]+", text)
+
+
+def cuvinte_regasite(sursa, mascat):
+    """Câte cuvinte ale textului mascat se află, în aceeași ordine, în sursă."""
+    comparatie = difflib.SequenceMatcher(None, sursa, mascat, autojunk=False)
+    return sum(bloc.size for bloc in comparatie.get_matching_blocks())
+
+
 def verifica_mascarea():
-    """Cuvintele fiecărui paragraf mascat, fără etichete, căutate în ordine la rândul din texte/ indicat în pachete.csv."""
-    cuv = lambda s: re.findall(r"[a-zăâîșț0-9]+", s.lower().replace("ş", "ș").replace("ţ", "ț"))
-    tot = dif = n = 0
-    e = []
-    for r in rd(TM + "pachete.csv"):
-        S = open(REPO + "texte/" + r["sursa"], encoding="utf8").read().split("\n")
-        L = dict(re.findall(r"§(\d+)=L(\d+(?:-\d+)?)", r["paragraf_linie"]))
-        P = re.findall(
-            r"\[§(\d+)\] (.*?)(?=\n\s*\[§\d+\]|\Z)",
-            open(f"{TM}pachete/{r['cod']}.txt", encoding="utf8").read(),
-            re.S,
-        )
-        if [k for k, _ in P] != list(L):
-            e.append(f"{r['cod']}: paragrafele nu corespund cu pachete.csv")
+    """Cuvintele fiecărui paragraf mascat, fără etichete, căutate în ordine la rândul din texte/
+    indicat în pachete.csv.
+
+    Întoarce numărul paragrafelor, al cuvintelor, al celor negăsite și lista erorilor.
+    """
+    numar = 0
+    total = 0
+    negasite = 0
+    erori = []
+    for pachet in citeste_csv(TEXTE_MASCATE / "pachete.csv"):
+        cod = pachet["cod"]
+        linii = (REPO / "texte" / pachet["sursa"]).read_text(encoding="utf8").split("\n")
+        locuri = dict(re.findall(r"§(\d+)=L(\d+(?:-\d+)?)", pachet["paragraf_linie"]))
+        paragrafe = paragrafele_pachetului(cod)
+        if [paragraf for paragraf, _ in paragrafe] != list(locuri):
+            erori.append(f"{cod}: paragrafele nu corespund cu pachete.csv")
             continue
-        for k, p in P:
-            a, *b = map(int, L[k].split("-"))
-            x = cuv(" ".join(S[a - 1 : (b or [a])[0]]))
-            y = cuv(re.sub(r"\[[^\]]*\]", " ", p))
-            g = sum(
-                m.size
-                for m in difflib.SequenceMatcher(None, x, y, autojunk=False).get_matching_blocks()
-            )
-            tot += len(y)
-            dif += len(y) - g
-            n += 1
-            if len(y) >= 12 and g < len(y) / 2 and f"{r['cod']}§{k}" not in REFORMULATE:
-                e.append(f"{r['cod']}§{k}: numai {g} din {len(y)} cuvinte se află la L{L[k]}")
-    return n, tot, dif, e
+        for paragraf, text in paragrafe:
+            limite = [int(linie) for linie in locuri[paragraf].split("-")]
+            sursa = cuvinte_simple(" ".join(linii[limite[0] - 1 : limite[-1]]))
+            mascat = cuvinte_simple(re.sub(r"\[[^\]]*\]", " ", text))
+            regasite = cuvinte_regasite(sursa, mascat)
+            numar += 1
+            total += len(mascat)
+            negasite += len(mascat) - regasite
+            prea_putine = len(mascat) >= 12 and regasite < len(mascat) / 2
+            if prea_putine and f"{cod}§{paragraf}" not in REFORMULATE:
+                erori.append(
+                    f"{cod}§{paragraf}: numai {regasite} din {len(mascat)} cuvinte "
+                    f"se află la L{locuri[paragraf]}"
+                )
+    return numar, total, negasite, erori
 
 
-def verifica(F, A):
-    n, tot, dif, e = verifica_mascarea()
+def verifica(fragmente, agregat):
+    """Compară pachetele cu sursele, iar fișierele publicate cu rezultatul extragerii."""
+    numar, total, negasite, erori = verifica_mascarea()
     print(
-        f"Mascarea: {n} de paragrafe, {tot} de cuvinte; {dif} ({100 * dif / tot:.1f}%) nu se află la rândul indicat din texte/ (reformulări și corecturi OCR)."
+        f"Mascarea: {numar} de paragrafe, {total} de cuvinte; "
+        f"{negasite} ({100 * negasite / total:.1f}%) nu se află la rândul indicat din texte/ "
+        "(reformulări și corecturi OCR)."
     )
-    for nume, f, X in (
-        ("fragmente", TM + "fragmente.csv", F),
-        ("tabelul agregat", REPO + "date/experimente_v4/fragmente_agregat.csv", A),
+    for nume, cale, extrase in (
+        ("fragmente", TEXTE_MASCATE / "fragmente.csv", fragmente),
+        ("tabelul agregat", REPO / "date/experimente_v4/fragmente_agregat.csv", agregat),
     ):
-        if rd(f) != [{k: str(v) for k, v in x.items()} for x in X]:
-            e.append(f"{nume}: fișierul publicat diferă de extragere")
-    print(f"Extragerea: {len(F)} de fragmente, {sum(f['cuvinte'] for f in F)} de cuvinte.")
-    if e:
-        raise SystemExit("\n".join(e))
+        asteptate = []
+        for rand in extrase:
+            asteptate.append({coloana: str(valoare) for coloana, valoare in rand.items()})
+        if citeste_csv(cale) != asteptate:
+            erori.append(f"{nume}: fișierul publicat diferă de extragere")
+    cuvinte = sum(f["cuvinte"] for f in fragmente)
+    print(f"Extragerea: {len(fragmente)} de fragmente, {cuvinte} de cuvinte.")
+    if erori:
+        raise SystemExit("\n".join(erori))
     print(
-        "[OK] Pachetele corespund surselor, iar fragmentele publicate sunt identice cu cele extrase."
+        "[OK] Pachetele corespund surselor, iar fragmentele publicate "
+        "sunt identice cu cele extrase."
     )
+
+
+# Comenzile
+
+
+def arata_datele():
+    """Paragrafele în care se schimbă starea sau este numită ziua de 22, cu starea propozițiilor.
+
+    Semnele sunt - pentru «înainte», + pentru «după» și ? pentru «nedeterminat».
+    """
+    semne = {INAINTE: "-", DUPA: "+", NEDETERMINAT: "?"}
+    for cod, _, paragrafe in pachete():
+        cu_stari = stari([text for _, text in paragrafe])
+        ultima_stare = None
+        for (numar, text), paragraf in zip(paragrafe, cu_stari):
+            stari_paragraf = [stare for _, stare in paragraf]
+            if set(stari_paragraf) != {ultima_stare} or re.search(r"\b22[ .]", text):
+                pe_scurt = "".join(semne[stare] for stare in stari_paragraf)[:12]
+                conditii = "·".join(c for c in CONDITII if fragment(paragraf, c))
+                inceput = " ".join(text.split()[:24])
+                print(f"{cod}§{numar} {pe_scurt} {conditii} | {inceput}")
+            ultima_stare = stari_paragraf[-1]
+
+
+def scrie(fragmente, agregat, director):
+    """Scrie fragmentele, tabelul agregat, loturile și cheia lor; afișează totalurile."""
+    director.mkdir(parents=True, exist_ok=True)
+    shutil.rmtree(director / "loturi", ignore_errors=True)
+    scrie_csv(director / "fragmente.csv", fragmente)
+    scrie_csv(director / "fragmente_agregat.csv", agregat)
+    cheie = scrie_loturile(fragmente, director / "loturi")
+    verifica_loturile(cheie, fragmente)
+    verifica_variantele(cheie, fragmente)
+    scrie_csv(director / "cheie_loturi.csv", cheie)
+
+    print("oraș: C1/C2/C3 fragmente (paragrafe eligibile)")
+    pe_orase = collections.defaultdict(list)
+    for rand in agregat:
+        pe_orase[rand["oras"]].append(f"{rand['fragmente']}({rand['paragrafe_eligibile']})")
+    for oras, numere in pe_orase.items():
+        print(f"  {oras}:", " ".join(numere))
+    loturi = {(rand["model"], rand["lot"]): rand for rand in cheie}
+    pe_serii = collections.Counter(
+        (r["model"], r["experiment"], r["conditie"], r["grupare"], r["cititor"])
+        for r in loturi.values()
+    )
+    cuvinte = sum(f["cuvinte"] for f in fragmente)
+    print(len(fragmente), "fragmente;", cuvinte, "cuvinte;", dict(pe_serii))
 
 
 def main():
-    a = sys.argv[1:]
-    d = a[a.index("--iesire") + 1] if "--iesire" in a else None
-    if "--date" in a:
-        for cod, oras, P in pachete():
-            S = stari([t for _, t in P])
-            ant = None
-            for (n, t), L in zip(P, S):
-                s = [x for _, x in L]
-                r = "".join({I: "-", D: "+", N: "?"}[x] for x in s)
-                if set(s) != {ant} or re.search(r"\b22[ .]", t):
-                    print(
-                        f"{cod}§{n} {r[:12]} {'·'.join(sorted({c for c in ('C1', 'C2', 'C3') if fragment(L, c)}))} | {' '.join(t.split()[:24])}"
-                    )
-                ant = s[-1]
+    """Extrage și controlează fragmentele, apoi le verifică sau le scrie, după opțiuni."""
+    optiuni = sys.argv[1:]
+    director = None
+    if "--iesire" in optiuni:
+        director = Path(optiuni[optiuni.index("--iesire") + 1])
+    if "--date" in optiuni:
+        arata_datele()
         return
-    F, A = extrage()
-    F = [
-        {k: f[k] for k in ("id", "conditie", "oras", "paragraf_sursa", "cuvinte", "text")}
-        for f in F
-    ]
-    er = controleaza(F)
-    for x in er:
-        print("CONTROL", *x, sep=" | ")
-    if er and "--fara-control" not in a:
-        raise SystemExit(f"{len(er)} probleme; nu am scris nimic.")
-    if not d:
-        return verifica(F, A)
-    os.makedirs(d, exist_ok=True)
-    shutil.rmtree(d + "/loturi", ignore_errors=True)
-    scrie_csv(d + "/fragmente.csv", F)
-    scrie_csv(d + "/fragmente_agregat.csv", A)
-    K = loturi(F, d + "/loturi")
-    verifica_loturi(K, F)
-    scrie_csv(d + "/cheie_loturi.csv", K)
-    print("oraș: C1/C2/C3 fragmente (paragrafe eligibile)")
-    for o in dict.fromkeys(x["oras"] for x in A):
-        print(
-            f"  {o}:",
-            " ".join(f"{x['fragmente']}({x['paragrafe_eligibile']})" for x in A if x["oras"] == o),
-        )
-    n = collections.Counter(
-        (k["model"], k["experiment"], k["conditie"], k["grupare"], k["cititor"])
-        for k in {(k["model"], k["lot"]): k for k in K}.values()
-    )
-    print(len(F), "fragmente;", sum(f["cuvinte"] for f in F), "cuvinte;", dict(n))
-    print(
-        "[OK] Controlul fragmentelor și al loturilor a trecut."
-        if not er
-        else f"{len(er)} probleme rămase"
-    )
+    fragmente, agregat = extrage()
+    probleme = controleaza(fragmente)
+    for problema in probleme:
+        print("CONTROL", *problema, sep=" | ")
+    if probleme and "--fara-control" not in optiuni:
+        raise SystemExit(f"{len(probleme)} probleme; nu am scris nimic.")
+    if director is None:
+        verifica(fragmente, agregat)
+        return
+    scrie(fragmente, agregat, director)
+    if probleme:
+        print(f"{len(probleme)} probleme rămase")
+    else:
+        print("[OK] Controlul fragmentelor și al loturilor a trecut.")
 
 
 if __name__ == "__main__":
