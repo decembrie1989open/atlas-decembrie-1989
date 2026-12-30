@@ -71,7 +71,7 @@ def prag(n):
         g = random.Random(T.SEED)
         y = a[:]
         V = []
-        for _ in range(T.N):
+        for _ in range(T.REPETARI):
             g.shuffle(y)
             V.append(abs(1 - sum((x - z) ** 2 for x, z in zip(a, y)) / den))
     V.sort(reverse=True)
@@ -98,7 +98,7 @@ def s1():
     for k in (1, 2):
         for g in combinations("ABC", k):
             q = perechi([r for r in C if r["codificator"] in g])
-            r, p = T.perm([x[0] for x in q], [x[1] for x in q])
+            r, p = T.permutare([x[0] for x in q], [x[1] for x in q])
             o.append(
                 (
                     "S1a",

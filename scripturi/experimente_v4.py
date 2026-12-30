@@ -14,7 +14,8 @@ import csv, os, random, statistics as st, sys, tempfile
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from teste_v4 import N, SEED, alfa, f3, f4, holm, kappa, perm, scor as scor_t1, spearman
+from teste_v4 import REPETARI as N, SEED, alfa, f3, f4, holm, kappa
+from teste_v4 import permutare as perm, scor as scor_t1, spearman
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MARE = {"Sibiu", "Brașov", "Brăila", "Craiova", "Constanța", "Arad"}
