@@ -1278,6 +1278,7 @@ main .refute-note { background: none; padding: 12px 0 0; border-left: 0; border-
 main .tldr-box { background: none; border: 0; border-top: 2px solid var(--ink); padding: 18px 0 0; }
 main header.hero h1 { font-size: clamp(31px, 3.1vw, 48px); }
 main section.band h2 { font-size: clamp(26px, 2.5vw, 38px); }
+main .hero-autor { margin: 18px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
 main .hero-below .cta-row { margin: 0 0 18px; }
 main .hero-below .pillar-preview { margin-bottom: 20px; }
 main .pillar-preview .pp-col { background: none; }

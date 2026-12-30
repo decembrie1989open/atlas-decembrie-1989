@@ -6,7 +6,7 @@
 
 O zonă marcată:   <!-- lucrare: LOC | CE | opțiuni -->…<!-- /lucrare -->
   LOC   numărul capitolului (8), „P1” (secțiunile de la începutul părții I, dinaintea capitolului 2), anexa (A, A.2, B, C, D, E.4, F), „ER” (erata v3.2–v4.2, din fișierul ei), „sinteza”
-  CE    titlu · titlu-intreg (cu „Ipoteza II.”) · numar · nota (LOC antet) · caseta [k] · intro · text · infirmare [k] · tabel k · legenda k · randuri k · sectiune: Titlul · procedee · surse · lista · enunt II (propoziția ipotezei, până la primul „;”)
+  CE    titlu · titlu-intreg (cu „Ipoteza II.”) · numar · nota și autor (LOC antet) · caseta [k] · intro · text · infirmare [k] · tabel k · legenda k · randuri k · sectiune: Titlul · procedee · surse · lista · enunt II (propoziția ipotezei, până la primul „;”)
         „sectiune: Titlul / 2” sau „/ Începutul grupei” alege o grupă, adică paragrafele de după un titlu îngroșat de la începutul unui paragraf (0 = cele dinaintea primului)
   opțiuni  tabele (tabelele rămân în text) · fara-titlu · carduri · rand (casete pe rânduri, cu tabele) · grupa-titlu · stats · p=1-2 (paragrafele indicate) · f=1-3 (frazele indicate) · fara-lead (fără titlul îngroșat) · inline (fără <p>)
 """
@@ -67,6 +67,7 @@ def blocuri(md,cap=None):
         elif l.startswith('!['): m=re.match(r'!\[(.+)\]\((?:\.\./)?(.+)\)$',l); pune('figura',(m[1],m[2]))
         elif cap is None:   # antetul lucrării
             if l.startswith('**Notă de versiune:**'): cap='antet'; pune('nota',l.split('**',2)[2].strip()); cap=None
+            if l.startswith('**Despre autor:**'): cap='antet'; pune('autor',l.split('**',2)[2].strip()); cap=None
         elif l.startswith('**Criteriul de infirmare'): pune('infirmare',l)
         elif re.fullmatch(r'\*\*[IVX]+\. [^*]+\*\*',l): pune('h3b',l[2:-2])
         elif re.fullmatch(r'\*[IVX]+\.\d+\. [^*]+\*',l): pune('h4',l[1:-1])
@@ -128,7 +129,7 @@ def alege(B,loc,ce,op):
     """Blocurile cerute de un marcaj."""
     C=[b for b in B if b.cap==loc]
     if not C: raise ValueError(f'{loc}: nu există în lucrare')
-    m=re.fullmatch(r'(caseta|infirmare|nota|enunt [IVX]+(?:\.[ab])?|titlu-intreg|numar|tabel|legenda|randuri|intro|text|titlu|procedee|surse|lista|erata)(?: (\d+))?|sectiune: (.+?)(?: / (.+))?',ce)
+    m=re.fullmatch(r'(caseta|infirmare|nota|autor|enunt [IVX]+(?:\.[ab])?|titlu-intreg|numar|tabel|legenda|randuri|intro|text|titlu|procedee|surse|lista|erata)(?: (\d+))?|sectiune: (.+?)(?: / (.+))?',ce)
     if not m: raise ValueError(f'marcaj necunoscut: {loc} | {ce}')
     if m[3]:
         S=[b for b in C if b.sect==m[3]]
@@ -142,7 +143,7 @@ def alege(B,loc,ce,op):
         return S
     if 'p' in op: a,_,z=op['p'].partition('-'); C=[b for b in C if b.fel=='p' and (b.sect is None)][int(a)-1:int(z or a)]
     if m[1].startswith('enunt'): return [[b for b in C if b.fel=='tabel'][1]]
-    fel,k=m[1],int(m[2] or 1); D={'caseta':'caseta','infirmare':'infirmare','tabel':'tabel','randuri':'tabel','legenda':'figura','titlu':'titlu','titlu-intreg':'titlu','numar':'titlu','nota':'nota'}
+    fel,k=m[1],int(m[2] or 1); D={'caseta':'caseta','infirmare':'infirmare','tabel':'tabel','randuri':'tabel','legenda':'figura','titlu':'titlu','titlu-intreg':'titlu','numar':'titlu','nota':'nota','autor':'autor'}
     if fel in D: X=[b for b in C if b.fel==D[fel] and not schema(b)]; X=X if fel=='infirmare' and not m[2] else X[k-1:k]
     elif fel=='intro': X=[b for b in C if b.sect is None and (b.fel in('p','lista') or schema(b))]
     elif fel=='surse': X=[b for b in C if b.fel=='tabel'][:1]
@@ -208,7 +209,7 @@ def zona(B,marcaj):
     for b in Y:
         if not(b.fel=='h3' and ('fara-titlu' in op or 'carduri' in op or 'rand' in op)) and 'f' not in op: b.folosit+=1
     if 'f' in op or 'fara-lead' in op or 'inline' in op:
-        P=[b for b in Y if b.fel=='p']; o=[]
+        P=[b for b in Y if b.fel in('p','autor')]; o=[]
         for b in P: h=lead(b)[1] if 'fara-lead' in op else b.html; o.append(fraze(b,h,op['f']) if 'f' in op else h)
         return ' '.join(re.sub(r'^<p>|</p>$','',x) for x in o) if 'inline' in op else '\n'.join(o)
     if fel=='enunt': return linie(next(c[1] for c in map(celule,Y[0].src[2:]) if c[0].strip('*')==ce.split()[1]).split(';')[0]+'.')
@@ -250,6 +251,7 @@ def pagina(B,nume,s):
     def f(m):
         try: h=zona(B,m[2])
         except (ValueError,IndexError,AttributeError,TypeError) as e: raise ValueError(f'{nume}: „{m[2]}”: {e}')
+        if not h.strip(): raise ValueError(f'{nume}: „{m[2]}”: zona rămâne goală')
         h=h.replace(f'href="{nume}#','href="#'); return m[1]+(h if '\n' not in h and len(h)<400 else '\n'+h+'\n')+m[4]
     return legende(B,MARCAJ.sub(f,s))
 def legende(B,s):

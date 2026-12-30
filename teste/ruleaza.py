@@ -438,7 +438,9 @@ def _():
     z=[c['name'] for c in json.loads(C('.zenodo.json'))['creators']]; c=re.findall(r'family-names: (\S+)\n +given-names: (\S+)',C('CITATION.cff'))
     if z!=[i]: e.append(f'.zenodo.json: {z}')
     if c!=[(f,p)]*2: e.append(f'CITATION.cff: {c}')
-    if not re.search(rf'(?m)^### Autorul\n\n{n} ',CORP): e.append('capitolul 6 nu cuprinde prezentarea autorului')
+    for x,s in ((LP,f'**Autor:** {n}  \n**Despre autor:** {n} '),('working-paper/atlas-december-1989-short-en.md',f'**Author:** {n}\n\n**About the author:** {n} ')):
+        if s not in (T if x==LP else C(x)): e.append(f'{x}: prezentarea autorului nu urmează după numele lui')
+    if not re.search(rf'<p class="hero-autor"><!-- [^>]*-->\s*{n} ',C('index.html').split('id="planse"')[0]): e.append('index.html: prezentarea autorului nu se află în antetul paginii')
     return e
 @test('Ofițerii desemnați prin funcție sunt anunțați lângă Figura 23, în lucrare și pe planșă')
 def _():

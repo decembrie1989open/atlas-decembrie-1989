@@ -2,6 +2,8 @@
 
 **Author:** Bogdan Cioc
 
+**About the author:** Bogdan Cioc has worked on projects in natural language processing. The perspective of the study is that of language technology, not that of a historian. The study is independent and belongs to the project *December 1989 · Open Data*, under whose name the previous versions were published.
+
 **Short English version, based on Working Paper v4.6 (December 2026) | December 1989 · Open Data (independent project in text and data analysis) | Concept DOI: `10.5281/zenodo.25481446`**
 
 **Interactive site and data (in Romanian):** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`
@@ -324,8 +326,6 @@ The tests, however, find only the kinds of error for which they were written.
 **Persons.** Only persons who held senior public office, public defendants and those named in the title of a judgment of the European Court of Human Rights are named. Victims, relatives and witnesses are not. The list of names replaced in the masked texts is not published. Masking is not anonymisation: the source of the fragments is public.
 
 **Use of artificial intelligence.** Large language models (Claude Opus 5.6 and Gemini 4 Carbon) were used for searching the corpus, formulating hypotheses, writing code, drafting and revision. Separate instances of Claude Opus 5.6 served as coders, and Gemini 4 Hydrogen repeated the experiments. This English version was drafted with the same assistance. After version 4.5, Claude Fable 5.2 (Anthropic) was used for a critical reading of the wording of the paper, the hypothesis files, the data documentation, the site, the figures and this English version: a separate instance read each part and proposed rewordings, clarifications and deletions, and a second instance checked each proposal before it was applied; proposals that affect substance were not applied but submitted to the author. In the same revision, Claude Sonnet 5.6 (Anthropic) was used to check visually the placement of text on the redrawn plates of the Romanian version. The author chose the questions and decided what was retained. Quotations and computed figures are checked with the public scripts, not taken from the memory of a model. This organisation of the work did not prevent all errors (Section 8). In the critical reading after version 4.5, the check by the second instance did not stop a figure taken from a different count than the one named in the sentence; the regression tests found it. The 161 changes to the Romanian text that added figures were then checked separately; for five of them, the source could not be consulted. The procedure does not replace evaluation by a historian.
-
-**The author.** Bogdan Cioc has worked on projects in natural language processing. The perspective of the study is that of language technology, not that of a historian. The study is independent and belongs to the project *December 1989 · Open Data*, under whose name the previous versions were published.
 
 **Status.** The study is a working paper that has not been peer reviewed. Comments and corrections are welcome.
 
