@@ -121,3 +121,6 @@ R119,nivelul de efort setat pe „extra”\.,v4.5,"Nivelul de efort folosit se n
 R120,un eveniment cunoscut mai ales din documente oficiale,v4.5,"Caracterizare fără sprijin a unui eveniment istoric major, cunoscut și din transmisii, presă și mărturii; reformulată la cererea autorului"
 R121,Ordinea descrisă nu a fost respectată de toate testele,v4.5,"Paragraful punea la un loc abateri de gravitate diferită și nu arăta consecința lor; reformulat la cererea autorului"
 R122,stabilite de autor; nu arată cauza,v4.5,"Verdictul Ipotezei I precizează că asocierea nu este confirmată pe date independente (hotărârea autorului)"
+R123,toate verificate automat; 49,v4.6,"Una dintre cele 194 de ancore indică o numărătoare, nu un citat; 193 sunt căutate automat (HIP-003)"
+R124,194 de ancore în fișele de ipoteză și,v4.6,"Antetul numea „verificate automat” toate ancorele; 193 au citat"
+R125,dacă între ele diferă cel mult patru cuvinte și reține,v4.6,"Regula unirii secvențelor omitea condiția distanței, egală în cele două texte cu o abatere de cel mult trei cuvinte"
