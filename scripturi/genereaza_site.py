@@ -134,6 +134,7 @@ TINTE = {
     "A": "anexe.html#anexele-a-e",
     "E": "anexe.html#anexele-a-e",
     "F": "anexe.html#ipoteze-de-lucru",
+    "G": "anexe.html#bibliografie",
     "P1": "metodologie.html#verificare",
 }
 # Numărul ipotezei și capitolul ei, după titlurile din lucrare: {"I": "8", …}.
@@ -145,8 +146,9 @@ IPOTEZE = {
 }
 
 SECTIUNEA_PROCEDEELOR = "Procedeele de calcul și scripturile"
-# În aceste secțiuni, toate valorile marcate în Markdown rămân în <code>.
-SECTIUNI_CU_COD = ("Bibliografie", "Sistemul de citare")
+# Aici, toate valorile marcate în Markdown rămân în <code>.
+SECTIUNEA_CU_COD = "Sistemul de citare"
+BIBLIOGRAFIA = "G"
 # În tabelele acestor capitole, prima celulă a fiecărui rând este antetul rândului.
 CAPITOLE_CU_ANTET_DE_RAND = {"1", "2", "4", "7", "19", "20", "B", "F", "P1"}
 # În tabelele acestor capitole, numerele ipotezelor și ale capitolelor devin linkuri.
@@ -242,7 +244,7 @@ class Cititor:
 
     def citeste_titlul(self, nivel, titlu):
         """Titlul unui capitol, al unei anexe sau al unui subcapitol; altfel, o secțiune."""
-        loc = re.match(r"(?:Anexa )?([A-F](?:\.\d+)?|\d+)\b", titlu)
+        loc = re.match(r"(?:Anexa )?([A-G](?:\.\d+)?|\d+)\b", titlu)
         self.grupa = 0
         if nivel == 2 or re.match(r"[AE]\.\d", titlu):
             self.capitol, self.sectiune = loc[1], None
@@ -479,10 +481,10 @@ def este_nota_de_tabel(text):
 
 def html_bloc(bloc):
     """Forma de pe site a unui bloc, în afară de tabele."""
-    cod_integral = bloc.sectiune in SECTIUNI_CU_COD
+    cod_integral = bloc.sectiune == SECTIUNEA_CU_COD or bloc.capitol == BIBLIOGRAFIA
     if bloc.fel == "titlu":
         titlu = re.sub(
-            r"^(?:Anexa [A-F] — |[0-9]+[.] (?:Ipoteza [IVX]+[.] )?)", "", fara_hip(bloc.sursa)
+            r"^(?:Anexa [A-G] — |[0-9]+[.] (?:Ipoteza [IVX]+[.] )?)", "", fara_hip(bloc.sursa)
         )
         return f"<h2>{html_linie(titlu)}</h2>"
     if bloc.fel in ("h3", "h3b"):
@@ -531,8 +533,11 @@ def pune_linkurile(blocuri):
     """
     corp = ""
     for i, bloc in enumerate(blocuri):
-        # în Anexa C, numai textul dinaintea primei secțiuni primește linkuri către surse
-        fara_surse = bloc.capitol == "C" and (bloc.sectiune is not None or bloc.fel == "tabel")
+        # bibliografia nu primește linkuri către surse, iar Anexa C, numai în textul dinaintea
+        # primei secțiuni
+        fara_surse = bloc.capitol == BIBLIOGRAFIA or (
+            bloc.capitol == "C" and (bloc.sectiune is not None or bloc.fel == "tabel")
+        )
         corp += f"<!--capitol {bloc.capitol} {int(fara_surse)}--><!--bloc {i}-->{bloc.html}"
     cu_linkuri, jurnal = legaturi.leaga(corp, TINTE)
     for i, continut in re.findall(r"(?s)<!--bloc (\d+)-->(.*?)(?=<!--capitol|\Z)", cu_linkuri):
@@ -708,7 +713,7 @@ def alege_dupa_fel(din_loc, loc, fel, numar):
     if fel == "procedee":
         return [bloc for bloc in din_loc if bloc.sectiune == SECTIUNEA_PROCEDEELOR]
     # text, lista, erata: anexele, erata veche („ER”) și sinteza intră întregi, cu tot cu început
-    intreg = loc[0] in "ABCDEFs"
+    intreg = loc[0] in "ABCDEFGs"
     return [
         bloc
         for bloc in din_loc

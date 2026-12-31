@@ -41,7 +41,7 @@ PAGINI = (
         "Capitolele 1, 7 și 20",
     ),
     ("actori.html", "Actorii și relațiile dintre ei", "Arborele actorilor, cu biografii și surse"),
-    ("anexe.html", "Anexele: reguli, dosar, surse și erată", "Anexele A–F"),
+    ("anexe.html", "Anexele: reguli, dosar, surse și erată", "Anexele A–G"),
 )
 
 # Pagina: (clasa culorii, eticheta, descrierea, rândurile).
@@ -124,14 +124,15 @@ CUPRINS = {
     ),
     "anexe.html": (
         "ox",
-        "Anexele A–F",
-        "Regulile și testele, dosarul documentar, sursele și corecturile.",
+        "Anexele A–G",
+        "Regulile și testele, dosarul documentar, sursele, corecturile și bibliografia.",
         [
             ("A, E", "anexele-a-e", "Regulile și testele; dosarul documentar"),
             ("B", "anexa-b", "Abrevieri și notații"),
             ("C", "anexa-c", "Lista celor 43 de surse"),
             ("D", "anexa-d", "Erată"),
             ("F", "ipoteze-de-lucru", "Ipotezele de lucru care nu au fost reținute"),
+            ("G", "bibliografie", "Bibliografie"),
         ],
     ),
 }
@@ -201,7 +202,7 @@ def figurile_capitolelor(lucrare):
     capitol = None
     figuri = {}
     for rand in lucrare.split("\n"):
-        if titlu := re.match(r"## (?:(\d+)\.|Anexa ([A-F])\b)", rand):
+        if titlu := re.match(r"## (?:(\d+)\.|Anexa ([A-G])\b)", rand):
             capitol = titlu[1] or titlu[2]
         elif legenda := re.match(r"!\[Figura (\d+) ", rand):
             figuri.setdefault(capitol, []).append(int(legenda[1]))

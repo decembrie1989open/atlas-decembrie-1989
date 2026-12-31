@@ -108,7 +108,7 @@ def adrese_din_anexa_c():
     surse, episoade, dosar = {}, {}, {}
     lucrare = LP.read_text(encoding="utf8")
     inceput = lucrare.rindex("### Surse complementare")
-    sfarsit = lucrare.index("### Bibliografie")
+    sfarsit = lucrare.index("\n## ", inceput)
     for rand in lucrare[inceput:sfarsit].splitlines():
         celule = [celula.strip() for celula in rand.strip("|").split("|")]
         if len(celule) != 3:
@@ -494,7 +494,7 @@ class Legator:
                     linkuri.append((inceput, sfarsit, self.tinta(numar)))
         if self.capitol != "ER":  # în erata v3.2–v4.2, numerele anexelor sunt cele vechi
             for inceput, sfarsit, anexa in elementele_enumerarii(
-                r"Anex(?:a|ei|ele|elor)", r"[A-F](?:\.\d+)?\b", self.text
+                r"Anex(?:a|ei|ele|elor)", r"[A-G](?:\.\d+)?\b", self.text
             ):
                 if anexa != self.capitol:
                     linkuri.append((inceput, sfarsit, self.tinta(anexa)))

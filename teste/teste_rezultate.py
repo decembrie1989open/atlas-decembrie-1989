@@ -983,7 +983,7 @@ def coduri_pe_categorii(text, loc):
 
 def coduri_din_anexa_c():
     anexa = LUCRAREA[LUCRAREA.rindex("### Surse complementare") :]
-    return coduri_pe_categorii(anexa[: anexa.index("### Bibliografie")], "Anexa C")
+    return coduri_pe_categorii(anexa.split("\n## ")[0], "Anexa C")
 
 
 def coduri_din_atribuire():

@@ -752,7 +752,7 @@ def criteriile_de_retinere():
     erori = []
     if [numar for numar, _ in randuri] != ["1", "2", "3", "4"]:
         erori.append(f"criteriile din tabel sunt {[numar for numar, _ in randuri]}, nu 1–4")
-    anexa_f = TEXTUL.split("\n## Anexa F", 1)[1]
+    anexa_f = TEXTUL.split("\n## Anexa F", 1)[1].split("\n## ")[0]
     abandonate = re.findall(r"(?m)^\| `(HIP-\d{3})` \|", anexa_f)
     for numar, exemplu in randuri:
         for fisa in coduri_de_fise(exemplu):

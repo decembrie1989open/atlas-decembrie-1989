@@ -113,6 +113,15 @@ def corecturi_in_readme(readme):
     return {versiune: in_litere.get(numar) or int(numar) for numar, versiune in perechi}
 
 
+def anexele_din_readme(readme):
+    """O anexă a lucrării care lipsește din lista anexelor din README sau are acolo alt titlu."""
+    erori = []
+    for titlu in re.findall(r"(?m)^## (Anexa [A-Z] — [^:(\n]+)", LUCRAREA):
+        if f"- **{titlu.strip()}" not in readme:
+            erori.append(f"README nu enumeră „{titlu.strip()}”")
+    return erori
+
+
 def numarul_corecturilor(readme, anexe):
     """O corectură adăugată în erată fără ca numerele din README și de pe site să fie schimbate."""
     in_erata = corecturi_in_erata()
@@ -177,6 +186,7 @@ def readme_si_zenodo():
     return (
         titlul_si_sinteza(readme, json.loads(citeste_text(".zenodo.json")))
         + numarul_corecturilor(readme, anexe)
+        + anexele_din_readme(readme)
         + tabelele_din_anexe(anexe)
         + capitolele_din_readme(readme)
     )
@@ -726,7 +736,7 @@ def etichetele_din_linkuri(xml):
 def adresele_din_bibliografie():
     """(autor, an) → adresele lucrărilor lui din acel an, fără partea de după „#”."""
     adrese = {}
-    bibliografie = LUCRAREA[LUCRAREA.index("\n### Bibliografie") :].split("\n## ")[0]
+    bibliografie = LUCRAREA.split("\n## Anexa G — Bibliografie\n")[1].split("\n## ")[0]
     for rand in bibliografie.split("\n"):
         if not rand.startswith("- "):
             continue

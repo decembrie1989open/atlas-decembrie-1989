@@ -12,7 +12,7 @@ ACTORI = 30  # numărul fișelor din actori.html
 MINIM_PLIABILE = 50  # sub acest număr, testul nu mai recunoaște rândurile pliabile
 
 # Numerele capitolelor sau literele anexelor unei pagini: „Capitolele 8–10”, „Anexele A–F”.
-CAPITOLELE_PAGINII = r"(?:Capitol(?:ul|ele)|Anexele) (\d+(?:–\d+)?(?:(?:, | și )\d+)*|[A-F]–[A-F])"
+CAPITOLELE_PAGINII = r"(?:Capitol(?:ul|ele)|Anexele) (\d+(?:–\d+)?(?:(?:, | și )\d+)*|[A-G]–[A-G])"
 INCEPUTUL_PAGINII = 9000  # caracterele de după meniu în care se află numerele capitolelor
 
 
@@ -508,7 +508,7 @@ def capitolele_si_figurile_lor():
     capitol = None
     capitole, figuri = [], {}
     for rand in LUCRAREA.split("\n"):
-        if titlu := re.match(r"## (?:(\d+)\.|Anexa ([A-F])\b)", rand):
+        if titlu := re.match(r"## (?:(\d+)\.|Anexa ([A-G])\b)", rand):
             capitol = titlu[1] or titlu[2]
             capitole.append(capitol)
         elif figura := re.match(r"!\[Figura (\d+) ", rand):

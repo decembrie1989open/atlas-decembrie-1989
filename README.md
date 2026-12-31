@@ -150,11 +150,13 @@ Rechizitoriul din 2022 atribuie forțelor MApN circa 12,6 milioane de cartușe t
 
 - **Anexa A — Datele, regulile și testele** (A.1–A.9): testele complete pe județe, regula codificării C1–C4, codificarea și localizarea deceselor din București, relațiile textuale, explicația procedurală a mențiunilor din rechizitorii, atestările termenului „terorist”, neconcordanțele numerice, debutul focului în 14 orașe, dintre care unul rămâne nedatat și codificarea deceselor de la Timișoara.
 - **Anexa B — Abrevieri și notații**
-- **Anexa C — Lista celor 43 de surse**, sursele complementare și bibliografia
+- **Anexa C — Lista celor 43 de surse** și sursele complementare
 - **Anexa D — Erată**: corespondența numerelor vechi cu cele noi, corecturile din v4.3, v4.4, v4.6 și v4.7, reformulările din v4.3, titlurile reformulate în v4.6 și un rezumat al versiunilor anterioare
 - **Anexa E — Dosar documentar** (E.1–E.13): materialul istoric strâns în timpul studiului, cu versiunile contradictorii și contraprobele; metoda și rezultatele statistice sau textuale pot fi evaluate fără el
+- **Anexa F — Ipotezele de lucru care nu au fost reținute**: conținutul fiecăreia, elementele păstrate în lucrare și motivul abandonării
+- **Anexa G — Bibliografie**: izvoarele și lucrările citate
 
-Abrevierile, sursele și erata sunt disponibile și pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html).
+Abrevierile, sursele, erata, ipotezele nereținute și bibliografia sunt disponibile și pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html).
 
 ## Reproducerea calculelor
 
@@ -202,7 +204,7 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `actori.html` | Actorii: funcțiile, afilierile atribuite și conflictele, la patru momente, cu sursa fiecăreia și, unde a fost găsită, cu contraproba; fotografiile se află în `img-actori/` |
 | `metodologie.html` | Metoda (capitolele 2–6) și tabelul interactiv al celor 42 de unități teritoriale |
 | `ghid.html` | Ghidul pentru istorici, juriști și jurnaliști (capitolul 19) |
-| `anexe.html` | Lista secțiunilor din Anexele A și E, abrevieri, surse, bibliografie, erată și ipotezele de lucru care nu au fost reținute (Anexa F) |
+| `anexe.html` | Lista secțiunilor din Anexele A și E, abrevieri, surse, erată, ipotezele de lucru care nu au fost reținute (Anexa F) și bibliografia (Anexa G) |
 | `assets/` | Stilurile și scripturile comune ale site-ului |
 | `working-paper/` | Lucrarea v4.7 și versiunea ei scurtă în engleză, în Markdown și PDF |
 | `en/` | Pagina versiunii engleze |
