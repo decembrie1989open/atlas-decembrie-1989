@@ -1,4 +1,4 @@
-/* Funcții comune și lightbox pentru cele 14 planșe — Atlas Decembrie 1989 (Working Paper v3.8) */
+/* Funcții comune și lightbox pentru cele 15 planșe — Atlas Decembrie 1989 (Working Paper v3.8) */
 const FIGURES = [
   {src:"figuri/fig5_metodologie_pipeline.png", cap:"Figura 3 — Etapele de lucru: corpus, ipoteze, protocol și codificare, verificare după tipul probei, verdict, control și evaluare"},
   {src:"figuri/fig1_harta_romania_hip016.png", cap:"Figura 18 — Morții de după 22 decembrie pe județe și testul efectivelor județene ale Securității (HIP-016); geometria județelor: Runfola et al. 2020"},
@@ -13,7 +13,8 @@ const FIGURES = [
   {src:"figuri/fig12_asincronie_intuneric_hip028.png", cap:"Figura 27 — Ora primului foc terestru în orașele cu debut documentat (HIP-028)"},
   {src:"figuri/fig13_semnatura_balistica_hip029.png", cap:"Figura 28 — Muniția raportată la numărul morților, pe locuri documentate (HIP-029)"},
   {src:"figuri/fig3_doua_revolutii_decuplate_hip018.png", cap:"Figura 40 — Morții din Faza 1 și din Faza 2 în cele 40 de județe din provincie (HIP-018)"},
-  {src:"figuri/fig14_orbire_cibernetica_hip023.png", cap:"Figura 41 — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023)"}
+  {src:"figuri/scheme/e3.png", cap:"Figura 41 — Titularii funcțiilor de conducere la nivel central, 21–31 decembrie 1989, și intervalele în care sursele nu concordă"},
+  {src:"figuri/fig14_orbire_cibernetica_hip023.png", cap:"Figura 42 — Producția raportată și cea reală de energie: 4 decembrie 1989 și diferențele din 4–8 decembrie (HIP-023)"}
 ];
 
 let lbIdx = 0;

@@ -12,7 +12,7 @@ ACTORI = 30  # numărul fișelor din actori.html
 MINIM_PLIABILE = 50  # sub acest număr, testul nu mai recunoaște rândurile pliabile
 
 # Numerele capitolelor sau literele anexelor unei pagini: „Capitolele 8–10”, „Anexele A–F”.
-CAPITOLELE_PAGINII = r"(?:Capitol(?:ul|ele)|Anexele) (\d+(?:–\d+)?(?:(?:, | și )\d+)*|[A-G]–[A-G])"
+CAPITOLELE_PAGINII = r"(?:Capitol(?:ul|ele)|Anexele) (\d+(?:–\d+)?(?:(?:, | și )\d+)*|[A-H]–[A-H])"
 INCEPUTUL_PAGINII = 9000  # caracterele de după meniu în care se află numerele capitolelor
 
 
@@ -123,9 +123,16 @@ def adrese_publicate():
 
 
 def legendele_planselor():
-    """Imaginea → legenda ei, din lucrare, fără schemele explicative."""
+    """Imaginea → legenda ei, din lucrare, fără figurile explicative.
+
+    Planșa conducerii este redată ca text, deci imaginea ei stă alături de figurile explicative.
+    """
     figuri = re.findall(r"!\[(Figura \d[^\]]+)\]\(([^)]+)\)", LUCRAREA)
-    return {cale.split("../")[-1]: legenda for legenda, cale in figuri if "/scheme/" not in cale}
+    return {
+        cale.split("../")[-1]: legenda
+        for legenda, cale in figuri
+        if "/scheme/" not in cale or cale.endswith("/scheme/e3.png")
+    }
 
 
 def lista_mariri():
@@ -165,7 +172,7 @@ def eroare_ipoteza(plansa, numar, adresa, tinte):
 def erori_plansa(plansa, miniatura, pozitie, imagini_marite, legende, tinte):
     """Imaginea, legenda, mărirea, miniatura, poziția și linkul unei planșe din carusel.
 
-    `pozitie` este textul „1 din 14”; `imagini_marite`, imaginile din assets/site.js.
+    `pozitie` este textul „1 din 15”; `imagini_marite`, imaginile din assets/site.js.
     """
     imagine = re.search(r'<img src="([^"]+)"', plansa)[1]
     numar = re.search(r"<strong>Figura (\w+)</strong>", plansa)[1]
@@ -179,7 +186,8 @@ def erori_plansa(plansa, miniatura, pozitie, imagini_marite, legende, tinte):
     if {imagini_marite[i] for i in mariri} != {imagine}:
         erori.append(f"Figura {numar}: mărirea deschide altă planșă")
     numar_anuntat, titlu_anuntat, imagine_mica, numar_scris, titlu_scris = miniatura
-    aceeasi_figura = numar_anuntat == numar_scris == numar and f"figuri/{imagine_mica}" == imagine
+    aceeasi_imagine = imagine_mica == imagine.rsplit("/", 1)[1]
+    aceeasi_figura = numar_anuntat == numar_scris == numar and aceeasi_imagine
     if not aceeasi_figura or titlu_anuntat != titlu_scris:
         erori.append(f"Figura {numar}: miniatura este {miniatura}")
     if f'aria-label="{pozitie}"' not in plansa:
@@ -308,7 +316,7 @@ def clase_fara_stil():
             folosite.update(atribut.split())
         ale_paginii = clase_cu_stil(" ".join(re.findall(r"(?s)<style.*?</style>", pagina)))
         for clasa in sorted(folosite - comune - ale_paginii - FARA_STIL):
-            if not re.fullmatch(r"fx-[mgc]\d+", clasa):  # clasa proprie a unei figuri, ca reper
+            if not re.fullmatch(r"fx-[mgce]\d+", clasa):  # clasa proprie a unei figuri, ca reper
                 erori.append(f"{nume}: clasa „{clasa}” nu are stil")
     return erori
 
@@ -508,7 +516,7 @@ def capitolele_si_figurile_lor():
     capitol = None
     capitole, figuri = [], {}
     for rand in LUCRAREA.split("\n"):
-        if titlu := re.match(r"## (?:(\d+)\.|Anexa ([A-G])\b)", rand):
+        if titlu := re.match(r"## (?:(\d+)\.|Anexa ([A-H])\b)", rand):
             capitol = titlu[1] or titlu[2]
             capitole.append(capitol)
         elif figura := re.match(r"!\[Figura (\d+) ", rand):

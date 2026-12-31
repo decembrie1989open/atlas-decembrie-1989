@@ -14,7 +14,7 @@ conțin număr, titlu sau trimitere la capitol.
   Fig. 25  -> fig7_audit_matematic_si_cedo_v2.png             (Ipoteza VII · HIP-011 + HIP-013)
   Fig. 26  -> fig6_audit_pista_sovietica_v2.png     (Ipoteza VIII · HIP-012 + HIP-010 + HIP-005)
   Fig. 40  -> fig3_doua_revolutii_decuplate_hip018.png        (Ipoteza I · HIP-018)
-  (Fig. 22, 23, 27, 28 și 41 -> scripturi/generate_pillar3_figures.py)
+  (Fig. 22, 23, 27, 28 și 42 -> scripturi/generate_pillar3_figures.py)
 
 Datele și textele figurilor sunt scrise în program; numai contururile județelor se citesc din
 fișier. Coordonatele și mărimile sunt în pixeli ai imaginii finale; înmulțirea cu SCARA se face
@@ -1257,9 +1257,9 @@ def make_fig5():
             "6",
             "Controlul și evaluarea",
             OCHRE,
-            "648 de texte între ghilimele",
+            "650 de texte între ghilimele",
             [
-                "492 de citate din surse, regăsite la locul indicat; 156 declarate separat",
+                "492 de citate din surse, regăsite la locul indicat; 158 declarate separat",
                 "teste de regresie la fiecare modificare",
                 "neefectuate: codificarea de către persoane, evaluarea de către un istoric",
             ],

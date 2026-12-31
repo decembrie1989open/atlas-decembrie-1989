@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Figurile explicative ale metodei (m1–m16), ghidului (g1–g8) și concluziilor (c1–c3).
+"""Figurile explicative: metoda (m1–m16), ghidul (g1–g8), concluziile (c1–c3) și Anexa E.3 (e3).
 
-Fiecare figură are o singură definiție. Codurile m1–c3 numesc fișierele și adresele de pe site și nu
+Fiecare figură are o singură definiție. Codurile m1–e3 numesc fișierele și adresele de pe site și nu
 se schimbă; numărul tipărit este cel din legenda lucrării.
 
 Rulare:
@@ -34,6 +34,7 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
+from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
@@ -2099,6 +2100,165 @@ def explicatiile():
     )
 
 
+# E3. Conducerea la nivel central, 21–31 decembrie
+
+CONDUCEREA = "date/comanda_centrala_1989.csv"
+PLECAREA = "1989-12-22 12:06"  # elicopterul cu care pleacă Nicolae Ceaușescu
+SFARSITUL_AXEI = "1990-01-01"
+# coloanele axei: eticheta, precizarea, momentul de la care încep și lățimea lor relativă
+ZILELE_AXEI = (
+    ("21", "", "1989-12-21", 0.9),
+    ("22", "până la 12:06", "1989-12-22", 1.8),
+    ("22", "după 12:06", PLECAREA, 1.75),
+    ("23", "", "1989-12-23", 1.5),
+    ("24", "", "1989-12-24", 1.35),
+    ("25", "", "1989-12-25", 1.1),
+    ("26", "", "1989-12-26", 0.9),
+    ("27", "", "1989-12-27", 0.7),
+    ("28", "", "1989-12-28", 0.8),
+    ("29", "", "1989-12-29", 0.7),
+    ("30", "", "1989-12-30", 1.35),
+    ("31", "", "1989-12-31", 1.95),
+)
+# statutul din tabel și explicația lui din legendă
+STATUTE = (
+    ("vechi", "conducerea de până la 22 decembrie și persoanele numite de ea"),
+    ("nou", "conducerea de după 22 decembrie și persoanele numite de ea"),
+    ("divergent", "surse care nu concordă sau conducere contestată"),
+    ("fara", "funcție fără titular, titular neindicat ori instituție desființată"),
+)
+# cum se scrie o oră aproximativă, în lista pentru ecrane înguste
+PARTILE_ZILEI = {"09": "dimineața", "15": "după-amiaza", "18": "seara", "20": "noaptea"}
+
+
+def momentul(text):
+    """Data din tabel; fără oră, ea înseamnă începutul zilei."""
+    return datetime.fromisoformat(text)
+
+
+def pozitia_pe_axa(moment):
+    """Locul unui moment pe axă, în procente; zilele au lățimi diferite."""
+    capete = [momentul(inceput) for _, _, inceput, _ in ZILELE_AXEI] + [momentul(SFARSITUL_AXEI)]
+    total = sum(latime for *_, latime in ZILELE_AXEI)
+    parcurs = 0
+    for i, (*_, latime) in enumerate(ZILELE_AXEI):
+        if moment < capete[i + 1]:
+            parte = (moment - capete[i]) / (capete[i + 1] - capete[i])
+            return 100 * (parcurs + parte * latime) / total
+        parcurs += latime
+    return 100.0
+
+
+def scrie_momentul(text, precizia):
+    """„22 dec., 12:06”, „23 dec., dimineața” sau „26 dec.”."""
+    moment = momentul(text)
+    if len(text) == len(SFARSITUL_AXEI):
+        return f"{moment.day} dec."
+    ora = f"{moment.hour}:{moment.minute:02d}"
+    if precizia == "aproximativ":
+        ora = PARTILE_ZILEI.get(text[11:13], ora)
+    return f"{moment.day} dec., {ora}"
+
+
+def scrie_intervalul(rand):
+    """Intervalul unui rând, scris în cuvinte."""
+    inceput = scrie_momentul(rand["de_la"], rand["precizia"])
+    sfarsit = scrie_momentul(rand["pana_la"], rand["precizia"])
+    if rand["de_la"] == ZILELE_AXEI[0][2]:
+        return f"până la {sfarsit}"
+    if rand["pana_la"] == SFARSITUL_AXEI:
+        return f"din {inceput}"
+    return f"{inceput} – {sfarsit}"
+
+
+BARA_SCURTA = 12  # procente din axă; textul unei bare mai scurte stă alături, dacă are loc
+
+
+def segmentul(rand, etaj, loc_liber):
+    """Bara unui titular; etajul 2 este folosit când două intervale se suprapun."""
+    stanga = pozitia_pe_axa(momentul(rand["de_la"]))
+    latime = pozitia_pe_axa(momentul(rand["pana_la"])) - stanga
+    al_doilea = " et2" if etaj == 2 else ""
+    alaturi = " alaturi" if loc_liber and latime < BARA_SCURTA else ""
+    titularul = f"<b>{rand['titularul']}</b> " if rand["titularul"] else ""
+    return (
+        f'<div class="fx-seg {rand["statutul"]}{al_doilea}{alaturi}" '
+        f'style="left:{stanga:.2f}%;width:{latime:.2f}%">'
+        f"<span>{titularul}<small>{rand['precizarea']}</small></span>"
+        f'<span class="fx-ax">{scrie_intervalul(rand)}</span></div>'
+    )
+
+
+def sursele_functiei(randuri):
+    """Sursele rândurilor, o singură dată fiecare, grupate după document."""
+    pe_document = {}
+    for rand in randuri:
+        for sursa in rand["surse"].split(" | "):
+            document, _, locul = sursa.rpartition(", ")
+            locuri = pe_document.setdefault(document or sursa, [])
+            if document and locul not in locuri:
+                locuri.append(locul)
+    scrise = []
+    for document, locuri in pe_document.items():
+        pagini = [locul.removeprefix("p. ") for locul in locuri]
+        if locuri and locuri[0].startswith("p. "):
+            pagini = ["p. " + ", ".join(sorted(pagini, key=int))]
+        scrise.append(", ".join([document, *pagini]))
+    return "; ".join(scrise)
+
+
+def randul_functiei(functia, randuri):
+    """O funcție: numele, barele titularilor și sursele."""
+    bare = ""
+    ocupat_pana_la = ""
+    etaje = 1
+    for rand in randuri:
+        etaj = 2 if rand["de_la"] < ocupat_pana_la else 1
+        etaje = max(etaje, etaj)
+        ocupat_pana_la = max(ocupat_pana_la, rand["pana_la"])
+        # După bară nu mai urmează nimic pe rândul ei, iar luna nu s-a încheiat.
+        loc_liber = rand["pana_la"] == max(r["pana_la"] for r in randuri) != SFARSITUL_AXEI
+        bare += segmentul(rand, etaj, loc_liber)
+    inaltime = " x2" if etaje == 2 else ""
+    return (
+        f'<div class="fx-cr"><span class="fx-h">{functia}</span>'
+        f'<div class="fx-linie{inaltime}">{bare}</div>'
+        f'<div class="fx-src">{sursele_functiei(randuri)}</div></div>'
+    )
+
+
+def conducerea():
+    """Titularii funcțiilor centrale, pe zile, așa cum îi indică sursele."""
+    functii = {}
+    for rand in citeste_csv(CONDUCEREA):
+        functii.setdefault(rand["functia"], []).append(rand)
+    zile = ""
+    fasii = []
+    for i, (ziua, precizarea, inceput, _) in enumerate(ZILELE_AXEI):
+        stanga = pozitia_pe_axa(momentul(inceput))
+        urmatorul = ZILELE_AXEI[i + 1][2] if i + 1 < len(ZILELE_AXEI) else SFARSITUL_AXEI
+        dreapta = pozitia_pe_axa(momentul(urmatorul))
+        # FUNDAL, nu „transparent”: în PDF, trecerea spre transparent lasă o linie întunecată.
+        culoarea = FUNDAL if i % 2 else "var(--fond)"
+        fasii.append(f"{culoarea} {stanga:.2f}% {dreapta:.2f}%")
+        zile += (
+            f'<span class="fx-ax" style="left:{stanga:.2f}%;width:{dreapta - stanga:.2f}%">'
+            f"<b>{ziua}</b> {precizarea}</span>"
+        )
+    legenda = "".join(
+        f'<span><i class="fx-seg {statut}"></i>{explicatie}</span>'
+        for statut, explicatie in STATUTE
+    )
+    return pe_randuri(
+        titlu("Titularii funcțiilor de conducere, 21–31 decembrie 1989"),
+        f'<div class="fx-cond" style="--zile:linear-gradient(90deg,{",".join(fasii)})">'
+        f'<div class="fx-cr cap"><span></span><div class="fx-linie">{zile}</div></div>',
+        *(randul_functiei(functia, randuri) for functia, randuri in functii.items()),
+        "</div>",
+        f'<div class="fx-jos fx-cheie">{legenda}</div>',
+    )
+
+
 # Figurile, în ordinea din lucrare
 
 FIGURI = {
@@ -2129,6 +2289,7 @@ FIGURI = {
     "C1": limitele,
     "C2": ipotezele,
     "C3": explicatiile,
+    "E3": conducerea,
 }
 
 
@@ -2144,7 +2305,7 @@ def fara_gradatii(figura_html):
     Servește la controlul cifrelor: fragmentele sunt citite direct din fișierul sursei.
     """
     return re.sub(
-        r'(?s)<div class="[^"]*\bfx-(?:ax|src)\b[^"]*">.*?</div>|<span class="fx-ax">.*?</span>|'
+        r'(?s)<div class="[^"]*\bfx-(?:ax|src)\b[^"]*">.*?</div>|<span class="fx-ax"[^>]*>.*?</span>|'
         r'<b class="fx-n">\d+</b>',
         " ",
         figura_html,
@@ -2153,7 +2314,7 @@ def fara_gradatii(figura_html):
 
 def nume(src):
     """„M1” pentru figuri/scheme/m1.png; None pentru o planșă obișnuită."""
-    gasit = re.search(r"figuri/scheme/([mgc]\d+)\.png$", src)
+    gasit = re.search(r"figuri/scheme/([mgce]\d+)\.png$", src)
     return gasit and gasit[1].upper()
 
 
@@ -2163,6 +2324,7 @@ def nume(src):
 # metadate.
 AMPRENTE = RADACINA / "figuri/amprente.tsv"
 FUNDAL = "#FAF9F6"
+PLANSA_CA_TEXT = "E3"  # planșă compusă aici, nu desenată; se numără între cele 15 planșe
 CHROMIUM_DEODATA = 4  # câte procese Chromium rulează în același timp
 
 
@@ -2190,6 +2352,9 @@ def cerute():
     imagini["scheme-en/harta.png"] = ("EN:HARTA", amprenta(harta + traduceri))
     for plansa in sorted((RADACINA / "figuri").glob("*.png")):
         imagini[f"mini/{plansa.name}"] = (plansa, amprenta(plansa.read_bytes()))
+    # Planșa redată ca text are și ea o miniatură, pentru caruselul primei pagini.
+    imaginea = f"{PLANSA_CA_TEXT.lower()}.png"
+    imagini[f"mini/{imaginea}"] = (SCHEME / imaginea, imagini[f"scheme/{imaginea}"][1])
     return imagini
 
 

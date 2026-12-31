@@ -5,7 +5,7 @@
 **Autor:** Bogdan Cioc  
 **Working Paper v4.7 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
-- **Lucrarea (PDF, 143 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
+- **Lucrarea (PDF, 145 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
 - **Versiunea scurtă în engleză / Short English version:** [pagina](https://decembrie1989open.github.io/atlas-decembrie-1989/en/) · [PDF](working-paper/atlas-december-1989-short-en.pdf) · [Markdown](working-paper/atlas-december-1989-short-en.md). Prezintă metoda și trei aplicații; lucrarea în română este textul de referință.
 - **Site interactiv:** [decembrie1989open.github.io/atlas-decembrie-1989](https://decembrie1989open.github.io/atlas-decembrie-1989/)
 - **DOI (toate versiunile):** [10.5281/zenodo.25481446](https://doi.org/10.5281/zenodo.25481446)
@@ -29,7 +29,7 @@ v4.7 revizuiește v4.6, fără modificarea datelor, a testelor statistice și a 
 | Surse externe, indicate prin link | 10 | 686.526 |
 | **Total analizat** | **43** | **1.400.902** |
 
-Fondul SRI 11408, declasificat la 22 decembrie 2022, reprezintă 22,1% dintre cuvinte; restul de 77,9% provine din alte surse. Fișele din `ipoteze/` conțin 194 de ancore către surse, iar lucrarea și site-ul, 648 de texte între ghilimele, dintre care 492 sunt citate din surse; celelalte 156 sunt titluri, nume de cauze, termeni discutați și formulări proprii, precum și șase ocurențe pentru care nu există un text de comparație, toate declarate în [`date/citate_exceptii.csv`](date/citate_exceptii.csv). Ancorele și citatele sunt verificate automat. Verificarea stabilește numai că textul citat există în sursă, la locul indicat; interpretarea și contextul omis rămân în afara ei. Raportul Senatului este folosit după o republicare online neoficială (Ziariști Online), necolaționată cu originalul; proveniența fiecărui text este descrisă în [`texte/README.md`](texte/README.md).
+Fondul SRI 11408, declasificat la 22 decembrie 2022, reprezintă 22,1% dintre cuvinte; restul de 77,9% provine din alte surse. Fișele din `ipoteze/` conțin 194 de ancore către surse, iar lucrarea și site-ul, 650 de texte între ghilimele, dintre care 492 sunt citate din surse; celelalte 158 sunt titluri, nume de cauze, termeni discutați și formulări proprii, precum și șase ocurențe pentru care nu există un text de comparație, toate declarate în [`date/citate_exceptii.csv`](date/citate_exceptii.csv). Ancorele și citatele sunt verificate automat. Verificarea stabilește numai că textul citat există în sursă, la locul indicat; interpretarea și contextul omis rămân în afara ei. Raportul Senatului este folosit după o republicare online neoficială (Ziariști Online), necolaționată cu originalul; proveniența fiecărui text este descrisă în [`texte/README.md`](texte/README.md).
 
 Sursele complementare oficiale (volumul I integral al rechizitoriului din 2019, ordonanțele din 2010 și 2015, sinteza Parchetelor Militare din 1992, încheierea Înaltei Curți din 2024, stenograma refăcută a teleconferinței din 20 decembrie, tabelul de frontieră din 1991, recensământul din 1992, documente militare din 1990–1991, fragmente din *Sinteza Parchetelor Militare (1990–1994)* și scanări din dosarul penal) și cele neoficiale (cea mai folosită fiind cartea lui Romeo Bălan despre victimele de la Timișoara) sunt citate prin link. Ele nu fac parte din corpus și nu intră în numărul de cuvinte sau în testele principale. Volumul I integral al rechizitoriului din 2019 servește măsurătorilor Ipotezelor IV și V, sinteza din 1992, unei comparații textuale, iar recensământul, controlului suplimentar al Ipotezei I. Lista lor se află în [`date/ATRIBUIRE_SI_SURSE.md`](date/ATRIBUIRE_SI_SURSE.md).
 
@@ -154,9 +154,10 @@ Rechizitoriul din 2022 atribuie forțelor MApN circa 12,6 milioane de cartușe t
 - **Anexa D — Erată**: corespondența numerelor vechi cu cele noi, corecturile din v4.3, v4.4, v4.6 și v4.7, reformulările din v4.3, titlurile reformulate în v4.6 și un rezumat al versiunilor anterioare
 - **Anexa E — Dosar documentar** (E.1–E.13): materialul istoric strâns în timpul studiului, cu versiunile contradictorii și contraprobele; metoda și rezultatele statistice sau textuale pot fi evaluate fără el
 - **Anexa F — Ipotezele de lucru care nu au fost reținute**: conținutul fiecăreia, elementele păstrate în lucrare și motivul abandonării
-- **Anexa G — Bibliografie**: izvoarele și lucrările citate
+- **Anexa G — Persoanele cu funcții de conducere numite în lucrare**: funcția din decembrie 1989, situația judiciară și locul în lucrare
+- **Anexa H — Bibliografie**: izvoarele și lucrările citate
 
-Abrevierile, sursele, erata, ipotezele nereținute și bibliografia sunt disponibile și pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html).
+Abrevierile, sursele, erata, ipotezele nereținute, persoanele și bibliografia sunt disponibile și pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html).
 
 ## Reproducerea calculelor
 
@@ -204,14 +205,14 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `actori.html` | Actorii: funcțiile, afilierile atribuite și conflictele, la patru momente, cu sursa fiecăreia și, unde a fost găsită, cu contraproba; fotografiile se află în `img-actori/` |
 | `metodologie.html` | Metoda (capitolele 2–6) și tabelul interactiv al celor 42 de unități teritoriale |
 | `ghid.html` | Ghidul pentru istorici, juriști și jurnaliști (capitolul 19) |
-| `anexe.html` | Lista secțiunilor din Anexele A și E, abrevieri, surse, erată, ipotezele de lucru care nu au fost reținute (Anexa F) și bibliografia (Anexa G) |
+| `anexe.html` | Lista secțiunilor din Anexele A și E, abrevieri, surse, erată, ipotezele de lucru care nu au fost reținute (Anexa F), persoanele cu funcții de conducere (Anexa G) și bibliografia (Anexa H) |
 | `assets/` | Stilurile și scripturile comune ale site-ului |
 | `working-paper/` | Lucrarea v4.7 și versiunea ei scurtă în engleză, în Markdown și PDF |
 | `en/` | Pagina versiunii engleze |
 | `texte/` | Cele 33 de texte incluse și descrierea regimului lor juridic |
-| `figuri/` | Cele 14 planșe (PNG, 300 DPI) și, în `figuri/scheme/`, imaginile celor 27 de figuri explicative (`m1`–`m16`, `g1`–`g8`, `c1`–`c3`), care pe site și în PDF sunt redate ca text (HTML), nu ca imagini; `figuri/scheme-en/` cuprinde cele opt figuri ale versiunii engleze |
+| `figuri/` | Cele 15 planșe, dintre care 14 ca imagini (PNG, 300 DPI), și, în `figuri/scheme/`, imaginile planșei conducerii (`e3`) și ale celor 27 de figuri explicative (`m1`–`m16`, `g1`–`g8`, `c1`–`c3`), care pe site și în PDF sunt redate ca text (HTML), nu ca imagini; `figuri/scheme-en/` cuprinde cele opt figuri ale versiunii engleze |
 | `ipoteze/` | Cele 18 fișe de lucru, fiecare cu ipoteza de care ține, verdictul și ancorele către surse |
-| `date/` | 28 dintre cele 30 de tabele cu date (celelalte două sunt în `texte_mascate/`), descrise în capitolul 3: datele pe județe și pe obiectivele din București, populația urbană din 1992, decesele de la Timișoara după 22 decembrie, totalurile din ordonanța din 2015, clasificarea pasajelor comune Raportului Senatului și rechizitoriilor, mențiunile actorilor, lista textelor între ghilimele care nu sunt citate din surse, codurile și răspunsurile din testele T1–T3 și din experimentele E1–E4, cu protocoalele lor, geometria hărții, atribuirea surselor. `DICTIONAR.md` explică fiecare coloană și fiecare cod |
+| `date/` | 29 dintre cele 31 de tabele cu date (celelalte două sunt în `texte_mascate/`), descrise în capitolul 3: datele pe județe și pe obiectivele din București, populația urbană din 1992, decesele de la Timișoara după 22 decembrie, totalurile din ordonanța din 2015, clasificarea pasajelor comune Raportului Senatului și rechizitoriilor, mențiunile actorilor, titularii funcțiilor centrale în 21–31 decembrie, lista textelor între ghilimele care nu sunt citate din surse, codurile și răspunsurile din testele T1–T3 și din experimentele E1–E4, cu protocoalele lor, geometria hărții, atribuirea surselor. `DICTIONAR.md` explică fiecare coloană și fiecare cod |
 | `texte_mascate/` | Textele mascate folosite la codificare, în care numele sunt înlocuite prin etichete: 18 pachete și cele 229 de fragmente ale experimentelor E1–E4 |
 | `scripturi/` | Scripturile de analiză și audit și cele care generează planșele, figurile explicative și textul site-ului |
 | `teste/` | Testele de regresie, rezultatele de referință și lista afirmațiilor retrase |

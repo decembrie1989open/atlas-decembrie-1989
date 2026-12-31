@@ -1,4 +1,4 @@
-/* Figurile explicative M1–M16, G1–G8, C1–C3 (scripturi/genereaza_figuri.py): aceleași reguli pe site, în PDF și în imagini. Mărimile sunt în em, deci figura urmează textul. */
+/* Figurile explicative M1–M16, G1–G8, C1–C3, E3 (scripturi/genereaza_figuri.py): aceleași reguli pe site, în PDF și în imagini. Mărimile sunt în em, deci figura urmează textul. */
 .fx { --a: #2560A8; --b: #B8761F; --rau: #8B1E24; --bun: #245B43; --cer: #16181D; --cer2: #3A3F4B; --sters: #5E6472; --linie: #C5BEB2; --fond: #F3F0EA; container-type: inline-size; font-size: 14.5px; line-height: 1.45; color: var(--cer); text-align: left; hyphens: manual; }
 .fx *, .fx *::before { box-sizing: border-box; }
 .fx ul, .fx ol, .fx li, .fx dl, .fx dt, .fx dd { margin: 0; padding: 0; font: inherit; max-width: none; color: inherit; text-align: left; text-indent: 0; }
@@ -158,6 +158,16 @@
 .fx table { width: 100%; margin: 0; border-collapse: collapse; font: inherit; font-size: .93em; background: #FFF; } .fx th, .fx td { padding: .35em .55em; border: 1px solid var(--linie); background: none; color: inherit; font: inherit; text-align: left; vertical-align: middle; } .fx th { font-weight: 700; background: var(--fond); font-size: .94em; line-height: 1.25; } .fx tr.x td { background: #FBF3F3; } .fx .p22 td { font-size: 1.25em; font-weight: 700; text-align: center; }
 .fx-calc { display: grid; grid-template-columns: 1fr 1fr; gap: .4em; max-width: 11em; padding: .7em; border: 1px solid var(--cer2); border-radius: .5em; background: var(--fond); } .fx-calc span { padding: .3em; border: 1px solid var(--linie); background: #FFF; text-align: center; font-weight: 700; font-size: 1.1em; }
 
+/* E3: conducerea la nivel central, pe zile */
+.fx-cr { display: grid; grid-template-columns: 10.5em minmax(0, 1fr); column-gap: 1em; padding: .5em 0 .45em; border-top: 1px solid var(--linie); } .fx-cr.cap { padding: 0; border: 0; }
+.fx-cr .fx-linie { position: relative; height: 3.3em; background: var(--zile); } .fx-cr .fx-linie.x2 { height: 3.7em; } .fx-cr.cap .fx-linie { height: 3.1em; }
+.fx-cr.cap .fx-ax { position: absolute; top: .3em; text-align: center; line-height: 1.2; } .fx-cr.cap .fx-ax b { display: block; font-size: 1.25em; color: var(--cer); }
+.fx .fx-cr .fx-src { grid-column: 2; margin: .25em 0 0; font: inherit; font-size: .82em; line-height: 1.35; color: var(--sters); }
+.fx-cond { margin: 0; } .fx-seg { color: #FFF; } .fx-seg.vechi { background: var(--sters); } .fx-seg.nou { background: var(--a); }
+.fx-seg.divergent { background: repeating-linear-gradient(135deg, #F6EBDA 0 .5em, #EBD6B5 .5em .75em); color: var(--cer); } .fx-seg.fara { background: #FFF; color: var(--cer2); outline: 1px dashed var(--sters); outline-offset: -1px; }
+.fx-linie .fx-seg { position: absolute; top: .1em; height: 3.55em; display: flex; align-items: center; justify-content: center; padding: 0 .3em; border: solid #FAF9F6; border-width: 0 1px; background-clip: padding-box; text-align: center; font-size: .88em; line-height: 1.12; } .x2 .fx-seg { height: 1.9em; } .fx-linie .fx-seg.et2 { top: 2.15em; } .fx-seg.alaturi > span { position: absolute; left: calc(100% + .5em); white-space: nowrap; color: var(--cer); } .fx-seg small { color: inherit; font-size: .92em; } .fx-seg .fx-ax { display: none; }
+.fx-cheie span { display: inline-flex; align-items: center; } .fx-cheie .fx-seg { flex: none; width: 1.7em; height: 1.05em; margin-right: .5em; }
+
 /* ecrane înguste: totul pe o coloană */
 @container (max-width: 44em) {
   .fx-2, .fx-flux, .fx-arb, .fx-faze, .fx-trepte { grid-template-columns: 1fr; gap: 1.6em; }
@@ -178,4 +188,6 @@
   .fx-rl .fx-pista.plina { grid-row: auto; } .fx-prag2 { display: none; }
   .fx-rd { grid-template-columns: 1.9em 1fr; gap: .2em .6em; } .fx-rd > :nth-child(n+3) { grid-column: 2; } .fx-ras dl { grid-template-columns: 1fr 1fr; gap: .4em 1.4em; }
   .fx-stiva.inalta { height: 3.6em; } .fx-stiva.inalta > i { font-size: .86em; }
+  .fx-cr { grid-template-columns: minmax(0, 1fr); row-gap: .3em; } .fx-cr.cap { display: none; } .fx .fx-cr .fx-src { grid-column: 1; }
+  .fx-cr .fx-linie, .fx-cr .fx-linie.x2 { height: auto; display: grid; gap: .25em; background: none; } .fx-linie .fx-seg, .fx-linie .fx-seg.alaturi > span { position: static; white-space: normal; } .fx-linie .fx-seg { width: auto !important; height: auto; display: block; padding: .35em .6em; border: 0; text-align: left; font-size: 1em; } .fx-seg .fx-ax { display: block; color: inherit; }
 }

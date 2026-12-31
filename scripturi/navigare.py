@@ -41,7 +41,7 @@ PAGINI = (
         "Capitolele 1, 7 și 20",
     ),
     ("actori.html", "Actorii și relațiile dintre ei", "Arborele actorilor, cu biografii și surse"),
-    ("anexe.html", "Anexele: reguli, dosar, surse și erată", "Anexele A–G"),
+    ("anexe.html", "Anexele: reguli, dosar, surse și erată", "Anexele A–H"),
 )
 
 # Pagina: (clasa culorii, eticheta, descrierea, rândurile).
@@ -124,7 +124,7 @@ CUPRINS = {
     ),
     "anexe.html": (
         "ox",
-        "Anexele A–G",
+        "Anexele A–H",
         "Regulile și testele, dosarul documentar, sursele, corecturile și bibliografia.",
         [
             ("A, E", "anexele-a-e", "Regulile și testele; dosarul documentar"),
@@ -132,7 +132,8 @@ CUPRINS = {
             ("C", "anexa-c", "Lista celor 43 de surse"),
             ("D", "anexa-d", "Erată"),
             ("F", "ipoteze-de-lucru", "Ipotezele de lucru care nu au fost reținute"),
-            ("G", "bibliografie", "Bibliografie"),
+            ("G", "persoane", "Persoanele cu funcții de conducere numite în lucrare"),
+            ("H", "bibliografie", "Bibliografie"),
         ],
     ),
 }
@@ -198,15 +199,15 @@ def interval_figuri(capitol, numere):
 
 
 def figurile_capitolelor(lucrare):
-    """Figurile fiecărui capitol și ale fiecărei anexe, după locul legendelor din lucrare."""
+    """Numerele figurilor fiecărui capitol și ale fiecărei anexe, după locul legendelor."""
     capitol = None
     figuri = {}
     for rand in lucrare.split("\n"):
-        if titlu := re.match(r"## (?:(\d+)\.|Anexa ([A-G])\b)", rand):
+        if titlu := re.match(r"## (?:(\d+)\.|Anexa ([A-H])\b)", rand):
             capitol = titlu[1] or titlu[2]
         elif legenda := re.match(r"!\[Figura (\d+) ", rand):
             figuri.setdefault(capitol, []).append(int(legenda[1]))
-    return {capitol: interval_figuri(capitol, numere) for capitol, numere in figuri.items()}
+    return figuri
 
 
 def rand_cuprins(fisier, rand, figuri, afisate):
@@ -217,15 +218,14 @@ def rand_cuprins(fisier, rand, figuri, afisate):
     """
     loc, ancora, text = rand
     locuri = str(loc).split(", ")  # „A, E” numește două anexe
-    figuri_noi = [figuri[cod] for cod in locuri if cod in figuri and cod not in afisate]
+    figuri_noi = [n for cod in locuri if cod not in afisate for n in figuri.get(cod, [])]
     afisate.update(locuri)
 
     adresa = f"{fisier}#{ancora}" if ancora else fisier
     numar = f"<!-- lucrare: {loc} | numar --><!-- /lucrare -->" if isinstance(loc, int) else loc
     titlu = text or f"<!-- lucrare: {loc} | titlu-intreg --><!-- /lucrare -->"
     if figuri_noi:
-        numerotare = ", ".join(figuri_noi).replace(", Fig.", " și")
-        titlu += f' <span class="tl-fig">({numerotare})</span>'
+        titlu += f' <span class="tl-fig">({interval_figuri(loc, figuri_noi)})</span>'
     return (
         f'          <li><a href="{adresa}"><span class="tl-code">{numar}</span>'
         f"<span>{titlu}</span></a></li>\n"

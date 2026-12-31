@@ -134,7 +134,8 @@ TINTE = {
     "A": "anexe.html#anexele-a-e",
     "E": "anexe.html#anexele-a-e",
     "F": "anexe.html#ipoteze-de-lucru",
-    "G": "anexe.html#bibliografie",
+    "G": "anexe.html#persoane",
+    "H": "anexe.html#bibliografie",
     "P1": "metodologie.html#verificare",
 }
 # Numărul ipotezei și capitolul ei, după titlurile din lucrare: {"I": "8", …}.
@@ -148,9 +149,9 @@ IPOTEZE = {
 SECTIUNEA_PROCEDEELOR = "Procedeele de calcul și scripturile"
 # Aici, toate valorile marcate în Markdown rămân în <code>.
 SECTIUNEA_CU_COD = "Sistemul de citare"
-BIBLIOGRAFIA = "G"
+BIBLIOGRAFIA = "H"
 # În tabelele acestor capitole, prima celulă a fiecărui rând este antetul rândului.
-CAPITOLE_CU_ANTET_DE_RAND = {"1", "2", "4", "7", "19", "20", "B", "F", "P1"}
+CAPITOLE_CU_ANTET_DE_RAND = {"1", "2", "4", "7", "19", "20", "B", "F", "G", "P1"}
 # În tabelele acestor capitole, numerele ipotezelor și ale capitolelor devin linkuri.
 CAPITOLE_CU_LINKURI_IN_TABEL = ("1", "20", "P1")
 
@@ -244,7 +245,7 @@ class Cititor:
 
     def citeste_titlul(self, nivel, titlu):
         """Titlul unui capitol, al unei anexe sau al unui subcapitol; altfel, o secțiune."""
-        loc = re.match(r"(?:Anexa )?([A-G](?:\.\d+)?|\d+)\b", titlu)
+        loc = re.match(r"(?:Anexa )?([A-H](?:\.\d+)?|\d+)\b", titlu)
         self.grupa = 0
         if nivel == 2 or re.match(r"[AE]\.\d", titlu):
             self.capitol, self.sectiune = loc[1], None
@@ -484,7 +485,7 @@ def html_bloc(bloc):
     cod_integral = bloc.sectiune == SECTIUNEA_CU_COD or bloc.capitol == BIBLIOGRAFIA
     if bloc.fel == "titlu":
         titlu = re.sub(
-            r"^(?:Anexa [A-G] — |[0-9]+[.] (?:Ipoteza [IVX]+[.] )?)", "", fara_hip(bloc.sursa)
+            r"^(?:Anexa [A-H] — |[0-9]+[.] (?:Ipoteza [IVX]+[.] )?)", "", fara_hip(bloc.sursa)
         )
         return f"<h2>{html_linie(titlu)}</h2>"
     if bloc.fel in ("h3", "h3b"):
@@ -695,8 +696,12 @@ def alege_din_sectiune(din_loc, loc, sectiune, grupa, optiuni):
 def alege_dupa_fel(din_loc, loc, fel, numar):
     """Blocurile unui capitol sau ale unei anexe, după conținutul cerut; `numar` este k."""
     if fel in FELUL_BLOCULUI:
+        # Figurile explicative intră întregi, cu „text”; legenda se cere numai pentru planșe.
         de_acest_fel = [
-            bloc for bloc in din_loc if bloc.fel == FELUL_BLOCULUI[fel] and not numele_schemei(bloc)
+            bloc
+            for bloc in din_loc
+            if bloc.fel == FELUL_BLOCULUI[fel]
+            and numele_schemei(bloc) in (None, False, figuri.PLANSA_CA_TEXT)
         ]
         if fel == "infirmare" and not numar:
             return de_acest_fel
@@ -713,7 +718,7 @@ def alege_dupa_fel(din_loc, loc, fel, numar):
     if fel == "procedee":
         return [bloc for bloc in din_loc if bloc.sectiune == SECTIUNEA_PROCEDEELOR]
     # text, lista, erata: anexele, erata veche („ER”) și sinteza intră întregi, cu tot cu început
-    intreg = loc[0] in "ABCDEFGs"
+    intreg = loc[0] in "ABCDEFGHs"
     return [
         bloc
         for bloc in din_loc
@@ -795,7 +800,10 @@ def html_zona(blocuri, marcaj):
     if fel == "randuri":
         return afisate[0].html.split("<tbody>\n")[1].split("\n</tbody>")[0]
     if fel == "legenda":
-        return re.sub(r"^<p>|</p>$|<a [^>]*>| &#8599;</a>|</a>", "", afisate[0].html)
+        scrisa = afisate[0].html
+        if numele_schemei(afisate[0]):  # planșa redată ca text: numai legenda ei, fără figură
+            scrisa = re.search(r"(?s)<figcaption>(.*)</figcaption>", scrisa)[1]
+        return re.sub(r"^<p>|</p>$|<a [^>]*>| &#8599;</a>|</a>", "", scrisa)
     if fel == "infirmare" and len(afisate) == 1:
         return fara_p(afisate[0].html)
     if fel == "infirmare":

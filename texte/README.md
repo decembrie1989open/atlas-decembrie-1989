@@ -52,6 +52,7 @@ Proveniența textelor condiționează folosirea lor. Volumele SRI sunt transcrie
 | `BALAN-2011.txt` | Romeo Bălan, *Victimele Revoluției* | `=== p. N ===` | `pdftotext -layout` |
 | `ICCJ-2024.txt` | Încheierea Înaltei Curți din 14 iunie 2024 | `=== p. N ===` | `pdftotext -layout` |
 | `STEN-1989.txt` | Stenogramele publicate de *Revista 22* | fără | textul paginii web |
+| `CFSN-1989.txt` | Decretele CFSN nr. 1, 3, 4, 20, 22 și 33 din 26–30 decembrie 1989 | `=== DECRET N ===` | textul paginilor Portalului legislativ |
 
 Primele patru fișiere sunt transcrieri sau prelucrări OCR ale studiului, nu surse independente; `audit_citate.py` numără separat citatele confirmate după ele. Piesele citate sub forma `Dosar` sunt disponibile numai ca imagini și nu au un text de comparație. Aceste fișiere conțin nume de persoane și nu se redistribuie. Prezența lor nu modifică rezultatele principale: `analyze_pillar2_pillar3.py` folosește numai `SINT-1992`, `CAAT-1991`, `ORD-2010` și `ORD-2015`, pentru comparațiile complementare din capitolul 10.
 

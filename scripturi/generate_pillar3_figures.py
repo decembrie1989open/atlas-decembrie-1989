@@ -4,7 +4,7 @@
   - Figura 23 -> fig11_selectie_biologica_hip022.png   (HIP-022, Ipoteza V)
   - Figura 27 -> fig12_asincronie_intuneric_hip028.png (HIP-028, Ipoteza IX)
   - Figura 28 -> fig13_semnatura_balistica_hip029.png  (HIP-029, Ipoteza X)
-  - Figura 41 -> fig14_orbire_cibernetica_hip023.png   (HIP-023, Anexa E.8)
+  - Figura 42 -> fig14_orbire_cibernetica_hip023.png   (HIP-023, Anexa E.8)
 
 Rulare: python3 -B scripturi/generate_pillar3_figures.py (cere biblioteca Pillow). Imaginile se
 scriu în figuri/.
@@ -1052,7 +1052,7 @@ def figura_28():
     salveaza(imagine, "fig13_semnatura_balistica_hip029.png")
 
 
-# Figura 41 (HIP-023, Anexa E.8): producția de energie raportată și cea reală
+# Figura 42 (HIP-023, Anexa E.8): producția de energie raportată și cea reală
 
 DESPARTIRE_41 = 850
 DREAPTA_PRODUCTIE = DESPARTIRE_41 - 30

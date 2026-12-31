@@ -32,6 +32,21 @@ Rânduri: 42. Un rând este un județ sau municipiul București. Efectivele și 
 | `inarmare_civili_buletin` | civilii au primit arme; numele coloanei este mai restrictiv decât conținutul, deoarece armele nu au fost date peste tot pe baza buletinului | `1` = da; `0` = sursele nu consemnează faptul |
 | `observatii` | precizări despre cifrele județului | text sau gol |
 
+### `comanda_centrala_1989.csv`
+Rânduri: 27. Un rând este un interval în care o funcție centrală a avut același titular ori același regim, între 21 și 31 decembrie 1989. Date extrase de autor din surse, cu fragmentul literal pe care se sprijină fiecare rând. Folosit la Figura 41 și în Anexa E.3 (Ipoteza II).
+
+| Coloana | Ce înseamnă | Valori |
+|---|---|---|
+| `functia` | funcția sau raportul de subordonare | text |
+| `titularul` | persoana sau instituția indicată de surse; celula goală înseamnă că funcția nu are titular sau că acesta nu este indicat | text; gol |
+| `precizarea` | temeiul sau felul exercitării, așa cum apare în figură | text sau gol |
+| `de_la` | începutul intervalului; o dată fără oră înseamnă începutul zilei | text: an-lună-zi, cu ora dacă este cunoscută |
+| `pana_la` | sfârșitul intervalului, care nu mai face parte din el; `1990-01-01` este limita perioadei studiate | text: an-lună-zi, cu ora dacă este cunoscută |
+| `precizia` | precizia celor două limite | `ora` = cel puțin o limită este dată de surse cu ora; `ziua` = numai ziua; `aproximativ` = o limită este dată ca parte a zilei și scrisă prin convenție: dimineața 9:00, după-amiaza 15:00, seara 18:00, noaptea 20:00 |
+| `statutul` | culoarea din figură | `vechi` = conducerea de până la 22 decembrie și persoanele numite de ea; `nou` = conducerea de după 22 decembrie și persoanele numite de ea; `divergent` = surse care nu concordă sau conducere contestată; `fara` = funcție fără titular, titular neindicat ori instituție desființată |
+| `surse` | locurile citate, despărțite prin ` \| ` | text |
+| `fragmente` | fragmentul literal din fiecare sursă, în aceeași ordine | text |
+
 ### `populatie_urbana_1992.csv`
 Rânduri: 42. Un rând este un județ sau municipiul București. Date preluate din recensământul din 7 ianuarie 1992, folosite la controlul Ipotezei I.
 

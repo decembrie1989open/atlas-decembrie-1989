@@ -299,6 +299,23 @@ def fisierele_figurilor():
                 for nume in folosite_de(functie, definitii):
                     citite = re.findall(r"[\w-]+\.csv", siruri[nume])
                     fisiere.setdefault(imagine, set()).update(citite)
+    fisiere.update(fisierele_figurilor_explicative())
+    return fisiere
+
+
+def fisierele_figurilor_explicative():
+    """La fel, pentru figurile din genereaza_figuri.py, unde un tabel leagă codul de funcție."""
+    sys.path.insert(0, str(RADACINA / "scripturi"))
+    import genereaza_figuri
+
+    program = (RADACINA / "scripturi/genereaza_figuri.py").read_text(encoding="utf8")
+    definitii = definitiile(ast.parse(program))
+    fisiere = {}
+    for codul, functie in genereaza_figuri.FIGURI.items():
+        citite = set()
+        for nume in folosite_de(functie.__name__, definitii):
+            citite.update(re.findall(r"[\w-]+\.csv", "\n".join(sirurile_nodului(definitii[nume]))))
+        fisiere[f"{codul.lower()}.png"] = citite
     return fisiere
 
 
@@ -326,7 +343,12 @@ def figura_este_desenata_din_fisier():
 
 
 # Prima literă a codului unei figuri explicative arată pagina pe care stă.
-PAGINA_FIGURILOR = {"M": "metodologie.html", "G": "ghid.html", "C": "concluzii.html"}
+PAGINA_FIGURILOR = {
+    "M": "metodologie.html",
+    "G": "ghid.html",
+    "C": "concluzii.html",
+    "E": "bucuresti.html",
+}
 
 
 def fara_etichete(html):
@@ -345,8 +367,16 @@ def cifre_absente_din_capitol(cod_figura, numar, figura):
     Sunt exceptate gradațiile axelor și fragmentele de document, citite direct din fișier;
     apelantul le elimină. Trimiterile la liniile surselor se elimină aici.
     """
-    capitol = re.search(rf"(?ms)^## (\d+)\.(?:(?!^## ).)*?!\[Figura {numar} —", LUCRAREA)[1]
-    textul_capitolului = re.search(rf"(?ms)^## {capitol}\. .*?(?=^## )", LUCRAREA)[0]
+    # Capitolul sau, pentru o figură din Anexa E, secțiunea ei.
+    inceputuri = r"## \d+\. |### E\.\d+ "
+    titluri = list(re.finditer(rf"(?m)^(?:{inceputuri})", LUCRAREA))
+    locul_figurii = LUCRAREA.index(f"![Figura {numar} —")
+    titlul = max((t for t in titluri if t.start() < locul_figurii), key=lambda t: t.start())
+    capitol = titlul[0].strip("# .")
+    sfarsitul = re.search(
+        r"(?m)^###? " if capitol[0] == "E" else r"(?m)^## ", LUCRAREA[titlul.end() :]
+    )
+    textul_capitolului = LUCRAREA[titlul.start() : titlul.end() + sfarsitul.start()]
     textul_capitolului = re.sub(r"!\[.*?\]\(.*?\)", "", textul_capitolului)
     textul_capitolului = textul_capitolului.replace("–", " ").replace("`", "")
     textul_figurii = re.sub(r"OFF-2019, L[\d–]+|Partea [IVX]+, L\d+", "", fara_etichete(figura))
@@ -393,7 +423,7 @@ def figurile_explicative():
     numere = {
         codul.upper(): numar
         for numar, codul in re.findall(
-            r"!\[Figura (\d+) — [^\]]+\]\(\.\./figuri/scheme/([mgc]\d+)\.png\)", LUCRAREA
+            r"!\[Figura (\d+) — [^\]]+\]\(\.\./figuri/scheme/([mgce]\d+)\.png\)", LUCRAREA
         )
     }
     if list(numere) != list(figuri):

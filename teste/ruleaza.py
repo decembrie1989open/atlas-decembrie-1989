@@ -21,6 +21,7 @@ from comun import OPTIUNI, TESTE  # noqa: E402
 # Fiecare modul își înregistrează testele la import, în ordinea de mai jos.
 import teste_rezultate  # noqa: E402, F401
 import teste_lucrare  # noqa: E402, F401
+import teste_conducere  # noqa: E402, F401
 import teste_site  # noqa: E402, F401
 import teste_publicare  # noqa: E402, F401
 import teste_cod  # noqa: E402, F401

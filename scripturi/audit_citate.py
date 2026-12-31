@@ -158,6 +158,8 @@ NUME = [
     (r"Mirea\b", "DOS-2016-cedo-ecaterina-mirea"),
     (r"Apostol\b", "DOS-2016-cedo-elena-apostol"),
     (r"CPEx", "PRM-1989-cpex-17dec"),
+    (r"Monitorul Oficial nr\. 1/1989", "PRM-1989-monitorul-oficial-nr1-22dec"),
+    (r"Monitorul Oficial nr\. 2/1989", "PRM-1989-monitorul-oficial-nr2-25dec"),
     (r"nr\. 9/1999|DOS-1999\b(?!-)", "DOS-1999-csj-sentinta9-timisoara"),
 ]
 PDF = {

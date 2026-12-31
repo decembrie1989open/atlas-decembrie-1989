@@ -135,7 +135,14 @@ def adrese_din_anexa_c():
     return surse, episoade, dosar
 
 
+def adresele_decretelor():
+    """Decretele CFSN din tabelul surselor complementare: {numărul: adresa}."""
+    rand = re.search(r"(?m)^\| `Decretul CFSN nr\. N/1989` \|.*$", LP.read_text(encoding="utf8"))
+    return dict(re.findall(r"\[nr\. (\d+)\]\((https?://[^)\s]+)\)", rand[0]))
+
+
 _surse_complementare, EPISOADE, DOSAR = adrese_din_anexa_c()
+DECRETE = adresele_decretelor()
 EXTERNE = adrese_din_atribuire() | _surse_complementare
 
 # Fragmentele Sintezei sunt publicate în locuri diferite: {pagina: adresa}.
@@ -448,7 +455,7 @@ class Legator:
 
     def linkurile_blocului(self):
         """Linkurile blocului, fără suprapuneri; are întâietate cel care începe primul."""
-        linkuri = [] if self.fara_surse else self.linkuri_surse()
+        linkuri = [] if self.fara_surse else self.linkuri_surse() + self.linkuri_decrete()
         linkuri += self.linkuri_capitole() + linkuri_fise(self.text) + linkuri_fisiere(self.text)
         limita = 0
         if self.in_erata() and len(self.celule) > 1:
@@ -494,7 +501,7 @@ class Legator:
                     linkuri.append((inceput, sfarsit, self.tinta(numar)))
         if self.capitol != "ER":  # în erata v3.2–v4.2, numerele anexelor sunt cele vechi
             for inceput, sfarsit, anexa in elementele_enumerarii(
-                r"Anex(?:a|ei|ele|elor)", r"[A-G](?:\.\d+)?\b", self.text
+                r"Anex(?:a|ei|ele|elor)", r"[A-H](?:\.\d+)?\b", self.text
             ):
                 if anexa != self.capitol:
                     linkuri.append((inceput, sfarsit, self.tinta(anexa)))
@@ -507,6 +514,18 @@ class Legator:
         return self.tinte.get(numar)
 
     # Trimiterile la surse
+
+    def linkuri_decrete(self):
+        """„Decretul CFSN nr. 3/1989”, „Decretele CFSN nr. 1 și 3/1989”: câte un link pe număr."""
+        linkuri = []
+        for enumerare in re.finditer(r"Decret(?:ul|ele) CFSN nr\. ([\d, și]+)/1989", self.text):
+            for numar in re.finditer(r"\d+", enumerare[1]):
+                inceput = enumerare.start(1) + numar.start()
+                adresa = DECRETE.get(numar[0])
+                if adresa is None:
+                    self.jurnal.append(f"decretul CFSN nr. {numar[0]} lipsește din Anexa C")
+                linkuri.append((inceput, inceput + len(numar[0]), adresa))
+        return linkuri
 
     def numeste(self, fel, sursa):
         """Reține sursa de la care pornesc trimiterile următoare de acest fel."""

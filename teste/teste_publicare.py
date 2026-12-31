@@ -736,7 +736,7 @@ def etichetele_din_linkuri(xml):
 def adresele_din_bibliografie():
     """(autor, an) → adresele lucrărilor lui din acel an, fără partea de după „#”."""
     adrese = {}
-    bibliografie = LUCRAREA.split("\n## Anexa G — Bibliografie\n")[1].split("\n## ")[0]
+    bibliografie = LUCRAREA.split("\n## Anexa H — Bibliografie\n")[1].split("\n## ")[0]
     for rand in bibliografie.split("\n"):
         if not rand.startswith("- "):
             continue
