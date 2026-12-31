@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481446.svg)](https://doi.org/10.5281/zenodo.25481446)
 
 **Autor:** Bogdan Cioc  
-**Working Paper v4.7 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
+**Working Paper v4.8 (decembrie 2026) · Decembrie 1989 · Open Data**, proiect independent de analiză de text și date.
 
 - **Lucrarea (PDF, 145 de pagini):** [working-paper/atlas-decembrie-1989-working-paper-v3.pdf](working-paper/atlas-decembrie-1989-working-paper-v3.pdf) · [versiunea Markdown](working-paper/atlas-decembrie-1989-working-paper-v3.md)
 - **Versiunea scurtă în engleză / Short English version:** [pagina](https://decembrie1989open.github.io/atlas-decembrie-1989/en/) · [PDF](working-paper/atlas-december-1989-short-en.pdf) · [Markdown](working-paper/atlas-december-1989-short-en.md). Prezintă metoda și trei aplicații; lucrarea în română este textul de referință.
@@ -19,7 +19,7 @@ Studiul examinează ce afirmații despre Revoluția din decembrie 1989 pot fi ve
 
 Rechizitoriul din 2019, sursa bilanțului pe județe, și cel din 29 iulie 2022, versiunea de referință a acuzării, sunt acte pe care nicio instanță nu le-a confirmat pe fond; cauza a fost restituită definitiv la parchet la 20 septembrie 2024. Toate persoanele acuzate beneficiază de prezumția de nevinovăție.
 
-v4.7 revizuiește v4.6, fără modificarea datelor, a testelor statistice și a verdictelor. Titlul și rezumatul folosesc termenul *modele mari de limbaj* (*Large Language Models*, LLM). Criteriile după care au fost reținute ipotezele sunt prezentate într-un tabel, cu aplicarea lor la Ipoteza III și cu exemple de ipoteze nereținute. Programele și testele de regresie au fost rescrise pentru a fi citite mai ușor, iar rezultatele lor au rămas aceleași. Patru neconcordanțe dintre text și programe sunt corectate (Anexa D). Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D. Erata enumeră cele 220 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, 1 în v3.7, 69 în v3.8, 2 în v3.8.1, 25 în v4.0, 3 în v4.1, 2 în v4.2, 2 în v4.3, 6 în v4.4, 31 în v4.6 și 4 în v4.7; v4.5 nu conține corecturi. Cele din v4.3, v4.4, v4.6 și v4.7 se află în Anexa D, iar celelalte, împreună cu istoricul versiunilor, pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html#anexa-d) și în [`erata-v3.2-v4.2.md`](working-paper/erata-v3.2-v4.2.md).
+v4.8 revizuiește v4.7, fără modificarea testelor statistice, a datelor lor și a verdictelor. O figură nouă (Figura 41) prezintă titularii funcțiilor de conducere la nivel central între 21 și 31 decembrie 1989 și intervalele în care sursele nu concordă; datele ei formează un tabel nou. Anexa G enumeră persoanele cu funcții de conducere numite în lucrare, iar bibliografia formează Anexa H. Două erori sunt corectate (Anexa D). Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D. Erata enumeră cele 222 de corecturi: 30 introduse în v3.2, 28 în v3.3, 15 în v3.4, 2 în v3.6, 1 în v3.7, 69 în v3.8, 2 în v3.8.1, 25 în v4.0, 3 în v4.1, 2 în v4.2, 2 în v4.3, 6 în v4.4, 31 în v4.6, 4 în v4.7 și 2 în v4.8; v4.5 nu conține corecturi. Cele din v4.3, v4.4, v4.6, v4.7 și v4.8 se află în Anexa D, iar celelalte, împreună cu istoricul versiunilor, pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html#anexa-d) și în [`erata-v3.2-v4.2.md`](working-paper/erata-v3.2-v4.2.md).
 
 ## Corpusul
 
@@ -151,7 +151,7 @@ Rechizitoriul din 2022 atribuie forțelor MApN circa 12,6 milioane de cartușe t
 - **Anexa A — Datele, regulile și testele** (A.1–A.9): testele complete pe județe, regula codificării C1–C4, codificarea și localizarea deceselor din București, relațiile textuale, explicația procedurală a mențiunilor din rechizitorii, atestările termenului „terorist”, neconcordanțele numerice, debutul focului în 14 orașe, dintre care unul rămâne nedatat și codificarea deceselor de la Timișoara.
 - **Anexa B — Abrevieri și notații**
 - **Anexa C — Lista celor 43 de surse** și sursele complementare
-- **Anexa D — Erată**: corespondența numerelor vechi cu cele noi, corecturile din v4.3, v4.4, v4.6 și v4.7, reformulările din v4.3, titlurile reformulate în v4.6 și un rezumat al versiunilor anterioare
+- **Anexa D — Erată**: corespondența numerelor vechi cu cele noi, corecturile din v4.3, v4.4, v4.6, v4.7 și v4.8, reformulările din v4.3, titlurile reformulate în v4.6 și un rezumat al versiunilor anterioare
 - **Anexa E — Dosar documentar** (E.1–E.13): materialul istoric strâns în timpul studiului, cu versiunile contradictorii și contraprobele; metoda și rezultatele statistice sau textuale pot fi evaluate fără el
 - **Anexa F — Ipotezele de lucru care nu au fost reținute**: conținutul fiecăreia, elementele păstrate în lucrare și motivul abandonării
 - **Anexa G — Persoanele cu funcții de conducere numite în lucrare**: funcția din decembrie 1989, situația judiciară și locul în lucrare
@@ -207,7 +207,7 @@ Scriptul `analyze_pillar2_pillar3.py` recalculează și totalurile pe categorii 
 | `ghid.html` | Ghidul pentru istorici, juriști și jurnaliști (capitolul 19) |
 | `anexe.html` | Lista secțiunilor din Anexele A și E, abrevieri, surse, erată, ipotezele de lucru care nu au fost reținute (Anexa F), persoanele cu funcții de conducere (Anexa G) și bibliografia (Anexa H) |
 | `assets/` | Stilurile și scripturile comune ale site-ului |
-| `working-paper/` | Lucrarea v4.7 și versiunea ei scurtă în engleză, în Markdown și PDF |
+| `working-paper/` | Lucrarea v4.8 și versiunea ei scurtă în engleză, în Markdown și PDF |
 | `en/` | Pagina versiunii engleze |
 | `texte/` | Cele 33 de texte incluse și descrierea regimului lor juridic |
 | `figuri/` | Cele 15 planșe, dintre care 14 ca imagini (PNG, 300 DPI), și, în `figuri/scheme/`, imaginile planșei conducerii (`e3`) și ale celor 27 de figuri explicative (`m1`–`m16`, `g1`–`g8`, `c1`–`c3`), care pe site și în PDF sunt redate ca text (HTML), nu ca imagini; `figuri/scheme-en/` cuprinde cele opt figuri ale versiunii engleze |

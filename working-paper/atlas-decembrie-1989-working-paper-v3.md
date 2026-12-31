@@ -2,10 +2,10 @@
 
 **Autor:** Bogdan Cioc  
 **Despre autor:** Bogdan Cioc a lucrat în proiecte de prelucrare automată a limbajului. Perspectiva studiului este cea a tehnologiei limbajului, nu cea a unui istoric. Lucrarea este independentă și face parte din proiectul *Decembrie 1989 · Open Data*, sub numele căruia au fost publicate versiunile anterioare.  
-**Working Paper v4.7 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
+**Working Paper v4.8 (decembrie 2026) | Decembrie 1989 · Open Data (proiect independent de analiză de text și date) | Concept DOI: `10.5281/zenodo.25481446`**  
 **Site interactiv și date:** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`  
 **Corpus analizat:** 43 de surse, 1.400.902 cuvinte (77,9% din afara Fondului SRI): 33 de texte incluse în repository și 10 surse externe, indicate prin link | 193 de ancore cu citat în fișele de ipoteză și 492 de citate în lucrare și pe site, verificate automat | 15 planșe și 27 de figuri explicative  
-**Notă de versiune:** v4.7 revizuiește v4.6, fără modificarea datelor, a testelor statistice și a verdictelor. Titlul și rezumatul folosesc termenul *modele mari de limbaj* (*Large Language Models*, LLM). Criteriile după care au fost reținute ipotezele sunt prezentate într-un tabel, cu aplicarea lor la Ipoteza III și cu exemple de ipoteze nereținute. Programele și testele de regresie au fost rescrise pentru a fi citite mai ușor, iar rezultatele lor au rămas aceleași. Patru neconcordanțe dintre text și programe sunt corectate (Anexa D). Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D, iar corecturile din v3.2–v4.2, în erata de pe site.
+**Notă de versiune:** v4.8 revizuiește v4.7, fără modificarea testelor statistice, a datelor lor și a verdictelor. O figură nouă (Figura 41) prezintă titularii funcțiilor de conducere la nivel central între 21 și 31 decembrie 1989 și intervalele în care sursele nu concordă; datele ei formează un tabel nou. Anexa G enumeră persoanele cu funcții de conducere numite în lucrare, iar bibliografia formează Anexa H. Două erori sunt corectate (Anexa D). Structura rămâne cea din v4.3: partea I prezintă metoda, iar partea a II-a, aplicația ei. Corespondența numerelor vechi cu cele noi se află în Anexa D, iar corecturile din v3.2–v4.2, în erata de pe site.
 
 ---
 
@@ -2174,7 +2174,7 @@ Sursele de mai jos nu sunt incluse nici în cele 43 de surse, nici în numărul 
 
 ### Corespondența figurilor
 
-În versiunile 4.0–4.2, planșele își păstraseră numerele de dinaintea rearanjării capitolelor, iar figurile explicative, adăugate în v4.2, formau trei serii separate (M, G și C). În versiunea 4.3, toate figurile formează o singură serie, în ordinea apariției. Figurile 1, 2, 4, 5, 7–11, 16, 17, 29, 30, 34, 36 și 41 sunt noi. Figura 41 a fost adăugată după versiunea 4.7; până atunci, acest număr îl avea figura din Anexa E.8, devenită Figura 42. În versiunile 3.3–3.7, numerele 12 și 13 erau inversate. Numele fișierelor din directorul `figuri/` nu se schimbă, iar în tabelele de erată numerele figurilor sunt cele vechi.
+În versiunile 4.0–4.2, planșele își păstraseră numerele de dinaintea rearanjării capitolelor, iar figurile explicative, adăugate în v4.2, formau trei serii separate (M, G și C). În versiunea 4.3, toate figurile formează o singură serie, în ordinea apariției. Figurile 1, 2, 4, 5, 7–11, 16, 17, 29, 30, 34, 36 și 41 sunt noi. Figura 41 a fost adăugată în versiunea 4.8; până atunci, acest număr îl avea figura din Anexa E.8, devenită Figura 42. În versiunile 3.3–3.7, numerele 12 și 13 erau inversate. Numele fișierelor din directorul `figuri/` nu se schimbă, iar în tabelele de erată numerele figurilor sunt cele vechi.
 
 | Figura actuală | Figura din v3.8–v4.2 | Obiectul | Capitolul |
 |---|---|---|---|
@@ -2226,9 +2226,9 @@ Sursele de mai jos nu sunt incluse nici în cele 43 de surse, nici în numărul 
 | A.13 | E.10 | Parcursul dosarului principal |
 | A.14 | E.3 | Comanda la nivel central |
 
-Anexa F este nouă în versiunea 4.5. În versiunea 3.2, litera F desemna erata, devenită Anexa D începând cu versiunea 3.3; adresa veche de pe site, `anexe.html#anexa-f`, duce în continuare la erată.
+Anexa F este nouă în versiunea 4.5. Anexa G, cu persoanele care au deținut funcții de conducere, este nouă în versiunea 4.8, iar bibliografia, aflată până atunci la sfârșitul Anexei C, formează Anexa H. În versiunea 3.2, litera F desemna erata, devenită Anexa D începând cu versiunea 3.3; adresa veche de pe site, `anexe.html#anexa-f`, duce în continuare la erată.
 
-### Modificările din versiunile 3.3–4.7
+### Modificările din versiunile 3.3–4.8
 
 Cele 177 de corecturi introduse în versiunile 3.2–4.2 și istoricul complet al acestor versiuni se află pe [site](https://decembrie1989open.github.io/atlas-decembrie-1989/anexe.html#anexa-d) și în fișierul [`erata-v3.2-v4.2.md`](https://github.com/decembrie1989open/atlas-decembrie-1989/blob/main/working-paper/erata-v3.2-v4.2.md). Pe scurt:
 
@@ -2248,6 +2248,8 @@ Versiunea 4.5 nu modifică datele, testele și verdictele. Ea adaugă, la încep
 Versiunea 4.6 nu modifică datele, testele și tăria verdictelor. Verdictul Ipotezei I precizează, în plus, că asocierea nu este confirmată pe date independente, iar partea I arată care teste au respectat ordinea etapelor și care este consecința abaterilor. Versiunea este rezultatul unei lecturi critice a formulărilor, în care fiecare propunere a fost verificată de un al doilea cititor (capitolul 5, *Folosirea inteligenței artificiale*). Tabelul corecturilor introduse în v4.6 cuprinde cele 31 de afirmații inexacte din lucrare. Alte corecturi, în 38 de locuri din fișele ipotezelor, din README, din documentația datelor, de pe site și din figuri și în opt locuri din versiunea engleză, nu sunt cuprinse în tabel. Ultimul tabel al secțiunii redă titlurile schimbate; titlurile și reformulările nu sunt numărate printre corecturi. Anexa F cuprinde, în plus, o ipoteză examinată după cele 29 de fișe și nereținută, despre un grup format înainte de 1989 și legăturile atribuite unor generali cu serviciile sovietice. Cele șase etape ale verificării statistice, descrise în v4.5 într-un paragraf, sunt prezentate într-un tabel, împreună cu aplicarea lor la Ipoteza III și cu exemple. Lucrarea este semnată de autor, prezentat la începutul ei.
 
 Versiunea 4.7 nu modifică datele, testele statistice și verdictele. Termenul general *modele de limbaj* este înlocuit, în titlu, în rezumat și la prima folosire, cu termenul consacrat, *modele mari de limbaj* (*Large Language Models*, LLM); subtitlul anterior era *Statistică, analiză de text și modele de limbaj aplicate documentelor oficiale despre decembrie 1989*. Cele patru criterii după care au fost reținute ipotezele, descrise până acum într-un paragraf, sunt prezentate într-un tabel. Programele și testele de regresie au fost rescrise pentru a fi citite mai ușor; rezultatele, imaginile și paginile generate au fost comparate cu cele anterioare și au rămas identice. După această comparație au fost uniformizată notația cifrelor afișate de programe și corectat un raport afișat trunchiat, care nu apare în lucrare. Tabelul corecturilor introduse în v4.7 cuprinde neconcordanțele dintre text și programe, găsite la rescriere.
+
+Versiunea 4.8 nu modifică testele statistice, datele lor și verdictele. Figura 41, din Anexa E.3, prezintă titularii funcțiilor de conducere la nivel central între 21 și 31 decembrie 1989 și intervalele în care sursele nu concordă; ea înlocuiește tabelul din versiunile anterioare. Datele ei formează un tabel nou, `date/comanda_centrala_1989.csv`, cu sursa și fragmentul literal al fiecărui interval, iar șase decrete ale CFSN din 26–30 decembrie 1989 sunt adăugate surselor complementare. Anexa G enumeră cele 17 persoane de pe pagina actorilor care sunt numite în lucrare, cu funcția din decembrie 1989 și cu situația judiciară. Bibliografia, mutată de la sfârșitul Anexei C, formează Anexa H; intrările ei rămân aceleași. Tabelul corecturilor introduse în v4.8 cuprinde două corecturi din Anexa E.3: una a unui interval și una a unui link.
 
 ### Corecturi introduse în v4.3
 
@@ -2311,6 +2313,13 @@ Versiunea 4.7 nu modifică datele, testele statistice și verdictele. Termenul g
 | Capitolul 3: toleranța de cinci linii era indicată pentru toate citatele | La extrasele din `extractii/`, programul folosea patru linii. El folosește acum cinci peste tot; rezultatul este același |
 | Capitolul 4: scriptul testelor pe județe era descris ca citind setul de date județean | Cifrele județelor erau scrise în program, ca și în cel al planșelor. Ambele programe citesc acum tabelul publicat; valorile erau identice |
 | Capitolele 4 și 12: două secvențe comune ar fi fost unite într-un pasaj numai după numărul cuvintelor dintre ele | Programul cere, în plus, ca distanța dintre secvențe să difere de la un text la altul cu cel mult trei cuvinte. Fără această condiție, textul comun al Raportului Senatului și al rechizitoriului din 2019 ar avea 5.851 de cuvinte în loc de 5.836 (`date/protocol_controale_text.md`) |
+
+### Corecturi introduse în v4.8
+
+| În versiunile anterioare | În v4.8 |
+|---|---|
+| Anexa E.3: între prima dată indicată pentru preluarea funcției de ministru al apărării și decretul de numire ar fi trecut peste patru zile (v4.0–v4.7) | Intervalul este de trei zile: prima dată este dimineața zilei de 23 decembrie, iar decretul este datat 26 decembrie (Decretul CFSN nr. 3/1989). La 27 decembrie, data emiterii potrivit rechizitoriului din 2022 (`OFF-2022, p. 271`), decretul a fost publicat |
+| Anexa E.3, în PDF și pe site: linkul trimiterii la Monitorul Oficial nr. 1/1989, L95, ducea la textul Opiniilor separate din 1994 (v4.0–v4.7) | Linkul duce la textul Monitorului Oficial. Trimiterea scrisă era corectă și nu se modifică |
 
 ### Reformulări introduse în v4.3
 

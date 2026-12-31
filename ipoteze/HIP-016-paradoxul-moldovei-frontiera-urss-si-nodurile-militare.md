@@ -20,7 +20,7 @@ ipoteze_conexe: [HIP-005, HIP-010, HIP-017, HIP-018, HIP-019, HIP-024]
 
 # HIP-016 — Garnizoanele majore, cadrele de Securitate și frontiera cu URSS (test pe 40 de județe)
 
-**Locul în lucrare (v4.7):** Ipoteza I. În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene; capitolul 8, Figura 18, împreună cu HIP-018; Anexa A.1.
+**Locul în lucrare (v4.8):** Ipoteza I. În datele pe județe, decesele de după 22 decembrie sunt asociate cu prezența garnizoanelor majore; între județele cu garnizoane nu apare o corelație cu efectivele Securității județene; capitolul 8, Figura 18, împreună cu HIP-018; Anexa A.1.
 
 **Verdict:** Asociere robustă în date, pe baza unei liste de garnizoane stabilite de autor; nu este confirmată pe date independente și nu arată cauza.
 

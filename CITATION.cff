@@ -4,7 +4,7 @@ cff-version: 1.2.0
 message: "Dacă folosiți lucrarea, datele sau figurile, vă rugăm să citați lucrarea de mai jos."
 title: "Ce se poate verifica prin calcul? Statistică, analiză de text și modele mari de limbaj aplicate documentelor oficiale despre decembrie 1989"
 type: dataset
-version: v4.7
+version: v4.8
 date-released: 2026-12-31
 doi: 10.5281/zenodo.25481446
 license: CC-BY-4.0   # textul, datele și figurile; codul este sub MIT, iar textele-sursă și fotografiile au alt regim (vezi LICENSE)
@@ -32,7 +32,7 @@ preferred-citation:
     name: "Decembrie 1989 · Open Data"
   publisher:
     name: Zenodo
-  number: "Working Paper v4.7"
+  number: "Working Paper v4.8"
   year: 2026
   month: 12
   doi: 10.5281/zenodo.25481446

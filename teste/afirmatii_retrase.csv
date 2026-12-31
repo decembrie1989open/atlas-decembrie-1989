@@ -124,3 +124,4 @@ R122,stabilite de autor; nu arată cauza,v4.5,"Verdictul Ipotezei I precizează 
 R123,toate verificate automat; 49,v4.6,"Una dintre cele 194 de ancore indică o numărătoare, nu un citat; 193 sunt căutate automat (HIP-003)"
 R124,194 de ancore în fișele de ipoteză și,v4.6,"Antetul numea „verificate automat” toate ancorele; 193 au citat"
 R125,dacă între ele diferă cel mult patru cuvinte și reține,v4.6,"Regula unirii secvențelor omitea condiția distanței, egală în cele două texte cu o abatere de cel mult trei cuvinte"
+R126,"până la decret, (?:de )?peste patru zile",v4.7,"Decretul de numire a ministrului apărării este datat 26 decembrie și publicat la 27; față de prima dată indicată, intervalul este de trei zile"

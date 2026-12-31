@@ -776,6 +776,22 @@ def textul_introductiv():
     return erori
 
 
+@test("Descrierea paginii anexelor numește toate anexele redate în pagină")
+def anexele_din_descriere():
+    """Descrierea este scrisă de mână, deci o anexă nouă poate lipsi din ea."""
+    pagina = text("anexe.html")
+    redate = set(re.findall(r'<div class="kicker">Anexa ([A-Z])</div>', pagina))
+    erori = []
+    for atribut in ('name="description"', 'property="og:description"'):
+        descriere = re.search(rf'<meta {atribut} content="Anexele ([A-Z, și]+) ale ', pagina)
+        numite = set(re.findall(r"[A-Z]", descriere[1])) if descriere else set()
+        if numite != redate:
+            erori.append(
+                f"anexe.html, {atribut}: numește {sorted(numite)}, pagina redă {sorted(redate)}"
+            )
+    return erori
+
+
 def note_repetate(nume, pagina):
     """Notele de tabel care apar de mai multe ori pe aceeași pagină."""
     note = [

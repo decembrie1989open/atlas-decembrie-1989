@@ -4,7 +4,7 @@
 
 **About the author:** Bogdan Cioc has worked on projects in natural language processing. The perspective of the study is that of language technology, not that of a historian. The study is independent and belongs to the project *December 1989 · Open Data*, under whose name the previous versions were published.
 
-**Short English version, based on Working Paper v4.7 (December 2026) | December 1989 · Open Data (independent project in text and data analysis) | Concept DOI: `10.5281/zenodo.25481446`**
+**Short English version, based on Working Paper v4.8 (December 2026) | December 1989 · Open Data (independent project in text and data analysis) | Concept DOI: `10.5281/zenodo.25481446`**
 
 **Interactive site and data (in Romanian):** `decembrie1989open.github.io/atlas-decembrie-1989` | **Contact:** `decembrie1989.open@gmail.com`
 
